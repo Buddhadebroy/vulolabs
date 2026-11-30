@@ -1,14 +1,14 @@
 # Copyright (c) 2026 VuloLabs Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: VuloForm 1.0.2\n"
+"Project-Id-Version: VuloForm 1.0.3\n"
 "Report-Msgid-Bugs-To: https://vulolabs.com/contact/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T06:11:25+00:00\n"
+"POT-Creation-Date: 2026-11-30T12:44:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vuloform\n"
@@ -4270,76 +4270,76 @@ msgstr ""
 msgid "This form is protected by Google reCAPTCHA, which needs JavaScript. Please switch JavaScript on to send it."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:251
-#: classes/Submissions/Processor.php:405
+#: classes/Frontend/Renderer.php:252
+#: classes/Submissions/Processor.php:404
 msgid "Enter a valid email address."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:252
-#: classes/Submissions/Processor.php:408
+#: classes/Frontend/Renderer.php:253
+#: classes/Submissions/Processor.php:407
 msgid "Enter a valid web address, starting with https://."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:253
-#: classes/Submissions/Processor.php:417
+#: classes/Frontend/Renderer.php:254
+#: classes/Submissions/Processor.php:416
 msgid "Enter a number."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:254
+#: classes/Frontend/Renderer.php:255
 msgid "That file is too large or not an allowed type."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:255
+#: classes/Frontend/Renderer.php:256
 msgid "Clear"
 msgstr ""
 
-#: classes/Frontend/Renderer.php:256
+#: classes/Frontend/Renderer.php:257
 msgid "Something went wrong. Please check your connection and try again."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:257
+#: classes/Frontend/Renderer.php:258
 msgid "Sending…"
 msgstr ""
 
-#: classes/Frontend/Renderer.php:258
+#: classes/Frontend/Renderer.php:259
 msgid "This is a preview. Nothing was sent."
 msgstr ""
 
 #. translators: 1: current step, 2: number of steps.
-#: classes/Frontend/Renderer.php:260
-#: classes/Frontend/Renderer.php:274
+#: classes/Frontend/Renderer.php:261
+#: classes/Frontend/Renderer.php:275
 #, php-format
 msgid "Step %1$s of %2$s"
 msgstr ""
 
 #. translators: Placeholder option of a dropdown field.
-#: classes/Frontend/Renderer.php:354
+#: classes/Frontend/Renderer.php:355
 msgid "Select…"
 msgstr ""
 
 #. translators: 1: comma-separated file extensions, 2: size in megabytes.
-#: classes/Frontend/Renderer.php:447
+#: classes/Frontend/Renderer.php:448
 #, php-format
 msgid "Allowed: %1$s. Up to %2$d MB."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:468
+#: classes/Frontend/Renderer.php:469
 msgid "Draw your signature, or upload a PNG image of it."
 msgstr ""
 
-#: classes/Frontend/Renderer.php:492
+#: classes/Frontend/Renderer.php:493
 msgid "Country code"
 msgstr ""
 
-#: classes/Frontend/Renderer.php:493
+#: classes/Frontend/Renderer.php:494
 msgid "Code"
 msgstr ""
 
-#: classes/Frontend/Renderer.php:594
+#: classes/Frontend/Renderer.php:595
 msgid "Add row"
 msgstr ""
 
-#: classes/Frontend/Renderer.php:623
+#: classes/Frontend/Renderer.php:624
 msgid "Remove"
 msgstr ""
 
@@ -4745,32 +4745,32 @@ msgstr ""
 msgid "Your message could not be saved. Please try again later."
 msgstr ""
 
-#: classes/Submissions/Processor.php:413
+#: classes/Submissions/Processor.php:412
 msgid "Enter a valid phone number."
 msgstr ""
 
 #. translators: %s: smallest allowed number.
-#: classes/Submissions/Processor.php:422
+#: classes/Submissions/Processor.php:421
 #, php-format
 msgid "Enter a number of %s or more."
 msgstr ""
 
 #. translators: %s: largest allowed number.
-#: classes/Submissions/Processor.php:427
+#: classes/Submissions/Processor.php:426
 #, php-format
 msgid "Enter a number of %s or less."
 msgstr ""
 
-#: classes/Submissions/Processor.php:435
+#: classes/Submissions/Processor.php:434
 msgid "Enter a valid date."
 msgstr ""
 
-#: classes/Submissions/Processor.php:438
+#: classes/Submissions/Processor.php:437
 msgid "Enter a valid time."
 msgstr ""
 
 #. translators: %d: number of characters.
-#: classes/Submissions/Processor.php:455
+#: classes/Submissions/Processor.php:454
 #, php-format
 msgid "Enter at least %d character."
 msgid_plural "Enter at least %d characters."
@@ -4778,7 +4778,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of characters.
-#: classes/Submissions/Processor.php:460
+#: classes/Submissions/Processor.php:459
 #, php-format
 msgid "Enter no more than %d character."
 msgid_plural "Enter no more than %d characters."
@@ -4786,7 +4786,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: smallest allowed number of rows.
-#: classes/Submissions/Processor.php:488
+#: classes/Submissions/Processor.php:487
 #, php-format
 msgid "Add at least %d row."
 msgid_plural "Add at least %d rows."
@@ -4794,7 +4794,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: row number, 2: error message.
-#: classes/Submissions/Processor.php:498
+#: classes/Submissions/Processor.php:497
 #, php-format
 msgid "Row %1$d: %2$s"
 msgstr ""
