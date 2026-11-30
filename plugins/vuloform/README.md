@@ -341,6 +341,10 @@ https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform
 
 ## Changelog ##
 
+### 1.0.3 - 2026-11-30 ###
+* Added  - Phone field: optional country-code dropdown (full dial-code list), with its own styling, submission formatting and sanitization support.
+* Added  - `vuloform_preview_available()` and `vuloform_get_preview_fields()` integration helpers so other VuloLabs plugins can preview a VuloForm-built form in their own admin screens.
+
 ### 1.0.2 - 2026-11-23 ###
 * Added  - Compatibility of WordPress 7.1.5.
 * Added  - UI/UX improvements.
