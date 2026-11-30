@@ -235,9 +235,9 @@ Data is kept by default. You can choose Delete everything before deleting the pl
 == Changelog ==
 
 = 1.0.3 - 2026-11-30 =
-* Added  - `vulomail_substitute_tags()` integration helper so other VuloLabs plugins fill `{tag}` placeholders the same way VuloMail's own template editor does (case-insensitive, with optional newline stripping for subject lines).
-* Added  - `vulomail_get_template_edit_url()` integration helper to link directly to a registered template in the Email Customizer.
-* Changed - Integration API version bumped to 1.1.
+* Added  - vulomail_substitute_tags() helper function to allow other VuloLabs plugins to replace {tag} placeholders in email templates, with case-insensitive matching and optional newline removal for subject lines.
+* Added  - vulomail_get_template_edit_url() helper function to generate direct links to registered email templates in the VuloMail Email Customizer.
+* Changed - Integration API version to 1.1 to support the new integration helpers.
 
 = 1.0.2 - 2026-11-23 =
 * Added  - Compatibility of WordPress 7.1.5.
