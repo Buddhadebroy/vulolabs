@@ -4,7 +4,7 @@ Tags: smtp, email logs, sms, woocommerce, email
 Requires at least: 6.7
 Tested up to: 7.1.5
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -233,6 +233,11 @@ Data is kept by default. You can choose Delete everything before deleting the pl
 8. Logging and Privacy Settings.
 
 == Changelog ==
+
+= 1.0.3 - 2026-11-30 =
+* Added  - vulomail_substitute_tags() helper function to allow other VuloLabs plugins to replace {tag} placeholders in email templates, with case-insensitive matching and optional newline removal for subject lines.
+* Added  - vulomail_get_template_edit_url() helper function to generate direct links to registered email templates in the VuloMail Email Customizer.
+* Changed - Integration API version to 1.1 to support the new integration helpers.
 
 = 1.0.2 - 2026-11-23 =
 * Added  - Compatibility of WordPress 7.1.5.

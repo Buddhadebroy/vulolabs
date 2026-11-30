@@ -4,7 +4,7 @@
 **Requires at least:** 6.7  
 **Tested up to:** 7.1.5  
 **Requires PHP:** 8.1  
-**Stable tag:** 1.0.2  
+**Stable tag:** 1.0.3  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -340,6 +340,10 @@ https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform
 10. Website Activity Timeline.
 
 ## Changelog ##
+
+### 1.0.3 - 2026-11-30 ###
+* Added  - Phone field: optional country-code dropdown (full dial-code list), with its own styling, submission formatting and sanitization support.
+* Added  - `vuloform_preview_available()` and `vuloform_get_preview_fields()` integration helpers so other VuloLabs plugins can preview a VuloForm-built form in their own admin screens.
 
 ### 1.0.2 - 2026-11-23 ###
 * Added  - Compatibility of WordPress 7.1.5.
