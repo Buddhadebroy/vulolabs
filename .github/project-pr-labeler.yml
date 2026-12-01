@@ -4,6 +4,18 @@
 'plugin: vulocart':
   - plugins/vulocart/**/*
 
+'plugin: multivendorx':
+  - plugins/multivendorx/**/*
+
+'plugin: catalogx':
+  - plugins/catalogx/**/*
+
+'plugin: moowoodle':
+  - plugins/moowoodle/**/*
+
+'plugin: notifima':
+  - plugins/notifima/**/*
+
 'Documentation':
   - docs/**/*
 

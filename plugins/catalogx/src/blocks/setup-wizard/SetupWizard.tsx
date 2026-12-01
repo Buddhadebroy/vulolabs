@@ -1,0 +1,216 @@
+/* global appLocalizer */
+import React, { useState } from 'react';
+import { SetupWizardInput } from '@zyra/inputs';
+import { __ } from '@wordpress/i18n';
+import './SetupWizard.scss';
+
+const SetupWizard: React.FC = () => {
+	// Required state for ExpandablePanel
+	const [value, setValue] = useState({
+		product_enquiry: {
+			enquiry_user_permission: 'everyone',
+			is_enable_out_of_stock: 'all_products',
+		},
+		quotation_requests: {
+			quote_user_permission: 'everyone',
+		},
+	});
+
+	const methods = [
+		{
+			id: 'product_enquiry',
+			label: __(
+				'Set up product enquiries',
+				'catalogx'
+			),
+			desc: __(
+				'Choose how customers can submit enquiries for your products.',
+				'catalogx'
+			),
+			formFields: [
+				{
+					key: 'enquiry_user_permission',
+					type: 'choice-toggle',
+
+					label: __(
+						'Restrict product enquiries for logged-in users only',
+						'catalogx'
+					),
+
+					desc: __(
+						'Only authenticated customers can send enquiries.',
+						'catalogx'
+					),
+
+					options: [
+						{
+							key: 'logged_in_only',
+							label: __('Logged in only', 'catalogx'),
+							value: 'logged_in_only',
+						},
+						{
+							key: 'everyone',
+							label: __('Everyone', 'catalogx'),
+							value: 'everyone',
+						},
+					],
+				},
+				{
+					key: 'is_enable_out_of_stock',
+					type: 'choice-toggle',
+
+					label: __(
+						'Enquiry for out-of-stock products only',
+						'catalogx'
+					),
+
+					desc: __(
+						'Limit enquiries to products currently unavailable for purchase.',
+						'catalogx'
+					),
+
+					options: [
+						{
+							key: 'all_products',
+							label: __('All products', 'catalogx'),
+							value: 'all_products',
+						},
+						{
+							key: 'is_enable_out_of_stock',
+							label: __('Out-of-stock products only', 'catalogx'),
+							value: 'is_enable_out_of_stock',
+						},
+					],
+				},
+				{
+					key: 'wizardButtons',
+					type: 'button',
+					position: 'right',
+					options: [
+						{
+							label: __('Next', 'catalogx'),
+							action: 'next',
+						},
+					],
+				},
+			],
+		},
+		{
+			id: 'quotation_requests',
+			label: __('Set up quotation requests', 'catalogx'),
+			desc: __('Allow customers to request quotations and define how long quotes remain valid.', 'catalogx'),
+			formFields: [
+				{
+					key: 'quote_user_permission',
+					type: 'choice-toggle',
+
+					label: __(
+						'Who can request quotations',
+						'catalogx'
+					),
+
+					desc: __(
+						'Control whether quotation requests are available to all visitors or only logged-in users.',
+						'catalogx'
+					),
+
+					options: [
+						{
+							key: 'logged_in_only',
+							label: __('Logged in only', 'catalogx'),
+							value: 'logged_in_only',
+						},
+						{
+							key: 'everyone',
+							label: __('Everyone', 'catalogx'),
+							value: 'everyone',
+						},
+					],
+				},
+				{
+					key: 'wizardButtons',
+					type: 'button',
+					position: 'right',
+					options: [
+						{
+							label: __('Back', 'catalogx'),
+							color: 'purple-bg',
+							action: 'back',
+						},
+						{
+							label: __('Next', 'catalogx'),
+							action: 'next',
+						},
+					],
+				},
+			],
+		},
+		{
+			id: 'enquiry_form_tabs',
+			label: __('Build your enquiry form', 'catalogx'),
+			desc: __('Customize the information customers provide when submitting enquiries and quote requests.', 'catalogx'),
+			formFields: [
+				{
+					key: 'free_enquiry_form',
+					type: 'button',
+					name: __('Setup', 'catalogx'),
+					label: __('Setup', 'catalogx'),
+					onClick: () => {
+						window.open(
+							`${appLocalizer.admin_url}admin.php?page=catalogx#&tab=settings&subtab=enquiry-form-customization`,
+							'_blank'
+						);
+					},
+				},
+				{
+					key: 'wizardButtons',
+					type: 'button',
+					position: 'right',
+					options: [
+						{
+							label: __('Back', 'catalogx'),
+							color: 'purple-bg',
+							action: 'back',
+						},
+						{
+							label: __('Finish', 'catalogx'),
+							action: 'next',
+							color: 'green',
+							redirect: `${appLocalizer.admin_url}admin.php?page=catalogx#&tab=modules`,
+						},
+					],
+				},
+			],
+		},
+	];
+
+	const intro = (
+		<div className="welcome-wrapper">
+			<div className="wizard-title">
+				{__('Welcome to the CatalogX family!', 'catalogx')}
+			</div>
+			<div className="des">
+				{__(
+					`This quick setup wizard will help you configure enquiries and quotations for your products. It shouldn't take longer than two minutes.`,
+					'catalogx'
+				)}
+			</div>
+		</div>
+	);
+
+	return (
+		<div className="wizard-container">
+			<SetupWizardInput
+				brandName={__('CatalogX', 'catalogx')}
+				apilink="settings"
+				methods={methods}
+				value={value}
+				onChange={setValue}
+				canAccess={true}
+				intro={intro}
+			/>
+		</div>
+	);
+};
+
+export default SetupWizard;

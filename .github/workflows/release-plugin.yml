@@ -17,6 +17,10 @@ on:
           - vuloform
           - vulomail
           - vulobackup
+          - multivendorx
+          - catalogx
+          - moowoodle
+          - notifima
 
       action:
         description: "Release action"
