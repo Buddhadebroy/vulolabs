@@ -140,7 +140,7 @@ $review_count      = is_array( $reviews ) ? count( $reviews ) : 0;
                         in_array( 'show_store_ratings', $branding_settings, true ) &&
                         $rating_value > 0
                     ) :
-                        // Translators: %s is the rating value out of 5.
+                        // translators: %s is the rating value out of 5.
                         $aria_label = sprintf( esc_html__( 'Rated %s out of 5', 'multivendorx' ), esc_html( $rating_value ) );
                         $width      = ( floatval( $rating_value ) / 5 ) * 100;
 						?>

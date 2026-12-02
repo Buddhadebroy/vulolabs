@@ -32,9 +32,12 @@ const pro = (name: string, note?: string): Feature => ({
 	note,
 });
 
-/* translators: %s: name of another WordPress plugin, e.g. "WooCommerce Bookings". */
 const needs = (plugin: string) =>
-	sprintf(__('Needs %s', 'multivendorx'), plugin);
+	sprintf(
+		/* translators: %s: name of another WordPress plugin, e.g. "WooCommerce Bookings". */
+		__('Needs %s', 'multivendorx'),
+		plugin
+	);
 
 /*
  * Every module and setting MultiVendorX ships, Free or Pro, as the Modules screen and the settings mark them

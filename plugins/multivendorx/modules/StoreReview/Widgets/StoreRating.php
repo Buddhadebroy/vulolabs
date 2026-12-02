@@ -298,7 +298,7 @@ class StoreRating extends Widget_Base {
     <div class="multivendorx-store-rating">
         <?php
 		$aria_label = sprintf(
-		/* translators: %s: rating value */
+		/* translators: %s is the rating value out of 5. */
             __( 'Rated %s out of 5', 'multivendorx' ),
             number_format( $rating, 1 )
 		);
