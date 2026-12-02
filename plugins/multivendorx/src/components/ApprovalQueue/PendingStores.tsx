@@ -7,7 +7,7 @@ import { FormGroupWrapperComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
 import { TableCard, QueryProps } from '@zyra/table';
 
-import { formatDate, formatLocalDate, getUrl } from '@/services/commonFunction';
+import { formatDate, formatLocalDate, getUrl, stripHtmlTags } from '@/services/commonFunction';
 import ListGate from '../Popup/ListGate';
 import useNoRecordsYet from '../Popup/useNoRecordsYet';
 import { SAMPLE_PENDING_STORES } from '../Popup/sampleRows';
@@ -172,8 +172,7 @@ const PendingStores: React.FC<object> = () => {
 					{
 						label: __('About', 'multivendorx'),
 						icon: 'text',
-						value: String(row.description)
-							.replace(/<[^>]*>/g, '')
+						value: stripHtmlTags(String(row.description))
 							.trim()
 							.slice(0, 60),
 					},

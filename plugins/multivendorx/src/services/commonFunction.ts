@@ -1,7 +1,20 @@
 /* global appLocalizer */
 import { __ } from '@wordpress/i18n';
+
+// A single regex pass can leave behind a reconstructed tag (e.g. stripping `<script>` out of
+// `<scr<script>ipt>` leaves `<script>`) -- loop until a pass makes no further change.
+export const stripHtmlTags = (value: string): string => {
+	let previous = value || '';
+	let stripped = previous.replace(/<[^>]*>/g, '');
+	while (stripped !== previous) {
+		previous = stripped;
+		stripped = previous.replace(/<[^>]*>/g, '');
+	}
+	return stripped;
+};
+
 export const truncateChars = (text: string, limit: number) => {
-	const plain = (text || '').replace(/<[^>]*>/g, '').trim();
+	const plain = stripHtmlTags(text || '').trim();
 	return plain.length > limit ? `${plain.slice(0, limit)}...` : plain;
 };
 

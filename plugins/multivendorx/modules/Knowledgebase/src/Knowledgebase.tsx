@@ -23,6 +23,7 @@ import Popup from '../../../src/components/Popup/Popup';
 import {
 	formatDate,
 	formatLocalDate,
+	truncateChars,
 } from '../../../src/services/commonFunction';
 import ListGate from '../../../src/components/Popup/ListGate';
 import useNoRecordsYet from '../../../src/components/Popup/useNoRecordsYet';
@@ -231,10 +232,6 @@ export const KnowledgeBase: React.FC = () => {
 		},
 	};
 
-	const truncateChars = (text: string, limit: number) => {
-		const plain = (text || '').replace(/<[^>]*>/g, '').trim();
-		return plain.length > limit ? `${plain.slice(0, limit)}...` : plain;
-	};
 
 	/** A record as a table row; the sample rows go through it too, so they look like real ones. */
 	const toInfoRow = (row: any) => ({
