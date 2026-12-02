@@ -151,17 +151,6 @@ final class MooWoodle {
         $this->services['frontendscripts']  = new FrontendScripts();
         $this->services['endpoint']         = new Endpoint();
         $this->services['communications']   = new Communications();
-        $this->services['vulomail']         = new Integrations\PluginInstaller(
-            'vulomail',
-            '\VuloMail\VuloMail',
-            static function ( $error_message ) {
-                return sprintf(
-                    /* translators: %s: VuloMail installation or activation error. */
-                    __( 'MooWoodle could not automatically install or activate VuloMail: %s. Please install and activate it manually from the Plugins screen.', 'moowoodle' ),
-                    $error_message
-                );
-            }
-        );
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
         $this->services['cron']             = new Cron();
         $this->initialize_moowoodle_log();

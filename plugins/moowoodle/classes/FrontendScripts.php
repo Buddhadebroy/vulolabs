@@ -342,6 +342,7 @@ class FrontendScripts {
 						'date_format'     => Util::wp_to_react_date_format( get_option( 'date_format' ) ),
 						// The dashboard greets the admin by name ("Good morning, Ana"); empty when no one is logged in.
 						'user_first_name' => $first_name,
+						'vulomail'        => Integrations\VuloMail\Integration::get_admin_localize_data(),
 					),
 				),
 				'moowoodle-my-courses'                => array(
