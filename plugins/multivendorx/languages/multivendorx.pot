@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T09:01:59+00:00\n"
+"POT-Creation-Date: 2026-12-02T09:46:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: multivendorx\n"
@@ -7352,11 +7352,11 @@ msgid "Customize email template"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Want to customize this email?"
+msgid "Make this email sound like your marketplace"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Install VuloMail to design this email template block by block."
+msgid "This is the stock wording every new vendor and buyer sees. Install VuloMail to drag in your logo, brand colors and own copy, block by block, instead of a generic notification."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -7364,7 +7364,7 @@ msgid "Activate VuloMail"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Learn more"
+msgid "See what it adds"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -9430,10 +9430,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Install VuloForm"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "See what it adds"
 msgstr ""
 
 #: assets/js/index.js:1

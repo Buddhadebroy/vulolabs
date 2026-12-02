@@ -505,9 +505,6 @@ class FrontendScripts {
                     'data'        => array_merge(
                         $base_rest,
                         array(
-                            // {installed, plugin_url, can_activate, form_id} -- form_id is 0 and
-                            // installed is false when VuloForm isn't active, so the frontend falls
-                            // back to its own plain name/email fields instead of embedding it.
                             'vuloform'            => \CatalogX\Integrations\VuloForm\Integration::get_admin_localize_data(),
                             'redirect_url'        => ( 'dedicated_page' === CatalogX()->setting->get_setting( 'is_page_redirect' ) && CatalogX()->setting->get_setting( 'redirect_page_id' ) )
                                 ? get_permalink( CatalogX()->setting->get_setting( 'redirect_page_id' ) )

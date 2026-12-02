@@ -57,7 +57,7 @@ class Communications {
 				'actions'   => array(
 					array(
 						'id'    => 'install',
-						'label' => __( 'Install VuloMail', 'notifima' ),
+						'label' => __( 'Install VuloMail for free', 'notifima' ),
 						'type'  => 'url',
 						'url'   => $install_url,
 					),

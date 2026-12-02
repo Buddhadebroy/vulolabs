@@ -28,41 +28,65 @@ const DefaultSubscriptionField: React.FC = () => (
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
 
-		<div
-			style={{
-				display: 'flex',
-				justifyContent: 'center',
-				padding: '1.5rem 0 0.5rem',
-			}}
-		>
-			<div className="nf-locked-card">
-				<span className="nf-locked-icon" aria-hidden="true">
-					<i className="adminfont-form" />
-				</span>
-				<h2>{__('Catch every restock sale', 'notifima')}</h2>
-				<p>
-					{__(
-						'An email gets the alert out. Install VuloForm to collect a phone number for SMS too, so the moment stock lands, shoppers who’d otherwise miss the email still come back and buy.',
-						'notifima'
-					)}
-				</p>
-				<div className="nf-locked-actions">
-					<a
-						className="nf-locked-button"
-						href={appLocalizer.vuloform.plugin_url}
+		<div className="nf-locked" style={{ minHeight: '20rem' }}>
+			<div
+				className="nf-locked-preview"
+				style={{ maxHeight: '20rem' }}
+				aria-hidden="true"
+				{...({ inert: '' } as Record<string, unknown>)}
+			>
+				<FormGroupWrapperComponent>
+					<FormGroupComponent
+						row
+						label={__('Phone (for SMS alerts)', 'notifima')}
 					>
-						{appLocalizer.vuloform.can_activate
-							? __('Activate VuloForm', 'notifima')
-							: __('Install VuloForm', 'notifima')}
-					</a>
-					<a
-						className="nf-locked-link"
-						href="https://wordpress.org/plugins/vuloform/"
-						target="_blank"
-						rel="noopener noreferrer"
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent
+						row
+						label={__('Message to shopper', 'notifima')}
 					>
-						{__('See what it adds', 'notifima')}
-					</a>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent
+						row
+						label={__('Marketing consent', 'notifima')}
+					>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+				</FormGroupWrapperComponent>
+			</div>
+
+			<div className="nf-locked-overlay">
+				<div className="nf-locked-card">
+					<span className="nf-locked-icon" aria-hidden="true">
+						<i className="adminfont-form" />
+					</span>
+					<h2>{__('Catch every restock sale', 'notifima')}</h2>
+					<p>
+						{__(
+							'An email gets the alert out. Install VuloForm for free to also collect a phone number for SMS, customize the wording, and edit this form yourself -- no code needed.',
+							'notifima'
+						)}
+					</p>
+					<div className="nf-locked-actions">
+						<a
+							className="nf-locked-button"
+							href={appLocalizer.vuloform.plugin_url}
+						>
+							{appLocalizer.vuloform.can_activate
+								? __('Activate VuloForm', 'notifima')
+								: __('Install VuloForm for free', 'notifima')}
+						</a>
+						<a
+							className="nf-locked-link"
+							href="https://wordpress.org/plugins/vuloform/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{__('See what it adds', 'notifima')}
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -101,7 +125,7 @@ const VuloFormPanel: React.FC = () => {
 				'notifima'
 			)}
 			activateLabel={__('Activate VuloForm', 'notifima')}
-			installLabel={__('Install VuloForm', 'notifima')}
+			installLabel={__('Install VuloForm for free', 'notifima')}
 			editLabel={__('Edit form', 'notifima')}
 			noticeText={sprintf(
 				/* translators: %s: VuloForm link. */

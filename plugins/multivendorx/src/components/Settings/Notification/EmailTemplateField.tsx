@@ -265,7 +265,7 @@ const EmailTemplateField = ({
 							>
 								{appLocalizer.vulomail?.can_activate
 									? __('Activate VuloMail', 'multivendorx')
-									: __('Install VuloMail', 'multivendorx')}
+									: __('Install VuloMail for free', 'multivendorx')}
 							</a>
 							<a
 								className="mvx-locked-link"

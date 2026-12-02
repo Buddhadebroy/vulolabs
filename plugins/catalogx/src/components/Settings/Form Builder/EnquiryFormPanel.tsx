@@ -7,13 +7,6 @@ import { FormPreview, useVuloFormPreview } from 'zyra';
 import { vuloFormPreviewLabels } from '../../../services/vuloFormPreviewLabels';
 import '../../Popup/locked-preview.scss';
 
-/**
- * Settings → Enquiry: when VuloForm isn't active, the enquiry form falls back to its two
- * built-in fields (name, email -- the only ones `modules/Enquiry/Rest.php`'s `create_item()`
- * recognizes by key) rather than installing VuloForm to show a preview. One single form card:
- * the real Name/Email fields, then the install/activate prompt below it. VuloForm is only needed
- * to add more fields (a message box, phone, file uploads, ...) to this form.
- */
 const DefaultEnquiryFields: React.FC = () => (
 	<CardComponent
 		title={__('Enquiry form', 'catalogx')}
@@ -32,50 +25,67 @@ const DefaultEnquiryFields: React.FC = () => (
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
 
-		<div
-			style={{
-				display: 'flex',
-				justifyContent: 'center',
-				padding: '1.5rem 0 0.5rem',
-			}}
-		>
-			<div className="cx-locked-card">
-				<span className="cx-locked-icon" aria-hidden="true">
-					<i className="adminfont-form" />
-				</span>
-				<h2>
-					{__('Turn browsers into buyers', 'catalogx')}
-				</h2>
-				<p>
-					{__(
-						'A quick name and email gets the enquiry in. Install VuloForm to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- before your sales team ever replies.',
-						'catalogx'
-					)}
-				</p>
-				<div className="cx-locked-actions">
-					<a
-						className="cx-locked-button"
-						href={appLocalizer.vuloform_enquiry.plugin_url}
+		<div className="cx-locked" style={{ minHeight: '20rem' }}>
+			<div
+				className="cx-locked-preview"
+				style={{ maxHeight: '20rem' }}
+				aria-hidden="true"
+				{...({ inert: '' } as Record<string, unknown>)}
+			>
+				<FormGroupWrapperComponent>
+					<FormGroupComponent row label={__('Quantity', 'catalogx')}>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent row label={__('Budget', 'catalogx')}>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent
+						row
+						label={__('Spec sheet upload', 'catalogx')}
 					>
-						{appLocalizer.vuloform_enquiry.can_activate
-							? __('Activate VuloForm', 'catalogx')
-							: __('Install VuloForm', 'catalogx')}
-					</a>
-					<a
-						className="cx-locked-link"
-						href="https://wordpress.org/plugins/vuloform/"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						{__('See what it adds', 'catalogx')}
-					</a>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+				</FormGroupWrapperComponent>
+			</div>
+
+			<div className="cx-locked-overlay">
+				<div className="cx-locked-card">
+					<span className="cx-locked-icon" aria-hidden="true">
+						<i className="adminfont-form" />
+					</span>
+					<h2>
+						{__('Turn browsers into buyers', 'catalogx')}
+					</h2>
+					<p>
+						{__(
+							'A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed.',
+							'catalogx'
+						)}
+					</p>
+					<div className="cx-locked-actions">
+						<a
+							className="cx-locked-button"
+							href={appLocalizer.vuloform_enquiry.plugin_url}
+						>
+							{appLocalizer.vuloform_enquiry.can_activate
+								? __('Activate VuloForm', 'catalogx')
+								: __('Install VuloForm for free', 'catalogx')}
+						</a>
+						<a
+							className="cx-locked-link"
+							href="https://wordpress.org/plugins/vuloform/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{__('See what it adds', 'catalogx')}
+						</a>
+					</div>
 				</div>
 			</div>
 		</div>
 	</CardComponent>
 );
 
-/** Settings → Enquiry: a preview of the VuloForm enquiry form. */
 const EnquiryFormPanel: React.FC = () => {
 	const loadErrorMessage = __('The form could not be loaded.', 'catalogx');
 	const { data: embed, error } = useVuloFormPreview(

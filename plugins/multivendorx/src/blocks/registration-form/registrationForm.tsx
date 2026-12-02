@@ -2,7 +2,8 @@
 /* global registrationForm */
 import { useEffect, useState } from 'react';
 import { getApiLink } from '@zyra/core';
-import { ToggleInputFieldComponent } from '@zyra/inputs';
+import { FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
+import { TextInput, ToggleInputFieldComponent } from '@zyra/inputs';
 import { VuloFormEmbed } from 'zyra';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -85,36 +86,49 @@ const DefaultRegistrationFields = ( {
 					} }
 				/>
 			) }
-			<p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-				<label htmlFor="multivendorx-store-name">
-					{ __( 'Store name', 'multivendorx' ) }
-					<span className="required">*</span>
-				</label>
-				<input
-					type="text"
-					id="multivendorx-store-name"
-					name="name"
-					className="input-text"
-					value={ name }
-					required
-					onChange={ ( e ) => setName( e.target.value ) }
-				/>
-			</p>
-			<p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-				<label htmlFor="multivendorx-store-email">
-					{ __( 'Store email', 'multivendorx' ) }
-					<span className="required">*</span>
-				</label>
-				<input
-					type="email"
-					id="multivendorx-store-email"
-					name="email"
-					className="input-text"
-					value={ email }
-					required
-					onChange={ ( e ) => setEmail( e.target.value ) }
-				/>
-			</p>
+			<FormGroupWrapperComponent>
+				<FormGroupComponent
+					row
+					htmlFor="multivendorx-store-name"
+					label={
+						<>
+							{ __( 'Store name', 'multivendorx' ) }
+							<span className="required">*</span>
+						</>
+					}
+					className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide"
+				>
+					<TextInput
+						id="multivendorx-store-name"
+						name="name"
+						inputClass="input-text"
+						value={ name }
+						required
+						onChange={ ( val ) => setName( String( val ) ) }
+					/>
+				</FormGroupComponent>
+				<FormGroupComponent
+					row
+					htmlFor="multivendorx-store-email"
+					label={
+						<>
+							{ __( 'Store email', 'multivendorx' ) }
+							<span className="required">*</span>
+						</>
+					}
+					className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide"
+				>
+					<TextInput
+						type="email"
+						id="multivendorx-store-email"
+						name="email"
+						inputClass="input-text"
+						value={ email }
+						required
+						onChange={ ( val ) => setEmail( String( val ) ) }
+					/>
+				</FormGroupComponent>
+			</FormGroupWrapperComponent>
 			{ error && (
 				<ul className="woocommerce-error" role="alert">
 					<li>{ error }</li>

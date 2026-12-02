@@ -69,7 +69,6 @@ declare global {
         edit_url: string;
         /** VuloMail template name, e.g. `catalogx/enquiry`. */
         template_name: string;
-        /** This plugin's own default subject/content -- the fallback preview while VuloMail isn't active. */
         subject: string;
         content: string;
     }
@@ -78,7 +77,6 @@ declare global {
         apiUrl: string;
         restUrl: string;
         nonce: string;
-        /** `installed`/`form_id` false/0 falls back to the plain name/email fields. */
         vuloform: VuloFormAdminData;
         /** Where to send the shopper after a successful enquiry; '' to stay on the page. */
         redirect_url: string;

@@ -23,15 +23,6 @@ import '../../Popup/locked-preview.scss';
  */
 const DefaultRegistrationFields: React.FC = () => (
 	<>
-		<NoticeComponent
-			type="info"
-			displayPosition="inline-notice"
-			message={__(
-				'MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page.',
-				'multivendorx'
-			)}
-		/>
-
 		<CardComponent
 			title={__('Registration form', 'multivendorx')}
 			titleIcon="form"
@@ -40,6 +31,15 @@ const DefaultRegistrationFields: React.FC = () => (
 				'multivendorx'
 			)}
 		>
+			<NoticeComponent
+				type="info"
+				displayPosition="inline-notice"
+				message={__(
+					'MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page.',
+					'multivendorx'
+				)}
+			/>
+
 			<FormGroupWrapperComponent>
 				<FormGroupComponent
 					row
@@ -55,10 +55,10 @@ const DefaultRegistrationFields: React.FC = () => (
 				</FormGroupComponent>
 			</FormGroupWrapperComponent>
 
-			<div className="mvx-locked" style={{ minHeight: '16rem' }}>
+			<div className="mvx-locked" style={{ minHeight: '24rem' }}>
 				<div
 					className="mvx-locked-preview"
-					style={{ maxHeight: '16rem' }}
+					style={{ maxHeight: '24rem' }}
 					aria-hidden="true"
 					{...({ inert: '' } as Record<string, unknown>)}
 				>
@@ -97,13 +97,13 @@ const DefaultRegistrationFields: React.FC = () => (
 						</span>
 						<h2>
 							{__(
-								'Onboard vendors on your own terms',
+								'Set the bar for new stores',
 								'multivendorx'
 							)}
 						</h2>
 						<p>
 							{__(
-								'Store name and email get a seller started. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new vendor arrives ready to sell.',
+								'Store name and email are enough to get in the door. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new store is ready to sell from day one.',
 								'multivendorx'
 							)}
 						</p>
@@ -117,7 +117,7 @@ const DefaultRegistrationFields: React.FC = () => (
 											'Activate VuloForm',
 											'multivendorx'
 										)
-									: __('Install VuloForm', 'multivendorx')}
+									: __('Install VuloForm for free', 'multivendorx')}
 							</a>
 							<a
 								className="mvx-locked-link"
@@ -167,7 +167,7 @@ const RegistrationFormPanel: React.FC = () => {
 				'multivendorx'
 			)}
 			activateLabel={__('Activate VuloForm', 'multivendorx')}
-			installLabel={__('Install VuloForm', 'multivendorx')}
+			installLabel={__('Install VuloForm for free', 'multivendorx')}
 			editLabel={__('Edit form', 'multivendorx')}
 			noticeText={sprintf(
 				/* translators: %s: VuloForm link. */

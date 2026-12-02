@@ -110,7 +110,7 @@ const EnquiryEmailPanel: React.FC = () => {
 								className="cx-locked-button"
 								href={appLocalizer.vulomail_enquiry.plugin_url}
 							>
-								{__('Install VuloMail', 'catalogx')}
+								{__('Install VuloMail for free', 'catalogx')}
 							</a>
 							<a
 								className="cx-locked-link"
@@ -142,7 +142,7 @@ const EnquiryEmailPanel: React.FC = () => {
 				'catalogx'
 			)}
 			activateLabel={__('Activate VuloMail', 'catalogx')}
-			installLabel={__('Install VuloMail', 'catalogx')}
+			installLabel={__('Install VuloMail for free', 'catalogx')}
 			editLabel={__('Edit in VuloMail', 'catalogx')}
 			noticeText={__(
 				'This email is editable in VuloMail. Use Edit in VuloMail to change its subject, text and layout. Changes show here after you save it there and reload this page.',

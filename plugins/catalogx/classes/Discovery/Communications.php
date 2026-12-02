@@ -61,7 +61,7 @@ class Communications {
 				'actions'   => array(
 					array(
 						'id'    => 'install',
-						'label' => __( 'Install VuloMail', 'catalogx' ),
+						'label' => __( 'Install VuloMail for free', 'catalogx' ),
 						'type'  => 'url',
 						'url'   => $install_url,
 					),
