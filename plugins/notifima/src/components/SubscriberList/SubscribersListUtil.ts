@@ -1,0 +1,130 @@
+import { __ } from "@wordpress/i18n";
+
+export const subscriptions = [
+	{
+		date: 'June 2, 2026',
+		email: 'john.doe@gmail.com',
+		phone: '+1 202-555-0101',
+		status: 'Subscribed',
+		status_key: 'subscribed',
+		product: 'Classic White Coffee Mug',
+		sku: 'MUG-001-WHT',
+	},
+	{
+		date: 'June 5, 2026',
+		email: 'sarah.williams@yahoo.com',
+		phone: '+1 202-555-0102',
+		status: 'Subscribed',
+		status_key: 'subscribed',
+		product: "Father's Day Special Mug",
+		sku: 'MUG-002-FDS',
+	},
+	{
+		date: 'June 8, 2026',
+		email: 'michael.brown@outlook.com',
+		phone: '+1 202-555-0103',
+		status: 'Notification Sent',
+		status_key: 'notification_sent',
+		product: 'Personalised Name Mug',
+		sku: 'MUG-003-PNM',
+	},
+	{
+		date: 'June 10, 2026',
+		email: 'emma.johnson@gmail.com',
+		phone: '+1 202-555-0104',
+		status: 'Subscribed',
+		status_key: 'subscribed',
+		product: 'Black Printed Coffee Mug',
+		sku: 'MUG-004-BLK',
+	},
+	{
+		date: 'June 12, 2026',
+		email: 'alex.smith@test.com',
+		phone: '+1 202-555-0105',
+		status: 'Notification Sent',
+		status_key: 'notification_sent',
+		product: "Valentine's Day Special Mug",
+		sku: 'MUG-005-VDS',
+	},
+	{
+		date: 'June 14, 2026',
+		email: 'olivia.miller@gmail.com',
+		phone: '+1 202-555-0106',
+		status: 'Subscribed',
+		status_key: 'subscribed',
+		product: 'Travel Coffee Mug',
+		sku: 'MUG-006-TRV',
+	},
+	{
+		date: 'June 16, 2026',
+		email: 'david.wilson@test.com',
+		phone: '+1 202-555-0107',
+		status: 'Subscribed',
+		status_key: 'subscribed',
+		product: 'Premium Ceramic Mug',
+		sku: 'MUG-007-PRM',
+	},
+	{
+		date: 'June 18, 2026',
+		email: 'sophia.clark@yahoo.com',
+		phone: '+1 202-555-0108',
+		status: 'Notification Sent',
+		status_key: 'notification_sent',
+		product: 'Birthday Gift Mug',
+		sku: 'MUG-008-BDG',
+	},
+	{
+		date: 'June 20, 2026',
+		email: 'james.taylor@gmail.com',
+		phone: '+1 202-555-0109',
+		status: 'Subscribed',
+		status_key: 'subscribed',
+		product: 'Minimalist Coffee Cup',
+		sku: 'MUG-009-MIN',
+	},
+	{
+		date: 'June 21, 2026',
+		email: 'mia.anderson@test.com',
+		phone: '+1 202-555-0110',
+		status: 'Notification Sent',
+		status_key: 'notification_sent',
+		product: 'Office Desk Mug',
+		sku: 'MUG-010-OFD',
+	},
+];
+
+
+export const defaultCategoryCounts = [
+	{
+		value: 'all',
+		label: __('All', 'notifima'),
+		count: 12,
+	},
+	{
+		value: 'subscribed',
+		label: __('Subscribed', 'notifima'),
+		count: 9,
+	},
+	{
+		value: 'unsubscribed',
+		label: __('Unsubscribed', 'notifima'),
+		count: 0,
+	},
+	{
+		value: 'notification_sent',
+		label: __('Notification Sent', 'notifima'),
+		count: 3,
+	},
+];
+
+export const csvHeaders = {
+	id: { label: __('Subscriber ID', 'notifima') },
+	product: { label: __('Product', 'notifima') },
+	product_id: { label: __('Product ID', 'notifima') },
+	email: { label: __('Email', 'notifima') },
+	phone: { label: __('Phone', 'notifima') },
+	status: { label: __('Status', 'notifima') },
+	reg_user: { label: __('Registered User', 'notifima') },
+	date: { label: __('Date', 'notifima') },
+	image: { label: __('Product Image URL', 'notifima') },
+};

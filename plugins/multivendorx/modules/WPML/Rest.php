@@ -1,0 +1,259 @@
+<?php
+/**
+ * Modules class file
+ *
+ * @package MultiVendorX
+ */
+
+namespace MultiVendorX\WPML;
+
+use MultiVendorX\Utill;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * MultiVendorX REST API WPML controller.
+ *
+ * @class       Module class
+ * @version     5.0.0
+ * @author      MultiVendorX
+ */
+class Rest extends \WP_REST_Controller {
+
+
+    /**
+     * Route base.
+     *
+     * @var string
+     */
+    protected $rest_base = 'wpml';
+
+    /**
+     * Constructor.
+     */
+    public function __construct() {
+        add_action( 'rest_api_init', array( $this, 'register_routes' ), 10 );
+    }
+
+    /**
+     * Register the routes for the objects of the controller.
+     */
+    public function register_routes() {
+        register_rest_route(
+            MultiVendorX()->rest_namespace,
+            '/' . $this->rest_base,
+            array(
+                array(
+                    'methods'             => \WP_REST_Server::READABLE,
+                    'callback'            => array( $this, 'get_items' ),
+                    'permission_callback' => array( $this, 'multivendorx_permissions_check' ),
+                ),
+                array(
+                    'methods'             => \WP_REST_Server::EDITABLE,
+                    'callback'            => array( $this, 'update_item' ),
+                    'permission_callback' => array( $this, 'multivendorx_permissions_check' ),
+                ),
+            )
+        );
+    }
+
+	/**
+	 * Check permission for WPML REST API requests.
+	 *
+	 * @param object $request Full details about the request.
+	 * @return true|\WP_Error
+	 */
+	public function multivendorx_permissions_check( $request ) {
+		return Utill::current_user_has_capability( array( 'edit_stores' ) );
+	}
+
+	/**
+	 * Get all WPMLs filtered by store, search, and date.
+	 *
+	 * @param \WP_REST_Request $request REST request object.
+	 * @return \WP_REST_Response|\WP_Error
+	 * @throws \Exception If WPML is not active or fails.
+	 */
+	public function get_items( $request ) {
+
+		$nonce = $request->get_header( 'X-WP-Nonce' );
+		if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+			$error = new \WP_Error(
+                'invalid_nonce',
+                __( 'Invalid nonce', 'multivendorx' ),
+                array( 'status' => 403 )
+			);
+
+			if ( is_wp_error( $error ) ) {
+				MultiVendorX()->util->log( $error );
+			}
+
+			return $error;
+		}
+
+		try {
+
+			// Check WPML availability.
+			if ( ! defined( 'ICL_SITEPRESS_VERSION' ) ) {
+				throw new \Exception( 'WPML not active' );
+			}
+
+			global $sitepress, $wpml_post_translations;
+
+			// Get active WPML languages.
+			$languages = apply_filters(
+                'wpml_active_languages',
+                null,
+                array(
+					'skip_missing' => 0,
+					'orderby'      => 'code',
+                )
+			);
+
+			if ( empty( $languages ) ) {
+				return rest_ensure_response( array() );
+			}
+
+			// Current / default language.
+			$current_language = $sitepress->get_current_language();
+
+			// Optional product_id.
+			$product_id = absint( $request->get_param( 'product_id' ) );
+
+			// Get translation group ID only if product_id exists.
+			$trid = $product_id
+            ? $wpml_post_translations->get_element_trid( $product_id )
+            : null;
+
+			$response = array();
+
+			foreach ( $languages as $lang ) {
+				$translated_product_id = null;
+
+				// Resolve translation only when product_id is provided.
+				if ( $product_id && $lang['code'] !== $current_language && $trid ) {
+					$translated_product_id = $wpml_post_translations->element_id_in(
+                        $product_id,
+                        $lang['code']
+					);
+				}
+
+				$response[] = array(
+					'code'                  => $lang['code'],
+					'name'                  => $lang['translated_name'],
+					'native_name'           => $lang['native_name'],
+					'flag_url'              => $lang['country_flag_url'] ?? '',
+					'is_default'            => $lang['code'] === $current_language,
+					'translated_product_id' => $product_id
+						? ( $translated_product_id ? absint( $translated_product_id ) : null )
+						: null,
+				);
+			}
+
+			return rest_ensure_response( $response );
+		} catch ( \Exception $e ) {
+			return new \WP_Error(
+                'WPML_failed',
+                __( 'WPML Failed', 'multivendorx' ),
+                array( 'status' => 400 )
+			);
+		}
+	}
+	/**
+	 * Create a new translated product (WPML duplicate).
+	 *
+	 * @param \WP_REST_Request $request REST request object containing 'product_id' and 'lang'.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function update_item( $request ) {
+		$nonce = $request->get_header( 'X-WP-Nonce' );
+
+		if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+			return new \WP_Error(
+				'invalid_nonce',
+				__( 'Invalid nonce', 'multivendorx' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		if ( ! defined( 'ICL_SITEPRESS_VERSION' ) ) {
+			return new \WP_Error(
+				'wpml_not_active',
+				__( 'WPML not active', 'multivendorx' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		global $sitepress, $wpml_post_translations;
+
+		$product_id = absint( $request->get_param( 'product_id' ) );
+		$lang_code  = sanitize_text_field( $request->get_param( 'lang' ) );
+
+		if ( ! $product_id || ! $lang_code ) {
+			return new \WP_Error(
+				'invalid_data',
+				__( 'Missing product ID or language', 'multivendorx' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		if ( (int) get_post_meta( $product_id, Utill::POST_META_SETTINGS['store_id'], true ) !== (int) MultiVendorX()->active_store ) {
+			return new \WP_Error(
+				'rest_forbidden',
+				__( 'You are not allowed to translate this product.', 'multivendorx' ),
+				array( 'status' => 403 )
+			);
+		}
+
+		$original_lang    = $sitepress->get_current_language();
+		$default_language = $sitepress->get_default_language();
+
+		try {
+			// Prevent duplicate translation creation.
+			$existing_product_id = $wpml_post_translations->element_id_in(
+				$product_id,
+				$lang_code
+			);
+
+			if ( $existing_product_id ) {
+				return rest_ensure_response(
+					array(
+						'product_id' => absint( $existing_product_id ),
+						'existing'   => true,
+					)
+				);
+			}
+
+			// Create translated product.
+			$new_product_id = apply_filters(
+				'wpml_copy_post_to_language',
+				$product_id,
+				$lang_code,
+				false
+			);
+
+			if ( ! $new_product_id ) {
+				throw new \Exception( 'Failed to create translation' );
+			}
+
+			do_action( 'multivendorx_after_translated_new_product', $new_product_id );
+
+			return rest_ensure_response(
+				array(
+					'product_id' => absint( $new_product_id ),
+					'existing'   => false,
+				)
+			);
+		} catch ( \Exception $e ) {
+			return new \WP_Error(
+				'wpml_create_failed',
+				__( 'Failed to create translated product', 'multivendorx' ),
+				array( 'status' => 400 )
+			);
+		} finally {
+			$sitepress->switch_lang(
+				$original_lang ? $original_lang : $default_language
+			);
+		}
+	}
+}

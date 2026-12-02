@@ -1,0 +1,1137 @@
+<?php
+/**
+ * MultiVendorX Store Util Class
+ *
+ * @package MultiVendorX
+ */
+
+namespace MultiVendorX\Store;
+
+use MultiVendorX\Utill;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * MultiVendorX Store Util Class.
+ *
+ * @class       StoreUtil class
+ * @version     5.0.0
+ * @author      MultiVendorX
+ */
+class StoreUtil {
+
+	/**
+	 * Add store users
+	 *
+	 * @param array $args Array of arguments.
+	 */
+	public static function add_store_users( $args ) {
+		global $wpdb;
+		$table = "{$wpdb->prefix}" . Utill::TABLES['store_users'];
+
+		$store_id = $args['store_id'] ?? 0;
+		$role_id  = $args['role_id'] ?? '';
+		$owners   = $args['users'] ?? array();
+
+		// Remove old users not in list.
+		$kept_user_ids = array_values( array_filter( array_map( 'absint', (array) $owners ) ) );
+
+		if ( empty( $kept_user_ids ) ) {
+			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					'DELETE FROM %i WHERE store_id = %d AND role_id = %s',
+					$table,
+					$store_id,
+					$role_id
+				)
+			);
+		} else {
+			$placeholders = implode( ',', array_fill( 0, count( $kept_user_ids ), '%d' ) );
+
+			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				$wpdb->prepare(
+					"DELETE FROM %i WHERE store_id = %d AND role_id = %s AND user_id NOT IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					array_merge( array( $table, $store_id, $role_id ), $kept_user_ids )
+				)
+			);
+		}
+
+		// Insert new users.
+		foreach ( $owners as $user_id ) {
+			$exists = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+                $wpdb->prepare(
+                    'SELECT ID FROM %i WHERE store_id = %d AND role_id = %s AND user_id = %d',
+                    $table,
+                    $store_id,
+                    $role_id,
+                    $user_id
+                )
+			);
+
+			if ( ! $exists ) {
+				$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+					$table,
+					array(
+						'store_id' => $store_id,
+						'user_id'  => $user_id,
+						'role_id'  => $role_id,
+                    ),
+                    array( '%d', '%d', '%s' )
+				);
+			}
+		}
+
+		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
+			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		}
+	}
+
+	/**
+	 * Get store users
+	 *
+	 * @param int $store_id Store ID.
+	 * @return array
+	 */
+	public static function get_store_users( $store_id ) {
+		global $wpdb;
+		$table = "{$wpdb->prefix}" . Utill::TABLES['store_users'];
+
+		$primary_owner_id = self::get_primary_owner( $store_id );
+		$users            = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->prepare(
+                'SELECT user_id FROM %i WHERE store_id = %d',
+                $table,
+                $store_id
+            ),
+            ARRAY_A
+		);
+		$user_ids         = wp_parse_id_list( wp_list_pluck( $users, 'user_id' ) );
+
+		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
+			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		}
+
+		return array(
+			'users'         => $user_ids,
+			'primary_owner' => $primary_owner_id,
+		);
+	}
+
+	/**
+	 * Get all stores
+	 *
+	 * @return array
+	 */
+	public static function get_stores() {
+		global $wpdb;
+
+		$table = "{$wpdb->prefix}" . Utill::TABLES['store'];
+		$store = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->prepare( 'SELECT * FROM %i', $table ),
+            ARRAY_A
+		);
+
+		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
+			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		}
+
+		return $store ? $store : array();
+	}
+
+	/**
+	 * Get store tabs
+	 *
+	 * @param int $store_id Store ID.
+	 * @return array
+	 */
+    public function get_store_tabs( $store_id ) {
+
+        $tabs = array(
+            'products' => array(
+                'title' => __( 'Products', 'multivendorx' ),
+                'url'   => $this->get_store_url( $store_id ),
+            ),
+        );
+
+        return apply_filters( 'multivendorx_store_tabs', $tabs, $store_id );
+    }
+
+    /**
+     * Get store URL
+     *
+     * @param int    $store_id Store ID.
+     * @param string $tab Optional tab.
+     * @param bool   $placeholder_string Whether to return a placeholder URL.
+     * @return string
+     */
+    public function get_store_url( $store_id = null, $tab = '', $placeholder_string = false ) {
+
+        $store_base = MultiVendorX()->setting->get_setting( 'store_url', 'store' );
+        $store_slug = '';
+
+        if ( $store_id ) {
+            $store_data = new Store( $store_id );
+            $store_slug = $store_data->exists() ? sanitize_title( $store_data->get( 'slug' ) ) : '';
+        }
+
+        if ( ! $store_id && ! $placeholder_string ) {
+            return '';
+        }
+
+        // Pretty permalink enabled.
+        if ( get_option( Utill::WORDPRESS_SETTINGS['permalink'] ) ) {
+            $path = '/' . $store_base . '/';
+
+            if ( $store_slug ) {
+                $path .= $store_slug . '/';
+            }
+
+            if ( $tab && $store_slug ) {
+                $tab   = untrailingslashit( trim( $tab, " \n\r\t\v\0/\\" ) );
+                $path .= $tab . '/';
+            }
+
+            $url = home_url( $path );
+        } else {
+            $url = home_url( '/?' . $store_base . '=' );
+
+            if ( $store_slug ) {
+                $url .= $store_slug;
+            }
+
+            if ( $tab && $store_slug ) {
+                $tab  = untrailingslashit( trim( $tab, " \n\r\t\v\0/\\" ) );
+                $url .= '&tab=' . $tab;
+            }
+        }
+
+        return apply_filters(
+            'multivendorx_get_store_url',
+            $url,
+            $store_base,
+            $store_id,
+            $tab
+        );
+    }
+
+    /**
+     * Get store capability
+     *
+     * @return array
+     */
+    public static function get_store_capability() {
+        $capabilities = array(
+            'products'      => array(
+                'label'      => 'Manage products',
+                'desc'       => 'Allow stores to create, edit, and control their product listings, including uploading media and publishing items for sale.',
+                'capability' => array(
+                    'read_products'           => 'View products',
+                    'add_products'            => 'Add products',
+                    'publish_products'        => 'Publish products',
+                    'edit_products'           => 'Edit products',
+                    'edit_published_products' => 'Edit published products',
+                    'edit_approved_products'  => 'Review edits on approved products',
+                    'upload_files'            => 'Upload files',
+                ),
+            ),
+            'orders'        => array(
+                'label'      => 'Manage orders',
+                'desc'       => 'Define how stores interact with customer orders, from viewing and updating details to adding order notes or processing cancellations.',
+                'capability' => array(
+                    'view_shop_orders'     => 'View orders',
+                    'edit_shop_orders'     => 'Edit orders',
+                    'delete_shop_orders'   => 'Delete orders',
+                    'add_shop_orders_note' => 'Add order notes',
+                ),
+            ),
+            'coupons'       => array(
+                'label'      => 'Coupon management',
+                'desc'       => 'Enable stores to create and manage discount codes, adjust coupon settings, and track active promotions.',
+                'capability' => array(
+                    'add_shop_coupons'  => 'Add coupons',
+                    'read_shop_coupons' => 'View coupons',
+                    'edit_shop_coupons' => 'Edit coupons',
+                    'publish_coupons'   => 'Publish coupons',
+                ),
+            ),
+            'analytics'     => array(
+                'label'      => 'Analytics & report',
+                'desc'       => 'Give stores access to performance insights, sales data editing, and export options for business tracking and analysis.',
+                'capability' => array(
+                    'read_shop_report'   => 'View reports',
+                    'export_shop_report' => 'Export data',
+                ),
+            ),
+            'inventory'     => array(
+                'label'      => 'Inventory management',
+                'desc'       => 'Let stores monitor stock levels, update quantities, and set alerts to prevent overselling or stockouts.',
+                'capability' => array(
+                    'read_inventory'    => 'View inventory',
+                    'edit_inventory'    => 'Track stock',
+                    'edit_stock_alerts' => 'Set stock alerts',
+                ),
+            ),
+            'commission'    => array(
+                'label'      => 'Commission & earning',
+                'desc'       => 'Provide stores with tools to review their earnings, track commission history, and request withdrawals when eligible.',
+                'capability' => array(
+                    'read_shop_earning'       => 'View earning',
+                    'edit_withdrawl_request'  => 'Request withdrawl',
+                    'view_commission_history' => 'Commission history',
+                    'view_transactions'       => 'View Transactions',
+                ),
+            ),
+            'store_support' => array(
+                'label'      => 'Store support & engagement',
+                'desc'       => 'Manage customer communication, questions, followers, and store feedback.',
+                'capability' => array(
+                    'view_support_tickets'     => 'View support tickets',
+                    'reply_support_tickets'    => 'Reply to support tickets',
+                    'view_customer_questions'  => 'View customer questions',
+                    'reply_customer_questions' => 'Reply to customer questions',
+                    'view_store_followers'     => 'View store followers',
+                    'view_store_reviews'       => 'View store reviews',
+                    'reply_store_reviews'      => 'Reply to store reviews',
+                ),
+            ),
+            'resources'     => array(
+                'label'      => 'Learning & tools',
+                'desc'       => 'Access documentation, guides, and helpful tools for store growth.',
+                'capability' => array(
+                    'view_documentation' => 'View documentation',
+                    'access_tools'       => 'Access tools',
+                ),
+            ),
+            'settings'      => array(
+                'label'      => 'Store settings',
+                'desc'       => 'Control store configuration, preferences, and operational settings.',
+                'capability' => array(
+                    'manage_store_settings' => 'Manage store settings',
+                ),
+            ),
+
+        );
+
+        /**
+         * Filter store capabilities.
+         *
+         * Allows developers to add, modify, or remove store capabilities.
+         *
+         * @param array $capabilities
+         */
+        return apply_filters( 'multivendorx_store_capabilities', $capabilities );
+    }
+
+    /**
+     * Get store registration form data.
+     *
+     * @param int $store_id Store ID.
+     *
+     * @return array
+     */
+    public static function get_store_registration_form( $store_id ) {
+        $store = Store::get_store( $store_id );
+
+        // Get core fields from store object.
+        $core_fields = array(
+            'name'        => 'Store Name',
+            'description' => 'Store Description',
+            'status'      => 'status',
+        );
+
+        $core_data             = array();
+        $all_registration_data = array();
+        foreach ( $core_fields as $field_key => $field_label ) {
+            $core_data[ $field_label ]           = $store->get( $field_key );
+            $all_registration_data[ $field_key ] = $store->get( $field_key );
+        }
+
+        $all_registration_data['id'] = $store_id;
+
+        // Get registration form data (serialized meta).
+		$store_meta     = $store->get_meta( Utill::STORE_SETTINGS_KEYS['registration_data'] );
+        $submitted_data = ! empty( $store_meta ) ? $store_meta : array();
+
+        $submitted_data = Utill::safe_unserialize( $submitted_data );
+
+        $meta_keys = array(
+            Utill::STORE_SETTINGS_KEYS['phone'],
+            Utill::STORE_SETTINGS_KEYS['paypal_email'],
+            Utill::STORE_SETTINGS_KEYS['address_1'],
+            Utill::STORE_SETTINGS_KEYS['address_2'],
+            Utill::STORE_SETTINGS_KEYS['city'],
+            Utill::STORE_SETTINGS_KEYS['state'],
+            Utill::STORE_SETTINGS_KEYS['country'],
+            Utill::STORE_SETTINGS_KEYS['postcode'],
+        );
+
+        foreach ( $meta_keys as $key ) {
+            $meta_value = $store->get_meta( $key );
+            if ( ! empty( $meta_value ) ) {
+                $submitted_data[ $key ] = $meta_value;
+            }
+        }
+
+        // Fetch form settings.
+        $form_settings = MultiVendorX()->setting->get_option(
+            'multivendorx_store_registration_form_settings',
+            array()
+        );
+
+        // Build map: field_name => field_label.
+        $name_label_map   = array();
+        $option_label_map = array();
+        if ( isset( $form_settings['store_registration_from']['formfieldlist'] ) ) {
+            foreach ( $form_settings['store_registration_from']['formfieldlist'] as $field ) {
+                if ( ! empty( $field['name'] ) && ! empty( $field['label'] ) ) {
+                    $name_label_map[ $field['name'] ] = $field['label'];
+                }
+                if ( ! empty( $field['options'] ) ) {
+                    foreach ( $field['options'] as $key => $options ) {
+                        $option_label_map[ $options['value'] ] = $options['label'];
+                    }
+                }
+            }
+        }
+
+        $primary_owner_id   = self::get_primary_owner( $store_id );
+        $primary_owner_info = get_userdata( $primary_owner_id );
+
+        // Prepare structured response.
+        $response = array(
+            'core_data'              => $core_data,
+            'registration_data'      => array(),
+            'all_registration_data'  => $all_registration_data,
+            'primary_owner_info'     => $primary_owner_info,
+            'store_application_note' => $store->get_meta( 'store_reject_note' ),
+			'store_permanent_reject' => 'permanently_rejected' === $store->get( Utill::STORE_SETTINGS_KEYS['status'] ),
+        );
+
+        $registration_meta_map = array(
+            'store-phone'  => Utill::STORE_SETTINGS_KEYS['phone'],
+            'store-paypal' => Utill::STORE_SETTINGS_KEYS['paypal_email'],
+        );
+        $reverse_map           = array_flip( $registration_meta_map );
+
+        foreach ( $submitted_data as $field_name => $field_value ) {
+            if ( isset( $reverse_map[ $field_name ] ) ) {
+                $field_name = $reverse_map[ $field_name ];
+            }
+
+            $label = $name_label_map[ $field_name ] ?? $field_name;
+            $value = is_array( $field_value )
+                ? implode(
+                    ', ',
+                    array_map(
+                        fn( $val ) => $option_label_map[ $val ] ?? $val,
+                        $field_value
+                    )
+                )
+                : ( $option_label_map[ $field_value ] ?? $field_value );
+
+            if ( strpos( $field_name, 'attachment' ) !== false ) {
+                $attachment_id   = absint( $field_value );
+                $attachment_type = get_post_mime_type( $attachment_id );
+                $value           = array(
+                    'attachment_type' => $attachment_type,
+                    'attachment'      => wp_get_attachment_url( $attachment_id ),
+                );
+            }
+
+            $response['all_registration_data'][ $field_name ] = $field_value;
+            if ( in_array( $field_name, $meta_keys, true ) ) {
+                $response['core_data'][ $label ] = $field_value;
+            } else {
+                $response['registration_data'][ $label ] = $value;
+            }
+        }
+
+        return $response;
+    }
+
+	/**
+	 * Create attachment from array of files.
+	 *
+	 * @param mixed $files_array The files array from $_FILES.
+	 * @return int|\WP_Error
+	 */
+	public static function create_attachment_from_files_array( $files_array ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+
+		$files_array = array(
+			'name'     => sanitize_file_name( (string) ( $files_array['name'] ?? '' ) ),
+			'type'     => sanitize_mime_type( (string) ( $files_array['type'] ?? '' ) ),
+			'tmp_name' => sanitize_text_field( (string) ( $files_array['tmp_name'] ?? '' ) ),
+			'error'    => absint( $files_array['error'] ?? UPLOAD_ERR_NO_FILE ),
+			'size'     => absint( $files_array['size'] ?? 0 ),
+		);
+
+		if ( UPLOAD_ERR_OK !== $files_array['error'] || ! is_uploaded_file( $files_array['tmp_name'] ) ) {
+			return 0;
+		}
+
+		// wp_handle_upload() also checks the real file type against allowed MIMEs.
+		$upload = wp_handle_upload( $files_array, array( 'test_form' => false ) );
+
+		if ( ! empty( $upload['error'] ) || empty( $upload['file'] ) ) {
+			return 0;
+		}
+
+		// Prepare the attachment.
+		$file_path = $upload['file'];
+		$file_name = basename( $file_path );
+		$file_type = wp_check_filetype( $file_name, null );
+
+		// Create attachment post.
+		$attachment = array(
+			'guid'           => $upload['url'],
+			'post_mime_type' => $file_type['type'],
+			'post_title'     => preg_replace( '/\.[^.]+$/', '', $file_name ),
+			'post_content'   => '',
+			'post_status'    => 'inherit',
+		);
+
+		// Insert attachment into the media library.
+		$attachment_id = wp_insert_attachment( $attachment, $file_path );
+
+		if ( ! is_wp_error( $attachment_id ) ) {
+			// Generate metadata for the attachment, and update the attachment.
+			$attachment_data = wp_generate_attachment_metadata( $attachment_id, $file_path );
+			wp_update_attachment_metadata( $attachment_id, $attachment_data );
+
+			return $attachment_id; // Return the attachment ID.
+		}
+
+		return 0;
+	}
+
+	/**
+	 * Get primary owner for a store.
+	 *
+	 * @param int $store_id Store ID.
+	 *
+	 * @return int User ID.
+	 */
+	public static function get_primary_owner( $store_id ) {
+		global $wpdb;
+		$table_name    = $wpdb->prefix . Utill::TABLES['store_users'];
+		$primary_owner = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->prepare(
+                'SELECT primary_owner FROM %i WHERE store_id = %d',
+                $table_name,
+                $store_id
+            )
+		);
+
+		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
+			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		}
+
+		return $primary_owner;
+	}
+
+
+	/**
+	 * Whether the current user may read/manage a specific store's data.
+	 *
+	 * True for site administrators, or for a user who is the store's primary
+	 * owner or a listed staff member. Used to scope REST access to a single
+	 * store's records rather than trusting a bare `edit_stores`/`manage_options`
+	 * capability check, since `edit_stores` is also granted to the `store_owner`
+	 * role itself.
+	 *
+	 * @param int $store_id Store ID.
+	 * @return bool
+	 */
+	public static function current_user_can_manage_store( $store_id ) {
+		if ( Utill::current_user_has_capability( array( 'manage_options' ) ) ) {
+			return true;
+		}
+
+		$store_id = (int) $store_id;
+		if ( ! $store_id ) {
+			return false;
+		}
+
+		$user_id = get_current_user_id();
+		if ( ! $user_id ) {
+			return false;
+		}
+
+		if ( (int) self::get_primary_owner( $store_id ) === $user_id ) {
+			return true;
+		}
+
+		$store_users = self::get_store_users( $store_id );
+		return in_array( $user_id, (array) $store_users['users'], true );
+	}
+
+	/**
+	 * Set primary owner for a store.
+	 *
+	 * @param int $user_id User ID.
+	 * @param int $store_id Store ID.
+	 *
+	 * @return void
+	 */
+	public static function set_primary_owner( $user_id, $store_id ) {
+		global $wpdb;
+
+		$table_name = $wpdb->prefix . Utill::TABLES['store_users'];
+
+		// Check if store_id already exists.
+		$exists = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->prepare(
+                'SELECT ID FROM %i WHERE store_id = %d',
+                $table_name,
+                $store_id
+            )
+		);
+
+		if ( $exists ) {
+			// Update.
+			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+                $table_name,
+                array( 'primary_owner' => $user_id ),
+                array( 'store_id' => $store_id ),
+                array( '%d' ),
+                array( '%d' )
+			);
+		} else {
+			// Insert.
+			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+                $table_name,
+                array(
+					'store_id'      => $store_id,
+					'user_id'       => $user_id,
+					'role_id'       => 'store_owner',
+					'primary_owner' => $user_id,
+                ),
+                array( '%d', '%d', '%s', '%d' )
+			);
+		}
+
+		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
+			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		}
+	}
+
+	/**
+	 * Get store records from the database based on given filters.
+	 *
+	 * @param array $args Filter options like 'ID', 'status', 'name', 'slug', 'description', 'who_created', 'create_time', 'limit', 'offset', 'count'.
+	 * @return array|int List of stores (array) or count (int) if 'count' is set.
+	 */
+	public static function get_store_information( $args = array() ) {
+		global $wpdb;
+
+		$table = $wpdb->prefix . Utill::TABLES['store'];
+
+		$conditions = array();
+		$values     = array();
+
+		if ( isset( $args['ID'] ) ) {
+			$ids          = array_map( 'intval', (array) $args['ID'] );
+			$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+			$conditions[] = 'ID IN (' . $placeholders . ')';
+			$values       = array_merge( $values, $ids );
+		}
+
+		if ( isset( $args['exclude_ids'] ) ) {
+			$ids          = array_map( 'intval', (array) $args['exclude_ids'] );
+			$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+			$conditions[] = 'ID NOT IN (' . $placeholders . ')';
+			$values       = array_merge( $values, $ids );
+		}
+
+		if ( isset( $args['status'] ) ) {
+			$conditions[] = 'status = %s';
+			$values[]     = (string) $args['status'];
+		}
+
+		if ( isset( $args['name'] ) ) {
+			$conditions[] = 'name LIKE %s';
+			$values[]     = '%' . $wpdb->esc_like( (string) $args['name'] ) . '%';
+		}
+
+		if ( isset( $args['slug'] ) ) {
+			$conditions[] = 'slug = %s';
+			$values[]     = (string) $args['slug'];
+		}
+
+		if ( isset( $args['searchField'] ) ) {
+			$conditions[] = 'name LIKE %s';
+			$values[]     = '%' . $wpdb->esc_like( (string) $args['searchField'] ) . '%';
+		}
+
+		if ( isset( $args['start_date'] ) && isset( $args['end_date'] ) ) {
+			$conditions[] = 'create_time BETWEEN %s AND %s';
+			$values[]     = (string) $args['start_date'];
+			$values[]     = (string) $args['end_date'];
+		}
+
+		$join      = ( 'OR' === strtoupper( trim( $args['condition'] ?? 'AND' ) ) ) ? ' OR ' : ' AND ';
+		$where_sql = $conditions ? ' WHERE ' . implode( $join, $conditions ) : '';
+
+		if ( isset( $args['count'] ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$results = $wpdb->get_var(
+				$wpdb->prepare(
+					'SELECT COUNT(*) FROM %i' . $where_sql,
+					$table,
+					...$values
+				)
+			);
+		} else {
+			$allowed_columns = array( 'ID', 'name', 'status', 'slug', 'create_time' );
+			$order_by        = ( ! empty( $args['order_by'] ) && in_array( $args['order_by'], $allowed_columns, true ) ) ? $args['order_by'] : 'ID';
+			$order_dir       = ( isset( $args['order'] ) && 'desc' === strtolower( $args['order'] ) ) ? 'DESC' : 'ASC';
+			$has_limit       = isset( $args['limit'] ) && isset( $args['offset'] );
+			$limit           = $has_limit ? intval( $args['limit'] ) : PHP_INT_MAX;
+			$offset          = $has_limit ? intval( $args['offset'] ) : 0;
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$results = $wpdb->get_results(
+				$wpdb->prepare(
+					'SELECT * FROM %i' . $where_sql . ' ORDER BY %i ' . $order_dir . ' LIMIT %d OFFSET %d',
+					$table,
+					...array_merge( $values, array( $order_by, $limit, $offset ) )
+				),
+				ARRAY_A
+			);
+		}
+
+		/** Centralized error logging (only once) */
+		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
+			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		}
+
+		return $results ?? ( isset( $args['count'] ) ? 0 : array() );
+	}
+
+    /**
+     * Get all product IDs that should be excluded based on conditions.
+     *
+     * @param int  $product_id Product ID.
+     * @param int  $store_id Store ID.
+     * @param bool $check_payouts Whether to check for payouts.
+     * @return boolean
+     */
+    public static function get_excluded_products( $product_id = '', $store_id = '', $check_payouts = false ) {
+
+        $store_id = ! empty( $store_id ) ? $store_id : get_post_meta( $product_id, Utill::POST_META_SETTINGS['store_id'], true );
+
+        if ( ! $store_id ) {
+            return apply_filters( 'multivendorx_get_excluded_products', false, $product_id );
+        }
+        $store = Store::get_store( $store_id );
+        if ( empty( $store ) ) {
+            return false;
+        }
+        $status      = $store->get( 'status' );
+        $permissions = MultiVendorX()->util->get_permissions();
+        if ( empty( $permissions ) ) {
+            return false;
+        }
+        if ( $check_payouts ) {
+            if ( $permissions['disable_payouts'] && ( in_array( $status, array( 'suspended', 'under_review' ), true ) || $permissions['hide_for_compliance'] ) ) {
+                return true;
+            }
+        } else {
+            if ( $permissions['disable_product_upload'] && ( 'under_review' === $status || $permissions['hide_for_compliance'] ) ) {
+                return true;
+            }
+
+            if ( $permissions['hide_store_products'] && ( in_array( $status, array( 'suspended', 'under_review' ), true ) || $permissions['hide_for_compliance'] ) ) {
+                return true;
+            }
+
+            if ( 'suspended' === $status && $permissions['disable_checkout'] ) {
+                return true;
+            }
+        }
+
+        return apply_filters( 'multivendorx_get_excluded_products', false, $product_id, $store_id );
+    }
+
+    /**
+     * Get store visitors statistics based on date range.
+     *
+     * @param int   $store_id Store ID.
+     * @param array $args     Arguments (start_date, end_date).
+     * @return array
+     */
+    public static function get_store_visitors( $store_id, $args = array() ) {
+        global $wpdb;
+
+        $table_name = $wpdb->prefix . Utill::TABLES['visitors_stats'];
+
+        $start_date = (string) ( $args['start_date'] ?? '' );
+        $end_date   = (string) ( $args['end_date'] ?? '' );
+        $by_dates   = ( '' !== $start_date && '' !== $end_date ) ? 1 : 0;
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $result = $wpdb->get_var(
+            $wpdb->prepare(
+                '
+                SELECT COUNT(DISTINCT user_id) as total
+                FROM %i
+                WHERE store_id = %d
+                AND ( %d = 0 OR created BETWEEN %s AND %s )
+                ',
+                $table_name,
+                $store_id,
+                $by_dates,
+                $start_date,
+                $end_date
+            )
+        );
+
+        return (int) $result;
+    }
+
+	/**
+	 * Get formatted phone number from phone meta data.
+	 *
+	 * @param mixed $phone_meta Phone meta data (could be serialized or array).
+	 * @return string Formatted phone number with country code.
+	 */
+	public static function get_phone( $phone_meta ) {
+		$unserialized = Utill::safe_unserialize( $phone_meta );
+
+		if ( is_string( $unserialized ) ) {
+			return $unserialized;
+		}
+
+		$data = (array) $unserialized;
+
+		$country = $data['country_code'] ?? '';
+		$phone   = $data['phone'] ?? $data['whatsapp_number'] ?? '';
+
+		return $country . ' ' . $phone;
+	}
+
+	/**
+	 * Get specific store information for the current store.
+	 *
+	 * Retrieves store details including name, description, contact info, social media links,
+	 * policies, and store tabs HTML for the store based on the URL slug.
+	 *
+	 * @return array|null Array of store information or null if store not found.
+	 */
+	public static function get_specific_store_info() {
+		$store_slug = get_query_var( MultiVendorX()->setting->get_setting( 'store_url', 'store' ) );
+		if ( empty( $store_slug ) ) {
+			return;
+		}
+		$store_obj = Store::get_store( $store_slug, 'slug' );
+        if ( ! $store_obj ) {
+            return;
+        }
+        $all_store_meta = $store_obj->get_all_meta();
+		$store_phone    = self::get_phone( $store_obj->get_meta( 'phone' ) );
+        $store_whatsapp = self::get_phone( $store_obj->get_meta( 'whatsapp_number' ) );
+
+		ob_start();
+		MultiVendorX()->util->get_template( 'store/store-tabs.php', array( 'store_id' => $store_obj->get_id() ) );
+		$tabs_html = ob_get_clean();
+
+		$info = array(
+			'storeName'          => $store_obj->get( 'name' ),
+			'storeDescription'   => $store_obj->get( 'description' ),
+			'storeSlug'          => $store_slug,
+			'storeId'            => $store_obj->get_id(),
+			'storeEmail'         => $all_store_meta['store_email']['primary'] ?? '',
+			'storePhone'         => $store_phone,
+			'facebook'           => $all_store_meta['facebook'] ?? '',
+			'twitter'            => $all_store_meta['twitter'] ?? '',
+			'linkedin'           => $all_store_meta['linkedin'] ?? '',
+			'youtube'            => $all_store_meta['youtube'] ?? '',
+			'instagram'          => $all_store_meta['instagram'] ?? '',
+			'pinterest'          => $all_store_meta['pinterest'] ?? '',
+			'storeLogo'          => $all_store_meta['image'] ?? '',
+			'storeBanner'        => $all_store_meta['banner'] ?? '',
+			'storePolicy'        => $all_store_meta['store_policy'] ?? '',
+			'shippingPolicy'     => $all_store_meta['shipping_policy'] ?? '',
+			'refundPolicy'       => $all_store_meta['refund_policy'] ?? '',
+			'cancellationPolicy' => $all_store_meta['cancellation_policy'] ?? '',
+			'storeAddress'       => $all_store_meta['address'] ?? '',
+			'storeTabs'          => $tabs_html,
+            'whatsapp'           => $store_whatsapp,
+            'whatsapp_message'   => $all_store_meta['whatsapp_pre_filled'] ?? '',
+            'page_id'            => $all_store_meta['page_id'] ?? '',
+		);
+		/**
+		 * Filter store info before returning.
+		 *
+		 * @param array $info
+		 * @param object $store_obj
+		 */
+		return apply_filters( 'multivendorx_store_info', $info, $store_obj );
+	}
+
+    /**
+     * Get store IDs within a given radius from a location.
+     *
+     * Uses the Haversine formula to calculate distance between
+     * the provided latitude/longitude and store coordinates
+     * stored in store meta.
+     *
+     * @param float  $lat    Latitude of the search origin.
+     * @param float  $lng    Longitude of the search origin.
+     * @param float  $radius Search radius distance.
+     * @param string $unit   Distance unit. Accepts 'kilometers' or 'miles'.
+     *
+     * @return array List of store IDs within the radius.
+     */
+    public static function get_stores_by_radius( $lat, $lng, $radius, $unit = 'kilometers' ) {
+        global $wpdb;
+
+        $store_table = $wpdb->prefix . Utill::TABLES['store'];
+        $meta_table  = $wpdb->prefix . Utill::TABLES['store_meta'];
+
+        // Determine earth radius based on unit.
+        $earth_radius = ( 'miles' === $unit ) ? 3959 : 6371;
+
+        $lat_key = Utill::STORE_SETTINGS_KEYS['location_lat'];
+        $lng_key = Utill::STORE_SETTINGS_KEYS['location_lng'];
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        return $wpdb->get_col(
+            $wpdb->prepare(
+                "
+            SELECT s.ID,
+            (
+                %f * ACOS(
+                    COS( RADIANS( %f ) ) *
+                    COS( RADIANS( lat.meta_value ) ) *
+                    COS( RADIANS( lng.meta_value ) - RADIANS( %f ) ) +
+                    SIN( RADIANS( %f ) ) *
+                    SIN( RADIANS( lat.meta_value ) )
+                )
+            ) AS distance
+            FROM %i s
+            INNER JOIN %i lat
+                ON s.ID = lat.store_id
+                AND lat.meta_key = %s
+                AND lat.meta_value != ''
+            INNER JOIN %i lng
+                ON s.ID = lng.store_id
+                AND lng.meta_key = %s
+                AND lng.meta_value != ''
+            WHERE s.status = 'active'
+            HAVING distance <= %f
+            ORDER BY distance ASC
+            ",
+                $earth_radius,
+                $lat,
+                $lng,
+                $lat,
+                $store_table,
+                $meta_table,
+                $lat_key,
+                $meta_table,
+                $lng_key,
+                $radius
+            )
+        );
+    }
+
+    /**
+     * Reassign a former store owner's media attachments to the store's new owner.
+     *
+     * @param int $old_owner Previous primary owner's user ID.
+     * @param int $new_owner New primary owner's user ID.
+     * @return void
+     */
+    public static function reassign_attachments_to_new_owner( $old_owner, $new_owner ) {
+        if ( ! $old_owner || ! $new_owner || $old_owner == $new_owner ) {
+            return;
+        }
+
+        $attachments = get_posts(
+            array(
+				'post_type'      => 'attachment',
+				'posts_per_page' => -1,
+				'author'         => $old_owner,
+				'fields'         => 'ids',
+            )
+        );
+
+        if ( empty( $attachments ) ) {
+            return;
+        }
+
+        foreach ( $attachments as $attachment_id ) {
+            wp_update_post(
+                array(
+					'ID'          => $attachment_id,
+					'post_author' => $new_owner,
+                )
+            );
+        }
+    }
+
+    /**
+     * What is waiting for the marketplace admin, by kind: stores to approve, store products and coupons
+     * pending review, and stores with a withdrawal or a deactivation request.
+     *
+     * Withdrawals and deactivations are counted with one query each on the store meta table (a store
+     * counts when the meta value is set and not empty or "0"), not by loading every store.
+     *
+     * @return array{stores: int, products: int, coupons: int, withdrawals: int, deactivations: int}
+     */
+    public static function get_approval_queue_counts() {
+        global $wpdb;
+
+        $pending_stores = (int) self::get_store_information(
+            array(
+				'count'  => true,
+				'status' => 'pending',
+            )
+        );
+
+        $product_query = wc_get_products(
+            array(
+				'status'     => 'pending',
+				'limit'      => 1,
+				'paginate'   => true,
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'     => 'multivendorx_store_id',
+						'compare' => 'EXISTS',
+					),
+				),
+            )
+        );
+
+        $coupon_query = new \WP_Query(
+            array(
+				'post_type'      => 'shop_coupon',
+				'post_status'    => 'pending',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'     => 'multivendorx_store_id',
+						'compare' => 'EXISTS',
+					),
+				),
+            )
+        );
+
+        $store_table = $wpdb->prefix . Utill::TABLES['store'];
+        $meta_table  = $wpdb->prefix . Utill::TABLES['store_meta'];
+
+        $count_stores_with_meta = static function ( $meta_key ) use ( $wpdb, $store_table, $meta_table ) {
+            return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+                $wpdb->prepare(
+                    "SELECT COUNT( DISTINCT m.store_id ) FROM %i m INNER JOIN %i s ON s.ID = m.store_id
+                    WHERE m.meta_key = %s AND m.meta_value IS NOT NULL AND m.meta_value NOT IN ( '', '0' )",
+                    $meta_table,
+                    $store_table,
+                    $meta_key
+                )
+            );
+        };
+
+        return array(
+            'stores'        => $pending_stores,
+            'products'      => ! empty( $product_query->total ) ? (int) $product_query->total : 0,
+            'coupons'       => (int) $coupon_query->found_posts,
+            'withdrawals'   => $count_stores_with_meta( Utill::STORE_SETTINGS_KEYS['request_withdrawal_amount'] ),
+            'deactivations' => $count_stores_with_meta( Utill::STORE_SETTINGS_KEYS['deactivation_reason'] ),
+        );
+    }
+
+    /**
+     * Count pending stores, products, coupons, withdrawal and deactivation requests
+     * awaiting marketplace-admin action, for the admin "approval queue" badge.
+     *
+     * @return int
+     */
+    public static function get_approval_queue_count() {
+        return apply_filters(
+            'multivendorx_approval_queue_count',
+            array_sum( self::get_approval_queue_counts() )
+        );
+    }
+
+    /**
+     * Compliance tab badge count. Always 0 unless a filter provides one.
+     *
+     * @return int
+     */
+    public static function get_compliance_tab_count() {
+        $total = 0;
+        return apply_filters(
+            'multivendorx_compliance_count',
+            $total
+        );
+    }
+
+    /**
+     * Customer tab badge count. Always 0 unless a filter provides one.
+     *
+     * @return int
+     */
+    public static function get_customer_tab_count() {
+        $total = 0;
+        return apply_filters(
+            'multivendorx_customer_tab_count',
+            $total
+        );
+    }
+
+    /**
+     * Get store IDs by meta key and/or value.
+     *
+     * @param string $meta_key   Meta key (required).
+     * @param mixed  $meta_value Meta value (optional).
+     * @param bool   $like       Whether to use LIKE for meta_value. Default false.
+     *
+     * @return int[] List of store IDs.
+     */
+    public static function get_store_by_meta( string $meta_key, $meta_value = null, bool $like = false ): array {
+        if ( empty( $meta_key ) ) {
+            return array();
+        }
+
+        global $wpdb;
+        $table = $wpdb->prefix . Utill::TABLES['store_meta'];
+
+        // Match mode: 0 = key only, 1 = exact value, 2 = LIKE value.
+        $match_mode  = 0;
+        $meta_filter = '';
+
+        if ( null !== $meta_value ) {
+            // Serialize non-scalar values (arrays/objects).
+            if ( ! is_scalar( $meta_value ) ) {
+                $meta_value = maybe_serialize( $meta_value );
+            }
+
+            $match_mode  = $like ? 2 : 1;
+            $meta_filter = $like ? '%' . $wpdb->esc_like( (string) $meta_value ) . '%' : (string) $meta_value;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $results = $wpdb->get_col(
+            $wpdb->prepare(
+                'SELECT DISTINCT store_id FROM %i
+                WHERE meta_key = %s
+                AND ( %d <> 1 OR meta_value = %s )
+                AND ( %d <> 2 OR meta_value LIKE %s )',
+                $table,
+                $meta_key,
+                $match_mode,
+                $meta_filter,
+                $match_mode,
+                $meta_filter
+            )
+        );
+
+        return $results ? array_map( 'intval', $results ) : array();
+    }
+}
