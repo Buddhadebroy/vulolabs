@@ -2,12 +2,12 @@
 
 ## Scope
 
-An orientation map of `notifima`'s real directory layout and how the pieces wire together — read this first, before the topic-specific docs elsewhere in this folder. This is the **free/base-tier** back-in-stock notification plugin (`multivendorx/plugins/notifima/`) — the commercial `notifima-pro` plugin (parent monorepo, `plugins/notifima-pro/`) extends it, but only through the JS filter hooks documented in [integration/pro-extension-points.md](integration/pro-extension-points.md); there is **no PHP-level `use Notifima\...` coupling** the way `multivendorx-pro` depends on the free `multivendorx` plugin. `notifima-pro` has no `modules/` directory either — see the parent repo's `.claude/rules/plugin-families.md`.
+An orientation map of `notifima`'s real directory layout and how the pieces wire together — read this first, before the topic-specific docs elsewhere in this folder. This is the **free/base-tier** back-in-stock notification plugin (`vulolabs/plugins/notifima/`) — the commercial `notifima-pro` plugin (parent monorepo, `plugins/notifima-pro/`) extends it, but only through the JS filter hooks documented in [integration/pro-extension-points.md](integration/pro-extension-points.md); there is **no PHP-level `use Notifima\...` coupling** the way `multivendorx-pro` depends on the free `multivendorx` plugin. `notifima-pro` has no `modules/` directory either — see the parent repo's `.claude/rules/plugin-families.md`.
 
 ## Directory layout
 
 ```
-multivendorx/plugins/notifima/
+vulolabs/plugins/notifima/
 ├── product_stock_alert.php     # Main plugin file — legacy filename (see Naming note below), loads Composer autoloader, calls Notifima() once
 ├── config.php                  # Plugin-wide constants (NOTIFIMA_PRO_SHOP_URL, NOTIFIMA_PLUGIN_VERSION, NOTIFIMA_PLUGIN_SLUG)
 ├── classes/                    # Root PHP, flat — no modules/ addon system (see plugin-families.md)

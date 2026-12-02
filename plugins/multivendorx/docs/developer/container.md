@@ -60,7 +60,7 @@ Every module's `Module.php` (see the parent repo's `.claude/rules/module-archite
 
 ## `zyra`'s module registry: the one exception
 
-The shared `zyra` package (`multivendorx/packages/js/zyra`) has a JS-side equivalent for *client-side* module-active state — not a PHP container, but conceptually parallel: a small **zustand** store (`useModules`, `zyra/src/contexts/ModuleContext.tsx`), populated by `initializeModules(pluginName, pluginSlug, apiLink)`. It's gated behind a `localStorage` flag (`force_{pluginName}_context_reload`) rather than fetching on every page load:
+The shared `zyra` package (`vulolabs/packages/js/zyra`) has a JS-side equivalent for *client-side* module-active state — not a PHP container, but conceptually parallel: a small **zustand** store (`useModules`, `zyra/src/contexts/ModuleContext.tsx`), populated by `initializeModules(pluginName, pluginSlug, apiLink)`. It's gated behind a `localStorage` flag (`force_{pluginName}_context_reload`) rather than fetching on every page load:
 
 ```ts
 export async function initializeModules(pluginName, pluginSlug, apiLink) {

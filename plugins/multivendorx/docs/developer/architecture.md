@@ -7,7 +7,7 @@ An orientation map of `multivendorx`'s real directory layout and how the pieces 
 ## Directory layout
 
 ```
-multivendorx/plugins/multivendorx/
+vulolabs/plugins/multivendorx/
 ├── dc_product_vendor.php       # Main plugin file — legacy filename (see Naming note below), loads Composer autoloader, calls MultiVendorX() once
 ├── config.php                  # Plugin-wide constants (version, text domain, WordPress.org slug)
 ├── classes/                    # Root PHP: bootstrap, admin/frontend, module loader, REST dispatcher, DB, licensing-check helpers
