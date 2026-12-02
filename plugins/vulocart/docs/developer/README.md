@@ -23,9 +23,10 @@ Code-level documentation for developers who extend or maintain the free plugin. 
 
 ## Working on the code
 
+Environment setup and dependency installation are covered once in the repository's `DEVELOPER-DOC.md`. From `plugins/vulocart`, once set up:
+
 ```bash
-pnpm install                 # once, in the repository root
-pnpm run build               # from plugins/vulocart: rebuild assets/
+pnpm run build               # rebuild assets/
 pnpm run watch               # rebuild on change
 composer dump-autoload -o    # after moving or renaming a PHP class
 composer run-script phpcs    # coding standard check

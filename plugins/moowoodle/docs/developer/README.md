@@ -25,9 +25,10 @@ Unlike `multivendorx`/`catalogx`, **moowoodle has no `modules/` directory and no
 
 ## Working on the code
 
+Environment setup and dependency installation are covered once in the repository's `DEVELOPER-DOC.md`. From this plugin's directory, once set up:
+
 ```bash
-pnpm install                 # once, in the repository root
-pnpm run build                # from this plugin's directory: rebuild assets/
+pnpm run build                # rebuild assets/
 pnpm run watch                 # rebuild on change
 composer dump-autoload -o      # after moving or renaming a PHP class
 pnpm run makepot                # regenerate languages/moowoodle.pot

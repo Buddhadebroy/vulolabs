@@ -3,7 +3,6 @@
 ## 1. Unit tests
 
 ```bash
-composer install
 pnpm run test:php        # or vendor/bin/phpunit
 ```
 

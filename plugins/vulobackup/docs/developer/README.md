@@ -30,10 +30,10 @@ Code-level documentation for developers who extend or maintain VuloBackup. End-u
 
 ## Working on the code
 
+Environment setup and dependency installation are covered once in the repository's `DEVELOPER-DOC.md`. From `plugins/vulobackup`, once set up:
+
 ```bash
-pnpm install                  # once, in the repository root
-composer install              # once, in plugins/vulobackup
-pnpm run build                # from plugins/vulobackup: rebuild assets/
+pnpm run build                # rebuild assets/
 pnpm run watch                # rebuild on change
 pnpm run test:php             # PHPUnit
 composer run-script phpcs     # coding standards

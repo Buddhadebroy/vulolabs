@@ -25,7 +25,7 @@ All table names below are shown without the WordPress table prefix (`$wpdb->pref
 | `vulocart_customer_addresses` | Customers | Customer module | A customer's address book. |
 | `vulocart_customer_notes` | Customers | Customer module | Private notes the store team keeps on a customer. |
 
-### `vulocart_products`
+## `vulocart_products`
 
 One row per product of every type. `type` tells the product types apart; `meta` and `passport` hold type-specific data as JSON.
 
@@ -46,7 +46,7 @@ One row per product of every type. `type` tells the product types apart; `meta` 
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_type` (`type`)`; `KEY `idx_status` (`status`)`; `KEY `idx_sku` (`sku`)`; `KEY `idx_slug` (`slug`)`
 
-### `vulocart_terms`
+## `vulocart_terms`
 
 Categories, brands, collections and tags in one table, told apart by `taxonomy`.
 
@@ -64,7 +64,7 @@ Categories, brands, collections and tags in one table, told apart by `taxonomy`.
 
 Keys: `PRIMARY KEY (`id`)`; `UNIQUE KEY `idx_taxonomy_slug` (`taxonomy`, `slug`)`; `KEY `idx_parent_id` (`parent_id`)`
 
-### `vulocart_attributes`
+## `vulocart_attributes`
 
 Product attributes (for example Color, Size).
 
@@ -78,7 +78,7 @@ Product attributes (for example Color, Size).
 
 Keys: `PRIMARY KEY (`id`)`; `UNIQUE KEY `idx_slug` (`slug`)`
 
-### `vulocart_attribute_values`
+## `vulocart_attribute_values`
 
 The values of an attribute (Red, Blue, ...).
 
@@ -91,7 +91,7 @@ The values of an attribute (Red, Blue, ...).
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_attribute_id` (`attribute_id`)`
 
-### `vulocart_reviews`
+## `vulocart_reviews`
 
 Customer product reviews and their moderation status. Kept when the Product Reviews module is switched off.
 
@@ -110,7 +110,7 @@ Customer product reviews and their moderation status. Kept when the Product Revi
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_product_id` (`product_id`)`; `KEY `idx_status` (`status`)`
 
-### `vulocart_checkout_sessions`
+## `vulocart_checkout_sessions`
 
 One row per started checkout, identified by the cart token. Used to find abandoned checkouts.
 
@@ -128,7 +128,7 @@ One row per started checkout, identified by the cart token. Used to find abandon
 
 Keys: `PRIMARY KEY (`id`)`; `UNIQUE KEY `idx_cart_token` (`cart_token`)`; `KEY `idx_status_updated` (`status`, `updated_at`)`
 
-### `vulocart_orders`
+## `vulocart_orders`
 
 One row per order, with its payment and fulfillment status, addresses and totals.
 
@@ -164,7 +164,7 @@ One row per order, with its payment and fulfillment status, addresses and totals
 
 Keys: `PRIMARY KEY (`id`)`; `UNIQUE KEY `idx_order_number` (`order_number`)`; `KEY `idx_status` (`status`)`; `KEY `idx_payment_status` (`payment_status`)`; `KEY `idx_fulfillment_status` (`fulfillment_status`)`; `KEY `idx_customer_email` (`customer_email`)`; `KEY `idx_customer_user_id` (`customer_user_id`)`; `KEY `idx_gateway_transaction_id` (`gateway_transaction_id`)`
 
-### `vulocart_order_items`
+## `vulocart_order_items`
 
 The line items of an order. A fixed record once the order is placed.
 
@@ -182,7 +182,7 @@ The line items of an order. A fixed record once the order is placed.
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_order_id` (`order_id`)`; `KEY `idx_product_id` (`product_id`)`
 
-### `vulocart_payment_transactions`
+## `vulocart_payment_transactions`
 
 Ledger of every payment attempt, capture, void and refund for an order.
 
@@ -203,7 +203,7 @@ Ledger of every payment attempt, capture, void and refund for an order.
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_order_id` (`order_id`)`; `KEY `idx_gateway_transaction_id` (`gateway_transaction_id`)`; `KEY `idx_cart_token` (`cart_token`)`
 
-### `vulocart_ai_usage_log`
+## `vulocart_ai_usage_log`
 
 Log of every AI request: feature, tokens and whether it succeeded.
 
@@ -221,7 +221,7 @@ Log of every AI request: feature, tokens and whether it succeeded.
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_feature` (`feature`)`
 
-### `vulocart_tax_rates`
+## `vulocart_tax_rates`
 
 Tax rates by country, state and postcode, per tax class and priority.
 
@@ -240,7 +240,7 @@ Tax rates by country, state and postcode, per tax class and priority.
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_tax_class` (`tax_class`)`; `KEY `idx_country` (`country`)`
 
-### `vulocart_carts`
+## `vulocart_carts`
 
 One row per cart, identified by an opaque token.
 
@@ -255,7 +255,7 @@ One row per cart, identified by an opaque token.
 
 Keys: `PRIMARY KEY (`id`)`; `UNIQUE KEY `idx_token` (`token`)`
 
-### `vulocart_cart_items`
+## `vulocart_cart_items`
 
 The items in a cart, with the price at the time they were added.
 
@@ -273,7 +273,7 @@ The items in a cart, with the price at the time they were added.
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_cart_id` (`cart_id`)`; `KEY `idx_product_id` (`product_id`)`
 
-### `vulocart_customers`
+## `vulocart_customers`
 
 Customer records with running order totals.
 
@@ -292,7 +292,7 @@ Customer records with running order totals.
 
 Keys: `PRIMARY KEY (`id`)`; `UNIQUE KEY `idx_email` (`email`)`; `KEY `idx_wp_user_id` (`wp_user_id`)`
 
-### `vulocart_customer_addresses`
+## `vulocart_customer_addresses`
 
 A customer's address book.
 
@@ -316,7 +316,7 @@ A customer's address book.
 
 Keys: `PRIMARY KEY (`id`)`; `KEY `idx_customer_id` (`customer_id`)`
 
-### `vulocart_customer_notes`
+## `vulocart_customer_notes`
 
 Private notes the store team keeps on a customer.
 
