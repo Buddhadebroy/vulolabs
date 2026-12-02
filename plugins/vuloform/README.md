@@ -324,7 +324,7 @@ Emails are handed to your site's mail system, or to the VuloMail plugin if activ
 
 The files under `assets/` (admin bundle, public form and embed scripts, block editor script) are compiled with webpack. Their human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform/docs/user)
 
 ## Screenshots ##
 

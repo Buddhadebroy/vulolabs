@@ -122,6 +122,12 @@ No data is sent to VuloLabs. There is no telemetry.
 
 A backup contains whatever your site contains, including personal data of your users and customers. Store backups, and choose who may download them, accordingly. Only administrators can use VuloBackup. Its activity log records what was done and when; it never records passwords, keys or database contents.
 
+== Source Code ==
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup/docs/user)
+
 == Changelog ==
 
 = 1.0.0 =

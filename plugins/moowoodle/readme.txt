@@ -7,7 +7,7 @@ Tested up to: 7.1.5
 Requires PHP: 8.0
 Stable tag: 3.5.1
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Moodle LMS integration with WordPress to sell Moodle courses through WooCommerce and automate student enrollment.
 
@@ -178,9 +178,15 @@ Don't miss out on the opportunity to enhance your e-learning ecosystem. Get star
 
 This project might have bugs and may be lacking certain features. If you'd like to contribute to this project, your help is greatly appreciated.
 
-👨‍💻 [Please fork the repository from Github](https://github.com/multivendorx/multivendorx) 👨‍💻
+👨‍💻 [Please fork the repository from Github](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle) 👨‍💻
 
-== Frequently Asked Questions == 
+== Source Code ==
+
+MooWoodle's plugin blocks under `src/blocks/` are compiled with webpack. Their human-readable source, plus `webpack.config.js`, is public at the same link above:
+
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/user)
+
+== Frequently Asked Questions ==
 
 **= Can I sell Moodle LMS courses with WooCommerce? =**  
 **Ans:** Yes, MooWoodle allows you to sell Moodle LMS courses via WooCommerce on your WordPress site — turning your platform into a powerful eLearning marketplace.

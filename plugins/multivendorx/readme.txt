@@ -7,7 +7,7 @@ Tested up to: 7.1.5
 Requires PHP: 8.0
 Stable tag: 5.1.0
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 MultiVendorX: WordPress multivendor plugin to build your dream marketplace. Top-rated multi-vendor plugin to launch your WooCommerce marketplace.
 
@@ -226,6 +226,12 @@ Ans. This plugin is tested with PHP version 8.0.7.
 Ans. You can find the documentation of our REST API on the [MultiVendorX REST API Docs](https://multivendorx.github.io/#introduction).
 = MultiVendorX is awesome! Can I contribute? =
 Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/multivendorx/MultiVendorX) :)
+
+== Source Code ==
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx/docs/user)
 
 == Screenshots ==
 1. Dashboard.

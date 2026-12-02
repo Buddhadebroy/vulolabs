@@ -1,14 +1,13 @@
 === Notifima – WooCommerce Stock Manager, Inventory Management, Waitlist ===
-
 Contributors: wcmp
 Tags: stock manager, back in stock notifier, waitlist, inventory management, out of stock notification
+Donate link: https://multivendorx.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=notifimawporg
 Requires at least: 6.4.0
 Tested up to: 7.1.5
 Requires PHP: 8.0
 Stable tag: 3.2.0
-Donate link: https://multivendorx.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=notifimawporg
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WooCommerce back in stock notifier and stock manager plugin. Manage inventory, enable waitlists, and send stock notifications automatically.
 
@@ -158,6 +157,12 @@ Manual installation method requires downloading the [Notifima] (https://wordpres
 
 **Q: Can I track stock change history for each product?**  
 *A: This feature is coming soon! You'll be able to view detailed stock logs and track stock movement trends in future versions.*
+
+== Source Code ==
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/user)
 
 == Screenshots ==
 1. Stock alert plugin settings panel

@@ -178,7 +178,13 @@ Don't miss out on the opportunity to enhance your e-learning ecosystem. Get star
 
 This project might have bugs and may be lacking certain features. If you'd like to contribute to this project, your help is greatly appreciated.
 
-👨‍💻 [Please fork the repository from Github](https://github.com/multivendorx/multivendorx) 👨‍💻
+👨‍💻 [Please fork the repository from Github](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle) 👨‍💻
+
+## Source Code ##
+
+MooWoodle's plugin blocks under `src/blocks/` are compiled with webpack. Their human-readable source, plus `webpack.config.js`, is public at the same link above:
+
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/user)
 
 ## Frequently Asked Questions ##
 
