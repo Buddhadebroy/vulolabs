@@ -5,7 +5,7 @@ Donate link: https://multivendorx.com/donate?utm_source=wporg&utm_medium=plugind
 Requires at least: 6.4.0
 Tested up to: 7.1.5
 Requires PHP: 8.0
-Stable tag: 6.2.0
+Stable tag: 6.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -234,6 +234,10 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 7. Enquiry Dashboard
 
 == Changelog ==
+
+= 6.2.1 - 2026-12-02 =
+* Updated   - Basic form fields stay built into this plugin; advanced form fields and customisation are supported via VuloForm.
+* Updated   - Email customisation is supported via VuloMail; basic emails still send via plain wp_mail() when it isn't installed.
 
 = 6.2.0 - 2026-11-30 =
 * Added     - Compatibility of WordPress 7.1.5.
