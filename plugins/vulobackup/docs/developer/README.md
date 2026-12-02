@@ -1,18 +1,14 @@
-# VuloBackup Developer Documentation
+# VuloBackup Developer Docs
 
-Code-level documentation for developers who extend or maintain VuloBackup. End-user guides are in [../user](../user/README.md).
+Code-level documentation for developers who extend or maintain VuloBackup, the free backup/restore/migration plugin for WordPress.
 
-## Start here
+Looking for how to *use* the plugin instead of extend it? See the [user guides](../user/README.md).
 
-1. [ARCHITECTURE](ARCHITECTURE.md) - bootstrap, container, jobs and slices, hooks, REST, React.
-2. [BACKUP-ENGINE](BACKUP-ENGINE.md) - how a backup is made, step by step.
-3. [RESTORE-AND-MIGRATION](RESTORE-AND-MIGRATION.md) - how a backup is put back.
-4. [BACKUP-FORMAT](BACKUP-FORMAT.md) - the manifest, the SQL dialect, the archives.
-
-## By area
+## Contents
 
 | Area | Document | Covers |
 |---|---|---|
+| Architecture | [ARCHITECTURE](ARCHITECTURE.md) | **Start here.** Bootstrap, container, jobs and slices, hooks, REST, React. |
 | Backup | [BACKUP-ENGINE](BACKUP-ENGINE.md) | Job runner, the steps, database export, file inventory, archiving, verification, schedule, retention |
 | Restore | [RESTORE-AND-MIGRATION](RESTORE-AND-MIGRATION.md) | The steps, staged files, load-then-swap database, address replacement, rollback |
 | Format | [BACKUP-FORMAT](BACKUP-FORMAT.md) | `manifest.json`, the dump dialect, zip layout, encrypted files, the download bundle |
@@ -28,27 +24,11 @@ Code-level documentation for developers who extend or maintain VuloBackup. End-u
 | Quality | [TESTING](TESTING.md) | Unit tests, integration tests, linters, release |
 | Plans | [ROADMAP](ROADMAP.md) | Deferred features and why |
 
-## Working on the code
-
-Environment setup and dependency installation are covered once in the repository's `DEVELOPER-DOC.md`. From `plugins/vulobackup`, once set up:
-
-```bash
-pnpm run build                # rebuild assets/
-pnpm run watch                # rebuild on change
-pnpm run test:php             # PHPUnit
-composer run-script phpcs     # coding standards
-composer dump-autoload -o     # after moving or renaming a PHP class
-pnpm run build:zip            # release/vulobackup-v<version>.zip
-```
-
-Checklist before a release: PHPUnit green, the integration scripts green on a throwaway site, `phpcs` clean apart from the house doc-comment style, ESLint clean, `pnpm run build`, `make-pot` with no warnings, and the zip installed on a clean site with `WP_DEBUG` on.
-
 ## Conventions
 
 - Namespace `VuloBackup\`, PSR-4 from `classes/`. Global accessor `VuloBackup()`.
+- Text domain `vulobackup`. Hooks are prefixed `vulobackup_`. REST namespace `vulobackup/v1`.
 - PHP 7.4 syntax. No union types, constructor promotion, `match` or named arguments.
-- Hooks are prefixed `vulobackup_`. Text domain `vulobackup`. Every option is named `vulobackup_*`.
-- VuloBackup contains no code for any other VuloLabs plugin and needs none of them.
 - No custom database tables. Job state lives in files beside the backups ([DATABASE](DATABASE.md)).
 - Nothing may assume one long request. Every step keeps a cursor and can stop after any unit of work ([ARCHITECTURE](ARCHITECTURE.md#3-jobs-and-slices)).
 - Nothing read from a backup is trusted ([SECURITY-AND-PRIVACY](SECURITY-AND-PRIVACY.md)).
