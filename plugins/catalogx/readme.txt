@@ -216,6 +216,13 @@ Answer: Yes, you can achieve this by using the exclusion settings to exclude pro
 
 =How can I display the enquiry button only for out-of-stock products?=
 Answer: Simply enable the 'Product Enquiry Button When Product is Out Of Stock' option to activate the enquiry button for out-of-stock products.
+
+== Source Code ==
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx
+
 == Screenshots ==
 
 1. Catalog Mode in action

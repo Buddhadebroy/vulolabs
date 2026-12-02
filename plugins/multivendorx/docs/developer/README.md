@@ -23,6 +23,10 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 
 `multivendorx-pro` only ever *extends* the mechanisms this plugin defines — its own docs describe the Pro side of a filter, not the filter's origin. Reading both is useful in either order, but if you're building something for the free `multivendorx` plugin itself (not a Pro add-on), start here, not there.
 
+## Known compliance issue: silent companion-plugin install
+
+`classes/Integrations/PluginInstaller.php` (extending the shared `VuloLabs\Integrations\PluginInstaller`, also used by `notifima`, `catalogx` and `moowoodle`) downloads, installs and activates VuloForm/VuloMail from WordPress.org on an `admin_init` hook the first time an admin visits wp-admin, with no prompt or confirmation screen - flagged by the WordPress.org Plugins Team as a guideline violation ("Changing Active Plugins": only the user should initiate an install/activate action). Fixing this is a code change, not a documentation one: either declare the dependency via WordPress 6.5+ Plugin Dependencies (`Requires Plugins` header) and let core handle it, or replace the silent `admin_init` install with an explicit admin notice/button the user clicks. Do not document this mechanism as compliant until it's changed.
+
 ## Adding a new section
 
 Each section above was written from **verified, existing code** — grep/read the actual mechanism before writing anything, and don't invent a section for a topic that doesn't have a real equivalent in this plugin yet. See the parent repo's `developer-docs` skill (`.claude/skills/developer-docs/SKILL.md`) for the generation process.

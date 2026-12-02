@@ -448,6 +448,12 @@ By default, scans provide findings and recommendations.
 
 Supported one-click fixes require approval. If you enable Pro automation, review the actions and conditions configured for each workflow.
 
+== Source Code ==
+
+VuloPilot's admin interface, scanners and dashboard widgets are built with React/TypeScript and compiled with webpack into `assets/js/index.js` and `assets/js/vendors.js`. The human-readable source for these bundles - everything under `src/`, plus `webpack.config.js` - is public:
+
+https://github.com/vulolabs/vulolabs/tree/main/plugins/vulopilot
+
 == Screenshots ==
 
 1. Website health dashboard.

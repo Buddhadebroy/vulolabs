@@ -66,3 +66,9 @@ plugins/<slug>/
 ```
 
 `vulopilot`, `vulocart`, `multivendorx` and `catalogx` ship a `modules/` directory: each module is a self-contained folder with its own `Module.php`, discovered and toggled independently from the plugin's Modules settings page. `vulomail`, `vulobackup`, `vuloform`, `notifima` and `moowoodle` have no module system - all their code lives flat under `classes/`.
+
+## WordPress.org compliance
+
+Every plugin's `README.md`/`readme.txt` now has a Source Code section disclosing where the human-readable source for its compiled `assets/js/` bundles lives, per the [plugin directory guidelines on human-readable code](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/#4-code-must-be-mostly-human-readable).
+
+**Open issue, not yet fixed:** `multivendorx`, `catalogx`, `notifima` and `moowoodle` each use a shared `Integrations\PluginInstaller` class that silently downloads, installs and activates VuloForm/VuloMail on an admin's first `admin_init` request, with no user prompt - a real guideline violation ("Changing Active Plugins"), documented as a known compliance issue in each of those plugins' `docs/developer/README.md`. This needs a code fix (WordPress 6.5+ Plugin Dependencies, or an explicit opt-in notice) before any of these four can be resubmitted to WordPress.org.

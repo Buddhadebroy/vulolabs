@@ -30,6 +30,12 @@ No. VuloCart is its own commerce engine with its own database tables and REST AP
 
 Yes. Every feature is available over the `vulocart/v1` REST API, so it can drive a separate frontend or app.
 
+== Source Code ==
+
+The admin app, storefront blocks and SDK under `assets/js/` (`index.js`, `vendors.js`, `storefront.js`, `vulocart-sdk.js`) are compiled with webpack. Their human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart
+
 == Changelog ==
 
 = 1.0.0 =

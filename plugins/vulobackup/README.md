@@ -28,6 +28,12 @@ pnpm run build:zip           # package release/vulobackup-v1.0.0.zip
 
 Integration tests run against a real WordPress site with MySQL, an S3 server and an SFTP server; see [docs/developer/TESTING.md](docs/developer/TESTING.md).
 
+## Source Code
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup
+
 ## What is deliberately not here
 
 No Pro tabs, upgrade prompts or licensing; no telemetry; no public REST route; no Google Drive (it needs a registered OAuth application, which this version does not have). See [docs/developer/ROADMAP.md](docs/developer/ROADMAP.md).

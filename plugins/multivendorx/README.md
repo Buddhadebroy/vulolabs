@@ -227,6 +227,12 @@ Ans. You can find the documentation of our REST API on the [MultiVendorX REST AP
 ### MultiVendorX is awesome! Can I contribute? ###
 Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/multivendorx/MultiVendorX) :)
 
+## Source Code ##
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx
+
 ## Screenshots ##
 1. Dashboard.
 2. AI Image.

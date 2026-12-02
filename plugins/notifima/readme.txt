@@ -158,6 +158,12 @@ Manual installation method requires downloading the [Notifima] (https://wordpres
 **Q: Can I track stock change history for each product?**  
 *A: This feature is coming soon! You'll be able to view detailed stock logs and track stock movement trends in future versions.*
 
+== Source Code ==
+
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima
+
 == Screenshots ==
 1. Stock alert plugin settings panel
 2. Prompt Messages

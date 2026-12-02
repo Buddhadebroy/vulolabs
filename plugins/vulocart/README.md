@@ -25,3 +25,9 @@ composer run-script phpcs      # coding standards
 ```
 
 See the repository's `DEVELOPER-DOC.md` for full environment setup, and [docs/developer/README.md](docs/developer/README.md) for architecture, modules, and extension points.
+
+## Source Code
+
+The admin app, storefront blocks and SDK under `assets/js/` (`index.js`, `vendors.js`, `storefront.js`, `vulocart-sdk.js`) are compiled with webpack. Their human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+
+https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart
