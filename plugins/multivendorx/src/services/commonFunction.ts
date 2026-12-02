@@ -1,16 +1,13 @@
 /* global appLocalizer */
 import { __ } from '@wordpress/i18n';
 
-// A single regex pass can leave behind a reconstructed tag (e.g. stripping `<script>` out of
-// `<scr<script>ipt>` leaves `<script>`) -- loop until a pass makes no further change.
+// A regex pass can leave behind a reconstructed tag (e.g. stripping `<script>` out of
+// `<scr<script>ipt>` leaves `<script>`) -- parse with the browser's own HTML parser instead
+// and read back only the text node content, same as `truncateText` below does.
 export const stripHtmlTags = (value: string): string => {
-	let previous = value || '';
-	let stripped = previous.replace(/<[^>]*>/g, '');
-	while (stripped !== previous) {
-		previous = stripped;
-		stripped = previous.replace(/<[^>]*>/g, '');
-	}
-	return stripped;
+	const container = document.createElement('div');
+	container.innerHTML = value || '';
+	return container.textContent || '';
 };
 
 export const truncateChars = (text: string, limit: number) => {
