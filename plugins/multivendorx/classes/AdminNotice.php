@@ -49,6 +49,40 @@ class AdminNotice {
     public function __construct() {
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_notice_styles' ) );
         add_action( 'wp_ajax_multivendorx_dismiss_admin_notice', array( $this, 'dismiss_notice_for_user' ) );
+        add_action( 'admin_notices', array( $this, 'render_form_email_customization_announcement' ), 100 );
+    }
+
+    /**
+     * Announces VuloForm/VuloMail as the dedicated form/email customization path, once per user.
+     *
+     * @return void
+     */
+    public function render_form_email_customization_announcement() {
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            return;
+        }
+
+        self::render(
+            array(
+                'type'        => 'info',
+                'icon'        => 'megaphone',
+                'dismiss_key' => 'vuloform_vulomail_5_1_0_announcement',
+                'title'       => __( '🎉 Introducing dedicated form & email customization in MultiVendorX 5.1.0!', 'multivendorx' ),
+                'message'     => __( 'From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your vendor registration forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically -- no manual migration required.', 'multivendorx' ),
+                'actions'     => array(
+                    array(
+                        'label' => __( 'Install both', 'multivendorx' ),
+                        'url'   => admin_url( 'plugin-install.php?s=vuloform&tab=search&type=term' ),
+                    ),
+                    array(
+                        'label' => __( 'Learn more', 'multivendorx' ),
+                        'url'   => 'https://wordpress.org/plugins/vulomail/',
+                        'style' => 'link',
+                        'new_tab' => true,
+                    ),
+                ),
+            )
+        );
     }
 
     /**

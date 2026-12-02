@@ -6,13 +6,7 @@ import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
 import '../Popup/locked-preview.scss';
 
-/**
- * Settings → Subscription Form Designer: when VuloForm isn't active, the back-in-stock form
- * falls back to its one built-in field (email -- the only one `Templates::back_in_stock_template()`
- * requires) rather than installing VuloForm to show a preview. One single form card: the real
- * Email field, then the install/activate prompt below it. VuloForm is only needed to add more
- * fields (e.g. a phone number for SMS alerts) or change the wording.
- */
+/** Settings → Subscription Form Designer: default email field shown when VuloForm isn't active. */
 const DefaultSubscriptionField: React.FC = () => (
 	<CardComponent
 		title={__('Subscription form', 'notifima')}

@@ -33,8 +33,7 @@ class Integration extends VuloMailIntegration {
     }
 
     /**
-     * The install-state data the Email Template Customizer settings tab needs, localized into
-     * `appLocalizer` rather than fetched over REST.
+     * The install-state data the Email Template Customizer settings tab needs.
      *
      * @return array {installed, plugin_url, can_activate}
      */

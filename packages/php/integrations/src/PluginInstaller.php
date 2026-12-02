@@ -43,9 +43,7 @@ abstract class PluginInstaller {
 	private $failure_message;
 
 	/**
-	 * Whether to silently install/activate the companion on `admin_init`. False keeps this class
-	 * usable purely as an install-state reader (`is_installed()`, `installed_plugin_file()`) for
-	 * consumers that want the admin to choose when to install rather than having it forced on.
+	 * Whether to silently install/activate the companion on `admin_init`.
 	 *
 	 * @var bool
 	 */

@@ -4,16 +4,11 @@ import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
+import { FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
+import { TextInput } from '@zyra/inputs';
 import { VuloFormEmbed } from 'zyra';
 
-/**
- * Shown instead of the VuloForm embed when VuloForm isn't active (`enquiryFormData.vuloform.installed`
- * is false) or no form id has been resolved yet -- the same plain name/email fields the `Enquiries`
- * REST route recognizes on its own (`modules/Enquiry/Rest.php`'s `create_item()` switches on
- * `name`/`email` by key), posted straight to `enquiries` rather than going through a VuloForm
- * submission. VuloForm is only needed to add more fields (phone, a message box, file uploads, ...)
- * to this form.
- */
+/** Default name/email fields shown when VuloForm isn't active, posted straight to `enquiries`. */
 const DefaultEnquiryFields = ({
     productId,
     quantity,
@@ -62,36 +57,49 @@ const DefaultEnquiryFields = ({
             method="post"
             onSubmit={handleSubmit}
         >
-            <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-                <label htmlFor="catalogx-enquiry-name">
-                    {__('Name', 'catalogx')}
-                    <span className="required">*</span>
-                </label>
-                <input
-                    type="text"
-                    id="catalogx-enquiry-name"
-                    name="name"
-                    className="input-text"
-                    value={name}
-                    required
-                    onChange={(e) => setName(e.target.value)}
-                />
-            </p>
-            <p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-                <label htmlFor="catalogx-enquiry-email">
-                    {__('Email', 'catalogx')}
-                    <span className="required">*</span>
-                </label>
-                <input
-                    type="email"
-                    id="catalogx-enquiry-email"
-                    name="email"
-                    className="input-text"
-                    value={email}
-                    required
-                    onChange={(e) => setEmail(e.target.value)}
-                />
-            </p>
+            <FormGroupWrapperComponent>
+                <FormGroupComponent
+                    row
+                    htmlFor="catalogx-enquiry-name"
+                    label={
+                        <>
+                            {__('Name', 'catalogx')}
+                            <span className="required">*</span>
+                        </>
+                    }
+                    className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide"
+                >
+                    <TextInput
+                        id="catalogx-enquiry-name"
+                        name="name"
+                        inputClass="input-text"
+                        value={name}
+                        required
+                        onChange={(val) => setName(String(val))}
+                    />
+                </FormGroupComponent>
+                <FormGroupComponent
+                    row
+                    htmlFor="catalogx-enquiry-email"
+                    label={
+                        <>
+                            {__('Email', 'catalogx')}
+                            <span className="required">*</span>
+                        </>
+                    }
+                    className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide"
+                >
+                    <TextInput
+                        type="email"
+                        id="catalogx-enquiry-email"
+                        name="email"
+                        inputClass="input-text"
+                        value={email}
+                        required
+                        onChange={(val) => setEmail(String(val))}
+                    />
+                </FormGroupComponent>
+            </FormGroupWrapperComponent>
             {error && (
                 <ul className="woocommerce-error" role="alert">
                     <li>{error}</li>

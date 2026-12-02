@@ -30,12 +30,7 @@ type StoreData = {
 	note?: StoreNote[];
 };
 
-/**
- * Shown instead of the VuloForm embed when VuloForm isn't active (`registrationForm.vuloform.installed`
- * is false) or no form id has been resolved yet -- the same plain store name/email fields the
- * `Stores` REST route accepts on its own, posted directly to `stores` rather than going through
- * a VuloForm submission. VuloForm is only needed to add more fields to this form.
- */
+/** Default store name/email fields shown when VuloForm isn't active, posted straight to `stores`. */
 const DefaultRegistrationFields = ( {
 	onSubmitted,
 }: {

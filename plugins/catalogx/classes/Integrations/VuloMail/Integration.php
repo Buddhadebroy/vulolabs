@@ -11,18 +11,7 @@ use VuloLabs\Integrations\VuloMailIntegration;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Wires VuloMail in as the enquiry email's editor, when VuloMail happens to be active. CatalogX
- * never installs/activates VuloMail itself -- `VuloMailIntegration::send()` already falls back to
- * plain `wp_mail()` with this plugin's own template defaults when it isn't, and the Email
- * Customizer's Enquiry tab prompts to install it for further customization rather than installing
- * it silently. When VuloMail is active, that tab's preview reads VuloMail's own REST API directly,
- * so `get_admin_localize_data()` only needs to resolve install state (plus this plugin's own
- * default subject/content, for the not-installed preview). Also replaces `WC_Email` as how
- * CatalogX sends its transactional emails -- those send mechanics live in the shared
- * `VuloMailIntegration`, so only CatalogX's own template defaults and source tag are supplied
- * here.
- */
+/** Wires VuloMail in as the enquiry email's editor when active, falling back to `wp_mail()` otherwise. */
 class Integration extends VuloMailIntegration {
 
     /**

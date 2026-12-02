@@ -28,6 +28,7 @@ class Communications {
 		}
 
 		add_action( 'init', array( $this, 'request_vulomail_notice' ) );
+		add_action( 'init', array( $this, 'request_form_email_customization_notice' ) );
 	}
 
 	/**
@@ -66,6 +67,53 @@ class Communications {
 						'label' => __( 'See what it adds', 'notifima' ),
 						'type'  => 'url',
 						'url'   => 'https://vulomail.com/',
+					),
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'notifima' ),
+						'type'  => 'dismiss',
+					),
+				),
+				'frequency' => array(
+					'max_impressions' => 2,
+					'cooldown_days'   => 365,
+				),
+			)
+		);
+	}
+
+	/**
+	 * Announces VuloForm/VuloMail as the dedicated form/email customization path.
+	 */
+	public function request_form_email_customization_notice() {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'      => 'notice',
+				'id'        => 'notifima_vuloform_vulomail_3_2_0_announcement',
+				'type'      => 'product_discovery',
+				'source'    => 'notifima',
+				'priority'  => 100,
+				'content'   => array(
+					'title'       => __( '🎉 Introducing dedicated form & email customization in Notifima 3.2.0!', 'notifima' ),
+					'description' => __( 'From version 3.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your subscription forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically -- no manual migration required.', 'notifima' ),
+					'layout'      => 'card',
+				),
+				'actions'   => array(
+					array(
+						'id'    => 'install',
+						'label' => __( 'Install both', 'notifima' ),
+						'type'  => 'url',
+						'url'   => admin_url( 'plugin-install.php?s=vuloform&tab=search&type=term' ),
+					),
+					array(
+						'id'    => 'learn_more',
+						'label' => __( 'Learn more', 'notifima' ),
+						'type'  => 'url',
+						'url'   => 'https://wordpress.org/plugins/vulomail/',
 					),
 					array(
 						'id'    => 'dismiss',

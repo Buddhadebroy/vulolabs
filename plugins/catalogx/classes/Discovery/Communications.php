@@ -32,6 +32,7 @@ class Communications {
 		}
 
 		add_action( 'init', array( $this, 'request_vulomail_notice' ) );
+		add_action( 'init', array( $this, 'request_form_email_customization_notice' ) );
 	}
 
 	/**
@@ -70,6 +71,53 @@ class Communications {
 						'label' => __( 'Learn more', 'catalogx' ),
 						'type'  => 'url',
 						'url'   => 'https://vulomail.com/',
+					),
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'catalogx' ),
+						'type'  => 'dismiss',
+					),
+				),
+				'frequency' => array(
+					'max_impressions' => 2,
+					'cooldown_days'   => 365,
+				),
+			)
+		);
+	}
+
+	/**
+	 * Announces VuloForm/VuloMail as the dedicated form/email customization path.
+	 */
+	public function request_form_email_customization_notice() {
+		if ( ! is_admin() ) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'      => 'notice',
+				'id'        => 'catalogx_vuloform_vulomail_6_2_0_announcement',
+				'type'      => 'product_discovery',
+				'source'    => 'catalogx',
+				'priority'  => 100,
+				'content'   => array(
+					'title'       => __( '🎉 Introducing dedicated form & email customization in CatalogX 6.2.0!', 'catalogx' ),
+					'description' => __( 'From version 6.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your enquiry forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically -- no manual migration required.', 'catalogx' ),
+					'layout'      => 'card',
+				),
+				'actions'   => array(
+					array(
+						'id'    => 'install',
+						'label' => __( 'Install both', 'catalogx' ),
+						'type'  => 'url',
+						'url'   => admin_url( 'plugin-install.php?s=vuloform&tab=search&type=term' ),
+					),
+					array(
+						'id'    => 'learn_more',
+						'label' => __( 'Learn more', 'catalogx' ),
+						'type'  => 'url',
+						'url'   => 'https://wordpress.org/plugins/vulomail/',
 					),
 					array(
 						'id'    => 'dismiss',

@@ -4,11 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
 import '../../Popup/locked-preview.scss';
 
-/**
- * Sample values so the admin preview reads like a real enquiry instead of showing raw `{tag}`
- * placeholders. Preview-only -- sending always substitutes the real submitted values (see
- * `CatalogX\VuloMail\Integration::send()`).
- */
+/** Sample values so the admin preview reads like a real enquiry instead of raw `{tag}` placeholders. */
 const demoTags = {
 	'{product_name}': __('Sample Product', 'catalogx'),
 	'{user_name}': __('Jane Doe', 'catalogx'),
@@ -26,14 +22,7 @@ const substituteDemoTags = (text: string): string =>
 		text
 	);
 
-/**
- * Settings → Email Customizer → Enquiry: a preview of the VuloMail-managed enquiry email.
- *
- * While VuloMail isn't active, this plugin's own default template (the same fallback
- * `Integration::send()` uses) is rendered directly -- dimmed, with the install/activate prompt
- * floating over it -- rather than a blank guard card, same `cx-locked*` pattern
- * `EnquiryFormPanel.tsx` uses.
- */
+/** Settings → Email Customizer → Enquiry: a preview of the VuloMail-managed enquiry email. */
 const EnquiryEmailPanel: React.FC = () => {
 	const loadErrorMessage = __('The email could not be loaded.', 'catalogx');
 	const { data, error } = useVuloMailTemplatePreview(

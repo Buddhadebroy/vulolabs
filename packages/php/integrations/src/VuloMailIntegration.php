@@ -90,9 +90,7 @@ abstract class VuloMailIntegration {
 	}
 
 	/**
-	 * VuloMail's install state, for an admin UI that gates its own customization on VuloMail being
-	 * active rather than installing it silently -- same shape/intent as `VuloFormIntegration::build_install_state()`,
-	 * just without a form id (there's nothing per-form to resolve for an email template).
+	 * VuloMail's install state, for an admin UI that gates its own customization.
 	 *
 	 * @return array {installed, plugin_url, can_activate}
 	 */

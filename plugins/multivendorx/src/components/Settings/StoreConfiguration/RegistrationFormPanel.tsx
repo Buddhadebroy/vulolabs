@@ -11,16 +11,7 @@ import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
 import '../../Popup/locked-preview.scss';
 
-/**
- * Settings → Registration: when VuloForm isn't active, the registration form falls back to its
- * two built-in fields (store name, store email -- the only ones `Stores` REST actually requires)
- * rather than installing VuloForm to show a preview. One single form card: the two real fields on
- * top, then a dimmed sample of the extra fields VuloForm would add (`Templates::fields()`'s
- * description/phone/paypal_email/address), with the install/activate prompt floating over that
- * sample part -- same `mvx-locked*` dimmed-preview-plus-floating-card pattern as
- * `Popup/LockedPreview.tsx` uses for a locked page, reused here for a locked part of one form
- * instead of a whole page.
- */
+/** Settings → Registration: default store name/email fields shown when VuloForm isn't active. */
 const DefaultRegistrationFields: React.FC = () => (
 	<>
 		<CardComponent
