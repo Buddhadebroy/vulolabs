@@ -14,9 +14,9 @@ define( 'NOTIFIMA_PLUGIN_VERSION', '3.2.0' );
 define( 'NOTIFIMA_PLUGIN_SLUG', 'notifima' );
 
 if ( ! defined( 'NOTIFIMA_VULOCLOUD_URL' ) ) {
-	define( 'NOTIFIMA_VULOCLOUD_URL', 'https://store.multivendorx.com' );
+	define( 'NOTIFIMA_VULOCLOUD_URL', 'https://store.vulolabs.com' );
 }
 
 if ( ! defined( 'NOTIFIMA_VULOCLOUD_ORGANIZATION_ID' ) ) {
-	define( 'NOTIFIMA_VULOCLOUD_ORGANIZATION_ID', '8277dfad-37b5-4ad4-a6ce-2c18f8763379' );
+	define( 'NOTIFIMA_VULOCLOUD_ORGANIZATION_ID', 'b3235308-51a9-48db-ba2b-be76b93663c8' );
 }

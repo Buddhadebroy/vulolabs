@@ -12,9 +12,9 @@ define( 'CATALOGX_PRO_SHOP_URL', 'https://catalogx.com/pricing/?utm_source=wpadm
 define( 'CATALOGX_PLUGIN_SLUG', 'catalogx' );
 
 if ( ! defined( 'CATALOGX_VULOCLOUD_URL' ) ) {
-	define( 'CATALOGX_VULOCLOUD_URL', 'https://store.multivendorx.com' );
+	define( 'CATALOGX_VULOCLOUD_URL', 'https://store.vulolabs.com' );
 }
 
 if ( ! defined( 'CATALOGX_VULOCLOUD_ORGANIZATION_ID' ) ) {
-	define( 'CATALOGX_VULOCLOUD_ORGANIZATION_ID', '8277dfad-37b5-4ad4-a6ce-2c18f8763379' );
+	define( 'CATALOGX_VULOCLOUD_ORGANIZATION_ID', 'b3235308-51a9-48db-ba2b-be76b93663c8' );
 }
