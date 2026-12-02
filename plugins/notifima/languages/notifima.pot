@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T08:55:49+00:00\n"
+"POT-Creation-Date: 2026-12-02T12:26:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: notifima\n"
@@ -114,26 +114,48 @@ msgstr ""
 msgid "Mark this variation as discontinued from the shop."
 msgstr ""
 
-#: classes/Discovery/Communications.php:53
-msgid "Improve your email deliverability with VuloMail"
+#: classes/Discovery/Communications.php:72
+msgid "Notifima could not install VuloForm/VuloMail automatically -- this server could not reach WordPress.org. Please install and activate \"VuloForm\" and \"VuloMail\" manually from Plugins → Add New."
 msgstr ""
 
-#: classes/Discovery/Communications.php:54
-msgid "Track outgoing emails, monitor email delivery, and quickly identify failed notifications with VuloMail."
+#: classes/Discovery/Communications.php:98
+msgid "Know which restock emails actually landed"
 msgstr ""
 
-#: classes/Discovery/Communications.php:60
+#: classes/Discovery/Communications.php:99
+msgid "Notifima sends the back-in-stock alert, but it doesn't keep a record of it. Install VuloMail to see the delivery status, content and history of every notification Notifima sends."
+msgstr ""
+
+#: classes/Discovery/Communications.php:105
 #: assets/js/index.js:1
-msgid "Install VuloMail"
+msgid "Install VuloMail for free"
 msgstr ""
 
-#: classes/Discovery/Communications.php:66
+#: classes/Discovery/Communications.php:111
+#: assets/js/index.js:1
+msgid "See what it adds"
+msgstr ""
+
+#: classes/Discovery/Communications.php:117
+#: classes/Discovery/Communications.php:158
+#: classes/EngagementProvider.php:127
+msgid "Dismiss"
+msgstr ""
+
+#: classes/Discovery/Communications.php:146
+msgid "Install and activate"
+msgstr ""
+
+#: classes/Discovery/Communications.php:152
 msgid "Learn more"
 msgstr ""
 
-#: classes/Discovery/Communications.php:72
-#: classes/EngagementProvider.php:127
-msgid "Dismiss"
+#: classes/Discovery/Communications.php:171
+msgid "🎉 Introducing dedicated form & email customization in Notifima 3.2.0!"
+msgstr ""
+
+#: classes/Discovery/Communications.php:172
+msgid "From version 3.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your subscription forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required."
 msgstr ""
 
 #: classes/EngagementProvider.php:114
@@ -1168,11 +1190,23 @@ msgid "This message is shown once the unsubscribe request has been completed suc
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Phone (for SMS alerts)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Message to shopper"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Marketing consent"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Catch every restock sale"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "An email gets the alert out. Install VuloForm to collect a phone number for SMS too, so the moment stock lands, shoppers who’d otherwise miss the email still come back and buy."
+msgid "An email gets the alert out. Install VuloForm for free to also collect a phone number for SMS, customize the wording, and edit this form yourself -- no code needed."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1180,11 +1214,7 @@ msgid "Activate VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Install VuloForm"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "See what it adds"
+msgid "Install VuloForm for free"
 msgstr ""
 
 #: assets/js/index.js:1

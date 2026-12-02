@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T09:49:07+00:00\n"
+"POT-Creation-Date: 2026-12-02T12:06:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: catalogx\n"
@@ -124,27 +124,45 @@ msgstr ""
 msgid "Product already added to quote cart."
 msgstr ""
 
-#: classes/Discovery/Communications.php:57
+#: classes/Discovery/Communications.php:76
+msgid "CatalogX could not install VuloForm/VuloMail automatically -- this server could not reach WordPress.org. Please install and activate \"VuloForm\" and \"VuloMail\" manually from Plugins → Add New."
+msgstr ""
+
+#: classes/Discovery/Communications.php:102
 msgid "Improve your email deliverability with VuloMail"
 msgstr ""
 
-#: classes/Discovery/Communications.php:58
+#: classes/Discovery/Communications.php:103
 msgid "Track outgoing emails, monitor email delivery, and quickly identify failed notifications with VuloMail."
 msgstr ""
 
-#: classes/Discovery/Communications.php:64
+#: classes/Discovery/Communications.php:109
 #: assets/js/index.js:1
-msgid "Install VuloMail"
+msgid "Install VuloMail for free"
 msgstr ""
 
-#: classes/Discovery/Communications.php:70
+#: classes/Discovery/Communications.php:115
+#: classes/Discovery/Communications.php:156
 #: assets/js/index.js:1
 msgid "Learn more"
 msgstr ""
 
-#: classes/Discovery/Communications.php:76
+#: classes/Discovery/Communications.php:121
+#: classes/Discovery/Communications.php:162
 #: classes/EngagementProvider.php:110
 msgid "Dismiss"
+msgstr ""
+
+#: classes/Discovery/Communications.php:150
+msgid "Install and activate"
+msgstr ""
+
+#: classes/Discovery/Communications.php:175
+msgid "🎉 Introducing dedicated form & email customization in CatalogX 6.2.0!"
+msgstr ""
+
+#: classes/Discovery/Communications.php:176
+msgid "From version 6.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your enquiry forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required."
 msgstr ""
 
 #: classes/EngagementProvider.php:97
@@ -159,28 +177,16 @@ msgstr ""
 msgid "Explore CatalogX Pro"
 msgstr ""
 
-#: classes/FrontendScripts.php:524
+#: classes/FrontendScripts.php:521
 msgid "This field is required"
 msgstr ""
 
-#: classes/FrontendScripts.php:525
+#: classes/FrontendScripts.php:522
 msgid "Invalid email format"
 msgstr ""
 
-#: classes/FrontendScripts.php:536
+#: classes/FrontendScripts.php:533
 msgid "No more product in Quote list!"
-msgstr ""
-
-#. translators: %s: companion plugin slug, e.g. vulomail.
-#: classes/Integrations/PluginInstaller.php:50
-#, php-format
-msgid "%s could not be installed."
-msgstr ""
-
-#. translators: %s: error message.
-#: classes/Integrations/VuloForm/Integration.php:34
-#, php-format
-msgid "CatalogX could not automatically install the VuloForm plugin needed for its forms: %s. Please install and activate \"VuloForm\" manually from the Plugins screen."
 msgstr ""
 
 #: classes/Integrations/VuloForm/Migration.php:79
@@ -262,6 +268,7 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:249
 #: assets/js/block/quote-cart/index.js:1
 #: assets/js/block/quote-cart/view.js:1
+#: assets/js/index.js:1
 msgid "Quantity"
 msgstr ""
 
@@ -1176,11 +1183,19 @@ msgid "Name and email are collected by default on every \"Send an enquiry\" form
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Budget"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Spec sheet upload"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Turn browsers into buyers"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "A quick name and email gets the enquiry in. Install VuloForm to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- before your sales team ever replies."
+msgid "A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1188,7 +1203,7 @@ msgid "Activate VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Install VuloForm"
+msgid "Install VuloForm for free"
 msgstr ""
 
 #: assets/js/index.js:1

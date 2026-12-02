@@ -74,6 +74,7 @@ class VuloCloudTracker {
 
         // Retry a failed registration quietly on later admin visits - only ever after consent.
         add_action( 'admin_init', array( $this, 'maybe_retry_registration' ) );
+        add_action( 'admin_notices', array( $this, 'render_registration_error_notice' ) );
 
         add_action( 'init', array( $this, 'ensure_daily_report_scheduled' ) );
         add_action( $this->cron_hook(), array( $this, 'report_current_state' ) );
@@ -269,11 +270,15 @@ class VuloCloudTracker {
         $log_context = 'vulocloud_register_' . $this->config['plugin_id'];
         $body        = $this->parse_response( $response, array( 'siteId', 'siteSecret' ), $log_context );
         if ( null === $body ) {
+            $this->save_connection( array( 'last_register_error' => $this->describe_response_failure( $response ) ) );
+
             return new \WP_Error(
                 'vulocloud_register_failed',
                 __( 'VuloCloud site registration failed.', $this->config['plugin_id'] ) // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain
             );
         }
+
+        $this->save_connection( array( 'last_register_error' => '' ) );
 
         $secret_enc = $this->encrypt_secret( (string) $body['siteSecret'] );
         if ( null === $secret_enc ) {
@@ -656,8 +661,68 @@ class VuloCloudTracker {
                 'connected_at'          => '',
                 'last_reported_at'      => '',
                 'last_register_attempt' => 0,
+                'last_register_error'   => '',
             )
         );
+    }
+
+    /**
+     * A short, human-readable reason a `register_site()` call failed -- VuloCloud's own error
+     * message when it responded with one (e.g. "Plugin may not register sites anonymously",
+     * "Site URL must not be a local/internal hostname"), or a generic fallback when the request
+     * didn't even reach it. Shown in `render_registration_error_notice()` so an admin can see why
+     * without needing `WP_DEBUG` on, which `log()` otherwise requires.
+     *
+     * @param array|\WP_Error $response Same value `post()`/`parse_response()` were given.
+     * @return string
+     */
+    private function describe_response_failure( $response ): string {
+        if ( is_wp_error( $response ) ) {
+            return $response->get_error_message();
+        }
+
+        $body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+
+        if ( is_array( $body ) && ! empty( $body['message'] ) ) {
+            return is_array( $body['message'] ) ? implode( ' ', $body['message'] ) : (string) $body['message'];
+        }
+
+        return sprintf(
+            /* translators: %d: HTTP status code. */
+            __( 'VuloCloud responded with HTTP %d.', $this->config['plugin_id'] ), // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain
+            (int) wp_remote_retrieve_response_code( $response )
+        );
+    }
+
+    /**
+     * Dismissible notice naming the actual reason registration is still failing, once consent
+     * is on but no connection has been established -- otherwise this is invisible to an admin
+     * unless they enable `WP_DEBUG` and read the PHP error log themselves.
+     */
+    public function render_registration_error_notice(): void {
+        if ( ! $this->is_tracking_enabled() || $this->is_connected() || ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
+        $reason = $this->get_connection()['last_register_error'];
+
+        if ( '' === $reason ) {
+            return;
+        }
+        ?>
+        <div class="notice notice-warning is-dismissible">
+            <p>
+                <?php
+                printf(
+                    /* translators: 1: plugin label, 2: reason the registration request was rejected/failed. */
+                    esc_html__( '%1$s could not connect to VuloCloud for usage telemetry: %2$s', $this->config['plugin_id'] ), // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain
+                    esc_html( $this->config['plugin_label'] ),
+                    esc_html( $reason )
+                );
+                ?>
+            </p>
+        </div>
+        <?php
     }
 
     /**
