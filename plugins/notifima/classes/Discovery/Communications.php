@@ -99,7 +99,7 @@ class Communications {
 				'priority'  => 100,
 				'content'   => array(
 					'title'       => __( '🎉 Introducing dedicated form & email customization in Notifima 3.2.0!', 'notifima' ),
-					'description' => __( 'From version 3.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your subscription forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically -- no manual migration required.', 'notifima' ),
+					'description' => __( 'From version 3.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your subscription forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required.', 'notifima' ),
 					'layout'      => 'card',
 				),
 				'actions'   => array(

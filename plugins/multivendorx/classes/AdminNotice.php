@@ -68,7 +68,7 @@ class AdminNotice {
                 'icon'        => 'megaphone',
                 'dismiss_key' => 'vuloform_vulomail_5_1_0_announcement',
                 'title'       => __( '🎉 Introducing dedicated form & email customization in MultiVendorX 5.1.0!', 'multivendorx' ),
-                'message'     => __( 'From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your vendor registration forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically -- no manual migration required.', 'multivendorx' ),
+                'message'     => __( 'From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your vendor registration forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required.', 'multivendorx' ),
                 'actions'     => array(
                     array(
                         'label' => __( 'Install both', 'multivendorx' ),

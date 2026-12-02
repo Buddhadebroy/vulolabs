@@ -103,7 +103,7 @@ class Communications {
 				'priority'  => 100,
 				'content'   => array(
 					'title'       => __( '🎉 Introducing dedicated form & email customization in CatalogX 6.2.0!', 'catalogx' ),
-					'description' => __( 'From version 6.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your enquiry forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically -- no manual migration required.', 'catalogx' ),
+					'description' => __( 'From version 6.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your enquiry forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required.', 'catalogx' ),
 					'layout'      => 'card',
 				),
 				'actions'   => array(
