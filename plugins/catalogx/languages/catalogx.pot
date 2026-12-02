@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T13:14:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T09:49:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: catalogx\n"
@@ -138,6 +138,7 @@ msgid "Install VuloMail"
 msgstr ""
 
 #: classes/Discovery/Communications.php:70
+#: assets/js/index.js:1
 msgid "Learn more"
 msgstr ""
 
@@ -158,15 +159,15 @@ msgstr ""
 msgid "Explore CatalogX Pro"
 msgstr ""
 
-#: classes/FrontendScripts.php:521
+#: classes/FrontendScripts.php:524
 msgid "This field is required"
 msgstr ""
 
-#: classes/FrontendScripts.php:522
+#: classes/FrontendScripts.php:525
 msgid "Invalid email format"
 msgstr ""
 
-#: classes/FrontendScripts.php:533
+#: classes/FrontendScripts.php:536
 msgid "No more product in Quote list!"
 msgstr ""
 
@@ -184,10 +185,12 @@ msgstr ""
 
 #: classes/Integrations/VuloForm/Migration.php:79
 #: classes/Integrations/VuloForm/Templates.php:36
+#: assets/js/block/enquiry-form/index.js:1
 msgid "Send enquiry"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Migration.php:80
+#: assets/js/index.js:1
 msgid "Enquiry form"
 msgstr ""
 
@@ -210,6 +213,7 @@ msgstr ""
 #: classes/Integrations/VuloForm/Templates.php:51
 #: classes/Integrations/VuloMail/Templates.php:159
 #: classes/Integrations/VuloMail/Templates.php:203
+#: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
 msgid "Name"
 msgstr ""
@@ -221,6 +225,7 @@ msgstr ""
 #: classes/Integrations/VuloMail/Templates.php:181
 #: classes/Integrations/VuloMail/Templates.php:205
 #: classes/Integrations/VuloMail/Templates.php:253
+#: assets/js/block/enquiry-form/index.js:1
 #: assets/js/index.js:1
 msgid "Email"
 msgstr ""
@@ -263,12 +268,6 @@ msgstr ""
 #: classes/Integrations/VuloForm/Templates.php:112
 #: assets/js/index.js:1
 msgid "User"
-msgstr ""
-
-#. translators: %s: error message.
-#: classes/Integrations/VuloMail/Integration.php:35
-#, php-format
-msgid "CatalogX could not automatically install the VuloMail plugin needed for email templates: %s. Please install and activate \"VuloMail\" manually from the Plugins screen."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Templates.php:71
@@ -714,6 +713,14 @@ msgid "Failed to load."
 msgstr ""
 
 #: assets/js/block/enquiry-form/index.js:1
+msgid "Your enquiry could not be sent. Please try again."
+msgstr ""
+
+#: assets/js/block/enquiry-form/index.js:1
+msgid "Please wait…"
+msgstr ""
+
+#: assets/js/block/enquiry-form/index.js:1
 msgid "Close"
 msgstr ""
 
@@ -1097,6 +1104,10 @@ msgid "The email could not be loaded."
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Email preview"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Enable VuloMail"
 msgstr ""
 
@@ -1158,6 +1169,30 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Wholesale email templates are coming soon."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Name and email are collected by default on every \"Send an enquiry\" form."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Turn browsers into buyers"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A quick name and email gets the enquiry in. Install VuloForm to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- before your sales team ever replies."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Activate VuloForm"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Install VuloForm"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "See what it adds"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -3388,14 +3423,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "This form is built with VuloForm. Activate the plugin to show it and edit it here."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Activate VuloForm"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Install VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1

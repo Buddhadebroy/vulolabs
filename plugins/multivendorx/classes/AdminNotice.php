@@ -7,6 +7,8 @@
 
 namespace MultiVendorX;
 
+use VuloLabs\Integrations\CompanionInstaller;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -44,11 +46,94 @@ class AdminNotice {
     );
 
     /**
+     * @var CompanionInstaller
+     */
+    private $companion_installer;
+
+    /**
      * Constructor. Registers the notice styles and the permanent-dismiss AJAX handler.
      */
     public function __construct() {
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_notice_styles' ) );
         add_action( 'wp_ajax_multivendorx_dismiss_admin_notice', array( $this, 'dismiss_notice_for_user' ) );
+        add_action( 'admin_notices', array( $this, 'render_form_email_customization_announcement' ), 100 );
+
+        // Only ever installs/activates VuloForm + VuloMail when the admin clicks "Install both"
+        // below -- never silently.
+        $this->companion_installer = new class() extends CompanionInstaller {
+            public function __construct() {
+                parent::__construct(
+                    'multivendorx_install_vuloform_vulomail',
+                    array(
+                        'vuloform' => '\VuloForm\VuloForm',
+                        'vulomail' => '\VuloMail\VuloMail',
+                    )
+                );
+            }
+
+            protected function log( $error ) {
+                Utill::log( $error );
+            }
+        };
+    }
+
+    /**
+     * Announces VuloForm/VuloMail as the dedicated form/email customization path. Shows by
+     * default until both are installed and active; always dismissible by the admin in the
+     * meantime.
+     *
+     * @return void
+     */
+    public function render_form_email_customization_announcement() {
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            return;
+        }
+
+        $both_installed = class_exists( '\VuloForm\VuloForm' ) && class_exists( '\VuloMail\VuloMail' );
+
+        if ( $both_installed ) {
+            return;
+        }
+
+        if ( 'error' === $this->companion_installer->result() ) {
+            self::render(
+                array(
+                    'type'        => 'warning',
+                    'icon'        => 'warning',
+                    'dismissible' => true,
+                    'title'       => __( 'Could not install VuloForm/VuloMail automatically', 'multivendorx' ),
+                    'message'     => __( 'This server could not reach WordPress.org to download them. Please install and activate "VuloForm" and "VuloMail" manually from Plugins → Add New.', 'multivendorx' ),
+                    'actions'     => array(
+                        array(
+                            'label' => __( 'Add New Plugin', 'multivendorx' ),
+                            'url'   => admin_url( 'plugin-install.php?s=vuloform&tab=search&type=term' ),
+                        ),
+                    ),
+                )
+            );
+        }
+
+        self::render(
+            array(
+                'type'        => 'info',
+                'icon'        => 'megaphone',
+                'dismiss_key' => 'vuloform_vulomail_5_1_0_announcement',
+                'title'       => __( '🎉 Introducing dedicated form & email customization in MultiVendorX 5.1.0!', 'multivendorx' ),
+                'message'     => __( 'From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your vendor registration forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required.', 'multivendorx' ),
+                'actions'     => array(
+                    array(
+                        'label' => __( 'Install and activate', 'multivendorx' ),
+                        'url'   => $this->companion_installer->install_url(),
+                    ),
+                    array(
+                        'label' => __( 'Learn more', 'multivendorx' ),
+                        'url'   => 'https://wordpress.org/plugins/vulomail/',
+                        'style' => 'link',
+                        'new_tab' => true,
+                    ),
+                ),
+            )
+        );
     }
 
     /**

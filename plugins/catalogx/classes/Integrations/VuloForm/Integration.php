@@ -7,17 +7,15 @@
 
 namespace CatalogX\Integrations\VuloForm;
 
-use CatalogX\Integrations\PluginInstaller;
 use CatalogX\Utill;
 use VuloLabs\Integrations\VuloFormIntegration;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Wires VuloForm in as the enquiry form builder. Installs VuloForm via the shared
- * `PluginInstaller`; legacy-field migration lives in the sibling `Migration` class
- * (triggered from `Installer::do_migration()`). This class only handles the install-state
- * localize data and turning a VuloForm submission into an enquiry.
+ * Wires VuloForm in as the enquiry form builder, when VuloForm happens to be active. CatalogX
+ * never installs/activates VuloForm itself -- the plain name/email fields work without it, and
+ * the admin opts in via the "Install VuloForm" prompt on the Enquiry form settings tab.
  */
 class Integration extends VuloFormIntegration {
 
@@ -25,17 +23,6 @@ class Integration extends VuloFormIntegration {
      * Integration constructor.
      */
     public function __construct() {
-        new PluginInstaller(
-            'vuloform',
-            '\VuloForm\VuloForm',
-            static function ( $error_message ) {
-                return sprintf(
-                    /* translators: %s: error message. */
-                    __( 'CatalogX could not automatically install the VuloForm plugin needed for its forms: %s. Please install and activate "VuloForm" manually from the Plugins screen.', 'catalogx' ),
-                    $error_message
-                );
-            }
-        );
         new Templates();
 
         add_action( 'vuloform_submission_created', array( $this, 'maybe_create_enquiry' ), 10, 3 );

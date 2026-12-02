@@ -1,7 +1,130 @@
 /* global appLocalizer */
 import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
+import {
+	CardComponent,
+	FormGroupComponent,
+	FormGroupWrapperComponent,
+	NoticeComponent,
+} from '@zyra/components';
+import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
+import '../../Popup/locked-preview.scss';
+
+/** Settings → Registration: default store name/email fields shown when VuloForm isn't active. */
+const DefaultRegistrationFields: React.FC = () => (
+	<>
+		<CardComponent
+			title={__('Registration form', 'multivendorx')}
+			titleIcon="form"
+			desc={__(
+				'Store name and store email are collected by default.',
+				'multivendorx'
+			)}
+		>
+			<NoticeComponent
+				type="info"
+				displayPosition="inline-notice"
+				message={__(
+					'MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page.',
+					'multivendorx'
+				)}
+			/>
+
+			<FormGroupWrapperComponent>
+				<FormGroupComponent
+					row
+					label={__('Store name', 'multivendorx')}
+				>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+				<FormGroupComponent
+					row
+					label={__('Store email', 'multivendorx')}
+				>
+					<TextInput value="" disabled onChange={() => {}} />
+				</FormGroupComponent>
+			</FormGroupWrapperComponent>
+
+			<div className="mvx-locked" style={{ minHeight: '24rem' }}>
+				<div
+					className="mvx-locked-preview"
+					style={{ maxHeight: '24rem' }}
+					aria-hidden="true"
+					{...({ inert: '' } as Record<string, unknown>)}
+				>
+					<FormGroupWrapperComponent>
+						<FormGroupComponent
+							row
+							label={__('Store description', 'multivendorx')}
+						>
+							<TextInput value="" disabled onChange={() => {}} />
+						</FormGroupComponent>
+						<FormGroupComponent
+							row
+							label={__('Phone', 'multivendorx')}
+						>
+							<TextInput value="" disabled onChange={() => {}} />
+						</FormGroupComponent>
+						<FormGroupComponent
+							row
+							label={__('PayPal email', 'multivendorx')}
+						>
+							<TextInput value="" disabled onChange={() => {}} />
+						</FormGroupComponent>
+						<FormGroupComponent
+							row
+							label={__('Address', 'multivendorx')}
+						>
+							<TextInput value="" disabled onChange={() => {}} />
+						</FormGroupComponent>
+					</FormGroupWrapperComponent>
+				</div>
+
+				<div className="mvx-locked-overlay">
+					<div className="mvx-locked-card">
+						<span className="mvx-locked-icon" aria-hidden="true">
+							<i className="adminfont-form" />
+						</span>
+						<h2>
+							{__(
+								'Set the bar for new stores',
+								'multivendorx'
+							)}
+						</h2>
+						<p>
+							{__(
+								'Store name and email are enough to get in the door. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new store is ready to sell from day one.',
+								'multivendorx'
+							)}
+						</p>
+						<div className="mvx-locked-actions">
+							<a
+								className="mvx-locked-button"
+								href={appLocalizer.vuloform.plugin_url}
+							>
+								{appLocalizer.vuloform.can_activate
+									? __(
+											'Activate VuloForm',
+											'multivendorx'
+										)
+									: __('Install VuloForm for free', 'multivendorx')}
+							</a>
+							<a
+								className="mvx-locked-link"
+								href="https://wordpress.org/plugins/vuloform/"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{__('See what it adds', 'multivendorx')}
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</CardComponent>
+	</>
+);
 
 /** Settings → Registration: a preview of the VuloForm store registration form. */
 const RegistrationFormPanel: React.FC = () => {
@@ -15,6 +138,10 @@ const RegistrationFormPanel: React.FC = () => {
 		appLocalizer.vuloform.installed,
 		loadErrorMessage
 	);
+
+	if ( ! appLocalizer.vuloform.installed ) {
+		return <DefaultRegistrationFields />;
+	}
 
 	return (
 		<FormPreview
@@ -31,7 +158,7 @@ const RegistrationFormPanel: React.FC = () => {
 				'multivendorx'
 			)}
 			activateLabel={__('Activate VuloForm', 'multivendorx')}
-			installLabel={__('Install VuloForm', 'multivendorx')}
+			installLabel={__('Install VuloForm for free', 'multivendorx')}
 			editLabel={__('Edit form', 'multivendorx')}
 			noticeText={sprintf(
 				/* translators: %s: VuloForm link. */

@@ -2134,7 +2134,7 @@ class Notifications {
 		} else {
 			$message = __( 'MultiVendorX sends SMS through VuloMail, which isn\'t installed.', 'multivendorx' );
 			$url     = admin_url( 'plugin-install.php?s=vulomail&tab=search&type=term' );
-			$cta     = __( 'Install VuloMail', 'multivendorx' );
+			$cta     = __( 'Install VuloMail for free', 'multivendorx' );
 		}
 
 		AdminNotice::render(

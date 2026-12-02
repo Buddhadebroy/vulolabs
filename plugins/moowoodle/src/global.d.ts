@@ -22,6 +22,20 @@ declare global {
 		products_link: any;
 		/** The logged-in admin's first name (or display name), for the dashboard greeting. */
 		user_first_name?: string;
+		/** VuloMail's install state for the Email Customizer settings tab. */
+		vulomail: VuloMailAdminData;
+	}
+
+	interface VuloMailAdminData {
+		installed: boolean;
+		plugin_url: string;
+		available: boolean;
+		edit_url: string;
+		/** VuloMail template name, e.g. `moowoodle/new-enrollment`. */
+		template_name: string;
+		/** This plugin's own default subject/content -- the fallback preview while VuloMail isn't active. */
+		subject: string;
+		content: string;
 	}
 
 	interface CourseMyAcc {

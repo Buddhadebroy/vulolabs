@@ -33,9 +33,12 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
     const [loading, setLoading] = useState(false);
     const [response, setResponse] = useState<ApiResponse | null>(null);
     const [showPopup, setShowPopup] = useState(false);
+    const [email, setEmail] = useState('');
 
     const isPopup = subscription.display_type === 'popup';
+    const vuloformInstalled = Boolean(subscription.vuloform_installed);
     const vuloformFormId = subscription.vuloform_form_id ?? 0;
+    const useVuloForm = vuloformInstalled && vuloformFormId > 0;
 
     /**
      * Unsubscribe
@@ -148,6 +151,49 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
             });
     };
 
+    /**
+     * Default subscribe form used until VuloForm is installed/active -- just an email field,
+     * going straight through Notifima's own subscribe endpoint rather than VuloForm's.
+     */
+    const subscribeWithEmail = (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (!email) {
+            return;
+        }
+
+        setLoading(true);
+
+        axios({
+            method: 'POST',
+            url: getApiLink(subscription, `subscribers/${productId}`),
+            headers: {
+                'X-WP-Nonce': subscription.nonce,
+            },
+            data: {
+                action: 'subscribe',
+                customer_email: email,
+                product_id: productId,
+                variation_id: variationId,
+            },
+        })
+            .then(({ data }: { data: ApiResponse }) => {
+                setResponse(data);
+            })
+            .catch(() => {
+                setResponse({
+                    status: false,
+                    message: __(
+                        'Something went wrong. Please try again.',
+                        'notifima'
+                    ),
+                });
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    };
+
     const showForm =
         !response || (!response.status && !response.already_subscribed);
 
@@ -173,7 +219,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                 </div>
             )}
 
-            {showForm && vuloformFormId > 0 && (
+            {showForm && useVuloForm && (
                 <VuloFormEmbed
                     formId={vuloformFormId}
                     apiUrl={subscription.apiUrl}
@@ -184,6 +230,36 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                     onBeforeSubmit={onVuloFormBeforeSubmit}
                     className="notifima-vuloform-embed"
                 />
+            )}
+
+            {showForm && !useVuloForm && (
+                <form
+                    className="notifima-default-subscribe-form"
+                    onSubmit={subscribeWithEmail}
+                >
+                    <p className="notifima-default-subscribe-row form-row form-row-wide">
+                        <input
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder={__(
+                                'Enter your email',
+                                'notifima'
+                            )}
+                            className="input-text notifima-default-subscribe-email"
+                        />
+                    </p>
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="notifima-subscribe-submit woocommerce-button button wp-element-button wp-block-button__link"
+                    >
+                        {loading
+                            ? __('Please wait...', 'notifima')
+                            : __('Notify Me', 'notifima')}
+                    </button>
+                </form>
             )}
 
             {response?.already_subscribed && (

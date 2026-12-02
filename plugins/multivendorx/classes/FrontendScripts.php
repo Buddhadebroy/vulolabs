@@ -481,6 +481,7 @@ class FrontendScripts {
                             'multivendor_plugin'     => Utill::get_active_multivendor(),
                             'active_modules'         => MultiVendorX()->modules->get_active_modules(),
                             'vuloform'               => Integrations\VuloForm\Integration::get_admin_localize_data(),
+                            'vulomail'               => Integrations\VuloMail\Integration::get_admin_localize_data(),
                         )
                     ),
                 ),
@@ -546,7 +547,8 @@ class FrontendScripts {
                     'object_name' => 'registrationForm',
                     'use_rest'    => true,
                     'data'        => array(
-                        'vuloform_form_id'    => (int) MultiVendorX()->setting->get_setting( 'vuloform_store_registration_form_id', 0 ),
+                        'vuloform'            => Integrations\VuloForm\Integration::get_admin_localize_data(),
+                        'content_before_form' => apply_filters( 'multivendorx_add_content_before_form', '' ),
                         'content_after_form'  => apply_filters( 'multivendorx_add_content_after_form', '' ),
                         'dashboard_redirect_url' => esc_url(
                             get_permalink( (int) MultiVendorX()->setting->get_setting( 'store_dashboard_page' ) )
@@ -557,7 +559,8 @@ class FrontendScripts {
                     'object_name' => 'registrationForm',
                     'use_rest'    => true,
                     'data'        => array(
-                        'vuloform_form_id'    => (int) MultiVendorX()->setting->get_setting( 'vuloform_store_registration_form_id', 0 ),
+                        'vuloform'            => Integrations\VuloForm\Integration::get_admin_localize_data(),
+                        'content_before_form' => apply_filters( 'multivendorx_add_content_before_form', '' ),
                         'content_after_form'  => apply_filters( 'multivendorx_add_content_after_form', '' ),
                         'is_user_logged_in'   => is_user_logged_in(),
                         'dashboard_redirect_url' => esc_url(

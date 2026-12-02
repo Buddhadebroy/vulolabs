@@ -101,7 +101,7 @@ const EmailLogs = () => {
                     <div className="nf-el-hero-actions">
                         <a className="nf-el-btn is-large" href={ vulomail.install_url }>
                             <i className="dashicons dashicons-download" aria-hidden="true" />
-                            { __( 'Install VuloMail', 'notifima' ) }
+                            { __( 'Install VuloMail for free', 'notifima' ) }
                         </a>
                         <span className="nf-el-note">
                             <i className="dashicons dashicons-shield" aria-hidden="true" />
@@ -140,7 +140,7 @@ const EmailLogs = () => {
                 </div>
                 <a className="nf-el-btn is-light" href={ vulomail.install_url }>
                     <i className="dashicons dashicons-download" aria-hidden="true" />
-                    { __( 'Install VuloMail', 'notifima' ) }
+                    { __( 'Install VuloMail for free', 'notifima' ) }
                 </a>
             </section>
         </>

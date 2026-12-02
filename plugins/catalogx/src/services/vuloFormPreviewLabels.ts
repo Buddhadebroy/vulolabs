@@ -12,7 +12,7 @@ export function vuloFormPreviewLabels() {
 			'catalogx'
 		),
 		activateLabel: __('Activate VuloForm', 'catalogx'),
-		installLabel: __('Install VuloForm', 'catalogx'),
+		installLabel: __('Install VuloForm for free', 'catalogx'),
 		editLabel: __('Edit form', 'catalogx'),
 		noticeText: sprintf(
 			/* translators: %s: VuloForm link. */

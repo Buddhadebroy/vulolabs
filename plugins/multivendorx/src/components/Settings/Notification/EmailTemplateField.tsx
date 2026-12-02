@@ -1,3 +1,4 @@
+/* global appLocalizer */
 /**
  * The `builderform-email` settings field (Settings → Notification → Email Template Customizer).
  *
@@ -5,22 +6,32 @@
  * (`EmailBuilder` and the legacy-block adapters). This registers the same field, with the same
  * saved shape `{ emailTemplates, activeEmailTemplateId }`, so existing saved templates load as-is.
  *
- * Same component as CatalogX's EmailTemplateField.tsx; keep the two identical until zyra
- * registers this field again.
+ * The builder itself now opens in a popup rather than sitting inline on the settings tab, and only
+ * while VuloMail is installed/active -- otherwise the tab shows the real template rendered to HTML
+ * (via `renderBlocksToHTML`, in a sandboxed iframe), dimmed, with an install/activate prompt
+ * floating over it, same `mvx-locked*` pattern `RegistrationFormPanel.tsx` uses.
+ *
+ * This diverges from CatalogX's identical copy of this file (which has no such VuloMail gate) --
+ * a MultiVendorX-specific change, not one to port back there.
  */
 import { useRef, useState } from 'react';
+import { __ } from '@wordpress/i18n';
 import { FIELD_REGISTRY } from '@zyra/core';
 import type { FieldComponent } from '@zyra/core';
+import { PopupComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 import {
 	EmailBuilder,
 	emailBlocksToLegacyEmailBlocks,
 	legacyEmailBlocksToEmailBlocks,
+	renderBlocksToHTML,
 } from '@zyra/builderform';
 import type {
 	EmailBlock,
 	EmailTemplate,
 	LegacyEmailBlock,
 } from '@zyra/builderform';
+import '../../Popup/locked-preview.scss';
 
 interface SavedEmailTemplate {
 	id: string;
@@ -122,9 +133,21 @@ const EmailTemplateField = ({
 		emailTemplates.find((template) => template.id === activeTemplateId) ||
 		emailTemplates[0];
 
+	const [open, setOpen] = useState(false);
+	const [previewHeight, setPreviewHeight] = useState(240);
+	const previewFrame = useRef<HTMLIFrameElement>(null);
+
 	if (!activeTemplate) {
 		return null;
 	}
+
+	const fitPreviewHeight = () => {
+		const doc = previewFrame.current?.contentDocument;
+
+		if (doc?.body) {
+			setPreviewHeight(doc.documentElement.scrollHeight + 8);
+		}
+	};
 
 	// Without tags of its own, EmailBuilder offers its built-in ones.
 	const mergeTags = field?.availablePlaceholder?.length
@@ -175,16 +198,127 @@ const EmailTemplateField = ({
 		});
 	};
 
-	return (
-		<EmailBuilder
-			key={activeTemplateId}
-			value={toBuilderBlocks(activeTemplate.blocks)}
-			onChange={saveActiveTemplateBlocks}
-			templates={builderTemplates}
-			activeTemplateId={activeTemplateId}
-			onTemplateSelect={selectTemplate}
-			mergeTags={mergeTags}
+	const installed = appLocalizer.vulomail?.installed;
+
+	// The real template, rendered to static HTML -- the same preview either way; only the wrapper
+	// (dimmed + locked, or plain) and what sits below/over it differ.
+	const previewHtml = renderBlocksToHTML(activeTemplate.blocks);
+	const previewDocument = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;font-family:${
+		window.getComputedStyle(window.document.body).fontFamily ||
+		'sans-serif'
+	}}body{padding:1rem}</style></head><body>${previewHtml}</body></html>`;
+
+	const previewFrameEl = (
+		<iframe
+			ref={previewFrame}
+			title={__('Email template preview', 'multivendorx')}
+			sandbox="allow-same-origin"
+			srcDoc={previewDocument}
+			onLoad={fitPreviewHeight}
+			style={{
+				width: '100%',
+				height: previewHeight,
+				border: 0,
+				display: 'block',
+				pointerEvents: 'none',
+				margin: '0 auto',
+			}}
 		/>
+	);
+
+	if (!installed) {
+		// No button/popup to click through -- the real template preview and the install prompt are
+		// both shown directly on the tab, same `mvx-locked*` dimmed-preview-plus-floating-card
+		// pattern `RegistrationFormPanel.tsx` uses.
+		return (
+			<div className="mvx-locked" style={{ minHeight: '20rem' }}>
+				<div
+					className="mvx-locked-preview"
+					style={{ maxHeight: '20rem' }}
+					aria-hidden="true"
+					{...({ inert: '' } as Record<string, unknown>)}
+				>
+					{previewFrameEl}
+				</div>
+
+				<div className="mvx-locked-overlay">
+					<div className="mvx-locked-card">
+						<span className="mvx-locked-icon" aria-hidden="true">
+							<i className="adminfont-form" />
+						</span>
+						<h2>
+							{__(
+								'Make this email sound like your marketplace',
+								'multivendorx'
+							)}
+						</h2>
+						<p>
+							{__(
+								'This is the stock wording every new vendor and buyer sees. Install VuloMail to drag in your logo, brand colors and own copy, block by block, instead of a generic notification.',
+								'multivendorx'
+							)}
+						</p>
+						<div className="mvx-locked-actions">
+							<a
+								className="mvx-locked-button"
+								href={appLocalizer.vulomail?.plugin_url}
+							>
+								{appLocalizer.vulomail?.can_activate
+									? __('Activate VuloMail', 'multivendorx')
+									: __('Install VuloMail for free', 'multivendorx')}
+							</a>
+							<a
+								className="mvx-locked-link"
+								href="https://wordpress.org/plugins/vulomail/"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{__('See what it adds', 'multivendorx')}
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
+
+	return (
+		<>
+			<div className="mvx-email-preview-frame">{previewFrameEl}</div>
+
+			<ButtonInput
+				buttons={{
+					text: __('Customize email template', 'multivendorx'),
+					icon: 'edit',
+					color: 'purple-bg',
+					onClick: () => setOpen(true),
+				}}
+			/>
+
+			{open && (
+				<PopupComponent
+					open={open}
+					onClose={() => setOpen(false)}
+					width="90%"
+					height="90%"
+					className="popup-drawer"
+					header={{
+						icon: 'email',
+						title: __('Customize email template', 'multivendorx'),
+					}}
+				>
+					<EmailBuilder
+						key={activeTemplateId}
+						value={toBuilderBlocks(activeTemplate.blocks)}
+						onChange={saveActiveTemplateBlocks}
+						templates={builderTemplates}
+						activeTemplateId={activeTemplateId}
+						onTemplateSelect={selectTemplate}
+						mergeTags={mergeTags}
+					/>
+				</PopupComponent>
+			)}
+		</>
 	);
 };
 

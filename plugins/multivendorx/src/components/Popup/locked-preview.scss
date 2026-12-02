@@ -6,6 +6,14 @@
 	min-height: 34rem;
 }
 
+// EmailTemplateField.tsx's plain (not dimmed/locked) preview, shown once VuloMail is active.
+.mvx-email-preview-frame {
+	margin-bottom: 1rem;
+	border: 1px solid #e4e6ef;
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+
 .mvx-locked-preview {
 	max-height: 38rem;
 	overflow: hidden;

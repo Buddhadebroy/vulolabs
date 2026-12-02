@@ -505,7 +505,7 @@ class FrontendScripts {
                     'data'        => array_merge(
                         $base_rest,
                         array(
-                            'vuloform_form_id'    => (int) CatalogX()->setting->get_setting( 'vuloform_enquiry_form_id', 0 ),
+                            'vuloform'            => \CatalogX\Integrations\VuloForm\Integration::get_admin_localize_data(),
                             'redirect_url'        => ( 'dedicated_page' === CatalogX()->setting->get_setting( 'is_page_redirect' ) && CatalogX()->setting->get_setting( 'redirect_page_id' ) )
                                 ? get_permalink( CatalogX()->setting->get_setting( 'redirect_page_id' ) )
                                 : '',

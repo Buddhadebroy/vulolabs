@@ -69,22 +69,23 @@ declare global {
         edit_url: string;
         /** VuloMail template name, e.g. `catalogx/enquiry`. */
         template_name: string;
+        subject: string;
+        content: string;
     }
 
     interface EnquiryFormData {
         apiUrl: string;
         restUrl: string;
         nonce: string;
-        /** The configured VuloForm form id, 0 when none is set. */
-        vuloform_form_id: number;
+        vuloform: VuloFormAdminData;
         /** Where to send the shopper after a successful enquiry; '' to stay on the page. */
         redirect_url: string;
         khali_dabba: boolean;
         product_data: Array;
-        default_placeholder: Array;
+        default_placeholder: { name: string; email: string };
         content_before_form: any;
         content_after_form: any;
-        error_strings: Array;
+        error_strings: { required: string; invalid: string };
     }
 
     interface QuoteCart {

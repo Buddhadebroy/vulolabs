@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T13:26:53+00:00\n"
+"POT-Creation-Date: 2026-12-02T09:46:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: multivendorx\n"
@@ -321,20 +321,8 @@ msgstr ""
 msgid "Go to store dashboard"
 msgstr ""
 
-#: classes/FrontendScripts.php:491
+#: classes/FrontendScripts.php:492
 msgid "Select an item..."
-msgstr ""
-
-#. translators: %s: companion plugin slug, e.g. vulomail.
-#: classes/Integrations/PluginInstaller.php:50
-#, php-format
-msgid "%s could not be installed."
-msgstr ""
-
-#. translators: %s: error message.
-#: classes/Integrations/VuloForm/Integration.php:40
-#, php-format
-msgid "MultiVendorX could not automatically install the VuloForm plugin needed for its forms: %s. Please install and activate \"VuloForm\" manually from the Plugins screen."
 msgstr ""
 
 #: classes/Integrations/VuloForm/LoginField.php:120
@@ -391,6 +379,8 @@ msgid "Store name, description, contact details and address for a new vendor app
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:82
+#: assets/js/block/registration-form/index.js:1
+#: assets/js/block/registration-form/view.js:1
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Store name"
@@ -418,6 +408,7 @@ msgid "Phone"
 msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:110
+#: assets/js/index.js:1
 msgid "PayPal email"
 msgstr ""
 
@@ -434,12 +425,6 @@ msgstr ""
 
 #: classes/Integrations/VuloForm/Templates.php:139
 msgid "This fields are non editable."
-msgstr ""
-
-#. translators: %s: error message.
-#: classes/Integrations/VuloMail/Integration.php:36
-#, php-format
-msgid "MultiVendorX could not automatically install the VuloMail plugin needed for email and SMS notifications: %s. Please install and activate \"VuloMail\" manually from the Plugins screen."
 msgstr ""
 
 #: classes/Integrations/VuloMail/Migration.php:182
@@ -860,6 +845,7 @@ msgid "MultiVendorX sends SMS through VuloMail, which isn't installed."
 msgstr ""
 
 #: classes/Notifications/Notifications.php:2137
+#: assets/js/index.js:1
 msgid "Install VuloMail"
 msgstr ""
 
@@ -3239,6 +3225,22 @@ msgstr ""
 #: assets/js/block/product-category/index.js:1
 #: assets/js/block/product-category/view.js:1
 msgid "Product Categories"
+msgstr ""
+
+#: assets/js/block/registration-form/index.js:1
+#: assets/js/block/registration-form/view.js:1
+msgid "Your store could not be registered. Please try again."
+msgstr ""
+
+#: assets/js/block/registration-form/index.js:1
+#: assets/js/block/registration-form/view.js:1
+#: assets/js/index.js:1
+msgid "Store email"
+msgstr ""
+
+#: assets/js/block/registration-form/index.js:1
+#: assets/js/block/registration-form/view.js:1
+msgid "Register store"
 msgstr ""
 
 #: assets/js/block/registration-form/index.js:1
@@ -7342,6 +7344,30 @@ msgid "Edit and manage individual email templates used across the marketplace."
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Email template preview"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Customize email template"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Make this email sound like your marketplace"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This is the stock wording every new vendor and buyer sees. Install VuloMail to drag in your logo, brand colors and own copy, block by block, instead of a generic notification."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Activate VuloMail"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "See what it adds"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Event Rules"
 msgstr ""
 
@@ -9379,6 +9405,34 @@ msgid "Only store owners can apply for store registration. Applicants must log i
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Registration form"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store name and store email are collected by default."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Onboard vendors on your own terms"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store name and email get a seller started. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new vendor arrives ready to sell."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Activate VuloForm"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Install VuloForm"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "The form could not be loaded."
 msgstr ""
 
@@ -9388,14 +9442,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "This form is built with VuloForm. Activate the plugin to show it and edit it here."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Activate VuloForm"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Install VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
