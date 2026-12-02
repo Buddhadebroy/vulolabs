@@ -7,17 +7,19 @@
 
 namespace MultiVendorX\Integrations\VuloForm;
 
-use MultiVendorX\Integrations\PluginInstaller;
 use MultiVendorX\Utill;
 use VuloLabs\Integrations\VuloFormIntegration;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Wires VuloForm in as the store registration form builder. Installs VuloForm via the shared
- * `PluginInstaller`; legacy/applicant-field migration lives in the sibling `Migration` class
- * (triggered from `Install.php`'s `do_migration()`). This class only handles the install-state
- * localize data and turning a VuloForm submission into a store.
+ * Wires VuloForm in as the store registration form builder, when VuloForm happens to be active.
+ * MultiVendorX never installs/activates VuloForm itself -- the plain "store name"/"store email"
+ * registration fields work with no dependency on it; VuloForm is only needed to customize the
+ * registration form further, and the Registration settings tab prompts to install it for that
+ * rather than installing it silently. Legacy/applicant-field migration lives in the sibling
+ * `Migration` class (triggered from `Install.php`'s `do_migration()`). This class only handles
+ * the install-state localize data and turning a VuloForm submission into a store.
  *
  * No preview REST route here: the Registration settings tab (`zyra`'s `FormPreview`) fetches the
  * form's embed HTML straight from VuloForm's own public, cross-origin `/public/forms/{id}/embed`
@@ -31,17 +33,6 @@ class Integration extends VuloFormIntegration {
      * Integration constructor.
      */
     public function __construct() {
-        new PluginInstaller(
-            'vuloform',
-            '\VuloForm\VuloForm',
-            static function ( $error_message ) {
-                return sprintf(
-                    /* translators: %s: error message. */
-                    __( 'MultiVendorX could not automatically install the VuloForm plugin needed for its forms: %s. Please install and activate "VuloForm" manually from the Plugins screen.', 'multivendorx' ),
-                    $error_message
-                );
-            }
-        );
         new Templates();
         new LoginField();
 

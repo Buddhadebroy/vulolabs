@@ -30,13 +30,118 @@ type StoreData = {
 };
 
 /**
+ * Shown instead of the VuloForm embed when VuloForm isn't active (`registrationForm.vuloform.installed`
+ * is false) or no form id has been resolved yet -- the same plain store name/email fields the
+ * `Stores` REST route accepts on its own, posted directly to `stores` rather than going through
+ * a VuloForm submission. VuloForm is only needed to add more fields to this form.
+ */
+const DefaultRegistrationFields = ( {
+	onSubmitted,
+}: {
+	onSubmitted: () => void;
+} ) => {
+	const [ name, setName ] = useState( '' );
+	const [ email, setEmail ] = useState( '' );
+	const [ submitting, setSubmitting ] = useState( false );
+	const [ error, setError ] = useState( '' );
+
+	const handleSubmit = ( e: React.FormEvent ) => {
+		e.preventDefault();
+		setSubmitting( true );
+		setError( '' );
+
+		axios( {
+			method: 'POST',
+			url: getApiLink( registrationForm, 'stores' ),
+			headers: {
+				'X-WP-Nonce': registrationForm.nonce,
+				registrations: 'registrations',
+			},
+			data: { formData: { name, email } },
+		} )
+			.then( () => onSubmitted() )
+			.catch( () =>
+				setError(
+					__(
+						'Your store could not be registered. Please try again.',
+						'multivendorx'
+					)
+				)
+			)
+			.finally( () => setSubmitting( false ) );
+	};
+
+	return (
+		<form
+			className="woocommerce-form woocommerce-form-register register multivendorxdefault-registration-form"
+			method="post"
+			onSubmit={ handleSubmit }
+		>
+			{ registrationForm.content_before_form && (
+				<div
+					className="multivendorxbefore-form-content"
+					dangerouslySetInnerHTML={ {
+						__html: registrationForm.content_before_form,
+					} }
+				/>
+			) }
+			<p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+				<label htmlFor="multivendorx-store-name">
+					{ __( 'Store name', 'multivendorx' ) }
+					<span className="required">*</span>
+				</label>
+				<input
+					type="text"
+					id="multivendorx-store-name"
+					name="name"
+					className="input-text"
+					value={ name }
+					required
+					onChange={ ( e ) => setName( e.target.value ) }
+				/>
+			</p>
+			<p className="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
+				<label htmlFor="multivendorx-store-email">
+					{ __( 'Store email', 'multivendorx' ) }
+					<span className="required">*</span>
+				</label>
+				<input
+					type="email"
+					id="multivendorx-store-email"
+					name="email"
+					className="input-text"
+					value={ email }
+					required
+					onChange={ ( e ) => setEmail( e.target.value ) }
+				/>
+			</p>
+			{ error && (
+				<ul className="woocommerce-error" role="alert">
+					<li>{ error }</li>
+				</ul>
+			) }
+			<p className="form-row">
+				<button
+					type="submit"
+					className="woocommerce-Button woocommerce-button button woocommerce-form-register__submit"
+					disabled={ submitting }
+				>
+					{ __( 'Register store', 'multivendorx' ) }
+				</button>
+			</p>
+		</form>
+	);
+};
+
+/**
  * The form itself is now built and rendered in VuloForm -- actually registering/updating the
  * store happens server-side (`MultiVendorX\Integrations\VuloForm\Integration::maybe_register_store()`,
  * hooked on `vuloform_submission_created`) once VuloForm accepts the submission, reusing the
  * existing `multivendorx/v1/stores` REST route as-is. This component renders the account/login
  * status and store picker (for a vendor who already has one, re-editing it) as a single page,
  * directly above the embed, instead of as a separate wizard step, and prefills the embed with
- * that vendor's existing data.
+ * that vendor's existing data. When VuloForm isn't active, `DefaultRegistrationFields` above
+ * posts straight to the same REST route instead.
  */
 const RegistrationForm = () => {
 	const [stores, setStores] = useState<StoreOption[]>([]);
@@ -126,22 +231,28 @@ const RegistrationForm = () => {
 			}
 		: undefined;
 
-	const form = registrationForm.vuloform_form_id > 0 && (
-		<div>
-			<VuloFormEmbed
-				formId={registrationForm.vuloform_form_id}
-				apiUrl={registrationForm.apiUrl}
-				// Without this, the embed fetch runs anonymous and VuloForm never hands the
-				// rendered form a `restNonce` -- the registering vendor's own store-creation
-				// submission would carry no WP identity at all (Integration::maybe_register_store()
-				// then has nothing to attribute the store to).
-				nonce={registrationForm.nonce}
-				className="multivendorx-vuloform-embed"
-				queryParams={prefill}
+	const form =
+		registrationForm.vuloform.installed &&
+		registrationForm.vuloform.form_id > 0 ? (
+			<div>
+				<VuloFormEmbed
+					formId={registrationForm.vuloform.form_id}
+					apiUrl={registrationForm.apiUrl}
+					// Without this, the embed fetch runs anonymous and VuloForm never hands the
+					// rendered form a `restNonce` -- the registering vendor's own store-creation
+					// submission would carry no WP identity at all (Integration::maybe_register_store()
+					// then has nothing to attribute the store to).
+					nonce={registrationForm.nonce}
+					className="multivendorx-vuloform-embed"
+					queryParams={prefill}
+					onSubmitted={handleRegistrationSubmitted}
+				/>
+			</div>
+		) : (
+			<DefaultRegistrationFields
 				onSubmitted={handleRegistrationSubmitted}
 			/>
-		</div>
-	);
+		);
 
 	const storeSelector = stores.length > 0 && (
 		<div className="store-selector">

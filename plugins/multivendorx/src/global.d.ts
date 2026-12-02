@@ -28,6 +28,8 @@ declare global {
 		active_modules?: string[];
 		/** VuloForm's install state/form id for the Registration settings tab. */
 		vuloform: VuloFormAdminData;
+		/** VuloMail's install state for the Email Template Customizer settings tab. */
+		vulomail: VuloMailAdminData;
 		tab_name: string;
 		order_statuses?: { label: string; value: string }[];
 		admin_settings: any;
@@ -113,8 +115,10 @@ declare global {
 		apiUrl: string;
 		restUrl: string;
 		nonce: string;
-		/** The configured VuloForm form id, 0 when none is set. */
-		vuloform_form_id: number;
+		/** `installed`/`form_id` false/0 falls back to the plain store name/email fields. */
+		vuloform: VuloFormAdminData;
+		/** Mandatory WooCommerce login/welcome HTML shown above the plain default fields only -- VuloForm shows its own copy of this inside the embed itself. */
+		content_before_form: string;
 		content_after_form: string;
 		is_user_logged_in: boolean;
 		dashboard_redirect_url: string;
@@ -125,6 +129,12 @@ declare global {
 		plugin_url: string;
 		can_activate: boolean;
 		form_id: number;
+	}
+
+	interface VuloMailAdminData {
+		installed: boolean;
+		plugin_url: string;
+		can_activate: boolean;
 	}
 
 	var appLocalizer: AppLocalizer;

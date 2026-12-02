@@ -90,6 +90,37 @@ abstract class VuloMailIntegration {
 	}
 
 	/**
+	 * VuloMail's install state, for an admin UI that gates its own customization on VuloMail being
+	 * active rather than installing it silently -- same shape/intent as `VuloFormIntegration::build_install_state()`,
+	 * just without a form id (there's nothing per-form to resolve for an email template).
+	 *
+	 * @return array {installed, plugin_url, can_activate}
+	 */
+	public static function build_install_state() {
+		// "Installed" (active) means VuloMail's classes autoload -- they only do while active.
+		$installed = class_exists( '\VuloMail\VuloMail' );
+
+		if ( $installed ) {
+			return array(
+				'installed'    => true,
+				'plugin_url'   => '',
+				'can_activate' => false,
+			);
+		}
+
+		$plugin_file  = 'vulomail/vulomail.php';
+		$file_present = file_exists( WP_PLUGIN_DIR . '/' . $plugin_file );
+
+		return array(
+			'installed'    => false,
+			'plugin_url'   => $file_present
+				? wp_nonce_url( self_admin_url( 'plugins.php?action=activate&plugin=' . $plugin_file ), 'activate-plugin_' . $plugin_file )
+				: admin_url( 'plugin-install.php?s=VuloMail&tab=search&type=term' ),
+			'can_activate' => $file_present,
+		);
+	}
+
+	/**
 	 * Fills `{tag}` placeholders into a subject/content string. Delegates to VuloMail's own
 	 * `vulomail_substitute_tags()` (every VuloLabs plugin sending through VuloMail shares that
 	 * one implementation instead of each keeping its own copy -- which had already drifted:

@@ -43,6 +43,15 @@ abstract class PluginInstaller {
 	private $failure_message;
 
 	/**
+	 * Whether to silently install/activate the companion on `admin_init`. False keeps this class
+	 * usable purely as an install-state reader (`is_installed()`, `installed_plugin_file()`) for
+	 * consumers that want the admin to choose when to install rather than having it forced on.
+	 *
+	 * @var bool
+	 */
+	private $auto_install;
+
+	/**
 	 * Prefix for this plugin's own option keys, e.g. 'notifima_'.
 	 *
 	 * @return string
@@ -99,14 +108,18 @@ abstract class PluginInstaller {
 	 * @param string   $plugin_slug     The companion's wordpress.org slug, e.g. 'vulomail'.
 	 * @param string   $plugin_class    The companion's fully-qualified main class, e.g. '\VuloMail\VuloMail'.
 	 * @param callable $failure_message Translated failure notice text builder: `function( string $error_message ): string`.
+	 * @param bool     $auto_install    Whether to silently install/activate the companion on `admin_init`. Default true.
 	 */
-	public function __construct( $plugin_slug, $plugin_class, callable $failure_message ) {
+	public function __construct( $plugin_slug, $plugin_class, callable $failure_message, $auto_install = true ) {
 		$this->plugin_slug     = $plugin_slug;
 		$this->plugin_class    = $plugin_class;
 		$this->failure_message = $failure_message;
+		$this->auto_install    = $auto_install;
 
-		add_action( 'admin_init', array( $this, 'maybe_install' ) );
-		add_action( 'admin_notices', array( $this, 'installation_failed_notice' ) );
+		if ( $this->auto_install ) {
+			add_action( 'admin_init', array( $this, 'maybe_install' ) );
+			add_action( 'admin_notices', array( $this, 'installation_failed_notice' ) );
+		}
 	}
 
 	/**

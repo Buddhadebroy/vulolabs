@@ -64,6 +64,8 @@ declare global {
         lead_time?: string;
         khali_dabba?: boolean;
         email?: string;
+        /** Whether VuloForm is installed and active. */
+        vuloform_installed?: boolean;
         /** The configured VuloForm form id, 0 when none is set. */
         vuloform_form_id?: number;
         /** VuloForm's REST namespace, e.g. `vuloform/v1`. */
@@ -83,20 +85,9 @@ declare global {
         form_id: number;
     }
 
-    /** Printed on the Plugins screen only, when VuloForm is active (Installer::enqueue_deactivation_confirm_assets()). */
-    interface VuloformDeactivateLocalizer {
-        plugin_file: string;
-        title: string;
-        description: string;
-        question: string;
-        cancel: string;
-        confirm: string;
-    }
-
     var appLocalizer: AppLocalizer;
     var subscription: Subscription;
     var ajaxurl: string;
-    var vuloformDeactivateLocalizer: VuloformDeactivateLocalizer;
 
     module '*.png';
     module '*.jpg';

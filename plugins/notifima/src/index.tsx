@@ -4,7 +4,6 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './app';
 import DeactivationPopup from './components/DeactivationPopup/DeactivationPopup';
 import EmailLogs from './components/EmailLogs/EmailLogs';
-import DeactivateConfirmPopup from './components/VuloForm/DeactivateConfirmPopup';
 import { configureZyra } from '@zyra/core';
 
 // appLocalizer is only localized onto this bundle on Notifima's own settings page
@@ -42,14 +41,6 @@ function mount() {
 
 	if (emailLogsRoot) {
 		createRoot(emailLogsRoot).render(<EmailLogs />);
-	}
-
-	const vuloformDeactivateRoot = document.getElementById(
-		'notifima-vuloform-deactivate-root'
-	);
-
-	if (vuloformDeactivateRoot) {
-		createRoot(vuloformDeactivateRoot).render(<DeactivateConfirmPopup />);
 	}
 
 	// Plugins-screen deactivation popup - separate mount point, printed only on that page

@@ -50,8 +50,8 @@ class Communications {
 				'source'    => 'notifima',
 				'priority'  => 80,
 				'content'   => array(
-					'title'       => __( 'Improve your email deliverability with VuloMail', 'notifima' ),
-					'description' => __( 'Track outgoing emails, monitor email delivery, and quickly identify failed notifications with VuloMail.', 'notifima' ),
+					'title'       => __( 'Know which restock emails actually landed', 'notifima' ),
+					'description' => __( 'Notifima sends the back-in-stock alert, but it doesn\'t keep a record of it. Install VuloMail to see the delivery status, content and history of every notification Notifima sends.', 'notifima' ),
 					'layout'      => 'card',
 				),
 				'actions'   => array(
@@ -63,7 +63,7 @@ class Communications {
 					),
 					array(
 						'id'    => 'learn_more',
-						'label' => __( 'Learn more', 'notifima' ),
+						'label' => __( 'See what it adds', 'notifima' ),
 						'type'  => 'url',
 						'url'   => 'https://vulomail.com/',
 					),

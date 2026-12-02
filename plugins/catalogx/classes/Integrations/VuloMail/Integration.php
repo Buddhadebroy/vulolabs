@@ -7,18 +7,21 @@
 
 namespace CatalogX\Integrations\VuloMail;
 
-use CatalogX\Integrations\PluginInstaller;
 use VuloLabs\Integrations\VuloMailIntegration;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Wires VuloMail in as the enquiry email's editor. Installs VuloMail via the shared
- * `PluginInstaller`. The Email Customizer's preview reads VuloMail's own REST API directly, so
- * `get_admin_localize_data()` only resolves install state. Also replaces `WC_Email` as how
- * CatalogX sends its transactional emails, falling back to `wp_mail()` when VuloMail isn't
- * active -- those send mechanics live in the shared `VuloMailIntegration`, so only CatalogX's own
- * template defaults and source tag are supplied here.
+ * Wires VuloMail in as the enquiry email's editor, when VuloMail happens to be active. CatalogX
+ * never installs/activates VuloMail itself -- `VuloMailIntegration::send()` already falls back to
+ * plain `wp_mail()` with this plugin's own template defaults when it isn't, and the Email
+ * Customizer's Enquiry tab prompts to install it for further customization rather than installing
+ * it silently. When VuloMail is active, that tab's preview reads VuloMail's own REST API directly,
+ * so `get_admin_localize_data()` only needs to resolve install state (plus this plugin's own
+ * default subject/content, for the not-installed preview). Also replaces `WC_Email` as how
+ * CatalogX sends its transactional emails -- those send mechanics live in the shared
+ * `VuloMailIntegration`, so only CatalogX's own template defaults and source tag are supplied
+ * here.
  */
 class Integration extends VuloMailIntegration {
 
@@ -26,17 +29,6 @@ class Integration extends VuloMailIntegration {
      * Integration constructor.
      */
     public function __construct() {
-        new PluginInstaller(
-            'vulomail',
-            '\VuloMail\VuloMail',
-            static function ( $error_message ) {
-                return sprintf(
-                    /* translators: %s: error message. */
-                    __( 'CatalogX could not automatically install the VuloMail plugin needed for email templates: %s. Please install and activate "VuloMail" manually from the Plugins screen.', 'catalogx' ),
-                    $error_message
-                );
-            }
-        );
         new Templates();
     }
 
@@ -77,12 +69,19 @@ class Integration extends VuloMailIntegration {
                 : admin_url( 'admin.php?page=vulomail#&tab=email-templates&template=' . Templates::ENQUIRY );
         }
 
+        $default = Templates::defaults()[ Templates::ENQUIRY ];
+
         return array(
             'installed'     => $installed,
             'plugin_url'    => $installed ? admin_url( 'plugins.php' ) : admin_url( 'plugin-install.php?s=VuloMail&tab=search&type=term' ),
             'available'     => $available,
             'edit_url'      => $edit_url,
             'template_name' => Templates::ENQUIRY,
+            // This plugin's own default subject/content -- the same fallback `send()` uses when
+            // VuloMail isn't active -- so the not-installed preview can show the real template
+            // instead of a blank guard card.
+            'subject'       => $default['subject'],
+            'content'       => $default['content'],
         );
     }
 }

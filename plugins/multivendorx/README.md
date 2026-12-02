@@ -7,7 +7,7 @@
 **Requires PHP:** 8.0  
 **Stable tag:** 5.1.0  
 **License:** GPLv2 or later  
-**License URI:** http://www.gnu.org/licenses/gpl-2.0.html  
+**License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
 **MultiVendorX:** WordPress multivendor plugin to build your dream marketplace. Top-rated multi-vendor plugin to launch your WooCommerce marketplace.  
 
