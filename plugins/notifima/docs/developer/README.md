@@ -24,10 +24,6 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 - **No dedicated component-library reference** — this plugin doesn't own `zyra`; that belongs in the submodule root, a separate topic (see the parent repo's `developer-docs` skill notes on this same omission for `multivendorx-pro`).
 - **No TDD/testing guide** — a `tests/` directory exists as PHPUnit scaffolding but the parent repo's `.claude/rules/testing.md` gap (scaffolded, not populated, across every Pro plugin) applies here too; premature to document a testing guide before real tests exist.
 
-## Known compliance issue: silent companion-plugin install
-
-`classes/Integrations/PluginInstaller.php` (extending the shared `VuloLabs\Integrations\PluginInstaller`, also used by `multivendorx`, `catalogx` and `moowoodle`) downloads, installs and activates VuloForm/VuloMail from WordPress.org on an `admin_init` hook the first time an admin visits wp-admin, with no prompt or confirmation screen - flagged by the WordPress.org Plugins Team as a guideline violation ("Changing Active Plugins": only the user should initiate an install/activate action). Fixing this is a code change, not a documentation one: either declare the dependency via WordPress 6.5+ Plugin Dependencies (`Requires Plugins` header) and let core handle it, or replace the silent `admin_init` install with an explicit admin notice/button the user clicks. Do not document this mechanism as compliant until it's changed.
-
 ## Adding a new section
 
 Each section above was written from **verified, existing code** — grep/read the actual mechanism before writing anything, and don't invent a section for a topic that doesn't have a real equivalent in this plugin yet. See the parent repo's `developer-docs` skill (`.claude/skills/developer-docs/SKILL.md`) for the generation process.

@@ -32,7 +32,7 @@ Integration tests run against a real WordPress site with MySQL, an S3 server and
 
 The admin app under `assets/js/` (`index.js`, `vendors.js`) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup/docs/user)
 
 ## What is deliberately not here
 

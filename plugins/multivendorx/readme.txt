@@ -231,7 +231,7 @@ Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/m
 
 The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/multivendorx/docs/user)
 
 == Screenshots ==
 1. Dashboard.

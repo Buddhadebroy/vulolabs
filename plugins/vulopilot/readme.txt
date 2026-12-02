@@ -452,7 +452,7 @@ Supported one-click fixes require approval. If you enable Pro automation, review
 
 VuloPilot's admin interface, scanners and dashboard widgets are built with React/TypeScript and compiled with webpack into `assets/js/index.js` and `assets/js/vendors.js`. The human-readable source for these bundles - everything under `src/`, plus `webpack.config.js` - is public:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/vulopilot
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulopilot) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulopilot/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulopilot/docs/user)
 
 == Screenshots ==
 

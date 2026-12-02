@@ -163,7 +163,7 @@ Manual installation method requires downloading the [Notifima] (https://wordpres
 
 The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/user)
 
 ## Screenshots ##
 1. Stock alert plugin settings panel

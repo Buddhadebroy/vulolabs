@@ -30,4 +30,4 @@ See the repository's `DEVELOPER-DOC.md` for full environment setup, and [docs/de
 
 The admin app, storefront blocks and SDK under `assets/js/` (`index.js`, `vendors.js`, `storefront.js`, `vulocart-sdk.js`) are compiled with webpack. Their human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulocart/docs/user)

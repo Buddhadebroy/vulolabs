@@ -151,7 +151,7 @@ The Diagnostics screen looks up the public DNS TXT records (SPF and DMARC) of yo
 
 VuloMail's admin interface is built with React/TypeScript and compiled with webpack into `assets/js/index.js` and `assets/js/vendors.js`. The human-readable, editable source for these bundles - along with the rest of the plugin - is publicly available at:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/vulomail
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulomail) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulomail/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulomail/docs/user)
 
 Build instructions: `pnpm install` then `pnpm build` from the repository root (Node.js + pnpm required). See `DEVELOPER-DOC.md` in that repository for full environment setup.
 

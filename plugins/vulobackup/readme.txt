@@ -126,7 +126,7 @@ A backup contains whatever your site contains, including personal data of your u
 
 The admin app under `assets/js/` (`index.js`, `vendors.js`) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
 
-https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup
+[Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/vulobackup/docs/user)
 
 == Changelog ==
 
