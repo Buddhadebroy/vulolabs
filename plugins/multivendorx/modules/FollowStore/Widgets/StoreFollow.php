@@ -135,9 +135,9 @@ class StoreFollow extends Widget_Button {
         id="followers-count-<?php echo esc_attr( $store_id ); ?>">
 
             <?php
-            /* translators: %d: Number of followers. */
             echo esc_html(
                 sprintf(
+                    /* translators: %d: Number of followers. */
                     _n( '%d Follower', '%d Followers', $follower_count, 'multivendorx' ),
                     $follower_count
                 )

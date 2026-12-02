@@ -106,8 +106,11 @@ if ( $store ) {
         }
 
         $html .= '<a class="button wp-element-button" href="' . esc_url( MultiVendorX()->store->storeutil->get_store_url( $store->get_id() ) ) . '">'
-            // translators: %1$s is the store/vendor name.
-            . sprintf( __( 'More Products from %1$s', 'multivendorx' ), $store->get( 'name' ) ) . '</a>';
+            . sprintf(
+                /* translators: %1$s is the store/vendor name. */
+                __( 'More Products from %1$s', 'multivendorx' ),
+                $store->get( 'name' )
+            ) . '</a>';
 
         $html .= '</div>';
     }

@@ -205,6 +205,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 					</div>
 					<div className="module-desc">
 						{sprintf(
+							/* translators: %s: Plugin name. */
 							__(
 								'This feature requires the "%s" plugin to be active.',
 								'multivendorx'
@@ -390,7 +391,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 								{proPopupContent.btnLink.map((item) => (
 									<option key={item.link} value={item.link}>
 										{sprintf(
-											/* translators: %s: number of sites, e.g. "3". */
+											/* translators: %s: number of sites. */
 											_n(
 												'%s site',
 												'%s sites',

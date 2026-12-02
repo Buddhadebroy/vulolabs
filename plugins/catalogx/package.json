@@ -58,7 +58,7 @@
         "textdomain": "node ../../tools/scripts/update-textdomain.mjs",
         "changelog": "composer exec -- changelogger",
         "makepot": "pnpm exec wp i18n make-pot --domain='catalogx' --include='assets/js,public,classes,modules,templates,config.php,Woocommerce_Catalog_Enquiry.php' . --headers='{\"Report-Msgid-Bugs-To\":\"https://catalogx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx\"}' --file-comment=\"Copyright (c) $(date +'%Y') CatalogX Inc. All Rights Reserved.\" languages/catalogx.pot",
-        "makejson": "pnpm exec wp i18n make-json languages --pretty-print --no-purge"
+        "makejson": "pnpm exec wp i18n make-json languages --pretty-print"
     },
     "wireit": {
         "build:project:bundle": {
