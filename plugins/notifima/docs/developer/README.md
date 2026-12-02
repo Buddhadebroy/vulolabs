@@ -24,3 +24,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 - Global accessor `Notifima()`.
 - No WooCommerce Analytics report integration.
 - This plugin doesn't own `zyra`; that belongs in the submodule root.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).

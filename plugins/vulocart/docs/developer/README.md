@@ -32,3 +32,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 ## Notes
 
 [REST-API](REST-API.md), [DATABASE](DATABASE.md) and [CLASS-REFERENCE](CLASS-REFERENCE.md) are generated from the source: the controllers' `register_rest_route()` calls and method docblocks, the `CREATE TABLE` statements, and the class docblocks. If a description looks stale, fix the docblock and regenerate.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).

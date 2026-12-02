@@ -28,3 +28,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 - PHP 7.4+, WordPress 6.4+.
 - Admin capability: `manage_options` (`Utill::CAPABILITY`).
 - The public form uses plain JavaScript (`public/js/form.js`); React is only loaded in wp-admin.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).

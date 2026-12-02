@@ -36,3 +36,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 ## Notes
 
 Tables titled "Class reference", "Settings keys" and "REST-API" are generated from the source by a small script that reads class docblocks, `add_action`/`add_filter` calls, `register_rest_route()` and `Utill::VULOPILOT_SETTINGS_DEFAULTS`. If a description looks stale, fix the class docblock and regenerate.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).

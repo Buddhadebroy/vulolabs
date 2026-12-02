@@ -33,3 +33,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 - Nothing may assume one long request. Every step keeps a cursor and can stop after any unit of work ([ARCHITECTURE](ARCHITECTURE.md#3-jobs-and-slices)).
 - Nothing read from a backup is trusted ([SECURITY-AND-PRIVACY](SECURITY-AND-PRIVACY.md)).
 - Anything not listed in [HOOKS](HOOKS.md) or [EXTENDING](EXTENDING.md) is internal and may change.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).
