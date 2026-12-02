@@ -4,39 +4,39 @@ A monorepo of free WordPress plugins, built and released independently of one an
 
 ## Plugins
 
-### VuloPilot — `vulopilot`
+### VuloPilot - `vulopilot`
 AI Operating System for WordPress - site monitoring, SEO/GEO scanning, security checks, and automation. Not WooCommerce-bound.
 [Readme](plugins/vulopilot/README.md) | [Developer docs](plugins/vulopilot/docs/developer/README.md) | [User docs](plugins/vulopilot/docs/user/README.md)
 
-### VuloCart — `vulocart`
+### VuloCart - `vulocart`
 AI-native, API-first commerce engine - cart, orders, checkout, products, as a headless-ready REST core.
 [Readme](plugins/vulocart/README.md) | [Developer docs](plugins/vulocart/docs/developer/README.md) | [User docs](plugins/vulocart/docs/user/README.md)
 
-### VuloForm — `vuloform`
+### VuloForm - `vuloform`
 Drag-and-drop form builder with conditional logic, multi-step pages, file uploads, and webhooks.
 [Readme](plugins/vuloform/README.md) | [Developer docs](plugins/vuloform/docs/developer/README.md) | [User docs](plugins/vuloform/docs/user/README.md)
 
-### VuloMail — `vulomail`
+### VuloMail - `vulomail`
 Email and SMS delivery control center - SMTP/transactional API sending with failover, logs and diagnostics.
 [Readme](plugins/vulomail/README.md) | [Developer docs](plugins/vulomail/docs/developer/README.md) | [User docs](plugins/vulomail/docs/user/README.md)
 
-### VuloBackup — `vulobackup`
+### VuloBackup - `vulobackup`
 Database and file backups - schedules, retention, remote storage, integrity checks, restore and migration.
 [Readme](plugins/vulobackup/README.md) | [Developer docs](plugins/vulobackup/docs/developer/README.md) | [User docs](plugins/vulobackup/docs/user/README.md)
 
-### MultiVendorX — `multivendorx`
+### MultiVendorX - `multivendorx`
 AI-powered WooCommerce multivendor marketplace solution.
 [Readme](plugins/multivendorx/README.md) | [Developer docs](plugins/multivendorx/docs/developer/README.md) | [User docs](plugins/multivendorx/docs/user/README.md)
 
-### CatalogX — `catalogx`
+### CatalogX - `catalogx`
 Turns a WooCommerce store into a catalog site with enquiries and quotes.
 [Readme](plugins/catalogx/README.md) | [Developer docs](plugins/catalogx/docs/developer/README.md) | [User docs](plugins/catalogx/docs/user/README.md)
 
-### Notifima — `notifima`
+### Notifima - `notifima`
 Back-in-stock alerts plus stock data import/export for WooCommerce.
 [Readme](plugins/notifima/README.md) | [Developer docs](plugins/notifima/docs/developer/README.md) | [User docs](plugins/notifima/docs/user/README.md)
 
-### MooWoodle — `moowoodle`
+### MooWoodle - `moowoodle`
 Bridges WooCommerce and Moodle, selling Moodle courses as WooCommerce products.
 [Readme](plugins/moowoodle/README.md) | [Developer docs](plugins/moowoodle/docs/developer/README.md) | [User docs](plugins/moowoodle/docs/user/README.md)
 
@@ -65,7 +65,7 @@ vulolabs/
 └── README.md
 ```
 
-Environment setup, build commands (`pnpm install`, `pnpm run build`/`watch`, `composer dump-autoload`, `phpcs`, release zips) and the new-plugin bootstrap recipe are common to every plugin here and documented once in [DEVELOPER-DOC.md](DEVELOPER-DOC.md) - not repeated per plugin in this file. Installing a built plugin on a WordPress site is likewise standard (upload the zip, or `Plugins > Add New` on WordPress.org) and documented once per plugin in that plugin's own readme, linked above.
+To see the developer guide, see the docs: [DEVELOPER-DOC.md](DEVELOPER-DOC.md)
 
 ## Inside a plugin
 

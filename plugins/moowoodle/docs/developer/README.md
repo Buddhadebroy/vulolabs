@@ -20,3 +20,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 - Global accessor `MooWoodle()`.
 - Unlike `multivendorx`/`catalogx`, **moowoodle has no `modules/` directory and no module loader** — all code lives in flat `classes/` and `classes/Core/`. Don't scaffold a `modules/` folder expecting it to be discovered by anything; `moowoodle-pro` is also flat `classes/`, with no PHP-level coupling to this free plugin.
 - This plugin doesn't own `zyra`; that belongs in the submodule root.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).

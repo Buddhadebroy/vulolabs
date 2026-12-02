@@ -28,3 +28,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 - PHP 7.4 syntax. No union types, constructor promotion, `match` or named arguments.
 - VuloMail contains no code for any specific third-party or VuloLabs plugin. A plugin that wants VuloMail to deliver for it calls the public API from its own side ([INTEGRATION-API](INTEGRATION-API.md#delegating-delivery-from-your-plugin)). WooCommerce is the one exception: the SMS alerts listen to its hooks when it is active.
 - Anything not listed in [INTEGRATION-API](INTEGRATION-API.md) is internal and may change.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).

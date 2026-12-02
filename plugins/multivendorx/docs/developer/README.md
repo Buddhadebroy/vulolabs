@@ -28,3 +28,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 ## Notes
 
 `multivendorx-pro` only ever *extends* the mechanisms this plugin defines — its own docs describe the Pro side of a filter, not the filter's origin. If you're building something for the free `multivendorx` plugin itself (not a Pro add-on), start here, not there.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).

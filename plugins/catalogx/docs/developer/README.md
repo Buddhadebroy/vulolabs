@@ -20,3 +20,7 @@ Looking for how to *use* the plugin instead of extend it? See the [user guides](
 - Global accessor `CatalogX()`.
 - Every controller `extends \WP_REST_Controller` directly - there is no shared base REST controller class, same as the other plugins in this workspace.
 - This plugin doesn't own `zyra`; that belongs in the submodule root.
+
+## Developer guide
+
+For environment setup, build commands and installing a built plugin on WordPress, see the repository's [DEVELOPER-DOC.md](../../../../DEVELOPER-DOC.md).
