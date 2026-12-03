@@ -7,6 +7,8 @@
 
 namespace MooWoodle;
 
+use VuloLabs\Integrations\CompanionInstaller;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -25,6 +27,14 @@ class Communications {
 	private string $pro_upgrade_url;
 
 	/**
+	 * Installs/activates VuloMail in one click -- only ever runs when the admin clicks the
+	 * notice's own button, same as MultiVendorX's `AdminNotice`.
+	 *
+	 * @var CompanionInstaller
+	 */
+	private $companion_installer;
+
+	/**
 	 * Communications constructor. Registers notice, AJAX and script hooks.
 	 */
 	public function __construct() {
@@ -33,6 +43,19 @@ class Communications {
 		add_action( 'wp_ajax_moowoodle_admin_notice_action', array( $this, 'moowoodle_dismiss_notice' ) );
 		add_filter( 'moowoodle_admin_scripts', array( $this, 'register_notice_script' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_notice_script' ) );
+
+		$this->companion_installer = new class() extends CompanionInstaller {
+			public function __construct() {
+				parent::__construct(
+					'moowoodle_install_vulomail',
+					array( 'vulomail' => '\VuloMail\VuloMail' )
+				);
+			}
+
+			protected function log( $error ) {
+				Util::log( $error );
+			}
+		};
 	}
 
 	/**
@@ -54,11 +77,31 @@ class Communications {
 	 * @return void
 	 */
 	public function display_vulomail_promotion_notice() {
+		// Only shown to admins who could actually act on it -- same gate as MultiVendorX's
+		// `AdminNotice::render_form_email_customization_announcement()`.
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
 		if ( $this->is_vulomail_active() || ! $this->should_display_notice('vulomail_notice') ) {
 			return;
 		}
 
-		$install_url = wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=vulomail' ), 'install-plugin_vulomail' );
+		if ( 'error' === $this->companion_installer->result() ) {
+			?>
+			<div class="notice notice-warning is-dismissible">
+				<p>
+					<strong><?php esc_html_e( 'Could not install VuloMail automatically', 'moowoodle' ); ?></strong>
+				</p>
+				<p>
+					<?php esc_html_e( 'This server could not reach WordPress.org to download it. Please install and activate "VuloMail" manually from Plugins → Add New.', 'moowoodle' ); ?>
+					<a href="<?php echo esc_url( admin_url( 'plugin-install.php?s=vulomail&tab=search&type=term' ) ); ?>">
+						<?php esc_html_e( 'Add New Plugin', 'moowoodle' ); ?>
+					</a>
+				</p>
+			</div>
+			<?php
+		}
 		?>
 		<div class="notice notice-info is-dismissible moowoodle-vulomail-notice">
 			<span class="moowoodle-vulomail-icon dashicons dashicons-email-alt" aria-hidden="true"></span>
@@ -74,8 +117,8 @@ class Communications {
 			</div>
 
 			<div class="moowoodle-vulomail-actions">
-				<a class="button button-primary moowoodle-vulomail-install" href="<?php echo esc_url( $install_url ); ?>">
-					<?php esc_html_e( 'Install VuloMail', 'moowoodle' ); ?>
+				<a class="button button-primary moowoodle-vulomail-install" href="<?php echo esc_url( $this->companion_installer->install_url() ); ?>">
+					<?php esc_html_e( 'Install and activate VuloMail', 'moowoodle' ); ?>
 				</a>
 				<a class="moowoodle-vulomail-learn" href="<?php echo esc_url( 'https://vulomail.com/' ); ?>" target="_blank" rel="noopener noreferrer">
 					<?php esc_html_e( 'Learn more', 'moowoodle' ); ?>
@@ -93,6 +136,12 @@ class Communications {
 	 */
 	public function moowoodle_dismiss_notice() {
 		check_ajax_referer( 'moowoodle_dismiss_notice', 'nonce' );
+
+		// Without this, any logged-in user (not just an admin) could permanently dismiss this
+		// site-wide notice for everyone, since the dismissal is a global option, not per-user.
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			wp_send_json_error( null, 403 );
+		}
 
 		$notice_type = isset( $_POST['notice_type'] ) ? sanitize_text_field( $_POST['notice_type'] ) : '';
 

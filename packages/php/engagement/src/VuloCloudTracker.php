@@ -357,11 +357,8 @@ class VuloCloudTracker {
         }
         $active_plugins = array_values( array_unique( $active_plugins ) );
 
-        $theme        = wp_get_theme();
-        $current_user = wp_get_current_user();
-        $email        = $current_user->exists() && $current_user->user_email
-            ? $current_user->user_email
-            : get_bloginfo( 'admin_email' );
+        $theme = wp_get_theme();
+        $owner = $this->get_owner_info();
 
         $payload = array(
             'Site Name'          => get_bloginfo( 'name' ),
@@ -371,7 +368,7 @@ class VuloCloudTracker {
             'Php Version'        => phpversion(),
             'Multisite'          => is_multisite(),
             'File Location'      => ABSPATH,
-            'Email'              => sanitize_email( $email ),
+            'Email'              => $owner['email'],
             'Server'             => sanitize_text_field( (string) ( filter_input( INPUT_SERVER, 'SERVER_SOFTWARE', FILTER_UNSAFE_RAW ) ?? getenv( 'SERVER_SOFTWARE' ) ) ),
             'Text Direction'     => is_rtl() ? 'rtl' : 'ltr',
             'Theme'              => sanitize_text_field( (string) $theme->get( 'Name' ) ),
@@ -391,6 +388,45 @@ class VuloCloudTracker {
         );
 
         return apply_filters( $this->config['plugin_id'] . '_tracking_payload', $payload );
+    }
+
+    /**
+     * The site owner's email/name, best-effort - the current user if there is one (an admin
+     * accepting consent, or revisiting while a registration retry runs), else just the site's
+     * admin email with no name (e.g. the daily cron, which has no current user at all). Shared by
+     * `get_tracking_payload()`'s 'Email' field and `registration_body()`'s `ownerEmail`/
+     * `ownerFirstName`/`ownerLastName` -- unverified either way, see that method's doc comment.
+     *
+     * @return array {email: string, first_name: string, last_name: string}
+     */
+    private function get_owner_info(): array {
+        $current_user = wp_get_current_user();
+
+        if ( ! $current_user->exists() || ! $current_user->user_email ) {
+            return array(
+                'email'      => sanitize_email( get_bloginfo( 'admin_email' ) ),
+                'first_name' => '',
+                'last_name'  => '',
+            );
+        }
+
+        $first_name = $current_user->first_name;
+        $last_name  = $current_user->last_name;
+
+        if ( ! $first_name && ! $last_name && $current_user->display_name ) {
+            // No profile first/last name set - split "Jane Doe" into the two fields VuloCloud's
+            // Customer record requires for a brand-new owner; "Jane" alone (no space) becomes
+            // just a first name, same as a single-word display name would.
+            $parts      = preg_split( '/\s+/', trim( $current_user->display_name ), 2 );
+            $first_name = $parts[0] ?? '';
+            $last_name  = $parts[1] ?? '';
+        }
+
+        return array(
+            'email'      => sanitize_email( $current_user->user_email ),
+            'first_name' => sanitize_text_field( $first_name ),
+            'last_name'  => sanitize_text_field( $last_name ),
+        );
     }
 
     /**
@@ -521,7 +557,12 @@ class VuloCloudTracker {
     }
 
     /**
-     * Build the `/connected-sites/register` request body.
+     * Build the `/connected-sites/register` request body. `ownerEmail`/`ownerFirstName`/
+     * `ownerLastName` let VuloCloud attach this site to a real Customer instead of leaving it
+     * Organization-only - unverified (read straight out of this site's own WordPress user/admin
+     * email, never proven to belong to whoever is actually submitting this request), same as
+     * every other field here; omitted entirely when there's no name to send (VuloCloud only
+     * creates a new Customer when it has both names, and just skips linking otherwise).
      *
      * @param array       $payload Snapshot to send.
      * @param string|null $purpose Optional `purpose` field for a one-time registration.
@@ -537,6 +578,17 @@ class VuloCloudTracker {
 
         if ( null !== $purpose ) {
             $body['purpose'] = $purpose;
+        }
+
+        $owner = $this->get_owner_info();
+
+        if ( $owner['email'] ) {
+            $body['ownerEmail'] = $owner['email'];
+
+            if ( $owner['first_name'] && $owner['last_name'] ) {
+                $body['ownerFirstName'] = $owner['first_name'];
+                $body['ownerLastName']  = $owner['last_name'];
+            }
         }
 
         $body['payload'] = $payload;

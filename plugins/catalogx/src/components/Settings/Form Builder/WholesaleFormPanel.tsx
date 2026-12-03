@@ -1,9 +1,95 @@
 /* global appLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
+import { CardComponent, FormGroupComponent, FormGroupWrapperComponent, NoticeComponent } from '@zyra/components';
+import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
 import ShowProPopup from '../../Popup/Popup';
 import { vuloFormPreviewLabels } from '../../../services/vuloFormPreviewLabels';
+import '../../Popup/locked-preview.scss';
+
+/** Settings → Wholesale: default name/email fields shown when VuloForm isn't active. */
+const DefaultWholesaleFields: React.FC<{
+	wholesale: { plugin_url: string; can_activate: boolean };
+}> = ({ wholesale }) => (
+	<CardComponent
+		title={__('Wholesale registration form', 'catalogx')}
+		titleIcon="form"
+		desc={__('Name and email are collected by default.', 'catalogx')}
+	>
+		<NoticeComponent
+			type="info"
+			displayPosition="inline-notice"
+			message={__(
+				'No account or login is required to apply -- a visitor submits their name and email, and an account is created for them if they don’t already have one.',
+				'catalogx'
+			)}
+		/>
+
+		<FormGroupWrapperComponent>
+			<FormGroupComponent row label={__('Name', 'catalogx')}>
+				<TextInput value="" disabled onChange={() => {}} />
+			</FormGroupComponent>
+			<FormGroupComponent row label={__('Email', 'catalogx')}>
+				<TextInput value="" disabled onChange={() => {}} />
+			</FormGroupComponent>
+		</FormGroupWrapperComponent>
+
+		<div className="cx-locked" style={{ minHeight: '16rem' }}>
+			<div
+				className="cx-locked-preview"
+				style={{ maxHeight: '16rem' }}
+				aria-hidden="true"
+				{...({ inert: '' } as Record<string, unknown>)}
+			>
+				<FormGroupWrapperComponent>
+					<FormGroupComponent
+						row
+						label={__('Business/tax details', 'catalogx')}
+					>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent
+						row
+						label={__('Expected order volume', 'catalogx')}
+					>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+				</FormGroupWrapperComponent>
+			</div>
+
+			<div className="cx-locked-overlay">
+				<div className="cx-locked-card">
+					<span className="cx-locked-icon" aria-hidden="true">
+						<i className="adminfont-form" />
+					</span>
+					<h2>{__('Qualify wholesale buyers upfront', 'catalogx')}</h2>
+					<p>
+						{__(
+							'Name and email are enough to apply. Install VuloForm for free to ask for business/tax details or expected order volume, and to edit this form yourself -- no code needed.',
+							'catalogx'
+						)}
+					</p>
+					<div className="cx-locked-actions">
+						<a className="cx-locked-button" href={wholesale.plugin_url}>
+							{wholesale.can_activate
+								? __('Activate VuloForm', 'catalogx')
+								: __('Install VuloForm for free', 'catalogx')}
+						</a>
+						<a
+							className="cx-locked-link"
+							href="https://wordpress.org/plugins/vuloform/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{__('See what it adds', 'catalogx')}
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</CardComponent>
+);
 
 /**
  * Settings → Wholesale: VuloForm-powered form preview for Pro, same upgrade card Free already
@@ -35,6 +121,10 @@ const WholesaleFormPanel: React.FC = () => {
 				}}
 			/>
 		);
+	}
+
+	if (!wholesale.installed) {
+		return <DefaultWholesaleFields wholesale={wholesale} />;
 	}
 
 	return (
