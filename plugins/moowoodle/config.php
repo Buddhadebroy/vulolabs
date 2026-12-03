@@ -12,9 +12,9 @@ define( 'MOOWOODLE_PRO_SHOP_URL', 'https://dualcube.com/product/moowoodle-pro/?u
 define( 'MOOWOODLE_PLUGIN_SLUG', 'moowoodle' );
 
 if ( ! defined( 'MOOWOODLE_VULOCLOUD_URL' ) ) {
-	define( 'MOOWOODLE_VULOCLOUD_URL', 'https://store.vulolabs.com' );
+	define( 'MOOWOODLE_VULOCLOUD_URL', 'https://store.dualcube.com' );
 }
 
 if ( ! defined( 'MOOWOODLE_VULOCLOUD_ORGANIZATION_ID' ) ) {
-	define( 'MOOWOODLE_VULOCLOUD_ORGANIZATION_ID', 'b3235308-51a9-48db-ba2b-be76b93663c8' );
+	define( 'MOOWOODLE_VULOCLOUD_ORGANIZATION_ID', '9507511d-b4e6-467f-abc7-4974f68f0b4c' );
 }
