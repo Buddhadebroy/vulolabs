@@ -290,7 +290,7 @@ class Telemetry {
         ?>
         <div class="notice notice-info multivendorx-engagement-consent">
             <p><strong><?php echo esc_html( __( 'Help us improve', $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?></strong></p>
-            <p><?php echo esc_html( __( 'Share basic site data (site URL, admin email, active plugins, server/theme environment) to help us improve. No customer or visitor data is collected.', $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?></p>
+            <p><?php echo esc_html( __( 'Share basic usage data to help us improve - your site URL, your name and admin email, active plugins, and server/theme details. We never collect data about your store\'s own customers or visitors.', $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?></p>
             <p>
                 <a class="button button-primary" style="margin-right: 6px;" href="<?php echo esc_url( Notices::build_action_url( 'consent', '', 'accept' ) ); ?>">
                     <?php echo esc_html( __( 'Accept', $text_domain ) ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?>

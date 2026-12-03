@@ -283,10 +283,6 @@ class Notices {
         }
 
         $priority = isset( $notice['priority'] ) ? (int) $notice['priority'] : self::DEFAULT_PRIORITIES[ $notice['type'] ];
-
-        // Opts a notice out of the "one promotional notice at a time" cap regardless of its
-        // type - e.g. a time-sensitive notice that still needs to carry a promotional type
-        // (and its styling/default priority) rather than being recast as 'operational'.
         $immediate = ! empty( $notice['immediate'] );
 
         $frequency = array(

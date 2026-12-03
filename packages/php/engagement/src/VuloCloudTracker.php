@@ -406,9 +406,6 @@ class VuloCloudTracker {
     private function get_owner_info(): array {
         $current_user = wp_get_current_user();
 
-        // No logged-in session - the common case for a WP-Cron-triggered re-registration, not
-        // just a one-off. Still worth a name: the admin_email almost always belongs to a real WP
-        // user account (whoever set up the site), it's just not the one making *this* request.
         if ( ! $current_user->exists() || ! $current_user->user_email ) {
             $admin_email = sanitize_email( get_bloginfo( 'admin_email' ) );
             $admin_user  = $admin_email ? get_user_by( 'email', $admin_email ) : false;
@@ -427,17 +424,7 @@ class VuloCloudTracker {
         return $this->owner_info_from_user( $current_user, sanitize_email( $current_user->user_email ) );
     }
 
-    /**
-     * Shared name-extraction for both the logged-in-user and admin-email-lookup paths above -
-     * first/last name fields first, falling back to splitting display_name when a user account
-     * has a display name but never filled in first/last (common for an auto-created admin user).
-     *
-     * @param \WP_User $user  The resolved WP user, however it was found.
-     * @param string   $email Already-sanitized email to report back (may differ from $user's own
-     *                         if a caller resolves a different address - not the case today, but
-     *                         keeps this helper from re-deriving it).
-     * @return array {email: string, first_name: string, last_name: string}
-     */
+    /** Extracts first/last name from a user, falling back to splitting display_name. */
     private function owner_info_from_user( \WP_User $user, string $email ): array {
         $first_name = $user->first_name;
         $last_name  = $user->last_name;
