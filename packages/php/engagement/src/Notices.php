@@ -344,8 +344,6 @@ class Notices {
 
     /**
      * Current queue, sorted by priority, capped to one promotional notice at a time - a notice
-     * that skips_frequency_cap() (operational/system type, or `immediate: true`) is shown
-     * every time it's eligible instead of waiting its turn behind that one slot.
      *
      * @return array
      */
@@ -407,7 +405,9 @@ class Notices {
     }
 
     /**
-     * Render whichever of the consent prompt or top eligible notice has higher priority.
+     * Render every eligible notice - immediate/operational ones always, plus at most one capped
+     * promotional notice (get_eligible_notices() already enforces that cap) - and, separately,
+     * whichever of the consent prompt or the top notice among them has higher priority.
      */
     public function render() {
         if ( ! current_user_can( 'manage_options' ) ) {
@@ -417,11 +417,14 @@ class Notices {
         $telemetry   = Engagement::instance()->telemetry;
         $consent_due = $telemetry->should_prompt_for_consent();
 
-        $top_notice  = $this->get_eligible_notices()[0] ?? null;
+        $notices     = $this->get_eligible_notices();
+        $top_notice  = $notices[0] ?? null;
         $notice_wins = $top_notice && ( ! $consent_due || $top_notice['priority'] > 90 );
 
         if ( $notice_wins ) {
-            $this->render_notice( $top_notice );
+            foreach ( $notices as $notice ) {
+                $this->render_notice( $notice );
+            }
             return;
         }
 
@@ -509,10 +512,7 @@ class Notices {
     }
 
     /**
-     * Whether a notice skips both the frequency/impression cap and the "one promotional notice
-     * at a time" display cap - true for 'system'/'operational' types (as before), or for any
-     * notice explicitly marked `immediate: true` regardless of its type, e.g. a time-sensitive
-     * `product_discovery` notice that still wants that type's priority/styling.
+     * Whether a notice skips the frequency cap and the one-promotional-notice display cap.
      *
      * @param array $notice Normalized notice.
      * @return bool

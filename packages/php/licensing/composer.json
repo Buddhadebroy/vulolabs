@@ -1,0 +1,15 @@
+{
+    "name": "vulolabs/licensing",
+    "description": "Shared WC_AM_Client-based Pro license manager for vulolabs plugins.",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "VuloLabs\\Licensing\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.0"
+    }
+}

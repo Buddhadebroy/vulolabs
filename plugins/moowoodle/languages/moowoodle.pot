@@ -1,21 +1,24 @@
 # Copyright (c) 2026 DualCube. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: MooWoodle 3.4.0\n"
-"Report-Msgid-Bugs-To: https://dualcube.com/contact/\n"
+"Project-Id-Version: MooWoodle 3.5.1\n"
+"Report-Msgid-Bugs-To: https://dualcube.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=moowoodle\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-28T11:50:41+00:00\n"
+"POT-Creation-Date: 2026-12-03T11:15:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: moowoodle\n"
 
 #. Plugin Name of the plugin
 #: moowoodle.php
-#: classes/FrontendScripts.php:304
+#: classes/Abilities/Abilities.php:67
+#: classes/FrontendScripts.php:322
+#: classes/Integrations/VuloMail/Templates.php:44
+#: assets/js/index.js:1
 msgid "MooWoodle"
 msgstr ""
 
@@ -35,103 +38,207 @@ msgstr ""
 msgid "DualCube"
 msgstr ""
 
-#: classes/Admin.php:55
+#: classes/Abilities/Abilities.php:68
+msgid "MooWoodle Moodle and WooCommerce integration abilities."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:28
+msgid "Get Courses"
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:29
+msgid "Retrieve Moodle courses managed by MooWoodle, with optional search, category and pagination filters."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:53
+msgid "Search keyword matched against the field given in search_by."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:57
+msgid "Course field to search."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:63
+msgid "Filter courses by Moodle category ID."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:67
+msgid "Page number of results."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:73
+msgid "Maximum number of courses to return."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Courses.php:93
+msgid "Total number of courses matching the filters."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Synchronization.php:29
+msgid "Get Sync Status"
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Synchronization.php:30
+msgid "Check the current MooWoodle course synchronization status."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Synchronization.php:37
+msgid "Current course synchronization progress."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Synchronization.php:41
+msgid "Whether course synchronization is currently running."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Synchronization.php:57
+msgid "Sync Courses"
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Synchronization.php:58
+msgid "Synchronize Moodle courses and related WooCommerce products with MooWoodle."
+msgstr ""
+
+#: classes/Abilities/AbilitiesApi/Synchronization.php:106
+msgid "Course synchronization completed successfully."
+msgstr ""
+
+#: classes/Admin.php:75
 #: assets/js/index.js:1
 msgid "Dashboard"
 msgstr ""
 
-#: classes/Admin.php:59
+#: classes/Admin.php:79
 #: assets/js/index.js:1
 msgid "Courses"
 msgstr ""
 
-#: classes/Admin.php:63
+#: classes/Admin.php:83
 #: assets/js/index.js:1
 msgid "Cohorts"
 msgstr ""
 
-#: classes/Admin.php:67
+#: classes/Admin.php:87
+#: assets/js/index.js:1
 msgid "Enrolments"
 msgstr ""
 
-#: classes/Admin.php:71
+#: classes/Admin.php:91
+#: assets/js/index.js:1
 msgid "Synchronization"
 msgstr ""
 
-#: classes/Admin.php:75
-#: classes/MooWoodle.php:206
+#: classes/Admin.php:96
+#: classes/MooWoodle.php:208
+#: assets/js/index.js:1
 msgid "Settings"
 msgstr ""
 
-#: classes/Admin.php:79
+#: classes/Admin.php:122
+#: classes/Admin.php:123
+#: classes/MooWoodle.php:189
+#: classes/MooWoodle.php:215
 #: assets/js/index.js:1
-msgid "Help & Support"
-msgstr ""
-
-#: classes/Admin.php:105
-#: classes/Admin.php:113
-#: classes/MooWoodle.php:187
-#: classes/MooWoodle.php:213
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: classes/Core/Course.php:223
+#: classes/Core/Course.php:230
 msgid "Moodle Enrollment Mapping"
 msgstr ""
 
-#: classes/Core/Product.php:162
+#: classes/Core/Product.php:167
 msgid "Update Product"
 msgstr ""
 
-#: classes/Emails/EnrollmentEmail.php:36
-msgid "New Moodle Enrollment"
+#: classes/Discovery/Communications.php:80
+msgid "MooWoodle could not install VuloMail automatically -- this server could not reach WordPress.org. Please install and activate \"VuloMail\" manually from Plugins → Add New."
 msgstr ""
 
-#: classes/Emails/EnrollmentEmail.php:37
-msgid "This is a notification email sent to the enrollees for new enrollment."
+#: classes/Discovery/Communications.php:106
+msgid "🎉 Customize your enrollment emails with VuloMail!"
 msgstr ""
 
-#: classes/Emails/EnrollmentEmail.php:38
-msgid "Welcome to {site_title}!"
+#: classes/Discovery/Communications.php:107
+msgid "All email customizations are supported through VuloMail, a dedicated, completely free plugin for customizing your email templates. Install it to edit the enrollment email MooWoodle sends - no code needed."
 msgstr ""
 
-#: classes/Emails/EnrollmentEmail.php:85
-msgid "Your enrolment is confirmed - login info inside"
+#: classes/Discovery/Communications.php:113
+msgid "Install and activate"
 msgstr ""
 
-#. translators: %s: Site name.
-#: classes/Emails/EnrollmentEmail.php:99
+#: classes/Discovery/Communications.php:119
+msgid "Learn more"
+msgstr ""
+
+#: classes/Discovery/Communications.php:125
+#: classes/Discovery/Communications.php:159
+#: classes/Discovery/Communications.php:233
+#: classes/EngagementProvider.php:113
+msgid "Dismiss"
+msgstr ""
+
+#: classes/Discovery/Communications.php:152
+msgid "Important: Ensure MooWoodle Pro Is Up to Date!"
+msgstr ""
+
+#: classes/Discovery/Communications.php:153
+msgid "Please ensure that you are using the latest version of MooWoodle Pro. Using an outdated version may cause unexpected student unenrollment. Keeping MooWoodle Pro updated helps prevent such issues."
+msgstr ""
+
+#. translators: %s: Plugin names
+#: classes/Discovery/Communications.php:202
 #, php-format
-msgid "Welcome to %s! Your Account and Course Access Details"
+msgid "%s is supported only in MooWoodle Pro."
+msgid_plural "%s are supported only in MooWoodle Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/Discovery/Communications.php:227
+msgid "Upgrade to MooWoodle Pro"
 msgstr ""
 
-#: classes/Endpoint.php:53
+#: classes/Endpoint.php:61
 msgid "My Courses"
 msgstr ""
 
-#: classes/Enrollment.php:466
+#: classes/EngagementProvider.php:100
+msgid "Explore more MooWoodle capabilities"
+msgstr ""
+
+#: classes/EngagementProvider.php:101
+msgid "MooWoodle Pro adds bulk enrollment tools, cohort/group sync and advanced reporting on top of the free Moodle-WooCommerce bridge."
+msgstr ""
+
+#: classes/EngagementProvider.php:107
+msgid "Explore MooWoodle Pro"
+msgstr ""
+
+#: classes/Enrollment.php:276
+msgid "Note: Your Moodle account may require a password reset before first login. If you cannot sign in to Moodle, please use the \"Forgot Password\" link on the Moodle login page and follow the instructions sent to your email address."
+msgstr ""
+
+#: classes/Enrollment.php:485
 msgid "Please check your mail or go to My Courses page to access your courses."
 msgstr ""
 
 #. translators: %s: Order status.
-#: classes/Enrollment.php:470
+#: classes/Enrollment.php:489
 #, php-format
 msgid "Order status is: %s"
 msgstr ""
 
 #. translators: %s: Start date in Y-m-d format.
-#: classes/Enrollment.php:499
+#: classes/Enrollment.php:518
 #, php-format
 msgid "Start Date: %s"
 msgstr ""
 
 #. translators: %s: End date in Y-m-d format.
-#: classes/Enrollment.php:508
+#: classes/Enrollment.php:527
 #, php-format
 msgid "End Date: %s"
 msgstr ""
 
-#: classes/Enrollment.php:531
+#: classes/Enrollment.php:552
 msgid "You can only purchase one unit of this product."
 msgstr ""
 
@@ -139,83 +246,161 @@ msgstr ""
 msgid "Moodle credentials are missing."
 msgstr ""
 
-#: classes/ExternalService.php:126
+#: classes/ExternalService.php:104
+msgid "Response is not available"
+msgstr ""
+
+#: classes/ExternalService.php:127
 msgid "Response is not JSON-decodable"
 msgstr ""
 
-#: classes/FrontendScripts.php:317
+#: classes/ExternalService.php:139
+msgid "Link"
+msgstr ""
+
+#: classes/FrontendScripts.php:335
 msgid "Manager"
 msgstr ""
 
-#: classes/FrontendScripts.php:318
+#: classes/FrontendScripts.php:336
 msgid "Course creator"
 msgstr ""
 
-#: classes/FrontendScripts.php:319
+#: classes/FrontendScripts.php:337
 msgid "Teacher"
 msgstr ""
 
-#: classes/FrontendScripts.php:320
+#: classes/FrontendScripts.php:338
 msgid "Non-editing teacher"
 msgstr ""
 
-#: classes/FrontendScripts.php:321
-#: assets/js/index.js:1
+#: classes/FrontendScripts.php:339
 msgid "Student"
 msgstr ""
 
-#: classes/FrontendScripts.php:322
+#: classes/FrontendScripts.php:340
 msgid "Authenticated user"
 msgstr ""
 
-#: classes/MooWoodle.php:182
+#: classes/Integrations/VuloMail/Templates.php:57
+#, php-format
+msgid "If you have any questions or face any issues logging in, feel free to reach out to our support team at <a href=\"mailto:%1$s\">%2$s</a>."
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:65
+#: classes/Integrations/VuloMail/Templates.php:68
+msgid "New Moodle Enrollment"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:66
+msgid "This is a notification email sent to the enrollees for new enrollment."
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:72
+msgid "Your enrolment is confirmed - login info inside"
+msgstr ""
+
+#. translators: %s: Site name.
+#: classes/Integrations/VuloMail/Templates.php:77
+#, php-format
+msgid "Welcome to %s! Your Account and Course Access Details"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:80
+#, php-format
+msgid "Hi %s,"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:81
+#, php-format
+msgid "Welcome to <strong>%s</strong>! We’re excited to have you onboard."
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:82
+msgid "An account has been created for you on our learning platform so you can begin your journey with us. Below are your login details:"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:83
+msgid "Your Account Information"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:84
+msgid "Website:"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:85
+msgid "Username:"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:86
+msgid "You will receive separate password setup/reset emails from WordPress and Moodle. Please check your inbox and follow the instructions to set your password and access your account."
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:88
+msgid "Enrollment Details"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:89
+msgid "Course(s):"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:90
+msgid "Access Your Courses"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:91
+msgid "To get started with your courses, please click the link below:"
+msgstr ""
+
+#: classes/Integrations/VuloMail/Templates.php:94
+msgid "Wishing you a great learning experience!"
+msgstr ""
+
+#: classes/MooWoodle.php:184
 msgid "View documentation"
 msgstr ""
 
-#: classes/MooWoodle.php:182
+#: classes/MooWoodle.php:184
 msgid "Docs"
 msgstr ""
 
-#: classes/MooWoodle.php:183
+#: classes/MooWoodle.php:185
 msgid "Visit community forums"
 msgstr ""
 
-#: classes/MooWoodle.php:183
+#: classes/MooWoodle.php:185
 #: assets/js/index.js:1
 msgid "Support"
 msgstr ""
 
-#: classes/Promotions.php:60
-#, php-format
-msgid "%s is supported only in MooWoodle Pro."
-msgid_plural "%s are supported only in MooWoodle Pro."
-msgstr[0] ""
-msgstr[1] ""
-
-#: classes/Promotions.php:75
-msgid "Upgrade to MooWoodle Pro"
-msgstr ""
-
-#: classes/RestAPI/Controllers/Courses.php:137
-#: classes/RestAPI/Controllers/Courses.php:138
+#: classes/RestAPI/Controllers/Courses.php:237
+#: classes/RestAPI/Controllers/Courses.php:241
 msgid "Not Set"
 msgstr ""
 
-#. translators: 1: Start date, 2: End date
-#: classes/RestAPI/Controllers/Courses.php:142
+#. translators: 1: Start date, 2: End date.
+#: classes/RestAPI/Controllers/Courses.php:249
 #, php-format
 msgid "%1$s - %2$s"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Logs.php:140
+#: classes/RestAPI/Controllers/Dashboard.php:67
+msgid "Length of the reporting period, in days."
+msgstr ""
+
+#: classes/RestAPI/Controllers/Dashboard.php:136
+msgid "Could not load the dashboard."
+msgstr ""
+
+#: classes/RestAPI/Controllers/Logs.php:141
 msgid "Logs cleared successfully."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Logs.php:163
+#: classes/RestAPI/Controllers/Logs.php:164
 msgid "Log file not found."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Logs.php:177
+#: classes/RestAPI/Controllers/Logs.php:178
 msgid "Invalid log file."
 msgstr ""
 
@@ -223,140 +408,39 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: classes/RestAPI/Controllers/Synchronization.php:141
+#: classes/RestAPI/Controllers/Synchronization.php:146
 msgid "Update Course Category"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Synchronization.php:151
+#: classes/RestAPI/Controllers/Synchronization.php:156
 msgid "Update Product Category"
 msgstr ""
 
-#: classes/RestAPI/Controllers/Synchronization.php:167
+#: classes/RestAPI/Controllers/Synchronization.php:177
 msgid "Update Course"
 msgstr ""
 
+#: classes/RestAPI/Controllers/Synchronization.php:208
+msgid "Unable to fetch data from Moodle."
+msgstr ""
+
 #. translators: %s: action name
-#: classes/RestAPI/Controllers/TestConnection.php:88
+#: classes/RestAPI/Controllers/TestConnection.php:118
 #, php-format
 msgid "%s test connection function is not defined."
 msgstr ""
 
-#: classes/Util.php:333
+#: classes/Util.php:363
 msgid "Invalid nonce."
 msgstr ""
 
-#: classes/Util.php:356
+#: classes/Util.php:386
 msgid "Unexpected server error."
 msgstr ""
 
-#. translators: %s: User's first name.
-#: templates/emails/html/EnrollmentEmail.php:21
-#: templates/emails/plain/EnrollmentEmail.php:19
-#, php-format
-msgid "Hi %s,"
-msgstr ""
-
-#. translators: %s: Blog name.
-#: templates/emails/html/EnrollmentEmail.php:30
-#, php-format
-msgid "Welcome to <strong>%s</strong>! We’re excited to have you onboard."
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:38
-#: templates/emails/plain/EnrollmentEmail.php:32
-msgid "An account has been created for you on our learning platform so you can begin your journey with us. Below are your login details:"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:41
-#: templates/emails/plain/EnrollmentEmail.php:37
-msgid "Your Account Information"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:44
-#: templates/emails/plain/EnrollmentEmail.php:39
-msgid "Website:"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:49
-#: templates/emails/plain/EnrollmentEmail.php:40
-msgid "Username:"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:61
-#: templates/emails/plain/EnrollmentEmail.php:48
-msgid "Password:"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:62
-#: templates/emails/plain/EnrollmentEmail.php:49
-msgid "This password will work for both your WordPress and Moodle accounts. You will be required to change your Moodle password after your first login."
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:67
-#: templates/emails/plain/EnrollmentEmail.php:55
-msgid "WordPress Password:"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:72
-#: templates/emails/plain/EnrollmentEmail.php:58
-msgid "Moodle Password:"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:73
-#: templates/emails/plain/EnrollmentEmail.php:59
-msgid "Note: You will be required to change your Moodle password after your first login."
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:80
-#: templates/emails/plain/EnrollmentEmail.php:66
-msgid "Enrollment Details"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:83
-#: templates/emails/html/EnrollmentEmail.php:90
-#: templates/emails/plain/EnrollmentEmail.php:69
-msgid "Course(s):"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:92
-#: templates/emails/plain/EnrollmentEmail.php:75
-msgid "Dummy Course"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:97
-#: templates/emails/plain/EnrollmentEmail.php:78
-msgid "Access Your Courses"
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:100
-msgid "To get started with your courses, please click the link below:"
-msgstr ""
-
-#. translators: %s is the support email address.
-#: templates/emails/html/EnrollmentEmail.php:112
-#, php-format
-msgid "If you have any questions or face any issues logging in, feel free to reach out to our support team at <a href=\"mailto:%1$s\">%2$s</a>."
-msgstr ""
-
-#: templates/emails/html/EnrollmentEmail.php:120
-#: templates/emails/plain/EnrollmentEmail.php:93
-msgid "Wishing you a great learning experience!"
-msgstr ""
-
-#. translators: %s: Blog name.
-#: templates/emails/plain/EnrollmentEmail.php:27
-#, php-format
-msgid "Welcome to %s! We’re excited to have you onboard."
-msgstr ""
-
-#: templates/emails/plain/EnrollmentEmail.php:80
-msgid "To get started with your courses, please visit:"
-msgstr ""
-
-#. translators: %s: support email address.
-#: templates/emails/plain/EnrollmentEmail.php:88
-#, php-format
-msgid "If you have any questions or face any issues logging in, feel free to reach out to our support team at %s."
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+#: assets/js/index.js:1
+msgid "Pro"
 msgstr ""
 
 #: assets/js/block/moodle-enrollment-mapping/index.js:1
@@ -373,15 +457,47 @@ msgid "Cohort"
 msgstr ""
 
 #: assets/js/block/moodle-enrollment-mapping/index.js:1
-msgid "Cohort Pro"
-msgstr ""
-
-#: assets/js/block/moodle-enrollment-mapping/index.js:1
 msgid "Select Item"
 msgstr ""
 
 #: assets/js/block/moodle-enrollment-mapping/index.js:1
-msgid "Select an item..."
+msgid "Search or select an item..."
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Expire Access After (Days)"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "On Course Expiration"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Select Type"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Suspend"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Unenroll"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Enable Enrollment Extension"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Extension Days"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Extension Cost"
+msgstr ""
+
+#: assets/js/block/moodle-enrollment-mapping/index.js:1
+msgid "Available in MooWoodle Pro."
 msgstr ""
 
 #: assets/js/block/moodle-enrollment-mapping/index.js:1
@@ -393,11 +509,25 @@ msgid "Can't find your course or cohort?"
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
+#: assets/js/index.js:1
 msgid "Failed to fetch courses."
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
-msgid "Username"
+msgid "All Courses"
+msgstr ""
+
+#: assets/js/block/my-courses/index.js:1
+msgid "Enrolled Courses"
+msgstr ""
+
+#: assets/js/block/my-courses/index.js:1
+msgid "Expired Courses"
+msgstr ""
+
+#: assets/js/block/my-courses/index.js:1
+#: assets/js/index.js:1
+msgid "Unenrolled"
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
@@ -409,20 +539,8 @@ msgid "Enrolment Date"
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
-msgid "Password (First Time Login only)"
-msgstr ""
-
-#: assets/js/block/my-courses/index.js:1
 #: assets/js/index.js:1
 msgid "Action"
-msgstr ""
-
-#: assets/js/block/my-courses/index.js:1
-msgid "Loading…"
-msgstr ""
-
-#: assets/js/block/my-courses/index.js:1
-msgid "N/A"
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
@@ -430,19 +548,23 @@ msgid "Unknown Course"
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
+msgid "User Name: "
+msgstr ""
+
+#: assets/js/block/my-courses/index.js:1
+msgid "N/A"
+msgstr ""
+
+#: assets/js/block/my-courses/index.js:1
 msgid "No Date Available"
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
-msgid "Password not Available"
-msgstr ""
-
-#: assets/js/block/my-courses/index.js:1
-msgid "View"
-msgstr ""
-
-#: assets/js/block/my-courses/index.js:1
 msgid "No Link"
+msgstr ""
+
+#: assets/js/block/my-courses/index.js:1
+msgid "View all →"
 msgstr ""
 
 #: assets/js/block/my-courses/index.js:1
@@ -536,31 +658,133 @@ msgid "Give learners one dashboard for all their courses."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Your students will love this!"
+msgid "1 site"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Better courses, bigger profits"
+msgid "3 sites"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "For website with"
+msgid "10 sites"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: assets/js/index.js:1
+#, js-format
+msgid "Plugin required: %s"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: assets/js/index.js:1
+#, js-format
+msgid "This feature requires the \"%s\" plugin to be active."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "site license"
+msgid "Get the plugin"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Yes, Upgrade Me!"
+msgid "Manage plugins"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Why should you upgrade?"
+msgid "MooWoodle Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Loading..."
+msgid "Your students will love this"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Bulk sync, cohort and group enrollment, single sign-on and subscriptions, in the admin you already use."
+msgstr ""
+
+#. translators: %s: feature name, e.g. "Cohort Enrollment".
+#: assets/js/index.js:1
+#, js-format
+msgid "%s is included"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Everything in Pro"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "License size"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "license"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sample Academy"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Jane"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Introduction to WordPress"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The email could not be loaded."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Email preview"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Make enrollment feel like day one"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This is the welcome email every student sees the moment they enroll. Install VuloMail for free to add your branding, reorder sections or rewrite it, block by block."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Install VuloMail for free"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "See what it adds"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enable VuloMail"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This email is built with VuloMail. Activate the plugin to show it and edit it here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Activate VuloMail"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Edit in VuloMail"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "This email is editable in VuloMail. Use Edit in VuloMail to change its subject, text and layout. Changes show here after you save it there and reload this page."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Subject:"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Email Customizer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Preview the enrollment email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -569,6 +793,18 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Effortlessly configure and verify your WordPress-Moodle connection."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Single sign-on"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Point this site at your Moodle instance and confirm the two can reach each other."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -606,6 +842,10 @@ msgid "Connecting to Moodle"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Failed to connect to Moodle."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Courses Fetch"
 msgstr ""
 
@@ -614,7 +854,15 @@ msgid "Category Fetch"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Failed to fetch categories."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "User Creation"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Failed to create the test user."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -622,7 +870,15 @@ msgid "User Fetch"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Failed to get the test user."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "User Update"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Failed to update the test user. Verify that Moodle SMTP/email settings are configured correctly."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -630,7 +886,15 @@ msgid "User Enroll"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Failed to enroll the test user. Verify that Moodle SMTP/email settings are configured correctly."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "User Unenroll"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Failed to unenroll user."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -638,7 +902,15 @@ msgid "User Remove"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Enabling this option allows users to access Moodle courses directly, bypassing the need for login."
+msgid "Failed to delete user."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Let logged-in WordPress users open their Moodle courses without signing in again."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Buyers go straight from \"My Course\" into Moodle, no separate login."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -676,7 +948,7 @@ msgid "'<b>My Course</b>' menu will appear beneath the selected menu on the WooC
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Endpoint menu position - 'My Course'"
+msgid "'My Course' menu position"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -712,11 +984,11 @@ msgid "Gift someone"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "User notifications"
+msgid "Notifications"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Manage emails sent to new and existing users"
+msgid "Emails sent to new and existing users when they get course access."
 msgstr ""
 
 #. translators: %s: URL to WooCommerce email settings
@@ -730,23 +1002,147 @@ msgid "Disable new user registration email"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Expiry processing"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Control automatic course expiry and unenrollment processing."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "When enabled, users will not be automatically unenrolled from courses after their enrolment or access period expires. When disabled, expired users will be automatically unenrolled by the scheduled task."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Disable Automatic Course Unenrolment"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Set the maximum number of users to unenroll during each expiry-processing run. This helps control server load when processing expired enrollments."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Unenrollment limit per run"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Turn your Moodle™ courses into a learning business"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "MooWoodle connects one course to one buyer. Pro sells to whole groups, classrooms and subscribers, keeps everything in sync on its own, and lets students open Moodle™ without a second login."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Compare Free vs Pro"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "15-day money-back guarantee. Your courses, products and enrollments stay as they are."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "What Pro adds"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pick a plan"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Every plan includes every Pro feature. Plans differ only in how many sites you can activate."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Buy now"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Already bought MooWoodle Pro?"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Download it"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Get the plugin file and your license key from your account."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "My account"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Install and activate it"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Upload the file under Plugins → Add New Plugin, then activate it."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Upload plugin"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter your license key"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Come back to this tab: the license form appears here once MooWoodle Pro is active."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pro features are active on this site. Deactivate to free this activation for another site."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enter the API key from your account to unlock the Pro features on this site."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "License"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Activate MooWoodle Pro on this site with your license key."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Basic"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Advanced"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "System & Logs"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Manage advanced settings for synchronization, error logging, and connection handling."
+msgid "Connection timing, the synchronization schedule, and the error log."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Advance log"
+msgid "Connection & Schedule"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "<span class=\"highlighted-part\">Activating this option will log more detailed error information. Enable it only when essential, as it may result in a larger log file.</span>"
+msgid "Logs"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Lorem Ipsum is simply dummy text of"
+msgid "Connection & schedule"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "How long to wait for Moodle, and how often the automatic synchronization runs."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -782,15 +1178,19 @@ msgid "Automatic synchronization frequency"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Logs"
+msgid "Basic records MooWoodle’s usual messages and errors. Advanced also records every request sent to Moodle™ and its response, so the log grows quickly: turn it on only while troubleshooting."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Cohorts Synchronization"
+msgid "Manage how Moodle cohorts sync into products."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Fetch Moodle cohort on demand & generate products on demand."
+msgid "Cohort synchronization"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose how Moodle cohorts become products, then run the synchronization."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -818,11 +1218,15 @@ msgid "Update product information based on Moodle cohort data. <br><span class=\
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Courses Synchronization"
+msgid "Manage how Moodle courses sync into WooCommerce products."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Fetch Moodle courses & generate products on demand."
+msgid "Course synchronization"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose what is brought over from Moodle courses, then run the synchronization."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -866,10 +1270,6 @@ msgid "Moodle course groups are fetched and linked with products."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Product synchronization options"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Course information from Moodle is used to generate new products or refresh existing ones in WordPress."
 msgstr ""
 
@@ -883,10 +1283,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Update product information based on Moodle course data. <br><span class=\"highlighted-part\">Caution: This will overwrite all existing product details with those from Moodle course details.</span>"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "On-demand synchronization"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -914,15 +1310,23 @@ msgid "Initiate the immediate synchronization of all courses from Moodle to Word
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Users Synchronization"
+msgid "Users"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Synchronization on demand with automatic, real-time updates."
+msgid "Manage how accounts and profiles sync between systems."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "The synchronization flow specifies the direction of data transfer. To enable two-way synchronization, select both directions. This applies to existing users as well. With 'Real-time profile synchronization', user profile information will sync immediately whenever users update their profiles.<br><br> <span class='highlighted-part'>User uniqueness will be checked based on email. If the user exists in the other system, their profile information will be synchronized; otherwise, a new user will be created. <br>Synchronizing user information fails if the same username is found in another instance but linked to a different email address.</span>"
+msgid "User synchronization"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Which way accounts flow between WordPress and Moodle, and which profile details travel with them."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Choose which way accounts sync. Select both for two-way sync. Existing users are included.<br><span class='highlighted-part'>Users are matched by email: a match is updated, anyone else is created. A user is skipped when their username already belongs to a different email on the other site.</span>"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -930,7 +1334,7 @@ msgid "Synchronization flow between sites"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Users from the chosen roles will be added or updated in Moodle."
+msgid "Users with these roles are created or updated in Moodle."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -938,7 +1342,7 @@ msgid "WordPress user role to synchronize"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Users from the chosen roles will be added or updated in WordPress."
+msgid "Users with these roles are created or updated in WordPress."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -958,11 +1362,11 @@ msgid "Remove"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Define the user profile information mapping between WordPress and Moodle. Add multiple rows above to define all the profile data you wish to map. Any remaining profile field will be excluded from the synchronization process.<br>User will be created based on their e-mail id, hence email id can't be mapped."
+msgid "Pair the WordPress and Moodle profile fields to keep in sync. Fields you don't map aren't synced.<br>Email can't be mapped: it is how users are matched."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "If enabled, the real-time profile update scheduler will initiate based on the \"synchronization flow\" settings.<br>When a new user is added or updates their profile information, it will be synchronized between WordPress to Moodle, or vice versa, according to the profile information mapping settings above, based on the specified direction."
+msgid "Sync a profile as soon as a user is added or changes it, in the direction and with the fields set above."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -970,11 +1374,45 @@ msgid "Real-Time profile synchronization"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Synchronize users now"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Run a full user sync right away, using the direction, roles and field mapping above."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Users synchronized."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Could not synchronize users."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Loading…"
+msgstr ""
+
+#. translators: %s: page title, e.g. "Cohorts".
+#: assets/js/index.js:1
+#, js-format
+msgid "%s comes with MooWoodle Pro"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "See pricing"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample data. Your own records show here once it is on."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Product"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Enrolled users"
+msgid "Last sync"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -998,7 +1436,35 @@ msgid "Cohort information is presented with associated products and student enro
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Cohorts come from your Moodle™ site. Sync them to list every cohort here, link it to a product and enroll the whole cohort in one purchase."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No cohorts synced yet"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sync cohorts"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connect Moodle™"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample cohorts. Yours show here after the first sync."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sync Moodle™ cohorts, link them to products and enroll whole cohorts in one purchase."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Learning Unit"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Date"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1006,7 +1472,7 @@ msgid "Enrollment Date"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Status"
+msgid "Unenrollment Date"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1015,6 +1481,14 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Enroll Now"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "text-red"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "text-purple"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1034,6 +1508,34 @@ msgid "Enrollment records are presented, showing students, their courses, enroll
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Enrollments"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A student is enrolled in Moodle™ when they buy a course product. Link your courses to products, and every enrollment shows here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No enrollments yet"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Go to courses"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enrollment settings"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample enrollments. Yours show here after the first purchase."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Every student enrollment in one place: enroll or unenroll students, by course, group or cohort."
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Failed to load categories"
 msgstr ""
 
@@ -1042,15 +1544,11 @@ msgid "Short name"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Category"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Course duration"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Edit product"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enrolled users"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1078,11 +1576,31 @@ msgid "Update product"
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Select Category"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Failed to load courses"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Comprehensive course data is displayed here, including linked products, enrollment numbers, and related details."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Courses come from your Moodle™ site. Connect it, then sync to list every course here and sell it as a WooCommerce product."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No courses synced yet"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sync courses"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A preview with sample courses. Yours show here after the first sync."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1095,10 +1613,6 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "WooCommerce course selling"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Course synchronization"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1246,55 +1760,715 @@ msgid "Course variations support"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Free vs Pro comparison"
+msgid "Included"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "See what you get with MooWoodle Pro"
+msgid "Not included"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Get Pro Access Today!"
+msgid "Everything in Free, plus the tools to sell to groups, subscribers and classrooms"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Keep every course, product and enrollment you have today. Pro adds automation, Single Sign-On and new ways to sell on top."
+msgstr ""
+
+#. translators: %s: lowest Pro license price, e.g. $199.
+#: assets/js/index.js:1
+#, js-format
+msgid "Plans from %s"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "15-day money-back guarantee"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Included in Free"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "More with Pro"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Compare feature by feature"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Pro includes every Free feature. Rows marked Pro only are what you unlock."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Feature"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Free"
 msgstr ""
 
+#. translators: %d: number of features only in Pro.
 #: assets/js/index.js:1
-msgid "Pro"
+#, js-format
+msgid "+%d with Pro"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Moowoodle marketplace concept illustration"
+msgid "Pro only"
+msgstr ""
+
+#. translators: %d: number of features only in Pro.
+#: assets/js/index.js:1
+#, js-format
+msgid "Unlock all %d Pro features today"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Powering modern eLearning businesses worldwide"
+msgid "Every plan includes every Pro feature. Plans differ only in how many sites you activate."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "From individual educators to large training organizations, MooWoodle helps simplify course selling, learner management, and Moodle-WooCommerce integration at scale."
+msgid "Critical"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Sell course with WooCommerce"
+msgid "Warning"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Automate course enrollments"
+msgid "Info"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Classroom, cohort based learning"
+msgid "just now"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Seamless Single Sign-On experiences"
+msgid "New"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Upgrade Now"
+msgid "Today"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Enrolled"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Expired"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "The dashboard figures could not be loaded. Reload the page, or check Settings → System & Logs."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Loading dashboard"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Test your Moodle™ connection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Moodle™ connected"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your site URL and token are saved. Run the test to confirm the two sites can reach each other."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Test connection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connect your Moodle™ site"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Add your Moodle™ site URL and a web service token. Courses sync and buyers are enrolled once it’s connected."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connect Moodle™ Site"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sync your courses"
+msgstr ""
+
+#. translators: %s: number of synced courses.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s course synced"
+msgid_plural "%s courses synced"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "Bring your Moodle™ courses into WordPress."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Put a course on sale"
+msgstr ""
+
+#. translators: %s: number of courses on sale.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s course on sale"
+msgid_plural "%s courses on sale"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "Create a WooCommerce product for a course so students can buy it."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Create products"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Get your first enrollment"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "First enrollment received"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "When someone buys a course, MooWoodle enrolls them in Moodle™ and it shows here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "View courses"
+msgstr ""
+
+#. translators: %s: number of orders.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s paid order isn’t enrolled yet"
+msgid_plural "%s paid orders aren’t enrolled yet"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "They are Processing. MooWoodle enrolls buyers in Moodle™ when an order is marked Completed, so until then they have paid but can’t open the course."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Review orders"
+msgstr ""
+
+#. translators: %s: number of courses.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s ended course is still for sale"
+msgid_plural "%s ended courses are still for sale"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "Buyers can still purchase a course whose end date has passed. Unpublish the product or update the course dates in Moodle™."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Review courses"
+msgstr ""
+
+#. translators: %s: number of courses.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s course isn’t for sale yet"
+msgid_plural "%s courses aren’t for sale yet"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "They are synced from Moodle™ but have no WooCommerce product, so no one can buy them."
+msgstr ""
+
+#. translators: 1: percentage drop, 2: number of days.
+#: assets/js/index.js:1
+#, js-format
+msgid "New enrollments are down %1$s%% on the previous %2$s days"
+msgstr ""
+
+#. translators: 1: enrollments this period, 2: enrollments in the previous period.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$s this period against %2$s before it. Check the courses that usually sell best."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "See courses"
+msgstr ""
+
+#. translators: 1: number of courses, 2: number of days.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$s course on sale had no enrollments in %2$s days"
+msgid_plural "%1$s courses on sale had no enrollments in %2$s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "Review their price and product page, or feature them to bring in students."
+msgstr ""
+
+#. translators: 1: number of courses, 2: number of days.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$s course ends in the next %2$s days"
+msgid_plural "%1$s courses end in the next %2$s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "Plan the next run in Moodle™ and sync it, so the product stays on sale."
+msgstr ""
+
+#. translators: 1: number of students, 2: number of days.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$s student’s access ends in the next %2$s days"
+msgid_plural "%1$s students’ access ends in the next %2$s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "A good moment to offer a renewal or the next course."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "See enrollments"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "A course sync is running"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Course figures update when it finishes."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "View progress"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Get MooWoodle ready"
+msgstr ""
+
+#. translators: 1: steps done, 2: total steps.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$s of %2$s steps done. Each one unlocks the next."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Setup progress"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "(done)"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "How to get a token"
+msgstr ""
+
+#. translators: %1$s: number of days (used twice).
+#: assets/js/index.js:1
+#, js-format
+msgid "Last %1$s days, compared with the %1$s days before"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Reporting period"
+msgstr ""
+
+#. translators: %s: number of days; "30d" means 30 days.
+#: assets/js/index.js:1
+#, js-format
+msgid "%sd"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Course revenue"
+msgstr ""
+
+#. translators: 1: an amount, 2: number of days.
+#. translators: 1: a number, 2: number of days.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$s the %2$s days before"
+msgstr ""
+
+#. translators: %s: an amount.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s per new enrollment"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "New enrollments"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Active students"
+msgstr ""
+
+#. translators: %s: number of unenrollments.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s unenrolled in this period"
+msgid_plural "%s unenrolled in this period"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of extra unenrollments.
+#: assets/js/index.js:1
+#, js-format
+msgid "+%s leaving"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Courses on sale"
+msgstr ""
+
+#. translators: %s: number of synced courses.
+#: assets/js/index.js:1
+#, js-format
+msgid "of %s synced courses"
+msgstr ""
+
+#. translators: %s: number of courses.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s unlisted"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Needs your attention"
+msgstr ""
+
+#. translators: %s: number of items.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s thing to look at"
+msgid_plural "%s things to look at"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "Nothing waiting on you"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Show fewer"
+msgstr ""
+
+#. translators: %s: number of items.
+#: assets/js/index.js:1
+#, js-format
+msgid "Show all %s"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Your courses are connected, on sale and enrolling students."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Course revenue per day"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "New enrollments per day"
+msgstr ""
+
+#. translators: 1: an amount, 2: number of days.
+#. translators: 1: number of enrollments, 2: number of days.
+#: assets/js/index.js:1
+#, js-format
+msgid "%1$s in the last %2$s days"
+msgid_plural "%1$s in the last %2$s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "Chart"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Revenue"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No course revenue in this period yet. Sales of course products show up here."
+msgstr ""
+
+#. translators: %s: number of enrollments.
+#: assets/js/index.js:1
+#, js-format
+msgid "%s enrollment"
+msgid_plural "%s enrollments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/index.js:1
+msgid "No new enrollments in this period yet. Each purchase of a course product shows up here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Top courses"
+msgstr ""
+
+#. translators: %s: number of days.
+#: assets/js/index.js:1
+#, js-format
+msgid "By new enrollments, last %s days"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "All courses"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Deleted course"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Courses with new enrollments in this period are ranked here."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Moodle™ connection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Not connected"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Status"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Connected"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Courses synced"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Categories"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Course sync"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Running"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Idle"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Latest enrollments"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Most recent first"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "View all"
+msgstr ""
+
+#. translators: %s: name of the next setup step.
+#: assets/js/index.js:1
+#, js-format
+msgid "No enrollments yet. Next step: %s."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No enrollments yet."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Single Sign-On"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Students open Moodle™ courses straight from WordPress, without a second login."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sell a Moodle™ cohort as one product and enroll the whole group at once."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Classroom seats"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Teams and schools buy several seats and assign them to their learners."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Gift a course"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Customers buy a course for someone else, right at checkout."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Subscription courses"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Sell access on a recurring plan instead of a one-off price."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Automatic sync"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Courses, cohorts and users stay in step with Moodle™ on a schedule."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Documentation"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Guides for connecting Moodle™, syncing courses and selling them."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Video tutorials"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Watch the setup, from the Moodle™ token to the first enrollment."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Community forum"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Ask on WordPress.org and get answers from our team and other users."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Test the Moodle™ connection"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Checks the site URL, the token and each web service function MooWoodle needs."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Check the logs"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Every request to Moodle™ and its error. Attach them when you contact support."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Contact support"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Send our team a ticket and get a reply by email."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Custom development"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "We build tailored features for eLearning sites."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Manage plan"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Download MooWoodle Pro, manage license keys and renew."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Turn your store into a catalog with enquiry-based sales."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Back-in-stock alerts and wishlists for WooCommerce."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Do more with MooWoodle Pro"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Group and classroom sales, single sign-on, gifting and subscriptions, in the admin you already use."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Learn MooWoodle"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Guides, videos and the community"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Help & Support"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Most problems are a broken connection or a failed sync. Still stuck? We are a message away."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Troubleshoot first"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Talk to our team"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "More from the MooWoodle team"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Free plugins for your WooCommerce store"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Active"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: assets/js/index.js:1
+#, js-format
+msgid "Get %s Pro"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1309,149 +2483,14 @@ msgstr ""
 msgid "Error!"
 msgstr ""
 
+#. translators: %s: Plugin slug or plugin name.
 #: assets/js/index.js:1
 #, js-format
 msgid "Could not install \"%s\"."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Documentation"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Step-by-step guides to set up and manage your marketplace."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Explore Docs"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Expert consultation"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Get tailored advice from our marketplace specialists."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Book Consultation"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Seamless Moodle integration"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Connect your WooCommerce store with Moodle and automatically manage courses, enrollments, and learner access from one place."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Sell courses with WooCommerce"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Turn Moodle courses into purchasable WooCommerce products and monetize your learning platform with flexible checkout and payment options."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Single Sign-On access"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Allow learners to access their Moodle courses directly from WordPress without logging in multiple times."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Classroom & bulk enrollment"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Enable teachers, companies, and training centers to purchase multiple seats and assign courses to learners with ease."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Course gifting made simple"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Let customers purchase and gift courses to friends, students, employees, or team members directly during checkout."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Keep user profiles synchronized between WordPress and Moodle automatically for a smooth and connected learning experience."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Automatic course synchronization"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Fetch Moodle courses instantly and keep WooCommerce products updated with the latest course information."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Cohort synchronization & group learning"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Sync Moodle cohorts with WooCommerce products to streamline group enrollments and organization-based learning."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Welcome to MooWoodle"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Connect WordPress, WooCommerce, and Moodle to sell courses, automate enrollments, and deliver a seamless eLearning experience from a single platform."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Build a smarter eLearning platform"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Unlock advanced synchronization, automation, and enrollment features to create a professional learning experience for individuals, teams, and institutions."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Trusted by growing eLearning businesses"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Create, manage, and scale your online learning platform with confidence. From individual instructors to training organizations, MooWoodle helps simplify course selling and learner management."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "15-day money-back guarantee"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Extend your website"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "CatalogX Pro"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Advanced product catalog with enhanced enquiry features and premium templates"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "CatalogX"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Turn your store into a product catalog with enquiry-based sales"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Installing..."
+msgid "Installing…"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1459,79 +2498,73 @@ msgid "Install"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Notifima Pro"
+msgid "Good morning"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Advanced stock alerts, wishlist features, and premium notification system"
+msgid "Good afternoon"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Notifima"
+msgid "Good evening"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Advanced stock alerts and wishlist features for WooCommerce"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Need help getting started?"
+msgid "Overview"
 msgstr ""
 
 #: assets/js/index.js:1
 msgid "Free vs Pro"
 msgstr ""
 
+#. translators: 1: "Good morning" or similar, 2: the admin's first name.
 #: assets/js/index.js:1
-msgid "How to Set Up moowoodle Marketplace"
+#, js-format
+msgid "%1$s, %2$s"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "A step-by-step guide to setting up your multivendor marketplace."
+msgid "How your courses are selling, what needs a look, and the next step to take."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Official documentation"
+msgid "Overview, quick links and Free vs Pro."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Step-by-step guides for every moowoodle feature."
+msgid "Documentation, videos, the forum, troubleshooting and contacting our team."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "YouTube tutorials"
+msgid "Moodle courses linked to your products."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Watch videos on marketplace setup, store management, payments, and more."
+msgid "Moodle cohorts sold as products."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "WordPress support forum"
+msgid "Who is enrolled in which course."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Ask questions and get expert guidance from the WordPress community."
+msgid "Manage Plan"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Custom development"
+msgid "Contact Support"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Get personalized assistance and tailored solutions built for your eLearning platform."
+msgid "Search…"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Get fast help, expert guidance, and easy-to-follow resources - all in one place."
+msgid "Everything"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Community & forums"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Documentation & Learning"
+msgid "Pages"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1551,15 +2584,11 @@ msgid "<b>Synchronize Courses in Bulk:</b> Effortlessly synchronize multiple cou
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "<b>Automatic User Synchronization for Moodle™ and WordPress:</b>Syncs users between Moodle™ and WordPress for seamless account management across both platforms."
+msgid "<b>Automatic User Synchronization for Moodle™ and WordPress:</b> Syncs users between Moodle™ and WordPress for seamless account management across both platforms."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Manage Plan"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Contact Support"
+msgid "Upgrade Now"
 msgstr ""
 
 #: assets/js/block/moodle-enrollment-mapping/block.json

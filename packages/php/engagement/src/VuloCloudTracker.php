@@ -194,11 +194,6 @@ class VuloCloudTracker {
 
     /**
      * Retry a failed registration quietly on a later admin visit (once per day at most). Also
-     * fires once for an already-connected site that hasn't synced its owner link yet - a site
-     * that first registered before ownerEmail/ownerFirstName/ownerLastName existed is otherwise
-     * stuck Anonymous forever, since VuloCloud only resolves/attaches a Customer at registration
-     * time and a connected site never registers again on its own. VuloCloud's register endpoint
-     * reuses (reactivates) the same row for an already-known domain, so this is safe to re-send.
      */
     public function maybe_retry_registration(): void {
         if ( ! $this->is_tracking_enabled() || ! $this->is_configured() || wp_doing_ajax() ) {
@@ -404,39 +399,57 @@ class VuloCloudTracker {
     }
 
     /**
-     * The site owner's email/name, best-effort - the current user if there is one (an admin
-     * accepting consent, or revisiting while a registration retry runs), else just the site's
-     * admin email with no name (e.g. the daily cron, which has no current user at all). Shared by
-     * `get_tracking_payload()`'s 'Email' field and `registration_body()`'s `ownerEmail`/
-     * `ownerFirstName`/`ownerLastName` -- unverified either way, see that method's doc comment.
+     * The site owner's email/name, best-effort.
      *
      * @return array {email: string, first_name: string, last_name: string}
      */
     private function get_owner_info(): array {
         $current_user = wp_get_current_user();
 
+        // No logged-in session - the common case for a WP-Cron-triggered re-registration, not
+        // just a one-off. Still worth a name: the admin_email almost always belongs to a real WP
+        // user account (whoever set up the site), it's just not the one making *this* request.
         if ( ! $current_user->exists() || ! $current_user->user_email ) {
+            $admin_email = sanitize_email( get_bloginfo( 'admin_email' ) );
+            $admin_user  = $admin_email ? get_user_by( 'email', $admin_email ) : false;
+
+            if ( $admin_user ) {
+                return $this->owner_info_from_user( $admin_user, $admin_email );
+            }
+
             return array(
-                'email'      => sanitize_email( get_bloginfo( 'admin_email' ) ),
+                'email'      => $admin_email,
                 'first_name' => '',
                 'last_name'  => '',
             );
         }
 
-        $first_name = $current_user->first_name;
-        $last_name  = $current_user->last_name;
+        return $this->owner_info_from_user( $current_user, sanitize_email( $current_user->user_email ) );
+    }
 
-        if ( ! $first_name && ! $last_name && $current_user->display_name ) {
-            // No profile first/last name set - split "Jane Doe" into the two fields VuloCloud's
-            // Customer record requires for a brand-new owner; "Jane" alone (no space) becomes
-            // just a first name, same as a single-word display name would.
-            $parts      = preg_split( '/\s+/', trim( $current_user->display_name ), 2 );
+    /**
+     * Shared name-extraction for both the logged-in-user and admin-email-lookup paths above -
+     * first/last name fields first, falling back to splitting display_name when a user account
+     * has a display name but never filled in first/last (common for an auto-created admin user).
+     *
+     * @param \WP_User $user  The resolved WP user, however it was found.
+     * @param string   $email Already-sanitized email to report back (may differ from $user's own
+     *                         if a caller resolves a different address - not the case today, but
+     *                         keeps this helper from re-deriving it).
+     * @return array {email: string, first_name: string, last_name: string}
+     */
+    private function owner_info_from_user( \WP_User $user, string $email ): array {
+        $first_name = $user->first_name;
+        $last_name  = $user->last_name;
+
+        if ( ! $first_name && ! $last_name && $user->display_name ) {
+            $parts      = preg_split( '/\s+/', trim( $user->display_name ), 2 );
             $first_name = $parts[0] ?? '';
             $last_name  = $parts[1] ?? '';
         }
 
         return array(
-            'email'      => sanitize_email( $current_user->user_email ),
+            'email'      => $email,
             'first_name' => sanitize_text_field( $first_name ),
             'last_name'  => sanitize_text_field( $last_name ),
         );
@@ -571,11 +584,6 @@ class VuloCloudTracker {
 
     /**
      * Build the `/connected-sites/register` request body. `ownerEmail`/`ownerFirstName`/
-     * `ownerLastName` let VuloCloud attach this site to a real Customer instead of leaving it
-     * Organization-only - unverified (read straight out of this site's own WordPress user/admin
-     * email, never proven to belong to whoever is actually submitting this request), same as
-     * every other field here; omitted entirely when there's no name to send (VuloCloud only
-     * creates a new Customer when it has both names, and just skips linking otherwise).
      *
      * @param array       $payload Snapshot to send.
      * @param string|null $purpose Optional `purpose` field for a one-time registration.
@@ -766,9 +774,6 @@ class VuloCloudTracker {
      * is on but no connection has been established -- otherwise this is invisible to an admin
      * unless they enable `WP_DEBUG` and read the PHP error log themselves.
      *
-     * The `is-dismissible` class only gets WP core's cosmetic per-page-load close button (no
-     * persistence - it reappears on the next admin page load); the link below is this class's
-     * own persistent dismiss, routed through handle_dismiss_registration_error_notice().
      */
     public function render_registration_error_notice(): void {
         if ( ! $this->is_tracking_enabled() || $this->is_connected() || ! current_user_can( 'manage_options' ) ) {
