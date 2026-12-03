@@ -75,6 +75,7 @@ class VuloCloudTracker {
         // Retry a failed registration quietly on later admin visits - only ever after consent.
         add_action( 'admin_init', array( $this, 'maybe_retry_registration' ) );
         add_action( 'admin_notices', array( $this, 'render_registration_error_notice' ) );
+        add_action( 'admin_post_' . $this->dismiss_action(), array( $this, 'handle_dismiss_registration_error_notice' ) );
 
         add_action( 'init', array( $this, 'ensure_daily_report_scheduled' ) );
         add_action( $this->cron_hook(), array( $this, 'report_current_state' ) );
@@ -192,14 +193,25 @@ class VuloCloudTracker {
     }
 
     /**
-     * Retry a failed registration quietly on a later admin visit (once per day at most).
+     * Retry a failed registration quietly on a later admin visit (once per day at most). Also
+     * fires once for an already-connected site that hasn't synced its owner link yet - a site
+     * that first registered before ownerEmail/ownerFirstName/ownerLastName existed is otherwise
+     * stuck Anonymous forever, since VuloCloud only resolves/attaches a Customer at registration
+     * time and a connected site never registers again on its own. VuloCloud's register endpoint
+     * reuses (reactivates) the same row for an already-known domain, so this is safe to re-send.
      */
     public function maybe_retry_registration(): void {
-        if ( ! $this->is_tracking_enabled() || ! $this->is_configured() || $this->is_connected() || wp_doing_ajax() ) {
+        if ( ! $this->is_tracking_enabled() || ! $this->is_configured() || wp_doing_ajax() ) {
             return;
         }
 
-        $last_attempt   = (int) $this->get_connection()['last_register_attempt'];
+        $connection = $this->get_connection();
+
+        if ( $this->is_connected() && $connection['owner_link_synced'] ) {
+            return;
+        }
+
+        $last_attempt   = (int) $connection['last_register_attempt'];
         $retry_interval = (int) apply_filters( $this->config['plugin_id'] . '_tracking_register_retry_interval', DAY_IN_SECONDS );
 
         if ( $last_attempt && ( time() - $last_attempt ) < $retry_interval ) {
@@ -295,6 +307,7 @@ class VuloCloudTracker {
                 'connected_at'          => current_time( 'mysql' ),
                 'last_reported_at'      => current_time( 'mysql' ),
                 'last_register_attempt' => 0,
+                'owner_link_synced'     => true,
             )
         );
 
@@ -708,12 +721,14 @@ class VuloCloudTracker {
         return wp_parse_args(
             get_option( $this->connection_option_key(), array() ),
             array(
-                'site_id'               => '',
-                'secret_enc'            => '',
-                'connected_at'          => '',
-                'last_reported_at'      => '',
-                'last_register_attempt' => 0,
-                'last_register_error'   => '',
+                'site_id'                       => '',
+                'secret_enc'                    => '',
+                'connected_at'                  => '',
+                'last_reported_at'              => '',
+                'last_register_attempt'         => 0,
+                'last_register_error'           => '',
+                'last_register_error_dismissed' => '',
+                'owner_link_synced'             => false,
             )
         );
     }
@@ -750,15 +765,20 @@ class VuloCloudTracker {
      * Dismissible notice naming the actual reason registration is still failing, once consent
      * is on but no connection has been established -- otherwise this is invisible to an admin
      * unless they enable `WP_DEBUG` and read the PHP error log themselves.
+     *
+     * The `is-dismissible` class only gets WP core's cosmetic per-page-load close button (no
+     * persistence - it reappears on the next admin page load); the link below is this class's
+     * own persistent dismiss, routed through handle_dismiss_registration_error_notice().
      */
     public function render_registration_error_notice(): void {
         if ( ! $this->is_tracking_enabled() || $this->is_connected() || ! current_user_can( 'manage_options' ) ) {
             return;
         }
 
-        $reason = $this->get_connection()['last_register_error'];
+        $connection = $this->get_connection();
+        $reason     = $connection['last_register_error'];
 
-        if ( '' === $reason ) {
+        if ( '' === $reason || hash( 'sha256', $reason ) === $connection['last_register_error_dismissed'] ) {
             return;
         }
         ?>
@@ -772,9 +792,45 @@ class VuloCloudTracker {
                     esc_html( $reason )
                 );
                 ?>
+                <a class="button button-link" href="<?php echo esc_url( $this->dismiss_registration_error_url() ); ?>">
+                    <?php esc_html_e( 'Dismiss', $this->config['plugin_id'] ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain ?>
+                </a>
             </p>
         </div>
         <?php
+    }
+
+    /**
+     * Nonced admin-post link for the persistent dismiss above.
+     *
+     * @return string
+     */
+    private function dismiss_registration_error_url(): string {
+        return wp_nonce_url(
+            admin_url( 'admin-post.php?action=' . $this->dismiss_action() ),
+            $this->dismiss_nonce_action()
+        );
+    }
+
+    /**
+     * Persist the dismissal, keyed by a hash of the current error message so a *different*
+     * failure reason (e.g. the admin fixes one problem and hits another) still surfaces -
+     * dismissing a stale reason never silences a new one.
+     */
+    public function handle_dismiss_registration_error_notice(): void {
+        check_admin_referer( $this->dismiss_nonce_action() );
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'You are not allowed to do this.', $this->config['plugin_id'] ), 403 ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain
+        }
+
+        $reason = $this->get_connection()['last_register_error'];
+        if ( '' !== $reason ) {
+            $this->save_connection( array( 'last_register_error_dismissed' => hash( 'sha256', $reason ) ) );
+        }
+
+        wp_safe_redirect( wp_get_referer() ?: admin_url() );
+        exit;
     }
 
     /**
@@ -963,6 +1019,24 @@ class VuloCloudTracker {
      */
     private function nonce_action(): string {
         return $this->config['plugin_id'] . '_deactivation_nonce';
+    }
+
+    /**
+     * Registration-error-notice dismiss admin_post action name, derived from the plugin id.
+     *
+     * @return string
+     */
+    private function dismiss_action(): string {
+        return $this->config['plugin_id'] . '_dismiss_telemetry_error';
+    }
+
+    /**
+     * Registration-error-notice dismiss nonce action name, derived from the plugin id.
+     *
+     * @return string
+     */
+    private function dismiss_nonce_action(): string {
+        return $this->config['plugin_id'] . '_dismiss_telemetry_error_nonce';
     }
 
 }

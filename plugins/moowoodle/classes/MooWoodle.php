@@ -150,7 +150,7 @@ final class MooWoodle {
         $this->services['block']            = new Block();
         $this->services['frontendscripts']  = new FrontendScripts();
         $this->services['endpoint']         = new Endpoint();
-        $this->services['communications']   = new Communications();
+        $this->services['engagement_provider'] = new EngagementProvider();
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
         $this->services['cron']             = new Cron();
         $this->initialize_moowoodle_log();

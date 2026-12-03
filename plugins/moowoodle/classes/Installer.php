@@ -81,6 +81,7 @@ class Installer {
         update_option( Util::MOOWOODLE_SETTINGS['system-logs'], $system_log_settings );
         update_option( Util::MOOWOODLE_SETTINGS['synchronize-course'], $course_settings );
         update_option( Util::MOOWOODLE_SETTINGS['synchronize-user'], $user_settings );
+        update_option( Util::MOOWOODLE_OTHER_SETTINGS['installed'], 1, false );
     }
 
     /**

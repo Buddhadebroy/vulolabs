@@ -222,6 +222,7 @@ class Notices {
                 'content'   => $campaign['content'],
                 'actions'   => $campaign['actions'] ?? array(),
                 'frequency' => $frequency,
+                'immediate' => ! empty( $campaign['immediate'] ),
             )
         );
 
@@ -283,6 +284,11 @@ class Notices {
 
         $priority = isset( $notice['priority'] ) ? (int) $notice['priority'] : self::DEFAULT_PRIORITIES[ $notice['type'] ];
 
+        // Opts a notice out of the "one promotional notice at a time" cap regardless of its
+        // type - e.g. a time-sensitive notice that still needs to carry a promotional type
+        // (and its styling/default priority) rather than being recast as 'operational'.
+        $immediate = ! empty( $notice['immediate'] );
+
         $frequency = array(
             'max_impressions' => isset( $notice['frequency']['max_impressions'] ) ? (int) $notice['frequency']['max_impressions'] : null,
             'cooldown_days'   => isset( $notice['frequency']['cooldown_days'] ) ? (int) $notice['frequency']['cooldown_days'] : null,
@@ -315,6 +321,7 @@ class Notices {
                 $actions
             ),
             'frequency' => $frequency,
+            'immediate' => $immediate,
         );
     }
 
@@ -328,7 +335,7 @@ class Notices {
             return; // Duplicate within this request.
         }
 
-        if ( ! Engagement::instance()->storage->is_notice_eligible( $notice['id'], $notice['frequency'], $this->is_operational_type( $notice['type'] ) ) ) {
+        if ( ! Engagement::instance()->storage->is_notice_eligible( $notice['id'], $notice['frequency'], $this->skips_frequency_cap( $notice ) ) ) {
             return;
         }
 
@@ -336,7 +343,9 @@ class Notices {
     }
 
     /**
-     * Current queue, sorted by priority, capped to one promotional notice at a time.
+     * Current queue, sorted by priority, capped to one promotional notice at a time - a notice
+     * that skips_frequency_cap() (operational/system type, or `immediate: true`) is shown
+     * every time it's eligible instead of waiting its turn behind that one slot.
      *
      * @return array
      */
@@ -350,17 +359,17 @@ class Notices {
             }
         );
 
-        $operational      = array();
-        $top_promotional  = null;
+        $uncapped        = array();
+        $top_promotional = null;
         foreach ( $queue as $notice ) {
-            if ( $this->is_operational_type( $notice['type'] ) ) {
-                $operational[] = $notice;
+            if ( $this->skips_frequency_cap( $notice ) ) {
+                $uncapped[] = $notice;
             } elseif ( null === $top_promotional ) {
                 $top_promotional = $notice; // Highest priority wins - $queue is already sorted.
             }
         }
 
-        return null === $top_promotional ? $operational : array_merge( $operational, array( $top_promotional ) );
+        return null === $top_promotional ? $uncapped : array_merge( $uncapped, array( $top_promotional ) );
     }
 
     /**
@@ -497,6 +506,19 @@ class Notices {
      */
     private function is_operational_type( $type ) {
         return in_array( $type, array( 'system', 'operational' ), true );
+    }
+
+    /**
+     * Whether a notice skips both the frequency/impression cap and the "one promotional notice
+     * at a time" display cap - true for 'system'/'operational' types (as before), or for any
+     * notice explicitly marked `immediate: true` regardless of its type, e.g. a time-sensitive
+     * `product_discovery` notice that still wants that type's priority/styling.
+     *
+     * @param array $notice Normalized notice.
+     * @return bool
+     */
+    private function skips_frequency_cap( array $notice ) {
+        return $this->is_operational_type( $notice['type'] ) || ! empty( $notice['immediate'] );
     }
 
     /**

@@ -10,3 +10,11 @@ defined( 'ABSPATH' ) || exit;
 define( 'MOOWOODLE_PLUGIN_VERSION', '3.5.1' );
 define( 'MOOWOODLE_PRO_SHOP_URL', 'https://dualcube.com/product/moowoodle-pro/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=moowoodle' );
 define( 'MOOWOODLE_PLUGIN_SLUG', 'moowoodle' );
+
+if ( ! defined( 'MOOWOODLE_VULOCLOUD_URL' ) ) {
+	define( 'MOOWOODLE_VULOCLOUD_URL', 'https://store.vulolabs.com' );
+}
+
+if ( ! defined( 'MOOWOODLE_VULOCLOUD_ORGANIZATION_ID' ) ) {
+	define( 'MOOWOODLE_VULOCLOUD_ORGANIZATION_ID', 'b3235308-51a9-48db-ba2b-be76b93663c8' );
+}
