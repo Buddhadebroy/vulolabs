@@ -1,5 +1,5 @@
 {
-    "name": "multivendorx/engagement",
+    "name": "vulolabs/engagement",
     "description": "Shared MultivendorX Engagement Framework: notices, campaigns, events, telemetry consent.",
     "type": "library",
     "license": "GPL-2.0-or-later",

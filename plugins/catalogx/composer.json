@@ -37,7 +37,7 @@
     },
     "require": {
         "php": ">=8.0",
-        "multivendorx/engagement": "*",
+        "vulolabs/engagement": "*",
         "vulolabs/integrations": "*"
     },
     "config": {
