@@ -9,7 +9,6 @@ namespace MooWoodle\Discovery;
 
 use MooWoodle\Util;
 use VuloLabs\Engagement\Engagement;
-use VuloLabs\Integrations\CompanionInstaller;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,31 +31,9 @@ defined( 'ABSPATH' ) || exit;
 class Communications {
 
 	/**
-	 * @var CompanionInstaller
-	 */
-	private $companion_installer;
-
-	/**
 	 * Requests all of MooWoodle's admin notices from the shared framework, if available.
 	 */
 	public function __construct() {
-		// Only ever installs/activates VuloMail when the admin clicks "Install and activate"
-		// below -- never silently.
-		$this->companion_installer = new class() extends CompanionInstaller {
-			public function __construct() {
-				parent::__construct(
-					'moowoodle_install_vulomail',
-					array( 'vulomail' => '\VuloMail\VuloMail' )
-				);
-			}
-
-			protected function log( $error ) {
-				Util::log( $error );
-			}
-		};
-
-		add_action( 'admin_notices', array( $this, 'render_install_error_notice' ) );
-
 		if ( ! class_exists( Engagement::class ) ) {
 			return;
 		}
@@ -67,28 +44,13 @@ class Communications {
 	}
 
 	/**
-	 * Shown after "Install and activate" fails -- e.g. this server can't reach wordpress.org --
-	 * which otherwise looks like the button just did nothing.
-	 */
-	public function render_install_error_notice() {
-		if ( 'error' !== $this->companion_installer->result() || ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
-		?>
-		<div class="notice notice-warning is-dismissible">
-			<p>
-				<?php esc_html_e( 'MooWoodle could not install VuloMail automatically -- this server could not reach WordPress.org. Please install and activate "VuloMail" manually from Plugins → Add New.', 'moowoodle' ); ?>
-			</p>
-		</div>
-		<?php
-	}
-
-	/**
 	 * Announces VuloMail as the dedicated email customization path. Shows by default
 	 * ('operational' -- no impression cap) until it's installed and active; always dismissible
 	 * by the admin in the meantime. Same pattern as Notifima's/CatalogX's own announcement
 	 * notice, minus the VuloForm half - MooWoodle has no form to migrate, only the enrollment
 	 * email template VuloMail integrates with (classes/Integrations/VuloMail/Templates.php).
+	 * Never installs or activates anything itself - the "Install VuloMail" button links to
+	 * WordPress's own plugin search screen, so the admin installs and activates it themselves.
 	 */
 	public function request_email_customization_notice() {
 		if ( ! is_admin() || class_exists( '\VuloMail\VuloMail' ) ) {
@@ -109,10 +71,10 @@ class Communications {
 				),
 				'actions' => array(
 					array(
-						'id'    => 'install',
-						'label' => __( 'Install and activate', 'moowoodle' ),
+						'id'    => 'install_vulomail',
+						'label' => __( 'Install VuloMail', 'moowoodle' ),
 						'type'  => 'url',
-						'url'   => $this->companion_installer->install_url(),
+						'url'   => admin_url( 'plugin-install.php?s=vulomail&tab=search&type=term' ),
 					),
 					array(
 						'id'    => 'learn_more',
