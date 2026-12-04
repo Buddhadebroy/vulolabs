@@ -186,11 +186,6 @@ MooWoodle's plugin blocks under `src/blocks/` are compiled with webpack. Their h
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/user)
 
-This plugin also bundles a shared PHP package under `vendor/vulolabs/` (installed via Composer, not hand-written here) - its maintained source is public too:
-
-[vulolabs/engagement source](https://github.com/vulolabs/vulolabs/tree/main/packages/php/engagement) - shared telemetry-consent and admin-notice framework.
-[vulolabs/integrations source](https://github.com/vulolabs/vulolabs/tree/main/packages/php/integrations) - shared VuloMail integration base classes.
-
 == Frequently Asked Questions ==
 
 **= Can I sell Moodle LMS courses with WooCommerce? =**  

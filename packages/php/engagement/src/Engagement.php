@@ -123,7 +123,6 @@ class Engagement {
         delete_option( $plugin_id . '_engagement_activated_at' );
         delete_option( $plugin_id . '_engagement_setup_dispatched' );
         delete_transient( $plugin_id . '_vulocloud_verification_token' );
-        wp_clear_scheduled_hook( $plugin_id . '_site_telemetry_daily' );
     }
 
     /** Register a plugin as an Engagement Framework provider. */

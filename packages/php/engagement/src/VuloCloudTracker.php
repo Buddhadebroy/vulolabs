@@ -16,9 +16,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Required $config keys: plugin_id, plugin_version, vulocloud_url, vulocloud_org_id,
  * rest_namespace, plugin_label.
- * Optional: plugin_file (enables deactivation cron-clear), pro_version, plugin_base +
- * vendor_script_handle + admin_script_handle + admin_style_handle (all four enable the
- * deactivation popup).
+ * Optional: pro_version, plugin_base + vendor_script_handle + admin_script_handle +
+ * admin_style_handle (all four enable the deactivation popup).
  *
  * @package VuloLabs\Engagement
  */
@@ -44,7 +43,6 @@ class VuloCloudTracker {
                 'rest_namespace'       => '',
                 'plugin_label'         => '',
                 'pro_version'          => '',
-                'plugin_file'          => '',
                 'plugin_base'          => '',
                 'vendor_script_handle' => '',
                 'admin_script_handle'  => '',
@@ -60,18 +58,12 @@ class VuloCloudTracker {
         add_action( 'admin_notices', array( $this, 'render_registration_error_notice' ) );
         add_action( 'admin_post_' . $this->config['plugin_id'] . '_dismiss_telemetry_error', array( $this, 'handle_dismiss_registration_error_notice' ) );
 
-        add_action( 'init', array( $this, 'ensure_daily_report_scheduled' ) );
-        add_action( $this->config['plugin_id'] . '_site_telemetry_daily', array( $this, 'report_current_state' ) );
         add_action( 'rest_api_init', array( $this, 'register_verification_route' ) );
 
         if ( $this->deactivation_popup_configured() ) {
             add_filter( 'plugin_action_links_' . $this->config['plugin_base'], array( $this, 'wrap_deactivate_link' ) );
             add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_deactivation_assets' ) );
             add_action( 'wp_ajax_' . $this->config['plugin_id'] . '_deactivation_report', array( $this, 'handle_deactivation_report_request' ) );
-        }
-
-        if ( $this->config['plugin_file'] ) {
-            register_deactivation_hook( $this->config['plugin_file'], array( $this, 'on_plugin_deactivated' ) );
         }
 
         $this->user = wp_get_current_user();
@@ -206,7 +198,7 @@ class VuloCloudTracker {
     }
 
     /** Register with VuloCloud and store the returned credential. False only when skipped outright (AJAX). */
-    public function register_site() {
+    private function register_site() {
         if ( wp_doing_ajax() ) {
             return false;
         }
@@ -248,32 +240,6 @@ class VuloCloudTracker {
         );
 
         return true;
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Telemetry
-    |--------------------------------------------------------------------------
-    */
-
-    /** Schedule the daily report if it isn't already. */
-    public function ensure_daily_report_scheduled(): void {
-        if ( ! wp_next_scheduled( $this->config['plugin_id'] . '_site_telemetry_daily' ) ) {
-            wp_schedule_event( time(), 'daily', $this->config['plugin_id'] . '_site_telemetry_daily' );
-        }
-    }
-
-    /** Daily cron callback - a no-op without consent. */
-    public function report_current_state(): void {
-        if ( ! $this->is_tracking_enabled() ) {
-            return;
-        }
-        $this->start_tracking();
-    }
-
-    /** Stop the daily cron on deactivation (the deactivation popup's own AJAX handler sends the final report). */
-    public function on_plugin_deactivated(): void {
-        wp_clear_scheduled_hook( $this->config['plugin_id'] . '_site_telemetry_daily' );
     }
 
     /** Generic site/environment fields every tracking payload needs, plus this plugin's own identity fields. */
@@ -352,7 +318,7 @@ class VuloCloudTracker {
     }
 
     /** POST one snapshot to VuloCloud for the already-registered connection. A 401/403/404 drops the connection. */
-    public function report( string $site_id, string $secret, array $payload, bool $blocking = false, bool $allow_during_ajax = false ): bool {
+    private function report( string $site_id, string $secret, array $payload, bool $blocking = false, bool $allow_during_ajax = false ): bool {
         if ( ! $this->is_configured() || ! $this->is_tracking_enabled() ) {
             return false;
         }

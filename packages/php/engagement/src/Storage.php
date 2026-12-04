@@ -11,20 +11,20 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Centralizes all WordPress Options API access for the Engagement Framework, plus the
- * notice/campaign state rows that live inside `multivendorx_engagement_data` - impressions,
+ * notice/campaign state rows that live inside `vulolabs_engagement_data` - impressions,
  * dismissals, snoozes and completion.
  *
- * Two shared, site-scoped options: `multivendorx_engagement_settings` (static configuration)
- * and `multivendorx_engagement_data` (dynamic state).
+ * Two shared, site-scoped options: `vulolabs_engagement_settings` (static configuration)
+ * and `vulolabs_engagement_data` (dynamic state).
  *
  * @package VuloLabs\Engagement
  */
 class Storage {
 
-    const SETTINGS_OPTION = 'multivendorx_engagement_settings';
-    const DATA_OPTION     = 'multivendorx_engagement_data';
+    const SETTINGS_OPTION = 'vulolabs_engagement_settings';
+    const DATA_OPTION     = 'vulolabs_engagement_data';
 
-    /** Default shape for `multivendorx_engagement_settings`. */
+    /** Default shape for `vulolabs_engagement_settings`. */
     private static function default_settings() {
         return array(
             'version'           => '1.0.0',
@@ -50,7 +50,7 @@ class Storage {
         );
     }
 
-    /** Default shape for `multivendorx_engagement_data`. */
+    /** Default shape for `vulolabs_engagement_data`. */
     private static function default_data() {
         return array(
             'notices'     => array(),
@@ -59,7 +59,7 @@ class Storage {
         );
     }
 
-    /** Read `multivendorx_engagement_settings`, initializing/upgrading defaults as needed. */
+    /** Read `vulolabs_engagement_settings`, initializing/upgrading defaults as needed. */
     public function get_settings() {
         $settings = $this->read_option( self::SETTINGS_OPTION, self::default_settings(), array( $this, 'save_settings' ) );
 
@@ -71,17 +71,17 @@ class Storage {
         return $settings;
     }
 
-    /** Persist `multivendorx_engagement_settings`. Not needed on every page load, so autoload off. */
+    /** Persist `vulolabs_engagement_settings`. Not needed on every page load, so autoload off. */
     public function save_settings( array $settings ) {
         return update_option( self::SETTINGS_OPTION, $settings, false );
     }
 
-    /** Read `multivendorx_engagement_data`, initializing defaults if missing. */
+    /** Read `vulolabs_engagement_data`, initializing defaults if missing. */
     public function get_data() {
         return $this->read_option( self::DATA_OPTION, self::default_data(), array( $this, 'save_data' ) );
     }
 
-    /** Persist `multivendorx_engagement_data`. */
+    /** Persist `vulolabs_engagement_data`. */
     public function save_data( array $data ) {
         return update_option( self::DATA_OPTION, $data, false );
     }
@@ -113,7 +113,7 @@ class Storage {
     /*
     |--------------------------------------------------------------------------
     | Notice/campaign state rows (inside the `notices`/`campaigns` buckets of
-    | `multivendorx_engagement_data`)
+    | `vulolabs_engagement_data`)
     |--------------------------------------------------------------------------
     */
 
