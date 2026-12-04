@@ -57,7 +57,7 @@
 		"textdomain": "node ../../tools/scripts/update-textdomain.mjs",
 		"changelog": "composer exec -- changelogger",
 		"makepot": "pnpm exec wp i18n make-pot --domain='vulopilot' --include='assets/js,classes,templates,modules,config.php,vulopilot.php' . --headers='{\"Report-Msgid-Bugs-To\":\"https://vulopilot.com/contact/\"}' --file-comment=\"Copyright (c) $(date +'%Y') VuloLabs Inc. All Rights Reserved.\" languages/vulopilot.pot",
-		"makejson": "pnpm exec wp i18n make-json languages --pretty-print --no-purge",
+		"makejson": "pnpm exec wp i18n make-json languages --pretty-print",
 		"composer": "composer dump-autoload && composer update",
 		"preinstall": "npx only-allow pnpm"
 	},

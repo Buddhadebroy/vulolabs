@@ -56,7 +56,7 @@
 		"textdomain": "node ../../tools/scripts/update-textdomain.mjs",
 		"changelog": "composer exec -- changelogger",
 		"makepot": "pnpm exec wp i18n make-pot --domain='vulomail' --include='assets/js,classes,config.php,vulomail.php' . --headers='{\"Report-Msgid-Bugs-To\":\"https://vulolabs.com/contact/\"}' --file-comment=\"Copyright (c) $(date +'%Y') VuloLabs Inc. All Rights Reserved.\" languages/vulomail.pot",
-		"makejson": "pnpm exec wp i18n make-json languages --pretty-print --no-purge",
+		"makejson": "pnpm exec wp i18n make-json languages --pretty-print",
 		"composer": "composer dump-autoload && composer update",
 		"preinstall": "npx only-allow pnpm"
 	},

@@ -60,7 +60,7 @@
 		"textdomain": "node ../../tools/scripts/update-textdomain.mjs",
 		"changelog": "composer install --quiet && composer exec -- changelogger",
 		"makepot": "pnpm exec wp i18n make-pot --domain='vulocart' --include='assets/js,classes,templates,modules,config.php,vulocart.php' . --headers='{\"Report-Msgid-Bugs-To\":\"https://vulolabs.com/contact/\"}' --file-comment=\"Copyright (c) $(date +'%Y') VuloLabs Inc. All Rights Reserved.\" languages/vulocart.pot",
-		"makejson": "pnpm exec wp i18n make-json languages --pretty-print --no-purge"
+		"makejson": "pnpm exec wp i18n make-json languages --pretty-print"
 	},
 	"wireit": {
 		"build:project:bundle": {
