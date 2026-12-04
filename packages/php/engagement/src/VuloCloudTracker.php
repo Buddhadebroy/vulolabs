@@ -555,11 +555,6 @@ class VuloCloudTracker {
     /** Persist the dismissal, keyed by a hash of the current error message so a new reason still surfaces. */
     public function handle_dismiss_registration_error_notice(): void {
         check_admin_referer( $this->config['plugin_id'] . '_dismiss_telemetry_error_nonce' );
-
-        if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You are not allowed to do this.', $this->config['plugin_id'] ), 403 ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain
-        }
-
         $reason = $this->get_connection()['last_register_error'];
         if ( '' !== $reason ) {
             $this->save_connection( array( 'last_register_error_dismissed' => hash( 'sha256', $reason ) ) );

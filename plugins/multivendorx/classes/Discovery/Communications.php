@@ -12,86 +12,110 @@ use VuloLabs\Engagement\Engagement;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Promotes VuloForm/VuloMail to administrators who haven't installed them yet, through the
- * shared Engagement Framework - same pattern as CatalogX's/Notifima's own Discovery\Communications.
- * Never installs or activates anything itself - each button only links to WordPress's own
- * plugin search/install screen, so the admin explicitly installs and activates each plugin
- * there themselves.
+ * Prompts administrators to upgrade to VuloForm and VuloMail for form/email customization, if
+ * they haven't installed them yet, through the shared Engagement Framework - same pattern as
+ * CatalogX's/Notifima's own Discovery\Communications. Both are 'operational' (no impression cap,
+ * no shared-slot competition), so both can show together until each is resolved independently -
+ * installing one doesn't hide the other's notice. Never installs or activates anything itself -
+ * each button only links to WordPress's own plugin search/install screen, so the admin explicitly
+ * installs and activates each plugin there themselves.
  *
  * @package MultiVendorX
  */
 class Communications {
 
 	/**
-	 * Requests the VuloForm/VuloMail promotion notice from the shared framework, if available.
+	 * Requests the VuloForm/VuloMail upgrade notices from the shared framework, if available.
 	 */
 	public function __construct() {
 		if ( ! class_exists( Engagement::class ) ) {
 			return;
 		}
 
-		add_action( 'init', array( $this, 'request_form_email_customization_notice' ) );
+		add_action( 'init', array( $this, 'request_vuloform_upgrade_notice' ) );
+		add_action( 'init', array( $this, 'request_vulomail_upgrade_notice' ) );
 	}
 
 	/**
-	 * Announces VuloForm/VuloMail as the dedicated form/email customization path. Shows by
-	 * default ('operational' -- no impression cap) until both are installed and active; always
-	 * dismissible by the admin in the meantime. Each "Install" button links to WordPress's own
-	 * plugin search screen for that plugin - the admin installs and activates it themselves from
-	 * there, same as installing any other plugin.
+	 * Announces VuloForm as the dedicated registration-form customization path. Shows by default
+	 * ('operational' -- no impression cap) until it's installed and active; always dismissible by
+	 * the admin in the meantime. The "Install"/"Activate" button links to WordPress's own plugin
+	 * search/activate screen - the admin installs and activates it themselves from there.
 	 */
-	public function request_form_email_customization_notice() {
-		if ( ! is_admin() ) {
+	public function request_vuloform_upgrade_notice() {
+		if ( ! is_admin() || class_exists( '\VuloForm\VuloForm' ) ) {
 			return;
 		}
-
-		if ( class_exists( '\VuloForm\VuloForm' ) && class_exists( '\VuloMail\VuloMail' ) ) {
-			return;
-		}
-
-		$actions = array();
-
-		$vuloform_action = $this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'multivendorx' ) );
-		if ( $vuloform_action ) {
-			$actions[] = $vuloform_action;
-		}
-
-		$vulomail_action = $this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'multivendorx' ) );
-		if ( $vulomail_action ) {
-			$actions[] = $vulomail_action;
-		}
-
-		$actions[] = array(
-			'id'    => 'learn_more',
-			'label' => __( 'Learn more', 'multivendorx' ),
-			'type'  => 'url',
-			'url'   => 'https://wordpress.org/plugins/vulomail/',
-		);
-
-		$actions[] = array(
-			'id'    => 'dismiss',
-			'label' => __( 'Dismiss', 'multivendorx' ),
-			'type'  => 'dismiss',
-		);
 
 		Engagement::instance()->notices->request(
 			array(
 				'kind'     => 'notice',
-				'id'       => 'multivendorx_vuloform_vulomail_5_1_0_announcement',
+				'id'       => 'multivendorx_vuloform_announcement',
 				'type'     => 'operational',
 				'source'   => 'multivendorx',
 				'priority' => 100,
 				'content'  => array(
-					'title'       => __( '🎉 Introducing dedicated form & email customization in MultiVendorX 5.1.0!', 'multivendorx' ),
-					'description' => __( 'From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins:', 'multivendorx' ),
-					'items'       => array(
-						__( 'VuloForm – Customize your vendor registration forms and other forms.', 'multivendorx' ),
-						__( 'VuloMail – Customize your email templates.', 'multivendorx' ),
-					),
-					'closing'     => __( 'Ready to upgrade your customization experience? Install both plugins, and your existing MultiVendorX custom form configurations will be migrated automatically. No manual migration required!', 'multivendorx' ),
-					'layout'      => 'card',
+					'title'       => __( 'Customize Your Registration Forms with VuloForm!', 'multivendorx' ),
+					'description' => __( 'Want more flexibility in your marketplace registration? Install and activate VuloForm to access advanced form fields and create customized seller registration forms that fit your business needs.', 'multivendorx' ),
 				),
-				'actions'  => $actions,
+				'actions'  => array_filter(
+					array(
+						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'multivendorx' ) ),
+						array(
+							'id'    => 'learn_more',
+							'label' => __( 'Learn more', 'multivendorx' ),
+							'type'  => 'url',
+							'url'   => 'https://wordpress.org/plugins/vuloform/',
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'multivendorx' ),
+							'type'  => 'dismiss',
+						),
+					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * Announces VuloMail as the dedicated email customization path. Shows by default
+	 * ('operational' -- no impression cap) until it's installed and active; always dismissible by
+	 * the admin in the meantime. The "Install"/"Activate" button links to WordPress's own plugin
+	 * search/activate screen - the admin installs and activates it themselves from there.
+	 */
+	public function request_vulomail_upgrade_notice() {
+		if ( ! is_admin() || class_exists( '\VuloMail\VuloMail' ) ) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'     => 'notice',
+				'id'       => 'multivendorx_vulomail_announcement',
+				'type'     => 'operational',
+				'source'   => 'multivendorx',
+				'priority' => 100,
+				'content'  => array(
+					'title'       => __( 'Personalize Your Marketplace Emails with VuloMail!', 'multivendorx' ),
+					'description' => __( 'Make your email notifications reflect your brand! Install and activate VuloMail to customize email templates and tailor your marketplace communication to your business needs.', 'multivendorx' ),
+				),
+				'actions'  => array_filter(
+					array(
+						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'multivendorx' ) ),
+						array(
+							'id'    => 'learn_more',
+							'label' => __( 'Learn more', 'multivendorx' ),
+							'type'  => 'url',
+							'url'   => 'https://wordpress.org/plugins/vulomail/',
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'multivendorx' ),
+							'type'  => 'dismiss',
+						),
+					)
+				),
 			)
 		);
 	}

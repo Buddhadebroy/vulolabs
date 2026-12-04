@@ -60,9 +60,9 @@ class Promotions {
         }
 
         if (
-            version_compare( $this->plugin_version, '5.0.0', '<' ) ||
+            version_compare( $this->plugin_version, MULTIVENDORX_REQUIRED_FREE_VERSION, '<' ) ||
             empty( $this->pro_plugin_version ) ||
-            version_compare( $this->pro_plugin_version, '2.0.0', '>=' )
+            version_compare( $this->pro_plugin_version, MULTIVENDORX_REQUIRED_PRO_VERSION, '>=' )
         ) {
             return;
         }
@@ -75,7 +75,11 @@ class Promotions {
                 'source'  => 'multivendorx',
                 'content' => array(
                     'title'       => __( 'MultiVendorX Pro needs an update', 'multivendorx' ),
-                    'description' => __( 'This version of MultiVendorX needs MultiVendorX Pro 2.0.0 or later. Update Pro to keep every feature working.', 'multivendorx' ),
+                    'description' => sprintf(
+                        /* translators: %s: Minimum required MultiVendorX Pro version. */
+                        __( 'This version of MultiVendorX needs MultiVendorX Pro %s or later. Update Pro to keep every feature working.', 'multivendorx' ),
+                        MULTIVENDORX_REQUIRED_PRO_VERSION
+                    ),
                     'layout'      => 'inline',
                 ),
                 'actions' => array(

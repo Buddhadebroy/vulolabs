@@ -12,9 +12,12 @@ use VuloLabs\Engagement\Engagement;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Promotes VuloForm/VuloMail to administrators who haven't installed them yet. Never installs
- * or activates anything itself - each button only links to WordPress's own plugin search/install
- * screen, so the admin explicitly installs and activates each plugin there themselves.
+ * Prompts administrators to upgrade to VuloForm and VuloMail for form/email customization, if
+ * they haven't installed them yet. Both are 'operational' (no impression cap, no shared-slot
+ * competition), so both can show together until each is resolved independently - installing one
+ * doesn't hide the other's notice. Never installs or activates anything itself - each button
+ * only links to WordPress's own plugin search/install screen, so the admin explicitly installs
+ * and activates each plugin there themselves.
  *
  * @version     3.1.9
  * @package     Notifima
@@ -22,14 +25,15 @@ defined( 'ABSPATH' ) || exit;
 class Communications {
 
 	/**
-	 * Requests the VuloForm/VuloMail promotion notice from the shared framework, if available.
+	 * Requests the VuloForm/VuloMail upgrade notices from the shared framework, if available.
 	 */
 	public function __construct() {
 		if ( ! class_exists( Engagement::class ) ) {
 			return;
 		}
 
-		add_action( 'init', array( $this, 'request_form_email_customization_notice' ) );
+		add_action( 'init', array( $this, 'request_vuloform_upgrade_notice' ) );
+		add_action( 'init', array( $this, 'request_vulomail_upgrade_notice' ) );
 
 		// TEMPORARY -- sample `immediate` notice to compare against the existing queued
 		// (onboarding campaign) notice, remove before release.
@@ -37,64 +41,88 @@ class Communications {
 	}
 
 	/**
-	 * Announces VuloForm/VuloMail as the dedicated form/email customization path. Shows by
-	 * default ('operational' -- no impression cap) until both are installed and active; always
-	 * dismissible by the admin in the meantime. Each "Install" button links to WordPress's own
-	 * plugin search screen for that plugin - the admin installs and activates it themselves from
-	 * there, same as installing any other plugin.
+	 * Announces VuloForm as the dedicated stock-subscription form customization path. Shows by
+	 * default ('operational' -- no impression cap) until it's installed and active; always
+	 * dismissible by the admin in the meantime. The "Install"/"Activate" button links to
+	 * WordPress's own plugin search/activate screen - the admin installs and activates it
+	 * themselves from there.
 	 */
-	public function request_form_email_customization_notice() {
-		if ( ! is_admin() ) {
+	public function request_vuloform_upgrade_notice() {
+		if ( ! is_admin() || class_exists( '\VuloForm\VuloForm' ) ) {
 			return;
 		}
-
-		if ( class_exists( '\VuloForm\VuloForm' ) && class_exists( '\VuloMail\VuloMail' ) ) {
-			return;
-		}
-
-		$actions = array();
-
-		$vuloform_action = $this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'notifima' ) );
-		if ( $vuloform_action ) {
-			$actions[] = $vuloform_action;
-		}
-
-		$vulomail_action = $this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'notifima' ) );
-		if ( $vulomail_action ) {
-			$actions[] = $vulomail_action;
-		}
-
-		$actions[] = array(
-			'id'    => 'learn_more',
-			'label' => __( 'Learn more', 'notifima' ),
-			'type'  => 'url',
-			'url'   => 'https://wordpress.org/plugins/vulomail/',
-		);
-
-		$actions[] = array(
-			'id'    => 'dismiss',
-			'label' => __( 'Dismiss', 'notifima' ),
-			'type'  => 'dismiss',
-		);
 
 		Engagement::instance()->notices->request(
 			array(
 				'kind'    => 'notice',
-				'id'      => 'notifima_vuloform_vulomail_3_2_0_announcement',
+				'id'      => 'notifima_vuloform_announcement',
 				'type'    => 'operational',
 				'source'  => 'notifima',
 				'priority' => 100,
 				'content' => array(
-					'title'       => __( '🎉 Introducing dedicated form & email customization in Notifima 3.2.0!', 'notifima' ),
-					'description' => __( 'From version 3.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins:', 'notifima' ),
-					'items'       => array(
-						__( 'VuloForm – Customize your subscription forms.', 'notifima' ),
-						__( 'VuloMail – Customize your email templates.', 'notifima' ),
-					),
-					'closing'     => __( 'Ready to upgrade your customization experience? Install both plugins, and your existing Notifima custom form configurations will be migrated automatically. No manual migration required!', 'notifima' ),
+					'title'       => __( 'Customize Your Stock Subscription Forms with VuloForm!', 'notifima' ),
+					'description' => __( 'Want more control over the information customers provide when subscribing to product availability alerts? Install and activate VuloForm to access advanced form fields and customize your product stock subscription forms to suit your business needs.', 'notifima' ),
 					'layout'      => 'card',
 				),
-				'actions' => $actions,
+				'actions' => array_filter(
+					array(
+						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'notifima' ) ),
+						array(
+							'id'    => 'learn_more',
+							'label' => __( 'Learn more', 'notifima' ),
+							'type'  => 'url',
+							'url'   => 'https://wordpress.org/plugins/vuloform/',
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'notifima' ),
+							'type'  => 'dismiss',
+						),
+					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * Announces VuloMail as the dedicated email customization path. Shows by default
+	 * ('operational' -- no impression cap) until it's installed and active; always dismissible by
+	 * the admin in the meantime. The "Install"/"Activate" button links to WordPress's own plugin
+	 * search/activate screen - the admin installs and activates it themselves from there.
+	 */
+	public function request_vulomail_upgrade_notice() {
+		if ( ! is_admin() || class_exists( '\VuloMail\VuloMail' ) ) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'    => 'notice',
+				'id'      => 'notifima_vulomail_announcement',
+				'type'    => 'operational',
+				'source'  => 'notifima',
+				'priority' => 100,
+				'content' => array(
+					'title'       => __( 'Personalize Your Notification Emails with VuloMail!', 'notifima' ),
+					'description' => __( 'Give your product availability notifications a personal touch! Install and activate VuloMail to customize email templates and create branded, professional communication for your customers.', 'notifima' ),
+					'layout'      => 'card',
+				),
+				'actions' => array_filter(
+					array(
+						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'notifima' ) ),
+						array(
+							'id'    => 'learn_more',
+							'label' => __( 'Learn more', 'notifima' ),
+							'type'  => 'url',
+							'url'   => 'https://wordpress.org/plugins/vulomail/',
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'notifima' ),
+							'type'  => 'dismiss',
+						),
+					)
+				),
 			)
 		);
 	}
