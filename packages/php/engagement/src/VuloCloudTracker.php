@@ -377,6 +377,7 @@ class VuloCloudTracker {
             'Multisite'          => is_multisite(),
             'File Location'      => ABSPATH,
             'Email'              => $owner['email'],
+            'Site Email'         => sanitize_email( get_bloginfo( 'admin_email' ) ),
             'Server'             => sanitize_text_field( (string) ( filter_input( INPUT_SERVER, 'SERVER_SOFTWARE', FILTER_UNSAFE_RAW ) ?? getenv( 'SERVER_SOFTWARE' ) ) ),
             'Text Direction'     => is_rtl() ? 'rtl' : 'ltr',
             'Theme'              => sanitize_text_field( (string) $theme->get( 'Name' ) ),
@@ -404,28 +405,23 @@ class VuloCloudTracker {
      * @return array {email: string, first_name: string, last_name: string}
      */
     private function get_owner_info(): array {
-        $current_user = wp_get_current_user();
+        $user = wp_get_current_user();
 
-        if ( ! $current_user->exists() || ! $current_user->user_email ) {
+        if ( ! $user->exists() || ! $user->user_email ) {
             $admin_email = sanitize_email( get_bloginfo( 'admin_email' ) );
             $admin_user  = $admin_email ? get_user_by( 'email', $admin_email ) : false;
 
-            if ( $admin_user ) {
-                return $this->owner_info_from_user( $admin_user, $admin_email );
+            if ( ! $admin_user ) {
+                return array(
+                    'email'      => $admin_email,
+                    'first_name' => '',
+                    'last_name'  => '',
+                );
             }
 
-            return array(
-                'email'      => $admin_email,
-                'first_name' => '',
-                'last_name'  => '',
-            );
+            $user = $admin_user;
         }
 
-        return $this->owner_info_from_user( $current_user, sanitize_email( $current_user->user_email ) );
-    }
-
-    /** Extracts first/last name from a user, falling back to splitting display_name. */
-    private function owner_info_from_user( \WP_User $user, string $email ): array {
         $first_name = $user->first_name;
         $last_name  = $user->last_name;
 
@@ -436,7 +432,7 @@ class VuloCloudTracker {
         }
 
         return array(
-            'email'      => $email,
+            'email'      => sanitize_email( $user->user_email ),
             'first_name' => sanitize_text_field( $first_name ),
             'last_name'  => sanitize_text_field( $last_name ),
         );
