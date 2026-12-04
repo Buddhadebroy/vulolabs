@@ -51,22 +51,14 @@ class Communications {
 
 		$actions = array();
 
-		if ( ! class_exists( '\VuloForm\VuloForm' ) ) {
-			$actions[] = array(
-				'id'    => 'install_vuloform',
-				'label' => __( 'Install VuloForm', 'multivendorx' ),
-				'type'  => 'url',
-				'url'   => admin_url( 'plugin-install.php?s=vuloform&tab=search&type=term' ),
-			);
+		$vuloform_action = $this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'multivendorx' ) );
+		if ( $vuloform_action ) {
+			$actions[] = $vuloform_action;
 		}
 
-		if ( ! class_exists( '\VuloMail\VuloMail' ) ) {
-			$actions[] = array(
-				'id'    => 'install_vulomail',
-				'label' => __( 'Install VuloMail', 'multivendorx' ),
-				'type'  => 'url',
-				'url'   => admin_url( 'plugin-install.php?s=vulomail&tab=search&type=term' ),
-			);
+		$vulomail_action = $this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'multivendorx' ) );
+		if ( $vulomail_action ) {
+			$actions[] = $vulomail_action;
 		}
 
 		$actions[] = array(
@@ -91,11 +83,56 @@ class Communications {
 				'priority' => 100,
 				'content'  => array(
 					'title'       => __( '🎉 Introducing dedicated form & email customization in MultiVendorX 5.1.0!', 'multivendorx' ),
-					'description' => __( 'From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your vendor registration forms and other forms, and VuloMail to customize your email templates. Install each from the links below - your existing custom form configurations are migrated automatically once they are active, no manual migration required.', 'multivendorx' ),
+					'description' => __( 'From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins:', 'multivendorx' ),
+					'items'       => array(
+						__( 'VuloForm – Customize your vendor registration forms and other forms.', 'multivendorx' ),
+						__( 'VuloMail – Customize your email templates.', 'multivendorx' ),
+					),
+					'closing'     => __( 'Ready to upgrade your customization experience? Install both plugins, and your existing MultiVendorX custom form configurations will be migrated automatically. No manual migration required!', 'multivendorx' ),
 					'layout'      => 'card',
 				),
 				'actions'  => $actions,
 			)
+		);
+	}
+
+	/**
+	 * Builds this notice's action for one companion plugin, reflecting its actual state: not
+	 * present at all -> links to WordPress's own plugin search screen ("Install X"); present but
+	 * inactive -> the exact nonced link WordPress's own Plugins list uses for its "Activate"
+	 * action ("Activate X"), so clicking it goes through WordPress's standard activation handler,
+	 * not any code of ours; already active -> no action (null). Never installs or activates
+	 * anything itself in either case.
+	 *
+	 * @param string $class       Fully-qualified main class, e.g. '\VuloForm\VuloForm'.
+	 * @param string $plugin_file Plugin basename, e.g. 'vuloform/vuloform.php'.
+	 * @param string $slug        Plugin slug, used for the install-search URL.
+	 * @param string $label       Plugin display name, e.g. 'VuloForm'.
+	 * @return array|null
+	 */
+	private function plugin_action( $class, $plugin_file, $slug, $label ) {
+		if ( class_exists( $class ) ) {
+			return null;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+		if ( array_key_exists( $plugin_file, get_plugins() ) ) {
+			return array(
+				'id'    => 'activate_' . $slug,
+				/* translators: %s: Plugin name. */
+				'label' => sprintf( __( 'Activate %s', 'multivendorx' ), $label ),
+				'type'  => 'url',
+				'url'   => wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . $plugin_file ), 'activate-plugin_' . $plugin_file ),
+			);
+		}
+
+		return array(
+			'id'    => 'install_' . $slug,
+			/* translators: %s: Plugin name. */
+			'label' => sprintf( __( 'Install %s', 'multivendorx' ), $label ),
+			'type'  => 'url',
+			'url'   => admin_url( 'plugin-install.php?s=' . $slug . '&tab=search&type=term' ),
 		);
 	}
 

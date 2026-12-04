@@ -249,6 +249,12 @@ class Notices {
     /**
      * Validate and normalize a notice definition, filling in defaults.
      *
+     * A `priority` of `'immediate'` means "skip the frequency cap and the one-promotional-notice
+     * display cap" (see immediate_notice()) - that literal string is kept as-is in the normalized
+     * notice's `priority` rather than cast to int, so later code (immediate_notice(),
+     * get_eligible_notices(), render()) can keep checking for it directly instead of needing a
+     * separate flag.
+     *
      * @param array $notice Raw notice definition.
      * @return array|\WP_Error
      */
@@ -281,14 +287,19 @@ class Notices {
             }
         }
 
-        $priority = isset( $notice['priority'] ) ? (int) $notice['priority'] : self::DEFAULT_PRIORITIES[ $notice['type'] ];
-        $immediate = isset( $notice['priority'] ) && $notice['priority'] == 'immediate';
+        if ( isset( $notice['priority'] ) && 'immediate' === $notice['priority'] ) {
+            $priority = 'immediate';
+        } else {
+            $priority = isset( $notice['priority'] ) ? (int) $notice['priority'] : self::DEFAULT_PRIORITIES[ $notice['type'] ];
+        }
 
-        $frequency = array(
-            'max_impressions' => isset( $notice['frequency']['max_impressions'] ) ? (int) $notice['frequency']['max_impressions'] : null,
-            'cooldown_days'   => isset( $notice['frequency']['cooldown_days'] ) ? (int) $notice['frequency']['cooldown_days'] : null,
+        $frequency = array_filter(
+            array(
+                'max_impressions' => isset( $notice['frequency']['max_impressions'] ) ? (int) $notice['frequency']['max_impressions'] : null,
+                'cooldown_days'   => isset( $notice['frequency']['cooldown_days'] ) ? (int) $notice['frequency']['cooldown_days'] : null,
+            ),
+            static fn( $value ) => null !== $value
         );
-        $frequency = array_filter( $frequency, static fn( $v ) => null !== $v );
 
         return array(
             'id'        => sanitize_key( $notice['id'] ),
@@ -298,6 +309,11 @@ class Notices {
             'content'   => array(
                 'title'       => wp_strip_all_tags( $notice['content']['title'] ),
                 'description' => wp_strip_all_tags( $notice['content']['description'] ),
+                // Optional bullet list between the description and the closing line - e.g.
+                // naming each companion plugin a promotion covers.
+                'items'       => array_map( 'wp_strip_all_tags', (array) ( $notice['content']['items'] ?? array() ) ),
+                // Optional closing paragraph, rendered after the bullet list.
+                'closing'     => isset( $notice['content']['closing'] ) ? wp_strip_all_tags( $notice['content']['closing'] ) : '',
                 'layout'      => $layout,
                 // Raw CSS, not sanitized as text - the caller is trusted plugin code, same trust
                 // level as any other PHP it ships, not end-user input. Scope selectors to the
@@ -344,24 +360,28 @@ class Notices {
     public function get_eligible_notices() {
         $queue = array_values( $this->queue );
 
+        // 'immediate' isn't a numeric priority - treated as the highest possible one here so
+        // immediate notices still sort first, without ever subtracting a string from an int.
+        $sort_value = static fn( $notice ) => 'immediate' === $notice['priority'] ? PHP_INT_MAX : $notice['priority'];
+
         usort(
             $queue,
-            static function ( $a, $b ) {
-                return $b['priority'] - $a['priority'];
+            static function ( $a, $b ) use ( $sort_value ) {
+                return $sort_value( $b ) - $sort_value( $a );
             }
         );
 
-        $urget_notices   = array();
+        $urgent_notices   = array();
         $top_promotional = null;
         foreach ( $queue as $notice ) {
             if ( $this->immediate_notice( $notice ) ) {
-                $urget_notices[] = $notice;
+                $urgent_notices[] = $notice;
             } elseif ( null === $top_promotional ) {
                 $top_promotional = $notice; // Highest priority wins - $queue is already sorted.
             }
         }
 
-        return null === $top_promotional ? $urget_notices : array_merge( $urget_notices, array( $top_promotional ) );
+        return null === $top_promotional ? $urgent_notices : array_merge( $urgent_notices, array( $top_promotional ) );
     }
 
     /**
@@ -411,9 +431,10 @@ class Notices {
         $telemetry   = Engagement::instance()->telemetry;
         $consent_due = $telemetry->should_prompt_for_consent();
 
-        $notices     = $this->get_eligible_notices();
-        $top_notice  = $notices[0] ?? null;
-        $notice_wins = $top_notice && ( ! $consent_due || $top_notice['priority'] > 90 );
+        $notices    = $this->get_eligible_notices();
+        $top_notice = $notices[0] ?? null;
+        $outranks_consent = $top_notice && ( 'immediate' === $top_notice['priority'] || $top_notice['priority'] > 90 );
+        $notice_wins      = $top_notice && ( ! $consent_due || $outranks_consent );
 
         if ( $notice_wins ) {
             foreach ( $notices as $notice ) {
@@ -440,6 +461,16 @@ class Notices {
         <div class="notice <?php echo esc_attr( in_array( $notice['type'], array( 'system', 'operational' ), true ) ? 'notice-warning' : 'notice-info' ); ?> multivendorx-engagement-notice <?php echo esc_attr( 'multivendorx-engagement-notice-' . $notice['id'] ); ?>">
             <p><strong><?php echo esc_html( $notice['content']['title'] ); ?></strong></p>
             <p><?php echo esc_html( $notice['content']['description'] ); ?></p>
+            <?php if ( ! empty( $notice['content']['items'] ) ) : ?>
+                <ul style="list-style: disc; margin-left: 1.5em;">
+                    <?php foreach ( $notice['content']['items'] as $item ) : ?>
+                        <li><?php echo esc_html( $item ); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <?php if ( ! empty( $notice['content']['closing'] ) ) : ?>
+                <p><?php echo esc_html( $notice['content']['closing'] ); ?></p>
+            <?php endif; ?>
             <p>
                 <?php foreach ( $notice['actions'] as $action ) : ?>
                     <?php if ( 'url' === $action['type'] ) : ?>
@@ -497,13 +528,15 @@ class Notices {
 
 
     /**
-     * Whether a notice skips the frequency cap and the one-promotional-notice display cap.
+     * Whether a notice skips the frequency cap and the one-promotional-notice display cap:
+     * `system`/`operational` notices always do, or any notice requested with
+     * `priority: 'immediate'` (normalize() keeps that literal string, never casts it to int).
      *
      * @param array $notice Normalized notice.
      * @return bool
      */
     private function immediate_notice( array $notice ) {
-        return in_array( $notice['type'], array( 'system', 'operational' ), true ) || ( isset( $notice['priority'] ) && $notice['priority'] == 'immediate' );
+        return 'immediate' === $notice['priority'] || in_array( $notice['type'], array( 'system', 'operational' ), true );
     }
 
     /**

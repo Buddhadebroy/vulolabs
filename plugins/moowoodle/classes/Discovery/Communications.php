@@ -66,29 +66,67 @@ class Communications {
 				'priority' => 100,
 				'content' => array(
 					'title'       => __( '🎉 Customize your enrollment emails with VuloMail!', 'moowoodle' ),
-					'description' => __( 'All email customizations are supported through VuloMail, a dedicated, completely free plugin for customizing your email templates. Install it to edit the enrollment email MooWoodle sends - no code needed.', 'moowoodle' ),
+					'description' => __( 'All email customizations are supported through VuloMail, a dedicated, completely free plugin for customizing your email templates.', 'moowoodle' ),
+					'closing'     => __( 'Ready to upgrade your customization experience? Install VuloMail to edit the enrollment email MooWoodle sends - no code needed!', 'moowoodle' ),
 					'layout'      => 'card',
 				),
-				'actions' => array(
+				'actions' => array_filter(
 					array(
-						'id'    => 'install_vulomail',
-						'label' => __( 'Install VuloMail', 'moowoodle' ),
-						'type'  => 'url',
-						'url'   => admin_url( 'plugin-install.php?s=vulomail&tab=search&type=term' ),
-					),
-					array(
-						'id'    => 'learn_more',
-						'label' => __( 'Learn more', 'moowoodle' ),
-						'type'  => 'url',
-						'url'   => 'https://wordpress.org/plugins/vulomail/',
-					),
-					array(
-						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'moowoodle' ),
-						'type'  => 'dismiss',
-					),
+						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'moowoodle' ) ),
+						array(
+							'id'    => 'learn_more',
+							'label' => __( 'Learn more', 'moowoodle' ),
+							'type'  => 'url',
+							'url'   => 'https://wordpress.org/plugins/vulomail/',
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'moowoodle' ),
+							'type'  => 'dismiss',
+						),
+					)
 				),
 			)
+		);
+	}
+
+	/**
+	 * Builds this notice's action for the companion plugin, reflecting its actual state: not
+	 * present at all -> links to WordPress's own plugin search screen ("Install X"); present but
+	 * inactive -> the exact nonced link WordPress's own Plugins list uses for its "Activate"
+	 * action ("Activate X"), so clicking it goes through WordPress's standard activation handler,
+	 * not any code of ours; already active -> no action (null). Never installs or activates
+	 * anything itself in either case.
+	 *
+	 * @param string $class       Fully-qualified main class, e.g. '\VuloMail\VuloMail'.
+	 * @param string $plugin_file Plugin basename, e.g. 'vulomail/vulomail.php'.
+	 * @param string $slug        Plugin slug, used for the install-search URL.
+	 * @param string $label       Plugin display name, e.g. 'VuloMail'.
+	 * @return array|null
+	 */
+	private function plugin_action( $class, $plugin_file, $slug, $label ) {
+		if ( class_exists( $class ) ) {
+			return null;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+		if ( array_key_exists( $plugin_file, get_plugins() ) ) {
+			return array(
+				'id'    => 'activate_' . $slug,
+				/* translators: %s: Plugin name. */
+				'label' => sprintf( __( 'Activate %s', 'moowoodle' ), $label ),
+				'type'  => 'url',
+				'url'   => wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . $plugin_file ), 'activate-plugin_' . $plugin_file ),
+			);
+		}
+
+		return array(
+			'id'    => 'install_' . $slug,
+			/* translators: %s: Plugin name. */
+			'label' => sprintf( __( 'Install %s', 'moowoodle' ), $label ),
+			'type'  => 'url',
+			'url'   => admin_url( 'plugin-install.php?s=' . $slug . '&tab=search&type=term' ),
 		);
 	}
 
