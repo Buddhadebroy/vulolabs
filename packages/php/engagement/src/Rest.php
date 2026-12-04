@@ -18,31 +18,16 @@ defined( 'ABSPATH' ) || exit;
  */
 class Rest {
 
-    /**
-     * Owning REST namespace - the one thing here that genuinely differs per instance (a new
-     * Rest is constructed per consuming plugin's namespace, see Engagement::register_provider()).
-     * Notices/Telemetry are NOT also stored as properties - they're the same singleton
-     * instances Engagement already exposes globally, so every method below reads them via
-     * Engagement::instance() instead of keeping a second, redundant copy of the reference.
-     *
-     * @var string
-     */
+    /** Owning REST namespace - a new Rest is constructed per consuming plugin, see Engagement::register_provider(). @var string */
     private $namespace;
 
-    /**
-     * Constructor.
-     *
-     * @param string $rest_namespace Consuming plugin's own REST namespace (e.g. 'your-plugin-slug/v1').
-     */
     public function __construct( $rest_namespace ) {
         $this->namespace = $rest_namespace;
 
         add_action( 'rest_api_init', array( $this, 'register_routes' ) );
     }
 
-    /**
-     * Register the four engagement REST routes.
-     */
+    /** Register the four engagement REST routes. */
     public function register_routes() {
         register_rest_route(
             $this->namespace,
@@ -91,12 +76,7 @@ class Rest {
         );
     }
 
-    /**
-     * Capability + nonce check shared by every engagement route.
-     *
-     * @param \WP_REST_Request $request Request instance.
-     * @return bool
-     */
+    /** Capability + nonce check shared by every engagement route. */
     public function permissions_check( \WP_REST_Request $request ) {
         if ( ! current_user_can( 'manage_options' ) ) {
             return false;
@@ -106,21 +86,12 @@ class Rest {
         return (bool) $nonce && wp_verify_nonce( $nonce, 'wp_rest' );
     }
 
-    /**
-     * GET /engagement/notices - eligible, priority-sorted notices.
-     *
-     * @return \WP_REST_Response
-     */
+    /** GET /engagement/notices - eligible, priority-sorted notices. */
     public function get_notices() {
         return rest_ensure_response( Engagement::instance()->notices->get_eligible_notices() );
     }
 
-    /**
-     * POST /engagement/notices/{id}/interaction.
-     *
-     * @param \WP_REST_Request $request Request instance.
-     * @return \WP_REST_Response|\WP_Error
-     */
+    /** POST /engagement/notices/{id}/interaction. */
     public function post_interaction( \WP_REST_Request $request ) {
         $result = Engagement::instance()->notices->handle_interaction(
             $request->get_param( 'id' ),
@@ -135,11 +106,7 @@ class Rest {
         return rest_ensure_response( array( 'success' => true ) );
     }
 
-    /**
-     * GET /engagement/preferences - current telemetry consent record only.
-     *
-     * @return \WP_REST_Response
-     */
+    /** GET /engagement/preferences - current telemetry consent record only. */
     public function get_preferences() {
         $telemetry = Engagement::instance()->telemetry;
 
@@ -151,12 +118,7 @@ class Rest {
         );
     }
 
-    /**
-     * POST /engagement/consent - accept|decline|dismiss|revoke.
-     *
-     * @param \WP_REST_Request $request Request instance.
-     * @return \WP_REST_Response|\WP_Error
-     */
+    /** POST /engagement/consent - accept|decline|dismiss|revoke. */
     public function post_consent( \WP_REST_Request $request ) {
         $telemetry = Engagement::instance()->telemetry;
         $decision  = sanitize_key( (string) $request->get_param( 'decision' ) );

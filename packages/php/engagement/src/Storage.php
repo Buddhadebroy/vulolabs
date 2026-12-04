@@ -12,11 +12,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Centralizes all WordPress Options API access for the Engagement Framework, plus the
  * notice/campaign state rows that live inside `multivendorx_engagement_data` - impressions,
- * dismissals, snoozes and completion. Both are the same concern (read/write persisted
- * engagement data), so state tracking isn't split into a separate class.
+ * dismissals, snoozes and completion.
  *
- * Two shared, site-scoped options are used: `multivendorx_engagement_settings`
- * (static configuration) and `multivendorx_engagement_data` (dynamic state).
+ * Two shared, site-scoped options: `multivendorx_engagement_settings` (static configuration)
+ * and `multivendorx_engagement_data` (dynamic state).
  *
  * @package VuloLabs\Engagement
  */
@@ -25,11 +24,7 @@ class Storage {
     const SETTINGS_OPTION = 'multivendorx_engagement_settings';
     const DATA_OPTION     = 'multivendorx_engagement_data';
 
-    /**
-     * Default shape for `multivendorx_engagement_settings`.
-     *
-     * @return array
-     */
+    /** Default shape for `multivendorx_engagement_settings`. */
     private static function default_settings() {
         return array(
             'version'           => '1.0.0',
@@ -55,11 +50,7 @@ class Storage {
         );
     }
 
-    /**
-     * Default shape for `multivendorx_engagement_data`.
-     *
-     * @return array
-     */
+    /** Default shape for `multivendorx_engagement_data`. */
     private static function default_data() {
         return array(
             'notices'     => array(),
@@ -68,12 +59,7 @@ class Storage {
         );
     }
 
-    /**
-     * Read `multivendorx_engagement_settings`, initializing and persisting defaults if missing
-     * or if the stored schema version is older than the current one.
-     *
-     * @return array
-     */
+    /** Read `multivendorx_engagement_settings`, initializing/upgrading defaults as needed. */
     public function get_settings() {
         $settings = $this->read_option( self::SETTINGS_OPTION, self::default_settings(), array( $this, 'save_settings' ) );
 
@@ -85,43 +71,22 @@ class Storage {
         return $settings;
     }
 
-    /**
-     * Persist `multivendorx_engagement_settings`. Not needed on every page load, so autoload off.
-     *
-     * @param array $settings Full settings array.
-     * @return bool
-     */
+    /** Persist `multivendorx_engagement_settings`. Not needed on every page load, so autoload off. */
     public function save_settings( array $settings ) {
         return update_option( self::SETTINGS_OPTION, $settings, false );
     }
 
-    /**
-     * Read `multivendorx_engagement_data`, initializing defaults if missing.
-     *
-     * @return array
-     */
+    /** Read `multivendorx_engagement_data`, initializing defaults if missing. */
     public function get_data() {
         return $this->read_option( self::DATA_OPTION, self::default_data(), array( $this, 'save_data' ) );
     }
 
-    /**
-     * Persist `multivendorx_engagement_data`.
-     *
-     * @param array $data Full data array.
-     * @return bool
-     */
+    /** Persist `multivendorx_engagement_data`. */
     public function save_data( array $data ) {
         return update_option( self::DATA_OPTION, $data, false );
     }
 
-    /**
-     * Shared read path for both options - default+persist if missing, else merge onto defaults.
-     *
-     * @param string   $option_key Option name.
-     * @param array    $defaults   Default shape for this option.
-     * @param callable $save       Callback to persist the defaults when the option is missing.
-     * @return array
-     */
+    /** Shared read path for both options - default+persist if missing, else merge onto defaults. */
     private function read_option( $option_key, array $defaults, callable $save ) {
         $stored = get_option( $option_key, null );
 
@@ -133,13 +98,7 @@ class Storage {
         return $this->merge_recursive( $defaults, $stored );
     }
 
-    /**
-     * Recursively fill in missing keys from defaults without discarding stored values.
-     *
-     * @param array $defaults Default array.
-     * @param array $stored   Stored array.
-     * @return array
-     */
+    /** Recursively fill in missing keys from defaults without discarding stored values. */
     private function merge_recursive( array $defaults, array $stored ) {
         foreach ( $defaults as $key => $value ) {
             if ( ! array_key_exists( $key, $stored ) ) {
@@ -158,31 +117,17 @@ class Storage {
     |--------------------------------------------------------------------------
     */
 
-    /**
-     * Get the stored state for a single notice id, or a fresh default row.
-     *
-     * @param string $notice_id Notice id.
-     * @return array
-     */
+    /** Get the stored state for a single notice id, or a fresh default row. */
     public function get_notice_state( $notice_id ) {
         return $this->get_state_row( 'notices', $notice_id, $this->default_notice_state() );
     }
 
-    /**
-     * Get the stored state for a single campaign id, or a fresh default row.
-     *
-     * @param string $campaign_id Campaign id.
-     * @return array
-     */
+    /** Get the stored state for a single campaign id, or a fresh default row. */
     public function get_campaign_state( $campaign_id ) {
         return $this->get_state_row( 'campaigns', $campaign_id, $this->default_campaign_state() );
     }
 
-    /**
-     * Default fields for a notice's state row.
-     *
-     * @return array
-     */
+    /** Default fields for a notice's state row. */
     private function default_notice_state() {
         return array(
             'source'        => '',
@@ -195,11 +140,7 @@ class Storage {
         );
     }
 
-    /**
-     * Default fields for a campaign's state row.
-     *
-     * @return array
-     */
+    /** Default fields for a campaign's state row. */
     private function default_campaign_state() {
         return array(
             'source'      => '',
@@ -208,12 +149,7 @@ class Storage {
         );
     }
 
-    /**
-     * Record a rendered impression for a notice.
-     *
-     * @param string $notice_id Notice id.
-     * @param string $source    Owning plugin slug.
-     */
+    /** Record a rendered impression for a notice. */
     public function record_notice_impression( $notice_id, $source = '' ) {
         $state = $this->get_notice_state( $notice_id );
 
@@ -228,11 +164,7 @@ class Storage {
         $this->save_state_row( 'notices', $notice_id, $state );
     }
 
-    /**
-     * Mark a notice dismissed.
-     *
-     * @param string $notice_id Notice id.
-     */
+    /** Mark a notice dismissed. */
     public function dismiss_notice( $notice_id ) {
         $state                 = $this->get_notice_state( $notice_id );
         $state['status']       = 'dismissed';
@@ -241,12 +173,7 @@ class Storage {
         $this->save_state_row( 'notices', $notice_id, $state );
     }
 
-    /**
-     * Snooze a notice until a future timestamp.
-     *
-     * @param string $notice_id    Notice id.
-     * @param int    $snooze_until Unix timestamp to resume showing the notice.
-     */
+    /** Snooze a notice until a future timestamp. */
     public function snooze_notice( $notice_id, $snooze_until ) {
         $state                  = $this->get_notice_state( $notice_id );
         $state['status']        = 'snoozed';
@@ -255,12 +182,7 @@ class Storage {
         $this->save_state_row( 'notices', $notice_id, $state );
     }
 
-    /**
-     * Record a shown impression for a campaign and bump its impression counter.
-     *
-     * @param string $campaign_id Campaign id.
-     * @param string $source      Owning plugin slug.
-     */
+    /** Record a shown impression for a campaign and bump its impression counter. */
     public function record_campaign_impression( $campaign_id, $source = '' ) {
         $state = $this->get_campaign_state( $campaign_id );
 
@@ -271,40 +193,20 @@ class Storage {
         $this->save_state_row( 'campaigns', $campaign_id, $state );
     }
 
-    /**
-     * Shared read path for a notice/campaign state row, keyed by storage bucket.
-     *
-     * @param string $bucket        'notices' or 'campaigns'.
-     * @param string $id            Notice or campaign id.
-     * @param array  $default_state Row to return when nothing is stored yet.
-     * @return array
-     */
+    /** Shared read path for a notice/campaign state row, keyed by storage bucket. */
     private function get_state_row( $bucket, $id, array $default_state ) {
         $data = $this->get_data();
         return isset( $data[ $bucket ][ $id ] ) ? $data[ $bucket ][ $id ] : $default_state;
     }
 
-    /**
-     * Shared write path for a notice/campaign state row, keyed by storage bucket.
-     *
-     * @param string $bucket 'notices' or 'campaigns'.
-     * @param string $id     Notice or campaign id.
-     * @param array  $state  Full state row to store.
-     */
+    /** Shared write path for a notice/campaign state row, keyed by storage bucket. */
     private function save_state_row( $bucket, $id, array $state ) {
         $data                   = $this->get_data();
         $data[ $bucket ][ $id ] = $state;
         $this->save_data( $data );
     }
 
-    /**
-     * Whether a notice is currently allowed to be shown.
-     *
-     * @param string $notice_id      Notice id.
-     * @param array  $frequency      Frequency override (max_impressions, cooldown_days).
-     * @param bool   $is_operational Operational notices bypass frequency limits.
-     * @return bool
-     */
+    /** Whether a notice is currently allowed to be shown. $is_operational bypasses frequency limits. */
     public function is_notice_eligible( $notice_id, array $frequency = array(), $is_operational = false ) {
         $state = $this->get_notice_state( $notice_id );
 

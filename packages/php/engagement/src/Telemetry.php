@@ -27,20 +27,12 @@ defined( 'ABSPATH' ) || exit;
  */
 class Telemetry {
 
-    /**
-     * Current consent record.
-     *
-     * @return array
-     */
+    /** Current consent record. */
     public function get_consent() {
         return Engagement::instance()->storage->get_settings()['telemetry_consent'];
     }
 
-    /**
-     * Whether the consent prompt is currently due (undecided, or a dismiss reminder elapsed).
-     *
-     * @return bool
-     */
+    /** Whether the consent prompt is currently due (undecided, or a dismiss reminder elapsed). */
     public function should_prompt_for_consent() {
         $consent = $this->get_consent();
 
@@ -55,9 +47,7 @@ class Telemetry {
         return false;
     }
 
-    /**
-     * Record acceptance. Enables optional telemetry; never prompts again while valid.
-     */
+    /** Record acceptance. Enables optional telemetry; never prompts again while valid. */
     public function accept() {
         $this->set_consent_status(
             'accepted',
@@ -71,9 +61,7 @@ class Telemetry {
         );
     }
 
-    /**
-     * Record decline. Disables optional telemetry transmission; never prompts again.
-     */
+    /** Record decline. Disables optional telemetry transmission; never prompts again. */
     public function decline() {
         $this->set_consent_status(
             'declined',
@@ -84,9 +72,7 @@ class Telemetry {
         );
     }
 
-    /**
-     * Record dismissal, with a 365-day reminder before prompting again.
-     */
+    /** Record dismissal, with a 365-day reminder before prompting again. */
     public function dismiss() {
         $this->set_consent_status(
             'dismissed',
@@ -97,9 +83,7 @@ class Telemetry {
         );
     }
 
-    /**
-     * Revoke a previously accepted consent and discard any queued events.
-     */
+    /** Revoke a previously accepted consent and discard any queued events. */
     public function revoke() {
         $this->set_consent_status(
             'revoked',
@@ -114,14 +98,7 @@ class Telemetry {
         $storage->save_data( $data );
     }
 
-    /**
-     * Merge consent changes into settings and persist, then notify listeners. Idempotent -
-     * a no-op if the status isn't actually changing, so a consuming plugin can safely mirror
-     * the change on the same action without looping.
-     *
-     * @param string $status  New status value.
-     * @param array  $changes Fields to merge into telemetry_consent.
-     */
+    /** Merge consent changes into settings and persist, then notify listeners. Idempotent - no-op if the status isn't changing. */
     private function set_consent_status( $status, array $changes ) {
         $storage         = Engagement::instance()->storage;
         $settings        = $storage->get_settings();
@@ -138,24 +115,16 @@ class Telemetry {
         do_action( 'multivendorx_engagement_telemetry_consent_changed', $status, $previous_status );
     }
 
-    /**
-     * Whether optional telemetry may currently be collected/transmitted.
-     *
-     * @return bool
-     */
+    /** Whether optional telemetry may currently be collected/transmitted. */
     public function has_valid_consent() {
         return 'accepted' === $this->get_consent()['status'];
     }
 
     /**
-     * Queue a minimized event as an optional-telemetry candidate. No-op without consent -
-     * checked again here even though dispatch() already validated the source, since
-     * consent can change between the call and this write and must never be bypassed.
+     * Queue a minimized event as an optional-telemetry candidate. No-op without consent.
      *
-     * @param string $event   Event name.
-     * @param array  $payload Event payload (already expected to exclude PII by the caller).
-     * @param string $source  Registered provider slug attributing this event, if any - added
-     *                        as the envelope's own 'product' field, $payload is never touched.
+     * @param string $payload Already expected to exclude PII by the caller.
+     * @param string $source  Registered provider slug attributing this event, if any.
      */
     public function queue_event( $event, array $payload, $source = '' ) {
         if ( ! $this->has_valid_consent() ) {
@@ -185,12 +154,7 @@ class Telemetry {
         $storage->save_data( $data );
     }
 
-    /**
-     * Strip anything resembling credentials or personal data from a payload.
-     *
-     * @param array $payload Raw payload.
-     * @return array
-     */
+    /** Strip anything resembling credentials or personal data from a payload. */
     private function minimize_payload( array $payload ) {
         $disallowed_keys = array( 'password', 'pass', 'api_key', 'apikey', 'secret', 'token', 'email', 'user_email' );
 
@@ -206,11 +170,7 @@ class Telemetry {
         return $payload;
     }
 
-    /**
-     * Remove queue entries older than a retention window.
-     *
-     * @param int $max_age_seconds Entries older than this are dropped. Default 7 days.
-     */
+    /** Remove queue entries older than a retention window (default 7 days). */
     public function clean_expired_queue( $max_age_seconds = WEEK_IN_SECONDS ) {
         $storage             = Engagement::instance()->storage;
         $data                = $storage->get_data();
@@ -282,9 +242,7 @@ class Telemetry {
         return true;
     }
 
-    /**
-     * Render the consent prompt - Accept/Decline/Not now, plain links. No JavaScript.
-     */
+    /** Render the consent prompt - Accept/Decline/Not now, plain links. No JavaScript. */
     public function render_consent_prompt() {
         $text_domain = Engagement::instance()->text_domain;
         ?>
@@ -309,7 +267,6 @@ class Telemetry {
     /**
      * Apply an accept/decline/dismiss/revoke consent decision.
      *
-     * @param string $decision One of accept|decline|dismiss|revoke.
      * @return bool True if $decision was a known decision and was applied.
      */
     public function apply_consent_decision( $decision ) {
