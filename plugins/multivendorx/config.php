@@ -11,7 +11,7 @@ define( 'MULTIVENDORX_PLUGIN_TEXTDOMAIN', 'multivendorx' );
 
 define( 'MULTIVENDORX_PLUGIN_VERSION', '5.1.1' );
 
-define( 'MULTIVENDORX_REQUIRED_FREE_VERSION', '5.1.2' );
+define( 'MULTIVENDORX_REQUIRED_PRO_VERSION', '2.1.1' );
 
 define( 'MULTIVENDORX_PRO_SHOP_URL', 'https://multivendorx.com/pricing/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx' );
 

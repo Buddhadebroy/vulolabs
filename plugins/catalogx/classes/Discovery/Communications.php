@@ -11,20 +11,7 @@ use VuloLabs\Engagement\Engagement;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Prompts administrators to upgrade to VuloForm and VuloMail for form/email customization, if
- * they haven't installed them yet, through the shared Engagement Framework - same pattern as
- * Notifima\Discovery\Communications. CatalogX's own classes/Communications.php already has a
- * standalone VuloMail notice (its own admin_notices hook/AJAX/CSS); these are separate,
- * framework-routed ones. Both are 'operational' (no impression cap, no shared-slot competition),
- * so both can show together until each is resolved independently - installing one doesn't hide
- * the other's notice. Never installs or activates anything itself - each button only links to
- * WordPress's own plugin search/install screen, so the admin explicitly installs and activates
- * each plugin there themselves.
- *
- * @version     1.0.0
- * @package     CatalogX
- */
+/** Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice. */
 class Communications {
 
 	/**
@@ -83,13 +70,7 @@ class Communications {
 		);
 	}
 
-	/**
-	 * Announces VuloMail as the dedicated email customization path. Shows by default
-	 * ('operational' -- no impression cap) until it's installed and active; always dismissible
-	 * by the admin in the meantime. Same pattern as Notifima's own VuloMail announcement. The
-	 * "Install"/"Activate" button links to WordPress's own plugin search/activate screen - the
-	 * admin installs and activates it themselves from there.
-	 */
+	/** Announces VuloMail as the dedicated email customization path, until it's installed and active. */
 	public function request_vulomail_upgrade_notice() {
 		if ( ! is_admin() || class_exists( '\VuloMail\VuloMail' ) ) {
 			return;

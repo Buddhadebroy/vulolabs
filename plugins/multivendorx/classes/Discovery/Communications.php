@@ -11,17 +11,7 @@ use VuloLabs\Engagement\Engagement;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Prompts administrators to upgrade to VuloForm and VuloMail for form/email customization, if
- * they haven't installed them yet, through the shared Engagement Framework - same pattern as
- * CatalogX's/Notifima's own Discovery\Communications. Both are 'operational' (no impression cap,
- * no shared-slot competition), so both can show together until each is resolved independently -
- * installing one doesn't hide the other's notice. Never installs or activates anything itself -
- * each button only links to WordPress's own plugin search/install screen, so the admin explicitly
- * installs and activates each plugin there themselves.
- *
- * @package MultiVendorX
- */
+/** Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice. */
 class Communications {
 
 	/**

@@ -12,22 +12,7 @@ use VuloLabs\Engagement\Engagement;
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * All of MooWoodle's admin notices, served through the shared Engagement Framework - same
- * pattern as Notifima\Discovery\Communications. This replaces the plugin's previous bespoke
- * classes/Communications.php (its own admin_notices hook/AJAX/CSS/JS), so every notice now goes
- * through the framework's queue/dismiss/telemetry plumbing instead of duplicating it.
- *
- * Priority order (only the single highest-priority eligible item renders per page load, see
- * Notices::render()): the VuloMail email-customization announcement (100) and promotion (95)
- * both outrank the telemetry consent prompt (which only wins when no eligible notice has
- * priority > 90), which in turn is checked before the lower-priority pro-update/unsupported-
- * extension notices (70/60) - so VuloMail is offered first, then telemetry consent, then
- * everything else, exactly in that order across visits.
- *
- * @version     1.0.0
- * @package     MooWoodle
- */
+/** All of MooWoodle's admin notices, served through the shared Engagement Framework. */
 class Communications {
 
 	/**
@@ -43,15 +28,7 @@ class Communications {
 		add_action( 'init', array( $this, 'request_unsupported_extension_notice' ) );
 	}
 
-	/**
-	 * Announces VuloMail as the dedicated email customization path. Shows by default
-	 * ('operational' -- no impression cap) until it's installed and active; always dismissible
-	 * by the admin in the meantime. Same pattern as Notifima's/CatalogX's own announcement
-	 * notice, minus the VuloForm half - MooWoodle has no form to migrate, only the enrollment
-	 * email template VuloMail integrates with (classes/Integrations/VuloMail/Templates.php).
-	 * Never installs or activates anything itself - the "Install VuloMail" button links to
-	 * WordPress's own plugin search screen, so the admin installs and activates it themselves.
-	 */
+	/** Announces VuloMail as the dedicated email customization path, until it's installed and active. */
 	public function request_email_customization_notice() {
 		if ( ! is_admin() || class_exists( '\VuloMail\VuloMail' ) ) {
 			return;
