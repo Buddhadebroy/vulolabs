@@ -222,7 +222,6 @@ class Notices {
                 'content'   => $campaign['content'],
                 'actions'   => $campaign['actions'] ?? array(),
                 'frequency' => $frequency,
-                'immediate' => ! empty( $campaign['immediate'] ),
             )
         );
 
@@ -283,7 +282,7 @@ class Notices {
         }
 
         $priority = isset( $notice['priority'] ) ? (int) $notice['priority'] : self::DEFAULT_PRIORITIES[ $notice['type'] ];
-        $immediate = ! empty( $notice['immediate'] );
+        $immediate = isset( $notice['priority'] ) && $notice['priority'] == 'immediate';
 
         $frequency = array(
             'max_impressions' => isset( $notice['frequency']['max_impressions'] ) ? (int) $notice['frequency']['max_impressions'] : null,
@@ -317,7 +316,6 @@ class Notices {
                 $actions
             ),
             'frequency' => $frequency,
-            'immediate' => $immediate,
         );
     }
 
@@ -331,7 +329,7 @@ class Notices {
             return; // Duplicate within this request.
         }
 
-        if ( ! Engagement::instance()->storage->is_notice_eligible( $notice['id'], $notice['frequency'], $this->skips_frequency_cap( $notice ) ) ) {
+        if ( ! Engagement::instance()->storage->is_notice_eligible( $notice['id'], $notice['frequency'], $this->immediate_notice( $notice ) ) ) {
             return;
         }
 
@@ -353,17 +351,17 @@ class Notices {
             }
         );
 
-        $uncapped        = array();
+        $urget_notices   = array();
         $top_promotional = null;
         foreach ( $queue as $notice ) {
-            if ( $this->skips_frequency_cap( $notice ) ) {
-                $uncapped[] = $notice;
+            if ( $this->immediate_notice( $notice ) ) {
+                $urget_notices[] = $notice;
             } elseif ( null === $top_promotional ) {
                 $top_promotional = $notice; // Highest priority wins - $queue is already sorted.
             }
         }
 
-        return null === $top_promotional ? $uncapped : array_merge( $uncapped, array( $top_promotional ) );
+        return null === $top_promotional ? $urget_notices : array_merge( $urget_notices, array( $top_promotional ) );
     }
 
     /**
@@ -439,7 +437,7 @@ class Notices {
 
         $this->enqueue_custom_css( $notice );
         ?>
-        <div class="notice <?php echo esc_attr( $this->is_operational_type( $notice['type'] ) ? 'notice-warning' : 'notice-info' ); ?> multivendorx-engagement-notice <?php echo esc_attr( 'multivendorx-engagement-notice-' . $notice['id'] ); ?>">
+        <div class="notice <?php echo esc_attr( in_array( $notice['type'], array( 'system', 'operational' ), true ) ? 'notice-warning' : 'notice-info' ); ?> multivendorx-engagement-notice <?php echo esc_attr( 'multivendorx-engagement-notice-' . $notice['id'] ); ?>">
             <p><strong><?php echo esc_html( $notice['content']['title'] ); ?></strong></p>
             <p><?php echo esc_html( $notice['content']['description'] ); ?></p>
             <p>
@@ -497,15 +495,6 @@ class Notices {
         wp_add_inline_style( $handle, $css );
     }
 
-    /**
-     * Whether a notice type is exempt from promotional frequency limits.
-     *
-     * @param string $type Notice type.
-     * @return bool
-     */
-    private function is_operational_type( $type ) {
-        return in_array( $type, array( 'system', 'operational' ), true );
-    }
 
     /**
      * Whether a notice skips the frequency cap and the one-promotional-notice display cap.
@@ -513,8 +502,8 @@ class Notices {
      * @param array $notice Normalized notice.
      * @return bool
      */
-    private function skips_frequency_cap( array $notice ) {
-        return $this->is_operational_type( $notice['type'] ) || ! empty( $notice['immediate'] );
+    private function immediate_notice( array $notice ) {
+        return in_array( $notice['type'], array( 'system', 'operational' ), true ) || ( isset( $notice['priority'] ) && $notice['priority'] == 'immediate' );
     }
 
     /**
