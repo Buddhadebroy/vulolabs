@@ -197,7 +197,7 @@ class Utill {
 		'sitemap_enabled'                       => array( 'sitemap_enabled' ),
 		// Max URLs per sitemap page.
 		'sitemap_links_per_page'                => 200,
-		// Neither of these has a real backing implementation.
+		// Read by SitemapManager::get_entry_image() - featured image, or else the first <img> in the content.
 		'sitemap_include_images'                => array(),
 		'sitemap_include_featured_images'       => array(),
 		// Comma-separated post/term IDs.

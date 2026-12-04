@@ -210,7 +210,35 @@ class SitemapManager {
 			$entry['lastmod'] = gmdate( 'c', (int) strtotime( $post->post_modified_gmt . ' UTC' ) );
 		}
 
+		$image = $this->get_entry_image( $post );
+
+		if ( $image ) {
+			$entry['image'] = $image;
+		}
+
 		return $entry;
+	}
+
+	/**
+	 * `sitemap_include_featured_images`/`sitemap_include_images` - the featured image, or else the first `<img>` in the content.
+	 *
+	 * @param \WP_Post $post Post the entry is for.
+	 * @return string
+	 */
+	private function get_entry_image( \WP_Post $post ): string {
+		if ( $this->is_enabled( 'sitemap_include_featured_images' ) ) {
+			$thumbnail = get_the_post_thumbnail_url( $post, 'full' );
+
+			if ( $thumbnail ) {
+				return $thumbnail;
+			}
+		}
+
+		if ( $this->is_enabled( 'sitemap_include_images' ) && preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $post->post_content, $matches ) ) {
+			return $matches[1];
+		}
+
+		return '';
 	}
 
 	/**

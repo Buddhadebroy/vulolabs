@@ -172,7 +172,6 @@ final class MultiVendorX {
         $this->container['notifications']   = new Notifications\Notifications();
         $this->container['widgets']         = new Widgets();
         $this->container['pattern']         = new Pattern();
-        $this->container['promotions']      = new Promotions();
         $this->container['migration']       = new Migration\Cron();
         $this->container['vulomail']        = new Integrations\VuloMail\Integration();
         $this->container['vuloform']        = new Integrations\VuloForm\Integration();

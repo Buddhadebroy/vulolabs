@@ -65,5 +65,13 @@ body {
 		a {
 			text-decoration: none;
 		}
+
+		td.image img {
+			display: block;
+			width: 60px;
+			height: 60px;
+			object-fit: cover;
+			border-radius: 0.25rem;
+		}
 	}
 }
