@@ -1,17 +1,24 @@
 {
-	"name": "multivendorx/multivendorx",
+	"name": "vulolabs/multivendorx",
 	"description": "MultiVendorX",
 	"type": "wordpress-plugin",
 	"homepage": "https://multivendorx.com?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx",
 	"license": "GPL-2.0-or-later",
 	"authors": [
 		{
-			"name": "MultiVendorX",
-			"email": "contact@multivendorx.com"
+			"name": "VuloLabs",
+			"email": "contact@vulolabs.com"
 		}
 	],
 	"minimum-stability": "dev",
 	"repositories": [
+		{
+			"type": "path",
+			"url": "../../packages/php/engagement",
+			"options": {
+				"symlink": false
+			}
+		},
 		{
 			"type": "path",
 			"url": "../../packages/php/integrations",
@@ -30,6 +37,7 @@
 	},
 	"require": {
 		"php": ">=8.0",
+		"vulolabs/engagement": "*",
 		"vulolabs/integrations": "*"
 	},
 	"config": {

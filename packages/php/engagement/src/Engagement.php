@@ -27,69 +27,35 @@ defined( 'ABSPATH' ) || exit;
  */
 class Engagement {
 
-    /**
-     * Singleton instance.
-     *
-     * @var self|null
-     */
+    /** @var self|null */
     private static $instance = null;
 
-    /**
-     * Services exposed as plain properties via __get() - 'storage', 'notices', 'telemetry',
-     * 'text_domain'. Not a general-purpose bag; every key is set once in the constructor (or,
-     * for 'text_domain', updated once by register_provider()) and nowhere else.
-     *
-     * @var array<string, mixed>
-     */
+    /** Services exposed via __get(): 'storage', 'notices', 'telemetry', 'text_domain'. @var array<string, mixed> */
     private $container = array();
 
-    /**
-     * Event listeners, keyed by event name. Internal only - never exposed via __get(), since
-     * nothing outside dispatch()/listen() needs direct access to the listener list itself.
-     *
-     * @var array<string, callable[]>
-     */
+    /** Event listeners, keyed by event name. @var array<string, callable[]> */
     private $listeners = array();
 
-    /**
-     * REST namespaces already registered.
-     *
-     * @var string[]
-     */
+    /** REST namespaces already registered. @var string[] */
     private $registered_namespaces = array();
 
-    /**
-     * Registered providers, keyed by plugin slug - the slug passed to register_provider(),
-     * value is that provider's own REST namespace. Used by dispatch() to validate a source
-     * before attributing an event to it, so a typo'd/unregistered slug can't silently queue
-     * telemetry under a product name nothing ever registered.
-     *
-     * @var array<string, string>
-     */
+    /** Registered providers, keyed by slug, value is their REST namespace. @var array<string, string> */
     private $providers = array();
 
-    /**
-     * Private constructor - use instance().
-     */
+    /** Private constructor - use instance(). */
     private function __construct() {
         $this->container['storage']   = new Storage();
         $this->container['telemetry'] = new Telemetry();
         $this->container['notices']   = new Notices();
 
-        // First registered provider's slug wins - see register_provider() and __get()'s
-        // 'text_domain' fallback below. Free plugin slugs are also their text domain (i18n.md).
+        // First registered provider's slug wins - see register_provider() and __get() below.
         $this->container['text_domain'] = 'default';
 
         add_action( 'init', array( $this, 'ensure_telemetry_cron_scheduled' ) );
         add_action( 'multivendorx_engagement_telemetry_transmit', array( $this->container['telemetry'], 'transmit_queued_events' ) );
     }
 
-    /**
-     * Register a listener for an event name. Any plugin/campaign manager may listen.
-     *
-     * @param string   $event    Event name.
-     * @param callable $callback Receives (array $payload).
-     */
+    /** Register a listener for an event name. Any plugin/campaign manager may listen. */
     public function listen( $event, callable $callback ) {
         if ( ! isset( $this->listeners[ $event ] ) ) {
             $this->listeners[ $event ] = array();
@@ -99,17 +65,9 @@ class Engagement {
 
     /**
      * Run local listeners, then queue the event for optional telemetry. $source is optional -
-     * omit it (as every existing caller before provider attribution existed did, and backward
-     * compatibility keeps working) for an unattributed event, or pass a plugin slug previously
-     * given to register_provider() to attribute it. The source is a plain argument, never
-     * written into $payload, so local listeners keep receiving exactly the payload the caller
-     * gave them - and unlike a mutable "current plugin" property, this is safe when multiple
-     * plugins' hooks run in the same request: each call states its own source explicitly,
-     * nothing is left to ambient/global state.
+     * pass a slug previously given to register_provider() to attribute the event, or omit it
+     * for an unattributed one. Never written into $payload.
      *
-     * @param string $event   Event name.
-     * @param array  $payload Event payload, passed through unchanged.
-     * @param string $source  Optional plugin slug previously passed to register_provider().
      * @return true|\WP_Error True on success, WP_Error if a given $source was never registered.
      */
     public function dispatch( $event, array $payload = array(), $source = '' ) {
@@ -130,20 +88,14 @@ class Engagement {
         return true;
     }
 
-    /**
-     * Schedule the daily telemetry transmission cron event once.
-     */
+    /** Schedule the daily telemetry transmission cron event once. */
     public function ensure_telemetry_cron_scheduled() {
         if ( ! wp_next_scheduled( 'multivendorx_engagement_telemetry_transmit' ) ) {
             wp_schedule_event( time(), 'daily', 'multivendorx_engagement_telemetry_transmit' );
         }
     }
 
-    /**
-     * Get (and lazily create) the shared instance.
-     *
-     * @return self
-     */
+    /** Get (and lazily create) the shared instance. */
     public static function instance() {
         if ( null === self::$instance ) {
             self::$instance = new self();
@@ -151,14 +103,7 @@ class Engagement {
         return self::$instance;
     }
 
-    /**
-     * Whether a given plugin is active on this site or network. Generic helper, not tied to
-     * any one plugin - used by consuming plugins to check a third-party dependency (e.g.
-     * VuloMail) without each duplicating the same `is_plugin_active()` bootstrap check.
-     *
-     * @param string $plugin_file Plugin file relative to the plugins directory, e.g. 'vulomail/vulomail.php'.
-     * @return bool
-     */
+    /** Whether a given plugin is active on this site or network. */
     public static function is_plugin_active( $plugin_file ) {
         if ( ! function_exists( 'is_plugin_active' ) ) {
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -168,15 +113,8 @@ class Engagement {
     }
 
     /**
-     * Remove everything the framework itself stored under one plugin's id - called from that
-     * plugin's own uninstall.php. Covers every per-plugin key VuloCloudTracker/register_provider()
-     * generate from `plugin_id` (connection, verification token, daily cron, activation/setup
-     * flags). Deliberately does NOT touch the shared `multivendorx_engagement_settings`/
-     * `multivendorx_engagement_data` options - those hold state (notices, campaigns, telemetry
-     * consent) that other plugins using the framework still need, so uninstalling one plugin
-     * must never wipe them.
-     *
-     * @param string $plugin_id Plugin slug previously passed to register_provider(), e.g. 'notifima'.
+     * Remove everything the framework stored under one plugin's id - called from that plugin's
+     * own uninstall.php. Never touches the shared settings/data options other plugins still need.
      */
     public static function uninstall_plugin_data( $plugin_id ) {
         $plugin_id = sanitize_key( $plugin_id );
@@ -185,15 +123,9 @@ class Engagement {
         delete_option( $plugin_id . '_engagement_activated_at' );
         delete_option( $plugin_id . '_engagement_setup_dispatched' );
         delete_transient( $plugin_id . '_vulocloud_verification_token' );
-        wp_clear_scheduled_hook( $plugin_id . '_site_telemetry_daily' );
     }
 
-    /**
-     * Register a plugin as an Engagement Framework provider.
-     *
-     * @param string $source         Plugin slug, e.g. 'multivendorx', 'catalogx', 'moowoodle', 'notifima'.
-     * @param string $rest_namespace Plugin's own REST namespace, e.g. 'your-plugin-slug/v1'.
-     */
+    /** Register a plugin as an Engagement Framework provider. */
     public function register_provider( $source, $rest_namespace ) {
         $source = sanitize_key( $source );
 
@@ -216,14 +148,7 @@ class Engagement {
         $this->registered_namespaces[] = $rest_namespace;
     }
 
-    /**
-     * Magic getter - exposes $container entries ('storage', 'notices', 'telemetry',
-     * 'text_domain') as plain properties, same convention as every plugin's own bootstrap
-     * class (e.g. Notifima\Notifima::__get()).
-     *
-     * @param  mixed $property Property name.
-     * @return mixed|\WP_Error Container value, or WP_Error for an unknown property.
-     */
+    /** Magic getter - exposes $container entries as plain properties. */
     public function __get( $property ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.propertyFound
         if ( array_key_exists( $property, $this->container ) ) {
             return $this->container[ $property ];

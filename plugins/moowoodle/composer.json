@@ -1,5 +1,5 @@
 {
-    "name": "multivendorx/moowoodle",
+    "name": "vulolabs/moowoodle",
     "description": "MooWoodle.",
     "type": "wordpress-plugin",
     "homepage": "https://dualcube.com",
@@ -12,6 +12,13 @@
     ],
     "minimum-stability": "dev",
     "repositories": [
+        {
+            "type": "path",
+            "url": "../../packages/php/engagement",
+            "options": {
+                "symlink": false
+            }
+        },
         {
             "type": "path",
             "url": "../../packages/php/integrations",
@@ -27,6 +34,7 @@
     },
     "require": {
         "php": ">=8.0",
+        "vulolabs/engagement": "*",
         "vulolabs/integrations": "*"
     },
     "config": {

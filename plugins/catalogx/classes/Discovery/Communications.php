@@ -7,18 +7,12 @@
 
 namespace CatalogX\Discovery;
 
-use CatalogX\Utill;
 use VuloLabs\Engagement\Engagement;
-use VuloLabs\Integrations\CompanionInstaller;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Promotes VuloMail to administrators who haven't installed it yet, through the shared
- * Engagement Framework - same pattern as Notifima\Discovery\Communications. CatalogX's own
- * classes/Communications.php already has a standalone VuloMail notice (its own admin_notices
- * hook/AJAX/CSS); this is a separate, framework-routed one, competing fairly for the single
- * promotional-notice slot alongside the onboarding campaign below.
+ * Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice.
  *
  * @version     1.0.0
  * @package     CatalogX
@@ -26,158 +20,136 @@ defined( 'ABSPATH' ) || exit;
 class Communications {
 
 	/**
-	 * @var CompanionInstaller
-	 */
-	private $companion_installer;
-
-	/**
-	 * Requests the VuloMail promotion notice from the shared framework, if available.
+	 * Requests the VuloForm/VuloMail upgrade notices from the shared framework, if available.
 	 */
 	public function __construct() {
-		// Only ever installs/activates VuloForm + VuloMail when the admin clicks "Install both"
-		// below -- never silently.
-		$this->companion_installer = new class() extends CompanionInstaller {
-			public function __construct() {
-				parent::__construct(
-					'catalogx_install_vuloform_vulomail',
-					array(
-						'vuloform' => '\VuloForm\VuloForm',
-						'vulomail' => '\VuloMail\VuloMail',
-					)
-				);
-			}
-
-			protected function log( $error ) {
-				Utill::log( $error );
-			}
-		};
-
-		add_action( 'admin_notices', array( $this, 'render_install_error_notice' ) );
-
 		if ( ! class_exists( Engagement::class ) ) {
 			return;
 		}
 
-		add_action( 'init', array( $this, 'request_vulomail_notice' ) );
-		add_action( 'init', array( $this, 'request_form_email_customization_notice' ) );
+		add_action( 'init', array( $this, 'request_vuloform_upgrade_notice' ) );
+		add_action( 'init', array( $this, 'request_vulomail_upgrade_notice' ) );
 	}
 
 	/**
-	 * Shown after "Install and activate" fails -- e.g. this server can't reach wordpress.org --
-	 * which otherwise looks like the button just did nothing.
+	 * Announces VuloForm as the dedicated enquiry/quote form customization path. Shows by
+	 * default ('operational' -- no impression cap) until it's installed and active; always
+	 * dismissible by the admin in the meantime. The "Install"/"Activate" button links to
+	 * WordPress's own plugin search/activate screen - the admin installs and activates it
+	 * themselves from there, same as installing any other plugin.
 	 */
-	public function render_install_error_notice() {
-		if ( 'error' !== $this->companion_installer->result() || ! current_user_can( 'activate_plugins' ) ) {
+	public function request_vuloform_upgrade_notice() {
+		if ( ! is_admin() || class_exists( '\VuloForm\VuloForm' ) ) {
 			return;
 		}
-		?>
-		<div class="notice notice-warning is-dismissible">
-			<p>
-				<?php esc_html_e( 'CatalogX could not install VuloForm/VuloMail automatically -- this server could not reach WordPress.org. Please install and activate "VuloForm" and "VuloMail" manually from Plugins → Add New.', 'catalogx' ); ?>
-			</p>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Request the VuloMail promotion notice. Manager handles whether it's actually eligible
-	 * to show right now (not dismissed, within frequency/cooldown) - this just supplies
-	 * content and the one real precondition (VuloMail not already active).
-	 */
-	public function request_vulomail_notice() {
-		if ( ! is_admin() || Engagement::is_plugin_active( 'vulomail/vulomail.php' ) ) {
-			return;
-		}
-
-		$install_url = wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=vulomail' ), 'install-plugin_vulomail' );
-
-		Engagement::instance()->notices->request(
-			array(
-				'kind'      => 'notice',
-				'id'        => 'catalogx_vulomail_promotion',
-				'type'      => 'product_discovery',
-				'source'    => 'catalogx',
-				'priority'  => 80,
-				'content'   => array(
-					'title'       => __( 'Improve your email deliverability with VuloMail', 'catalogx' ),
-					'description' => __( 'Track outgoing emails, monitor email delivery, and quickly identify failed notifications with VuloMail.', 'catalogx' ),
-					'layout'      => 'card',
-				),
-				'actions'   => array(
-					array(
-						'id'    => 'install',
-						'label' => __( 'Install VuloMail for free', 'catalogx' ),
-						'type'  => 'url',
-						'url'   => $install_url,
-					),
-					array(
-						'id'    => 'learn_more',
-						'label' => __( 'Learn more', 'catalogx' ),
-						'type'  => 'url',
-						'url'   => 'https://vulomail.com/',
-					),
-					array(
-						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'catalogx' ),
-						'type'  => 'dismiss',
-					),
-				),
-				'frequency' => array(
-					'max_impressions' => 2,
-					'cooldown_days'   => 365,
-				),
-			)
-		);
-	}
-
-	/**
-	 * Announces VuloForm/VuloMail as the dedicated form/email customization path. Shows by
-	 * default ('operational' -- no impression cap) until both are installed and active; always
-	 * dismissible by the admin in the meantime.
-	 */
-	public function request_form_email_customization_notice() {
-		if ( ! is_admin() ) {
-			return;
-		}
-
-		if ( class_exists( '\VuloForm\VuloForm' ) && class_exists( '\VuloMail\VuloMail' ) ) {
-			return;
-		}
-
-		$actions = array(
-			array(
-				'id'    => 'install',
-				'label' => __( 'Install and activate', 'catalogx' ),
-				'type'  => 'url',
-				'url'   => $this->companion_installer->install_url(),
-			),
-			array(
-				'id'    => 'learn_more',
-				'label' => __( 'Learn more', 'catalogx' ),
-				'type'  => 'url',
-				'url'   => 'https://wordpress.org/plugins/vulomail/',
-			),
-			array(
-				'id'    => 'dismiss',
-				'label' => __( 'Dismiss', 'catalogx' ),
-				'type'  => 'dismiss',
-			),
-		);
 
 		Engagement::instance()->notices->request(
 			array(
 				'kind'    => 'notice',
-				'id'      => 'catalogx_vuloform_vulomail_6_2_0_announcement',
+				'id'      => 'catalogx_vuloform_announcement',
 				'type'    => 'operational',
 				'source'  => 'catalogx',
 				'priority' => 100,
 				'content' => array(
-					'title'       => __( '🎉 Introducing dedicated form & email customization in CatalogX 6.2.0!', 'catalogx' ),
-					'description' => __( 'From version 6.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your enquiry forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required.', 'catalogx' ),
+					'title'       => __( 'Customize Your Enquiry Forms with VuloForm!', 'catalogx' ),
+					'description' => __( 'Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements.', 'catalogx' ),
 					'layout'      => 'card',
 				),
-				'actions' => $actions,
+				'actions' => array_filter(
+					array(
+						$this->plugin_action( '\VuloForm\VuloForm', 'vuloform/vuloform.php', 'vuloform', __( 'VuloForm', 'catalogx' ) ),
+						array(
+							'id'    => 'learn_more',
+							'label' => __( 'Learn more', 'catalogx' ),
+							'type'  => 'url',
+							'url'   => 'https://wordpress.org/plugins/vuloform/',
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'catalogx' ),
+							'type'  => 'dismiss',
+						),
+					)
+				),
 			)
+		);
+	}
+
+	/** Announces VuloMail as the dedicated email customization path, until it's installed and active. */
+	public function request_vulomail_upgrade_notice() {
+		if ( ! is_admin() || class_exists( '\VuloMail\VuloMail' ) ) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'    => 'notice',
+				'id'      => 'catalogx_vulomail_announcement',
+				'type'    => 'operational',
+				'source'  => 'catalogx',
+				'priority' => 100,
+				'content' => array(
+					'title'       => __( 'Personalize Your Enquiry Emails with VuloMail!', 'catalogx' ),
+					'description' => __( 'Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers.', 'catalogx' ),
+					'layout'      => 'card',
+				),
+				'actions' => array_filter(
+					array(
+						$this->plugin_action( '\VuloMail\VuloMail', 'vulomail/vulomail.php', 'vulomail', __( 'VuloMail', 'catalogx' ) ),
+						array(
+							'id'    => 'learn_more',
+							'label' => __( 'Learn more', 'catalogx' ),
+							'type'  => 'url',
+							'url'   => 'https://wordpress.org/plugins/vulomail/',
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'catalogx' ),
+							'type'  => 'dismiss',
+						),
+					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * Builds this notice's action for one companion plugin, reflecting its actual state: not
+	 * present at all -> links to WordPress's own plugin search screen ("Install X"); present but
+	 * inactive -> the exact nonced link WordPress's own Plugins list uses for its "Activate"
+	 * action ("Activate X"), so clicking it goes through WordPress's standard activation handler,
+	 * not any code of ours; already active -> no action (null). Never installs or activates
+	 * anything itself in either case.
+	 *
+	 * @param string $class       Fully-qualified main class, e.g. '\VuloForm\VuloForm'.
+	 * @param string $plugin_file Plugin basename, e.g. 'vuloform/vuloform.php'.
+	 * @param string $slug        Plugin slug, used for the install-search URL.
+	 * @param string $label       Plugin display name, e.g. 'VuloForm'.
+	 * @return array|null
+	 */
+	private function plugin_action( $class, $plugin_file, $slug, $label ) {
+		if ( class_exists( $class ) ) {
+			return null;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+		if ( array_key_exists( $plugin_file, get_plugins() ) ) {
+			return array(
+				'id'    => 'activate_' . $slug,
+				/* translators: %s: Plugin name. */
+				'label' => sprintf( __( 'Activate %s', 'catalogx' ), $label ),
+				'type'  => 'url',
+				'url'   => wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . $plugin_file ), 'activate-plugin_' . $plugin_file ),
+			);
+		}
+
+		return array(
+			'id'    => 'install_' . $slug,
+			/* translators: %s: Plugin name. */
+			'label' => sprintf( __( 'Install %s', 'catalogx' ), $label ),
+			'type'  => 'url',
+			'url'   => admin_url( 'plugin-install.php?s=' . $slug . '&tab=search&type=term' ),
 		);
 	}
 

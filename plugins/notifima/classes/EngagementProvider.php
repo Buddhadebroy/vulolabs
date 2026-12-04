@@ -61,7 +61,6 @@ class EngagementProvider {
 
         add_action( 'init', array( $this, 'register_campaigns' ) );
         add_action( 'init', array( $this, 'dispatch_setup_completed_on_install' ) );
-        add_action( 'notifima_site_telemetry_daily', array( $this, 'dispatch_feature_used_event' ) );
     }
 
     /**
@@ -133,19 +132,6 @@ class EngagementProvider {
                     'cooldown_days'   => 14,
                 ),
             )
-        );
-    }
-
-    /**
-     * Local, consent-independent usage milestone - dispatched daily alongside Tracker's own
-     * existing cron hook. Always runs; only actually queued for transmission if telemetry
-     * consent is currently accepted (checked inside TelemetryManager::queue_event()).
-     */
-    public function dispatch_feature_used_event() {
-        Engagement::instance()->dispatch(
-            'feature_used',
-            array( 'feature' => 'stock_alerts' ),
-            self::SOURCE
         );
     }
 

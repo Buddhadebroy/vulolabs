@@ -1,13 +1,13 @@
 {
-    "name": "multivendorx/catalogx",
+    "name": "vulolabs/catalogx",
     "description": "CatalogX converts your WooCommerce store into a product catalog, letting you hide prices and remove the ‘Add to Cart’ button with ease.",
     "type": "wordpress-plugin",
     "homepage": "https://catalogx.com",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
-            "name": "MultiVendorX",
-            "email": "contact@multivendorx.com"
+            "name": "VuloLabs",
+            "email": "contact@vulolabs.com"
         }
     ],
     "minimum-stability": "dev",

@@ -53,6 +53,10 @@ declare global {
         vuloform_wholesale?: VuloFormAdminData;
         /** VuloMail's install state/template name for the Email Customizer's enquiry email tab. */
         vulomail_enquiry: VuloMailAdminData;
+        /** VuloMail's install state/template name for the Wholesale email tab (CatalogX Pro only). */
+        vulomail_wholesale_registration?: VuloMailAdminData;
+        /** VuloMail's install state/template name for the Quote email tab (CatalogX Pro only). */
+        vulomail_quote?: VuloMailAdminData;
     }
 
     interface VuloFormAdminData {

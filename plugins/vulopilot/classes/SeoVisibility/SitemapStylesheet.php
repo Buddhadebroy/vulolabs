@@ -94,12 +94,14 @@ class SitemapStylesheet {
 		$has_lastmod    = false;
 		$has_changefreq = false;
 		$has_priority   = false;
+		$has_image      = false;
 		$rows           = '';
 
 		foreach ( $url_list as $item ) {
 			$has_lastmod    = $has_lastmod || ! empty( $item['lastmod'] );
 			$has_changefreq = $has_changefreq || ! empty( $item['changefreq'] );
 			$has_priority   = $has_priority || isset( $item['priority'] );
+			$has_image      = $has_image || ! empty( $item['image'] );
 
 			$rows .= '<tr>';
 			$rows .= '<td class="loc"><a href="' . esc_url( $item['loc'] ) . '">' . esc_html( $item['loc'] ) . '</a></td>';
@@ -116,10 +118,20 @@ class SitemapStylesheet {
 				$rows .= '<td class="priority">' . esc_html( isset( $item['priority'] ) ? (string) $item['priority'] : '' ) . '</td>';
 			}
 
+			if ( $has_image ) {
+				$rows .= '<td class="image">';
+
+				if ( ! empty( $item['image'] ) ) {
+					$rows .= '<a href="' . esc_url( $item['image'] ) . '"><img src="' . esc_url( $item['image'] ) . '" loading="lazy" alt=""></a>';
+				}
+
+				$rows .= '</td>';
+			}
+
 			$rows .= '</tr>';
 		}
 
-		return compact( 'rows', 'has_lastmod', 'has_changefreq', 'has_priority' );
+		return compact( 'rows', 'has_lastmod', 'has_changefreq', 'has_priority', 'has_image' );
 	}
 
 	/**
@@ -200,6 +212,9 @@ class SitemapStylesheet {
 						<?php endif; ?>
 						<?php if ( ! $is_index && ! empty( $table['has_priority'] ) ) : ?>
 						<th class="priority"><?php esc_html_e( 'Priority', 'vulopilot' ); ?></th>
+						<?php endif; ?>
+						<?php if ( ! $is_index && ! empty( $table['has_image'] ) ) : ?>
+						<th class="image"><?php esc_html_e( 'Image', 'vulopilot' ); ?></th>
 						<?php endif; ?>
 					</tr>
 				</thead>

@@ -171,58 +171,116 @@ class LoginField {
      */
     private static function admin_preview_markup() {
         // VuloForm's own stylesheet (loaded by the iframe this renders into -- see
-        // `Renderer::field()`'s wrapper/label/input classes) doesn't have this card-over-blur look
-        // built in. There's no enqueued stylesheet of ours reaching that iframe either -- it's
-        // assembled from VuloForm's own `embed.style` + `embed.html`, outside any normal WP page --
-        // so the styling is scoped to this one snippet with its own `<style>` block instead.
+        // `Renderer::field()`'s wrapper/label/input classes) covers `.vuloform-field`/
+        // `.vuloform-input`/`.vuloform-button` already, so this reuses those classes for the
+        // Login/Register layout below rather than inventing its own input/button look. There's no
+        // enqueued stylesheet of ours reaching that iframe otherwise -- it's assembled from
+        // VuloForm's own `embed.style` + `embed.html`, outside any normal WP page -- so only the
+        // layout/color pieces specific to this preview get a scoped `<style>` block of their own,
+        // matching MultiVendorX's own brand purple (`--mvx-primary`'s default, design-system.scss).
         ob_start();
         ?>
         <style>
-            .multivendorx-account-status-preview { position: relative; min-height: 14rem; }
-            .multivendorx-account-status-preview .multivendorx-blurred-fields {
-                pointer-events: none;
-                user-select: none;
-                -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .35) 100%);
-                mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .35) 100%);
+            .multivendorx-account-status-preview { --mvx-accent: #5007aa; position: relative; margin-top: 1rem; padding: 1.5rem; border: 1px solid var(--mvx-accent); border-radius: var(--vf-radius, 12px); }
+            .multivendorx-account-status-preview .multivendorx-preview-badge {
+                position: absolute;
+                top: -14px;
+                right: 1.5rem;
+                display: inline-flex;
+                align-items: center;
+                gap: .25rem;
+                padding: .375rem .75rem;
+                background: var(--mvx-accent);
+                color: #fff;
+                font-size: .75rem;
+                font-weight: 600;
+                border-radius: 999px;
             }
-            .multivendorx-account-status-preview .multivendorx-preview-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1rem; }
-            .multivendorx-account-status-preview .multivendorx-preview-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; width: 100%; max-width: 26rem; padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: var(--vf-radius, 12px); background: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); }
-            .multivendorx-account-status-preview .multivendorx-preview-icon { width: 40px; height: 40px; border-radius: 10px; background: #ede9fe; display: flex; align-items: center; justify-content: center; margin-bottom: .5rem; }
-            .multivendorx-account-status-preview .multivendorx-preview-title { font-size: 1rem; color: #111827; }
-            .multivendorx-account-status-preview .multivendorx-preview-desc { margin: .25rem 0 0; color: #6b7280; font-size: .8125rem; line-height: 1.45; }
-            .multivendorx-account-status-preview .multivendorx-preview-caption { color: #9ca3af; font-size: .75rem; }
+            .multivendorx-account-status-preview .multivendorx-preview-notice {
+                display: flex;
+                align-items: flex-start;
+                gap: .625rem;
+                padding: .75rem 1rem;
+                margin-bottom: 1.5rem;
+                background: rgba(80, 7, 170, .08);
+                border: 1px solid rgba(80, 7, 170, .25);
+                border-radius: var(--vf-radius, 10px);
+                font-size: .8125rem;
+                line-height: 1.5;
+                color: #3f3f46;
+            }
+            .multivendorx-account-status-preview .multivendorx-preview-notice svg { flex-shrink: 0; margin-top: .125rem; color: var(--mvx-accent); }
+            .multivendorx-account-status-preview .multivendorx-preview-notice strong { color: var(--mvx-accent); }
+            .multivendorx-account-status-preview .multivendorx-login-register { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; pointer-events: none; user-select: none; }
+            .multivendorx-account-status-preview .multivendorx-lr-heading { margin: 0 0 1rem; font-size: 1.25rem; color: #18181b; }
+            .multivendorx-account-status-preview .vuloform-button { background: var(--mvx-accent); border-color: var(--mvx-accent); }
+            .multivendorx-account-status-preview .vuloform-button--secondary { background: #fff; color: var(--mvx-accent); border: 1px solid var(--mvx-accent); }
+            .multivendorx-account-status-preview .multivendorx-lr-link { display: inline-block; margin-top: .5rem; font-size: .8125rem; color: var(--mvx-accent); text-decoration: underline; }
+            .multivendorx-account-status-preview .multivendorx-preview-caption { display: block; margin-top: 1.5rem; text-align: center; color: #9ca3af; font-size: .75rem; }
         </style>
         <div class="vuloform-field vuloform-field--html multivendorx-account-status">
             <div class="multivendorx-account-status-preview">
-                <div class="multivendorx-blurred-fields">
-                    <div class="vuloform-field vuloform-field--email">
-                        <label class="vuloform-label"><?php esc_html_e( 'Username or email address', 'multivendorx' ); ?></label>
-                        <input class="vuloform-input" type="email" disabled="disabled" />
-                    </div>
-                    <div class="vuloform-field vuloform-field--password">
-                        <label class="vuloform-label"><?php esc_html_e( 'Password', 'multivendorx' ); ?></label>
-                        <input class="vuloform-input" type="password" disabled="disabled" />
-                    </div>
-                </div>
-                <div class="multivendorx-preview-overlay">
-                    <div class="multivendorx-preview-card">
-                        <div class="multivendorx-preview-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="4" y="11" width="16" height="9" rx="2"></rect>
-                                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-                            </svg>
-                        </div>
-                        <strong class="multivendorx-preview-title">
-                            <?php esc_html_e( 'WooCommerce login / registration', 'multivendorx' ); ?>
-                        </strong>
-                        <p class="multivendorx-preview-desc">
-                            <?php esc_html_e( 'On the live site, this is replaced with the WooCommerce login/register form.', 'multivendorx' ); ?>
-                        </p>
-                    </div>
-                    <span class="multivendorx-preview-caption">
-                        <?php esc_html_e( "Can't be edited, dragged, or deleted here.", 'multivendorx' ); ?>
+                <span class="multivendorx-preview-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <?php esc_html_e( 'Preview', 'multivendorx' ); ?>
+                </span>
+                <div class="multivendorx-preview-notice">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>
+                        <?php
+                        echo wp_kses(
+                            sprintf(
+                                /* translators: %s: "not editable", emphasized. */
+                                __( 'This is a preview of the <strong>WooCommerce login / registration</strong> step. It is %s here -- on the live site, this is replaced with the real WooCommerce login/register form.', 'multivendorx' ),
+                                '<strong>' . esc_html__( 'not editable', 'multivendorx' ) . '</strong>'
+                            ),
+                            array( 'strong' => array() )
+                        );
+                        ?>
                     </span>
                 </div>
+                <div class="multivendorx-login-register">
+                    <div class="multivendorx-login-register-col">
+                        <h3 class="multivendorx-lr-heading"><?php esc_html_e( 'Login', 'multivendorx' ); ?></h3>
+                        <div class="vuloform-field vuloform-field--email">
+                            <label class="vuloform-label"><?php esc_html_e( 'Username or email address', 'multivendorx' ); ?> <span class="vuloform-required">*</span></label>
+                            <input class="vuloform-input" type="email" disabled="disabled" />
+                        </div>
+                        <div class="vuloform-field vuloform-field--password">
+                            <label class="vuloform-label"><?php esc_html_e( 'Password', 'multivendorx' ); ?> <span class="vuloform-required">*</span></label>
+                            <input class="vuloform-input" type="password" disabled="disabled" />
+                        </div>
+                        <label class="vuloform-choice">
+                            <input type="checkbox" disabled="disabled" />
+                            <span><?php esc_html_e( 'Remember me', 'multivendorx' ); ?></span>
+                        </label>
+                        <div class="vuloform-actions">
+                            <button type="button" class="vuloform-button vuloform-submit" disabled="disabled"><?php esc_html_e( 'Log in', 'multivendorx' ); ?></button>
+                        </div>
+                        <a class="multivendorx-lr-link" aria-disabled="true"><?php esc_html_e( 'Lost your password?', 'multivendorx' ); ?></a>
+                    </div>
+                    <div class="multivendorx-login-register-col">
+                        <h3 class="multivendorx-lr-heading"><?php esc_html_e( 'Register', 'multivendorx' ); ?></h3>
+                        <div class="vuloform-field vuloform-field--email">
+                            <label class="vuloform-label"><?php esc_html_e( 'Email address', 'multivendorx' ); ?> <span class="vuloform-required">*</span></label>
+                            <input class="vuloform-input" type="email" disabled="disabled" />
+                        </div>
+                        <p class="vuloform-description"><?php esc_html_e( 'A link to set a new password will be sent to your email address.', 'multivendorx' ); ?></p>
+                        <div class="vuloform-actions">
+                            <button type="button" class="vuloform-button vuloform-button--secondary" disabled="disabled"><?php esc_html_e( 'Register', 'multivendorx' ); ?></button>
+                        </div>
+                    </div>
+                </div>
+                <span class="multivendorx-preview-caption">
+                    <?php esc_html_e( "Can't be edited, dragged, or deleted here.", 'multivendorx' ); ?>
+                </span>
             </div>
         </div>
         <?php

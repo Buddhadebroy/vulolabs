@@ -1,14 +1,14 @@
 # Copyright (c) 2026 MultiVendorX Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: MultiVendorX 5.1.0\n"
+"Project-Id-Version: MultiVendorX 5.1.1\n"
 "Report-Msgid-Bugs-To: https://multivendorx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T09:46:52+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:21:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: multivendorx\n"
@@ -256,7 +256,35 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: classes/AdminNotice.php:166
+#: classes/AdminNotice.php:104
+msgid "Could not install VuloForm/VuloMail automatically"
+msgstr ""
+
+#: classes/AdminNotice.php:105
+msgid "This server could not reach WordPress.org to download them. Please install and activate \"VuloForm\" and \"VuloMail\" manually from Plugins → Add New."
+msgstr ""
+
+#: classes/AdminNotice.php:108
+msgid "Add New Plugin"
+msgstr ""
+
+#: classes/AdminNotice.php:121
+msgid "🎉 Introducing dedicated form & email customization in MultiVendorX 5.1.0!"
+msgstr ""
+
+#: classes/AdminNotice.php:122
+msgid "From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your vendor registration forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required."
+msgstr ""
+
+#: classes/AdminNotice.php:125
+msgid "Install and activate"
+msgstr ""
+
+#: classes/AdminNotice.php:129
+msgid "Learn more"
+msgstr ""
+
+#: classes/AdminNotice.php:251
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "(opens in a new tab)"
@@ -846,7 +874,7 @@ msgstr ""
 
 #: classes/Notifications/Notifications.php:2137
 #: assets/js/index.js:1
-msgid "Install VuloMail"
+msgid "Install VuloMail for free"
 msgstr ""
 
 #: classes/Notifications/Notifications.php:2145
@@ -2028,6 +2056,7 @@ msgstr ""
 msgid "Follow."
 msgstr ""
 
+#. translators: %d: Number of followers.
 #: modules/FollowStore/Widgets/StoreFollow.php:141
 #, php-format
 msgid "%d Follower"
@@ -2456,8 +2485,7 @@ msgstr ""
 msgid "Anonymous"
 msgstr ""
 
-#. translators: %s: rating value
-#. Translators: %s is the rating value out of 5.
+#. translators: %s is the rating value out of 5.
 #: modules/StoreReview/Ajax.php:125
 #: modules/StoreReview/Widgets/StoreRating.php:302
 #: templates/store/store-banner-info.php:144
@@ -2889,7 +2917,7 @@ msgid "Meet our shop %1$s"
 msgstr ""
 
 #. translators: %1$s is the store/vendor name.
-#: templates/store/store-single-product-tab.php:110
+#: templates/store/store-single-product-tab.php:111
 #, php-format
 msgid "More Products from %1$s"
 msgstr ""
@@ -6052,6 +6080,7 @@ msgstr ""
 msgid "Plugin Required: %s"
 msgstr ""
 
+#. translators: %s: Plugin name.
 #: assets/js/index.js:1
 #, js-format
 msgid "This feature requires the \"%s\" plugin to be active."
@@ -6104,7 +6133,6 @@ msgstr ""
 msgid "License size"
 msgstr ""
 
-#. translators: %s: number of sites, e.g. "3".
 #. translators: %s: number of sites.
 #: assets/js/index.js:1
 #, js-format
@@ -9405,10 +9433,6 @@ msgid "Only store owners can apply for store registration. Applicants must log i
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page."
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Registration form"
 msgstr ""
 
@@ -9417,11 +9441,15 @@ msgid "Store name and store email are collected by default."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Onboard vendors on your own terms"
+msgid "MultiVendorX requires WooCommerce login/registration before a visitor can apply for a store -- applicants log in or create an account first. This step is always shown before the form on the frontend registration page."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Store name and email get a seller started. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new vendor arrives ready to sell."
+msgid "Set the bar for new stores"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Store name and email are enough to get in the door. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new store is ready to sell from day one."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -9429,7 +9457,7 @@ msgid "Activate VuloForm"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Install VuloForm"
+msgid "Install VuloForm for free"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -12621,6 +12649,7 @@ msgstr ""
 msgid "Assign new store owner"
 msgstr ""
 
+#. translators: %s: name of another WordPress plugin, e.g. "WooCommerce Bookings".
 #: assets/js/index.js:5
 #, js-format
 msgid "Needs %s"

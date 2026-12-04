@@ -1,14 +1,14 @@
 # Copyright (c) 2026 CatalogX Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.0\n"
+"Project-Id-Version: CatalogX — Catalog Mode, Enquiry & Quotes for WooCommerce 6.2.1\n"
 "Report-Msgid-Bugs-To: https://catalogx.com/contact/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=catalogx\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T12:06:06+00:00\n"
+"POT-Creation-Date: 2026-12-03T11:24:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: catalogx\n"
@@ -124,44 +124,29 @@ msgstr ""
 msgid "Product already added to quote cart."
 msgstr ""
 
-#: classes/Discovery/Communications.php:76
+#: classes/Discovery/Communications.php:75
 msgid "CatalogX could not install VuloForm/VuloMail automatically -- this server could not reach WordPress.org. Please install and activate \"VuloForm\" and \"VuloMail\" manually from Plugins → Add New."
 msgstr ""
 
-#: classes/Discovery/Communications.php:102
-msgid "Improve your email deliverability with VuloMail"
+#: classes/Discovery/Communications.php:98
+msgid "Install and activate"
 msgstr ""
 
-#: classes/Discovery/Communications.php:103
-msgid "Track outgoing emails, monitor email delivery, and quickly identify failed notifications with VuloMail."
-msgstr ""
-
-#: classes/Discovery/Communications.php:109
-#: assets/js/index.js:1
-msgid "Install VuloMail for free"
-msgstr ""
-
-#: classes/Discovery/Communications.php:115
-#: classes/Discovery/Communications.php:156
+#: classes/Discovery/Communications.php:104
 #: assets/js/index.js:1
 msgid "Learn more"
 msgstr ""
 
-#: classes/Discovery/Communications.php:121
-#: classes/Discovery/Communications.php:162
+#: classes/Discovery/Communications.php:110
 #: classes/EngagementProvider.php:110
 msgid "Dismiss"
 msgstr ""
 
-#: classes/Discovery/Communications.php:150
-msgid "Install and activate"
-msgstr ""
-
-#: classes/Discovery/Communications.php:175
+#: classes/Discovery/Communications.php:123
 msgid "🎉 Introducing dedicated form & email customization in CatalogX 6.2.0!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:176
+#: classes/Discovery/Communications.php:124
 msgid "From version 6.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your enquiry forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required."
 msgstr ""
 
@@ -1123,6 +1108,10 @@ msgid "This email is built with VuloMail. Activate the plugin to show it and edi
 msgstr ""
 
 #: assets/js/index.js:1
+msgid "Install VuloMail for free"
+msgstr ""
+
+#: assets/js/index.js:1
 msgid "Activate VuloMail"
 msgstr ""
 
@@ -1143,19 +1132,27 @@ msgid "Preview the enquiry email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Customize the email template used for quote notifications."
+msgid "Quote email customizer"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Quote email"
+msgid "Build and customize the quote email with VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "The email sent for each new quote request."
+msgid "Preview the quote email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Quote email templates are coming soon."
+msgid "Your Store"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Wholesale email customizer"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Build and customize the wholesale registration email with VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1163,19 +1160,7 @@ msgid "Wholesale"
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Customize the email template used for wholesale notifications."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Wholesale email"
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "The emails sent when a wholesale buyer registers or is approved."
-msgstr ""
-
-#: assets/js/index.js:1
-msgid "Wholesale email templates are coming soon."
+msgid "Preview the wholesale registration email and edit it in VuloMail."
 msgstr ""
 
 #: assets/js/index.js:1
@@ -1216,6 +1201,34 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Preview the enquiry form and edit it in VuloForm."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Wholesale registration form"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Name and email are collected by default."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "No account or login is required to apply -- a visitor submits their name and email, and an account is created for them if they don’t already have one."
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Business/tax details"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Expected order volume"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Qualify wholesale buyers upfront"
+msgstr ""
+
+#: assets/js/index.js:1
+msgid "Name and email are enough to apply. Install VuloForm for free to ask for business/tax details or expected order volume, and to edit this form yourself -- no code needed."
 msgstr ""
 
 #: assets/js/index.js:1

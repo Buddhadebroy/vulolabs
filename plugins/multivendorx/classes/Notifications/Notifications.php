@@ -7,8 +7,8 @@
 
 namespace MultiVendorX\Notifications;
 
-use MultiVendorX\AdminNotice;
 use MultiVendorX\Utill;
+use VuloLabs\Engagement\Engagement;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ class Notifications {
 
 	/**
 	 * Option flagging that an SMS notification couldn't be sent because VuloMail has no
-	 * usable SMS connection (or isn't installed/active). render_vulomail_sms_notice() shows
+	 * usable SMS connection (or isn't installed/active). request_vulomail_sms_notice() shows
 	 * a prompt once this is set, and clears it after the admin dismisses or fixes it.
 	 *
 	 * @var string
@@ -47,7 +47,10 @@ class Notifications {
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_notification_hooks' ) );
 		add_action( 'multivendorx_clear_notifications', array( $this, 'multivendorx_clear_notifications' ) );
-		add_action( 'admin_notices', array( $this, 'render_vulomail_sms_notice' ) );
+
+		if ( class_exists( Engagement::class ) ) {
+			add_action( 'init', array( $this, 'request_vulomail_sms_notice' ) );
+		}
 	}
 
 	/**
@@ -1840,7 +1843,7 @@ class Notifications {
 				}
 			} else {
 				// VuloMail is the only SMS delivery path now -- nothing to fall back to, so
-				// flag it instead of silently dropping the message. render_vulomail_sms_notice()
+				// flag it instead of silently dropping the message. request_vulomail_sms_notice()
 				// surfaces this once as a dismissible admin notice with a link to fix it.
 				update_option( self::VULOMAIL_SMS_NOT_READY_OPTION, 1 );
 			}
@@ -2116,38 +2119,51 @@ class Notifications {
 	}
 
 	/**
-	 * Renders a one-time, dismissible admin notice prompting the admin to install VuloMail
-	 * (if it's not active at all) or set up an SMS connection in it (if it is active but
-	 * has none configured), after an SMS notification couldn't be sent because of either.
+	 * Requests a one-time admin notice (through the shared Engagement Framework) prompting the
+	 * admin to install VuloMail (if it's not active at all) or set up an SMS connection in it
+	 * (if it is active but has none configured), after an SMS notification couldn't be sent
+	 * because of either. Hooked to `init` (before the framework's own `admin_notices` render),
+	 * so the flag is cleared the same request it's queued in - a later failure re-sets it.
 	 *
 	 * @return void
 	 */
-	public function render_vulomail_sms_notice() {
-		if ( ! get_option( self::VULOMAIL_SMS_NOT_READY_OPTION ) || ! current_user_can( 'manage_options' ) ) {
+	public function request_vulomail_sms_notice() {
+		if ( ! is_admin() || ! get_option( self::VULOMAIL_SMS_NOT_READY_OPTION ) || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
 		if ( is_plugin_active( 'vulomail/vulomail.php' ) ) {
-			$message = __( 'MultiVendorX sends SMS through VuloMail, which has no SMS gateway connected yet.', 'multivendorx' );
-			$url     = admin_url( 'admin.php?page=vulomail' );
-			$cta     = __( 'Set up SMS in VuloMail', 'multivendorx' );
+			$description = __( 'MultiVendorX sends SMS through VuloMail, which has no SMS gateway connected yet.', 'multivendorx' );
+			$url         = admin_url( 'admin.php?page=vulomail' );
+			$cta         = __( 'Set up SMS in VuloMail', 'multivendorx' );
 		} else {
-			$message = __( 'MultiVendorX sends SMS through VuloMail, which isn\'t installed.', 'multivendorx' );
-			$url     = admin_url( 'plugin-install.php?s=vulomail&tab=search&type=term' );
-			$cta     = __( 'Install VuloMail for free', 'multivendorx' );
+			$description = __( 'MultiVendorX sends SMS through VuloMail, which isn\'t installed.', 'multivendorx' );
+			$url         = admin_url( 'plugin-install.php?s=vulomail&tab=search&type=term' );
+			$cta         = __( 'Install VuloMail for free', 'multivendorx' );
 		}
 
-		AdminNotice::render(
+		Engagement::instance()->notices->request(
 			array(
-				'type'        => 'warning',
-				'icon'        => 'smartphone',
-				'dismissible' => true,
-				'title'       => __( 'An SMS notification wasn\'t sent', 'multivendorx' ),
-				'message'     => esc_html( $message ),
-				'actions'     => array(
+				'kind'    => 'notice',
+				'id'      => 'multivendorx_vulomail_sms_not_ready_' . time(),
+				'type'    => 'operational',
+				'source'  => 'multivendorx',
+				'content' => array(
+					'title'       => __( 'An SMS notification wasn\'t sent', 'multivendorx' ),
+					'description' => $description,
+					'layout'      => 'inline',
+				),
+				'actions' => array(
 					array(
+						'id'    => 'fix',
 						'label' => $cta,
+						'type'  => 'url',
 						'url'   => $url,
+					),
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'multivendorx' ),
+						'type'  => 'dismiss',
 					),
 				),
 			)
