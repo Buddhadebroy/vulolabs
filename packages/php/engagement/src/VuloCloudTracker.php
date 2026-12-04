@@ -44,6 +44,13 @@ class VuloCloudTracker {
     private $config;
 
     /**
+     * Current user at construction time, used to resolve the owner email/name fields.
+     *
+     * @var \WP_User
+     */
+    private $user;
+
+    /**
      * Constructor. Registers the shared-consent reaction, retry, cron, REST and (if configured)
      * deactivation-popup hooks.
      *
@@ -90,6 +97,8 @@ class VuloCloudTracker {
         if ( $this->config['plugin_file'] ) {
             register_deactivation_hook( $this->config['plugin_file'], array( $this, 'on_plugin_deactivated' ) );
         }
+        
+        $this->user = wp_get_current_user();
     }
 
     /**
@@ -366,7 +375,6 @@ class VuloCloudTracker {
         $active_plugins = array_values( array_unique( $active_plugins ) );
 
         $theme = wp_get_theme();
-        $owner = $this->get_owner_info();
 
         $payload = array(
             'Site Name'          => get_bloginfo( 'name' ),
@@ -376,7 +384,7 @@ class VuloCloudTracker {
             'Php Version'        => phpversion(),
             'Multisite'          => is_multisite(),
             'File Location'      => ABSPATH,
-            'Email'              => $owner['email'],
+            'Email'              => $this->user->exists() && $this->user->user_email ? $this->user->user_email : get_bloginfo( 'admin_email' ),
             'Site Email'         => sanitize_email( get_bloginfo( 'admin_email' ) ),
             'Server'             => sanitize_text_field( (string) ( filter_input( INPUT_SERVER, 'SERVER_SOFTWARE', FILTER_UNSAFE_RAW ) ?? getenv( 'SERVER_SOFTWARE' ) ) ),
             'Text Direction'     => is_rtl() ? 'rtl' : 'ltr',
@@ -397,45 +405,6 @@ class VuloCloudTracker {
         );
 
         return apply_filters( $this->config['plugin_id'] . '_tracking_payload', $payload );
-    }
-
-    /**
-     * The site owner's email/name, best-effort.
-     *
-     * @return array {email: string, first_name: string, last_name: string}
-     */
-    private function get_owner_info(): array {
-        $user = wp_get_current_user();
-
-        if ( ! $user->exists() || ! $user->user_email ) {
-            $admin_email = sanitize_email( get_bloginfo( 'admin_email' ) );
-            $admin_user  = $admin_email ? get_user_by( 'email', $admin_email ) : false;
-
-            if ( ! $admin_user ) {
-                return array(
-                    'email'      => $admin_email,
-                    'first_name' => '',
-                    'last_name'  => '',
-                );
-            }
-
-            $user = $admin_user;
-        }
-
-        $first_name = $user->first_name;
-        $last_name  = $user->last_name;
-
-        if ( ! $first_name && ! $last_name && $user->display_name ) {
-            $parts      = preg_split( '/\s+/', trim( $user->display_name ), 2 );
-            $first_name = $parts[0] ?? '';
-            $last_name  = $parts[1] ?? '';
-        }
-
-        return array(
-            'email'      => sanitize_email( $user->user_email ),
-            'first_name' => sanitize_text_field( $first_name ),
-            'last_name'  => sanitize_text_field( $last_name ),
-        );
     }
 
     /**
@@ -584,17 +553,9 @@ class VuloCloudTracker {
             $body['purpose'] = $purpose;
         }
 
-        $owner = $this->get_owner_info();
-
-        if ( $owner['email'] ) {
-            $body['ownerEmail'] = $owner['email'];
-
-            if ( $owner['first_name'] && $owner['last_name'] ) {
-                $body['ownerFirstName'] = $owner['first_name'];
-                $body['ownerLastName']  = $owner['last_name'];
-            }
-        }
-
+        $body['ownerEmail'] = $this->user->user_email;
+        $body['ownerFirstName'] = $this->user->first_name;
+        $body['ownerLastName']  = $this->user->last_name;
         $body['payload'] = $payload;
 
         return $body;
