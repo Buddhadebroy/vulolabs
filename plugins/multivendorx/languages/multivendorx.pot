@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T12:21:12+00:00\n"
+"POT-Creation-Date: 2026-12-04T11:36:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: multivendorx\n"
@@ -166,7 +166,6 @@ msgstr ""
 
 #: classes/Admin.php:126
 #: classes/RestAPI/Controllers/Dashboard.php:237
-#: classes/Tracker.php:140
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Settings"
@@ -174,8 +173,7 @@ msgstr ""
 
 #: classes/Admin.php:178
 #: classes/Admin.php:179
-#: classes/MultiVendorX.php:253
-#: classes/Tracker.php:151
+#: classes/MultiVendorX.php:251
 #: assets/js/index.js:1
 #: assets/js/index.js:5
 msgid "Upgrade to Pro"
@@ -256,40 +254,6 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: classes/AdminNotice.php:104
-msgid "Could not install VuloForm/VuloMail automatically"
-msgstr ""
-
-#: classes/AdminNotice.php:105
-msgid "This server could not reach WordPress.org to download them. Please install and activate \"VuloForm\" and \"VuloMail\" manually from Plugins → Add New."
-msgstr ""
-
-#: classes/AdminNotice.php:108
-msgid "Add New Plugin"
-msgstr ""
-
-#: classes/AdminNotice.php:121
-msgid "🎉 Introducing dedicated form & email customization in MultiVendorX 5.1.0!"
-msgstr ""
-
-#: classes/AdminNotice.php:122
-msgid "From version 5.1.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your vendor registration forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required."
-msgstr ""
-
-#: classes/AdminNotice.php:125
-msgid "Install and activate"
-msgstr ""
-
-#: classes/AdminNotice.php:129
-msgid "Learn more"
-msgstr ""
-
-#: classes/AdminNotice.php:251
-#: assets/js/index.js:1
-#: assets/js/index.js:5
-msgid "(opens in a new tab)"
-msgstr ""
-
 #: classes/Cron.php:77
 msgid "Once Weekly"
 msgstr ""
@@ -300,6 +264,99 @@ msgstr ""
 
 #: classes/Cron.php:85
 msgid "Once Monthly"
+msgstr ""
+
+#: classes/Discovery/Communications.php:54
+msgid "Customize Your Registration Forms with VuloForm!"
+msgstr ""
+
+#: classes/Discovery/Communications.php:55
+msgid "Want more flexibility in your marketplace registration? Install and activate VuloForm to access advanced form fields and create customized seller registration forms that fit your business needs."
+msgstr ""
+
+#: classes/Discovery/Communications.php:59
+msgid "VuloForm"
+msgstr ""
+
+#: classes/Discovery/Communications.php:62
+#: classes/Discovery/Communications.php:104
+msgid "Learn more"
+msgstr ""
+
+#: classes/Discovery/Communications.php:68
+#: classes/Discovery/Communications.php:110
+#: classes/Discovery/Communications.php:163
+#: classes/EngagementProvider.php:114
+#: classes/Notifications/Notifications.php:2165
+msgid "Dismiss"
+msgstr ""
+
+#: classes/Discovery/Communications.php:96
+msgid "Personalize Your Marketplace Emails with VuloMail!"
+msgstr ""
+
+#: classes/Discovery/Communications.php:97
+msgid "Make your email notifications reflect your brand! Install and activate VuloMail to customize email templates and tailor your marketplace communication to your business needs."
+msgstr ""
+
+#: classes/Discovery/Communications.php:101
+msgid "VuloMail"
+msgstr ""
+
+#: classes/Discovery/Communications.php:146
+msgid "MultiVendorX Pro needs an update"
+msgstr ""
+
+#. translators: %s: Minimum required MultiVendorX Pro version.
+#: classes/Discovery/Communications.php:149
+#, php-format
+msgid "This version of MultiVendorX needs MultiVendorX Pro %s or later. Update Pro to keep every feature working."
+msgstr ""
+
+#: classes/Discovery/Communications.php:157
+msgid "Update now"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#. translators: %s: Module name.
+#: classes/Discovery/Communications.php:196
+#: assets/js/index.js:1
+#, php-format,js-format
+msgid "Activate %s"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/Discovery/Communications.php:205
+#, php-format
+msgid "Install %s"
+msgstr ""
+
+#: classes/EngagementProvider.php:101
+msgid "Explore more marketplace capabilities"
+msgstr ""
+
+#: classes/EngagementProvider.php:102
+msgid "MultiVendorX Pro adds advanced commission rules, vendor subscriptions and dedicated shipping/payment integrations on top of the free marketplace."
+msgstr ""
+
+#: classes/EngagementProvider.php:108
+msgid "Explore MultiVendorX Pro"
+msgstr ""
+
+#: classes/EngagementProvider.php:138
+msgid "Enjoying MultiVendorX?"
+msgstr ""
+
+#: classes/EngagementProvider.php:139
+msgid "If it has helped your business, please consider leaving a quick review. It helps other store owners find us."
+msgstr ""
+
+#: classes/EngagementProvider.php:145
+msgid "Review now"
+msgstr ""
+
+#: classes/EngagementProvider.php:151
+msgid "Remind me later"
 msgstr ""
 
 #: classes/Frontend.php:255
@@ -369,23 +426,60 @@ msgstr ""
 msgid "Special fields"
 msgstr ""
 
-#: classes/Integrations/VuloForm/LoginField.php:199
+#: classes/Integrations/VuloForm/LoginField.php:228
+msgid "Preview"
+msgstr ""
+
+#. translators: %s: "not editable", emphasized.
+#: classes/Integrations/VuloForm/LoginField.php:241
+#, php-format
+msgid "This is a preview of the <strong>WooCommerce login / registration</strong> step. It is %s here -- on the live site, this is replaced with the real WooCommerce login/register form."
+msgstr ""
+
+#: classes/Integrations/VuloForm/LoginField.php:242
+msgid "not editable"
+msgstr ""
+
+#: classes/Integrations/VuloForm/LoginField.php:251
+msgid "Login"
+msgstr ""
+
+#: classes/Integrations/VuloForm/LoginField.php:253
 msgid "Username or email address"
 msgstr ""
 
-#: classes/Integrations/VuloForm/LoginField.php:203
+#: classes/Integrations/VuloForm/LoginField.php:257
 msgid "Password"
 msgstr ""
 
-#: classes/Integrations/VuloForm/LoginField.php:216
-msgid "WooCommerce login / registration"
+#: classes/Integrations/VuloForm/LoginField.php:262
+msgid "Remember me"
 msgstr ""
 
-#: classes/Integrations/VuloForm/LoginField.php:219
-msgid "On the live site, this is replaced with the WooCommerce login/register form."
+#: classes/Integrations/VuloForm/LoginField.php:265
+#: templates/store/store-single-product-customer-queries-tab.php:63
+msgid "Log in"
 msgstr ""
 
-#: classes/Integrations/VuloForm/LoginField.php:223
+#: classes/Integrations/VuloForm/LoginField.php:267
+msgid "Lost your password?"
+msgstr ""
+
+#: classes/Integrations/VuloForm/LoginField.php:270
+#: classes/Integrations/VuloForm/LoginField.php:277
+msgid "Register"
+msgstr ""
+
+#: classes/Integrations/VuloForm/LoginField.php:272
+#: assets/js/index.js:1
+msgid "Email address"
+msgstr ""
+
+#: classes/Integrations/VuloForm/LoginField.php:275
+msgid "A link to set a new password will be sent to your email address."
+msgstr ""
+
+#: classes/Integrations/VuloForm/LoginField.php:282
 msgid "Can't be edited, dragged, or deleted here."
 msgstr ""
 
@@ -496,388 +590,388 @@ msgstr ""
 msgid "Every minute"
 msgstr ""
 
-#: classes/MultiVendorX.php:248
+#: classes/MultiVendorX.php:246
 msgid "View WooCommerce documentation"
 msgstr ""
 
-#: classes/MultiVendorX.php:248
+#: classes/MultiVendorX.php:246
 msgid "Docs"
 msgstr ""
 
-#: classes/MultiVendorX.php:249
+#: classes/MultiVendorX.php:247
 msgid "Visit community forums"
 msgstr ""
 
-#: classes/MultiVendorX.php:249
+#: classes/MultiVendorX.php:247
 #: assets/js/index.js:5
 msgid "Support"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:151
+#: classes/Notifications/Notifications.php:154
 msgid "Store pending approval"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:152
+#: classes/Notifications/Notifications.php:155
 msgid "Triggered when a new store application is submitted and placed under admin review."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:190
+#: classes/Notifications/Notifications.php:193
 msgid "Store rejected"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:191
+#: classes/Notifications/Notifications.php:194
 msgid "Admin rejected the store application."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:229
+#: classes/Notifications/Notifications.php:232
 msgid "Store permanently rejected"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:230
+#: classes/Notifications/Notifications.php:233
 msgid "Permanent rejection of a store application by the admin"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:268
+#: classes/Notifications/Notifications.php:271
 msgid "Store account created by admin"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:269
+#: classes/Notifications/Notifications.php:272
 msgid "Admin manually created store account."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:308
+#: classes/Notifications/Notifications.php:311
 msgid "Store activated"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:309
+#: classes/Notifications/Notifications.php:312
 msgid "Store activated and ready to start selling."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:347
+#: classes/Notifications/Notifications.php:350
 msgid "Store under review"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:348
+#: classes/Notifications/Notifications.php:351
 msgid "Store temporarily placed under admin review."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:385
+#: classes/Notifications/Notifications.php:388
 msgid "Store suspended"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:386
+#: classes/Notifications/Notifications.php:389
 msgid "Store temporarily suspended by the admin."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:424
+#: classes/Notifications/Notifications.php:427
 msgid "Store permanently deactivated"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:425
+#: classes/Notifications/Notifications.php:428
 msgid "Admin permanently deactivated the store."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:463
+#: classes/Notifications/Notifications.php:466
 msgid "Store account deactivation request"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:464
+#: classes/Notifications/Notifications.php:467
 msgid "Store owner requests deactivation of their store account."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:502
+#: classes/Notifications/Notifications.php:505
 msgid "Store deactivation rejected"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:503
+#: classes/Notifications/Notifications.php:506
 msgid "Store deactivation request rejected by the admin."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:541
+#: classes/Notifications/Notifications.php:544
 msgid "New order received"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:542
+#: classes/Notifications/Notifications.php:545
 msgid "New order received by the store."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:580
+#: classes/Notifications/Notifications.php:583
 msgid "Order processing"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:581
+#: classes/Notifications/Notifications.php:584
 msgid "An order status is changed to processing."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:616
+#: classes/Notifications/Notifications.php:619
 msgid "Order completed"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:617
+#: classes/Notifications/Notifications.php:620
 msgid "An order is completed successfully."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:654
+#: classes/Notifications/Notifications.php:657
 msgid "Order cancelled"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:655
+#: classes/Notifications/Notifications.php:658
 msgid "An order is cancelled by the customer or admin."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:693
+#: classes/Notifications/Notifications.php:696
 msgid "Order refunded"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:694
+#: classes/Notifications/Notifications.php:697
 msgid "A refund is issued for an order."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:732
+#: classes/Notifications/Notifications.php:735
 msgid "Shipment tracking added"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:733
+#: classes/Notifications/Notifications.php:736
 msgid "Tracking details added for the order shipment."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:775
+#: classes/Notifications/Notifications.php:778
 msgid "Order delivered"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:776
+#: classes/Notifications/Notifications.php:779
 msgid "Order marked as delivered."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:816
+#: classes/Notifications/Notifications.php:819
 #: modules/MarketplaceRefund/Frontend.php:648
 #: assets/js/index.js:1
 msgid "Refund requested"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:817
+#: classes/Notifications/Notifications.php:820
 msgid "Refund request submitted for the order."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:856
+#: classes/Notifications/Notifications.php:859
 msgid "Refund accepted"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:857
+#: classes/Notifications/Notifications.php:860
 msgid "Refund request approved for the order."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:886
+#: classes/Notifications/Notifications.php:889
 #: modules/MarketplaceRefund/Frontend.php:673
 msgid "Refund rejected"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:887
+#: classes/Notifications/Notifications.php:890
 msgid "Refund request rejected for the order."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:917
+#: classes/Notifications/Notifications.php:920
 msgid "New store review"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:918
+#: classes/Notifications/Notifications.php:921
 msgid "New customer review submitted for the store."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:946
+#: classes/Notifications/Notifications.php:949
 msgid "Admin replied to review"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:947
+#: classes/Notifications/Notifications.php:950
 msgid "Marketplace admin replies to a review."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:977
+#: classes/Notifications/Notifications.php:980
 msgid "Product submitted"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:978
+#: classes/Notifications/Notifications.php:981
 msgid "Product submitted for admin review."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1007
+#: classes/Notifications/Notifications.php:1010
 msgid "Product approved"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1008
+#: classes/Notifications/Notifications.php:1011
 msgid "Product approved and published."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1037
+#: classes/Notifications/Notifications.php:1040
 msgid "Product rejected"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1038
+#: classes/Notifications/Notifications.php:1041
 msgid "Product rejected after review."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1067
+#: classes/Notifications/Notifications.php:1070
 msgid "Product low stock"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1068
+#: classes/Notifications/Notifications.php:1071
 msgid "Product stock running low."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1098
+#: classes/Notifications/Notifications.php:1101
 msgid "Product out of stock"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1099
+#: classes/Notifications/Notifications.php:1102
 msgid "Product is currently unavailable due to no stock."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1129
+#: classes/Notifications/Notifications.php:1132
 msgid "Product question submitted"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1130
+#: classes/Notifications/Notifications.php:1133
 msgid "Customer submits a question on a product."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1159
+#: classes/Notifications/Notifications.php:1162
 msgid "Store replied to product question"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1160
+#: classes/Notifications/Notifications.php:1163
 msgid "Store owner replies to a product question."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1190
+#: classes/Notifications/Notifications.php:1193
 msgid "Payout received"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1191
+#: classes/Notifications/Notifications.php:1194
 msgid "A payment is received for an order."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1218
+#: classes/Notifications/Notifications.php:1221
 msgid "Payout failed"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1219
+#: classes/Notifications/Notifications.php:1222
 msgid "A payout processing attempt has failed."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1254
+#: classes/Notifications/Notifications.php:1257
 msgid "Withdrawal requested"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1255
+#: classes/Notifications/Notifications.php:1258
 msgid "A withdrawal request is submitted by a store."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1292
+#: classes/Notifications/Notifications.php:1295
 msgid "Withdrawal released"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1293
+#: classes/Notifications/Notifications.php:1296
 msgid "A withdrawal is released successfully."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1318
+#: classes/Notifications/Notifications.php:1321
 msgid "Withdrawl rejected"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1319
+#: classes/Notifications/Notifications.php:1322
 msgid "A withdrawl request is rejected by the admin."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1345
+#: classes/Notifications/Notifications.php:1348
 msgid "Report abuse submitted"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1346
+#: classes/Notifications/Notifications.php:1349
 msgid "A product is reported for abuse by a customer."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1385
+#: classes/Notifications/Notifications.php:1388
 msgid "System announcement"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1386
+#: classes/Notifications/Notifications.php:1389
 msgid "A system-wide announcement is published by the admin."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1423
+#: classes/Notifications/Notifications.php:1426
 msgid "Store followed"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1424
+#: classes/Notifications/Notifications.php:1427
 msgid "Customer started following the store."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1462
+#: classes/Notifications/Notifications.php:1465
 msgid "New product from followed store"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1463
+#: classes/Notifications/Notifications.php:1466
 msgid "New product published by a followed store."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1503
+#: classes/Notifications/Notifications.php:1506
 msgid "New coupon from followed store"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1504
+#: classes/Notifications/Notifications.php:1507
 msgid "New coupon created by a followed store."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1545
+#: classes/Notifications/Notifications.php:1548
 msgid "Store vacation alert"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1546
+#: classes/Notifications/Notifications.php:1549
 msgid "Followed store marked as on vacation."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1585
+#: classes/Notifications/Notifications.php:1588
 msgid "Wholesale buyer approved"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1586
+#: classes/Notifications/Notifications.php:1589
 msgid "User request for wholesale access has been approved."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1624
+#: classes/Notifications/Notifications.php:1627
 msgid "Wholesale buyer rejected"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1625
+#: classes/Notifications/Notifications.php:1628
 msgid "User request for wholesale access has been rejected."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1662
+#: classes/Notifications/Notifications.php:1665
 msgid "Store replied to support ticket"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:1663
+#: classes/Notifications/Notifications.php:1666
 msgid "Store owner replies to a support ticket."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2131
+#: classes/Notifications/Notifications.php:2136
 msgid "MultiVendorX sends SMS through VuloMail, which has no SMS gateway connected yet."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2133
+#: classes/Notifications/Notifications.php:2138
 msgid "Set up SMS in VuloMail"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2135
+#: classes/Notifications/Notifications.php:2140
 msgid "MultiVendorX sends SMS through VuloMail, which isn't installed."
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2137
+#: classes/Notifications/Notifications.php:2142
 #: assets/js/index.js:1
 msgid "Install VuloMail for free"
 msgstr ""
 
-#: classes/Notifications/Notifications.php:2145
+#: classes/Notifications/Notifications.php:2152
 msgid "An SMS notification wasn't sent"
 msgstr ""
 
@@ -1142,66 +1236,6 @@ msgstr ""
 
 #: classes/Product.php:179
 msgid "— No change —"
-msgstr ""
-
-#: classes/Promotions.php:119
-msgid "Enjoying MultiVendorX?"
-msgstr ""
-
-#: classes/Promotions.php:120
-msgid "If it has helped your business, please consider leaving a quick review. It helps other store owners find us."
-msgstr ""
-
-#: classes/Promotions.php:123
-msgid "Review now"
-msgstr ""
-
-#: classes/Promotions.php:129
-msgid "Remind me later"
-msgstr ""
-
-#: classes/Promotions.php:195
-msgid "Help improve MultiVendorX and get 10% off"
-msgstr ""
-
-#: classes/Promotions.php:198
-msgid "Share anonymous usage data and we'll email you a 10% discount coupon for premium extensions."
-msgstr ""
-
-#: classes/Promotions.php:199
-msgid "What we collect"
-msgstr ""
-
-#: classes/Promotions.php:203
-msgid "Non-sensitive diagnostic and usage data: your site URL, WordPress and PHP versions, active plugins and themes, and your email address so we can send the coupon."
-msgstr ""
-
-#: classes/Promotions.php:207
-msgid "Sure, I'd like to help"
-msgstr ""
-
-#: classes/Promotions.php:211
-msgid "No thanks"
-msgstr ""
-
-#: classes/Promotions.php:228
-msgid "Coupon data is required."
-msgstr ""
-
-#: classes/Promotions.php:247
-msgid "Unable to create coupon."
-msgstr ""
-
-#: classes/Promotions.php:300
-msgid "MultiVendorX Pro needs an update"
-msgstr ""
-
-#: classes/Promotions.php:301
-msgid "This version of MultiVendorX needs MultiVendorX Pro 2.0.0 or later. Update Pro to keep every feature working."
-msgstr ""
-
-#: classes/Promotions.php:304
-msgid "Update now"
 msgstr ""
 
 #: classes/RestAPI/Controllers/AdminDashboard.php:61
@@ -1669,80 +1703,6 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: classes/Tracker.php:147
-#: modules/StoreReview/assets/js/frontend.js:272
-msgid "Write a Review"
-msgstr ""
-
-#: classes/Tracker.php:219
-msgid "Support Forum"
-msgstr ""
-
-#: classes/Tracker.php:223
-msgid "Facebook Group"
-msgstr ""
-
-#: classes/Tracker.php:227
-msgid "Book a Call"
-msgstr ""
-
-#: classes/Tracker.php:256
-msgid "We collect non-sensitive diagnostic data and plugin usage information along with your feedback."
-msgstr ""
-
-#: classes/Tracker.php:261
-msgid "Skip & Deactivate"
-msgstr ""
-
-#: classes/Tracker.php:262
-msgid "Submit & Deactivate"
-msgstr ""
-
-#: classes/Tracker.php:310
-msgid "Submitting…"
-msgstr ""
-
-#: classes/Tracker.php:351
-msgid "We're sorry to see you leave 😔"
-msgstr ""
-
-#: classes/Tracker.php:352
-msgid "Thinking about deactivating? We're here to help — contact us anytime."
-msgstr ""
-
-#: classes/Tracker.php:353
-msgid "Would you quickly share your reason for deactivating?"
-msgstr ""
-
-#: classes/Tracker.php:355
-msgid "I no longer need the plugin"
-msgstr ""
-
-#: classes/Tracker.php:357
-msgid "I found a better plugin"
-msgstr ""
-
-#: classes/Tracker.php:358
-msgid "Please share which plugin"
-msgstr ""
-
-#: classes/Tracker.php:360
-msgid "I couldn't get the plugin to work"
-msgstr ""
-
-#: classes/Tracker.php:361
-msgid "It's a temporary deactivation"
-msgstr ""
-
-#: classes/Tracker.php:363
-#: modules/MarketplaceCompliance/Ajax.php:122
-msgid "Other"
-msgstr ""
-
-#: classes/Tracker.php:364
-msgid "Please share the reason"
-msgstr ""
-
 #: classes/Widgets.php:38
 msgid "MultiVendorX Store Sidebar"
 msgstr ""
@@ -2089,6 +2049,10 @@ msgstr ""
 
 #: modules/Knowledgebase/Rest.php:431
 msgid "Knowledge Base article deleted successfully"
+msgstr ""
+
+#: modules/MarketplaceCompliance/Ajax.php:122
+msgid "Other"
 msgstr ""
 
 #: modules/MarketplaceCompliance/Frontend.php:93
@@ -2900,10 +2864,6 @@ msgstr ""
 
 #: templates/store/store-single-product-customer-queries-tab.php:61
 msgid "Can’t find your answer?"
-msgstr ""
-
-#: templates/store/store-single-product-customer-queries-tab.php:63
-msgid "Log in"
 msgstr ""
 
 #: templates/store/store-single-product-customer-queries-tab.php:64
@@ -6093,12 +6053,6 @@ msgstr ""
 #. translators: %s: Module name.
 #: assets/js/index.js:1
 #, js-format
-msgid "Activate %s"
-msgstr ""
-
-#. translators: %s: Module name.
-#: assets/js/index.js:1
-#, js-format
 msgid "This feature is currently unavailable. To activate it, please enable the %s"
 msgstr ""
 
@@ -7773,10 +7727,6 @@ msgid "Provide a direct contact number."
 msgstr ""
 
 #: assets/js/index.js:1
-msgid "Email address"
-msgstr ""
-
-#: assets/js/index.js:1
 msgid "Offer an email for customer queries."
 msgstr ""
 
@@ -8389,6 +8339,11 @@ msgstr ""
 
 #: assets/js/index.js:1
 msgid "Buy now"
+msgstr ""
+
+#: assets/js/index.js:1
+#: assets/js/index.js:5
+msgid "(opens in a new tab)"
 msgstr ""
 
 #: assets/js/index.js:1
@@ -14894,6 +14849,10 @@ msgstr ""
 
 #: modules/StoreReview/assets/js/frontend.js:272
 msgid "Cancel Review"
+msgstr ""
+
+#: modules/StoreReview/assets/js/frontend.js:272
+msgid "Write a Review"
 msgstr ""
 
 #: assets/js/block/contact-info/block.json

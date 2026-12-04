@@ -219,7 +219,7 @@ Answer: Simply enable the 'Product Enquiry Button When Product is Out Of Stock' 
 
 ## Source Code ##
 
-The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` and the build command (`pnpm build`, see `package.json`) - is public:
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/catalogx/docs/user)
 
