@@ -10,38 +10,18 @@ namespace VuloLabs\Engagement;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Single entry point for both direct notice requests and trigger-based campaigns (CampaignManager
- * was folded in here - a campaign is just a notice whose queueing is deferred until its trigger
- * event fires, so splitting them into two classes/entry points added indirection without a real
- * difference in responsibility). A caller distinguishes the two via `$definition['kind']`:
- *
- *     Engagement::instance()->notices->request( [ 'kind' => 'notice', ... ] );
- *     Engagement::instance()->notices->request( [ 'kind' => 'campaign', 'trigger' => [ ... ], ... ] );
- *
- * Also owns rendering: `admin_notices`/`admin_post` as plain WordPress admin notices, no
- * JavaScript. render() picks between the top eligible notice and Telemetry's consent
- * prompt by comparing priorities - the consent prompt wins unless a notice's priority is
- * above 90 (see render()).
+ * Single entry point for direct notices and trigger-based campaigns. Also owns rendering
+ * (admin_notices/admin_post, plain markup, no JS) and competes the top notice against
+ * Telemetry's consent prompt - see render().
  *
  * @package VuloLabs\Engagement
  */
 class Notices {
 
-    /**
-     * Admin-post.php action name for every dismiss/consent-decision link this class renders.
-     *
-     * @var string
-     */
+    /** Admin-post.php action name for every dismiss/consent-decision link this class renders. */
     const ACTION = 'multivendorx_engagement_action';
 
-    /**
-     * Valid notice types, each mapped to its default priority. A single source of truth -
-     * used both to validate `$notice['type']` and to look up its default priority, so a type
-     * can't exist in one list and not the other (TYPES/DEFAULT_PRIORITIES used to be two
-     * separate consts that could silently drift out of sync).
-     *
-     * @var array<string, int>
-     */
+    /** Notice type => default priority. Also doubles as the list of valid types. */
     const DEFAULT_PRIORITIES = array(
         'system'                    => 100,
         'operational'               => 90,
@@ -54,19 +34,7 @@ class Notices {
         'review_request'            => 20,
     );
 
-    /**
-     * Default styling per notice type, applied automatically so plugins don't each have to ship
-     * their own CSS for a common look (this is what CatalogX's and Notifima's own
-     * `get_vulomail_notice_css()` used to duplicate per plugin). `%1$s` is replaced with the
-     * notice's own id, matching the `multivendorx-engagement-notice-{id}` wrapper class
-     * render_notice() always adds - selectors target render_notice()'s generic markup (its two
-     * `<p>` tags and the action `<a>` elements), not notice-specific classes.
-     *
-     * A plugin can still override this entirely for one notice by supplying its own
-     * `content['css']` in the request() call - see enqueue_custom_css().
-     *
-     * @var array<string, string>
-     */
+    /** Default per-type CSS, overridable per notice via content['css'] - see enqueue_custom_css(). */
     const TYPE_STYLES = array(
         'product_discovery' => '
             .multivendorx-engagement-notice-%1$s { border-left-color: #5007aa; }
@@ -96,40 +64,22 @@ class Notices {
         ',
     );
 
-    /**
-     * In-memory, registered-but-not-yet-persisted notices from this request only.
-     *
-     * @var array
-     */
+    /** In-memory, registered-but-not-yet-persisted notices from this request only. */
     private $queue = array();
 
-    /**
-     * Registered campaign definitions, keyed by id.
-     *
-     * @var array<string, array>
-     */
+    /** Registered campaign definitions, keyed by id. */
     private $campaigns = array();
 
-    /**
-     * Constructor. Storage/Telemetry/the event bus aren't injected and stored here - they're
-     * the same singleton instances Engagement already exposes globally, read via
-     * Engagement::instance() wherever a method below needs them.
-     */
     public function __construct() {
         add_action( 'admin_notices', array( $this, 'render' ) );
         add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_action' ) );
     }
 
     /**
-     * Single entry point for both kinds of definition - `$definition['kind']` picks which:
-     * `'notice'` is validated and added to the queue immediately if eligible; `'campaign'` is
-     * registered and only turned into a queued notice once its trigger event fires and it's
-     * found eligible (see evaluate()). Dispatches to register_notice()/register_campaign() by
-     * name rather than an if/else - safe because $kind is already checked against the list
-     * below, so it can only ever be one of the two method names that actually exist.
+     * Entry point for both a direct notice and a campaign - `$definition['kind']` picks which.
      *
-     * @param array $definition Notice or campaign definition - see class docblock.
-     * @return bool|\WP_Error True on success, WP_Error on validation failure.
+     * @param array $definition Notice or campaign definition.
+     * @return bool|\WP_Error
      */
     public function request( array $definition ) {
         $kind = isset( $definition['kind'] ) ? sanitize_key( $definition['kind'] ) : '';
@@ -141,12 +91,7 @@ class Notices {
         return $this->{"register_$kind"}( $definition );
     }
 
-    /**
-     * Validate a notice definition and add it to the queue if eligible.
-     *
-     * @param array $notice Notice definition.
-     * @return bool|\WP_Error True on success, WP_Error on validation failure.
-     */
+    /** Validate a notice definition and add it to the queue if eligible. */
     private function register_notice( array $notice ) {
         $normalized = $this->normalize( $notice );
 
@@ -159,12 +104,7 @@ class Notices {
         return true;
     }
 
-    /**
-     * Register a campaign definition. Ignored if the id is already registered.
-     *
-     * @param array $campaign Campaign definition.
-     * @return bool|\WP_Error
-     */
+    /** Register a campaign definition, evaluated once its trigger event fires (see evaluate()). */
     private function register_campaign( array $campaign ) {
         if ( empty( $campaign['id'] ) || empty( $campaign['trigger']['event'] ) || empty( $campaign['content']['title'] ) ) {
             return new \WP_Error( 'engagement_invalid_campaign', 'Campaign requires id, trigger.event and content.title.' );
@@ -189,11 +129,7 @@ class Notices {
         return true;
     }
 
-    /**
-     * Evaluate one campaign's eligibility and queue it as a notice if eligible.
-     *
-     * @param string $campaign_id Campaign id.
-     */
+    /** Evaluate one campaign's eligibility and queue it as a notice if eligible. */
     private function evaluate( $campaign_id ) {
         $campaign = $this->campaigns[ $campaign_id ] ?? null;
         if ( ! $campaign ) {
@@ -208,7 +144,6 @@ class Notices {
         $frequency = (array) ( $campaign['frequency'] ?? array() );
         $storage   = Engagement::instance()->storage;
 
-        // Campaign id doubles as the notice id.
         if ( ! $storage->is_notice_eligible( $campaign_id, $frequency, false ) ) {
             return;
         }
@@ -228,32 +163,18 @@ class Notices {
         $storage->record_campaign_impression( $campaign_id, $campaign['source'] ?? '' );
     }
 
-    /**
-     * Whether the plugin has been active at least $minimum_days.
-     *
-     * @param array $campaign     Campaign definition.
-     * @param int   $minimum_days Minimum days since activation.
-     * @return bool
-     */
+    /** Whether the plugin has been active at least $minimum_days. */
     private function meets_minimum_usage_days( array $campaign, $minimum_days ) {
         $source       = $campaign['source'] ?? '';
         $activated_at = $source ? get_option( $source . '_engagement_activated_at', 0 ) : 0;
 
-        if ( ! $activated_at ) {
-            return false;
-        }
-
-        return ( time() - (int) $activated_at ) >= ( $minimum_days * DAY_IN_SECONDS );
+        return $activated_at && ( time() - (int) $activated_at ) >= ( $minimum_days * DAY_IN_SECONDS );
     }
 
     /**
-     * Validate and normalize a notice definition, filling in defaults.
-     *
-     * A `priority` of `'immediate'` means "skip the frequency cap and the one-promotional-notice
-     * display cap" (see immediate_notice()) - that literal string is kept as-is in the normalized
-     * notice's `priority` rather than cast to int, so later code (immediate_notice(),
-     * get_eligible_notices(), render()) can keep checking for it directly instead of needing a
-     * separate flag.
+     * Validate and normalize a notice definition, filling in defaults. A `priority` of
+     * `'immediate'` is kept as that literal string rather than cast to int, so later code
+     * (immediate_notice(), get_eligible_notices(), render()) can check for it directly.
      *
      * @param array $notice Raw notice definition.
      * @return array|\WP_Error
@@ -287,11 +208,9 @@ class Notices {
             }
         }
 
-        if ( isset( $notice['priority'] ) && 'immediate' === $notice['priority'] ) {
-            $priority = 'immediate';
-        } else {
-            $priority = isset( $notice['priority'] ) ? (int) $notice['priority'] : self::DEFAULT_PRIORITIES[ $notice['type'] ];
-        }
+        $priority = 'immediate' === ( $notice['priority'] ?? null )
+            ? 'immediate'
+            : ( isset( $notice['priority'] ) ? (int) $notice['priority'] : self::DEFAULT_PRIORITIES[ $notice['type'] ] );
 
         $frequency = array_filter(
             array(
@@ -309,15 +228,11 @@ class Notices {
             'content'   => array(
                 'title'       => wp_strip_all_tags( $notice['content']['title'] ),
                 'description' => wp_strip_all_tags( $notice['content']['description'] ),
-                // Optional bullet list between the description and the closing line - e.g.
-                // naming each companion plugin a promotion covers.
+                // Optional bullet list/closing line, rendered between the description and actions.
                 'items'       => array_map( 'wp_strip_all_tags', (array) ( $notice['content']['items'] ?? array() ) ),
-                // Optional closing paragraph, rendered after the bullet list.
                 'closing'     => isset( $notice['content']['closing'] ) ? wp_strip_all_tags( $notice['content']['closing'] ) : '',
                 'layout'      => $layout,
-                // Raw CSS, not sanitized as text - the caller is trusted plugin code, same trust
-                // level as any other PHP it ships, not end-user input. Scope selectors to the
-                // notice's own wrapper class (see render_notice()) to avoid bleeding into other notices.
+                // Raw CSS, not sanitized as text - caller is trusted plugin code, not end-user input.
                 'css'         => isset( $notice['content']['css'] ) ? (string) $notice['content']['css'] : '',
             ),
             'actions'   => array_map(
@@ -335,14 +250,10 @@ class Notices {
         );
     }
 
-    /**
-     * Add a normalized notice to the in-request queue if eligible and not a duplicate.
-     *
-     * @param array $notice Normalized notice.
-     */
+    /** Add a normalized notice to the in-request queue if eligible and not a duplicate. */
     private function add_to_queue( array $notice ) {
         if ( isset( $this->queue[ $notice['id'] ] ) ) {
-            return; // Duplicate within this request.
+            return;
         }
 
         if ( ! Engagement::instance()->storage->is_notice_eligible( $notice['id'], $notice['frequency'], $this->immediate_notice( $notice ) ) ) {
@@ -352,24 +263,14 @@ class Notices {
         $this->queue[ $notice['id'] ] = $notice;
     }
 
-    /**
-     * Current queue, sorted by priority, capped to one promotional notice at a time - a notice
-     *
-     * @return array
-     */
+    /** Current queue, sorted by priority, capped to one promotional notice at a time. */
     public function get_eligible_notices() {
         $queue = array_values( $this->queue );
 
-        // 'immediate' isn't a numeric priority - treated as the highest possible one here so
-        // immediate notices still sort first, without ever subtracting a string from an int.
+        // 'immediate' isn't numeric - sort it as the highest possible priority instead.
         $sort_value = static fn( $notice ) => 'immediate' === $notice['priority'] ? PHP_INT_MAX : $notice['priority'];
 
-        usort(
-            $queue,
-            static function ( $a, $b ) use ( $sort_value ) {
-                return $sort_value( $b ) - $sort_value( $a );
-            }
-        );
+        usort( $queue, static fn( $a, $b ) => $sort_value( $b ) - $sort_value( $a ) );
 
         $urgent_notices   = array();
         $top_promotional = null;
@@ -410,19 +311,14 @@ class Notices {
                 return true;
 
             case 'action':
-                // No separate state bucket for action clicks.
-                return true;
+                return true; // No separate state bucket for action clicks.
 
             default:
                 return new \WP_Error( 'engagement_invalid_interaction', 'Unknown interaction type.' );
         }
     }
 
-    /**
-     * Render every eligible notice - immediate/operational ones always, plus at most one capped
-     * promotional notice (get_eligible_notices() already enforces that cap) - and, separately,
-     * whichever of the consent prompt or the top notice among them has higher priority.
-     */
+    /** Render every eligible notice, or the telemetry consent prompt - whichever outranks the other. */
     public function render() {
         if ( ! current_user_can( 'manage_options' ) ) {
             return;
@@ -434,9 +330,8 @@ class Notices {
         $notices    = $this->get_eligible_notices();
         $top_notice = $notices[0] ?? null;
         $outranks_consent = $top_notice && ( 'immediate' === $top_notice['priority'] || $top_notice['priority'] > 90 );
-        $notice_wins      = $top_notice && ( ! $consent_due || $outranks_consent );
 
-        if ( $notice_wins ) {
+        if ( $top_notice && ( ! $consent_due || $outranks_consent ) ) {
             foreach ( $notices as $notice ) {
                 $this->render_notice( $notice );
             }
@@ -448,11 +343,7 @@ class Notices {
         }
     }
 
-    /**
-     * Render one notice and record its impression synchronously.
-     *
-     * @param array $notice Eligible notice from get_eligible_notices().
-     */
+    /** Render one notice and record its impression synchronously. */
     private function render_notice( array $notice ) {
         $this->handle_interaction( $notice['id'], 'impression', array( 'source' => $notice['source'] ) );
 
@@ -494,17 +385,7 @@ class Notices {
         <?php
     }
 
-    /**
-     * Enqueue this notice's CSS: whatever the requester supplied in `content['css']` (an
-     * explicit per-notice override), or else this type's entry in TYPE_STYLES, if any. Either
-     * way, the technique is the one CatalogX's/Notifima's own now-removed `get_vulomail_notice_css()`
-     * duplicated per plugin (wp_register_style() with no source file, then wp_add_inline_style()) -
-     * centralized here so plugins get a type's look for free and only write CSS when they
-     * actually want something different. One style handle per notice id, so two different
-     * notices' CSS never collide or re-enqueue.
-     *
-     * @param array $notice Normalized notice, as built by normalize().
-     */
+    /** Enqueue this notice's CSS - its own content['css'] override, or else its type's default. */
     private function enqueue_custom_css( array $notice ) {
         $css = $notice['content']['css'];
 
@@ -526,27 +407,12 @@ class Notices {
         wp_add_inline_style( $handle, $css );
     }
 
-
-    /**
-     * Whether a notice skips the frequency cap and the one-promotional-notice display cap:
-     * `system`/`operational` notices always do, or any notice requested with
-     * `priority: 'immediate'` (normalize() keeps that literal string, never casts it to int).
-     *
-     * @param array $notice Normalized notice.
-     * @return bool
-     */
+    /** Whether a notice skips the frequency cap and the one-promotional-notice display cap. */
     private function immediate_notice( array $notice ) {
         return 'immediate' === $notice['priority'] || in_array( $notice['type'], array( 'system', 'operational' ), true );
     }
 
-    /**
-     * Build a nonced admin-post.php URL for a dismiss/consent decision.
-     *
-     * @param string $kind      'notice' or 'consent'.
-     * @param string $notice_id Notice id - empty for a consent decision.
-     * @param string $decision  'dismiss' (notice) or 'accept'|'decline'|'dismiss' (consent).
-     * @return string
-     */
+    /** Build a nonced admin-post.php URL for a dismiss/consent decision. */
     public static function build_action_url( $kind, $notice_id, $decision ) {
         return wp_nonce_url(
             add_query_arg(
@@ -562,9 +428,7 @@ class Notices {
         );
     }
 
-    /**
-     * Admin-post.php handler for every link rendered above.
-     */
+    /** Admin-post.php handler for every link render_notice()/Telemetry's consent prompt render. */
     public function handle_action() {
         check_admin_referer( self::ACTION );
 
