@@ -182,7 +182,7 @@ This project might have bugs and may be lacking certain features. If you'd like 
 
 ## Source Code ##
 
-MooWoodle's plugin blocks under `src/blocks/` are compiled with webpack. Their human-readable source, plus `webpack.config.js`, is public at the same link above:
+MooWoodle's plugin blocks under `src/blocks/` are compiled with webpack. Their human-readable source, plus `webpack.config.js` and the build command (`pnpm build`, see `package.json`), is public at the same link above:
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/moowoodle/docs/user)
 

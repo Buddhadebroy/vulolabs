@@ -160,7 +160,7 @@ Manual installation method requires downloading the [Notifima] (https://wordpres
 
 ## Source Code ##
 
-The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` - is public:
+The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` and the build command (`pnpm build`, see `package.json`) - is public:
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/user)
 

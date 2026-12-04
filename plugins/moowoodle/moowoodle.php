@@ -9,7 +9,7 @@
  * Requires at least: 6.0.0
  * WC requires at least: 8.4.0
  * WC tested up to: 11.3.1
- *
+ * Requires Plugins: woocommerce
  * Text Domain: moowoodle
  * Domain Path: /languages/
  *

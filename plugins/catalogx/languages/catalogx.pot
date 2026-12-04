@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T11:24:39+00:00\n"
+"POT-Creation-Date: 2026-12-04T11:29:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: catalogx\n"
@@ -124,30 +124,52 @@ msgstr ""
 msgid "Product already added to quote cart."
 msgstr ""
 
-#: classes/Discovery/Communications.php:75
-msgid "CatalogX could not install VuloForm/VuloMail automatically -- this server could not reach WordPress.org. Please install and activate \"VuloForm\" and \"VuloMail\" manually from Plugins → Add New."
+#: classes/Discovery/Communications.php:54
+msgid "Customize Your Enquiry Forms with VuloForm!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:98
-msgid "Install and activate"
+#: classes/Discovery/Communications.php:55
+msgid "Want to collect the information that matters most to your business? Install and activate VuloForm to access advanced form fields and customize your CatalogX product enquiry forms to match your business requirements."
 msgstr ""
 
-#: classes/Discovery/Communications.php:104
+#: classes/Discovery/Communications.php:60
+msgid "VuloForm"
+msgstr ""
+
+#: classes/Discovery/Communications.php:63
+#: classes/Discovery/Communications.php:101
 #: assets/js/index.js:1
 msgid "Learn more"
 msgstr ""
 
-#: classes/Discovery/Communications.php:110
+#: classes/Discovery/Communications.php:69
+#: classes/Discovery/Communications.php:107
 #: classes/EngagementProvider.php:110
 msgid "Dismiss"
 msgstr ""
 
-#: classes/Discovery/Communications.php:123
-msgid "🎉 Introducing dedicated form & email customization in CatalogX 6.2.0!"
+#: classes/Discovery/Communications.php:92
+msgid "Personalize Your Enquiry Emails with VuloMail!"
 msgstr ""
 
-#: classes/Discovery/Communications.php:124
-msgid "From version 6.2.0 onwards, all form and email customizations are supported through two dedicated, completely free plugins: VuloForm to customize your enquiry forms and other forms, and VuloMail to customize your email templates. Install both and your existing custom form configurations are migrated automatically - no manual migration required."
+#: classes/Discovery/Communications.php:93
+msgid "Make every enquiry email reflect your brand! Install and activate VuloMail to customize email templates and create a consistent, professional communication experience for your customers."
+msgstr ""
+
+#: classes/Discovery/Communications.php:98
+msgid "VuloMail"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/Discovery/Communications.php:141
+#, php-format
+msgid "Activate %s"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: classes/Discovery/Communications.php:150
+#, php-format
+msgid "Install %s"
 msgstr ""
 
 #: classes/EngagementProvider.php:97
