@@ -49,8 +49,7 @@ class Util {
 	 * @var array
 	 */
 	public const MOOWOODLE_OTHER_SETTINGS = array(
-		'log_file'  => 'moowoodle_log_file',
-		'installed' => 'moowoodle_installed',
+		'log_file' => 'moowoodle_log_file',
 	);
 
 	/**

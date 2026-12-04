@@ -30,10 +30,6 @@ class Communications {
 		}
 
 		add_action( 'init', array( $this, 'request_form_email_customization_notice' ) );
-
-		// TEMPORARY -- sample `immediate` notice to compare against the existing queued
-		// (onboarding campaign) notice, remove before release.
-		add_action( 'init', array( $this, 'request_sample_immediate_notice' ) );
 	}
 
 	/**
@@ -101,40 +97,4 @@ class Communications {
 			)
 		);
 	}
-
-	/**
-	 * TEMPORARY -- sample notice with `immediate: true`, to compare against the existing
-	 * queued/capped onboarding campaign notice (register_campaigns() in EngagementProvider).
-	 * Should keep showing even while that campaign notice is also eligible, proving `immediate`
-	 * bypasses both the frequency cap and the one-promotional-notice display cap.
-	 */
-	public function request_sample_immediate_notice() {
-		if ( ! is_admin() ) {
-			return;
-		}
-
-		Engagement::instance()->notices->request(
-			array(
-				'kind'      => 'notice',
-				'id'        => 'notifima_sample_immediate_notice',
-				'type'      => 'product_discovery',
-				'source'    => 'notifima',
-				'priority'  => 50,
-				'immediate' => true,
-				'content'   => array(
-					'title'       => '[TEST] Immediate sample notice',
-					'description' => 'This notice has immediate: true -- it should always render ahead of the queued onboarding campaign notice, even while that one is also eligible.',
-					'layout'      => 'card',
-				),
-				'actions'   => array(
-					array(
-						'id'    => 'dismiss',
-						'label' => __( 'Dismiss', 'notifima' ),
-						'type'  => 'dismiss',
-					),
-				),
-			)
-		);
-	}
-
 }

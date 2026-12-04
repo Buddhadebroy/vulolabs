@@ -25,9 +25,7 @@ class EngagementProvider {
 	const SOURCE = 'moowoodle';
 
 	/**
-	 * Guard option so `setup_completed` is only ever dispatched once per
-	 * MOOWOODLE_OTHER_SETTINGS `installed` flag becoming set - same pattern as CatalogX's/
-	 * Notifima's EngagementProvider.
+	 * Guard option so `setup_completed` is only ever dispatched once.
 	 *
 	 * @var string
 	 */
@@ -46,10 +44,9 @@ class EngagementProvider {
 
 	/**
 	 * Register this plugin with the shared framework, and the notices/telemetry it requests.
-	 * register_campaigns()/dispatch_setup_completed_on_install() are deferred to `init`
-	 * separately - `moowoodle_loaded` fires too early for `__()` calls on translatable content
-	 * (triggers WP's "translation loading too early" notice), same reasoning as CatalogX's/
-	 * Notifima's EngagementProvider.
+	 * register_campaigns() is deferred to `init` separately - `moowoodle_loaded` fires too early
+	 * for `__()` calls on translatable content (triggers WP's "translation loading too early"
+	 * notice), same reasoning as CatalogX's/Notifima's EngagementProvider.
 	 */
 	public function register() {
 		Engagement::instance()->register_provider( self::SOURCE, MooWoodle()->rest_namespace );
@@ -71,7 +68,7 @@ class EngagementProvider {
 		);
 
 		add_action( 'init', array( $this, 'register_campaigns' ) );
-		add_action( 'init', array( $this, 'dispatch_setup_completed_on_install' ) );
+		$this->dispatch_setup_completed_on_install();
 		add_action( 'moowoodle_after_enrol_moodle_user', array( $this, 'dispatch_feature_used_event' ) );
 	}
 
@@ -123,12 +120,11 @@ class EngagementProvider {
 	}
 
 	/**
-	 * Dispatch `setup_completed` once, the first time the plugin's own `installed` flag is
-	 * seen set. Checked on `init`, same reasoning as CatalogX's/Notifima's EngagementProvider -
-	 * activation hooks run before this class's own hooks are registered.
+	 * Dispatch `setup_completed` once, ever - the SETUP_DISPATCHED_FLAG guard is itself
+	 * sufficient, so this runs straight from register() on `moowoodle_loaded`.
 	 */
 	public function dispatch_setup_completed_on_install() {
-		if ( ! is_admin() || ! get_option( Util::MOOWOODLE_OTHER_SETTINGS['installed'] ) || get_option( self::SETUP_DISPATCHED_FLAG ) ) {
+		if ( ! is_admin() || get_option( self::SETUP_DISPATCHED_FLAG ) ) {
 			return;
 		}
 
