@@ -36,11 +36,19 @@ class Promotions {
     private string $pro_plugin_version;
 
     /**
+     * Minimum free version Pro requires, if Pro is active and declares one.
+     *
+     * @var string
+     */
+    private string $required_free_version;
+
+    /**
      * Constructor. Registers admin-notice hooks.
      */
     public function __construct() {
-        $this->plugin_version     = MULTIVENDORX_PLUGIN_VERSION;
-        $this->pro_plugin_version = defined( 'MULTIVENDORX_PRO_PLUGIN_VERSION' ) ? MULTIVENDORX_PRO_PLUGIN_VERSION : '';
+        $this->plugin_version        = MULTIVENDORX_PLUGIN_VERSION;
+        $this->pro_plugin_version    = defined( 'MULTIVENDORX_PRO_PLUGIN_VERSION' ) ? MULTIVENDORX_PRO_PLUGIN_VERSION : '';
+        $this->required_free_version = defined( 'MULTIVENDORX_REQUIRED_FREE_VERSION' ) ? MULTIVENDORX_REQUIRED_FREE_VERSION : '';
 
         if ( class_exists( Engagement::class ) ) {
             add_action( 'init', array( $this, 'request_free_pro_version_mismatch_notice' ) );
@@ -60,8 +68,9 @@ class Promotions {
         }
 
         if (
-            version_compare( $this->plugin_version, MULTIVENDORX_REQUIRED_FREE_VERSION, '<' ) ||
             empty( $this->pro_plugin_version ) ||
+            empty( $this->required_free_version ) ||
+            version_compare( $this->plugin_version, $this->required_free_version, '<' ) ||
             version_compare( $this->pro_plugin_version, MULTIVENDORX_REQUIRED_PRO_VERSION, '>=' )
         ) {
             return;

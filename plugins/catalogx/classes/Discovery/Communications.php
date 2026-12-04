@@ -11,7 +11,12 @@ use VuloLabs\Engagement\Engagement;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice. */
+/**
+ * Prompts admins to upgrade to VuloForm/VuloMail for form/email customization, each via its own independent notice.
+ *
+ * @version     1.0.0
+ * @package     CatalogX
+ */
 class Communications {
 
 	/**
