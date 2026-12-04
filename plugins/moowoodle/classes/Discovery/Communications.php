@@ -47,9 +47,8 @@ class Communications {
 				'source'  => 'moowoodle',
 				'priority' => 100,
 				'content' => array(
-					'title'       => __( '🎉 Customize your enrollment emails with VuloMail!', 'moowoodle' ),
-					'description' => __( 'All email customizations are supported through VuloMail, a dedicated, completely free plugin for customizing your email templates.', 'moowoodle' ),
-					'closing'     => __( 'Ready to upgrade your customization experience? Install VuloMail to edit the enrollment email MooWoodle sends - no code needed!', 'moowoodle' ),
+					'title'       => __( 'Personalize Your Enrollment Emails', 'moowoodle' ),
+					'description' => __( 'Want to customize your student emails? Install VuloMail (Free) to add your logo, update email content, and rearrange sections to match your brand.', 'moowoodle' ),
 					'layout'      => 'card',
 				),
 				'actions' => array_filter(

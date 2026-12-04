@@ -84,13 +84,13 @@ const EnrollmentEmailPanel: React.FC = () => {
 						</span>
 						<h2>
 							{__(
-								'Make enrollment feel like day one',
+								'Personalize Your Enrollment Emails',
 								'moowoodle'
 							)}
 						</h2>
 						<p>
 							{__(
-								'This is the welcome email every student sees the moment they enroll. Install VuloMail for free to add your branding, reorder sections or rewrite it, block by block.',
+								'Want to customize your student emails? Install VuloMail (Free) to add your logo, update email content, and rearrange sections to match your brand.',
 								'moowoodle'
 							)}
 						</p>
