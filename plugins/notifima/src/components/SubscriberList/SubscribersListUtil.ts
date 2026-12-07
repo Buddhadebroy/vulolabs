@@ -121,6 +121,7 @@ export const csvHeaders = {
 	id: { label: __('Subscriber ID', 'notifima') },
 	product: { label: __('Product', 'notifima') },
 	product_id: { label: __('Product ID', 'notifima') },
+	sku: { label: __('SKU', 'notifima') },
 	email: { label: __('Email', 'notifima') },
 	phone: { label: __('Phone', 'notifima') },
 	status: { label: __('Status', 'notifima') },

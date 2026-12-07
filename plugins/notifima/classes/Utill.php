@@ -388,6 +388,7 @@ class Utill {
                     'user_link'  => $user ? get_edit_user_link( $user->ID ) : '',
                     'product'    => $product ? $product->get_name() : '',
                     'product_id' => $product ? $product->get_id() : '',
+                    'sku'        => $product ? $product->get_sku() : '',
                     'image'      => ! empty( $image ) ? $image : wc_placeholder_img_src(),
                 ),
                 $subscriber
