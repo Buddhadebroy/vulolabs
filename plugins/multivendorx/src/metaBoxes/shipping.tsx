@@ -43,6 +43,7 @@ const ShippingCard = ({
 				params: {
 					meta_key: 'multivendorx_store_id',
 					meta_value: appLocalizer.store_id,
+					per_page: 100,
 				},
 			})
 			.then((res) => {
