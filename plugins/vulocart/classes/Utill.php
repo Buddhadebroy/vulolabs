@@ -149,17 +149,6 @@ class Utill {
     );
 
     /**
-     * Records an unexpected exception in the VuloCart debug log (Settings → Advanced), when "Enable debug logging" is
-     * on. Used by Modules::load_active_modules() so one broken module does not take the whole site down.
-     *
-     * @param \Throwable $exception The exception to record.
-     * @return void
-     */
-    public function log( \Throwable $exception ): void {
-        Logger::write( sprintf( '%s in %s:%d', $exception->getMessage(), $exception->getFile(), $exception->getLine() ) );
-    }
-
-    /**
      * Whether VuloCart Pro is installed, active and licensed. Asks Pro through the `kothay_dabba_vulocart` filter
      * (false when Pro is not present) instead of checking for the plugin directly.
      *

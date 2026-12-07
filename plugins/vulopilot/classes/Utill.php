@@ -451,8 +451,7 @@ class Utill {
 			return;
 		}
 
-        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- gated behind an explicit, opt-in admin setting (Advanced tab), matching Reports\ReportGenerator::maybe_log_debug()'s existing pattern.
-		error_log( sprintf( '[VuloPilot] %s', $exception->getMessage() ) );
+		VuloPilot()->logger->log( $exception, 'ERROR' );
 	}
 
 	/**

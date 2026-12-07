@@ -107,7 +107,7 @@ class Product {
 		try {
 			$product->set_sku( $course['idnumber'] ?? '' );
 		} catch ( \Exception $exception ) {
-			Util::log( sprintf( 'Unable to set SKU for product #%d: %s', $product->get_id(), $exception->getMessage() ) );
+			MooWoodle()->logger->log( sprintf( 'Unable to set SKU for product #%d: %s', $product->get_id(), $exception->getMessage() ) );
 		}
 
 		// Retrieve linked WordPress course from Moodle course ID.

@@ -18,6 +18,13 @@
             "options": {
                 "symlink": false
             }
+        },
+        {
+            "type": "path",
+            "url": "../../packages/php/logging",
+            "options": {
+                "symlink": false
+            }
         }
     ],
     "autoload": {
@@ -34,7 +41,8 @@
     },
     "require": {
         "php": ">=8.0",
-        "vulolabs/engagement": "*"
+        "vulolabs/engagement": "*",
+        "vulolabs/logging": "*"
     },
     "config": {
         "platform": {

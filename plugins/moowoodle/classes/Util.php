@@ -85,154 +85,6 @@ class Util {
 	);
 
 	/**
-	 * Write log entry to MooWoodle log file.
-	 *
-	 * @param mixed  $message Log message, Exception, or WP_Error.
-	 * @param string $log_type Log level/type.
-	 * @param array  $log_context Additional log context.
-	 *
-	 * @return bool
-	 */
-	public static function log( $message = '', $log_type = 'INFO', $log_context = array() ) {
-		global $wp_filesystem, $wpdb;
-
-		// Initialize WordPress filesystem.
-		if ( empty( $wp_filesystem ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			WP_Filesystem();
-		}
-
-		if ( ! $wp_filesystem ) {
-			return false;
-		}
-
-		$logs_dir = trailingslashit( MooWoodle()->moowoodle_logs_dir );
-		$log_file = MooWoodle()->log_file;
-
-		if ( ! $wp_filesystem->is_dir( $logs_dir ) ) {
-			wp_mkdir_p( $logs_dir );
-		}
-
-		try {
-			$htaccess_file = $logs_dir . '.htaccess';
-			$index_file    = $logs_dir . 'index.html';
-
-			if ( ! $wp_filesystem->exists( $htaccess_file ) ) {
-				$wp_filesystem->put_contents(
-					$htaccess_file,
-					'deny from all',
-					FS_CHMOD_FILE
-				);
-			}
-
-			if ( ! $wp_filesystem->exists( $index_file ) ) {
-				$wp_filesystem->put_contents(
-					$index_file,
-					'',
-					FS_CHMOD_FILE
-				);
-			}
-		} catch ( \Exception $exception ) {
-			error_log( $exception->getMessage() );
-		}
-
-		if ( $message instanceof \Exception ) {
-			$log_type    = 'EXCEPTION';
-			$log_context = array_merge(
-				$log_context,
-				array(
-					'exception_message' => $message->getMessage(),
-					'exception_code'    => $message->getCode(),
-					'exception_file'    => $message->getFile(),
-					'exception_line'    => $message->getLine(),
-					'exception_trace'   => $message->getTraceAsString(),
-				)
-			);
-			$message     = 'Exception occurred';
-		}
-
-		if ( $message instanceof \WP_Error ) {
-			$log_type    = 'WP_ERROR';
-			$log_context = array_merge(
-				$log_context,
-				array(
-					'error_code'    => $message->get_error_code(),
-					'error_message' => $message->get_error_message(),
-					'error_data'    => $message->get_error_data(),
-				)
-			);
-			$message     = 'WP_Error occurred';
-		}
-
-		if ( ! empty( $wpdb->last_error ) ) {
-			$log_context['db_error'] = $wpdb->last_error;
-			$log_context['db_query'] = $wpdb->last_query;
-		}
-
-		$backtrace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 2 );
-		$caller    = $backtrace[1] ?? array();
-		$timestamp = current_time( 'mysql' );
-
-		$log_metadata = array_merge(
-			array(
-				'type'      => $log_type,
-				'timestamp' => $timestamp,
-				'file'      => $caller['file'] ?? '',
-				'line'      => $caller['line'] ?? '',
-				'stack'     => wp_debug_backtrace_summary(),
-			),
-			$log_context
-		);
-
-		// Prepare log lines.
-		$log_lines = array();
-		foreach ( $log_metadata as $context_key => $context_value ) {
-			if ( ! is_scalar( $context_value ) ) {
-				$context_value = wp_json_encode( $context_value );
-			}
-
-			$log_lines[] = sprintf(
-				'%1$s : %2$s: %3$s',
-				$timestamp,
-				$context_key,
-				trim( (string) $context_value )
-			);
-		}
-
-		// Add main message.
-		$formatted_message = is_scalar( $message )
-			? trim( (string) $message )
-			: wp_json_encode( $message );
-
-		$log_lines[] = sprintf(
-			'%1$s : message: %2$s',
-			$timestamp,
-			trim( $formatted_message )
-		);
-
-		$log_entry = implode( PHP_EOL, $log_lines ) . PHP_EOL;
-
-		// Get existing logs.
-		$existing_log_content = '';
-
-		if ( $wp_filesystem->exists( $log_file ) ) {
-			$existing_log_content = $wp_filesystem->get_contents( $log_file );
-		}
-
-		// Add spacing between log entries.
-		if ( ! empty( $existing_log_content ) ) {
-			$log_entry = PHP_EOL . $log_entry;
-		}
-
-		// Write logs.
-		return $wp_filesystem->put_contents(
-			$log_file,
-			$existing_log_content . $log_entry,
-			FS_CHMOD_FILE
-		);
-	}
-
-	/**
 	 * Get other templates ( e.g. product attributes ) passing attributes and including the file.
 	 *
 	 * @access public
@@ -363,7 +215,7 @@ class Util {
 				array( 'status' => 403 )
 			);
 
-			self::log( $error );
+			MooWoodle()->logger->log( $error );
 
 			return $error;
 		}
@@ -378,7 +230,7 @@ class Util {
 	 */
 	public static function server_error( \Exception $exception ) {
 
-		self::log( $exception );
+		MooWoodle()->logger->log( $exception );
 
 		return new \WP_Error(
 			'server_error',

@@ -54,6 +54,7 @@ final class VuloPilot {
 		$this->container['version']        = VULOPILOT_PLUGIN_VERSION;
 		$this->container['rest_namespace'] = 'vulopilot/v1';
 		$this->container['plugin_slug']    = VULOPILOT_PLUGIN_SLUG;
+		$this->container['logger']         = new \VuloLabs\Logging\Logger( 'vulopilot' );
 
 		register_activation_hook( $file, array( $this, 'activate' ) );
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );

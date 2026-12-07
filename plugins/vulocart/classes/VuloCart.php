@@ -56,6 +56,7 @@ final class VuloCart {
         $this->container['version']        = VULOCART_PLUGIN_VERSION;
         $this->container['rest_namespace'] = 'vulocart/v1';
         $this->container['plugin_slug']    = VULOCART_PLUGIN_SLUG;
+        $this->container['logger']         = new \VuloLabs\Logging\Logger( 'vulocart' );
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );

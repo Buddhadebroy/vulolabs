@@ -155,7 +155,7 @@ class Overview extends Controller {
 				'storage'      => array(
 					'free'   => null === $free ? '' : Utill::size( $free ),
 					'public' => $vault->is_in_web_root(),
-					'folder' => \VuloBackup\Security\Redactor::relative_paths( $vault->base() ),
+					'folder' => \VuloLabs\Logging\Logger::relative_paths( $vault->base() ),
 				),
 				'destinations' => array_values( array_map( array( $destinations, 'for_browser' ), $destinations->all() ) ),
 				'warnings'     => $warnings,
@@ -285,7 +285,7 @@ class Overview extends Controller {
 					array( __( 'Database', 'vulobackup' ), (string) $wpdb->db_server_info() ),
 					array( __( 'Database character set', 'vulobackup' ), (string) $wpdb->charset ),
 					array( __( 'Table prefix', 'vulobackup' ), (string) $wpdb->base_prefix ),
-					array( __( 'Backup folder', 'vulobackup' ), \VuloBackup\Security\Redactor::relative_paths( $vault->base() ) ),
+					array( __( 'Backup folder', 'vulobackup' ), \VuloLabs\Logging\Logger::relative_paths( $vault->base() ) ),
 					array( __( 'Space used by backups', 'vulobackup' ), Utill::size( Vault::dir_size( $vault->base() ) ) ),
 				),
 			)

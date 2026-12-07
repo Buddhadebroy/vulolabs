@@ -171,6 +171,7 @@ final class CatalogX {
         $this->services['setting']         = new Setting();
         $this->services['admin']           = new Admin();
         $this->services['frontend']        = new Frontend();
+        $this->services['logger']          = new \VuloLabs\Logging\Logger( 'catalogx', 524288, '', 'catalogx-logs' );
         $this->services['rest']            = new RestAPI\Rest();
         $this->services['util']            = new Utill();
         $this->services['modules']         = new Modules();
@@ -186,7 +187,6 @@ final class CatalogX {
         $this->services['frontendscripts'] = new FrontendScripts();
         $this->services['vuloform']        = new Integrations\VuloForm\Integration();
         $this->services['vulomail']        = new Integrations\VuloMail\Integration();
-        $this->initialize_catalogx_log();
 
         do_action( 'catalogx_loaded' );
         flush_rewrite_rules();
@@ -244,21 +244,6 @@ final class CatalogX {
         } else {
             load_textdomain( 'catalogx', WP_LANG_DIR . '/plugins/catalogx-' . determine_locale() . '.mo' );
         }
-    }
-
-    /**
-     * Get catalogx log file name.
-     */
-    public function initialize_catalogx_log() {
-        // The log file name is stored in the options table because it is generated with an arbitrary name.
-        $log_file_name = get_option( Utill::CATALOGX_OTHER_SETTINGS['log_file'] );
-
-        if ( ! $log_file_name ) {
-            $log_file_name = uniqid( 'error' ) . '.txt';
-            update_option( Utill::CATALOGX_OTHER_SETTINGS['log_file'], $log_file_name );
-        }
-
-        $this->services['log_file'] = CatalogX()->catalogx_logs_dir . '/' . $log_file_name;
     }
 
     /**

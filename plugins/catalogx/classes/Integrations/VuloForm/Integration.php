@@ -72,7 +72,7 @@ class Integration extends VuloFormIntegration {
         $response = rest_do_request( $request );
 
         if ( $response->is_error() ) {
-            Utill::log( $response->as_error() );
+            CatalogX()->logger->log( $response->as_error() );
         }
     }
 }

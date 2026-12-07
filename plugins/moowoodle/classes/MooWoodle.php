@@ -140,6 +140,7 @@ final class MooWoodle {
 
 		$this->services['util']             = new Util();
         $this->services['setting']          = new Setting();
+        $this->services['logger']           = new \VuloLabs\Logging\Logger( 'moowoodle', 524288, '', 'mw-logs' );
 		$this->services['rest']             = new Rest();
         $this->services['abilities']        = new Abilities();
 		$this->services['course']           = new Core\Course();
@@ -237,15 +238,6 @@ final class MooWoodle {
      * Get moowoodle log file name.
      */
     public function initialize_moowoodle_log() {
-        // The log file name is stored in the options table because it is generated with an arbitrary name.
-        $log_file_name = get_option( Util::MOOWOODLE_OTHER_SETTINGS['log_file'] );
-
-        if ( ! $log_file_name ) {
-            $log_file_name = uniqid( 'error' ) . '.txt';
-            update_option( Util::MOOWOODLE_OTHER_SETTINGS['log_file'], $log_file_name );
-        }
-
-        $this->services['log_file']          = MooWoodle()->moowoodle_logs_dir . '/' . $log_file_name;
         $this->services['show_advanced_log'] = in_array( 'moowoodle_adv_log', MooWoodle()->setting->get_setting( 'moowoodle_adv_log', array() ), true );
     }
 

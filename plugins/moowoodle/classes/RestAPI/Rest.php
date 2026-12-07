@@ -8,12 +8,12 @@
 namespace MooWoodle\RestAPI;
 
 use MooWoodle\RestAPI\Controllers\Settings;
-use MooWoodle\RestAPI\Controllers\Logs;
 use MooWoodle\RestAPI\Controllers\Synchronization;
 use MooWoodle\RestAPI\Controllers\Courses;
 use MooWoodle\RestAPI\Controllers\MyCourses;
 use MooWoodle\RestAPI\Controllers\TestConnection;
 use MooWoodle\RestAPI\Controllers\Dashboard;
+use VuloLabs\Logging\LogsController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,7 +46,7 @@ class Rest {
 	public function init_classes() {
 		$this->container = array(
 			'settings'        => new Settings(),
-			'logs'            => new Logs(),
+			'logs'            => new LogsController( MooWoodle()->logger, MooWoodle()->rest_namespace ),
 			'synchronization' => new Synchronization(),
 			'courses'         => new Courses(),
 			'my_courses'      => new MyCourses(),

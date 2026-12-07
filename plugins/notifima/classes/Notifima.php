@@ -61,6 +61,7 @@ class Notifima {
         $this->container['rest_namespace'] = 'notifima/v1';
         $this->container['block_paths']    = array();
         $this->container['is_dev']         = defined( 'WP_ENV' ) && WP_ENV === 'development';
+        $this->container['logger']         = new \VuloLabs\Logging\Logger( 'notifima' );
 
         add_action( 'init', array( $this, 'set_default_value' ) );
         // Activation Hooks.

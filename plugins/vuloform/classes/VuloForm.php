@@ -41,6 +41,7 @@ final class VuloForm {
 		$this->container['plugin_base']    = plugin_basename( $file );
 		$this->container['version']        = VULOFORM_PLUGIN_VERSION;
 		$this->container['rest_namespace'] = 'vuloform/v1';
+		$this->container['logger']         = new \VuloLabs\Logging\Logger( 'vuloform' );
 
 		register_activation_hook( $file, array( $this, 'activate' ) );
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );

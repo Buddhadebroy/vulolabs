@@ -27,6 +27,7 @@ use VuloPilot\Security\Rest as SecurityRest;
 use VuloPilot\SiteHealth\Rest as SiteHealthRest;
 use VuloPilot\Utill\StoreReadiness;
 use VuloPilot\Migration\Rest as MigrationRest;
+use VuloLabs\Logging\LogsController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -115,6 +116,7 @@ class Rest {
 			'google_services'             => new SettingsRest\GoogleServices(),
 			'ai_credits'                  => new AiAssistantRest\AiCredits(),
 			'migration'                   => new MigrationRest(),
+			'logs'                        => new LogsController( VuloPilot()->logger, VuloPilot()->rest_namespace ),
 		);
 
 		$extra_controllers = apply_filters( 'vulopilot_rest_controllers', array() );

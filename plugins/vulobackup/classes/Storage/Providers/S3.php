@@ -7,7 +7,7 @@
 
 namespace VuloBackup\Storage\Providers;
 
-use VuloBackup\Security\Redactor;
+use VuloLabs\Logging\Logger;
 use VuloBackup\Storage\Provider;
 
 defined( 'ABSPATH' ) || exit;
@@ -528,7 +528,7 @@ class S3 implements Provider {
 			return new \WP_Error(
 				'vulobackup_storage',
 				/* translators: %s: network error. */
-				sprintf( __( 'The storage service could not be reached. %s', 'vulobackup' ), Redactor::scrub( $response->get_error_message(), array( $secret ) ) )
+				sprintf( __( 'The storage service could not be reached. %s', 'vulobackup' ), Logger::scrub_text( $response->get_error_message(), array( $secret ) ) )
 			);
 		}
 
@@ -565,7 +565,7 @@ class S3 implements Provider {
 		$message = isset( $messages[ $error ] )
 			? $messages[ $error ]
 			/* translators: 1: HTTP status code, 2: error detail from the storage service. */
-			: sprintf( __( 'The storage service answered with error %1$d. %2$s', 'vulobackup' ), $code, Redactor::scrub( $detail, array( $secret ) ) );
+			: sprintf( __( 'The storage service answered with error %1$d. %2$s', 'vulobackup' ), $code, Logger::scrub_text( $detail, array( $secret ) ) );
 
 		return new \WP_Error( 'vulobackup_storage', trim( $message ), $error );
 	}

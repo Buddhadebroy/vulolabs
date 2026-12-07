@@ -112,8 +112,7 @@ class Modules {
 
 				$this->loaded[ $id ] = new $class();
 			} catch ( \Throwable $e ) {
-				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- a broken extension module must be traceable without taking the site down.
-				error_log( 'VuloForm: module "' . $id . '" could not start: ' . $e->getMessage() );
+				VuloForm()->logger->log( $e, 'ERROR', array( 'module' => $id ) );
 				continue;
 			}
 

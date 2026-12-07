@@ -159,6 +159,7 @@ final class MultiVendorX {
         $this->container['actions']         = new Deprecated\DeprecatedActionHooks();
         $this->container['commission']      = new Commission\CommissionManager();
         $this->container['order']           = new Order\OrderManager();
+        $this->container['logger']          = new \VuloLabs\Logging\Logger( 'multivendorx', 524288, '', 'mw-logs' );
         $this->container['rest']            = new RestAPI\Rest();
         $this->container['payments']        = new Payments\Payments();
         $this->container['store']           = new Store\Store();
@@ -261,15 +262,6 @@ final class MultiVendorX {
      * Get multivendorx log file name.
      */
     public function initialize_multivendorx_log() {
-        // The log file name is stored in the options table because it is generated with an arbitrary name.
-        $log_file_name = get_option( Utill::MULTIVENDORX_OTHER_SETTINGS['log_file'] );
-
-        if ( ! $log_file_name ) {
-            $log_file_name = uniqid( 'error' ) . '.txt';
-            update_option( Utill::MULTIVENDORX_OTHER_SETTINGS['log_file'], $log_file_name );
-        }
-
-        $this->container['log_file']          = MultiVendorX()->multivendorx_logs_dir . '/' . $log_file_name;
         $this->container['show_advanced_log'] = in_array( 'multivendorx_adv_log', MultiVendorX()->setting->get_setting( 'multivendorx_adv_log', array() ), true );
     }
 

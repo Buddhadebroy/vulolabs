@@ -43,7 +43,7 @@ class Migration {
         $migrated                 = self::migrate_settings_to_vulomail( $events_delivery_settings );
 
         if ( is_wp_error( $migrated ) ) {
-            Utill::log( $migrated );
+            MultiVendorX()->logger->log( $migrated );
             return;
         }
 

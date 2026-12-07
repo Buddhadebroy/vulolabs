@@ -7,10 +7,10 @@
 
 namespace VuloBackup\Logging;
 
-use VuloBackup\Security\Redactor;
 use VuloBackup\Settings\Settings;
 use VuloBackup\Storage\Vault;
 use VuloBackup\Utill;
+use VuloLabs\Logging\Logger as SharedLogger;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,8 +18,9 @@ defined( 'ABSPATH' ) || exit;
  * The activity log (what VuloBackup did and when) and each job's own detailed log.
  *
  * Both are plain files inside the private storage folder, one JSON object per line, so they survive
- * a database restore. Every message is scrubbed of credentials and of absolute server paths before
- * it is written; database contents are never logged.
+ * a database restore. The write/read/trim/redact mechanics are the shared VuloLabs\Logging\Logger's;
+ * this class keeps VuloBackup's own public API (and the backup/restore-specific bits: job logs, the
+ * activity log's own path, retention pruning, failure notification emails) unchanged.
  */
 class Logger {
 
@@ -47,11 +48,11 @@ class Logger {
 	private $settings;
 
 	/**
-	 * Secret values to remove from anything logged during this request.
+	 * Shared file-logging mechanics (JSON-per-line shape, at our own chosen path).
 	 *
-	 * @var string[]
+	 * @var SharedLogger
 	 */
-	private $secrets = array();
+	private $shared;
 
 	/**
 	 * Constructor.
@@ -62,6 +63,7 @@ class Logger {
 	public function __construct( Vault $vault, Settings $settings ) {
 		$this->vault    = $vault;
 		$this->settings = $settings;
+		$this->shared   = new SharedLogger( 'vulobackup-activity', self::MAX_BYTES );
 	}
 
 	/**
@@ -71,7 +73,7 @@ class Logger {
 	 * @return void
 	 */
 	public function hide( array $secrets ) {
-		$this->secrets = array_values( array_unique( array_merge( $this->secrets, array_filter( array_map( 'strval', $secrets ) ) ) ) );
+		$this->shared->hide( $secrets );
 	}
 
 	/**
@@ -88,18 +90,15 @@ class Logger {
 			return;
 		}
 
-		$line = wp_json_encode(
+		$this->shared->append(
+			$this->file(),
 			array(
-				'time'    => Utill::now(),
-				'level'   => in_array( $level, array( self::LEVEL_WARNING, self::LEVEL_ERROR ), true ) ? $level : self::LEVEL_INFO,
 				'event'   => sanitize_key( $event ),
-				'message' => Redactor::scrub( $message, $this->secrets ),
+				'message' => $message,
 				'job'     => isset( $context['job'] ) ? sanitize_key( (string) $context['job'] ) : '',
-			)
+			),
+			$level
 		);
-
-		// Appending to a private log file.
-		@file_put_contents( $this->file(), $line . "\n", FILE_APPEND | LOCK_EX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 	}
 
 	/**
@@ -115,16 +114,7 @@ class Logger {
 			return;
 		}
 
-		$line = wp_json_encode(
-			array(
-				'time'    => Utill::now(),
-				'level'   => $level,
-				'message' => Redactor::scrub( $message, $this->secrets ),
-			)
-		);
-
-		// Appending to a private log file.
-		@file_put_contents( $job_dir . '/log.jsonl', $line . "\n", FILE_APPEND | LOCK_EX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		$this->shared->append( $job_dir . '/log.jsonl', array( 'message' => $message ), $level );
 	}
 
 	/**
@@ -136,37 +126,15 @@ class Logger {
 	 * @return array[]
 	 */
 	public static function read( $file, $limit = 200, $level = '' ) {
-		if ( ! is_readable( $file ) ) {
-			return array();
-		}
+		$rows = ( new SharedLogger( 'vulobackup-activity', self::MAX_BYTES ) )->read( $file, $limit, $level );
 
-		$size   = (int) filesize( $file );
-		$handle = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
-
-		if ( ! $handle ) {
-			return array();
-		}
-
-		// Only the tail is needed; a long log is not read whole.
-		if ( $size > self::MAX_BYTES ) {
-			fseek( $handle, -self::MAX_BYTES, SEEK_END );
-			fgets( $handle );
-		}
-
-		$rows = array();
-
-		while ( false !== ( $line = fgets( $handle ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition, WordPress.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
-			$row = json_decode( $line, true );
-
-			if ( is_array( $row ) && isset( $row['time'], $row['message'] ) && ( '' === $level || ( $row['level'] ?? '' ) === $level ) ) {
+		foreach ( $rows as &$row ) {
+			if ( isset( $row['time'] ) ) {
 				$row['time_display'] = Utill::format_datetime( (string) $row['time'] );
-				$rows[]              = $row;
 			}
 		}
 
-		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-
-		return array_slice( array_reverse( $rows ), 0, max( 1, (int) $limit ) );
+		return $rows;
 	}
 
 	/**
@@ -184,23 +152,9 @@ class Logger {
 	 * @return void
 	 */
 	public function prune() {
-		$file = $this->file();
-
-		if ( ! is_readable( $file ) ) {
-			return;
-		}
-
 		$cutoff = gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS * (int) $this->settings->get( 'log_retention_days' ) );
-		$kept   = array();
 
-		foreach ( array_reverse( self::read( $file, 5000 ) ) as $row ) {
-			if ( (string) $row['time'] >= $cutoff ) {
-				unset( $row['time_display'] );
-				$kept[] = wp_json_encode( $row );
-			}
-		}
-
-		Utill::write_atomic( $file, $kept ? implode( "\n", $kept ) . "\n" : '' );
+		$this->shared->prune( $this->file(), $cutoff );
 	}
 
 	/**
@@ -209,9 +163,7 @@ class Logger {
 	 * @return void
 	 */
 	public function clear() {
-		if ( file_exists( $this->file() ) ) {
-			wp_delete_file( $this->file() );
-		}
+		$this->shared->clear_path( $this->file() );
 	}
 
 	/**
@@ -240,7 +192,7 @@ class Logger {
 			array(
 				/* translators: %s: site address. */
 				sprintf( __( 'VuloBackup on %s reports a problem.', 'vulobackup' ), home_url( '/' ) ),
-				Redactor::scrub( (string) ( $job['error'] ?? '' ), $this->secrets ),
+				$this->shared->scrub( (string) ( $job['error'] ?? '' ) ),
 				/* translators: %s: admin URL. */
 				sprintf( __( 'Details: %s', 'vulobackup' ), admin_url( 'admin.php?page=vulobackup#&tab=backups' ) ),
 			)
