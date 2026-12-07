@@ -238,6 +238,8 @@ final class VuloPilot {
 
 		$this->container['extension_manager'] = new \VuloPilot\Sdk\ExtensionManager();
 
+		$this->container['engagement'] = new EngagementProvider();
+
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			add_action( 'cli_init', array( VuloPilotCli::class, 'register' ) );
 		}

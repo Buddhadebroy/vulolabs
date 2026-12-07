@@ -102,9 +102,10 @@ final class VuloForm {
 	 * @return void
 	 */
 	public function init_classes() {
-		$this->container['admin']     = new Admin();
-		$this->container['rest']      = new Rest();
-		$this->container['retention'] = new Submissions\Retention( $this->container['submissions'] );
+		$this->container['admin']      = new Admin();
+		$this->container['rest']       = new Rest();
+		$this->container['retention']  = new Submissions\Retention( $this->container['submissions'] );
+		$this->container['engagement'] = new EngagementProvider();
 
 		/**
 		 * Fires once VuloForm has booted.

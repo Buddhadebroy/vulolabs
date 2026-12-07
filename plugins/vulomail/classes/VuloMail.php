@@ -143,6 +143,7 @@ final class VuloMail {
 		$this->container['diagnostics']     = new Diagnostics\Diagnostics();
 		$this->container['sms_triggers']    = new Sms\Triggers( $this->container['settings'], $this->container['sms'] );
 		$this->container['rest']            = new Rest();
+		$this->container['engagement']      = new EngagementProvider();
 
 		$this->container['logger']->register_retention();
 		$this->container['tracking']->register_endpoint();

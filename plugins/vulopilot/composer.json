@@ -11,6 +11,15 @@
         }
     ],
     "minimum-stability": "dev",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../packages/php/engagement",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
     "autoload": {
         "psr-4": {
             "VuloPilot\\": [
@@ -24,7 +33,8 @@
         ]
     },
     "require": {
-        "php": ">=8.0"
+        "php": ">=8.0",
+        "vulolabs/engagement": "*"
     },
     "config": {
         "platform": {
