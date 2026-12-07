@@ -109,6 +109,7 @@ final class VuloBackup {
 		$this->container['scheduler']    = new Schedule\Scheduler();
 		$this->container['admin']        = new Admin();
 		$this->container['rest']         = new Rest();
+		$this->container['engagement']   = new EngagementProvider();
 
 		/**
 		 * Fires once VuloBackup has booted. Extensions should wait for this.

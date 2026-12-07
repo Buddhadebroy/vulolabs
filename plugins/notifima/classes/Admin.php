@@ -7,6 +7,8 @@
 
 namespace Notifima;
 
+use VuloLabs\Engagement\Engagement;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -237,10 +239,36 @@ class Admin {
     public function subscribers_bulk_action_admin_notice() {
         $bulk_remove_count = filter_input( INPUT_GET, 'bulk_remove_subscribers', FILTER_SANITIZE_NUMBER_INT );
 
-        if ( ! empty( $bulk_remove_count ) ) {
-            // Translators: This message is to display removed subscribers count for the product.
-            printf( '<div id="message" class="updated fade"><p>' . esc_html( _n( 'Removed subscribers from %s product.', 'Removed subscribers from %s products.', $bulk_remove_count, 'notifima' ) ) . '</p></div>', esc_html( $bulk_remove_count ) );
+        if ( empty( $bulk_remove_count ) || ! class_exists( Engagement::class ) ) {
+            return;
         }
+
+        $text = sprintf(
+            // translators: %s: removed subscribers count.
+            _n( 'Removed subscribers from %s product.', 'Removed subscribers from %s products.', $bulk_remove_count, 'notifima' ),
+            $bulk_remove_count
+        );
+
+        Engagement::instance()->notices->request(
+            array(
+                'kind'    => 'notice',
+                // A fresh id per occurrence - this result is one-time (the query arg is gone on the
+                // next load), and a static id risks being treated as permanently dismissed.
+                'id'      => 'notifima_bulk_remove_subscribers_' . md5( $text ),
+                'type'    => 'operational',
+                'source'  => 'notifima',
+                'content' => array(
+                    'description' => $text,
+                ),
+                'actions' => array(
+                    array(
+                        'id'    => 'dismiss',
+                        'label' => __( 'Dismiss', 'notifima' ),
+                        'type'  => 'dismiss',
+                    ),
+                ),
+            )
+        );
     }
 
     /**

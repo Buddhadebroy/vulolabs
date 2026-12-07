@@ -7,6 +7,7 @@
 
 namespace VuloPilot\Sdk;
 
+use VuloLabs\Engagement\Engagement;
 use VuloPilot\Dashboard\ActivityLogRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -15,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * Collects every registered extension and calls its register().
  *
  * @class       ExtensionManager class
- * @version     1.0.0
+ * @version     2.0.0
  * @author      VuloLabs
  */
 class ExtensionManager {
@@ -37,7 +38,6 @@ class ExtensionManager {
 	/** ExtensionManager constructor. */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_extensions' ), 15 );
-		add_action( 'admin_notices', array( $this, 'render_incompatible_notice' ) );
 	}
 
 	/**
@@ -98,31 +98,6 @@ class ExtensionManager {
 	}
 
 	/**
-	 * @return void
-	 */
-	public function render_incompatible_notice(): void {
-		if ( empty( $this->incompatible ) || ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		foreach ( $this->incompatible as $extension ) {
-			printf(
-				'<div class="notice notice-warning"><p>%s</p></div>',
-				esc_html(
-					sprintf(
-						/* translators: 1: extension name, 2: extension version, 3: minimum required VuloPilot version, 4: installed VuloPilot version. */
-						__( 'VuloPilot: "%1$s" (v%2$s) requires VuloPilot %3$s or newer - you have %4$s. This extension was not loaded.', 'vulopilot' ),
-						$extension['name'],
-						$extension['version'],
-						$extension['required'],
-						VuloPilot()->version
-					)
-				)
-			);
-		}
-	}
-
-	/**
 	 * @param ExtensionInterface $extension The extension that failed the version check.
 	 * @return void
 	 */
@@ -145,6 +120,48 @@ class ExtensionManager {
 			'system',
 			'extension',
 			$extension->get_id()
+		);
+
+		$this->request_incompatible_notice( $extension );
+	}
+
+	/**
+	 * Requests an Engagement Framework admin notice for one incompatible extension.
+	 *
+	 * @param ExtensionInterface $extension The extension that failed the version check.
+	 * @return void
+	 */
+	private function request_incompatible_notice( ExtensionInterface $extension ): void {
+		if ( ! class_exists( Engagement::class ) ) {
+			return;
+		}
+
+		Engagement::instance()->notices->request(
+			array(
+				'kind'    => 'notice',
+				'id'      => 'vulopilot_incompatible_extension_' . $extension->get_id() . '_' . $extension->get_version(),
+				'type'    => 'operational',
+				'source'  => 'vulopilot',
+				'content' => array(
+					/* translators: %s: extension name. */
+					'title'       => sprintf( __( '"%s" was not loaded', 'vulopilot' ), $extension->get_name() ),
+					'description' => sprintf(
+						/* translators: 1: extension name, 2: extension version, 3: minimum required VuloPilot version, 4: installed VuloPilot version. */
+						__( '"%1$s" (v%2$s) requires VuloPilot %3$s or newer - you have %4$s.', 'vulopilot' ),
+						$extension->get_name(),
+						$extension->get_version(),
+						$extension->get_minimum_vulopilot_version(),
+						VuloPilot()->version
+					),
+				),
+				'actions' => array(
+					array(
+						'id'    => 'dismiss',
+						'label' => __( 'Dismiss', 'vulopilot' ),
+						'type'  => 'dismiss',
+					),
+				),
+			)
 		);
 	}
 
