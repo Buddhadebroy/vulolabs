@@ -839,8 +839,8 @@ class StoreUtil {
 		$tabs_html = ob_get_clean();
 
 		$info = array(
-			'storeName'          => $store_obj->get( 'name' ),
-			'storeDescription'   => $store_obj->get( 'description' ),
+			'storeName'          => $store_obj->get_translated_string( 'name', $store_obj->get( 'name' ) ),
+			'storeDescription'   => $store_obj->get_translated_string( 'description', $store_obj->get( 'description' ) ),
 			'storeSlug'          => $store_slug,
 			'storeId'            => $store_obj->get_id(),
 			'storeEmail'         => $all_store_meta['store_email']['primary'] ?? '',
@@ -854,9 +854,15 @@ class StoreUtil {
 			'storeLogo'          => $all_store_meta['image'] ?? '',
 			'storeBanner'        => $all_store_meta['banner'] ?? '',
 			'storePolicy'        => $all_store_meta['store_policy'] ?? '',
-			'shippingPolicy'     => $all_store_meta['shipping_policy'] ?? '',
-			'refundPolicy'       => $all_store_meta['refund_policy'] ?? '',
-			'cancellationPolicy' => $all_store_meta['cancellation_policy'] ?? '',
+			'shippingPolicy'     => $store_obj->get_translated_string(
+				'shipping_policy',
+				$all_store_meta['shipping_policy'] ?? ''
+			),
+			'refundPolicy'       => $store_obj->get_translated_string( 'refund_policy', $all_store_meta['refund_policy'] ?? '' ),
+			'cancellationPolicy' => $store_obj->get_translated_string(
+				'cancellation_policy',
+				$all_store_meta['cancellation_policy'] ?? ''
+			),
 			'storeAddress'       => $all_store_meta['address'] ?? '',
 			'storeTabs'          => $tabs_html,
             'whatsapp'           => $store_whatsapp,
