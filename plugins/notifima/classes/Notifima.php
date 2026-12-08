@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use Notifima\Discovery\Communications as DiscoveryCommunications;
 use Notifima\RestAPI\Rest;
+use VuloLabs\Engagement\Engagement;
 
 /**
  * Notifima Main class
@@ -251,26 +252,44 @@ class Notifima {
     }
 
     /**
-     * Html for database migration notice.
+     * Requests the database migration / version mismatch notice through the shared Engagement Framework.
      *
      * @return void
      */
     public static function database_migration_notice() {
+        if ( ! class_exists( Engagement::class ) ) {
+            return;
+        }
+
         // check if plugin vertion in databse is not same to current notifima version.
         $plugin_version = get_option( 'notifima_version', '' );
 
         if ( Install::is_migration_running() ) {
-            ?>
-            <div id="message" class="notice notice-warning">
-                <p><?php esc_html_e( 'Notifima is currently updating the database in the background. Please be patient while the process completes.', 'notifima' ); ?></p>
-            </div>
-            <?php
+            Engagement::instance()->notices->request(
+                array(
+                    'kind'    => 'notice',
+                    'id'      => 'notifima_database_migration_running',
+                    'type'    => 'operational',
+                    'source'  => 'notifima',
+                    'content' => array(
+                        'title'       => __( 'Notifima is updating the database', 'notifima' ),
+                        'description' => __( 'Notifima is currently updating the database in the background. Please be patient while the process completes.', 'notifima' ),
+                    ),
+                )
+            );
         } elseif ( NOTIFIMA_PLUGIN_VERSION !== $plugin_version ) {
-            ?>
-            <div id="message" class="error">
-                <p><?php esc_html_e( 'The Notifima is experiencing configuration issues. To ensure proper functioning, kindly deactivate and then activate the plugin.', 'notifima' ); ?></p>
-            </div>
-            <?php
+            Engagement::instance()->notices->request(
+                array(
+                    'kind'    => 'notice',
+                    'id'      => 'notifima_version_mismatch',
+                    'type'    => 'system',
+                    'source'  => 'notifima',
+                    'content' => array(
+                        'title'       => __( 'Notifima is experiencing configuration issues', 'notifima' ),
+                        'description' => __( 'To ensure proper functioning, kindly deactivate and then activate the plugin.', 'notifima' ),
+                    ),
+                )
+            );
         }
     }
 

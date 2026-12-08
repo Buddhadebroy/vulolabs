@@ -19,3 +19,11 @@ define( 'VULOMAIL_API_VERSION', '1.1' );
 if ( ! defined( 'VULOMAIL_GOOGLE_CONNECT_URL' ) ) {
 	define( 'VULOMAIL_GOOGLE_CONNECT_URL', '' );
 }
+
+if ( ! defined( 'VULOMAIL_VULOCLOUD_URL' ) ) {
+	define( 'VULOMAIL_VULOCLOUD_URL', 'https://store.vulolabs.com' );
+}
+
+if ( ! defined( 'VULOMAIL_VULOCLOUD_ORGANIZATION_ID' ) ) {
+	define( 'VULOMAIL_VULOCLOUD_ORGANIZATION_ID', 'b3235308-51a9-48db-ba2b-be76b93663c8' );
+}

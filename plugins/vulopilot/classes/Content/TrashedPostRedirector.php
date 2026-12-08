@@ -7,15 +7,16 @@
 
 namespace VuloPilot\Content;
 
+use VuloLabs\Engagement\Engagement;
 use VuloPilot\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Shows a one-time admin notice when a post/page is trashed, pointing to the Redirects tab to add one manually rather than guessing a target.
+ * Queues a one-time admin notice, via the shared Engagement Framework, when a post/page is trashed, pointing to the Redirects tab to add one manually rather than guessing a target.
  *
  * @class       TrashedPostRedirector class
- * @version     2.0.0
+ * @version     3.0.0
  * @author      VuloLabs
  */
 class TrashedPostRedirector {
@@ -30,9 +31,7 @@ class TrashedPostRedirector {
 	/** TrashedPostRedirector constructor. */
 	public function __construct() {
 		add_action( 'wp_trash_post', array( $this, 'maybe_queue_notice' ) );
-		add_action( 'admin_notices', array( $this, 'render_notices' ) );
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_dismiss_script' ) );
-		add_action( 'wp_ajax_vulopilot_dismiss_trash_notice', array( $this, 'ajax_dismiss_notice' ) );
+		add_action( 'init', array( $this, 'request_notices' ) );
 	}
 
 	/**
@@ -68,12 +67,12 @@ class TrashedPostRedirector {
 	}
 
 	/**
-	 * Renders one dismissible notice per pending entry, linking to the Redirects tab.
+	 * Requests one Engagement Framework notice per pending entry, linking to the Redirects tab. Prunes entries the framework already recorded as dismissed.
 	 *
 	 * @return void
 	 */
-	public function render_notices(): void {
-		if ( ! current_user_can( 'edit_posts' ) ) {
+	public function request_notices(): void {
+		if ( ! is_admin() || ! current_user_can( 'edit_posts' ) || ! class_exists( Engagement::class ) ) {
 			return;
 		}
 
@@ -83,68 +82,50 @@ class TrashedPostRedirector {
 			return;
 		}
 
+		$engagement    = Engagement::instance();
 		$redirects_url = admin_url( 'admin.php?page=vulopilot#&tab=seo-visibility&subtab=redirects' );
+		$pruned        = false;
 
 		foreach ( $notices as $post_id => $notice ) {
-			printf(
-				'<div class="notice notice-warning is-dismissible vulopilot-trash-redirect-notice" data-post-id="%1$d"><p>%2$s</p></div>',
-				(int) $post_id,
-				wp_kses_post(
-					sprintf(
-						/* translators: 1: deleted page/post title, 2: its old URL path, 3: Redirects tab URL. */
-						__( '<strong>%1$s</strong> has been deleted. VuloPilot doesn\'t redirect it automatically - if %2$s is still linked to elsewhere or indexed by search engines, you can <a href="%3$s">add a redirect for it</a>.', 'vulopilot' ),
-						esc_html( (string) $notice['title'] ),
-						'<code>' . esc_html( (string) $notice['source_path'] ) . '</code>',
-						esc_url( $redirects_url )
-					)
+			$notice_id = 'vulopilot_trash_redirect_' . $post_id;
+
+			if ( 'dismissed' === ( $engagement->storage->get_notice_state( $notice_id )['status'] ?? '' ) ) {
+				unset( $notices[ $post_id ] );
+				$pruned = true;
+				continue;
+			}
+
+			$engagement->notices->request(
+				array(
+					'kind'    => 'notice',
+					'id'      => $notice_id,
+					'type'    => 'operational',
+					'source'  => 'vulopilot',
+					'content' => array(
+						/* translators: %s: deleted page/post title. */
+						'title'       => sprintf( __( '"%s" has been deleted', 'vulopilot' ), $notice['title'] ),
+						/* translators: %s: the deleted post's old URL path. */
+						'description' => sprintf( __( "VuloPilot doesn't redirect it automatically - if %s is still linked to elsewhere or indexed by search engines, you can add a redirect for it.", 'vulopilot' ), $notice['source_path'] ),
+					),
+					'actions' => array(
+						array(
+							'id'    => 'add_redirect',
+							'label' => __( 'Add a redirect', 'vulopilot' ),
+							'type'  => 'url',
+							'url'   => $redirects_url,
+						),
+						array(
+							'id'    => 'dismiss',
+							'label' => __( 'Dismiss', 'vulopilot' ),
+							'type'  => 'dismiss',
+						),
+					),
 				)
 			);
 		}
-	}
 
-	/**
-	 * Reports the dismiss click back to storage.
-	 *
-	 * @return void
-	 */
-	public function enqueue_dismiss_script(): void {
-		$notices = get_option( self::NOTICES_OPTION, array() );
-
-		if ( empty( $notices ) ) {
-			return;
-		}
-
-		wp_add_inline_script(
-			'common',
-			'jQuery(document).on("click", ".vulopilot-trash-redirect-notice .notice-dismiss", function () {' .
-			'var postId = jQuery(this).closest(".vulopilot-trash-redirect-notice").data("post-id");' .
-			'jQuery.post(ajaxurl, { action: "vulopilot_dismiss_trash_notice", post_id: postId, nonce: "' . esc_js( wp_create_nonce( 'vulopilot_dismiss_trash_notice' ) ) . '" });' .
-			'});'
-		);
-	}
-
-	/**
-	 * AJAX handler - removes one post's entry from the pending-notices option for good.
-	 *
-	 * @return void
-	 */
-	public function ajax_dismiss_notice(): void {
-		check_ajax_referer( 'vulopilot_dismiss_trash_notice', 'nonce' );
-
-		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_send_json_error( null, 403 );
-		}
-
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above via check_ajax_referer().
-		$post_id = absint( filter_input( INPUT_POST, 'post_id', FILTER_SANITIZE_NUMBER_INT ) );
-
-		$notices = get_option( self::NOTICES_OPTION, array() );
-
-		if ( is_array( $notices ) && isset( $notices[ $post_id ] ) ) {
-			unset( $notices[ $post_id ] );
+		if ( $pruned ) {
 			update_option( self::NOTICES_OPTION, $notices, false );
 		}
-
-		wp_send_json_success();
 	}
 }

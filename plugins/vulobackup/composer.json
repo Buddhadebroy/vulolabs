@@ -11,6 +11,15 @@
         }
     ],
     "minimum-stability": "dev",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../packages/php/engagement",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
     "autoload": {
         "psr-4": {
             "VuloBackup\\": "classes/"
@@ -25,10 +34,11 @@
         ]
     },
     "require": {
-        "php": ">=7.4",
+        "php": ">=8.0",
         "phpseclib/phpseclib": "^3.0",
         "ext-zip": "*",
-        "paragonie/constant_time_encoding": "^2.6"
+        "paragonie/constant_time_encoding": "^2.6",
+        "vulolabs/engagement": "*"
     },
     "config": {
         "platform": {
