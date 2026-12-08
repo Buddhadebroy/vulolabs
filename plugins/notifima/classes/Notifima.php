@@ -185,6 +185,14 @@ class Notifima {
         $this->container['current_user_id'] = get_current_user_id();
         $this->container['util']            = new Utill();
         $this->container['setting']         = new Setting();
+
+        // "Advanced" log level: on top of the usual messages/errors, also logs every notification
+        // send attempt (recipient, product, result). Off by default, toggled in Settings > Logs.
+        $this->logger->set_advanced_resolver(
+            function () {
+                return in_array( 'notifima_adv_log', (array) $this->setting->get_setting( 'notifima_adv_log', array() ), true );
+            }
+        );
         $this->container['frontend']        = new FrontEnd();
         $this->container['shortcode']       = new Shortcode();
         $this->container['subscriber']      = new Subscriber();

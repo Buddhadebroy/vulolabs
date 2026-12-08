@@ -515,6 +515,7 @@ class Install {
         );
 
         update_option( Utill::NOTIFIMA_SETTINGS['notifications'], $notifications_settings );
+        update_option( Utill::NOTIFIMA_SETTINGS['logs'], array( 'notifima_adv_log' => array() ) );
 
         $registration_form = array(
 			array(

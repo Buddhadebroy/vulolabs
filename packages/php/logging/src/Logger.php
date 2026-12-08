@@ -51,6 +51,24 @@ class Logger {
 	private $enabled_option;
 
 	/**
+	 * Checkbox-array option gating the "Advanced" verbosity level. Stored as an array containing
+	 * the option name itself when on, empty array when off - the same convention zyra's own
+	 * toggle checkbox field uses. Empty string means the plugin has no advanced level at all.
+	 *
+	 * @var string
+	 */
+	private $advanced_option;
+
+	/**
+	 * Resolves is_advanced() for a plugin whose settings aren't a flat WP option - e.g. one field
+	 * nested inside a per-tab settings array, read through the plugin's own settings helper.
+	 * Takes priority over $advanced_option when set.
+	 *
+	 * @var callable|null
+	 */
+	private $advanced_resolver;
+
+	/**
 	 * Uploads subfolder name.
 	 *
 	 * @var string
@@ -70,24 +88,53 @@ class Logger {
 	 *
 	 * @param string $slug           Plugin slug - used for the option prefix (and the uploads subfolder, unless $dir_name is given).
 	 * @param int    $max_bytes      Size cap in bytes before the oldest half of the log is dropped.
-	 * @param string $enabled_option Option name gating whether log() actually writes. Empty string means always on.
-	 * @param string $dir_name       Uploads subfolder name. Defaults to `{slug}-logs`; pass an existing plugin's own folder name to keep its current log file in place.
+	 * @param string $enabled_option  Option name gating whether log() actually writes. Empty string means always on.
+	 * @param string $dir_name        Uploads subfolder name. Defaults to `{slug}-logs`; pass an existing plugin's own folder name to keep its current log file in place.
+	 * @param string $advanced_option Checkbox-array option name gating is_advanced()/log_advanced(). Empty string (the default) means the plugin has no Advanced level.
 	 */
-	public function __construct( string $slug, int $max_bytes = 524288, string $enabled_option = '', string $dir_name = '' ) {
-		$this->slug           = $slug;
-		$this->max_bytes      = $max_bytes;
-		$this->file_option    = $slug . '_log_file';
-		$this->enabled_option = $enabled_option;
-		$this->dir_name       = '' !== $dir_name ? $dir_name : $slug . '-logs';
+	public function __construct( string $slug, int $max_bytes = 524288, string $enabled_option = '', string $dir_name = '', string $advanced_option = '' ) {
+		$this->slug            = $slug;
+		$this->max_bytes       = $max_bytes;
+		$this->file_option     = $slug . '_log_file';
+		$this->enabled_option  = $enabled_option;
+		$this->dir_name        = '' !== $dir_name ? $dir_name : $slug . '-logs';
+		$this->advanced_option   = $advanced_option;
+		$this->advanced_resolver = null;
 	}
 
 	/**
-	 * Whether logging is switched on.
+	 * Registers how to resolve whether the "Advanced" verbosity level is switched on, for a plugin
+	 * whose "Advanced" toggle lives nested inside its own per-tab settings array rather than as a
+	 * flat WP option - e.g.
+	 * `fn() => in_array( 'notifima_adv_log', Notifima()->setting->get_setting( 'notifima_adv_log', array() ), true )`.
 	 *
+	 * @param callable $resolver Returns a bool.
+	 * @return void
+	 */
+	public function set_advanced_resolver( callable $resolver ) {
+		$this->advanced_resolver = $resolver;
+	}
+
+	/**
+	 * Logs a verbose, "Advanced"-only entry - e.g. the full request/response of a call to an
+	 * external API a plugin integrates with, not just its usual messages and errors. A no-op when
+	 * the Advanced level is off, so call sites can log unconditionally without their own gating.
+	 *
+	 * @param mixed  $message     Log message, Exception, or WP_Error.
+	 * @param array  $log_context Additional log context.
+	 * @param string $log_type    Log level/type. Defaults to 'ADVANCED'.
 	 * @return bool
 	 */
-	public function is_enabled(): bool {
-		return '' === $this->enabled_option || ! empty( get_option( $this->enabled_option ) );
+	public function log_advanced( $message = '', array $log_context = array(), string $log_type = 'ADVANCED' ): bool {
+		$is_advanced = null !== $this->advanced_resolver
+			? (bool) call_user_func( $this->advanced_resolver )
+			: '' !== $this->advanced_option && in_array( $this->advanced_option, (array) get_option( $this->advanced_option, array() ), true );
+
+		if ( ! $is_advanced ) {
+			return false;
+		}
+
+		return $this->log( $message, $log_type, $log_context );
 	}
 
 	/**
@@ -95,7 +142,7 @@ class Logger {
 	 *
 	 * @return string Empty string when the uploads folder cannot be used.
 	 */
-	public function dir(): string {
+	private function dir(): string {
 		$uploads = wp_upload_dir( null, false );
 
 		if ( ! empty( $uploads['error'] ) ) {
@@ -156,7 +203,7 @@ class Logger {
 	public function log( $message = '', string $log_type = 'INFO', array $log_context = array() ): bool {
 		global $wpdb;
 
-		if ( ! $this->is_enabled() ) {
+		if ( '' !== $this->enabled_option && empty( get_option( $this->enabled_option ) ) ) {
 			return false;
 		}
 
@@ -563,7 +610,7 @@ class Logger {
 	 * @param string $content New contents.
 	 * @return bool
 	 */
-	public function write_atomic( string $path, string $content ): bool {
+	private function write_atomic( string $path, string $content ): bool {
 		$tmp = $path . '.tmp';
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- atomic local write via rename(), not a remote URL.

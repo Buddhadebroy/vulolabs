@@ -108,6 +108,7 @@ class FrontendScripts {
 				'recaptcha_ready'   => \VuloForm\Security\Recaptcha::is_configured(),
 				// zyra's shared components read these two keys on every VuloLabs admin screen.
 				'khali_dabba'       => false,
+				'tab_name'          => __( 'VuloForm', 'vuloform' ),
 				'active_modules'    => VuloForm()->modules->get_active_modules(),
 			)
 		);

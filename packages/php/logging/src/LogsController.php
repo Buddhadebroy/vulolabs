@@ -13,10 +13,6 @@ defined( 'ABSPATH' ) || exit;
  * Generic `logs` REST endpoints (view, clear, download) for a plugin's own Logger, matching the
  * zyra `LogViewerInput` component's expected request/response shape. One instance per consuming
  * plugin, registered under that plugin's own REST namespace.
- *
- * A Pro plugin sharing its free counterpart's REST namespace must pass a distinct `$rest_base`
- * (e.g. `pro-logs`) to avoid colliding with the free plugin's own `logs` route on that namespace -
- * zyra's `LogViewerInput` only needs a different `apiLink` to target it, no namespace change.
  */
 class LogsController extends \WP_REST_Controller {
 
@@ -35,13 +31,6 @@ class LogsController extends \WP_REST_Controller {
 	private $logger;
 
 	/**
-	 * Capability required to view/clear/download the log.
-	 *
-	 * @var string
-	 */
-	private $capability;
-
-	/**
 	 * Whether `get_items()` returns `Logger::entries()`'s structured rows (type/timestamp/message/raw)
 	 * instead of `Logger::tail()`'s flat lines.
 	 *
@@ -54,18 +43,14 @@ class LogsController extends \WP_REST_Controller {
 	 *
 	 * @param Logger $logger         The plugin's own Logger instance.
 	 * @param string $rest_namespace The plugin's REST namespace to register routes under.
-	 * @param string $capability     Capability required to view/clear/download the log.
-	 * @param string $rest_base      Route base, default `logs`. Override when sharing a namespace with another Logger (e.g. a Pro plugin on its free counterpart's namespace).
 	 * @param bool   $structured     Return `entries()`'s structured rows instead of `tail()`'s flat lines.
 	 *                               Only set this once the consuming plugin's zyra `LogViewerInput` has
 	 *                               been updated to read that shape - the published @multivendorx/zyra
 	 *                               still expects flat lines and will throw on a structured row.
 	 */
-	public function __construct( Logger $logger, string $rest_namespace, string $capability = 'manage_options', string $rest_base = 'logs', bool $structured = false ) {
+	public function __construct( Logger $logger, string $rest_namespace, bool $structured = false ) {
 		$this->logger     = $logger;
 		$this->namespace  = $rest_namespace;
-		$this->capability = $capability;
-		$this->rest_base  = $rest_base;
 		$this->structured = $structured;
 	}
 
@@ -111,7 +96,7 @@ class LogsController extends \WP_REST_Controller {
 	 * @return bool
 	 */
 	public function permissions_check() {
-		return current_user_can( $this->capability ); // phpcs:ignore WordPress.WP.Capabilities.Unknown
+		return current_user_can( 'manage_options' );
 	}
 
 	/**

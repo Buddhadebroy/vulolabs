@@ -23,6 +23,7 @@ class Utill {
         'subscription-form-designer' => 'notifima_subscription_form_designer_settings',
         'customer-messages'          => 'notifima_customer_messages_settings',
         'notifications'              => 'notifima_notifications_settings',
+        'logs'                       => 'notifima_logs_settings',
     );
 
     public const NOTIFIMA_PRODUCT_META = array(
