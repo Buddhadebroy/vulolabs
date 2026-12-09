@@ -24,6 +24,7 @@ export default {
             key: 'catalogx_log',
             type: 'log',
             classes: 'log-section full-width',
+            pluginLabel: __('CatalogX', 'catalogx'),
             apiLink: 'logs',
             fileName: 'error.txt',
         },

@@ -85,8 +85,6 @@ final class MooWoodle {
         $this->services['install'] = new Installer();
         add_rewrite_endpoint( 'my-courses', EP_ROOT | EP_PAGES );
         flush_rewrite_rules();
-
-        $this->services['log_cleanup']->schedule();
     }
 
     /**

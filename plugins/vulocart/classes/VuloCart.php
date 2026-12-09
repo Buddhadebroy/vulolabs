@@ -77,7 +77,6 @@ final class VuloCart {
     public function activate() {
         add_option( Utill::OTHER_SETTINGS['run_installer'], true );
         flush_rewrite_rules();
-        $this->container['log_cleanup']->schedule();
     }
 
     /**

@@ -171,7 +171,6 @@ class FrontendScripts {
 					wp_timezone()->getOffset( new \DateTime( 'now', new \DateTimeZone( 'UTC' ) ) ) / 60
 				),
 				'khali_dabba'               => VuloPilot()->util->is_khali_dabba(),
-				'tab_name'                  => __( 'VuloPilot', 'vulopilot' ),
 				'active_modules'            => (array) apply_filters( 'vulopilot_localized_active_modules', VuloPilot()->modules->get_active_modules() ),
 				'vulocloud_connected'       => $vulocloud_status['connected'],
 				'vulocloud_account_email'   => $vulocloud_status['email'],

@@ -20,6 +20,7 @@ export default {
 			key: 'vuloform_log_viewer',
 			type: 'log',
 			classes: 'log-section full-width row',
+			pluginLabel: __('VuloForm', 'vuloform'),
 			apiLink: 'logs',
 			fileName: 'error.txt',
 		},

@@ -140,7 +140,6 @@ class Notifima {
         delete_option( 'stock_manager_installed' );
         $this->set_default_value();
         $this->container['install'] = new Install();
-        $this->log_cleanup->schedule();
     }
 
     /**

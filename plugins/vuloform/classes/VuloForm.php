@@ -61,7 +61,6 @@ final class VuloForm {
 	 */
 	public function activate() {
 		add_option( Utill::OTHER_SETTINGS['run_installer'], true );
-		$this->container['log_cleanup']->schedule();
 	}
 
 	/**

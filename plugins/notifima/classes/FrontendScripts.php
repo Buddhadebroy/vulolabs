@@ -289,7 +289,6 @@ class FrontendScripts {
                         'admin_url'     => admin_url(),
 						'khali_dabba'   => Utill::is_khali_dabba(),
 						'pro_url'       => esc_url( NOTIFIMA_PRO_SHOP_URL ),
-						'tab_name'      => __( 'Notifima', 'notifima' ),
 						'free_version'  => Notifima()->version,
 						// The dashboard greets the admin by name ("Good morning, Ana"); empty when no one is logged in.
 						'user_first_name' => $first_name,

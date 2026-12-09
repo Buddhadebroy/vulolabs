@@ -181,8 +181,6 @@ final class CatalogX {
         $this->services['quotecart']       = new Core\QuoteCart();
         $this->services['communications']  = new Communications();
         $this->services['engagement']      = new EngagementProvider();
-        // Keep the daily-logs retention sweep scheduled even for a site that was already active
-        // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
         $this->services['log_cleanup']->schedule();
 
         // Load all active modules.
@@ -223,8 +221,6 @@ final class CatalogX {
             add_option( Utill::CATALOGX_OTHER_SETTINGS['installed'], true );
             add_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'], true );
         }
-
-        $this->services['log_cleanup']->schedule();
     }
 
     /**

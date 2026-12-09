@@ -15,6 +15,7 @@ export default {
 			key: 'multivendorx_log',
 			type: 'log',
 			classes: 'log-section full-width',
+			pluginLabel: __('MultiVendorX', 'multivendorx'),
 			apiLink: 'logs',
 			fileName: 'error.txt',
 		},

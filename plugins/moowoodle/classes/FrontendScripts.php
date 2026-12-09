@@ -319,7 +319,6 @@ class FrontendScripts {
 						'khali_dabba'     => Util::is_khali_dabba(),
 						'shop_url'        => MOOWOODLE_PRO_SHOP_URL,
 						'account_menu'    => self::get_account_menu(),
-						'tab_name'        => __( 'MooWoodle', 'moowoodle' ),
 						'wc_email_url'    => admin_url( '/admin.php?page=wc-settings&tab=email&section=enrollmentemail' ),
 						'moodle_site_url' => MooWoodle()->setting->get_setting( 'moodle_url' ),
 						'wp_user_roles'   => wp_roles()->get_names(),

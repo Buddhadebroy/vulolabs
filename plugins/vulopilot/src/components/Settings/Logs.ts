@@ -18,6 +18,7 @@ export default {
 			key: 'vulopilot_log_viewer',
 			type: 'log',
 			classes: 'log-section full-width row',
+			pluginLabel: __('VuloPilot', 'vulopilot'),
 			apiLink: 'logs',
 			fileName: 'error.txt',
 		},

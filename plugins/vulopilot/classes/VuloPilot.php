@@ -84,8 +84,6 @@ final class VuloPilot {
 		if ( null === filter_input( INPUT_GET, 'activate-multi' ) ) {
 			add_option( 'vulopilot_activation_redirect', true );
 		}
-
-		$this->container['log_cleanup']->schedule();
 	}
 
 	/**

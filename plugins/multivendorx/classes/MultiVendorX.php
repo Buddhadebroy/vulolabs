@@ -102,8 +102,6 @@ final class MultiVendorX {
             add_option( Utill::MULTIVENDORX_OTHER_SETTINGS['plugin_activated'], true );
         }
         flush_rewrite_rules();
-
-        $this->container['log_cleanup']->schedule();
     }
 
     /**
