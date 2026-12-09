@@ -245,8 +245,22 @@ function routerAliases(rootDir) {
 }
 
 module.exports = function createWebpackConfig(
-	rootDir
+	rootDir,
+	options = {}
 ) {
+	const {
+		vendorPatterns = [],
+
+		// zyra ships as one bundle, so importing any component pulls in
+		// everything it requires. `@react-pdf/renderer` (~2.4 MiB) is only
+		// needed by zyra's `PickerInput`. Default true (real dependency,
+		// for a plugin that might use PickerInput); pass `false` to alias
+		// it to an empty module and save the ~2.4 MiB for a plugin that
+		// doesn't (confirmed by grepping for PickerInput/templateSelector/
+		// showPdfButton/`type: 'picker'` in src/ and modules/ first).
+		reactPdfRenderer = true,
+	} = options;
+
 	const dynamicEntries =
 		generateBlockEntries(rootDir);
 
@@ -335,7 +349,7 @@ module.exports = function createWebpackConfig(
 					// Strip unused remote-host loaders (maps, reCAPTCHA,
 					// TinyMCE Cloud) shipped inside zyra - see the loader.
 					test: /\.m?js$/,
-					include: /[\\/]node_modules[\\/]@multivendorx[\\/]zyra[\\/]/,
+					include: /[\\/]node_modules[\\/](?:@multivendorx[\\/]zyra|@tinymce[\\/]tinymce-react)[\\/]/,
 					enforce: 'pre',
 					use: path.resolve(
 						__dirname,
@@ -492,6 +506,7 @@ module.exports = function createWebpackConfig(
 					},
 
 					...dynamicPatterns,
+					...vendorPatterns,
 				],
 			}),
 		],
@@ -508,6 +523,10 @@ module.exports = function createWebpackConfig(
 
 			alias: {
 				...routerAliases(rootDir),
+
+				...( reactPdfRenderer
+					? {}
+					: { '@react-pdf/renderer$': false } ),
 				'@': path.resolve(
 					rootDir,
 					'./src'

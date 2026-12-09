@@ -29,8 +29,8 @@ const path = require( 'path' );
  * @param {string[]} [options.ignore]  Extra glob patterns to exclude, on top of the
  *                                     package metadata files already excluded by default.
  *                                     Ignored when `options.file` is set.
- * @return {Object} A copy-webpack-plugin pattern, ready to push into a plugin's own
- *                   `config.plugins` CopyWebpackPlugin instance.
+ * @return {Object} A copy-webpack-plugin pattern, for createWebpackConfig's
+ *                   `vendorPatterns` option.
  */
 function vendorPackagePattern( rootDir, packageName, options = {} ) {
 	if ( options.file ) {
