@@ -4,7 +4,6 @@ import { getModuleData } from '../../services/templateService';
 import { isModuleCatalogEntry } from '../Modules';
 import type { ModuleCatalogItem } from '../Modules';
 import proPopupContent from '../Popup/Popup';
-import './ModulesPanel.scss';
 
 /**
  * zyra prints a card's category from its id, upper-casing the first letter of each `_`-separated word
