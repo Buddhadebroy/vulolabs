@@ -7,7 +7,7 @@
  * Version: 1.0.3
  * Author URI: https://vulolabs.com/
  * Requires at least: 6.4
- * Requires PHP: 7.4
+ * Requires PHP: 8.0
  * Text Domain: vulomail
  * Domain Path: /languages/
  * License: GPLv2 or later

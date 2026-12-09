@@ -1,9 +1,10 @@
 === VuloMail – SMTP, Email Logs & SMS Notifications ===
 Contributors: vulolabs
 Tags: smtp, email logs, sms, woocommerce, email
-Requires at least: 6.7
-Tested up to: 7.1.5
-Requires PHP: 8.1
+Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vulomailwporg
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 8.0
 Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

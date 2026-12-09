@@ -1,8 +1,9 @@
 === VuloCart - AI-Native Commerce Engine for WordPress ===
 Contributors: vulolabs
 Tags: ecommerce, commerce, headless commerce, rest api, cart
-Requires at least: 6.3
-Tested up to: 7.0.1
+Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vulocartwporg
+Requires at least: 6.4
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.0.0
 License: GPLv2 or later

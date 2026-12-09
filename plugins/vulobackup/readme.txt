@@ -1,9 +1,10 @@
 === VuloBackup – Backup, Restore & Migration ===
 Contributors: vulolabs
 Tags: backup, restore, migration, database backup, s3
+Donate link: https://vulolabs.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=vulobackupwporg
 Requires at least: 6.4
-Tested up to: 7.1
-Requires PHP: 7.4
+Tested up to: 7.2
+Requires PHP: 8.0
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

@@ -6,7 +6,8 @@
  * Author: DualCube
  * Version: 3.5.1
  * Author URI: https://dualcube.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=moowoodle
- * Requires at least: 6.0.0
+ * Requires at least: 6.4
+ * Requires PHP: 8.0
  * WC requires at least: 8.4.0
  * WC tested up to: 11.3.1
  * Requires Plugins: woocommerce

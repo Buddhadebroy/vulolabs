@@ -1,5 +1,5 @@
 {
-    "apiVersion": 2,
+    "apiVersion": 3,
     "name": "notifima/stock-notification-block",
     "title": "Stock Notification Block",
     "category": "woocommerce",
