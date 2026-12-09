@@ -95,7 +95,7 @@ class Rest extends \WP_REST_Controller {
             );
 
             if ( is_wp_error( $error ) ) {
-                MultiVendorX()->util->log( $error );
+                MultiVendorX()->logger->log( $error );
             }
 
             return $error;
@@ -270,7 +270,7 @@ class Rest extends \WP_REST_Controller {
 
             return $response;
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error(
                 'server_error',
@@ -417,7 +417,7 @@ class Rest extends \WP_REST_Controller {
 	// );
 
 	// if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-	// MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+	// MultiVendorX()->logger->log( 'Database operation failed', 'ERROR' );
 	// }
 
 	// return $store_item_id;

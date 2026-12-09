@@ -195,7 +195,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 		return $result;
 	}
@@ -232,7 +232,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $wpdb->insert_id;
@@ -262,7 +262,7 @@ class Util {
 		}
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 	}
 
@@ -286,7 +286,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $result;
@@ -333,7 +333,7 @@ class Util {
 		}
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $averages;
@@ -357,7 +357,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		if ( null === $overall ) {
@@ -391,7 +391,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 		return $result;
 	}
@@ -482,7 +482,7 @@ class Util {
 
         // Log DB error if any.
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         // Now return results AFTER logging.
@@ -540,7 +540,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		if ( false === $updated ) {
@@ -591,7 +591,7 @@ class Util {
 		$wpdb->query( 'COMMIT' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return true;

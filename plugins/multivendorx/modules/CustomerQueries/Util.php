@@ -154,7 +154,7 @@ class Util {
         }
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log(
+            MultiVendorX()->logger->log(
                 'Database operation failed',
                 'ERROR',
                 array( 'Table' => $table )
@@ -235,7 +235,7 @@ class Util {
         );
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log(
+            MultiVendorX()->logger->log(
                 'Database operation failed',
                 'ERROR',
                 array( 'Table' => $table )

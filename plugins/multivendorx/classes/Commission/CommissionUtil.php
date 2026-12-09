@@ -37,7 +37,7 @@ class CommissionUtil {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $commission ?? new \stdClass();
@@ -69,7 +69,7 @@ class CommissionUtil {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $commission ?? new \stdClass();
@@ -146,7 +146,7 @@ class CommissionUtil {
 
         /** Centralized error logging */
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         return $results ?? ( $is_count ? 0 : array() );
@@ -195,7 +195,7 @@ class CommissionUtil {
             );
 
             if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+                MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
             }
 
             return array_map(
@@ -279,7 +279,7 @@ class CommissionUtil {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return array(

@@ -82,7 +82,7 @@ class StoreUtil {
 		}
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 	}
 
@@ -108,7 +108,7 @@ class StoreUtil {
 		$user_ids         = wp_parse_id_list( wp_list_pluck( $users, 'user_id' ) );
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return array(
@@ -132,7 +132,7 @@ class StoreUtil {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $store ? $store : array();
@@ -526,7 +526,7 @@ class StoreUtil {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $primary_owner;
@@ -614,7 +614,7 @@ class StoreUtil {
 		}
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 	}
 
@@ -705,7 +705,7 @@ class StoreUtil {
 
 		/** Centralized error logging (only once) */
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $results ?? ( isset( $args['count'] ) ? 0 : array() );

@@ -142,7 +142,7 @@ class Transaction {
         }
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         do_action( 'multivendorx_after_create_transaction', $transaction_id, $commission );
@@ -181,7 +181,7 @@ class Transaction {
         /* phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching */
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         return $transaction ?? array();
@@ -274,7 +274,7 @@ class Transaction {
         ) ?? array();
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         return $result;
@@ -333,7 +333,7 @@ class Transaction {
         $minimum_wallet_amount = MultiVendorX()->setting->get_setting( 'wallet_threshold_amount', 0 );
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         return array(

@@ -178,7 +178,7 @@ class Modules {
                     $class                   = $module['module_class'];
                     $this->container[ $key ] = new $class();
                 } catch ( \Throwable $e ) {
-                    MultiVendorX()->util->log( $e );
+                    MultiVendorX()->logger->log( $e );
                     continue;
                 }
 

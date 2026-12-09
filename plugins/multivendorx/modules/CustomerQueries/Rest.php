@@ -115,7 +115,7 @@ class Rest extends \WP_REST_Controller {
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
-                MultiVendorX()->util->log( $error );
+                MultiVendorX()->logger->log( $error );
             }
 
             return $error;
@@ -255,7 +255,7 @@ class Rest extends \WP_REST_Controller {
 
             return $response;
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
         }
@@ -312,7 +312,7 @@ class Rest extends \WP_REST_Controller {
             );
 
             if ( is_wp_error( $error ) ) {
-                MultiVendorX()->util->log( $error );
+                MultiVendorX()->logger->log( $error );
             }
 
             return $error;
@@ -414,7 +414,7 @@ class Rest extends \WP_REST_Controller {
                 )
             );
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error(
                 'server_error',

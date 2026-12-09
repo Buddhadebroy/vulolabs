@@ -113,7 +113,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
 
-            MultiVendorX()->util->log( $error );
+            MultiVendorX()->logger->log( $error );
             return $error;
         }
 
@@ -186,7 +186,7 @@ class Rest extends \WP_REST_Controller {
             $response->set_data( $items );
             return $response;
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
         }
@@ -232,7 +232,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
 
-            MultiVendorX()->util->log( $error );
+            MultiVendorX()->logger->log( $error );
 
             return $error;
         }
@@ -305,7 +305,7 @@ class Rest extends \WP_REST_Controller {
                 )
             );
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
         }
@@ -322,7 +322,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
 
-            MultiVendorX()->util->log( $error );
+            MultiVendorX()->logger->log( $error );
 
             return $error;
         }
@@ -381,7 +381,7 @@ class Rest extends \WP_REST_Controller {
                 )
             );
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
         }

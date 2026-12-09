@@ -159,7 +159,7 @@ class CommissionManager {
             }
 
             if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+                MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
             }
 
             return $commission_id;
@@ -786,7 +786,7 @@ class CommissionManager {
             }
 
             if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+                MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
             }
 
             return $commission_id;

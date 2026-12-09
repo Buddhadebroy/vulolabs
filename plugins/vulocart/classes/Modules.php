@@ -223,11 +223,7 @@ class Modules {
                     $class                   = $module['module_class'];
                     $this->container[ $key ] = new $class();
                 } catch ( \Throwable $e ) {
-                    $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-
-                    if ( ! empty( $settings['enable_debug_logging'] ) ) {
-                        VuloCart()->logger->log( sprintf( '%s in %s:%d', $e->getMessage(), $e->getFile(), $e->getLine() ) );
-                    }
+                    VuloCart()->logger->log_advanced( $e );
 
                     continue;
                 }

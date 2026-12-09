@@ -46,7 +46,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar
@@ -123,7 +123,7 @@ class Util {
 		}
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 		return $result;
 	}
@@ -151,7 +151,7 @@ class Util {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		if ( false === $deleted ) {

@@ -129,7 +129,7 @@ class Store {
             ARRAY_A
         );
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( $wpdb->last_error, 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         if ( empty( $row ) ) {
@@ -211,7 +211,7 @@ class Store {
         }
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         return $this->id;
@@ -328,7 +328,7 @@ class Store {
 		}
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		$this->meta_data[ $key ] = maybe_unserialize( $value );
@@ -488,7 +488,7 @@ class Store {
             }
         } catch ( \Exception $e ) {
             if ( MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->util->log( $e->getMessage(), 'ERROR' );
+                MultiVendorX()->logger->log( $e->getMessage(), 'ERROR' );
             }
         }
 
@@ -529,7 +529,7 @@ class Store {
 		}
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		return $exists > 0;
@@ -580,7 +580,7 @@ class Store {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 	}
 
@@ -602,7 +602,7 @@ class Store {
         );
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         return false !== $deleted;
@@ -638,7 +638,7 @@ class Store {
         $wpdb->delete( $store_table, array( 'ID' => $store_id ), array( '%d' ) );
 
         if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
         }
 
         return true;

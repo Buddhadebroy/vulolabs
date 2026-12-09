@@ -91,7 +91,7 @@ class Transactions extends \WP_REST_Controller {
                 __( 'Invalid nonce', 'multivendorx' ),
                 array( 'status' => 403 )
 			);
-			MultiVendorX()->util->log( $error );
+			MultiVendorX()->logger->log( $error );
 			return $error;
 		}
 
@@ -231,7 +231,7 @@ class Transactions extends \WP_REST_Controller {
 
 			return $response;
 		} catch ( \Exception $e ) {
-			MultiVendorX()->util->log( $e );
+			MultiVendorX()->logger->log( $e );
 
 			return new \WP_Error(
                 'server_error',

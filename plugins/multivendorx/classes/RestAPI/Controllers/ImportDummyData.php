@@ -87,7 +87,7 @@ class ImportDummyData extends \WP_REST_Controller {
             $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
 
             if ( is_wp_error( $error ) ) {
-                MultiVendorX()->util->log( $error );
+                MultiVendorX()->logger->log( $error );
             }
 
             return $error;
@@ -164,7 +164,7 @@ class ImportDummyData extends \WP_REST_Controller {
                 $user_id = wp_insert_user( $userdata );
 
                 if ( is_wp_error( $user_id ) ) {
-                    MultiVendorX()->util->log( $user_id );
+                    MultiVendorX()->logger->log( $user_id );
                     continue;
                 }
             }

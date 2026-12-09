@@ -171,6 +171,15 @@ final class CatalogX {
         $this->services['current_user_id'] = get_current_user_id();
         $this->services['current_user']    = wp_get_current_user();
         $this->services['setting']         = new Setting();
+
+        // "Advanced" log level: on top of the usual messages/errors, also logs every catalog sync/import
+        // step in detail. Off by default, toggled in Settings > System.
+        $this->services['logger']->set_advanced_resolver(
+            function () {
+                return in_array( 'catalogx_adv_log', (array) $this->services['setting']->get_setting( 'catalogx_adv_log', array() ), true );
+            }
+        );
+
         $this->services['admin']           = new Admin();
         $this->services['frontend']        = new Frontend();
         $this->services['rest']            = new RestAPI\Rest();

@@ -88,7 +88,7 @@ class PaymentProcessor {
 				);
 
 				if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-					MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+					MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 				}
 
 				$transaction_id = $wpdb->insert_id;
@@ -117,7 +117,7 @@ class PaymentProcessor {
 			);
 
 			if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-				MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+				MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 			}
 
 			MultiVendorX()->notifications->send_notification_helper(
@@ -188,7 +188,7 @@ class PaymentProcessor {
 		);
 
 		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 		}
 
 		if ( $result && 'success' === $status ) {
@@ -235,7 +235,7 @@ class PaymentProcessor {
 			);
 
 			if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-				MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+				MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 			}
 
 			MultiVendorX()->notifications->send_notification_helper(
@@ -303,7 +303,7 @@ class PaymentProcessor {
                     $format
                 );
                 if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                    MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+                    MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
                 }
 			} else {
 				$order->set_status( $old_status );

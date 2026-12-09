@@ -180,7 +180,7 @@ class Admin {
 			);
 
 			if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-				MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+				MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
 			}
 		}
 	}
