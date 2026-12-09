@@ -688,6 +688,7 @@ class TestSubmissions extends TestCase {
 		$this->assertCount( 1, $sent );
 		$this->assertSame( array( 'owner@example.com', 'jane@example.com' ), $sent[0]['to'] );
 		$this->assertStringNotContainsString( "\n", $sent[0]['subject'], 'A subject can never carry an injected header.' );
+		$this->assertStringContainsString( 'New: Jane', $sent[0]['subject'], 'A custom subject fills its own tags, same as the default.' );
 		$this->assertContains( 'Reply-To: jane@example.com', $sent[0]['headers'] );
 		$this->assertContains( 'Content-Type: text/html; charset=UTF-8', $sent[0]['headers'] );
 		// The default {all_fields} body is now a label/value table, not "Label: value" lines.
