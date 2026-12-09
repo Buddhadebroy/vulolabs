@@ -177,6 +177,18 @@ class Utill {
     }
 
     /**
+     * Token proving a guest request's email/product pair came from the
+     * subscribe response for that same pair, not a guessed email.
+     *
+     * @param string $customer_email Subscriber email.
+     * @param int    $product_id    Product (or variation) ID.
+     * @return string
+     */
+    public static function get_unsubscribe_token( $customer_email, $product_id ) {
+        return wp_hash( 'notifima_unsubscribe|' . strtolower( $customer_email ) . '|' . (int) $product_id );
+    }
+
+    /**
      * Get subscriber details based on filter options.
      *
      * @param array $args Filter options.

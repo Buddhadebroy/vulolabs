@@ -85,14 +85,38 @@ class Subscribers extends \WP_REST_Controller {
 
         // Logged-out visitor: only allowed when the store opts in to guest subscriptions.
         if ( 0 === $user_id ) {
-            if ( 'everyone' === Notifima()->setting->get_setting( 'is_guest_subscriptions_enable', '' ) ) {
+            if ( 'everyone' !== Notifima()->setting->get_setting( 'is_guest_subscriptions_enable', '' ) ) {
+                return new \WP_Error(
+                    'notifima_forbidden_subscriber_action',
+                    __( 'You must be logged in to manage stock alert subscriptions.', 'notifima' ),
+                    array( 'status' => 401 )
+                );
+            }
+
+            // `subscribe` just opts an email in - no existing record to protect.
+            if ( 'unsubscribe' !== $request->get_param( 'action' ) ) {
+                return true;
+            }
+
+            // `unsubscribe` mutates an existing record - a guest has no account to
+            // verify ownership with, so require the token the subscribe response
+            // handed back for this exact email/product pair, proving the request
+            // isn't just guessing someone else's email.
+            $customer_email = sanitize_email( (string) $request->get_param( 'customer_email' ) );
+            $product_id     = absint( $request->get_param( 'product_id' ) );
+            $variation_id   = absint( $request->get_param( 'variation_id' ) );
+            $token          = sanitize_text_field( (string) $request->get_param( 'unsubscribe_token' ) );
+
+            $expected = Utill::get_unsubscribe_token( $customer_email, $variation_id > 0 ? $variation_id : $product_id );
+
+            if ( ! empty( $customer_email ) && hash_equals( $expected, $token ) ) {
                 return true;
             }
 
             return new \WP_Error(
                 'notifima_forbidden_subscriber_action',
-                __( 'You must be logged in to manage stock alert subscriptions.', 'notifima' ),
-                array( 'status' => 401 )
+                __( 'You are not allowed to modify this subscription.', 'notifima' ),
+                array( 'status' => 403 )
             );
         }
 
@@ -272,6 +296,7 @@ class Subscribers extends \WP_REST_Controller {
                     'unsubscribe_button' => array(
                         'text' => $settings_array['unsubscribe_button_text'],
                     ),
+                    'unsubscribe_token'  => Utill::get_unsubscribe_token( $customer_email, $product_id ),
                 )
             );
         }
