@@ -72,7 +72,16 @@ class Integration extends VuloFormIntegration {
         $response = rest_do_request( $request );
 
         if ( $response->is_error() ) {
-            Utill::log( $response->as_error() );
+            CatalogX()->logger->log( $response->as_error() );
         }
+
+        CatalogX()->logger->log_advanced(
+            'Enquiry submission ' . ( $response->is_error() ? 'failed' : 'created' ),
+            array(
+                'form_id'    => $form['id'],
+                'product_id' => $product_id,
+                'success'    => ! $response->is_error(),
+            )
+        );
     }
 }

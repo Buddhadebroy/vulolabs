@@ -1,0 +1,15 @@
+{
+    "name": "vulolabs/logging",
+    "description": "Shared file-based debug logger and REST log viewer for vulolabs plugins.",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "minimum-stability": "dev",
+    "autoload": {
+        "psr-4": {
+            "VuloLabs\\Logging\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.0"
+    }
+}

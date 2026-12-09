@@ -54,6 +54,9 @@ final class VuloPilot {
 		$this->container['version']        = VULOPILOT_PLUGIN_VERSION;
 		$this->container['rest_namespace'] = 'vulopilot/v1';
 		$this->container['plugin_slug']    = VULOPILOT_PLUGIN_SLUG;
+		$this->container['logger']         = new \VuloLabs\Logging\Logger( 'vulopilot' );
+		$this->container['log_cleanup']    = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+		$this->container['log_cleanup']->schedule();
 
 		register_activation_hook( $file, array( $this, 'activate' ) );
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -90,6 +93,7 @@ final class VuloPilot {
 	 */
 	public function deactivate() {
 		flush_rewrite_rules();
+		$this->container['log_cleanup']->unschedule();
 	}
 
 	/**
@@ -114,6 +118,15 @@ final class VuloPilot {
 	 */
 	public function init_classes() {
 		$this->container['util']            = new Utill();
+
+		// "Advanced" log level: on top of the usual messages/errors, also logs detailed debug output for every
+		// module. Off by default, toggled in Settings > Logs.
+		$this->container['logger']->set_advanced_resolver(
+			function () {
+				return in_array( 'enable_debug_logging', (array) Utill::get_setting( 'enable_debug_logging', array() ), true );
+			}
+		);
+
 		$this->container['admin']           = new Admin();
 		$this->container['frontendScripts'] = new FrontendScripts();
 

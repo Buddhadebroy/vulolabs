@@ -223,7 +223,8 @@ class Modules {
                     $class                   = $module['module_class'];
                     $this->container[ $key ] = new $class();
                 } catch ( \Throwable $e ) {
-                    VuloCart()->util->log( $e );
+                    VuloCart()->logger->log_advanced( $e );
+
                     continue;
                 }
 

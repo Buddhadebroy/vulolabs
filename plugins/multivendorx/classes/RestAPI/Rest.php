@@ -17,8 +17,8 @@ use MultiVendorX\RestAPI\Controllers\Status;
 use MultiVendorX\RestAPI\Controllers\Notifications;
 use MultiVendorX\RestAPI\Controllers\Transactions;
 use MultiVendorX\RestAPI\Controllers\Tour;
-use MultiVendorX\RestAPI\Controllers\Logs;
 use MultiVendorX\RestAPI\Controllers\Tracking;
+use VuloLabs\Logging\LogsController;
 
 use MultiVendorX\Store\Store;
 use MultiVendorX\Commission\CommissionUtil;
@@ -1152,7 +1152,7 @@ class Rest {
             'transaction'       => new Transactions(),
             'notifications'     => new Notifications(),
             'tour'              => new Tour(),
-            'logs'              => new Logs(),
+            'logs'              => new LogsController( MultiVendorX()->logger, MultiVendorX()->rest_namespace ),
             'import_dummy_data' => new ImportDummyData(),
             'Migration'         => new Migrations(),
             'Tracking'          => new Tracking(),

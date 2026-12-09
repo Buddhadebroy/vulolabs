@@ -68,6 +68,8 @@ class Utill {
 		'recaptcha_secret_key' => '',
 		'recaptcha_score'      => 0.5,
 		'keep_data_uninstall' => 'keep_data',
+		// Checkbox-array toggle: `['vuloform_adv_log']` on (Advanced), `[]` off (Basic). See Settings > Logs.
+		'vuloform_adv_log'    => array(),
 	);
 
 	/**

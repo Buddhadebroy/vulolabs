@@ -131,7 +131,7 @@ class Dashboard extends \WP_REST_Controller {
 			 */
 			return rest_ensure_response( apply_filters( 'notifima_dashboard_data', $dashboard_data, $request ) );
 		} catch ( \Exception $exception ) {
-			Utill::log( $exception->getMessage() );
+			Notifima()->logger->log( $exception, 'ERROR' );
 
 			return new \WP_Error(
 				'notifima_dashboard_failed',

@@ -781,7 +781,7 @@ class Installer {
                 wp_delete_post( $enquiry['id'], false );
             }
         } catch ( \Exception $e ) {
-            Utill::log( $e->getMessage() );
+            CatalogX()->logger->log( $e->getMessage() );
         }
     }
 

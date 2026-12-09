@@ -11,6 +11,7 @@ use Notifima\RestAPI\Controllers\Settings;
 use Notifima\RestAPI\Controllers\Subscribers;
 use Notifima\RestAPI\Controllers\Dashboard;
 use Notifima\Utill;
+use VuloLabs\Logging\LogsController;
 
 
 defined( 'ABSPATH' ) || exit;
@@ -46,6 +47,7 @@ class Rest {
             'settings'   => new Settings(),
             'subscriber' => new Subscribers(),
             'dashboard'  => new Dashboard(),
+            'logs'       => new LogsController( Notifima()->logger, Notifima()->rest_namespace ),
         );
     }
     /**

@@ -129,7 +129,7 @@ class Dashboard extends \WP_REST_Controller {
 			 */
 			return rest_ensure_response( apply_filters( 'moowoodle_dashboard_data', $dashboard_data, $request ) );
 		} catch ( \Exception $exception ) {
-			MooWoodle()->util->log( $exception );
+			MooWoodle()->logger->log( $exception );
 
 			return new \WP_Error(
 				'moowoodle_dashboard_failed',

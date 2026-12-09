@@ -153,7 +153,7 @@ class TestConnection extends \WP_REST_Controller {
 			$unregistered_functions = array_diff( $registered_core_functions, $registered_functions );
 
 			if ( $unregistered_functions ) {
-				MooWoodle()->util->log( 'It seems that Moodle external web service functions [' . implode( ', ', $unregistered_functions ) . '] not configured correctly.' );
+				MooWoodle()->logger->log( 'It seems that Moodle external web service functions [' . implode( ', ', $unregistered_functions ) . '] not configured correctly.' );
 			}
 
 			do_action( 'moowoodle_after_missing_functions_check', $unregistered_functions, $response );

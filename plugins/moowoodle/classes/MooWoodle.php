@@ -62,6 +62,15 @@ final class MooWoodle {
         $this->services['moowoodle_logs_dir'] = ( trailingslashit( wp_upload_dir( null, false )['basedir'] ) . 'mw-logs' );
         $this->services['is_dev']             = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->services['plugin_base']        = plugin_basename( $file );
+        $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
+        $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
+
+        // "Advanced" log level: off by default, toggled in Settings > Logs.
+        $this->services['logger']->set_advanced_resolver(
+            function () {
+                return in_array( 'moowoodle_adv_log', (array) MooWoodle()->setting->get_setting( 'moowoodle_adv_log', array() ), true );
+            }
+        );
         // activation and deactivation hook.
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -93,6 +102,8 @@ final class MooWoodle {
     public function deactivate() {
 		// Nothing to write now.
         flush_rewrite_rules();
+
+        $this->services['log_cleanup']->unschedule();
     }
 
     /**
@@ -140,6 +151,9 @@ final class MooWoodle {
 
 		$this->services['util']             = new Util();
         $this->services['setting']          = new Setting();
+        // Keep the daily-logs retention sweep scheduled even for a site that was already active
+        // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
+        $this->services['log_cleanup']->schedule();
 		$this->services['rest']             = new Rest();
         $this->services['abilities']        = new Abilities();
 		$this->services['course']           = new Core\Course();
@@ -153,7 +167,6 @@ final class MooWoodle {
         $this->services['engagement_provider'] = new EngagementProvider();
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
         $this->services['cron']             = new Cron();
-        $this->initialize_moowoodle_log();
     }
 
     /**
@@ -232,22 +245,6 @@ final class MooWoodle {
             load_textdomain( 'moowoodle', WP_LANG_DIR . '/plugins/moowoodle-' . determine_locale() . '.mo' );
         }
 	}
-
-    /**
-     * Get moowoodle log file name.
-     */
-    public function initialize_moowoodle_log() {
-        // The log file name is stored in the options table because it is generated with an arbitrary name.
-        $log_file_name = get_option( Util::MOOWOODLE_OTHER_SETTINGS['log_file'] );
-
-        if ( ! $log_file_name ) {
-            $log_file_name = uniqid( 'error' ) . '.txt';
-            update_option( Util::MOOWOODLE_OTHER_SETTINGS['log_file'], $log_file_name );
-        }
-
-        $this->services['log_file']          = MooWoodle()->moowoodle_logs_dir . '/' . $log_file_name;
-        $this->services['show_advanced_log'] = in_array( 'moowoodle_adv_log', MooWoodle()->setting->get_setting( 'moowoodle_adv_log', array() ), true );
-    }
 
 	/**
      * Magic getter function to get the reference of class.

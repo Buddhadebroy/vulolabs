@@ -61,6 +61,15 @@ final class MultiVendorX {
         $this->container['block_paths']           = array();
         $this->container['is_dev']                = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->container['date_format']           = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+        $this->container['logger']                = new \VuloLabs\Logging\Logger( 'multivendorx' );
+        $this->container['log_cleanup']           = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+
+        // "Advanced" log level: off by default, toggled in Settings > Log.
+        $this->container['logger']->set_advanced_resolver(
+            function () {
+                return in_array( 'multivendorx_adv_log', (array) MultiVendorX()->setting->get_setting( 'multivendorx_adv_log', array() ), true );
+            }
+        );
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -111,6 +120,8 @@ final class MultiVendorX {
         delete_option( Utill::MULTIVENDORX_OTHER_SETTINGS['installed'] );
         delete_option( Utill::MULTIVENDORX_OTHER_SETTINGS['plugin_page_install'] );
         flush_rewrite_rules();
+
+        $this->container['log_cleanup']->unschedule();
     }
 
     /**
@@ -159,6 +170,9 @@ final class MultiVendorX {
         $this->container['actions']         = new Deprecated\DeprecatedActionHooks();
         $this->container['commission']      = new Commission\CommissionManager();
         $this->container['order']           = new Order\OrderManager();
+        // Keep the daily-logs retention sweep scheduled even for a site that was already active
+        // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
+        $this->container['log_cleanup']->schedule();
         $this->container['rest']            = new RestAPI\Rest();
         $this->container['payments']        = new Payments\Payments();
         $this->container['store']           = new Store\Store();
@@ -177,8 +191,6 @@ final class MultiVendorX {
         $this->container['vuloform']        = new Integrations\VuloForm\Integration();
         $this->container['abilities']       = new Abilities();
         $this->container['engagement_provider'] = new EngagementProvider();
-
-        $this->initialize_multivendorx_log();
 
         // Load all active modules.
         $this->container['modules']->load_active_modules();
@@ -255,22 +267,6 @@ final class MultiVendorX {
         }
 
         return $links;
-    }
-
-    /**
-     * Get multivendorx log file name.
-     */
-    public function initialize_multivendorx_log() {
-        // The log file name is stored in the options table because it is generated with an arbitrary name.
-        $log_file_name = get_option( Utill::MULTIVENDORX_OTHER_SETTINGS['log_file'] );
-
-        if ( ! $log_file_name ) {
-            $log_file_name = uniqid( 'error' ) . '.txt';
-            update_option( Utill::MULTIVENDORX_OTHER_SETTINGS['log_file'], $log_file_name );
-        }
-
-        $this->container['log_file']          = MultiVendorX()->multivendorx_logs_dir . '/' . $log_file_name;
-        $this->container['show_advanced_log'] = in_array( 'multivendorx_adv_log', MultiVendorX()->setting->get_setting( 'multivendorx_adv_log', array() ), true );
     }
 
     /**

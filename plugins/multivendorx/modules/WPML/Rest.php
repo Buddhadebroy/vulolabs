@@ -85,7 +85,7 @@ class Rest extends \WP_REST_Controller {
 			);
 
 			if ( is_wp_error( $error ) ) {
-				MultiVendorX()->util->log( $error );
+				MultiVendorX()->logger->log( $error );
 			}
 
 			return $error;

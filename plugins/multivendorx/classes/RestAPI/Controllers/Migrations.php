@@ -78,7 +78,7 @@ class Migrations extends \WP_REST_Controller {
             $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
 
             if ( is_wp_error( $error ) ) {
-                MultiVendorX()->util->log( $error );
+                MultiVendorX()->logger->log( $error );
             }
 
             return $error;

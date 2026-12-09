@@ -7,6 +7,8 @@
 
 namespace VuloForm;
 
+use VuloLabs\Logging\LogsController;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -33,6 +35,7 @@ class Rest {
 			'modules'     => new Rest\Modules(),
 			'public'      => new Rest\PublicForms(),
 			'migration'   => new Rest\Migration(),
+			'logs'        => new LogsController( VuloForm()->logger, VuloForm()->rest_namespace ),
 		);
 
 		foreach ( (array) apply_filters( 'vuloform_rest_controllers', array() ) as $key => $controller ) {

@@ -448,7 +448,6 @@ class FrontendScripts {
                         $base_rest,
                         $currency_data,
                         array(
-                            'tab_name'                 => 'CatalogX',
                             'pages_data'               => $pages_data,
                             'role_array'               => $roles_data,
                             'users_data'               => $users_data,

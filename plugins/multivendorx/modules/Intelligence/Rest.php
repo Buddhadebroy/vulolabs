@@ -67,7 +67,7 @@ class Rest extends \WP_REST_Controller {
                 return apply_filters( 'multivendorx_ai_image_generation', $request );
             }
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
             return $this->error_response( 'exception', __( 'Server error.', 'multivendorx' ), 500 );
         }
     }

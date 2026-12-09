@@ -92,7 +92,7 @@ class Commissions extends \WP_REST_Controller {
             $error = new \WP_Error( 'invalid_nonce', __( 'Invalid nonce', 'multivendorx' ), array( 'status' => 403 ) );
 
             if ( is_wp_error( $error ) ) {
-                MultiVendorX()->util->log( $error );
+                MultiVendorX()->logger->log( $error );
             }
 
             return $error;
@@ -261,7 +261,7 @@ class Commissions extends \WP_REST_Controller {
             }
             return $response;
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
         }
@@ -281,7 +281,7 @@ class Commissions extends \WP_REST_Controller {
                 array( 'status' => 403 )
             );
 
-            MultiVendorX()->util->log( $error );
+            MultiVendorX()->logger->log( $error );
             return $error;
         }
 
@@ -309,7 +309,7 @@ class Commissions extends \WP_REST_Controller {
 
             return rest_ensure_response( $data );
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error(
                 'server_error',
@@ -332,7 +332,7 @@ class Commissions extends \WP_REST_Controller {
 
             // Log the error.
             if ( is_wp_error( $error ) ) {
-                MultiVendorX()->util->log( $error );
+                MultiVendorX()->logger->log( $error );
             }
 
             return $error;
@@ -357,7 +357,7 @@ class Commissions extends \WP_REST_Controller {
                 }
             }
         } catch ( \Exception $e ) {
-            MultiVendorX()->util->log( $e );
+            MultiVendorX()->logger->log( $e );
 
             return new \WP_Error( 'server_error', __( 'Unexpected server error', 'multivendorx' ), array( 'status' => 500 ) );
         }

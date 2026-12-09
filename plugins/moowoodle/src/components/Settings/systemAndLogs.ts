@@ -1,25 +1,4 @@
-import { createElement, Fragment } from 'react';
 import { __ } from '@wordpress/i18n';
-import './log-mode-field.scss';
-
-/**
- * The Logs card's toggle text: both words are rendered, and log-mode-field.scss shows "Basic" while the toggle is off
- * and "Advanced" while it is on.
- */
-const logModeLabel = createElement(
-	Fragment,
-	null,
-	createElement(
-		'span',
-		{ className: 'mw-log-mode-off' },
-		__('Basic', 'moowoodle')
-	),
-	createElement(
-		'span',
-		{ className: 'mw-log-mode-on' },
-		__('Advanced', 'moowoodle')
-	)
-);
 
 /**
  * Settings → System & Logs, in two sub-tabs: Connection & Schedule, and Logs. SettingsNavigator draws it as a settings
@@ -93,31 +72,31 @@ export default {
 			icon: 'info',
 			title: __('Logs', 'moowoodle'),
 			desc: __(
-				'Basic records MooWoodle’s usual messages and errors. Advanced also records every request sent to Moodle™ and its response, so the log grows quickly: turn it on only while troubleshooting.',
+				'Messages and errors MooWoodle has recorded. Filter them by severity or date, then copy or download them to share with support.',
 				'moowoodle'
 			),
 		},
 		{
-			// The Advance log toggle, at the right of the Logs card header (log-mode-field.scss), reading "Basic" off
-			// and "Advanced" on. Same key and stored value as before: ['moowoodle_adv_log'] on, [] off.
+			// `toggle: true`: the viewer also renders the Basic/Advanced control, stored under this key as
+			// ['moowoodle_adv_log'] on, [] off.
 			key: 'moowoodle_adv_log',
-			type: 'checkbox',
-			look: 'toggle',
-			classes: 'mw-log-mode-row',
-			options: [
-				{
-					key: 'moowoodle_adv_log',
-					value: 'moowoodle_adv_log',
-					label: logModeLabel,
-				},
-			],
-		},
-		{
-			// Its own key, not the Advance log toggle's above: zyra keys each field by `key`, and the viewer stores no
-			// value of its own (it only reads `apiLink`/`fileName`).
-			key: 'moowoodle_log_viewer',
 			type: 'log',
 			classes: 'log-section full-width row',
+			toggle: true,
+			modeTitle: __('What to record', 'moowoodle'),
+			modeDesc: __(
+				'Basic records usual messages and errors. Advanced also records every request sent to Moodle™ and its response.',
+				'moowoodle'
+			),
+			modeWarning: __(
+				'Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting.',
+				'moowoodle'
+			),
+			modeLabels: {
+				on: __('Advanced', 'moowoodle'),
+				off: __('Basic', 'moowoodle'),
+			},
+			pluginLabel: __('MooWoodle', 'moowoodle'),
 			apiLink: 'logs',
 			fileName: 'error.txt',
 		},

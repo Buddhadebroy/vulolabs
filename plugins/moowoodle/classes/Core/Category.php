@@ -189,7 +189,7 @@ class Category {
 		}
 
 		if ( is_wp_error( $term ) ) {
-			Util::log( 'MooWoodle category sync error: ' . $term->get_error_message() );
+			MooWoodle()->logger->log( 'MooWoodle category sync error: ' . $term->get_error_message() );
 		}
 
 		return null;

@@ -56,6 +56,19 @@ final class VuloCart {
         $this->container['version']        = VULOCART_PLUGIN_VERSION;
         $this->container['rest_namespace'] = 'vulocart/v1';
         $this->container['plugin_slug']    = VULOCART_PLUGIN_SLUG;
+        $this->container['logger']         = new \VuloLabs\Logging\Logger( 'vulocart' );
+        $this->container['log_cleanup']    = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+        $this->container['log_cleanup']->schedule();
+
+        // "Advanced" log level: on top of the usual messages/errors, also logs detailed debug output for every
+        // module. Off by default, toggled in Settings > Advanced > Logs.
+        $this->container['logger']->set_advanced_resolver(
+            function () {
+                $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+
+                return in_array( 'enable_debug_logging', (array) $settings['enable_debug_logging'], true );
+            }
+        );
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -83,6 +96,7 @@ final class VuloCart {
      */
     public function deactivate() {
         flush_rewrite_rules();
+        $this->container['log_cleanup']->unschedule();
     }
 
     /**

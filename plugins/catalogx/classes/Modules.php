@@ -171,7 +171,7 @@ class Modules {
                     $class                  = $module['module_class'];
                     $this->services[ $key ] = new $class();
                 } catch ( \Throwable $e ) {
-                    CatalogX()->util->log( $e );
+                    CatalogX()->logger->log( $e );
                     continue;
                 }
 

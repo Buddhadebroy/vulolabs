@@ -7,6 +7,8 @@
 
 namespace VuloCart\RestAPI;
 
+use VuloLabs\Logging\LogsController;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -56,7 +58,7 @@ class Rest {
             'product_types' => new Controllers\ProductTypes(),
             'checkout'       => new Controllers\Checkout(),
             'sdk'            => new Controllers\Sdk(),
-            'logs'           => new Controllers\Logs(),
+            'logs'           => new LogsController( \VuloCart()->logger, \VuloCart()->rest_namespace ),
         );
 
         $extra_controllers = apply_filters( 'vulocart_rest_controllers', array() );

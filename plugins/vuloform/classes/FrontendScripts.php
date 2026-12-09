@@ -106,7 +106,7 @@ class FrontendScripts {
 				'vulomail_url'      => self::vulomail_url(),
 				// Whether the reCAPTCHA keys are saved, so a form's spam settings can say so.
 				'recaptcha_ready'   => \VuloForm\Security\Recaptcha::is_configured(),
-				// zyra's shared components read these two keys on every VuloLabs admin screen.
+				// zyra's shared components read this key on every VuloLabs admin screen.
 				'khali_dabba'       => false,
 				'active_modules'    => VuloForm()->modules->get_active_modules(),
 			)

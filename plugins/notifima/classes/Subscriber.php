@@ -178,6 +178,16 @@ class Subscriber {
             );
             $updated_status = $sent ? 'notification_sent' : 'notification_failed';
             self::update_subscriber( $subscribe_id, $updated_status );
+
+            Notifima()->logger->log_advanced(
+                'Back-in-stock notification ' . ( $sent ? 'sent' : 'failed' ),
+                array(
+                    'recipient'  => $to,
+                    'product_id' => $product->get_id(),
+                    'template'   => Integrations\VuloMail\Templates::PRODUCT_BACK_IN_STOCK,
+                    'sent'       => $sent,
+                )
+            );
         }
 
         self::update_product_subscriber_count( $product->get_id() );

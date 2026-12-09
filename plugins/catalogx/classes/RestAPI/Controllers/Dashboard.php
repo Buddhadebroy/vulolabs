@@ -132,7 +132,7 @@ class Dashboard extends \WP_REST_Controller {
 			 */
 			return rest_ensure_response( apply_filters( 'catalogx_dashboard_data', $dashboard_data, $request ) );
 		} catch ( \Exception $exception ) {
-			Utill::log( $exception->getMessage(), 'ERROR' );
+			CatalogX()->logger->log( $exception->getMessage(), 'ERROR' );
 
 			return new \WP_Error(
 				'catalogx_dashboard_failed',

@@ -141,8 +141,8 @@ class Transaction {
             $wpdb->update( $wpdb->prefix . Utill::TABLES['commission'], array( 'status' => 'paid' ), array( 'id' => $commission_id ), array( '%s' ), array( '%d' ) );
         }
 
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
         }
 
         do_action( 'multivendorx_after_create_transaction', $transaction_id, $commission );
@@ -180,8 +180,8 @@ class Transaction {
         );
         /* phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching */
 
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
         }
 
         return $transaction ?? array();
@@ -273,8 +273,8 @@ class Transaction {
             ARRAY_A
         ) ?? array();
 
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
         }
 
         return $result;
@@ -332,8 +332,8 @@ class Transaction {
 
         $minimum_wallet_amount = MultiVendorX()->setting->get_setting( 'wallet_threshold_amount', 0 );
 
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
         }
 
         return array(

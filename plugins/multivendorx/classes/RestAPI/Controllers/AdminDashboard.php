@@ -119,7 +119,7 @@ class AdminDashboard extends \WP_REST_Controller {
 			 */
 			return rest_ensure_response( apply_filters( 'multivendorx_admin_dashboard_data', $dashboard_data, $request ) );
 		} catch ( \Exception $exception ) {
-			MultiVendorX()->util->log( $exception );
+			MultiVendorX()->logger->log( $exception );
 
 			return new \WP_Error(
 				'multivendorx_admin_dashboard_failed',

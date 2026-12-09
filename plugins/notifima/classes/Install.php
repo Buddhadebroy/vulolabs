@@ -428,7 +428,7 @@ class Install {
             delete_option( 'notifima_migration_running' );
             self::$migration_running = null;
         } catch ( \Exception $e ) {
-            Utill::log( $e->getMessage() );
+            Notifima()->logger->log( $e, 'ERROR' );
         }
     }
 
@@ -515,6 +515,7 @@ class Install {
         );
 
         update_option( Utill::NOTIFIMA_SETTINGS['notifications'], $notifications_settings );
+        update_option( Utill::NOTIFIMA_SETTINGS['logs'], array( 'notifima_adv_log' => array() ) );
 
         $registration_form = array(
 			array(

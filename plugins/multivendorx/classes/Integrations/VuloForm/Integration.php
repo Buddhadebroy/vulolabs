@@ -7,7 +7,6 @@
 
 namespace MultiVendorX\Integrations\VuloForm;
 
-use MultiVendorX\Utill;
 use VuloLabs\Integrations\VuloFormIntegration;
 
 defined( 'ABSPATH' ) || exit;
@@ -71,7 +70,7 @@ class Integration extends VuloFormIntegration {
         $response = rest_do_request( $request );
 
         if ( $response->is_error() ) {
-            Utill::log( $response->as_error() );
+            MultiVendorX()->logger->log( $response->as_error() );
         }
     }
 }

@@ -442,7 +442,6 @@ class FrontendScripts {
                         array(
 							'khali_dabba'            => Utill::is_khali_dabba(),
                             'active_plugins'         => get_option( 'active_plugins', array() ),
-							'tab_name'               => __( 'MultiVendorX', 'multivendorx' ),
 							'pages_list'             => $pages_array,
 							'color'                  => MultiVendorX()->setting->get_setting( 'store_color_settings' ),
 							'taxes_enabled'          => get_option( Utill::WOO_SETTINGS['taxes'] ),

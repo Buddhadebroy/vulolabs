@@ -10,7 +10,7 @@ namespace VuloBackup\Tests;
 use VuloBackup\Backup\Manifest;
 use VuloBackup\Security\Crypto;
 use VuloBackup\Security\PathGuard;
-use VuloBackup\Security\Redactor;
+use VuloLabs\Logging\Logger;
 use VuloBackup\Settings\Settings;
 
 /**
@@ -217,7 +217,7 @@ class SecurityTest extends TestCase {
 	}
 
 	public function test_secrets_and_server_paths_are_kept_out_of_logs() {
-		$text = Redactor::scrub(
+		$text = Logger::scrub_text(
 			'Failed: Authorization: AWS4-HMAC-SHA256 Credential=AKIAEXAMPLE/20260101, Signature=abcdef0123 secret_key=wJalrXUtnFEMI password: "hunter2hunter2" at /var/www/wp-content/vulobackup-abc/backups/x.zip token s3cr3t-value-here',
 			array( 's3cr3t-value-here' )
 		);
@@ -227,7 +227,7 @@ class SecurityTest extends TestCase {
 		}
 
 		$this->assertStringContainsString( 'wp-content/vulobackup-abc', $text, 'The path is shortened, not removed.' );
-		$this->assertStringNotContainsString( 'MIIEvQ', Redactor::scrub( "key -----BEGIN OPENSSH PRIVATE KEY-----\nMIIEvQIBADANBg\n-----END OPENSSH PRIVATE KEY----- end" ) );
+		$this->assertStringNotContainsString( 'MIIEvQ', Logger::scrub_text( "key -----BEGIN OPENSSH PRIVATE KEY-----\nMIIEvQIBADANBg\n-----END OPENSSH PRIVATE KEY----- end" ) );
 	}
 
 	public function test_settings_are_sanitized() {

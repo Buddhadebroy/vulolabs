@@ -81,8 +81,8 @@ class StoreUtil {
 			}
 		}
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 	}
 
@@ -107,8 +107,8 @@ class StoreUtil {
 		);
 		$user_ids         = wp_parse_id_list( wp_list_pluck( $users, 'user_id' ) );
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return array(
@@ -131,8 +131,8 @@ class StoreUtil {
             ARRAY_A
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $store ? $store : array();
@@ -525,8 +525,8 @@ class StoreUtil {
             )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $primary_owner;
@@ -613,8 +613,8 @@ class StoreUtil {
 			);
 		}
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 	}
 
@@ -704,8 +704,8 @@ class StoreUtil {
 		}
 
 		/** Centralized error logging (only once) */
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $results ?? ( isset( $args['count'] ) ? 0 : array() );

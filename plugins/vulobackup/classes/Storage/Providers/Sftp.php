@@ -9,7 +9,7 @@ namespace VuloBackup\Storage\Providers;
 
 use phpseclib3\Crypt\PublicKeyLoader;
 use phpseclib3\Net\SFTP as Client;
-use VuloBackup\Security\Redactor;
+use VuloLabs\Logging\Logger;
 use VuloBackup\Storage\Provider;
 
 defined( 'ABSPATH' ) || exit;
@@ -511,7 +511,7 @@ class Sftp implements Provider {
 			sprintf(
 				/* translators: %s: error detail. */
 				__( 'The SFTP connection failed. %s', 'vulobackup' ),
-				Redactor::scrub( $error->getMessage(), array( (string) ( $config['password'] ?? '' ), (string) ( $config['private_key'] ?? '' ) ) )
+				Logger::scrub_text( $error->getMessage(), array( (string) ( $config['password'] ?? '' ), (string) ( $config['private_key'] ?? '' ) ) )
 			)
 		);
 	}

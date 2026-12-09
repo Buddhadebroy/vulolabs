@@ -212,7 +212,7 @@ class Enrollment {
 		}
 
 		if ( ! $order->get_customer_id() ) {
-			Util::log( "Order #{$order_id}: Unable to enroll user — customer ID not found." );
+			MooWoodle()->logger->log( "Order #{$order_id}: Unable to enroll user — customer ID not found." );
 			return;
 		}
 
@@ -235,7 +235,7 @@ class Enrollment {
 			$wordpress_course_id = $product->get_meta( Util::MOOWOODLE_PRODUCT_META['wordpress_course_id'], true );
 
 			if ( ! $moodle_course_id ) {
-				Util::log( "Skipping enrollment - Moodle course ID is missing. Linked Course ID: #{$wordpress_course_id}" );
+				MooWoodle()->logger->log( "Skipping enrollment - Moodle course ID is missing. Linked Course ID: #{$wordpress_course_id}" );
 				continue;
 			}
 
@@ -306,7 +306,7 @@ class Enrollment {
 	public function enroll_user_in_course( $user_details, $order_details, $course_details ) {
 
 		if ( empty( $user_details ) || empty( $order_details ) || empty( $course_details ) ) {
-			Util::log(
+			MooWoodle()->logger->log(
 				'[MooWoodle] Enrollment aborted — one or more required data arrays are empty.',
 				compact( 'user_details', 'order_details', 'course_details' )
 			);
@@ -315,7 +315,7 @@ class Enrollment {
 		$moodle_user_id = $this->get_moodle_user_id( $user_details );
 
 		if ( empty( $moodle_user_id ) ) {
-			Util::log( "[MooWoodle] Missing Moodle user ID for purchaser {$user_details['purchaser_id']}." );
+			MooWoodle()->logger->log( "[MooWoodle] Missing Moodle user ID for purchaser {$user_details['purchaser_id']}." );
 			return false;
 		}
 
@@ -462,7 +462,7 @@ class Enrollment {
 
 			throw new \Exception( 'Unable to create user in Moodle.' );
 		} catch ( \Exception $e ) {
-			Util::log( "[MooWoodle] Moodle user creation error for user ID {$user_id}: " . $e->getMessage() );
+			MooWoodle()->logger->log( "[MooWoodle] Moodle user creation error for user ID {$user_id}: " . $e->getMessage() );
 		}
 
 		return 0;

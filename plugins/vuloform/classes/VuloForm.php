@@ -41,6 +41,17 @@ final class VuloForm {
 		$this->container['plugin_base']    = plugin_basename( $file );
 		$this->container['version']        = VULOFORM_PLUGIN_VERSION;
 		$this->container['rest_namespace'] = 'vuloform/v1';
+		$this->container['logger']         = new \VuloLabs\Logging\Logger( 'vuloform' );
+		$this->container['log_cleanup']    = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+
+		// "Advanced" log level: on top of the usual messages/errors, also logs every submission and module step
+		// in detail. Off by default, toggled in Settings > Logs.
+		$this->container['logger']->set_advanced_resolver(
+			function () {
+				return in_array( 'vuloform_adv_log', (array) Utill::settings()['vuloform_adv_log'], true );
+			}
+		);
+		$this->container['log_cleanup']->schedule();
 
 		register_activation_hook( $file, array( $this, 'activate' ) );
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -67,6 +78,7 @@ final class VuloForm {
 	 */
 	public function deactivate() {
 		wp_clear_scheduled_hook( Submissions\Retention::HOOK );
+		$this->container['log_cleanup']->unschedule();
 	}
 
 	/**

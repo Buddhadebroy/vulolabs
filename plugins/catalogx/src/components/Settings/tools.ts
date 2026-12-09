@@ -21,9 +21,24 @@ export default {
             ),
         },
         {
-            key: 'catalogx_log',
+            key: 'catalogx_adv_log',
             type: 'log',
             classes: 'log-section full-width',
+            toggle: true,
+            modeTitle: __('What to record', 'catalogx'),
+            modeDesc: __(
+                'Basic records usual messages and errors. Advanced also records every catalog sync and import step in detail.',
+                'catalogx'
+            ),
+            modeWarning: __(
+                'Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting.',
+                'catalogx'
+            ),
+            modeLabels: {
+                on: __('Advanced', 'catalogx'),
+                off: __('Basic', 'catalogx'),
+            },
+            pluginLabel: __('CatalogX', 'catalogx'),
             apiLink: 'logs',
             fileName: 'error.txt',
         },

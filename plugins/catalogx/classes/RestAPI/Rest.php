@@ -10,10 +10,10 @@ namespace CatalogX\RestAPI;
 use CatalogX\Enquiry\Module as EnquiryModule;
 use CatalogX\Quote\Module as QuoteModule;
 use CatalogX\RestAPI\Controllers\Dashboard;
-use CatalogX\RestAPI\Controllers\Logs;
 use CatalogX\RestAPI\Controllers\Settings;
 use CatalogX\RestAPI\Controllers\Tour;
 use CatalogX\Utill;
+use VuloLabs\Logging\LogsController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -173,7 +173,7 @@ class Rest {
         $this->controllers = array(
             'settings'  => new Settings(),
             'tour'      => new Tour(),
-            'logs'      => new Logs(),
+            'logs'      => new LogsController( CatalogX()->logger, CatalogX()->rest_namespace ),
             'dashboard' => new Dashboard(),
         );
     }

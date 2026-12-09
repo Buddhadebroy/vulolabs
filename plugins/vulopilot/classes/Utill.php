@@ -441,21 +441,6 @@ class Utill {
 	const ACTIVE_MODULES_DB_KEY = 'vulopilot_all_active_module_list';
 
 	/**
-	 * @param \Throwable $exception The exception to record.
-	 * @return void
-	 */
-	public function log( \Throwable $exception ): void {
-		$settings = wp_parse_args( get_option( self::VULOPILOT_SETTINGS_KEY, array() ), self::VULOPILOT_SETTINGS_DEFAULTS );
-
-		if ( empty( $settings['enable_debug_logging'] ) ) {
-			return;
-		}
-
-        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- gated behind an explicit, opt-in admin setting (Advanced tab), matching Reports\ReportGenerator::maybe_log_debug()'s existing pattern.
-		error_log( sprintf( '[VuloPilot] %s', $exception->getMessage() ) );
-	}
-
-	/**
 	 * Reads one key from the settings option, merged over VULOPILOT_SETTINGS_DEFAULTS.
 	 *
 	 * @param string $key     Settings array key to read.

@@ -1,42 +1,40 @@
 import { __ } from '@wordpress/i18n';
 
 /**
- * Backed by the Advanced section of `Utill::SETTINGS_DEFAULTS`. `enable_debug_logging` is read by `Utill::log()`,
- * which records the exceptions Modules::load_active_modules() catches when a module's constructor fails.
- *
- * First sub-tab of Settings → Advanced; the debug log itself is the next sub-tab (DebugLog.ts).
+ * Settings → Advanced → Logs: log viewer plus the Basic/Advanced recording level (`toggle: true`, stored under the
+ * field's key as `enable_debug_logging` — same checkbox-array flag `Utill::log()` already reads).
  */
 export default {
-	id: 'advanced',
+	id: 'debug-log',
 	priority: 1,
-	headerTitle: __( 'Logging', 'vulocart' ),
-	headerIcon: 'tools',
+	headerTitle: __( 'Logs', 'vulocart' ),
+	headerDescription: __( 'Recent errors recorded by VuloCart.', 'vulocart' ),
 	groupBySections: true,
 	hideSettingHeader: true,
+	headerIcon: 'tools',
 	submitUrl: 'settings',
 	modal: [
 		{
-			key: 'advanced-section-debugging',
-			type: 'section',
-			icon: 'tools',
-			title: __( 'Debugging', 'vulocart' ),
-			desc: __(
-				'Diagnostic logging for troubleshooting - leave off in normal operation.',
-				'vulocart'
-			),
-		},
-		{
 			key: 'enable_debug_logging',
-			type: 'checkbox',
-			look: 'toggle',
-			label: __( 'Enable debug logging', 'vulocart' ),
-			settingDescription: __(
-				'Records problems such as a module that failed to load in the debug log below. Leave off unless you are fixing a problem.',
+			type: 'log',
+			classes: 'log-section full-width row',
+			toggle: true,
+			modeTitle: __( 'What to record', 'vulocart' ),
+			modeDesc: __(
+				'Basic records usual messages and errors. Advanced also records detailed debug output for every module.',
 				'vulocart'
 			),
-			options: [
-				{ key: 'enable_debug_logging', label: '', value: 'enable_debug_logging' },
-			],
+			modeWarning: __(
+				'Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting.',
+				'vulocart'
+			),
+			modeLabels: {
+				on: __( 'Advanced', 'vulocart' ),
+				off: __( 'Basic', 'vulocart' ),
+			},
+			pluginLabel: __( 'VuloCart', 'vulocart' ),
+			apiLink: 'logs',
+			fileName: 'vulocart-debug.log',
 		},
 	],
 };
