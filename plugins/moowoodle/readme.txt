@@ -1,5 +1,5 @@
 === MooWoodle – WordPress Moodle LMS Integration, Sell Moodle Courses via WooCommerce ===
-Contributors: dualcube
+Contributors: dualcube, vulolabs
 Tags: moodle, lms, sell course, moodle wordpress connect, LMS integration
 Donate link: https://dualcube.com/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=moowoodlewporg
 Requires at least: 6.4
