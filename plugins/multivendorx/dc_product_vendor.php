@@ -7,7 +7,6 @@
  * Version: 5.1.1
  * Author URI: https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx
  * Requires at least: 6.4
- * Tested up to: 7.2
  * Requires PHP: 8.0
  * WC requires at least: 8.2.0
  * WC tested up to: 11.3.1
