@@ -5,7 +5,9 @@
  * Description: Boost sales with real-time stock alerts! Notify customers instantly when products are back in stock. Simplify data management by exporting and importing stock data with ease.
  * Author: VuloLabs
  * Version: 3.2.1
- * Requires at least: 6.4.0
+ * Requires at least: 6.4
+ * Tested up to: 7.2
+ * Requires PHP: 8.0
  * WC requires at least: 8.2.2
  * WC tested up to: 11.3.1
  * Author URI: https://vulolabs.com/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=notifima

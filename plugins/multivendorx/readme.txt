@@ -2,8 +2,8 @@
 Contributors: wcmp, purnendu
 Tags: marketplace, WooCommerce marketplace, multi vendor, multivendor, multivendor marketplace
 Donate link: http://multivendorx.com/donate/?utm_source=wporg&utm_medium=plugindescription&utm_campaign=multivendorxwporg
-Requires at least: 6.4.0
-Tested up to: 7.1.5
+Requires at least: 6.4
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 5.1.1
 License: GPLv2 or later
