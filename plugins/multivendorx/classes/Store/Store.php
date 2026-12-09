@@ -214,7 +214,50 @@ class Store {
             MultiVendorX()->util->log( 'Database operation failed', 'ERROR' );
         }
 
+        $this->register_wpml_string( 'name', $data[ Utill::STORE_SETTINGS_KEYS['name'] ] );
+        $this->register_wpml_string( 'description', $data[ Utill::STORE_SETTINGS_KEYS['description'] ] );
+
+        foreach ( array( 'shipping_policy', 'refund_policy', 'cancellation_policy' ) as $field ) {
+            $this->register_wpml_string( $field, $this->get_meta( Utill::STORE_SETTINGS_KEYS[ $field ] ) );
+        }
+
         return $this->id;
+    }
+
+    /**
+     * Translate a store text through WPML String Translation.
+     *
+     * @param string $field Store text field.
+     * @param string $value Original text.
+     * @return string
+     */
+    public function get_translated_string( $field, $value ) {
+        return apply_filters(
+            'wpml_translate_single_string',
+            $value,
+            'multivendorx',
+            sprintf( 'store_%d_%s', $this->id, sanitize_key( $field ) )
+        );
+    }
+
+    /**
+     * Register a store text with WPML String Translation.
+     *
+     * @param string $field Store text field.
+     * @param mixed  $value Original text.
+     * @return void
+     */
+    private function register_wpml_string( $field, $value ) {
+        if ( ! $this->id || ! is_string( $value ) || empty( $value ) ) {
+            return;
+        }
+
+        do_action(
+            'wpml_register_single_string',
+            'multivendorx',
+            sprintf( 'store_%d_%s', $this->id, sanitize_key( $field ) ),
+            $value
+        );
     }
 
     /**
@@ -332,6 +375,15 @@ class Store {
 		}
 
 		$this->meta_data[ $key ] = maybe_unserialize( $value );
+
+		$policy_fields = array(
+			Utill::STORE_SETTINGS_KEYS['shipping_policy'],
+			Utill::STORE_SETTINGS_KEYS['refund_policy'],
+			Utill::STORE_SETTINGS_KEYS['cancellation_policy'],
+		);
+		if ( in_array( $key, $policy_fields, true ) ) {
+			$this->register_wpml_string( $key, $this->meta_data[ $key ] );
+		}
 
 		if ( isset( self::$store_cache[ $this->id ] ) ) {
 			self::$store_cache[ $this->id ]['meta_data'] = $this->meta_data;

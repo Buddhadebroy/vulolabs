@@ -62,7 +62,7 @@ class Tracking extends \WP_REST_Controller {
 	 * @return void
 	 */
     public function create_item( $request ) {
-        $data     = $request->get_param( 'formData' );
+        $data     = $request->get_json_params();
         $order_id = absint( $request->get_param( 'order_id' ) );
         $store_id = absint( MultiVendorX()->active_store );
         $store    = new Store( $store_id );
@@ -87,8 +87,8 @@ class Tracking extends \WP_REST_Controller {
         }
 
         $provider        = sanitize_text_field( $data['provider'] ?? '' );
-        $date            = sanitize_text_field( $data['date'] ?? '' );
-        $tracking_number = sanitize_text_field( $data['tracking_number'] ?? '' );
+        $date            = sanitize_text_field( $data['tracking_date'] ?? '' );
+        $tracking_number = sanitize_text_field( $data['tracking_id'] ?? '' );
         $tracking_url    = esc_url_raw( $data['tracking_url'] ?? '' );
 
         $order->update_meta_data( 'multivendorx_shipping_provider', $provider );
@@ -114,5 +114,11 @@ class Tracking extends \WP_REST_Controller {
         );
 
         do_action( 'multivendorx_shipment_tracking', $order_id );
+        return rest_ensure_response(
+            array(
+                'success' => true,
+                'message' => __( 'Shipment tracking added successfully.', 'multivendorx' ),
+            )
+        );
     }
 }

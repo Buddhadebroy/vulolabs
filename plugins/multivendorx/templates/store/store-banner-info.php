@@ -28,7 +28,7 @@ if ( ! $store ) {
 $meta_data         = $store->get_all_meta();
 $banner            = $meta_data['banner'] ?? '';
 $profile           = $meta_data['image'] ?? '';
-$description       = $store->get( 'description' );
+$description       = $store->get_translated_string( 'description', $store->get( 'description' ) );
 $template          = MultiVendorX()->setting->get_setting( 'store_banner_template', array() );
 $selected_template = isset( $template['templateKey'] ) ? $template['templateKey'] : 'dynamic-showcase';
 $branding_settings = MultiVendorX()->setting->get_setting( 'store_branding_details', array() );
@@ -86,7 +86,7 @@ $review_count      = is_array( $reviews ) ? count( $reviews ) : 0;
         </div>
     </div>
     <?php
-    $store_name   = $store->get( 'name' );
+    $store_name   = $store->get_translated_string( 'name', $store->get( 'name' ) );
     $store_avater = mb_substr( trim( $store_name ), 0, 2 );
     ?>
     <div class='store-details'>

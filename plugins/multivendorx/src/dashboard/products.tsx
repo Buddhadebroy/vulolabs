@@ -439,7 +439,8 @@ const AllProduct: React.FC = () => {
 						onClick: (row: ProductRow) => handleDelete(row.id),
 					},
 				],
-				modules
+				modules,
+				doRefreshTableData,
 			),
 		},
 	};

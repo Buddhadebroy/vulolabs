@@ -8,6 +8,7 @@ import {
 	TextInput,
 	SelectInput,
 	TextAreaInput,
+	sendApiResponse,
 } from '@zyra/inputs';
 import { getApiLink, useModules } from '@zyra/core';
 import {
@@ -266,70 +267,41 @@ const OrderDetails: React.FC = () => {
 		});
 	}, [orderData]);
 
-	const saveShipmentToOrder = () => {
-		axios
-			.post(
-				`${appLocalizer.apiUrl}/wc/v3/orders/${orderId}`,
-				{
-					meta_data: [
-						{
-							key: appLocalizer.order_meta['shipping_provider'],
-							value: shipmentData.provider,
-						},
-						{
-							key: appLocalizer.order_meta['tracking_date'],
-							value: shipmentData.tracking_date,
-						},
-						{
-							key: appLocalizer.order_meta['tracking_url'],
-							value: shipmentData.tracking_url,
-						},
-						{
-							key: appLocalizer.order_meta['tracking_id'],
-							value: shipmentData.tracking_id,
-						},
-					],
-				},
-				{
-					headers: { 'X-WP-Nonce': appLocalizer.nonce },
-				}
-			)
-			.then(() => {
-				// Refresh order data
-				fetchOrder();
-			})
-			.catch((error) => {
-				console.error('Error saving shipment to order:', error);
-			});
+	const saveShipmentToOrder = async () => {
+		// Save tracking information.
+		const trackingResponse = await sendApiResponse(
+			appLocalizer,
+			getApiLink(appLocalizer, 'tracking'),
+			{
+				...shipmentData,
+				order_id: orderId,
+			}
+		);
 
+		if (!trackingResponse) {
+			return;
+		}
+
+		// Add order note.
 		const noteContent = `
 			${__('Shipment Details:', 'multivendorx')}
 			${__('Provider:', 'multivendorx')} ${shipmentData.provider}
 			${__('Date:', 'multivendorx')} ${shipmentData.tracking_date}
 			${__('Tracking URL:', 'multivendorx')} ${shipmentData.tracking_url}
 			${__('Tracking ID:', 'multivendorx')} ${shipmentData.tracking_id}
-			`;
+		`;
 
-		axios.post(
+		await sendApiResponse(
+			appLocalizer,
 			`${appLocalizer.apiUrl}/wc/v3/orders/${orderId}/notes`,
 			{
 				note: noteContent,
 				customer_note: false,
-			},
-			{
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
 			}
 		);
 
-		axios({
-			method: 'POST',
-			url: getApiLink(appLocalizer, `tracking`),
-			headers: { 'X-WP-Nonce': appLocalizer.nonce },
-			data: {
-				...shipmentData,
-				order_id: orderId,
-			},
-		});
+		// Refresh order data.
+		fetchOrder();
 	};
 	const handleRefundReject = (orderId: number) => {
 		// Add order note

@@ -78,6 +78,7 @@ class Util {
                 foreach ( $policy_keys as $key => $meta_key ) {
                     if ( in_array( $key, $privacy_override_settings, true ) ) {
                         $value = $store->get_meta( Utill::STORE_SETTINGS_KEYS[ $meta_key ] );
+                        $value = $store->get_translated_string( $meta_key, $value );
                         if ( ! empty( $value ) ) {
                             ${$meta_key} = $value;
                         }
