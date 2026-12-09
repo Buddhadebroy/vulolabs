@@ -64,6 +64,13 @@ final class MooWoodle {
         $this->services['plugin_base']        = plugin_basename( $file );
         $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
         $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
+
+        // "Advanced" log level: off by default, toggled in Settings > Logs.
+        $this->services['logger']->set_advanced_resolver(
+            function () {
+                return in_array( 'moowoodle_adv_log', (array) MooWoodle()->setting->get_setting( 'moowoodle_adv_log', array() ), true );
+            }
+        );
         // activation and deactivation hook.
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -160,7 +167,6 @@ final class MooWoodle {
         $this->services['engagement_provider'] = new EngagementProvider();
         $this->services['vulomailTemplates'] = new Integrations\VuloMail\Templates();
         $this->services['cron']             = new Cron();
-        $this->initialize_moowoodle_log();
     }
 
     /**
@@ -239,13 +245,6 @@ final class MooWoodle {
             load_textdomain( 'moowoodle', WP_LANG_DIR . '/plugins/moowoodle-' . determine_locale() . '.mo' );
         }
 	}
-
-    /**
-     * Get moowoodle log file name.
-     */
-    public function initialize_moowoodle_log() {
-        $this->services['show_advanced_log'] = in_array( 'moowoodle_adv_log', MooWoodle()->setting->get_setting( 'moowoodle_adv_log', array() ), true );
-    }
 
 	/**
      * Magic getter function to get the reference of class.

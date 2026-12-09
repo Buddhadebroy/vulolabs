@@ -428,7 +428,7 @@ class Install {
             delete_option( 'notifima_migration_running' );
             self::$migration_running = null;
         } catch ( \Exception $e ) {
-            Utill::log( $e->getMessage() );
+            Notifima()->logger->log( $e, 'ERROR' );
         }
     }
 

@@ -85,9 +85,7 @@ class ExternalService {
 		);
 
 		// Log the response result.
-		if ( MooWoodle()->show_advanced_log ) {
-			MooWoodle()->logger->log( 'moowoodle moodle_url:' . $request_url . '&' . wp_json_encode( $request_args ) . "\n\t\tmoowoodle response:" . wp_json_encode( $response ) . "\n\n" );
-		}
+		MooWoodle()->logger->log_advanced( 'moowoodle moodle_url:' . $request_url . '&' . wp_json_encode( $request_args ) . "\n\t\tmoowoodle response:" . wp_json_encode( $response ) . "\n\n" );
 
 		return $this->parse_moodle_response( $response );
 	}

@@ -36,8 +36,8 @@ class CommissionUtil {
             $wpdb->prepare( 'SELECT * FROM %i WHERE ID = %d', $table_name, $id )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $commission ?? new \stdClass();
@@ -68,8 +68,8 @@ class CommissionUtil {
             $wpdb->prepare( 'SELECT * FROM %i WHERE store_id = %d AND order_id = %d', $table_name, $store_id, $order_id )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $commission ?? new \stdClass();
@@ -145,8 +145,8 @@ class CommissionUtil {
         }
 
         /** Centralized error logging */
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
         }
 
         return $results ?? ( $is_count ? 0 : array() );
@@ -194,8 +194,8 @@ class CommissionUtil {
                 )
             );
 
-            if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+            if ( ! empty( $wpdb->last_error ) ) {
+                MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
             }
 
             return array_map(
@@ -278,8 +278,8 @@ class CommissionUtil {
 			)
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return array(

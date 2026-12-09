@@ -158,8 +158,8 @@ class CommissionManager {
                 $wpdb->update( $wpdb->prefix . Utill::TABLES['commission'], $commission_data, array( 'ID' => $commission_id ), $format );// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching,
             }
 
-            if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+            if ( ! empty( $wpdb->last_error ) ) {
+                MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
             }
 
             return $commission_id;
@@ -785,8 +785,8 @@ class CommissionManager {
                 );
             }
 
-            if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+            if ( ! empty( $wpdb->last_error ) ) {
+                MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
             }
 
             return $commission_id;

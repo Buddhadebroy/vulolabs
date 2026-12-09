@@ -120,7 +120,7 @@ final class VuloPilot {
 		$this->container['util']            = new Utill();
 
 		// "Advanced" log level: on top of the usual messages/errors, also logs detailed debug output for every
-		// module. Off by default, toggled in Settings > Logs. Same flag `Utill::log()` already reads.
+		// module. Off by default, toggled in Settings > Logs.
 		$this->container['logger']->set_advanced_resolver(
 			function () {
 				return in_array( 'enable_debug_logging', (array) Utill::get_setting( 'enable_debug_logging', array() ), true );

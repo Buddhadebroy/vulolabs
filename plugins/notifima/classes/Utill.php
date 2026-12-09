@@ -46,28 +46,6 @@ class Utill {
     );
 
     /**
-     * Function to console and debug errors.
-     *
-     * @param mixed $data The data to log. Can be a string, array, or object.
-     */
-    public static function log( $data ) {
-        if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
-            return;
-        }
-
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-        WP_Filesystem();
-
-        global $wp_filesystem;
-
-        $log_file = Notifima()->plugin_path . 'log/notifima.log';
-        $message  = wp_json_encode( $data, JSON_PRETTY_PRINT ) . "\n---------------------------\n";
-
-        $existing = $wp_filesystem->exists( $log_file ) ? $wp_filesystem->get_contents( $log_file ) : '';
-        $wp_filesystem->put_contents( $log_file, $existing . $message, FS_CHMOD_FILE );
-    }
-
-    /**
      * Get the settings arry. Non set value is replaced with default value.
      *
      * @return array

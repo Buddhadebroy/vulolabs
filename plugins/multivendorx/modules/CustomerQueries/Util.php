@@ -153,11 +153,11 @@ class Util {
             return $wpdb->insert_id;
         }
 
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log(
-                'Database operation failed',
-                'ERROR',
-                array( 'Table' => $table )
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced(
+                $wpdb->last_error,
+                array( 'Table' => $table ),
+                'ERROR'
             );
         }
 
@@ -234,11 +234,11 @@ class Util {
             $where_format
         );
 
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log(
-                'Database operation failed',
-                'ERROR',
-                array( 'Table' => $table )
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced(
+                $wpdb->last_error,
+                array( 'Table' => $table ),
+                'ERROR'
             );
         }
 

@@ -64,6 +64,13 @@ final class MultiVendorX {
         $this->container['logger']                = new \VuloLabs\Logging\Logger( 'multivendorx' );
         $this->container['log_cleanup']           = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
 
+        // "Advanced" log level: off by default, toggled in Settings > Log.
+        $this->container['logger']->set_advanced_resolver(
+            function () {
+                return in_array( 'multivendorx_adv_log', (array) MultiVendorX()->setting->get_setting( 'multivendorx_adv_log', array() ), true );
+            }
+        );
+
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
 
@@ -185,8 +192,6 @@ final class MultiVendorX {
         $this->container['abilities']       = new Abilities();
         $this->container['engagement_provider'] = new EngagementProvider();
 
-        $this->initialize_multivendorx_log();
-
         // Load all active modules.
         $this->container['modules']->load_active_modules();
 
@@ -262,13 +267,6 @@ final class MultiVendorX {
         }
 
         return $links;
-    }
-
-    /**
-     * Get multivendorx log file name.
-     */
-    public function initialize_multivendorx_log() {
-        $this->container['show_advanced_log'] = in_array( 'multivendorx_adv_log', MultiVendorX()->setting->get_setting( 'multivendorx_adv_log', array() ), true );
     }
 
     /**

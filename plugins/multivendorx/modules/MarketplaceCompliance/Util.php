@@ -45,8 +45,8 @@ class Util {
 			array( '%d', '%d', '%s', '%s', '%s' )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		// phpcs:ignore Squiz.Commenting.InlineComment.InvalidEndChar
@@ -122,8 +122,8 @@ class Util {
 			);
 		}
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 		return $result;
 	}
@@ -150,8 +150,8 @@ class Util {
 			array( '%d' )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		if ( false === $deleted ) {

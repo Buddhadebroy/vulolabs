@@ -72,8 +72,8 @@ class Disbursement {
                 array( '%d', '%d', '%d', '%s', '%s', '%f', '%s', '%s', '%s', '%s', '%s' )
             );
 
-            if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-                MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+            if ( ! empty( $wpdb->last_error ) ) {
+                MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
             }
         }
     }
@@ -99,8 +99,8 @@ class Disbursement {
             )
         );
 
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
         }
 
         foreach ( $results as $row ) {

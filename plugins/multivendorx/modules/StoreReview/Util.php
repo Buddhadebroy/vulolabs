@@ -194,8 +194,8 @@ class Util {
             )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 		return $result;
 	}
@@ -231,8 +231,8 @@ class Util {
             )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $wpdb->insert_id;
@@ -261,8 +261,8 @@ class Util {
 			}
 		}
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 	}
 
@@ -285,8 +285,8 @@ class Util {
             )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $result;
@@ -332,8 +332,8 @@ class Util {
 			$averages[ $param_value ] = $avg ? round( $avg, 2 ) : 0;
 		}
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return $averages;
@@ -356,8 +356,8 @@ class Util {
             )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		if ( null === $overall ) {
@@ -390,8 +390,8 @@ class Util {
             )
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 		return $result;
 	}
@@ -481,8 +481,8 @@ class Util {
         }
 
         // Log DB error if any.
-        if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-            MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+        if ( ! empty( $wpdb->last_error ) ) {
+            MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
         }
 
         // Now return results AFTER logging.
@@ -539,8 +539,8 @@ class Util {
             $where_format
 		);
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		if ( false === $updated ) {
@@ -590,8 +590,8 @@ class Util {
 
 		$wpdb->query( 'COMMIT' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-		if ( ! empty( $wpdb->last_error ) && MultiVendorX()->show_advanced_log ) {
-			MultiVendorX()->logger->log( $wpdb->last_error, 'ERROR' );
+		if ( ! empty( $wpdb->last_error ) ) {
+			MultiVendorX()->logger->log_advanced( $wpdb->last_error, array(), 'ERROR' );
 		}
 
 		return true;

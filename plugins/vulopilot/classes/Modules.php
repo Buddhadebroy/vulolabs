@@ -163,7 +163,7 @@ class Modules {
 					$class                   = $module['module_class'];
 					$this->container[ $key ] = new $class();
 				} catch ( \Throwable $e ) {
-					VuloPilot()->util->log( $e );
+					VuloPilot()->logger->log_advanced( $e );
 					continue;
 				}
 
