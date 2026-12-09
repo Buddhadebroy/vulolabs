@@ -61,6 +61,8 @@ final class MultiVendorX {
         $this->container['block_paths']           = array();
         $this->container['is_dev']                = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->container['date_format']           = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+        $this->container['logger']                = new \VuloLabs\Logging\Logger( 'multivendorx' );
+        $this->container['log_cleanup']           = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -100,6 +102,8 @@ final class MultiVendorX {
             add_option( Utill::MULTIVENDORX_OTHER_SETTINGS['plugin_activated'], true );
         }
         flush_rewrite_rules();
+
+        $this->container['log_cleanup']->schedule();
     }
 
     /**
@@ -111,6 +115,8 @@ final class MultiVendorX {
         delete_option( Utill::MULTIVENDORX_OTHER_SETTINGS['installed'] );
         delete_option( Utill::MULTIVENDORX_OTHER_SETTINGS['plugin_page_install'] );
         flush_rewrite_rules();
+
+        $this->container['log_cleanup']->unschedule();
     }
 
     /**
@@ -159,7 +165,9 @@ final class MultiVendorX {
         $this->container['actions']         = new Deprecated\DeprecatedActionHooks();
         $this->container['commission']      = new Commission\CommissionManager();
         $this->container['order']           = new Order\OrderManager();
-        $this->container['logger']          = new \VuloLabs\Logging\Logger( 'multivendorx', 524288, '', 'mw-logs' );
+        // Keep the daily-logs retention sweep scheduled even for a site that was already active
+        // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
+        $this->container['log_cleanup']->schedule();
         $this->container['rest']            = new RestAPI\Rest();
         $this->container['payments']        = new Payments\Payments();
         $this->container['store']           = new Store\Store();

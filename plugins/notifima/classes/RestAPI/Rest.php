@@ -47,7 +47,7 @@ class Rest {
             'settings'   => new Settings(),
             'subscriber' => new Subscribers(),
             'dashboard'  => new Dashboard(),
-            'logs'       => new LogsController( Notifima()->logger, Notifima()->rest_namespace, true ),
+            'logs'       => new LogsController( Notifima()->logger, Notifima()->rest_namespace ),
         );
     }
     /**

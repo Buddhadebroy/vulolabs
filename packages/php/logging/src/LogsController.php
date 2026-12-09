@@ -16,42 +16,21 @@ defined( 'ABSPATH' ) || exit;
  */
 class LogsController extends \WP_REST_Controller {
 
-	/**
-	 * Route base.
-	 *
-	 * @var string
-	 */
+	/** Route base. @var string */
 	protected $rest_base = 'logs';
 
-	/**
-	 * The plugin's own Logger instance.
-	 *
-	 * @var Logger
-	 */
+	/** The plugin's own Logger instance. @var Logger */
 	private $logger;
-
-	/**
-	 * Whether `get_items()` returns `Logger::entries()`'s structured rows (type/timestamp/message/raw)
-	 * instead of `Logger::tail()`'s flat lines.
-	 *
-	 * @var bool
-	 */
-	private $structured;
 
 	/**
 	 * Constructor.
 	 *
 	 * @param Logger $logger         The plugin's own Logger instance.
 	 * @param string $rest_namespace The plugin's REST namespace to register routes under.
-	 * @param bool   $structured     Return `entries()`'s structured rows instead of `tail()`'s flat lines.
-	 *                               Only set this once the consuming plugin's zyra `LogViewerInput` has
-	 *                               been updated to read that shape - the published @multivendorx/zyra
-	 *                               still expects flat lines and will throw on a structured row.
 	 */
-	public function __construct( Logger $logger, string $rest_namespace, bool $structured = false ) {
-		$this->logger     = $logger;
-		$this->namespace  = $rest_namespace;
-		$this->structured = $structured;
+	public function __construct( Logger $logger, string $rest_namespace ) {
+		$this->logger    = $logger;
+		$this->namespace = $rest_namespace;
 	}
 
 	/**
@@ -106,62 +85,52 @@ class LogsController extends \WP_REST_Controller {
 	 * @return \WP_REST_Response
 	 */
 	public function get_items( $request ) {
-		$limit = absint( $request->get_param( 'logcount' ) ?: 100 );
+		$result = $this->logger->read_logs( $this->daily_args( $request ) );
 
-		if ( ! $this->structured ) {
-			return rest_ensure_response( $this->logger->tail( $limit ) );
-		}
+		$response = rest_ensure_response( $result['items'] );
+		$response->header( 'X-Total', $result['total'] );
+		$response->header( 'X-Page', $result['page'] );
+		$response->header( 'X-Per-Page', $result['per_page'] );
 
-		return rest_ensure_response(
-			$this->logger->entries(
-				$limit,
-				sanitize_text_field( (string) $request->get_param( 'type' ) ),
-				sanitize_text_field( (string) $request->get_param( 'date_from' ) ),
-				sanitize_text_field( (string) $request->get_param( 'date_to' ) )
-			)
-		);
+		return $response;
 	}
 
 	/**
-	 * Clear the log file.
+	 * Deletes daily-storage log entries matching the request's filters.
 	 *
+	 * @param \WP_REST_Request $request Request object.
 	 * @return \WP_REST_Response
 	 */
-	public function delete_items() {
-		$this->logger->clear();
+	public function delete_items( $request ) {
+		$result = $this->logger->delete_logs( $this->daily_args( $request ) );
 
 		return rest_ensure_response(
 			array(
-				'success' => true,
-				'message' => __( 'Logs cleared successfully.', 'vulolabs' ),
+				'success'       => true,
+				'deleted_files' => $result['deleted_files'],
+				/* translators: %d: number of deleted log files. */
+				'message'       => sprintf( _n( '%d log file deleted.', '%d log files deleted.', $result['deleted_files'], 'vulolabs' ), $result['deleted_files'] ),
 			)
 		);
 	}
 
 	/**
-	 * Stream the log file for download.
+	 * Streams the daily-storage log entries matching the request's filters as a plain text download.
 	 *
-	 * @return void|\WP_Error
+	 * @param \WP_REST_Request $request Request object.
+	 * @return void
 	 */
-	public function download_log() {
-		$filename = $this->logger->filename();
-		$path     = $this->logger->path();
-
-		if ( '' === $filename || ! file_exists( $path ) ) {
-			return new \WP_Error(
-				'log_file_missing',
-				__( 'Log file not found.', 'vulolabs' ),
-				array( 'status' => 404 )
-			);
-		}
+	public function download_log( $request ) {
+		$content  = $this->logger->download_logs( $this->daily_args( $request ) );
+		$filename = sanitize_file_name( $this->namespace . '-logs-' . gmdate( 'Y-m-d' ) . '.log' );
 
 		header( 'Content-Description: File Transfer' );
-		header( 'Content-Type: application/octet-stream' );
+		header( 'Content-Type: text/plain' );
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
 		header( 'Expires: 0' );
 		header( 'Cache-Control: must-revalidate' );
 		header( 'Pragma: public' );
-		header( 'Content-Length: ' . filesize( $path ) );
+		header( 'Content-Length: ' . strlen( $content ) );
 
 		if ( ob_get_length() ) {
 			ob_end_clean();
@@ -169,8 +138,35 @@ class LogsController extends \WP_REST_Controller {
 
 		flush();
 
-		readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read.readfile -- streaming a local debug log, not a remote URL.
+		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- streaming the plugin's own already-redacted log content for download, not markup.
 
 		exit;
+	}
+
+	/**
+	 * Sanitized `read_logs()`/`delete_logs()`/`download_logs()` args shared by the three daily-mode
+	 * endpoints above.
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 * @return array
+	 */
+	private function daily_args( $request ): array {
+		$args = array(
+			'type'      => sanitize_text_field( (string) $request->get_param( 'type' ) ),
+			'date_from' => sanitize_text_field( (string) $request->get_param( 'date_from' ) ),
+			'date_to'   => sanitize_text_field( (string) $request->get_param( 'date_to' ) ),
+		);
+
+		// Omitted entirely rather than defaulted to 0, so read_logs()'s own page=1/per_page=50
+		// defaults apply - absint( null ) would otherwise feed a literal 0 through as "1 per page".
+		if ( null !== $request->get_param( 'page' ) ) {
+			$args['page'] = absint( $request->get_param( 'page' ) );
+		}
+
+		if ( null !== $request->get_param( 'per_page' ) ) {
+			$args['per_page'] = absint( $request->get_param( 'per_page' ) );
+		}
+
+		return $args;
 	}
 }

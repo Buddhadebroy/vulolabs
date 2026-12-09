@@ -55,6 +55,8 @@ final class VuloPilot {
 		$this->container['rest_namespace'] = 'vulopilot/v1';
 		$this->container['plugin_slug']    = VULOPILOT_PLUGIN_SLUG;
 		$this->container['logger']         = new \VuloLabs\Logging\Logger( 'vulopilot' );
+		$this->container['log_cleanup']    = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+		$this->container['log_cleanup']->schedule();
 
 		register_activation_hook( $file, array( $this, 'activate' ) );
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -82,6 +84,8 @@ final class VuloPilot {
 		if ( null === filter_input( INPUT_GET, 'activate-multi' ) ) {
 			add_option( 'vulopilot_activation_redirect', true );
 		}
+
+		$this->container['log_cleanup']->schedule();
 	}
 
 	/**
@@ -91,6 +95,7 @@ final class VuloPilot {
 	 */
 	public function deactivate() {
 		flush_rewrite_rules();
+		$this->container['log_cleanup']->unschedule();
 	}
 
 	/**

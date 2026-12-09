@@ -42,6 +42,8 @@ final class VuloForm {
 		$this->container['version']        = VULOFORM_PLUGIN_VERSION;
 		$this->container['rest_namespace'] = 'vuloform/v1';
 		$this->container['logger']         = new \VuloLabs\Logging\Logger( 'vuloform' );
+		$this->container['log_cleanup']    = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
+		$this->container['log_cleanup']->schedule();
 
 		register_activation_hook( $file, array( $this, 'activate' ) );
 		register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -59,6 +61,7 @@ final class VuloForm {
 	 */
 	public function activate() {
 		add_option( Utill::OTHER_SETTINGS['run_installer'], true );
+		$this->container['log_cleanup']->schedule();
 	}
 
 	/**
@@ -68,6 +71,7 @@ final class VuloForm {
 	 */
 	public function deactivate() {
 		wp_clear_scheduled_hook( Submissions\Retention::HOOK );
+		$this->container['log_cleanup']->unschedule();
 	}
 
 	/**

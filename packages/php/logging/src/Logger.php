@@ -10,103 +10,68 @@ namespace VuloLabs\Logging;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A plain-file debug log, one per plugin: timestamped, levelled entries, protected from
- * direct web access, trimmed once it grows past a size cap. One instance per consuming plugin.
- *
- * Also carries a second, independent log shape: JSON-per-line entries at a caller-chosen path
- * (`append()`/`read()`/`prune()`/`clear_path()`), for a plugin with its own private storage
- * folder (e.g. a backup vault) that wants structured, levelled entries there instead of in the
- * uploads-folder text file above. Plus static text-redaction helpers (`scrub_text()`,
- * `relative_paths()`) for callers that need to scrub text outside of a log line entirely, e.g.
- * an error message shown in a REST response.
+ * Per-plugin daily, one-file-per-severity JSONL debug log, plus generic JSON-per-line and text-redaction helpers.
  */
 class Logger {
 
-	/**
-	 * Plugin slug, used for the option names and the uploads subfolder.
-	 *
-	 * @var string
-	 */
+	/** Plugin slug, used for the option names. @var string */
 	private $slug;
 
-	/**
-	 * Largest size the log may reach, in bytes, before the oldest half is dropped.
-	 *
-	 * @var int
-	 */
+	/** Largest size a log file may reach, in bytes, before the oldest half is dropped. @var int */
 	private $max_bytes;
 
-	/**
-	 * Option holding the random part of the log file name.
-	 *
-	 * @var string
-	 */
-	private $file_option;
-
-	/**
-	 * Option gating whether writes actually happen.
-	 *
-	 * @var string
-	 */
+	/** Option gating whether writes actually happen. @var string */
 	private $enabled_option;
 
-	/**
-	 * Checkbox-array option gating the "Advanced" verbosity level. Stored as an array containing
-	 * the option name itself when on, empty array when off - the same convention zyra's own
-	 * toggle checkbox field uses. Empty string means the plugin has no advanced level at all.
-	 *
-	 * @var string
-	 */
+	/** Checkbox-array option gating the "Advanced" verbosity level. Empty string means none. @var string */
 	private $advanced_option;
 
-	/**
-	 * Resolves is_advanced() for a plugin whose settings aren't a flat WP option - e.g. one field
-	 * nested inside a per-tab settings array, read through the plugin's own settings helper.
-	 * Takes priority over $advanced_option when set.
-	 *
-	 * @var callable|null
-	 */
+	/** Resolves the Advanced toggle for a plugin whose setting isn't a flat WP option. Takes priority over $advanced_option. @var callable|null */
 	private $advanced_resolver;
 
-	/**
-	 * Uploads subfolder name.
-	 *
-	 * @var string
-	 */
-	private $dir_name;
-
-	/**
-	 * Secret values to remove from anything scrubbed or appended as JSON, e.g. a storage secret
-	 * in use. Only relevant to the JSON-per-line log shape below.
-	 *
-	 * @var string[]
-	 */
+	/** Secret values to redact from scrubbed/appended text. @var string[] */
 	private $secrets = array();
+
+	/** Plugin identifier for the daily storage subfolder and `plugin` field. Defaults to $slug. @var string */
+	private $plugin_id;
+
+	/** Days of daily storage LogCleanup keeps before deleting a date folder. @var int */
+	private $retention_days;
+
+	/** The eight severities the daily storage writes one file per, lowercase, PSR-3 order. @var string[] */
+	const SEVERITIES = array( 'debug', 'info', 'notice', 'warning', 'error', 'critical', 'alert', 'emergency' );
 
 	/**
 	 * Constructor.
 	 *
-	 * @param string $slug           Plugin slug - used for the option prefix (and the uploads subfolder, unless $dir_name is given).
-	 * @param int    $max_bytes      Size cap in bytes before the oldest half of the log is dropped.
-	 * @param string $enabled_option  Option name gating whether log() actually writes. Empty string means always on.
-	 * @param string $dir_name        Uploads subfolder name. Defaults to `{slug}-logs`; pass an existing plugin's own folder name to keep its current log file in place.
-	 * @param string $advanced_option Checkbox-array option name gating is_advanced()/log_advanced(). Empty string (the default) means the plugin has no Advanced level.
+	 * @param string $slug            Plugin slug.
+	 * @param int    $max_bytes       Size cap in bytes.
+	 * @param string $enabled_option  Option gating log(). Empty means always on.
+	 * @param string $advanced_option Checkbox-array option gating log_advanced(). Empty means no Advanced level.
+	 * @param string $plugin_id       Daily storage identifier. Defaults to $slug.
+	 * @param int    $retention_days  Days of daily storage to keep.
 	 */
-	public function __construct( string $slug, int $max_bytes = 524288, string $enabled_option = '', string $dir_name = '', string $advanced_option = '' ) {
-		$this->slug            = $slug;
-		$this->max_bytes       = $max_bytes;
-		$this->file_option     = $slug . '_log_file';
-		$this->enabled_option  = $enabled_option;
-		$this->dir_name        = '' !== $dir_name ? $dir_name : $slug . '-logs';
+	public function __construct( string $slug, int $max_bytes = 524288, string $enabled_option = '', string $advanced_option = '', string $plugin_id = '', int $retention_days = 30 ) {
+		$this->slug              = $slug;
+		$this->max_bytes         = $max_bytes;
+		$this->enabled_option    = $enabled_option;
 		$this->advanced_option   = $advanced_option;
 		$this->advanced_resolver = null;
+		$this->plugin_id         = '' !== $plugin_id ? $plugin_id : $slug;
+		$this->retention_days    = max( 1, $retention_days );
 	}
 
 	/**
-	 * Registers how to resolve whether the "Advanced" verbosity level is switched on, for a plugin
-	 * whose "Advanced" toggle lives nested inside its own per-tab settings array rather than as a
-	 * flat WP option - e.g.
-	 * `fn() => in_array( 'notifima_adv_log', Notifima()->setting->get_setting( 'notifima_adv_log', array() ), true )`.
+	 * Plugin slug, for LogCleanup's own per-plugin cron hook name.
+	 *
+	 * @return string
+	 */
+	public function plugin_slug(): string {
+		return $this->slug;
+	}
+
+	/**
+	 * Registers how to resolve the Advanced toggle for a plugin whose setting isn't a flat WP option.
 	 *
 	 * @param callable $resolver Returns a bool.
 	 * @return void
@@ -116,9 +81,7 @@ class Logger {
 	}
 
 	/**
-	 * Logs a verbose, "Advanced"-only entry - e.g. the full request/response of a call to an
-	 * external API a plugin integrates with, not just its usual messages and errors. A no-op when
-	 * the Advanced level is off, so call sites can log unconditionally without their own gating.
+	 * Logs a verbose, "Advanced"-only entry. No-op when the Advanced level is off.
 	 *
 	 * @param mixed  $message     Log message, Exception, or WP_Error.
 	 * @param array  $log_context Additional log context.
@@ -138,78 +101,15 @@ class Logger {
 	}
 
 	/**
-	 * Absolute path of the logs folder, creating it and its protection files if needed.
+	 * Writes one entry to the daily, one-file-per-severity JSONL storage. Unwraps an Exception/WP_Error automatically.
 	 *
-	 * @return string Empty string when the uploads folder cannot be used.
-	 */
-	private function dir(): string {
-		$uploads = wp_upload_dir( null, false );
-
-		if ( ! empty( $uploads['error'] ) ) {
-			return '';
-		}
-
-		$dir = trailingslashit( $uploads['basedir'] ) . $this->dir_name;
-
-		if ( ! is_dir( $dir ) ) {
-			wp_mkdir_p( $dir );
-		}
-
-		if ( ! file_exists( $dir . '/index.html' ) ) {
-			file_put_contents( $dir . '/index.html', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- one-off placeholder file.
-		}
-
-		if ( ! file_exists( $dir . '/.htaccess' ) ) {
-			file_put_contents( $dir . '/.htaccess', 'deny from all' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- one-off access rule.
-		}
-
-		return $dir;
-	}
-
-	/**
-	 * Absolute path of the log file itself, creating its random name on first use.
-	 *
-	 * @return string Empty string when the logs folder isn't usable.
-	 */
-	public function path(): string {
-		$dir = $this->dir();
-
-		if ( '' === $dir ) {
-			return '';
-		}
-
-		$filename = get_option( $this->file_option );
-
-		if ( ! $filename ) {
-			$filename = uniqid( 'error' ) . '.txt';
-			update_option( $this->file_option, $filename );
-		}
-
-		return $dir . '/' . $filename;
-	}
-
-	/**
-	 * Writes one entry to the log, in the same multi-line, context-rich shape every plugin's
-	 * own prior `Util::log()` used (so the zyra LogViewerInput's regex-based line parsing, and
-	 * anyone reading the raw file, sees the same thing they always did): one line per piece of
-	 * metadata (type, timestamp, file, line, stack, any extra context), then the message itself.
-	 * An Exception or WP_Error is unwrapped into that same metadata shape automatically.
-	 *
-	 * @param mixed  $message Log message, Exception, or WP_Error.
-	 * @param string $log_type Log level/type, e.g. 'INFO', 'WARNING', 'ERROR'.
+	 * @param mixed  $message     Log message, Exception, or WP_Error.
+	 * @param string $log_type    Log level/type, e.g. 'INFO', 'WARNING', 'ERROR'.
 	 * @param array  $log_context Additional log context.
 	 * @return bool
 	 */
 	public function log( $message = '', string $log_type = 'INFO', array $log_context = array() ): bool {
-		global $wpdb;
-
 		if ( '' !== $this->enabled_option && empty( get_option( $this->enabled_option ) ) ) {
-			return false;
-		}
-
-		$path = $this->path();
-
-		if ( '' === $path ) {
 			return false;
 		}
 
@@ -218,75 +118,48 @@ class Logger {
 			$log_context = array_merge(
 				$log_context,
 				array(
-					'exception_message' => $message->getMessage(),
-					'exception_code'    => $message->getCode(),
-					'exception_file'    => $message->getFile(),
-					'exception_line'    => $message->getLine(),
-					'exception_trace'   => $message->getTraceAsString(),
+					'exception_code'  => $message->getCode(),
+					'exception_file'  => $message->getFile(),
+					'exception_line'  => $message->getLine(),
+					'exception_trace' => $message->getTraceAsString(),
 				)
 			);
-			$message     = 'Exception occurred';
+			$message     = $message->getMessage();
 		} elseif ( $message instanceof \WP_Error ) {
 			$log_type    = 'WP_ERROR';
 			$log_context = array_merge(
 				$log_context,
 				array(
-					'error_code'    => $message->get_error_code(),
-					'error_message' => $message->get_error_message(),
-					'error_data'    => $message->get_error_data(),
+					'error_code' => $message->get_error_code(),
+					'error_data' => $message->get_error_data(),
 				)
 			);
-			$message     = 'WP_Error occurred';
+			$message     = $message->get_error_message();
 		}
 
-		if ( ! empty( $wpdb->last_error ) ) {
-			$log_context['db_error'] = $wpdb->last_error;
-			$log_context['db_query'] = $wpdb->last_query;
+		$log_context = $this->merge_db_error( $log_context );
+		$severity    = $this->normalize_severity( $log_type );
+		$dir         = $this->ensure_daily_dir( gmdate( 'Y-m-d' ) );
+
+		if ( '' === $dir ) {
+			return false;
 		}
 
-		$backtrace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 2 ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- deliberate, used only for the debug log's own caller metadata.
-		$caller    = $backtrace[1] ?? array();
-		$timestamp = current_time( 'mysql' );
+		$this->trim_if_oversized( $dir . '/' . $severity . '.log' );
 
-		$log_metadata = array_merge(
+		return $this->append(
+			$dir . '/' . $severity . '.log',
 			array(
-				'type'      => $log_type,
-				'timestamp' => $timestamp,
-				'file'      => $caller['file'] ?? '',
-				'line'      => $caller['line'] ?? '',
-				'stack'     => wp_debug_backtrace_summary(),
+				'plugin'  => $this->plugin_id,
+				'message' => is_scalar( $message ) ? (string) $message : wp_json_encode( $message ),
+				'context' => $log_context,
 			),
-			$log_context
+			$severity
 		);
-
-		$log_lines = array();
-
-		foreach ( $log_metadata as $context_key => $context_value ) {
-			if ( ! is_scalar( $context_value ) ) {
-				$context_value = wp_json_encode( $context_value );
-			}
-
-			$log_lines[] = sprintf( '%1$s : %2$s: %3$s', $timestamp, $context_key, trim( (string) $context_value ) );
-		}
-
-		$formatted_message = is_scalar( $message ) ? trim( (string) $message ) : wp_json_encode( $message );
-
-		$log_lines[] = sprintf( '%1$s : message: %2$s', $timestamp, trim( $formatted_message ) );
-
-		$this->trim_if_oversized( $path );
-
-		$existing = file_exists( $path ) ? file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read.file_get_contents -- local debug log, not a remote URL.
-		$entry    = implode( PHP_EOL, $log_lines ) . PHP_EOL;
-
-		if ( ! empty( $existing ) ) {
-			$entry = PHP_EOL . $entry;
-		}
-
-		return false !== file_put_contents( $path, $existing . $entry ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- debug log, not a remote URL.
 	}
 
 	/**
-	 * Drops the oldest half of the log once it passes the size cap.
+	 * Drops the oldest half of a log file once it passes the size cap.
 	 *
 	 * @param string $path Log file path.
 	 * @return void
@@ -303,122 +176,243 @@ class Logger {
 	}
 
 	/**
-	 * Returns up to $limit log lines, newest first.
+	 * Adds the last DB error/query to the log context, if there was one.
 	 *
-	 * @param int $limit Maximum number of lines to return.
-	 * @return string[]
+	 * @param array $log_context Additional log context.
+	 * @return array
 	 */
-	public function tail( int $limit = 100 ): array {
-		$path = $this->path();
+	private function merge_db_error( array $log_context ): array {
+		global $wpdb;
 
-		if ( '' === $path || ! file_exists( $path ) ) {
-			return array();
+		if ( ! empty( $wpdb->last_error ) ) {
+			$log_context['db_error'] = $wpdb->last_error;
+			$log_context['db_query'] = $wpdb->last_query;
 		}
 
-		$content = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read.file_get_contents -- local debug log, not a remote URL.
-
-		if ( empty( $content ) ) {
-			return array();
-		}
-
-		$lines = array_filter( explode( "\n", $content ) );
-
-		return array_reverse( array_slice( $lines, -$limit ) );
+		return $log_context;
 	}
 
 	/**
-	 * Returns up to $limit log entries as structured rows (type, timestamp, and the raw lines that
-	 * made up the entry), newest first, optionally filtered by type and/or a timestamp range - for a
-	 * Logs tab with a type dropdown and a date range, the way WooCommerce's own log viewer filters.
+	 * Maps a legacy log type onto one of the eight daily-storage severities, defaulting to 'info'.
 	 *
-	 * @param int    $limit     Maximum number of entries to return, after filtering.
-	 * @param string $type      Only entries whose `type` line matches this (case-insensitive), or '' for all.
-	 * @param string $date_from Only entries whose `timestamp` is on/after this (`Y-m-d`), or '' for no lower bound.
-	 * @param string $date_to   Only entries whose `timestamp` is on/before this (`Y-m-d`), or '' for no upper bound.
-	 * @return array[] Each entry: array{ type: string, timestamp: string, message: string, raw: string }.
+	 * @param string $log_type Log level/type.
+	 * @return string
 	 */
-	public function entries( int $limit = 100, string $type = '', string $date_from = '', string $date_to = '' ): array {
-		$path = $this->path();
+	private function normalize_severity( string $log_type ): string {
+		$log_type = strtolower( $log_type );
 
-		if ( '' === $path || ! file_exists( $path ) ) {
-			return array();
+		if ( in_array( $log_type, self::SEVERITIES, true ) ) {
+			return $log_type;
 		}
 
-		$content = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read.file_get_contents -- local debug log, not a remote URL.
+		$map = array(
+			'exception' => 'error',
+			'wp_error'  => 'error',
+			'advanced'  => 'debug',
+		);
 
-		if ( empty( $content ) ) {
-			return array();
+		return $map[ $log_type ] ?? 'info';
+	}
+
+	/**
+	 * Absolute path of the daily storage's root folder (no date/severity), without creating anything.
+	 *
+	 * @return string Empty string when the uploads folder cannot be used.
+	 */
+	public function daily_logs_root(): string {
+		$uploads = wp_upload_dir( null, false );
+
+		if ( ! empty( $uploads['error'] ) ) {
+			return '';
 		}
 
-		$blocks  = preg_split( "/\n{2,}/", trim( $content ) );
-		$entries = array();
+		return trailingslashit( $uploads['basedir'] ) . 'vulolabs-logs/' . $this->plugin_id;
+	}
 
-		foreach ( $blocks as $block ) {
-			$block = trim( $block );
+	/**
+	 * Creates a folder and its index.html/.htaccess protection files if needed.
+	 *
+	 * @param string $dir Absolute folder path.
+	 * @return string The same $dir, for chaining.
+	 */
+	private function protect_dir( string $dir ): string {
+		if ( ! is_dir( $dir ) ) {
+			wp_mkdir_p( $dir );
+		}
 
-			if ( '' === $block ) {
+		if ( ! file_exists( $dir . '/index.html' ) ) {
+			file_put_contents( $dir . '/index.html', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- one-off placeholder file.
+		}
+
+		if ( ! file_exists( $dir . '/.htaccess' ) ) {
+			file_put_contents( $dir . '/.htaccess', 'deny from all' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- one-off access rule.
+		}
+
+		return $dir;
+	}
+
+	/**
+	 * Absolute path of one date's folder, creating it and its protection files if needed.
+	 *
+	 * @param string $date `Y-m-d`.
+	 * @return string Empty string when the uploads folder cannot be used.
+	 */
+	private function ensure_daily_dir( string $date ): string {
+		$root = $this->daily_logs_root();
+
+		return '' !== $root ? $this->protect_dir( $root . '/' . $date ) : '';
+	}
+
+	/**
+	 * Inclusive list of `Y-m-d` dates between $from and $to (swapped if reversed), capped at 400.
+	 *
+	 * @param string $from `Y-m-d`.
+	 * @param string $to   `Y-m-d`.
+	 * @return string[]
+	 */
+	private function date_range( string $from, string $to ): array {
+		$from_ts = strtotime( $from . ' 00:00:00' ) ?: time();
+		$to_ts   = strtotime( $to . ' 00:00:00' ) ?: time();
+
+		if ( $from_ts > $to_ts ) {
+			$swap    = $from_ts;
+			$from_ts = $to_ts;
+			$to_ts   = $swap;
+		}
+
+		$dates = array();
+		$count = 0;
+
+		for ( $cursor = $from_ts; $cursor <= $to_ts && $count < 400; $cursor += DAY_IN_SECONDS, $count++ ) {
+			$dates[] = gmdate( 'Y-m-d', $cursor );
+		}
+
+		return $dates;
+	}
+
+	/**
+	 * Reads daily-storage entries across a date range, newest first.
+	 *
+	 * @param array $args { type, date_from, date_to, page, per_page }.
+	 * @return array{ items: array[], total: int, page: int, per_page: int }
+	 */
+	public function read_logs( array $args = array() ): array {
+		$type      = '' !== ( $args['type'] ?? '' ) ? strtolower( (string) $args['type'] ) : 'all';
+		$date_from = '' !== ( $args['date_from'] ?? '' ) ? (string) $args['date_from'] : gmdate( 'Y-m-d', time() - DAY_IN_SECONDS * $this->retention_days );
+		$date_to   = '' !== ( $args['date_to'] ?? '' ) ? (string) $args['date_to'] : gmdate( 'Y-m-d' );
+		$page      = max( 1, (int) ( $args['page'] ?? 1 ) );
+		$per_page  = min( 200, max( 1, (int) ( $args['per_page'] ?? 50 ) ) );
+
+		$severities = 'all' === $type ? self::SEVERITIES : array( $this->normalize_severity( $type ) );
+		$root       = $this->daily_logs_root();
+		$entries    = array();
+
+		if ( '' !== $root ) {
+			foreach ( $this->date_range( $date_from, $date_to ) as $date ) {
+				foreach ( $severities as $severity ) {
+					$path = $root . '/' . $date . '/' . $severity . '.log';
+
+					if ( ! is_readable( $path ) ) {
+						continue;
+					}
+
+					foreach ( $this->read( $path, 1000 ) as $row ) {
+						$entries[] = array(
+							'type'      => strtoupper( $severity ),
+							'timestamp' => (string) ( $row['time'] ?? '' ),
+							'message'   => (string) ( $row['message'] ?? '' ),
+							'raw'       => (string) wp_json_encode( $row ),
+						);
+					}
+				}
+			}
+		}
+
+		usort(
+			$entries,
+			static function ( $a, $b ) {
+				return strcmp( (string) $b['timestamp'], (string) $a['timestamp'] );
+			}
+		);
+
+		$total = count( $entries );
+
+		return array(
+			'items'    => array_slice( $entries, ( $page - 1 ) * $per_page, $per_page ),
+			'total'    => $total,
+			'page'     => $page,
+			'per_page' => $per_page,
+		);
+	}
+
+	/**
+	 * Formats matching daily-storage entries as plain text lines, for the download endpoint.
+	 *
+	 * @param array $args { type, date_from, date_to }.
+	 * @return string
+	 */
+	public function download_logs( array $args = array() ): string {
+		$args['page']     = 1;
+		$args['per_page'] = 100000;
+
+		$lines = array();
+
+		foreach ( $this->read_logs( $args )['items'] as $item ) {
+			$lines[] = sprintf( '[%1$s] %2$s: %3$s', $item['timestamp'], $item['type'], $item['message'] );
+		}
+
+		return implode( "\n", $lines ) . "\n";
+	}
+
+	/**
+	 * Deletes matching daily-storage severity files, leaving unrelated dates/severities untouched. Removes a date folder once empty.
+	 *
+	 * @param array $args { type, date_from, date_to }.
+	 * @return array{ deleted_files: int }
+	 */
+	public function delete_logs( array $args = array() ): array {
+		$type      = '' !== ( $args['type'] ?? '' ) ? strtolower( (string) $args['type'] ) : 'all';
+		$date_from = '' !== ( $args['date_from'] ?? '' ) ? (string) $args['date_from'] : '0000-00-00';
+		$date_to   = '' !== ( $args['date_to'] ?? '' ) ? (string) $args['date_to'] : gmdate( 'Y-m-d' );
+
+		$severities = 'all' === $type ? self::SEVERITIES : array( $this->normalize_severity( $type ) );
+		$root       = $this->daily_logs_root();
+
+		if ( '' === $root || ! is_dir( $root ) ) {
+			return array( 'deleted_files' => 0 );
+		}
+
+		$deleted   = 0;
+		$date_dirs = @scandir( $root ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- the plugin's own log root; a transient read failure must not fatal.
+
+		if ( false === $date_dirs ) {
+			return array( 'deleted_files' => 0 );
+		}
+
+		foreach ( $date_dirs as $date ) {
+			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) || $date < $date_from || $date > $date_to ) {
 				continue;
 			}
 
-			$entry = array(
-				'type'      => '',
-				'timestamp' => '',
-				'message'   => '',
-				'raw'       => $block,
-			);
+			foreach ( $severities as $severity ) {
+				$path = $root . '/' . $date . '/' . $severity . '.log';
 
-			foreach ( explode( "\n", $block ) as $line ) {
-				if ( preg_match( '/^(.*?) : (type|timestamp|message): (.*)$/', $line, $m ) ) {
-					if ( '' === $entry['timestamp'] ) {
-						$entry['timestamp'] = trim( $m[1] );
-					}
-
-					$entry[ $m[2] ] = trim( $m[3] );
+				if ( file_exists( $path ) ) {
+					wp_delete_file( $path );
+					++$deleted;
 				}
 			}
 
-			if ( '' !== $type && 0 !== strcasecmp( $entry['type'], $type ) ) {
-				continue;
+			$remaining = array_diff( (array) @scandir( $root . '/' . $date ), array( '.', '..', 'index.html', '.htaccess' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- best-effort emptiness check, not required for correctness.
+
+			if ( empty( $remaining ) ) {
+				wp_delete_file( $root . '/' . $date . '/index.html' );
+				wp_delete_file( $root . '/' . $date . '/.htaccess' );
+				@rmdir( $root . '/' . $date ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- best-effort folder cleanup, not required for correctness.
 			}
-
-			$entry_date = substr( $entry['timestamp'], 0, 10 );
-
-			if ( '' !== $date_from && $entry_date < $date_from ) {
-				continue;
-			}
-
-			if ( '' !== $date_to && $entry_date > $date_to ) {
-				continue;
-			}
-
-			$entries[] = $entry;
 		}
 
-		return array_slice( array_reverse( $entries ), 0, max( 1, $limit ) );
-	}
-
-	/**
-	 * Deletes the log file and forgets its filename.
-	 *
-	 * @return void
-	 */
-	public function clear() {
-		$path = $this->path();
-
-		if ( '' !== $path && file_exists( $path ) ) {
-			wp_delete_file( $path );
-		}
-
-		delete_option( $this->file_option );
-	}
-
-	/**
-	 * Current log file's basename, for the download endpoint.
-	 *
-	 * @return string
-	 */
-	public function filename(): string {
-		return (string) get_option( $this->file_option, '' );
+		return array( 'deleted_files' => $deleted );
 	}
 
 	/**
@@ -432,8 +426,7 @@ class Logger {
 	}
 
 	/**
-	 * Scrubs arbitrary text the same way a logged `message` field is scrubbed - for callers that
-	 * reuse the registered secrets outside of a log line, e.g. a failure notification email.
+	 * Scrubs arbitrary text the same way a logged `message` field is scrubbed.
 	 *
 	 * @param string $text Raw text.
 	 * @return string
@@ -443,9 +436,7 @@ class Logger {
 	}
 
 	/**
-	 * Removes anything that looks like a credential, and shortens absolute paths to ones relative to
-	 * the WordPress folder. Static so callers without a Logger instance (e.g. formatting an error
-	 * message for display, not for a log line) can scrub text too.
+	 * Removes anything that looks like a credential, and shortens absolute paths to relative ones.
 	 *
 	 * @param string   $text    Raw text (a provider response, a PHP error...).
 	 * @param string[] $secrets Known secret values to remove verbatim.
@@ -462,7 +453,7 @@ class Logger {
 			}
 		}
 
-		// Authorization headers, signatures, and key/token/password pairs in query strings, XML or JSON.
+		// Auth headers, signatures, and key/token/password pairs.
 		$text = preg_replace( '/(authorization\s*[:=]\s*)(?:(?:basic|bearer|aws4-hmac-sha256)\s+)?[^\s,]{4,}/i', '$1[redacted]', $text );
 		$text = preg_replace( '/((?:x-amz-signature|x-amz-credential|signature|credential)=)[^\s&"\']{4,}/i', '$1[redacted]', $text );
 		$text = preg_replace( '/((?:api[_-]?key|api[_-]?secret|secret[_-]?key|access[_-]?key|auth[_-]?token|access[_-]?token|password|passwd|passphrase|private[_-]?key|secret)["\']?\s*[:=]\s*["\']?)[^\s"\'&,}<]{4,}/i', '$1[redacted]', $text );
@@ -499,8 +490,7 @@ class Logger {
 	}
 
 	/**
-	 * Appends one JSON line to a caller-chosen path. Any `message` field is scrubbed of secrets
-	 * and markup first.
+	 * Appends one JSON line to a caller-chosen path, scrubbing any `message` field first.
 	 *
 	 * @param string $path   Absolute file path to append to.
 	 * @param array  $fields Arbitrary fields merged into `time` and a normalized `level`.
@@ -516,7 +506,7 @@ class Logger {
 			array_merge(
 				array(
 					'time'  => gmdate( 'Y-m-d H:i:s' ),
-					'level' => in_array( $level, array( 'warning', 'error' ), true ) ? $level : 'info',
+					'level' => in_array( $level, self::SEVERITIES, true ) ? $level : 'info',
 				),
 				$fields
 			)
@@ -546,7 +536,7 @@ class Logger {
 			return array();
 		}
 
-		// Only the tail is needed; a long log is not read whole.
+		// Only the tail is needed.
 		if ( $size > $this->max_bytes ) {
 			fseek( $handle, -$this->max_bytes, SEEK_END );
 			fgets( $handle );
@@ -591,8 +581,7 @@ class Logger {
 	}
 
 	/**
-	 * Deletes a log file at a caller-chosen path (the JSON-per-line shape; see `clear()` for the
-	 * text-log shape's own file).
+	 * Deletes a log file at a caller-chosen path (the JSON-per-line shape).
 	 *
 	 * @param string $path Absolute file path.
 	 * @return void

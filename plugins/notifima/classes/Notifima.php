@@ -62,6 +62,7 @@ class Notifima {
         $this->container['block_paths']    = array();
         $this->container['is_dev']         = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->container['logger']         = new \VuloLabs\Logging\Logger( 'notifima' );
+        $this->container['log_cleanup']    = new \VuloLabs\Logging\LogCleanup( $this->container['logger'] );
 
         add_action( 'init', array( $this, 'set_default_value' ) );
         // Activation Hooks.
@@ -139,6 +140,7 @@ class Notifima {
         delete_option( 'stock_manager_installed' );
         $this->set_default_value();
         $this->container['install'] = new Install();
+        $this->log_cleanup->schedule();
     }
 
     /**
@@ -149,6 +151,7 @@ class Notifima {
     public function deactivate() {
         wp_clear_scheduled_hook( 'notifima_retry_notification_cron_job' );
         wp_clear_scheduled_hook( 'notifima_batch_notification_cron_job' );
+        $this->log_cleanup->unschedule();
 
         delete_option( 'notifima_installed' );
     }
@@ -185,6 +188,10 @@ class Notifima {
         $this->container['current_user_id'] = get_current_user_id();
         $this->container['util']            = new Utill();
         $this->container['setting']         = new Setting();
+
+        // Keep the daily-logs retention sweep scheduled even for a site that was already active
+        // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
+        $this->log_cleanup->schedule();
 
         // "Advanced" log level: on top of the usual messages/errors, also logs every notification
         // send attempt (recipient, product, result). Off by default, toggled in Settings > Logs.

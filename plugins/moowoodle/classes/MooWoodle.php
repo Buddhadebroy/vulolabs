@@ -62,6 +62,8 @@ final class MooWoodle {
         $this->services['moowoodle_logs_dir'] = ( trailingslashit( wp_upload_dir( null, false )['basedir'] ) . 'mw-logs' );
         $this->services['is_dev']             = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->services['plugin_base']        = plugin_basename( $file );
+        $this->services['logger']             = new \VuloLabs\Logging\Logger( 'moowoodle' );
+        $this->services['log_cleanup']         = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
         // activation and deactivation hook.
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -83,6 +85,8 @@ final class MooWoodle {
         $this->services['install'] = new Installer();
         add_rewrite_endpoint( 'my-courses', EP_ROOT | EP_PAGES );
         flush_rewrite_rules();
+
+        $this->services['log_cleanup']->schedule();
     }
 
     /**
@@ -93,6 +97,8 @@ final class MooWoodle {
     public function deactivate() {
 		// Nothing to write now.
         flush_rewrite_rules();
+
+        $this->services['log_cleanup']->unschedule();
     }
 
     /**
@@ -140,7 +146,9 @@ final class MooWoodle {
 
 		$this->services['util']             = new Util();
         $this->services['setting']          = new Setting();
-        $this->services['logger']           = new \VuloLabs\Logging\Logger( 'moowoodle', 524288, '', 'mw-logs' );
+        // Keep the daily-logs retention sweep scheduled even for a site that was already active
+        // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
+        $this->services['log_cleanup']->schedule();
 		$this->services['rest']             = new Rest();
         $this->services['abilities']        = new Abilities();
 		$this->services['course']           = new Core\Course();

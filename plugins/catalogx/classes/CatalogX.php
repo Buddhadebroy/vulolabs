@@ -62,6 +62,8 @@ final class CatalogX {
         $this->services['render_quote_btn_via']   = '';
         $this->services['is_dev']                 = defined( 'WP_ENV' ) && WP_ENV === 'development';
         $this->services['date_format']            = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+        $this->services['logger']                 = new \VuloLabs\Logging\Logger( 'catalogx' );
+        $this->services['log_cleanup']             = new \VuloLabs\Logging\LogCleanup( $this->services['logger'] );
 
         register_activation_hook( $file, array( $this, 'activate' ) );
         register_deactivation_hook( $file, array( $this, 'deactivate' ) );
@@ -171,7 +173,6 @@ final class CatalogX {
         $this->services['setting']         = new Setting();
         $this->services['admin']           = new Admin();
         $this->services['frontend']        = new Frontend();
-        $this->services['logger']          = new \VuloLabs\Logging\Logger( 'catalogx', 524288, '', 'catalogx-logs' );
         $this->services['rest']            = new RestAPI\Rest();
         $this->services['util']            = new Utill();
         $this->services['modules']         = new Modules();
@@ -180,6 +181,10 @@ final class CatalogX {
         $this->services['quotecart']       = new Core\QuoteCart();
         $this->services['communications']  = new Communications();
         $this->services['engagement']      = new EngagementProvider();
+        // Keep the daily-logs retention sweep scheduled even for a site that was already active
+        // before this cron was introduced (wp_next_scheduled() inside schedule() prevents a duplicate).
+        $this->services['log_cleanup']->schedule();
+
         // Load all active modules.
         $this->services['modules']->load_active_modules();
 
@@ -218,6 +223,8 @@ final class CatalogX {
             add_option( Utill::CATALOGX_OTHER_SETTINGS['installed'], true );
             add_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'], true );
         }
+
+        $this->services['log_cleanup']->schedule();
     }
 
     /**
@@ -229,6 +236,8 @@ final class CatalogX {
         delete_option( Utill::CATALOGX_OTHER_SETTINGS['installed'] );
         delete_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_page_install'] );
         flush_rewrite_rules();
+
+        $this->services['log_cleanup']->unschedule();
     }
 
     /**
