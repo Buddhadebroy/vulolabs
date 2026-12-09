@@ -68,6 +68,8 @@ declare global {
 		edit_order_capability: any;
 		all_verification_methods: any;
 		tinymceApiKey: string;
+		tinymceScriptSrc: string;
+		world_atlas_url: string;
 		shipping_methods: any;
 		state_list: any;
 		module_page_url: string;

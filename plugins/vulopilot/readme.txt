@@ -449,6 +449,20 @@ By default, scans provide findings and recommendations.
 
 Supported one-click fixes require approval. If you enable Pro automation, review the actions and conditions configured for each workflow.
 
+== External services ==
+
+VuloPilot does not connect to any external service by default. The service below is used only if you choose to enable it.
+
+= Google Tag Manager (optional) =
+
+If you enter a Google Tag Manager container ID in Scanning > SEO & Content > Tag Manager, every visitor's browser loads Google's Tag Manager script for that container, and any tags/triggers you have configured in your own Tag Manager account then run on your site as Google Tag Manager normally does. VuloPilot itself sends nothing to Google beyond loading this script with the container ID you provided.
+
+* Service: Google Tag Manager
+* Terms of Service: https://marketingplatform.google.com/about/analytics/terms/us/
+* Privacy Policy: https://policies.google.com/privacy
+
+Mention this in your own privacy policy. Sites without a configured container ID load nothing from Google Tag Manager.
+
 == Source Code ==
 
 VuloPilot's admin interface, scanners and dashboard widgets are built with React/TypeScript and compiled with webpack into `assets/js/index.js` and `assets/js/vendors.js`. The human-readable source for these bundles - everything under `src/`, plus `webpack.config.js` - is public:

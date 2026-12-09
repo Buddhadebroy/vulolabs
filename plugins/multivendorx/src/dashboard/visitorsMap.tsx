@@ -6,8 +6,7 @@ import { getApiLink } from '@zyra/core';
 import { ComposableMap, Geographies, Geography } from 'react-simple-maps';
 import { formatLocalDate } from '@/services/commonFunction';
 
-const GEO_URL =
-	'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
+const GEO_URL = appLocalizer.world_atlas_url;
 
 type MapStats = {
 	[countryCode: string]: {
