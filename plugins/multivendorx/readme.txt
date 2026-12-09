@@ -227,6 +227,28 @@ Ans. You can find the documentation of our REST API on the [MultiVendorX REST AP
 = MultiVendorX is awesome! Can I contribute? =
 Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/multivendorx/MultiVendorX) :)
 
+== External services ==
+
+MultiVendorX does not connect to any external service by default. The services below are used only if you choose to enable them, for the shipping-zone map in the Store Shipping module.
+
+= Google Maps (optional) =
+
+If you enter a Google Maps API key and choose Google Maps as your shipping-zone map provider, the page loads Google's Maps JavaScript API for every visitor who views that map, and Google receives information about the visitor's device and browsing behaviour while the map is displayed.
+
+* Service: Google Maps Platform
+* Terms of Service: https://cloud.google.com/maps-platform/terms
+* Privacy Policy: https://policies.google.com/privacy
+
+= Mapbox (optional) =
+
+If you enter a Mapbox access token and choose Mapbox as your shipping-zone map provider, the page loads Mapbox GL JS and its stylesheet from Mapbox's servers, and sends map-tile and, for address lookups, geocoding requests to Mapbox for every visitor who views that map.
+
+* Service: Mapbox
+* Terms of Service: https://www.mapbox.com/legal/tos
+* Privacy Policy: https://www.mapbox.com/legal/privacy
+
+Mention whichever of these you enable in your own privacy policy. Without a configured API key/token, no map loads and nothing is sent to either service.
+
 == Source Code ==
 
 The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`block/` bundles) is compiled with webpack. Its human-readable source - everything under `src/`, plus `webpack.config.js` and the build command (`pnpm build`, see `package.json`) - is public:
