@@ -649,13 +649,14 @@ class TestSubmissions extends TestCase {
 			'source' => 'ad',
 		);
 
-		$text = Formatter::fill( "Hi {name}, plan {plan}, {missing}!\n{all_fields}\n{form_title}", $form, $values );
+		$text = Formatter::fill( "Hi {name}, plan {plan}, {missing}!\n{all_fields}\n{form_title}\n{admin_email}", $form, $values );
 
 		$this->assertStringContainsString( 'Hi Jane Doe, plan Professional, !', $text );
 		$this->assertStringContainsString( 'CV: cv.pdf', $text );
 		$this->assertStringNotContainsString( 'abc/def.pdf', $text, 'A stored file path never leaves the server.' );
 		$this->assertStringNotContainsString( 'Source: ad', $text, 'Hidden fields are left out of {all_fields}.' );
 		$this->assertStringContainsString( 'Contact', $text );
+		$this->assertStringContainsString( get_option( 'admin_email' ), $text );
 	}
 
 	public function test_email_notification_is_built_safely_and_recorded_as_handed_off() {
