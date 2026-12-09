@@ -23,6 +23,7 @@ interface ApiResponse {
     unsubscribe_button?: {
         text: string;
     };
+    unsubscribe_token?: string;
 }
 
 const SubscribeForm: React.FC<SubscribeFormProps> = ({
@@ -61,6 +62,7 @@ const SubscribeForm: React.FC<SubscribeFormProps> = ({
                 customer_email: response.customer_email,
                 product_id: response.product_id,
                 variation_id: response.variation_id,
+                unsubscribe_token: response.unsubscribe_token,
             },
         })
             .then(({ data }: { data: ApiResponse }) => {
