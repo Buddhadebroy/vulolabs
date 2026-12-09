@@ -344,6 +344,8 @@ The files under `assets/` (admin bundle, public form and embed scripts, block ed
 
 = 1.0.4 - 2026-12-09 =
 * Added    - Compatibility of WordPress 7.2.
+* Added    - `{admin_email}` tag, usable in notification subjects and messages.
+* Fixed    - Forms imported from WPForms could show unfilled tags in notification emails.
 
 = 1.0.3 - 2026-11-30 =
 * Added  - Optional country-code dropdown to the phone field, supporting a complete list of international dialing codes, with separate styling, phone number formatting, and input sanitization.

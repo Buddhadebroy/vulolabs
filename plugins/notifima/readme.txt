@@ -176,6 +176,9 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bun
 
 = 3.2.2 - 2026-12-09 =
 * Added     - Compatibility of WordPress 7.2.
+* Fixed     - Guest unsubscribe requests now require a signed ownership token instead of trusting the email address alone.
+* Fixed     - Possible unclosed output buffer when the stock notification form REST endpoint hit an error.
+* Fixed     - Admin assets were not reliably skipped on screens outside the plugin's own pages.
 
 = 3.2.1 - 2026-12-02 =
 * Updated   - Basic subscription fields stay built into this plugin; advanced form fields and customisation are supported via VuloForm.
