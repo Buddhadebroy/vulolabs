@@ -109,7 +109,7 @@ class Util {
 	 * @return bool
 	 */
 	public static function moowoodle_is_populated() {
-		return apply_filters( 'kothay_dabba_moowoodle', false );
+		return apply_filters( 'moowoodle_is_data_populated', false );
 	}
 
 	/**

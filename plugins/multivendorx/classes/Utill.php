@@ -266,7 +266,7 @@ class Utill {
      * @return bool
      */
     public static function multivendorx_is_populated() {
-        return apply_filters( 'kothay_dabba_multivendorx', false );
+        return apply_filters( 'multivendorx_is_data_populated', false );
     }
     /**
      * Check if a WordPress plugin is active
