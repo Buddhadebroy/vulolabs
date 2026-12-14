@@ -174,7 +174,7 @@ const QuoteRequests = () => {
                     'woocommerce-catalog-enquiry'
                 )}
                 headerTitle={__('Quote Requests', 'woocommerce-catalog-enquiry')}
-                buttons={catalogxAppLocalizer.show_placeholder ? [
+                buttons={catalogxAppLocalizer.data_populated ? [
                     {
                         label: __('Add Quote', 'woocommerce-catalog-enquiry'),
                         icon: 'plus',

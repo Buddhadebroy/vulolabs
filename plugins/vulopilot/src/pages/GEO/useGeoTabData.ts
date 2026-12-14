@@ -78,7 +78,7 @@ export const useGeoVisibilitySnapshot = (): {
 	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
-		if (!vulopilotAppLocalizer.show_placeholder) {
+		if (!vulopilotAppLocalizer.data_populated) {
 			setIsLoading(false);
 			return;
 		}

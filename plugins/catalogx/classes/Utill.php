@@ -86,7 +86,7 @@ class Utill {
      *
      * @return bool
      */
-    public static function is_khali_dabba() {
+    public static function catalogx_is_populated() {
         return apply_filters( 'kothay_dabba_catalogx', false );
     }
 

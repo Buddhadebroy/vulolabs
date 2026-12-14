@@ -8,7 +8,7 @@ import SubscribersList from '../SubscribersList';
 ( global as any ).notifimaAppLocalizer = {
 	nonce: 'test-nonce',
 	apiUrl: 'https://example.test/wp-json',
-	show_placeholder: false,
+	data_populated: false,
 };
 
 describe( 'formatLocalDate', () => {

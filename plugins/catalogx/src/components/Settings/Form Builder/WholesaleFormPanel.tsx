@@ -108,7 +108,7 @@ const WholesaleFormPanel: React.FC = () => {
 		loadErrorMessage
 	);
 
-	if (!catalogxAppLocalizer.show_placeholder || !wholesale) {
+	if (!catalogxAppLocalizer.data_populated || !wholesale) {
 		return (
 			<ShowProPopup
 				feature={{

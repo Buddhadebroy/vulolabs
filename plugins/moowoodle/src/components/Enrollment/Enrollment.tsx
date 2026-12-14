@@ -174,7 +174,7 @@ const Enrollment: React.FC = () => {
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
-					{moowoodleAppLocalizer.show_placeholder ? (
+					{moowoodleAppLocalizer.data_populated ? (
 						hasNoRecords ? (
 							<LockedPreview
 								feature={{

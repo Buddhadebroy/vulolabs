@@ -8,7 +8,7 @@ declare global {
 		shop_url: string;
 		video_url: string;
 		tab_name: string;
-		show_placeholder: boolean;
+		data_populated: boolean;
 		account_menu: any;
 		admin_settings: any; // Use a more specific type if possible
 		wc_email_url: string;

@@ -163,7 +163,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: EXPERTS_URL,
 	},
-	...(catalogxAppLocalizer.show_placeholder
+	...(catalogxAppLocalizer.data_populated
 		? [
 				{
 					icon: 'person',
@@ -246,7 +246,7 @@ const DashboardTab: React.FC<object> = () => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!catalogxAppLocalizer.show_placeholder;
+	const isPro = !!catalogxAppLocalizer.data_populated;
 
 	useEffect(() => {
 		axios

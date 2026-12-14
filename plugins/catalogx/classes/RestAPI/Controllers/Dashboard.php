@@ -112,7 +112,7 @@ class Dashboard extends \WP_REST_Controller {
 				'period_days'    => $period_days,
 				'period_choices' => self::PERIOD_CHOICES,
 				'currency'       => get_woocommerce_currency(),
-				'show_placeholder' => Utill::is_khali_dabba(),
+				'data_populated' => Utill::catalogx_is_populated(),
 				'features'       => $this->get_feature_state(),
 				'enquiries'      => $this->get_enquiry_counts( $enquiries, $period ),
 				'quotes'         => $this->get_quote_counts( $quotes, $period, $quote_on ),

@@ -261,7 +261,7 @@ const SeoSiteWideIssuesTable = ({
 				height="auto"
 				position="lightbox"
 			>
-				{vulopilotAppLocalizer.show_placeholder ? (
+				{vulopilotAppLocalizer.data_populated ? (
 					<ShowProPopup moduleName="one-click-fix" />
 				) : (
 					<ShowProPopup />

@@ -98,7 +98,7 @@ class Utill {
      *
      * @return bool
      */
-    public static function is_khali_dabba() {
+    public static function notifima_is_populated() {
         return apply_filters( 'kothay_dabba_notifima', false );
     }
 

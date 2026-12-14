@@ -265,7 +265,7 @@ class Utill {
      *
      * @return bool
      */
-    public static function is_khali_dabba() {
+    public static function multivendorx_is_populated() {
         return apply_filters( 'kothay_dabba_multivendorx', false );
     }
     /**

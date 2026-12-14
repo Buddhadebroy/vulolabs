@@ -145,7 +145,7 @@ const isBannerDismissed = (): boolean => {
 const App = () => (
 	<>
 		<SearchHeader />
-		{!catalogxAppLocalizer.show_placeholder && !isBannerDismissed() && (
+		{!catalogxAppLocalizer.data_populated && !isBannerDismissed() && (
 			<NoticeComponent
 				uniqueKey="banner"
 				type="banner"

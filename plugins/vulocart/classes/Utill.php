@@ -154,7 +154,7 @@ class Utill {
      *
      * @return bool
      */
-    public function is_khali_dabba(): bool {
+    public function vulocart_is_populated(): bool {
         return (bool) apply_filters( 'kothay_dabba_vulocart', false );
     }
 }

@@ -108,7 +108,7 @@ class Util {
 	 *
 	 * @return bool
 	 */
-	public static function is_khali_dabba() {
+	public static function moowoodle_is_populated() {
 		return apply_filters( 'kothay_dabba_moowoodle', false );
 	}
 

@@ -40,7 +40,7 @@ export function ListGate({
 	empty,
 	children,
 }: ListGateProps) {
-	if (!catalogxAppLocalizer.show_placeholder) {
+	if (!catalogxAppLocalizer.data_populated) {
 		return <LockedPreview feature={feature}>{sample}</LockedPreview>;
 	}
 

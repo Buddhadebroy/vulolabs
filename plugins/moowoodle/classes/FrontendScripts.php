@@ -316,7 +316,7 @@ class FrontendScripts {
 					'use_rest'     => true,
 					'use_settings' => true,
 					'data'         => array(
-						'show_placeholder' => Util::is_khali_dabba(),
+						'data_populated' => Util::moowoodle_is_populated(),
 						'shop_url'        => MOOWOODLE_PRO_SHOP_URL,
 						'account_menu'    => self::get_account_menu(),
 						'wc_email_url'    => admin_url( '/admin.php?page=wc-settings&tab=email&section=enrollmentemail' ),
@@ -354,7 +354,7 @@ class FrontendScripts {
 					'data'        => apply_filters(
 						'moowoodle_moodle_enrollment_mapping_data',
 						array(
-							'show_placeholder'  => MooWoodle()->util->is_khali_dabba(),
+							'data_populated'  => MooWoodle()->util->moowoodle_is_populated(),
 							'postId'           => $post ? $post->ID : '',
 							'linkType'         => $default_type ?? '',
 							'linkedItemId'     => $selected_id ?? '',

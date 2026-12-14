@@ -29,7 +29,7 @@ const ProLockedCard = ({ moduleName, buttonText }: ProLockedCardProps) => {
 				height="auto"
 				position="lightbox"
 			>
-				{vulopilotAppLocalizer.show_placeholder && moduleName ? (
+				{vulopilotAppLocalizer.data_populated && moduleName ? (
 					<ShowProPopup moduleName={moduleName} />
 				) : (
 					<ShowProPopup />
