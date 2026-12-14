@@ -75,14 +75,14 @@ class DeactivationNotice {
 				'source'   => 'multivendorx',
 				'priority' => 'immediate',
 				'content'  => array(
-					'title'       => __( 'MultiVendorX migration complete', 'multivendorx' ),
-					'description' => __( 'Your order and commission data has been migrated to MultiVendorX. The previous marketplace plugin is still active - deactivate it now?', 'multivendorx' ),
+					'title'       => __( 'MultiVendorX migration complete', 'dc-woocommerce-multi-vendor' ),
+					'description' => __( 'Your order and commission data has been migrated to MultiVendorX. The previous marketplace plugin is still active - deactivate it now?', 'dc-woocommerce-multi-vendor' ),
 					'layout'      => 'card',
 				),
 				'actions'  => array(
 					array(
 						'id'    => 'deactivate',
-						'label' => __( 'Deactivate now', 'multivendorx' ),
+						'label' => __( 'Deactivate now', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'url',
 						'url'   => wp_nonce_url(
 							add_query_arg( 'action', self::ACTION, admin_url( 'admin-post.php' ) ),
@@ -91,7 +91,7 @@ class DeactivationNotice {
 					),
 					array(
 						'id'    => 'dismiss',
-						'label' => __( 'Not now', 'multivendorx' ),
+						'label' => __( 'Not now', 'dc-woocommerce-multi-vendor' ),
 						'type'  => 'dismiss',
 					),
 				),
@@ -108,7 +108,7 @@ class DeactivationNotice {
 		check_admin_referer( self::ACTION );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to do this.', 'multivendorx' ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'dc-woocommerce-multi-vendor' ) );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';

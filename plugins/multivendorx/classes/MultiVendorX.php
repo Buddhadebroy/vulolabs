@@ -239,9 +239,9 @@ final class MultiVendorX {
      */
     public function load_plugin_textdomain() {
         if ( version_compare( $GLOBALS['wp_version'], '6.7', '<' ) ) {
-            load_plugin_textdomain( 'multivendorx', false, plugin_basename( dirname( __DIR__ ) ) . '/languages' );
+            load_plugin_textdomain( 'dc-woocommerce-multi-vendor', false, plugin_basename( dirname( __DIR__ ) ) . '/languages' );
         } else {
-            load_textdomain( 'multivendorx', WP_LANG_DIR . '/plugins/dc-woocommerce-multi-vendor-' . determine_locale() . '.mo' );
+            load_textdomain( 'dc-woocommerce-multi-vendor', WP_LANG_DIR . '/plugins/dc-woocommerce-multi-vendor-' . determine_locale() . '.mo' );
         }
     }
 
@@ -256,12 +256,12 @@ final class MultiVendorX {
     public function plugin_row_meta( $links, $file ) {
         if ( MultiVendorX()->plugin_base === $file ) {
             $row_meta = array(
-                'docs'    => '<a href="https://multivendorx.com/docs/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx" aria-label="' . esc_attr__( 'View WooCommerce documentation', 'multivendorx' ) . '" target="_blank">' . esc_html__( 'Docs', 'multivendorx' ) . '</a>',
-                'support' => '<a href="https://wordpress.org/support/plugin/dc-woocommerce-product-vendor/" aria-label="' . esc_attr__( 'Visit community forums', 'multivendorx' ) . '" target="_blank">' . esc_html__( 'Support', 'multivendorx' ) . '</a>',
+                'docs'    => '<a href="https://multivendorx.com/docs/?utm_source=wpadmin&utm_medium=pluginsettings&utm_campaign=multivendorx" aria-label="' . esc_attr__( 'View WooCommerce documentation', 'dc-woocommerce-multi-vendor' ) . '" target="_blank">' . esc_html__( 'Docs', 'dc-woocommerce-multi-vendor' ) . '</a>',
+                'support' => '<a href="https://wordpress.org/support/plugin/dc-woocommerce-product-vendor/" aria-label="' . esc_attr__( 'Visit community forums', 'dc-woocommerce-multi-vendor' ) . '" target="_blank">' . esc_html__( 'Support', 'dc-woocommerce-multi-vendor' ) . '</a>',
             );
 
             if ( ! Utill::is_khali_dabba() ) {
-                $row_meta['go_pro'] = '<a href="' . MULTIVENDORX_PRO_SHOP_URL . '" class="multivendorx-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'multivendorx' ) . '</a>';
+                $row_meta['go_pro'] = '<a href="' . MULTIVENDORX_PRO_SHOP_URL . '" class="multivendorx-pro-plugin" target="_blank" style="font-weight: 700;background: linear-gradient(110deg, rgb(63, 20, 115) 0%, 25%, rgb(175 59 116) 50%, 75%, rgb(219 75 84) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">' . __( 'Upgrade to Pro', 'dc-woocommerce-multi-vendor' ) . '</a>';
             }
 
             return array_merge( $links, $row_meta );
