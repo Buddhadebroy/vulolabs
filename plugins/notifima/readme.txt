@@ -168,7 +168,7 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bun
 
 = Usage diagnostics (optional) =
 
-An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, notification settings) with VuloCloud, a service operated by VuloLabs, to help us improve Notifima. It never collects your subscribers' personal information or email addresses. Nothing is sent unless you accept.
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, notification settings) with VuloCloud (VuloLabs) to improve Notifima. No subscriber personal info or email addresses are collected. Nothing is sent without consent.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 

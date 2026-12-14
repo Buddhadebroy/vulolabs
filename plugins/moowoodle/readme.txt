@@ -194,7 +194,7 @@ MooWoodle's core feature is connecting to the Moodle site you configure under it
 
 = Usage diagnostics (optional) =
 
-An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, WooCommerce/Moodle integration details) with VuloCloud, a service operated by VuloLabs, to help us improve MooWoodle. It never collects your students' personal information or course activity data. Nothing is sent unless you accept.
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, WooCommerce/Moodle integration details) with VuloCloud (VuloLabs) to improve MooWoodle. No student personal info or course activity data is collected. Nothing is sent without consent.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 

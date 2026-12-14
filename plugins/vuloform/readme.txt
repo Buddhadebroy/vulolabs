@@ -305,7 +305,7 @@ VuloForm does not connect to any external service by default. The services below
 
 = Usage diagnostics (optional) =
 
-An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, form configuration) with VuloCloud, a service operated by VuloLabs, to help us improve VuloForm. It never collects information submitted by users through your forms. Nothing is sent unless you accept.
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, form config) with VuloCloud (VuloLabs) to improve VuloForm. No data submitted by users through your forms is collected. Nothing is sent without consent.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 

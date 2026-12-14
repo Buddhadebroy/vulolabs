@@ -227,7 +227,7 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `modules/`/`
 
 = Usage diagnostics (optional) =
 
-An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, catalog/enquiry configuration) with VuloCloud, a service operated by VuloLabs, to help us improve CatalogX. It never collects personal data submitted by your customers through enquiry forms. Nothing is sent unless you accept.
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, catalog/enquiry config) with VuloCloud (VuloLabs) to improve CatalogX. No customer enquiry data is collected. Nothing is sent without consent.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 

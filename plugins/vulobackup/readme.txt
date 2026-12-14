@@ -116,7 +116,7 @@ VuloBackup contacts an external service only when you configure one as a storage
 
 = Usage diagnostics (optional) =
 
-An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type) with VuloCloud, a service operated by VuloLabs, to help us improve VuloBackup. It never includes your backup archives or their contents. Nothing is sent unless you accept.
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type) with VuloCloud (VuloLabs) to improve VuloBackup. No backup archives or their contents are included. Nothing is sent without consent.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 

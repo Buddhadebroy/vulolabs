@@ -82,8 +82,6 @@ class Install {
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		}
 
-		// No "IF NOT EXISTS": dbDelta() reads the table name up to the first space after
-		// "CREATE TABLE", so "CREATE TABLE IF NOT EXISTS ..." is read as a table called "IF".
 		$sql_scans = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['scan'] . "` (
             `id`               bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `scanner_id`       varchar(100) NOT NULL,
@@ -104,7 +102,6 @@ class Install {
             KEY `idx_created` (`created_at`)
         ) $collate;";
 
-		// No "IF NOT EXISTS": dbDelta's `preg_match( '|CREATE TABLE|',... )` would capture "IF" as the table name, never diffing the real table, so a new column wouldn't reach an installed site.
 		$sql_scan_findings = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['scan_finding'] . "` (
             `id`           bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `scan_id`      bigint(20) unsigned NOT NULL,
@@ -222,7 +219,6 @@ class Install {
             KEY `idx_created` (`created_at`)
         ) $collate;";
 
-		// No "IF NOT EXISTS" here - same dbDelta()/"IF NOT EXISTS" ALTER-path bug documented above ai_history's own CREATE.
 		$sql_ai_action_runs = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['ai_action_run'] . "` (
             `id`              bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `action_id`       varchar(100) NOT NULL,
@@ -530,7 +526,6 @@ class Install {
 
 		$collate = $wpdb->get_charset_collate();
 
-		// No "IF NOT EXISTS" - same dbDelta()-misparses-the-table-name limitation documented at length on create_backups_table() below.
 		$sql_crawler_visits = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['crawler_visit'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `bot_name`       varchar(50) NOT NULL,

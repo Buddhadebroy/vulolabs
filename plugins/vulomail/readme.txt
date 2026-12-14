@@ -112,7 +112,7 @@ Sending messages requires sharing the necessary message data with the providers 
 
 = Usage diagnostics (optional) =
 
-An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, email-delivery configuration) with VuloCloud, a service operated by VuloLabs, to help us improve VuloMail. It never collects the content of your emails or your recipients' personal information. Nothing is sent unless you accept.
+With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, email-delivery config) with VuloCloud (VuloLabs) to improve VuloMail. No email content or recipient personal info is collected. Nothing is sent without consent.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 

@@ -143,8 +143,6 @@ class Installer {
             );
         } else {
             // Create message table.
-            // No "IF NOT EXISTS": dbDelta() reads the table name up to the first space after
-            // "CREATE TABLE", so "CREATE TABLE IF NOT EXISTS ..." is read as a table called "IF".
             $sql_message = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['message'] . "` (
                 `chat_message_id` bigint(20) NOT NULL AUTO_INCREMENT,
                 `to_user_id` bigint(20) NOT NULL,
@@ -165,7 +163,7 @@ class Installer {
             dbDelta( $sql_message );
         }
 
-        // Create enquiry table. No "IF NOT EXISTS" - same dbDelta() table-name-parsing limitation as above.
+        // Create enquiry table.
             $sql_enquiry = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['enquiry'] . "` (
             `id` bigint(20) NOT NULL AUTO_INCREMENT,
             `product_info` text NOT NULL,
@@ -180,7 +178,7 @@ class Installer {
 
         dbDelta( $sql_enquiry );
 
-        // Create rules table. No "IF NOT EXISTS" - same dbDelta() table-name-parsing limitation as above.
+        // Create rules table.
         $sql_rule = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['rule'] . "` (
             `id` bigint(20) NOT NULL AUTO_INCREMENT,
             `name` text,
