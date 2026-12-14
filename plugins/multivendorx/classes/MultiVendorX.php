@@ -76,7 +76,6 @@ final class MultiVendorX {
 
         add_action( 'before_woocommerce_init', array( $this, 'declare_compatibility' ) );
         add_action( 'woocommerce_loaded', array( $this, 'init_plugin' ) );
-        add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
         add_action( 'plugins_loaded', array( $this, 'is_woocommerce_loaded' ) );
         add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
         // Major update notice.
@@ -227,21 +226,6 @@ final class MultiVendorX {
                 new Install();
             }
             return;
-        }
-    }
-
-    /**
-     * Load Localisation files.
-     * Note: the first-loaded translation file overrides any following ones if the same translation is present.
-     *
-     * @access public
-     * @return void
-     */
-    public function load_plugin_textdomain() {
-        if ( version_compare( $GLOBALS['wp_version'], '6.7', '<' ) ) {
-            load_plugin_textdomain( 'dc-woocommerce-multi-vendor', false, plugin_basename( dirname( __DIR__ ) ) . '/languages' );
-        } else {
-            load_textdomain( 'dc-woocommerce-multi-vendor', WP_LANG_DIR . '/plugins/dc-woocommerce-multi-vendor-' . determine_locale() . '.mo' );
         }
     }
 
