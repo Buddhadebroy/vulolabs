@@ -4,7 +4,7 @@ import LicensePanel from '../License/LicensePanel';
 
 /**
  * Settings → License. Formerly Notifima Pro's own "License" submenu. The form comes from Notifima Pro
- * (`appLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
+ * (`notifimaAppLocalizer.pro_data.license`, built by LicenseManager::get_settings_form_data()) and posts to options.php
  * exactly as the old page did; without Pro the tab says what Pro adds and how to get it.
  */
 export default {

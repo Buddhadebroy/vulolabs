@@ -66,7 +66,7 @@ class SetupWizard {
             wp_enqueue_style( 'setup-wizard-style', FrontendScripts::get_asset_path() . 'styles/block/setup-wizard/view.css', array(), Catalogx()->version );
             wp_localize_script(
                 'setup-wizard-script',
-                'appLocalizer',
+                'catalogxAppLocalizer',
                 array(
 					'apiUrl'       => untrailingslashit( get_rest_url() ),
 					'nonce'        => wp_create_nonce( 'wp_rest' ),

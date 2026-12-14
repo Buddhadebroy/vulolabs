@@ -98,7 +98,7 @@ class AdminDashboard extends \WP_REST_Controller {
 				'period_days'    => $period_days,
 				'period_choices' => self::PERIOD_CHOICES,
 				'currency'       => get_woocommerce_currency(),
-				'is_pro'         => (bool) Utill::is_khali_dabba(),
+				'show_placeholder' => (bool) Utill::is_khali_dabba(),
 				'modules'        => array_values( (array) MultiVendorX()->modules->get_active_modules() ),
 				'totals'         => $this->get_totals(),
 				'sales'          => $this->get_sales_figures( $period ),

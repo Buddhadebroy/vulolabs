@@ -164,7 +164,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 	onActionComplete,
 	onAsk,
 }) => {
-	const isProActive = !!vulopilotAppLocalizer.khali_dabba;
+	const isProActive = !!vulopilotAppLocalizer.show_placeholder;
 	const [isBusy, setIsBusy] = useState(false);
 	const [proPopup, setProPopup] = useState<null | 'one-click-fix' | 'generic'>(null);
 	const [affectedItems, setAffectedItems] = useState<FindingRow[] | null>(

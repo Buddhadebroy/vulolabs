@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { HeaderComponent } from '@zyra/components';
@@ -81,7 +81,7 @@ export function SearchHeader() {
 					link: CONTACT_URL,
 					targetBlank: true,
 				},
-				...(appLocalizer.khali_dabba
+				...(notifimaAppLocalizer.show_placeholder
 					? [
 							{
 								title: __('Manage Plan', 'woocommerce-product-stock-alert'),
@@ -110,8 +110,8 @@ export function SearchHeader() {
 			}}
 			onQueryUpdate={handleQueryUpdate}
 			onResultClick={handleResultClick}
-			free={appLocalizer.free_version}
-			pro={appLocalizer.pro_data?.version || undefined}
+			free={notifimaAppLocalizer.free_version}
+			pro={notifimaAppLocalizer.pro_data?.version || undefined}
 			utilityList={utilityList}
 			// Overridden by styles/design-system.scss: the scope picker fits its chosen label instead of a fixed width.
 			searchSize={7}

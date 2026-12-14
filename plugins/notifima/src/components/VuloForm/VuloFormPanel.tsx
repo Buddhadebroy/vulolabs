@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
@@ -66,9 +66,9 @@ const DefaultSubscriptionField: React.FC = () => (
 					<div className="nf-locked-actions">
 						<a
 							className="nf-locked-button"
-							href={appLocalizer.vuloform.plugin_url}
+							href={notifimaAppLocalizer.vuloform.plugin_url}
 						>
-							{appLocalizer.vuloform.can_activate
+							{notifimaAppLocalizer.vuloform.can_activate
 								? __('Activate VuloForm', 'woocommerce-product-stock-alert')
 								: __('Install VuloForm for free', 'woocommerce-product-stock-alert')}
 						</a>
@@ -94,23 +94,23 @@ const VuloFormPanel: React.FC = () => {
 		'woocommerce-product-stock-alert'
 	);
 	const { data: embed, error } = useVuloFormPreview(
-		appLocalizer.apiUrl,
-		appLocalizer.vuloform.form_id,
-		appLocalizer.vuloform.installed,
+		notifimaAppLocalizer.apiUrl,
+		notifimaAppLocalizer.vuloform.form_id,
+		notifimaAppLocalizer.vuloform.installed,
 		loadErrorMessage
 	);
 
-	if (!appLocalizer.vuloform.installed) {
+	if (!notifimaAppLocalizer.vuloform.installed) {
 		return <DefaultSubscriptionField />;
 	}
 
 	return (
 		<FormPreview
-			adminUrl={appLocalizer.admin_url}
-			installed={appLocalizer.vuloform.installed}
-			pluginUrl={appLocalizer.vuloform.plugin_url}
-			canActivate={appLocalizer.vuloform.can_activate}
-			formId={appLocalizer.vuloform.form_id}
+			adminUrl={notifimaAppLocalizer.admin_url}
+			installed={notifimaAppLocalizer.vuloform.installed}
+			pluginUrl={notifimaAppLocalizer.vuloform.plugin_url}
+			canActivate={notifimaAppLocalizer.vuloform.can_activate}
+			formId={notifimaAppLocalizer.vuloform.form_id}
 			embed={embed}
 			error={error}
 			companionTitle={__('Enable VuloForm', 'woocommerce-product-stock-alert')}

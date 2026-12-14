@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { getApiLink } from '@zyra/core';
 
 import {
@@ -69,8 +69,8 @@ const SubscribersList = () => {
     const downloadCSVByQuery = () => {
         // Call the API
         axios
-            .get(getApiLink(appLocalizer, 'subscribers'), {
-                headers: { 'X-WP-Nonce': appLocalizer.nonce },
+            .get(getApiLink(notifimaAppLocalizer, 'subscribers'), {
+                headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce },
             })
             .then((response) => {
                 const rows = response.data || [];

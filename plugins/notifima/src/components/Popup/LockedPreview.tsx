@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { useState, type ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';
@@ -89,7 +89,7 @@ export function LockedPreview({
 								</button>
 								<a
 									className="nf-locked-link"
-									href={appLocalizer.pro_url}
+									href={notifimaAppLocalizer.pro_url}
 									target="_blank"
 									rel="noreferrer"
 								>

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import { useEffect, useMemo, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { TourComponent } from '@zyra/components';
@@ -40,7 +40,7 @@ const POPOVER_STYLES = {
 };
 
 /** A screen of the CatalogX admin page (every screen is a `#&tab=…` hash of admin.php?page=catalogx). */
-const screen = (hash: string) => `${appLocalizer.admin_url}#&${hash}`;
+const screen = (hash: string) => `${catalogxAppLocalizer.admin_url}#&${hash}`;
 
 /**
  * The guided tour, in screen order so it changes screen only twice: the dashboard, then the Enquiry and Quote module
@@ -172,7 +172,7 @@ const GuidedTour = () => {
 	return (
 		<TourComponent
 			key={restartCount}
-			appLocalizer={appLocalizer}
+			catalogxAppLocalizer={catalogxAppLocalizer}
 			steps={steps}
 			styles={POPOVER_STYLES}
 			labels={{

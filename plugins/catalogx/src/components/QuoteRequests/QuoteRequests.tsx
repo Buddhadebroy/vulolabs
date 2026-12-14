@@ -106,16 +106,16 @@ const QuoteRequests = () => {
     ];
     const defaultTableProps = {
         headers,
-        format: appLocalizer.date_format,
+        format: catalogxAppLocalizer.date_format,
         buttonActions,
         categoryCounts: defaultCategoryCounts,
         filters,
         currency: {
-            currencySymbol: appLocalizer.currency_symbol,
-            priceDecimals: appLocalizer.price_decimals,
-            decimalSeparator: appLocalizer.decimal_separator,
-            thousandSeparator: appLocalizer.thousand_separator,
-            currencyPosition: appLocalizer.currency_position,
+            currencySymbol: catalogxAppLocalizer.currency_symbol,
+            priceDecimals: catalogxAppLocalizer.price_decimals,
+            decimalSeparator: catalogxAppLocalizer.decimal_separator,
+            thousandSeparator: catalogxAppLocalizer.thousand_separator,
+            currencyPosition: catalogxAppLocalizer.currency_position,
         },
         search: {
             placeholder: __('Search...', 'woocommerce-catalog-enquiry'),
@@ -160,7 +160,7 @@ const QuoteRequests = () => {
         />
     );
 
-    const quoteModuleOn = appLocalizer.active_modules.includes('quote');
+    const quoteModuleOn = catalogxAppLocalizer.active_modules.includes('quote');
 
     return (
         <>
@@ -174,7 +174,7 @@ const QuoteRequests = () => {
                     'woocommerce-catalog-enquiry'
                 )}
                 headerTitle={__('Quote Requests', 'woocommerce-catalog-enquiry')}
-                buttons={appLocalizer.khali_dabba ? [
+                buttons={catalogxAppLocalizer.show_placeholder ? [
                     {
                         label: __('Add Quote', 'woocommerce-catalog-enquiry'),
                         icon: 'plus',

@@ -32,7 +32,7 @@ export default {
                 'Select the page on which you have inserted <code>[catalogx_enquiry_cart]</code> shortcode.',
                 'woocommerce-catalog-enquiry'
             ),
-            options: appLocalizer.pages_data,
+            options: catalogxAppLocalizer.pages_data,
             proSetting: true,
         },
         {
@@ -44,7 +44,7 @@ export default {
                 'Select the page on which you have inserted <code>[catalogx_request_quote]</code> shortcode.',
                 'woocommerce-catalog-enquiry'
             ),
-            options: appLocalizer.pages_data,
+            options: catalogxAppLocalizer.pages_data,
             proSetting: true,
         },
         {
@@ -56,7 +56,7 @@ export default {
                 'Select the page on which you have inserted <code>[catalogx_wholesale_products]</code> shortcode.',
                 'woocommerce-catalog-enquiry'
             ),
-            options: appLocalizer.pages_data,
+            options: catalogxAppLocalizer.pages_data,
             proSetting: true,
         },
         {

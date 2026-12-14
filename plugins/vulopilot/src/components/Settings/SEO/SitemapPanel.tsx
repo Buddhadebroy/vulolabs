@@ -60,7 +60,7 @@ const SitemapPanel = () => {
 		}, AUTOSAVE_DEBOUNCE_MS);
 	};
 
-	const isPro = Boolean(vulopilotAppLocalizer.khali_dabba);
+	const isPro = Boolean(vulopilotAppLocalizer.show_placeholder);
 	const [isProPopupOpen, setIsProPopupOpen] = useState(false);
 
 	/** Unlocked settings keep their real controls. */

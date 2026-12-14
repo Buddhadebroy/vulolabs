@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { HeaderComponent } from '@zyra/components';
@@ -89,8 +89,8 @@ export function SearchHeader() {
 			}}
 			onQueryUpdate={handleQueryUpdate}
 			onResultClick={handleResultClick}
-			free={appLocalizer.free_version}
-			pro={appLocalizer.pro_data?.version || undefined}
+			free={catalogxAppLocalizer.free_version}
+			pro={catalogxAppLocalizer.pro_data?.version || undefined}
 			utilityList={utilityList}
 			// Overridden by styles/design-system.scss: the scope picker fits its chosen label instead of a fixed width.
 			searchSize={7}

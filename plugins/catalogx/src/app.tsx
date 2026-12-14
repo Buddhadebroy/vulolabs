@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
@@ -145,7 +145,7 @@ const isBannerDismissed = (): boolean => {
 const App = () => (
 	<>
 		<SearchHeader />
-		{!appLocalizer.khali_dabba && !isBannerDismissed() && (
+		{!catalogxAppLocalizer.show_placeholder && !isBannerDismissed() && (
 			<NoticeComponent
 				uniqueKey="banner"
 				type="banner"
@@ -155,7 +155,7 @@ const App = () => (
 				message={bannerItem}
 				actionLabel={__('Upgrade Now', 'woocommerce-catalog-enquiry')}
 				onAction={() => {
-					window.location.href = appLocalizer.pro_url;
+					window.location.href = catalogxAppLocalizer.pro_url;
 				}}
 			/>
 		)}

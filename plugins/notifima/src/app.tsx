@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
@@ -99,7 +99,7 @@ const isBannerDismissed = (): boolean => {
 const App = () => (
 	<>
 		<SearchHeader />
-		{!appLocalizer.khali_dabba && !isBannerDismissed() && (
+		{!notifimaAppLocalizer.show_placeholder && !isBannerDismissed() && (
 			<NoticeComponent
 				uniqueKey="banner"
 				dismissStorageKey={BANNER_DISMISS_STORAGE_KEY}
@@ -109,7 +109,7 @@ const App = () => (
 				message={bannerItem}
 				actionLabel={__('Upgrade Now', 'woocommerce-product-stock-alert')}
 				onAction={() => {
-					window.location.assign(appLocalizer.pro_url);
+					window.location.assign(notifimaAppLocalizer.pro_url);
 				}}
 			/>
 		)}

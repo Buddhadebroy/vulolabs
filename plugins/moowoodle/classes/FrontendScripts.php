@@ -312,11 +312,11 @@ class FrontendScripts {
 		$localize_scripts =
 			array(
 				'moowoodle-admin'                     => array(
-					'object_name'  => 'appLocalizer',
+					'object_name'  => 'moowoodleAppLocalizer',
 					'use_rest'     => true,
 					'use_settings' => true,
 					'data'         => array(
-						'khali_dabba'     => Util::is_khali_dabba(),
+						'show_placeholder' => Util::is_khali_dabba(),
 						'shop_url'        => MOOWOODLE_PRO_SHOP_URL,
 						'account_menu'    => self::get_account_menu(),
 						'wc_email_url'    => admin_url( '/admin.php?page=wc-settings&tab=email&section=enrollmentemail' ),
@@ -354,7 +354,7 @@ class FrontendScripts {
 					'data'        => apply_filters(
 						'moowoodle_moodle_enrollment_mapping_data',
 						array(
-							'khali_dabba'      => MooWoodle()->util->is_khali_dabba(),
+							'show_placeholder'  => MooWoodle()->util->is_khali_dabba(),
 							'postId'           => $post ? $post->ID : '',
 							'linkType'         => $default_type ?? '',
 							'linkedItemId'     => $selected_id ?? '',

@@ -626,7 +626,7 @@ class Menu {
                 'nonce'          => wp_create_nonce( 'wp_rest' ),
                 'adminUrl'       => esc_url_raw( admin_url() ),
                 'active_modules' => VuloCart()->modules->get_active_modules(),
-                'khali_dabba'    => VuloCart()->util->is_khali_dabba(),
+                'show_placeholder' => VuloCart()->util->is_khali_dabba(),
                 'tab_name'       => 'VuloCart',
                 'disabled_product_types' => array_values( array_unique( array_merge( \VuloCart\RestAPI\Controllers\ProductTypes::disabled_types(), \VuloCart\RestAPI\Controllers\ProductTypes::locked_types() ) ) ),
                 'ask_product_type' => ! empty( wp_parse_args( get_option( \VuloCart\Utill::SETTINGS_KEY, array() ), \VuloCart\Utill::SETTINGS_DEFAULTS )['ask_product_type'] ),

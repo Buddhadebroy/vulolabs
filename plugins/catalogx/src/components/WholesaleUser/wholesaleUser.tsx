@@ -72,7 +72,7 @@ const WholesaleUser = () => {
 	const defaultTableProps = {
 		headers,
 		variant: 'transparent',
-		format: appLocalizer.date_format,
+		format: catalogxAppLocalizer.date_format,
 		filters,
 		search: {
 			placeholder: __('Search...', 'woocommerce-catalog-enquiry'),

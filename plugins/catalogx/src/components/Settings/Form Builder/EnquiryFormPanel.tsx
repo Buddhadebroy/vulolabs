@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
@@ -65,9 +65,9 @@ const DefaultEnquiryFields: React.FC = () => (
 					<div className="cx-locked-actions">
 						<a
 							className="cx-locked-button"
-							href={appLocalizer.vuloform_enquiry.plugin_url}
+							href={catalogxAppLocalizer.vuloform_enquiry.plugin_url}
 						>
-							{appLocalizer.vuloform_enquiry.can_activate
+							{catalogxAppLocalizer.vuloform_enquiry.can_activate
 								? __('Activate VuloForm', 'woocommerce-catalog-enquiry')
 								: __('Install VuloForm for free', 'woocommerce-catalog-enquiry')}
 						</a>
@@ -89,23 +89,23 @@ const DefaultEnquiryFields: React.FC = () => (
 const EnquiryFormPanel: React.FC = () => {
 	const loadErrorMessage = __('The form could not be loaded.', 'woocommerce-catalog-enquiry');
 	const { data: embed, error } = useVuloFormPreview(
-		appLocalizer.apiUrl,
-		appLocalizer.vuloform_enquiry.form_id,
-		appLocalizer.vuloform_enquiry.installed,
+		catalogxAppLocalizer.apiUrl,
+		catalogxAppLocalizer.vuloform_enquiry.form_id,
+		catalogxAppLocalizer.vuloform_enquiry.installed,
 		loadErrorMessage
 	);
 
-	if (!appLocalizer.vuloform_enquiry.installed) {
+	if (!catalogxAppLocalizer.vuloform_enquiry.installed) {
 		return <DefaultEnquiryFields />;
 	}
 
 	return (
 		<FormPreview
-			adminUrl={appLocalizer.url}
-			installed={appLocalizer.vuloform_enquiry.installed}
-			pluginUrl={appLocalizer.vuloform_enquiry.plugin_url}
-			canActivate={appLocalizer.vuloform_enquiry.can_activate}
-			formId={appLocalizer.vuloform_enquiry.form_id}
+			adminUrl={catalogxAppLocalizer.url}
+			installed={catalogxAppLocalizer.vuloform_enquiry.installed}
+			pluginUrl={catalogxAppLocalizer.vuloform_enquiry.plugin_url}
+			canActivate={catalogxAppLocalizer.vuloform_enquiry.can_activate}
+			formId={catalogxAppLocalizer.vuloform_enquiry.form_id}
 			embed={embed}
 			error={error}
 			{...vuloFormPreviewLabels()}

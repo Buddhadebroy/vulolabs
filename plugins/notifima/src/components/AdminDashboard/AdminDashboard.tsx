@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import {
 	ColumnComponent,
 	ContainerComponent,
@@ -32,9 +32,9 @@ const greeting = (): string => {
  * the Overview shows without a tab bar.
  */
 const AdminDashboard = () => {
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!notifimaAppLocalizer.show_placeholder;
 	const [proPopupOpen, setProPopupOpen] = useState(false);
-	const firstName = appLocalizer.user_first_name ?? '';
+	const firstName = notifimaAppLocalizer.user_first_name ?? '';
 	const location = useLocation();
 	const navigate = useNavigate();
 

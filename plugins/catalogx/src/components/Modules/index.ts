@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
  *
  * - `{ type: 'separator' }` rows are the category pills, not modules; a module's `category` must match its separator's
  *   `id`.
- * - `proModule: true` modules ship in CatalogX Pro and stay locked until Pro is active (`appLocalizer.khali_dabba`).
+ * - `proModule: true` modules ship in CatalogX Pro and stay locked until Pro is active (`catalogxAppLocalizer.show_placeholder`).
  * - `freeFeatures` is what the module does in CatalogX; `proFeatures` what CatalogX Pro adds (for a Pro module,
  *   everything it does). Both follow the Free vs Pro table on the dashboard (AdminDashboard/FreeVsProTab.tsx).
  * - A module id is the one the server stores; never rename it. A category id uses `_`: zyra prints it as the card's
@@ -28,7 +28,7 @@ export default {
 				'An enquiry button on product pages, so customers can ask about a product and you reply from one inbox.',
 				'woocommerce-catalog-enquiry'
 			),
-			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
+			settingsLink: `${catalogxAppLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
 			proModule: false,
 			category: 'customer_engagement',
 			icon: 'enquiry',
@@ -52,7 +52,7 @@ export default {
 				'Customers request a quote for one or more products, and you answer with your own price. Ideal for B2B and bulk orders.',
 				'woocommerce-catalog-enquiry'
 			),
-			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
+			settingsLink: `${catalogxAppLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
 			proModule: false,
 			category: 'customer_engagement',
 			icon: 'quote',
@@ -81,7 +81,7 @@ export default {
 				'Show products without selling them: hide prices, the Add to cart button, and the cart and checkout pages.',
 				'woocommerce-catalog-enquiry'
 			),
-			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
+			settingsLink: `${catalogxAppLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
 			proModule: true,
 			category: 'catalog',
 			icon: 'catalog',
@@ -103,7 +103,7 @@ export default {
 				'Separate prices and minimum quantities for approved wholesale buyers.',
 				'woocommerce-catalog-enquiry'
 			),
-			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=wholesale`,
+			settingsLink: `${catalogxAppLocalizer.admin_url}#&tab=settings&subtab=wholesale`,
 			proModule: true,
 			category: 'pricing',
 			icon: 'wholesale',
@@ -122,7 +122,7 @@ export default {
 				'Discounts or markups that apply automatically by quantity, product, category or customer.',
 				'woocommerce-catalog-enquiry'
 			),
-			settingsLink: `${appLocalizer.admin_url}#&tab=rules`,
+			settingsLink: `${catalogxAppLocalizer.admin_url}#&tab=rules`,
 			proModule: true,
 			category: 'pricing',
 			icon: 'rules',

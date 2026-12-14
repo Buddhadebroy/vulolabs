@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global moowoodleAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 
@@ -139,7 +139,7 @@ const Cohort: React.FC = () => {
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
-					{appLocalizer.khali_dabba ? (
+					{moowoodleAppLocalizer.show_placeholder ? (
 						hasNoRecords ? (
 							<LockedPreview
 								feature={{
