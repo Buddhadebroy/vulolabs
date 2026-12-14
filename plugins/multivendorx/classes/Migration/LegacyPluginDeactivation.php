@@ -1,6 +1,6 @@
 <?php
 /**
- * DeactivationNotice class file.
+ * LegacyPluginDeactivation class file.
  *
  * @package MultiVendorX
  */
@@ -17,11 +17,11 @@ defined( 'ABSPATH' ) || exit;
  * classes themselves only ever record the pending basenames via mark_pending() - they never
  * call deactivate_plugins() directly, so nothing is turned off without an explicit admin click.
  *
- * @class       DeactivationNotice class
+ * @class       LegacyPluginDeactivation class
  * @version     5.0.0
  * @author      MultiVendorX
  */
-class DeactivationNotice {
+class LegacyPluginDeactivation {
 
 	/** Option holding the basenames of legacy plugins awaiting admin-confirmed deactivation. */
 	const OPTION = 'multivendorx_pending_plugin_deactivation';
