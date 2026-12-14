@@ -149,11 +149,15 @@ class ImportDummyData extends \WP_REST_Controller {
             $user = get_user_by( 'login', $username );
 
             if ( $user ) {
-                $user_id = $user->ID;
+                $user_id  = $user->ID;
+                $password = '';
             } else {
+                // Generated per install rather than taken from the bundled dummy-data file -
+                // a shared, bundled password would give every import the same known credentials.
+                $password = wp_generate_password();
                 $userdata = array(
                     'user_login'    => $username,
-                    'user_pass'     => (string) $store->password,
+                    'user_pass'     => $password,
                     'user_email'    => $email,
                     'user_nicename' => (string) $store->nickname,
                     'first_name'    => (string) $store->firstname,
@@ -172,7 +176,7 @@ class ImportDummyData extends \WP_REST_Controller {
             $store_owners[] = array(
                 'id'       => (int) $user_id,
                 'username' => $username,
-                'password' => (string) $store->password,
+                'password' => $password,
                 'email'    => $email,
             );
 
