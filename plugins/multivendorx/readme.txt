@@ -231,7 +231,7 @@ Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/m
 
 = Store visitor geolocation (always on) =
 
-On repeat visits to a store, MultiVendorX sends the visitor's IP to ip-api.com for country/city lookup, so store owners can see visitor locations. Always on, no setting to disable; results are cached per IP for 2 months.
+Sends visitor IPs to ip-api.com for country/city lookup, shown to store owners. Always on; cached 2 months per IP.
 
 * Service: ip-api.com - [Terms](https://ip-api.com/docs/legal) | [Privacy Policy](https://ip-api.com/docs/legal)
 
@@ -239,27 +239,27 @@ Each service below is used only if you choose to enable and configure it.
 
 = Usage diagnostics (optional) =
 
-With your opt-in, we share basic diagnostics (site URL, admin name/email, active/inactive plugins, theme, PHP/WP/DB version, hosting type, marketplace config) with VuloCloud (VuloLabs) to improve MultiVendorX. No customer or store-owner personal data is collected. Nothing is sent without consent.
+Opt-in only. Shares site/server info (URL, admin email, plugins, theme, PHP/WP/DB version, hosting, marketplace config) with VuloCloud (VuloLabs) to improve the plugin. No customer or store data collected.
 
 * Service: VuloCloud (VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 
 = Google Maps (optional) =
 
-With a Google Maps API key set as your shipping-zone map provider, the map loads Google's Maps JavaScript API for each visitor, sending Google their device/browsing info while the map displays.
+If set as your map provider, loads Google Maps JS API per visitor; Google receives their device/browsing info.
 
 * Service: Google Maps Platform - [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
 
 = Mapbox (optional) =
 
-With a Mapbox access token set as your shipping-zone map provider, the map loads Mapbox GL JS from Mapbox's servers and sends tile/geocoding requests to Mapbox for each visitor.
+If set as your map provider, loads Mapbox GL JS and sends tile/geocoding requests per visitor.
 
 * Service: Mapbox - [Terms](https://www.mapbox.com/legal/tos) | [Privacy Policy](https://www.mapbox.com/legal/privacy)
 
-Mention whichever you enable in your own privacy policy. Without a key/token, no map loads and nothing is sent.
+Disclose whichever you enable in your privacy policy. No key/token = no map, nothing sent.
 
 = AI Intelligence (optional) =
 
-AI-assisted suggestions are off until you add your own API key under Settings → AI Intelligence. When used, your prompt text (which may include product/store content) is sent to your chosen provider only.
+Off until you add your own API key (Settings → AI Intelligence). Sends only your prompt text to your chosen provider.
 
 * Service: Google Gemini API - [Terms](https://ai.google.dev/gemini-api/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * Service: OpenAI - [Terms](https://openai.com/policies/terms-of-use) | [Privacy Policy](https://openai.com/policies/privacy-policy)
@@ -267,13 +267,13 @@ AI-assisted suggestions are off until you add your own API key under Settings �
 
 = Stripe Connect (optional) =
 
-If a store owner connects Stripe under Payment Settings, payouts run through Stripe Connect: connecting shares store/account details to create the connection; each payout sends the order amount, currency and account id to Stripe. Disconnecting deauthorizes the connected account.
+If connected under Payment Settings, shares store/account details to link Stripe, then order amount, currency and account id per payout. Disconnecting deauthorizes it.
 
 * Service: Stripe Connect - [Terms](https://stripe.com/legal/ssa) | [Connected Account Agreement](https://stripe.com/legal/connect-account) | [Privacy Policy](https://stripe.com/privacy)
 
 = PayPal Payouts (optional) =
 
-If "PayPal Payout" is enabled with your PayPal credentials, each payout sends the seller's PayPal email, amount and currency to PayPal to issue payment.
+If enabled with your credentials, sends seller's PayPal email, amount and currency per payout.
 
 * Service: PayPal - [User Agreement](https://www.paypal.com/us/legalhub/useragreement-full) | [Privacy Statement](https://www.paypal.com/us/webapps/mpp/ua/privacy-full) (PayPal blocks automated link verification - please confirm these resolve for you)
 
