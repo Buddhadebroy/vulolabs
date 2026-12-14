@@ -90,7 +90,7 @@ class Rest extends \WP_REST_Controller {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                __( 'Invalid nonce', 'multivendorx' ),
+                __( 'Invalid nonce', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 403 )
             );
 
@@ -122,7 +122,7 @@ class Rest extends \WP_REST_Controller {
                 if ( ! StoreUtil::current_user_can_manage_store( $store_id ) ) {
                     return new \WP_Error(
                         'forbidden',
-                        __( 'You cannot view refunds for this store.', 'multivendorx' ),
+                        __( 'You cannot view refunds for this store.', 'dc-woocommerce-multi-vendor' ),
                         array( 'status' => 403 )
                     );
                 }
@@ -274,7 +274,7 @@ class Rest extends \WP_REST_Controller {
 
             return new \WP_Error(
                 'server_error',
-                __( 'Unexpected server error', 'multivendorx' ),
+                __( 'Unexpected server error', 'dc-woocommerce-multi-vendor' ),
                 array( 'status' => 500 )
             );
         }
@@ -305,7 +305,7 @@ class Rest extends \WP_REST_Controller {
     // $max_refund = wc_format_decimal( $order->get_total() - $order->get_total_refunded(), wc_get_price_decimals() );
 
     // if ( ! $refund_amount || $max_refund < $refund_amount || $refund_amount < 0 ) {
-    // return new \WP_Error( 'invalid_amount', __( 'Invalid refund amount.', 'multivendorx' ), array( 'status' => 400 ) );
+    // return new \WP_Error( 'invalid_amount', __( 'Invalid refund amount.', 'dc-woocommerce-multi-vendor' ), array( 'status' => 400 ) );
     // }
 
     // Prepare line items which we are refunding.
@@ -397,7 +397,7 @@ class Rest extends \WP_REST_Controller {
     // )
     // );
     // } catch ( Exception $e ) {
-    // return new \WP_Error( 'refund_failed', __( 'Refund Failed', 'multivendorx' ), array( 'status' => 400 ) );
+    // return new \WP_Error( 'refund_failed', __( 'Refund Failed', 'dc-woocommerce-multi-vendor' ), array( 'status' => 400 ) );
     // }
     // }
 	// /**
