@@ -52,35 +52,35 @@ const Route = () => {
 const bannerItem = [
 	__(
 		'<b>Double Opt-In:</b> Experience the power of Double Opt-In for our Stock Alert Form - confirmed subscribers for more accurate notifications!',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	__(
 		'<b>Your Subscription Hub:</b> Subscription Dashboard - Easily monitor and download lists of out-of-stock subscribers for seamless management.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	__(
 		'<b>Mailchimp Bridge:</b> Seamlessly link WooCommerce out-of-stock subscriptions with Mailchimp for effective marketing.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	__(
 		'<b>Unsubscribe Notifications:</b> User-Initiated Unsubscribe from In-Stock Notifications.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	__(
 		'<b>Ban Spam Emails:</b> Email and Domain Blacklist for Spam Prevention.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	__(
 		'<b>Google reCAPTCHA Protection:</b> Secure your stock alert forms with Google reCAPTCHA and keep spam subscriptions away.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	__(
 		'<b>Subscriber Management:</b> View and manage all product subscribers with advanced filtering by subscription and email status.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	__(
 		'<b>Subscription Insights:</b> Track subscription dates, email delivery status, and product-wise subscriber activity from one dashboard.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 ];
 
@@ -107,7 +107,7 @@ const App = () => (
 				validity="lifetime"
 				displayPosition="banner"
 				message={bannerItem}
-				actionLabel={__('Upgrade Now', 'notifima')}
+				actionLabel={__('Upgrade Now', 'woocommerce-product-stock-alert')}
 				onAction={() => {
 					window.location.assign(appLocalizer.pro_url);
 				}}

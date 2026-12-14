@@ -60,23 +60,23 @@ export function SearchHeader() {
 	const utilityList = [
 		{
 			toggleIcon: 'admin-icon adminfont-user-circle',
-			tooltipName: __('Support', 'notifima'),
+			tooltipName: __('Support', 'woocommerce-product-stock-alert'),
 			tooltipPosition: 'bottom' as const,
 			items: [
 				{
-					title: __('Documentation', 'notifima'),
+					title: __('Documentation', 'woocommerce-product-stock-alert'),
 					icon: 'knowledgebase',
 					link: DOCS_URL,
 					targetBlank: true,
 				},
 				{
-					title: __('Book a consultation', 'notifima'),
+					title: __('Book a consultation', 'woocommerce-product-stock-alert'),
 					icon: 'customer-support',
 					link: CONSULTATION_URL,
 					targetBlank: true,
 				},
 				{
-					title: __('Contact Support', 'notifima'),
+					title: __('Contact Support', 'woocommerce-product-stock-alert'),
 					icon: 'user-network-icon',
 					link: CONTACT_URL,
 					targetBlank: true,
@@ -84,7 +84,7 @@ export function SearchHeader() {
 				...(appLocalizer.khali_dabba
 					? [
 							{
-								title: __('Manage Plan', 'notifima'),
+								title: __('Manage Plan', 'woocommerce-product-stock-alert'),
 								icon: 'person',
 								link: ACCOUNT_URL,
 								targetBlank: true,
@@ -98,14 +98,14 @@ export function SearchHeader() {
 	return (
 		<HeaderComponent
 			brandImg={BrandLogo}
-			logoAlt={__('Notifima', 'notifima')}
+			logoAlt={__('Notifima', 'woocommerce-product-stock-alert')}
 			results={results}
 			search={{
-				placeholder: __('Search…', 'notifima'),
+				placeholder: __('Search…', 'woocommerce-product-stock-alert'),
 				options: [
-					{ value: 'all', label: __('Everything', 'notifima') },
-					{ value: 'pages', label: __('Pages', 'notifima') },
-					{ value: 'settings', label: __('Settings', 'notifima') },
+					{ value: 'all', label: __('Everything', 'woocommerce-product-stock-alert') },
+					{ value: 'pages', label: __('Pages', 'woocommerce-product-stock-alert') },
+					{ value: 'settings', label: __('Settings', 'woocommerce-product-stock-alert') },
 				],
 			}}
 			onQueryUpdate={handleQueryUpdate}

@@ -10,10 +10,10 @@ import LicensePanel from '../License/LicensePanel';
 export default {
 	id: 'license',
 	priority: 4,
-	headerTitle: __('License', 'notifima'),
+	headerTitle: __('License', 'woocommerce-product-stock-alert'),
 	headerDescription: __(
 		'Activate Notifima Pro on this site with your license key.',
-		'notifima'
+		'woocommerce-product-stock-alert'
 	),
 	headerIcon: 'lock',
 	hideSettingHeader: true,

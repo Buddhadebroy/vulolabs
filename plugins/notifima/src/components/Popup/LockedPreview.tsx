@@ -59,7 +59,7 @@ export function LockedPreview({
 								className="adminfont-pro-tag"
 								aria-hidden="true"
 							/>
-							{__('Pro', 'notifima')}
+							{__('Pro', 'woocommerce-product-stock-alert')}
 						</span>
 					) : (
 						<span className="nf-locked-icon" aria-hidden="true">
@@ -72,7 +72,7 @@ export function LockedPreview({
 						{heading ??
 							sprintf(
 								/* translators: %s: page title, e.g. "Subscribers". */
-								__('%s comes with Notifima Pro', 'notifima'),
+								__('%s comes with Notifima Pro', 'woocommerce-product-stock-alert'),
 								feature.title
 							)}
 					</h2>
@@ -85,7 +85,7 @@ export function LockedPreview({
 									className="nf-locked-button"
 									onClick={() => setOpen(true)}
 								>
-									{__('Upgrade to Pro', 'notifima')}
+									{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
 								</button>
 								<a
 									className="nf-locked-link"
@@ -93,7 +93,7 @@ export function LockedPreview({
 									target="_blank"
 									rel="noreferrer"
 								>
-									{__('See pricing', 'notifima')}
+									{__('See pricing', 'woocommerce-product-stock-alert')}
 								</a>
 							</>
 						)}
@@ -103,7 +103,7 @@ export function LockedPreview({
 						{note ??
 							__(
 								'A preview with sample data. Your own records show here once it is on.',
-								'notifima'
+								'woocommerce-product-stock-alert'
 							)}
 					</p>
 				</div>
