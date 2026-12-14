@@ -19,8 +19,8 @@ class Ajax {
      * Ajax class constructor function.
      */
     public function __construct() {
-        add_action( 'wp_ajax_add_variation_for_enquiry_mail', array( $this, 'add_variation_for_enquiry_mail' ) );
-		add_action( 'wp_ajax_nopriv_add_variation_for_enquiry_mail', array( $this, 'add_variation_for_enquiry_mail' ) );
+        add_action( 'wp_ajax_catalogx_add_variation_for_enquiry_mail', array( $this, 'add_variation_for_enquiry_mail' ) );
+		add_action( 'wp_ajax_nopriv_catalogx_add_variation_for_enquiry_mail', array( $this, 'add_variation_for_enquiry_mail' ) );
     }
 
     /**

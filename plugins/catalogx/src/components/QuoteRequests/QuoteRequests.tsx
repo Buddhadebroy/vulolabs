@@ -28,7 +28,7 @@ const FEATURE: ProFeature = {
     title: __('Quotation Requests', 'woocommerce-catalog-enquiry'),
     description: __(
         'Price every quote request, send it with an expiry date and PDF, and let the customer accept it online.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     icon: 'quote',
 };
@@ -171,7 +171,7 @@ const QuoteRequests = () => {
                 headerIcon="quote"
                 headerDescription={__(
                     'Quote requests are displayed with customer details, totals, and statuses to support sales and order management workflows.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 )}
                 headerTitle={__('Quote Requests', 'woocommerce-catalog-enquiry')}
                 buttons={appLocalizer.khali_dabba ? [
@@ -204,7 +204,7 @@ const QuoteRequests = () => {
                             heading: __('No quote requests yet', 'woocommerce-catalog-enquiry'),
                             description: __(
                                 'When a customer adds products to a quote and sends it, the request lands here for you to price and reply to.',
-                                'catalogx'
+                                'woocommerce-catalog-enquiry'
                             ),
                             actions: (
                                 <>
@@ -224,7 +224,7 @@ const QuoteRequests = () => {
                             ),
                             note: __(
                                 'A preview with sample quotes. Yours show here once customers send them.',
-                                'catalogx'
+                                'woocommerce-catalog-enquiry'
                             ),
                         }}
                     >

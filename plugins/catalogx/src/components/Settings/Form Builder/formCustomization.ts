@@ -8,7 +8,7 @@ export default {
     headerTitle: __('Enquiry', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the enquiry form and edit it in VuloForm.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'contact-form',
     hideSettingHeader: true,

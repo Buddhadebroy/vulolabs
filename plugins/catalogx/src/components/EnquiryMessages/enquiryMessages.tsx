@@ -74,7 +74,7 @@ const EnquiryMessages = () => {
 				headerTitle={__('Enquiry Messages', 'woocommerce-catalog-enquiry')}
 				headerDescription={__(
 					'Every enquiry as a conversation: read what the customer asked, reply, attach files and send a quote.',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
 			/>
 			<ContainerComponent general>
@@ -84,7 +84,7 @@ const EnquiryMessages = () => {
 							title: __('Enquiry Messages', 'woocommerce-catalog-enquiry'),
 							description: __(
 								'Answer every enquiry from one inbox, with files, tags and a quote button, instead of from your email.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							icon: 'enquiry',
 						}}

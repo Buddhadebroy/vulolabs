@@ -21,11 +21,11 @@ const SetupWizard: React.FC = () => {
 			id: 'product_enquiry',
 			label: __(
 				'Set up product enquiries',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			desc: __(
 				'Choose how customers can submit enquiries for your products.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			formFields: [
 				{
@@ -34,12 +34,12 @@ const SetupWizard: React.FC = () => {
 
 					label: __(
 						'Restrict product enquiries for logged-in users only',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 
 					desc: __(
 						'Only authenticated customers can send enquiries.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 
 					options: [
@@ -61,12 +61,12 @@ const SetupWizard: React.FC = () => {
 
 					label: __(
 						'Enquiry for out-of-stock products only',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 
 					desc: __(
 						'Limit enquiries to products currently unavailable for purchase.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 
 					options: [
@@ -106,12 +106,12 @@ const SetupWizard: React.FC = () => {
 
 					label: __(
 						'Who can request quotations',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 
 					desc: __(
 						'Control whether quotation requests are available to all visitors or only logged-in users.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 
 					options: [
@@ -192,7 +192,7 @@ const SetupWizard: React.FC = () => {
 			<div className="des">
 				{__(
 					`This quick setup wizard will help you configure enquiries and quotations for your products. It shouldn't take longer than two minutes.`,
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
 			</div>
 		</div>

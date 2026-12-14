@@ -28,7 +28,7 @@ const PRO_FEATURES = [
 		title: __('Professional quotations', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Price a request, send it as a quote with an expiry date, and let the customer accept it online.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -36,7 +36,7 @@ const PRO_FEATURES = [
 		title: __('Wholesale selling', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Approve wholesale buyers and give them their own prices and order form.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -44,7 +44,7 @@ const PRO_FEATURES = [
 		title: __('Dynamic pricing rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Set prices by role, customer, product, category or quantity.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -52,7 +52,7 @@ const PRO_FEATURES = [
 		title: __('Multi-product enquiries', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Customers add several products to one enquiry instead of sending one each.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -60,7 +60,7 @@ const PRO_FEATURES = [
 		title: __('Enquiry inbox', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Reply to every enquiry from one place, with files, tags and a quote button.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -68,7 +68,7 @@ const PRO_FEATURES = [
 		title: __('Form builder', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Enquiry, quote and wholesale forms that ask exactly what you need to know.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 ];
@@ -88,7 +88,7 @@ const LEARN: HelpLink[] = [
 		title: __('Documentation', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Guides for catalog mode, enquiries, quotes and wholesale.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: DOCS_URL,
 	},
@@ -97,7 +97,7 @@ const LEARN: HelpLink[] = [
 		title: __('Setup wizard', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Walk through the main choices again, one screen at a time.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: `${appLocalizer.url}index.php?page=catalogx-setup`,
 	},
@@ -106,7 +106,7 @@ const LEARN: HelpLink[] = [
 		title: __('Community', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Ask other store owners and our team how they set things up.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: COMMUNITY_URL,
 	},
@@ -119,7 +119,7 @@ const TROUBLESHOOT: HelpLink[] = [
 		title: __('Check which modules are on', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Catalog, Enquiry and Quotation each have to be switched on before their buttons show.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: '#&tab=settings&subtab=modules',
 	},
@@ -128,7 +128,7 @@ const TROUBLESHOOT: HelpLink[] = [
 		title: __('Review the access rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'A button missing on a product is often an exclusion for its category, role or user.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: '#&tab=settings&subtab=enquiry-quote-exclusion',
 	},
@@ -137,7 +137,7 @@ const TROUBLESHOOT: HelpLink[] = [
 		title: __('Check the logs', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Errors CatalogX recorded. Attach them when you contact support.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: '#&tab=settings&subtab=tools',
 	},
@@ -150,7 +150,7 @@ const CONTACT: HelpLink[] = [
 		title: __('Contact support', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Send our team a ticket and get a reply by email.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: CONTACT_URL,
 	},
@@ -159,7 +159,7 @@ const CONTACT: HelpLink[] = [
 		title: __('Expert help', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Book our team to set up your catalog or build a custom feature.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		link: EXPERTS_URL,
 	},
@@ -170,7 +170,7 @@ const CONTACT: HelpLink[] = [
 					title: __('Manage plan', 'woocommerce-catalog-enquiry'),
 					desc: __(
 						'Download CatalogX Pro, manage license keys and renew.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 					link: ACCOUNT_URL,
 				},
@@ -185,7 +185,7 @@ const COMPANION_PLUGINS = [
 		name: 'MultiVendorX',
 		desc: __(
 			'Turn your store into a marketplace where other sellers list their products.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		logo: multivendorxIcon,
 		proUrl: `https://multivendorx.com/pricing/?${UTM}`,
@@ -195,7 +195,7 @@ const COMPANION_PLUGINS = [
 		name: 'Notifima',
 		desc: __(
 			'Back-in-stock alerts and wishlists for WooCommerce.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		logo: notifimaIcon,
 		proUrl: `https://notifima.com/pricing/?${UTM}`,
@@ -283,7 +283,7 @@ const DashboardTab: React.FC<object> = () => {
 				title: __('Redirecting...', 'woocommerce-catalog-enquiry'),
 				message: __(
 					'Plugin already installed. Redirecting to activate...',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				),
 				type: 'info',
 				position: 'float',
@@ -324,7 +324,7 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Do more with CatalogX Pro', 'woocommerce-catalog-enquiry')}
 			desc={__(
 				'Quotations, wholesale selling, pricing rules and an enquiry inbox, in the admin you already use.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
 			className="cx-dash-pro"
 			action={
@@ -382,7 +382,7 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Help & Support', 'woocommerce-catalog-enquiry')}
 			desc={__(
 				'Most problems are a module that is off or a rule that hides the button. Still stuck? We are a message away.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
 		>
 			<div className="cx-dash-help-groups">

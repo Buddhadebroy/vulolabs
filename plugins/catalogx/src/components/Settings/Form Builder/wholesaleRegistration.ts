@@ -8,7 +8,7 @@ export default {
     headerTitle: __('Wholesale', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the wholesale registration form and edit it in VuloForm.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'contact-form',
     hideSettingHeader: true,

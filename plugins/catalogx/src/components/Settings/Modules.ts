@@ -6,7 +6,7 @@ export default {
 	headerTitle: __('Modules', 'woocommerce-catalog-enquiry'),
 	headerDescription: __(
 		'Turn on only the features your store uses. A module’s settings and pages appear once it is on; turning it off hides them again.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	// Modules.tsx draws its own header (as VuloCart's Modules tab does), so the settings tab header is skipped.
 	hideSettingHeader: true,

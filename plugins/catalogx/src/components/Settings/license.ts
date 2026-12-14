@@ -13,7 +13,7 @@ export default {
 	headerTitle: __('License', 'woocommerce-catalog-enquiry'),
 	headerDescription: __(
 		'Activate CatalogX Pro on this site with your license key.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	headerIcon: 'lock',
 	hideSettingHeader: true,

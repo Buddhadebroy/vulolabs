@@ -6,7 +6,7 @@ export default {
     headerTitle: __('Pages & Shortcodes', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Manage the endpoints for all pages on the site, ensuring proper routing and access.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     groupBySections: true,
     hideSettingHeader: true,
@@ -20,7 +20,7 @@ export default {
             title: __('Pages', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'Manage the endpoints for all pages on the site, ensuring proper routing and access.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
         },
         {
@@ -30,7 +30,7 @@ export default {
             size: 20,
             settingDescription: __(
                 'Select the page on which you have inserted <code>[catalogx_enquiry_cart]</code> shortcode.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: appLocalizer.pages_data,
             proSetting: true,
@@ -42,7 +42,7 @@ export default {
             size: 20,
             settingDescription: __(
                 'Select the page on which you have inserted <code>[catalogx_request_quote]</code> shortcode.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: appLocalizer.pages_data,
             proSetting: true,
@@ -54,7 +54,7 @@ export default {
             label: __('Set wholesale products page', 'woocommerce-catalog-enquiry'),
             settingDescription: __(
                 'Select the page on which you have inserted <code>[catalogx_wholesale_products]</code> shortcode.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: appLocalizer.pages_data,
             proSetting: true,
@@ -66,7 +66,7 @@ export default {
             title: __('Shortcode library', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'View the available CatalogX shortcodes for adding enquiry, quote, wholesale, and product functionality to your store.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
         },
         {
@@ -86,7 +86,7 @@ export default {
                     name: 'Enquiry Cart Page',
                     desc: __(
                         'Let users review all enquiry cart items and send a single enquiry for multiple products.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                 },
                 {
@@ -95,7 +95,7 @@ export default {
                     name: 'Display Quote Cart',
                     desc: __(
                         'Let users review their selected products and submit a quotation request.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                 },
                 {
@@ -104,7 +104,7 @@ export default {
                     name: 'Display Wholesale Products',
                     desc: __(
                         'Provide approved wholesale users with a dedicated page to browse and purchase wholesale products.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                 },
                 {
@@ -113,7 +113,7 @@ export default {
                     name: 'Add to Enquiry Cart',
                     desc: __(
                         'Allow users to add products to an enquiry cart and send a combined enquiry.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                 },
                 {
@@ -122,7 +122,7 @@ export default {
                     name: 'Display Enquiry Cart Button',
                     desc: __(
                         'Displays the "Send an Enquiry" button for specific products',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                     arguments: [
                         {
@@ -139,7 +139,7 @@ export default {
                     name: 'Show Quote Button',
                     desc: __(
                         'Displays the "Add to Quote" button for specific products.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                     arguments: [
                         {
@@ -156,7 +156,7 @@ export default {
                     name: 'Excluded Products',
                     desc: __(
                         'Displays the excluded products page with optional include types.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     ),
                     arguments: [
                         {
@@ -166,7 +166,7 @@ export default {
                                 '[catalogx_excluded_products include_types="products,categories"]',
                             description: __(
                                 'Specify a comma-separated list of entity types to include. Available values: products, categories, tags, brands.',
-                                'catalogx'
+                                'woocommerce-catalog-enquiry'
                             ),
                         },
                     ],

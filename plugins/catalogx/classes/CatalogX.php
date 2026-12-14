@@ -97,6 +97,8 @@ final class CatalogX {
         if ( get_option( Utill::CATALOGX_OTHER_SETTINGS['run_installer'] ) ) {
             new Installer();
             delete_option( Utill::CATALOGX_OTHER_SETTINGS['run_installer'] );
+            // Flush once, after rewrite rules are registered on init, instead of on every request.
+            add_action( 'wp_loaded', 'flush_rewrite_rules' );
         }
 
         add_action( 'init', array( $this, 'catalogx_register_strings_and_setup_wizard' ) );
@@ -200,7 +202,6 @@ final class CatalogX {
         $this->services['vulomail']        = new Integrations\VuloMail\Integration();
 
         do_action( 'catalogx_loaded' );
-        flush_rewrite_rules();
     }
 
     /**

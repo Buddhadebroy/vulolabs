@@ -263,8 +263,9 @@ class Dashboard extends \WP_REST_Controller {
 	}
 
 	/**
-	 * Enquiry figures: all-time total, new in this period and the one before it, and (with Pro, whose inbox is where
-	 * replies are written) how many still have no reply.
+	 * Enquiry figures: all-time total, new in this period and the one before it, and (via a filter Pro's own
+	 * code hooks into, since the reply inbox that makes "unanswered" meaningful is itself a Pro feature) how
+	 * many still have no reply.
 	 *
 	 * @param array[] $enquiries Enquiries of both periods (get_period_enquiries()).
 	 * @param array   $period    Period bounds (get_period_bounds()).
@@ -274,30 +275,17 @@ class Dashboard extends \WP_REST_Controller {
 		global $wpdb;
 
 		$enquiry_table = $wpdb->prefix . Utill::TABLES['enquiry'];
-		$message_table = $wpdb->prefix . Utill::TABLES['message'];
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table names come from Utill::TABLES; nothing user-supplied.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- table name comes from Utill::TABLES; nothing user-supplied.
 		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$enquiry_table}`" );
-
-		$unanswered = null;
-
-		if ( Utill::is_khali_dabba() ) {
-			// An enquiry is answered once someone other than the person who sent it has written in its thread.
-			$unanswered = (int) $wpdb->get_var(
-				"SELECT COUNT(*) FROM `{$enquiry_table}` AS enquiry
-				WHERE NOT EXISTS (
-					SELECT 1 FROM `{$message_table}` AS message
-					WHERE message.enquiry_id = enquiry.id AND message.from_user_id <> enquiry.user_id
-				)"
-			);
-		}
 		// phpcs:enable
 
-		return array(
+		$counts = array(
 			'total'      => $total,
 			'new'        => $this->split_by_period( wp_list_pluck( $enquiries, 'time' ), $period ),
-			'unanswered' => $unanswered,
 		);
+
+		return apply_filters( 'catalogx_dashboard_enquiry_counts', $counts, $enquiry_table );
 	}
 
 	/**

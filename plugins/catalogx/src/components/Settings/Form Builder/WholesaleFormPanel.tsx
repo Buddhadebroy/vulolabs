@@ -22,7 +22,7 @@ const DefaultWholesaleFields: React.FC<{
 			displayPosition="inline-notice"
 			message={__(
 				'No account or login is required to apply -- a visitor submits their name and email, and an account is created for them if they don’t already have one.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
 		/>
 
@@ -67,7 +67,7 @@ const DefaultWholesaleFields: React.FC<{
 					<p>
 						{__(
 							'Name and email are enough to apply. Install VuloForm for free to ask for business/tax details or expected order volume, and to edit this form yourself -- no code needed.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 					<div className="cx-locked-actions">
@@ -115,7 +115,7 @@ const WholesaleFormPanel: React.FC = () => {
 					title: __('Wholesale form builder', 'woocommerce-catalog-enquiry'),
 					description: __(
 						'Build and customize the wholesale registration form with VuloForm.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 					icon: 'wholesale',
 				}}

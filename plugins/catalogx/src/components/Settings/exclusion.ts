@@ -8,7 +8,7 @@ export default {
 
     headerDescription: __(
         'Exclude catalog viewing, enquiries, and quotes by role, name, product, category, tag or brand.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
 
     headerIcon: 'exclude',
@@ -24,7 +24,7 @@ export default {
             title: __('Exclusions', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'Leave user roles, users or products out of catalog mode, enquiries or quotes. Anything you pick under a column is excluded from that feature.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
         },
         {

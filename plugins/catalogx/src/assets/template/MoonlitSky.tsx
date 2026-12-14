@@ -65,7 +65,7 @@ export const MoonlitSky = {
 			name: 'message',
 			html: __(
 				'A new product enquiry has been submitted. Please find the customer details below.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 0.95,

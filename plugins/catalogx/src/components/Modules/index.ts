@@ -26,7 +26,7 @@ export default {
 			name: __('Enquiry & Communication', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'An enquiry button on product pages, so customers can ask about a product and you reply from one inbox.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
 			proModule: false,
@@ -50,7 +50,7 @@ export default {
 			name: __('Quotation', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Customers request a quote for one or more products, and you answer with your own price. Ideal for B2B and bulk orders.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
 			proModule: false,
@@ -79,7 +79,7 @@ export default {
 			name: __('Catalog Showcase', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Show products without selling them: hide prices, the Add to cart button, and the cart and checkout pages.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=customer-engagement`,
 			proModule: true,
@@ -101,7 +101,7 @@ export default {
 			name: __('Wholesale Pricing', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Separate prices and minimum quantities for approved wholesale buyers.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			settingsLink: `${appLocalizer.admin_url}#&tab=settings&subtab=wholesale`,
 			proModule: true,
@@ -120,7 +120,7 @@ export default {
 			name: __('Dynamic Pricing Rules', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Discounts or markups that apply automatically by quantity, product, category or customer.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			settingsLink: `${appLocalizer.admin_url}#&tab=rules`,
 			proModule: true,

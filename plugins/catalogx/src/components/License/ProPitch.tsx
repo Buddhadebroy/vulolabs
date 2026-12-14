@@ -24,13 +24,13 @@ const ProPitch: React.FC = () => {
 				<h2>
 					{__(
 						'Turn every enquiry into a quote, and every quote into an order',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</h2>
 				<p>
 					{__(
 						'CatalogX lets customers ask about a product. Pro answers with professional quotes, sells to wholesale buyers at their own prices, and runs every conversation from one inbox.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 				<div className="cx-pitch-actions">
@@ -56,7 +56,7 @@ const ProPitch: React.FC = () => {
 					<i className="adminfont-security" aria-hidden="true" />
 					{__(
 						'15-day money-back guarantee. Your products, enquiries and settings stay as they are.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 			</section>
@@ -83,7 +83,7 @@ const ProPitch: React.FC = () => {
 				<p className="cx-pitch-section-desc">
 					{__(
 						'Every plan includes every Pro feature. Plans differ only in how many sites you can activate.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 				<ul className="cx-pitch-plans">
@@ -127,7 +127,7 @@ const ProPitch: React.FC = () => {
 							<span>
 								{__(
 									'Get the plugin file and your license key from your account.',
-									'catalogx'
+									'woocommerce-catalog-enquiry'
 								)}{' '}
 								<a
 									href={ACCOUNT_URL}
@@ -138,7 +138,7 @@ const ProPitch: React.FC = () => {
 									<span className="screen-reader-text">
 										{__(
 											'(opens in a new tab)',
-											'catalogx'
+											'woocommerce-catalog-enquiry'
 										)}
 									</span>
 								</a>
@@ -159,7 +159,7 @@ const ProPitch: React.FC = () => {
 							<span>
 								{__(
 									'Upload the file under Plugins → Add New Plugin, then activate it.',
-									'catalogx'
+									'woocommerce-catalog-enquiry'
 								)}{' '}
 								<a
 									href={`${appLocalizer.url}plugin-install.php?tab=upload`}
@@ -183,7 +183,7 @@ const ProPitch: React.FC = () => {
 							<span>
 								{__(
 									'Come back to this tab: the license form appears here once CatalogX Pro is active.',
-									'catalogx'
+									'woocommerce-catalog-enquiry'
 								)}
 							</span>
 						</span>

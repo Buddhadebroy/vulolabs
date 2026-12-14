@@ -106,7 +106,7 @@ const ExcludedProducts: FC<Props> = ({ attributes }) => {
                 <p>
                     {__(
                         'No excluded products found.',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     )}
                 </p>
             )}

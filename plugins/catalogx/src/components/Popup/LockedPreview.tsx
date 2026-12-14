@@ -102,7 +102,7 @@ export function LockedPreview({
 						{note ??
 							__(
 								'A preview with sample data. Your own records show here once it is on.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							)}
 					</p>
 				</div>

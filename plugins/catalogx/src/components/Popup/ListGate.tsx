@@ -53,7 +53,7 @@ export function ListGate({
 						/* translators: %s: module name, e.g. "Wholesale". */
 						__(
 							'This page belongs to the %s module, which is switched off. Turn it on under Settings → Modules.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						module.name
 					),
@@ -73,7 +73,7 @@ export function ListGate({
 				}
 				note={__(
 					'A preview with sample data. Your own records show here once the module is on.',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
 			>
 				{sample}

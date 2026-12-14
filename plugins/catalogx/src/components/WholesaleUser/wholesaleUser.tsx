@@ -132,7 +132,7 @@ const WholesaleUser = () => {
 				headerIcon="wholesale"
 				headerDescription={__(
 					'Wholesale users are displayed with account details and statuses to help manage approvals and customer access.',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
 				headerTitle={__('Wholesale Users', 'woocommerce-catalog-enquiry')}
 			/>
@@ -144,7 +144,7 @@ const WholesaleUser = () => {
 							title: __('Wholesale Users', 'woocommerce-catalog-enquiry'),
 							description: __(
 								'Approve wholesale applications and give each buyer their own prices, minimums and order form.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							icon: 'wholesale',
 						}}
@@ -158,7 +158,7 @@ const WholesaleUser = () => {
 							heading: __('No wholesale buyers yet', 'woocommerce-catalog-enquiry'),
 							description: __(
 								'Buyers apply through the wholesale registration form. Each application lands here for you to approve or reject.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							actions: (
 								<>
@@ -178,7 +178,7 @@ const WholesaleUser = () => {
 							),
 							note: __(
 								'A preview with sample buyers. Yours show here once they apply.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 						}}
 					>

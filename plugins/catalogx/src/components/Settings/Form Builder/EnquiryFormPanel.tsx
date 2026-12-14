@@ -13,7 +13,7 @@ const DefaultEnquiryFields: React.FC = () => (
 		titleIcon="form"
 		desc={__(
 			'Name and email are collected by default on every "Send an enquiry" form.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		)}
 	>
 		<FormGroupWrapperComponent>
@@ -59,7 +59,7 @@ const DefaultEnquiryFields: React.FC = () => (
 					<p>
 						{__(
 							'A quick name and email gets the enquiry in. Install VuloForm for free to ask shoppers what they actually need -- quantity, budget, a spec sheet upload -- and customize or edit this form yourself, no code needed.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 					<div className="cx-locked-actions">
