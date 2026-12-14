@@ -6,14 +6,14 @@ import { __, sprintf } from '@wordpress/i18n';
  */
 export function vuloFormPreviewLabels() {
 	return {
-		companionTitle: __('Enable VuloForm', 'catalogx'),
+		companionTitle: __('Enable VuloForm', 'woocommerce-catalog-enquiry'),
 		companionDesc: __(
 			'This form is built with VuloForm. Activate the plugin to show it and edit it here.',
 			'catalogx'
 		),
-		activateLabel: __('Activate VuloForm', 'catalogx'),
-		installLabel: __('Install VuloForm for free', 'catalogx'),
-		editLabel: __('Edit form', 'catalogx'),
+		activateLabel: __('Activate VuloForm', 'woocommerce-catalog-enquiry'),
+		installLabel: __('Install VuloForm for free', 'woocommerce-catalog-enquiry'),
+		editLabel: __('Edit form', 'woocommerce-catalog-enquiry'),
 		noticeText: sprintf(
 			/* translators: %s: VuloForm link. */
 			__(

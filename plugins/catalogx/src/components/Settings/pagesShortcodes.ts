@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 export default {
     id: 'pages-shortcodes',
     priority: 1,
-    headerTitle: __('Pages & Shortcodes', 'catalogx'),
+    headerTitle: __('Pages & Shortcodes', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Manage the endpoints for all pages on the site, ensuring proper routing and access.',
         'catalogx'
@@ -17,7 +17,7 @@ export default {
             key: 'pages_section',
             type: 'section',
             icon: 'web-page-website',
-            title: __('Pages', 'catalogx'),
+            title: __('Pages', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'Manage the endpoints for all pages on the site, ensuring proper routing and access.',
                 'catalogx'
@@ -26,7 +26,7 @@ export default {
         {
             key: 'set_enquiry_cart_page',
             type: 'select',
-            label: __('Set enquiry cart page', 'catalogx'),
+            label: __('Set enquiry cart page', 'woocommerce-catalog-enquiry'),
             size: 20,
             settingDescription: __(
                 'Select the page on which you have inserted <code>[catalogx_enquiry_cart]</code> shortcode.',
@@ -38,7 +38,7 @@ export default {
         {
             key: 'set_request_quote_page',
             type: 'select',
-            label: __('Set request quote page', 'catalogx'),
+            label: __('Set request quote page', 'woocommerce-catalog-enquiry'),
             size: 20,
             settingDescription: __(
                 'Select the page on which you have inserted <code>[catalogx_request_quote]</code> shortcode.',
@@ -51,7 +51,7 @@ export default {
             key: 'set_wholesale_products_page',
             type: 'select',
             size: 20,
-            label: __('Set wholesale products page', 'catalogx'),
+            label: __('Set wholesale products page', 'woocommerce-catalog-enquiry'),
             settingDescription: __(
                 'Select the page on which you have inserted <code>[catalogx_wholesale_products]</code> shortcode.',
                 'catalogx'
@@ -63,7 +63,7 @@ export default {
             key: 'shortcode_library_section',
             type: 'section',
             icon: 'shortcode',
-            title: __('Shortcode library', 'catalogx'),
+            title: __('Shortcode library', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'View the available CatalogX shortcodes for adding enquiry, quote, wholesale, and product functionality to your store.',
                 'catalogx'
@@ -74,10 +74,10 @@ export default {
             type: 'shortcode-table',
             classes: "full-width",
             optionLabel: [
-                __('Argument', 'catalogx'),
-                __('Description', 'catalogx'),
-                __('Accepted values', 'catalogx'),
-                __('Example', 'catalogx'),
+                __('Argument', 'woocommerce-catalog-enquiry'),
+                __('Description', 'woocommerce-catalog-enquiry'),
+                __('Accepted values', 'woocommerce-catalog-enquiry'),
+                __('Example', 'woocommerce-catalog-enquiry'),
             ],
             options: [
                 {
@@ -129,7 +129,7 @@ export default {
                             attribute: 'product_id',
                             accepted: 'product_id',
                             default: '[catalogx_enquiry_button product_id="4"]',
-                            description: __('Specify the product ID for which the enquiry button should be displayed.', 'catalogx'),
+                            description: __('Specify the product ID for which the enquiry button should be displayed.', 'woocommerce-catalog-enquiry'),
                         }
                     ],
                 },
@@ -146,7 +146,7 @@ export default {
                             attribute: 'product_id',
                             accepted: 'product_id',
                             default: '[catalogx_quote_button product_id="4"]',
-                            description: __('Specify the product ID for which the quote button should be displayed.', 'catalogx'),
+                            description: __('Specify the product ID for which the quote button should be displayed.', 'woocommerce-catalog-enquiry'),
                         }
                     ],
                 },

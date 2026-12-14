@@ -54,17 +54,17 @@ export function SearchHeader() {
 	const utilityList = [
 		{
 			toggleIcon: 'admin-icon adminfont-user-circle',
-			tooltipName: __('Support', 'catalogx'),
+			tooltipName: __('Support', 'woocommerce-catalog-enquiry'),
 			tooltipPosition: 'bottom' as const,
 			items: [
 				{
-					title: __('Manage Plan', 'catalogx'),
+					title: __('Manage Plan', 'woocommerce-catalog-enquiry'),
 					icon: 'person',
 					link: ACCOUNT_URL,
 					targetBlank: true,
 				},
 				{
-					title: __('Contact Support', 'catalogx'),
+					title: __('Contact Support', 'woocommerce-catalog-enquiry'),
 					icon: 'user-network-icon',
 					link: CONTACT_URL,
 					targetBlank: true,
@@ -76,15 +76,15 @@ export function SearchHeader() {
 	return (
 		<HeaderComponent
 			brandImg={CatalogxLogo}
-			logoAlt={__('CatalogX', 'catalogx')}
+			logoAlt={__('CatalogX', 'woocommerce-catalog-enquiry')}
 			results={results}
 			search={{
-				placeholder: __('Search…', 'catalogx'),
+				placeholder: __('Search…', 'woocommerce-catalog-enquiry'),
 				options: [
-					{ value: 'all', label: __('Everything', 'catalogx') },
-					{ value: 'pages', label: __('Pages', 'catalogx') },
-					{ value: 'settings', label: __('Settings', 'catalogx') },
-					{ value: 'modules', label: __('Modules', 'catalogx') },
+					{ value: 'all', label: __('Everything', 'woocommerce-catalog-enquiry') },
+					{ value: 'pages', label: __('Pages', 'woocommerce-catalog-enquiry') },
+					{ value: 'settings', label: __('Settings', 'woocommerce-catalog-enquiry') },
+					{ value: 'modules', label: __('Modules', 'woocommerce-catalog-enquiry') },
 				],
 			}}
 			onQueryUpdate={handleQueryUpdate}

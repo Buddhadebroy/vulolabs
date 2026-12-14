@@ -252,7 +252,7 @@ class Rest {
                 }
 
                 $product_name_text = count( $enquired_product_names ) > 1
-                    ? __( 'MULTIPLE PRODUCTS', 'catalogx' )
+                    ? __( 'MULTIPLE PRODUCTS', 'woocommerce-catalog-enquiry' )
                     : ( $enquired_product_names[0] ?? '' );
 
                 $enquiry_details = '';
@@ -289,7 +289,7 @@ class Rest {
                     ? get_permalink( $redirect_page_id )
                     : '';
 
-                $success_message = __( 'Enquiry sent successfully', 'catalogx' );
+                $success_message = __( 'Enquiry sent successfully', 'woocommerce-catalog-enquiry' );
 
                 do_action( 'catalogx_clear_enquiry' );
 

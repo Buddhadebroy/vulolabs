@@ -200,7 +200,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 	}
 
 	if (settingName !== storageId) {
-		return <>{__('Loading…', 'catalogx')}</>;
+		return <>{__('Loading…', 'woocommerce-catalog-enquiry')}</>;
 	}
 
 	// Keyed by screen: moving between sub-tabs of one tab gives each its own fresh form.

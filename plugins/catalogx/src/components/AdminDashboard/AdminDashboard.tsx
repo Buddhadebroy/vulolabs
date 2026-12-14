@@ -16,12 +16,12 @@ const greeting = (): string => {
 	const hour = new Date().getHours();
 
 	if (hour < 12) {
-		return __('Good morning', 'catalogx');
+		return __('Good morning', 'woocommerce-catalog-enquiry');
 	}
 
 	return hour < 18
-		? __('Good afternoon', 'catalogx')
-		: __('Good evening', 'catalogx');
+		? __('Good afternoon', 'woocommerce-catalog-enquiry')
+		: __('Good evening', 'woocommerce-catalog-enquiry');
 };
 
 /**
@@ -39,7 +39,7 @@ const AdminDashboard = () => {
 	const tabs = [
 		{
 			key: 'overview',
-			label: __('Overview', 'catalogx'),
+			label: __('Overview', 'woocommerce-catalog-enquiry'),
 			icon: 'module',
 			content: <DashboardTab />,
 		},
@@ -48,7 +48,7 @@ const AdminDashboard = () => {
 			: [
 					{
 						key: 'free-vs-pro',
-						label: __('Free vs Pro', 'catalogx'),
+						label: __('Free vs Pro', 'woocommerce-catalog-enquiry'),
 						icon: 'pros-and-cons',
 						content: <FreeVsProTab />,
 					},
@@ -79,7 +79,7 @@ const AdminDashboard = () => {
 	const actions = isPro ? (
 		<a className="admin-btn btn-purple" href="#&tab=quote-requests">
 			<i className="adminfont-quote" aria-hidden="true"></i>
-			{__('View quote requests', 'catalogx')}
+			{__('View quote requests', 'woocommerce-catalog-enquiry')}
 		</a>
 	) : (
 		<button
@@ -88,7 +88,7 @@ const AdminDashboard = () => {
 			onClick={() => setProPopupOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true"></i>
-			{__('Upgrade to Pro', 'catalogx')}
+			{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
 		</button>
 	);
 
@@ -104,7 +104,7 @@ const AdminDashboard = () => {
 					firstName
 						? sprintf(
 								/* translators: 1: "Good morning" or similar, 2: the admin's first name. */
-								__('%1$s, %2$s', 'catalogx'),
+								__('%1$s, %2$s', 'woocommerce-catalog-enquiry'),
 								greeting(),
 								firstName
 							)

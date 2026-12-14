@@ -89,9 +89,9 @@ const TAB = {
 };
 
 const SEVERITY_LABEL: Record<Severity, string> = {
-	critical: __('Critical', 'catalogx'),
-	warning: __('Warning', 'catalogx'),
-	info: __('Info', 'catalogx'),
+	critical: __('Critical', 'woocommerce-catalog-enquiry'),
+	warning: __('Warning', 'woocommerce-catalog-enquiry'),
+	info: __('Info', 'woocommerce-catalog-enquiry'),
 };
 
 const SEVERITY_ICON: Record<Severity, string> = {
@@ -107,12 +107,12 @@ const SEVERITY_ORDER: Record<Severity, number> = {
 };
 
 const STATUS_LABEL: Record<string, string> = {
-	enquiry: __('Enquiry', 'catalogx'),
-	'quote-new': __('New quote', 'catalogx'),
-	'quote-pending': __('Quote sent', 'catalogx'),
-	'quote-accepted': __('Accepted', 'catalogx'),
-	'quote-rejected': __('Rejected', 'catalogx'),
-	'quote-expired': __('Expired', 'catalogx'),
+	enquiry: __('Enquiry', 'woocommerce-catalog-enquiry'),
+	'quote-new': __('New quote', 'woocommerce-catalog-enquiry'),
+	'quote-pending': __('Quote sent', 'woocommerce-catalog-enquiry'),
+	'quote-accepted': __('Accepted', 'woocommerce-catalog-enquiry'),
+	'quote-rejected': __('Rejected', 'woocommerce-catalog-enquiry'),
+	'quote-expired': __('Expired', 'woocommerce-catalog-enquiry'),
 };
 
 const numberFormat = new Intl.NumberFormat();
@@ -167,7 +167,7 @@ const formatAgo = (isoDateTime: string): string => {
 		}
 	}
 
-	return __('just now', 'catalogx');
+	return __('just now', 'woocommerce-catalog-enquiry');
 };
 
 /** Where a quote request is handled: CatalogX Pro's Quotation Requests screen, or WooCommerce's orders screen. */
@@ -189,12 +189,12 @@ const buildInsights = (data: DashboardData): Insight[] => {
 		insights.push({
 			id: 'quote-page',
 			severity: 'critical',
-			title: __('The request-a-quote page is missing', 'catalogx'),
+			title: __('The request-a-quote page is missing', 'woocommerce-catalog-enquiry'),
 			detail: __(
 				'Customers who add products to a quote have nowhere to send it. Choose or create the page under Pages & Shortcodes.',
 				'catalogx'
 			),
-			cta: __('Choose the page', 'catalogx'),
+			cta: __('Choose the page', 'woocommerce-catalog-enquiry'),
 			link: TAB.pages,
 		});
 	}
@@ -217,7 +217,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'The customer asked for a price and hasn’t heard back. Send a quote while they are still deciding.',
 				'catalogx'
 			),
-			cta: __('Review quotes', 'catalogx'),
+			cta: __('Review quotes', 'woocommerce-catalog-enquiry'),
 			link: quotesLink(data),
 		});
 	}
@@ -240,7 +240,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'No one has answered them in the enquiry inbox. A quick reply is often what turns a question into an order.',
 				'catalogx'
 			),
-			cta: __('Open the inbox', 'catalogx'),
+			cta: __('Open the inbox', 'woocommerce-catalog-enquiry'),
 			link: TAB.enquiries,
 		});
 	}
@@ -263,7 +263,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'Until you approve them, these buyers see retail prices.',
 				'catalogx'
 			),
-			cta: __('Review applications', 'catalogx'),
+			cta: __('Review applications', 'woocommerce-catalog-enquiry'),
 			link: TAB.wholesale,
 		});
 	}
@@ -296,7 +296,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				numberFormat.format(enquiries.new.current),
 				numberFormat.format(enquiries.new.previous)
 			),
-			cta: __('Review button settings', 'catalogx'),
+			cta: __('Review button settings', 'woocommerce-catalog-enquiry'),
 			link: TAB.engagement,
 		});
 	}
@@ -319,7 +319,7 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				'You sent a price and they haven’t accepted or declined it. A short follow-up can close the sale.',
 				'catalogx'
 			),
-			cta: __('See quotes', 'catalogx'),
+			cta: __('See quotes', 'woocommerce-catalog-enquiry'),
 			link: quotesLink(data),
 		});
 	}
@@ -342,13 +342,13 @@ const buildSetupSteps = (data: DashboardData) => {
 		{
 			id: 'modules',
 			done: modules.includes('enquiry') || modules.includes('quote'),
-			title: __('Switch on enquiries or quotes', 'catalogx'),
-			doneTitle: __('Enquiries or quotes switched on', 'catalogx'),
+			title: __('Switch on enquiries or quotes', 'woocommerce-catalog-enquiry'),
+			doneTitle: __('Enquiries or quotes switched on', 'woocommerce-catalog-enquiry'),
 			detail: __(
 				'Turn on the Enquiry module, the Quotation module, or both. Their buttons show on your product pages once they are on.',
 				'catalogx'
 			),
-			cta: __('Open modules', 'catalogx'),
+			cta: __('Open modules', 'woocommerce-catalog-enquiry'),
 			link: TAB.modules,
 		},
 		...(data.quotes.enabled
@@ -356,13 +356,13 @@ const buildSetupSteps = (data: DashboardData) => {
 					{
 						id: 'quote-page',
 						done: data.features.quote_page,
-						title: __('Set the request-a-quote page', 'catalogx'),
-						doneTitle: __('Request-a-quote page ready', 'catalogx'),
+						title: __('Set the request-a-quote page', 'woocommerce-catalog-enquiry'),
+						doneTitle: __('Request-a-quote page ready', 'woocommerce-catalog-enquiry'),
 						detail: __(
 							'Customers review and send their quote on this page. Pick an existing page or let CatalogX create one.',
 							'catalogx'
 						),
-						cta: __('Choose the page', 'catalogx'),
+						cta: __('Choose the page', 'woocommerce-catalog-enquiry'),
 						link: TAB.pages,
 					},
 				]
@@ -370,13 +370,13 @@ const buildSetupSteps = (data: DashboardData) => {
 		{
 			id: 'first-request',
 			done: requests > 0,
-			title: __('Get your first request', 'catalogx'),
-			doneTitle: __('First request received', 'catalogx'),
+			title: __('Get your first request', 'woocommerce-catalog-enquiry'),
+			doneTitle: __('First request received', 'woocommerce-catalog-enquiry'),
 			detail: __(
 				'Decide who sees the buttons and where. When a customer sends an enquiry or asks for a quote, it shows here.',
 				'catalogx'
 			),
-			cta: __('Review button settings', 'catalogx'),
+			cta: __('Review button settings', 'woocommerce-catalog-enquiry'),
 			link: TAB.engagement,
 		},
 	];
@@ -394,7 +394,7 @@ const changeBadge = (
 
 	if (null === change) {
 		return period.current > 0
-			? { text: __('New', 'catalogx'), color: 'gray' }
+			? { text: __('New', 'woocommerce-catalog-enquiry'), color: 'gray' }
 			: undefined;
 	}
 
@@ -509,7 +509,7 @@ const DailyTrend = ({
 						day: 'numeric',
 					})}
 				</span>
-				<span>{__('Today', 'catalogx')}</span>
+				<span>{__('Today', 'woocommerce-catalog-enquiry')}</span>
 			</div>
 			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
 			<div className="screen-reader-text">
@@ -517,7 +517,7 @@ const DailyTrend = ({
 					<caption>{caption.title}</caption>
 					<thead>
 						<tr>
-							<th scope="col">{__('Date', 'catalogx')}</th>
+							<th scope="col">{__('Date', 'woocommerce-catalog-enquiry')}</th>
 							<th scope="col">{caption.column}</th>
 						</tr>
 					</thead>
@@ -638,7 +638,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			<div
 				className="cx-insights"
 				aria-busy="true"
-				aria-label={__('Loading dashboard', 'catalogx')}
+				aria-label={__('Loading dashboard', 'woocommerce-catalog-enquiry')}
 			>
 				<ContainerComponent className="cx-insights-grid">
 					<ColumnComponent grid={6} className="cx-col-60">
@@ -670,7 +670,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	const daysBefore = (value: string) =>
 		sprintf(
 			/* translators: 1: a number or amount, 2: number of days. */
-			__('%1$s the %2$s days before', 'catalogx'),
+			__('%1$s the %2$s days before', 'woocommerce-catalog-enquiry'),
 			value,
 			periodDays
 		);
@@ -680,7 +680,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 			: undefined;
 	const currency = data.currency ?? 'USD';
 	const money = (amount: number) => formatMoney(amount, currency);
-	const quotesOff = __('Quotation module is off', 'catalogx');
+	const quotesOff = __('Quotation module is off', 'woocommerce-catalog-enquiry');
 	const acceptedShare =
 		quotes.new.current > 0
 			? Math.round((quotes.accepted / quotes.new.current) * 100)
@@ -695,7 +695,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	const setupCard = setupComplete ? null : (
 		<CardComponent
-			title={__('Get CatalogX ready', 'catalogx')}
+			title={__('Get CatalogX ready', 'woocommerce-catalog-enquiry')}
 			desc={sprintf(
 				/* translators: 1: steps done, 2: total steps. */
 				__(
@@ -713,7 +713,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					aria-valuemin={0}
 					aria-valuemax={steps.length}
 					aria-valuenow={doneSteps}
-					aria-label={__('Setup progress', 'catalogx')}
+					aria-label={__('Setup progress', 'woocommerce-catalog-enquiry')}
 				>
 					<span
 						style={{
@@ -754,7 +754,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									{step.done ? step.doneTitle : step.title}
 									{step.done && (
 										<span className="screen-reader-text">
-											{` ${__('(done)', 'catalogx')}`}
+											{` ${__('(done)', 'woocommerce-catalog-enquiry')}`}
 										</span>
 									)}
 								</strong>
@@ -775,7 +775,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 												target="_blank"
 												rel="noopener noreferrer"
 											>
-												{__('Read the guide', 'catalogx')}
+												{__('Read the guide', 'woocommerce-catalog-enquiry')}
 												<i
 													className="adminfont-external"
 													aria-hidden="true"
@@ -815,13 +815,13 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	}
 
 	const featureRows: Array<[string, boolean]> = [
-		[__('Catalog mode', 'catalogx'), isOn('catalog')],
-		[__('Enquiries', 'catalogx'), isOn('enquiry')],
-		[__('Quotations', 'catalogx'), isOn('quote')],
+		[__('Catalog mode', 'woocommerce-catalog-enquiry'), isOn('catalog')],
+		[__('Enquiries', 'woocommerce-catalog-enquiry'), isOn('enquiry')],
+		[__('Quotations', 'woocommerce-catalog-enquiry'), isOn('quote')],
 		...(isPro
 			? ([
-					[__('Wholesale', 'catalogx'), isOn('wholesale')],
-					[__('Pricing rules', 'catalogx'), isOn('rules')],
+					[__('Wholesale', 'woocommerce-catalog-enquiry'), isOn('wholesale')],
+					[__('Pricing rules', 'woocommerce-catalog-enquiry'), isOn('rules')],
 				] as Array<[string, boolean]>)
 			: []),
 	];
@@ -844,7 +844,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				<div
 					className="cx-insights-range"
 					role="group"
-					aria-label={__('Reporting period', 'catalogx')}
+					aria-label={__('Reporting period', 'woocommerce-catalog-enquiry')}
 				>
 					{periodChoices.map((choice) => (
 						<button
@@ -857,7 +857,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						>
 							{sprintf(
 								/* translators: %s: number of days; "30d" means 30 days. */
-								__('%sd', 'catalogx'),
+								__('%sd', 'woocommerce-catalog-enquiry'),
 								choice
 							)}
 						</button>
@@ -871,7 +871,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					items={[
 						{
 							icon: 'enquiry',
-							label: __('New enquiries', 'catalogx'),
+							label: __('New enquiries', 'woocommerce-catalog-enquiry'),
 							value: numberFormat.format(enquiries.new.current),
 							caption: daysBefore(
 								numberFormat.format(enquiries.new.previous)
@@ -882,7 +882,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'quote',
-							label: __('Quote requests', 'catalogx'),
+							label: __('Quote requests', 'woocommerce-catalog-enquiry'),
 							value: numberFormat.format(quotes.new.current),
 							caption: quotes.enabled
 								? daysBefore(
@@ -895,7 +895,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'revenue',
-							label: __('Quote value', 'catalogx'),
+							label: __('Quote value', 'woocommerce-catalog-enquiry'),
 							value: money(quotes.value.current),
 							caption: quotes.enabled
 								? daysBefore(money(quotes.value.previous))
@@ -904,7 +904,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						},
 						{
 							icon: 'check',
-							label: __('Accepted quotes', 'catalogx'),
+							label: __('Accepted quotes', 'woocommerce-catalog-enquiry'),
 							value: numberFormat.format(quotes.accepted),
 							caption: !quotes.enabled
 								? quotesOff
@@ -931,7 +931,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					<div className="cx-insights-stack">
 						{(insights.length > 0 || setupComplete) && (
 							<CardComponent
-								title={__('Needs your attention', 'catalogx')}
+								title={__('Needs your attention', 'woocommerce-catalog-enquiry')}
 								desc={
 									insights.length > 0
 										? sprintf(
@@ -946,7 +946,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 													insights.length
 												)
 											)
-										: __('Nothing waiting on you', 'catalogx')
+										: __('Nothing waiting on you', 'woocommerce-catalog-enquiry')
 								}
 							>
 								{insights.length > 0 ? (
@@ -1011,7 +1011,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 												}
 											>
 												{showAllInsights
-													? __('Show fewer', 'catalogx')
+													? __('Show fewer', 'woocommerce-catalog-enquiry')
 													: sprintf(
 															/* translators: %s: number of items. */
 															__(
@@ -1041,12 +1041,12 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						<CardComponent
 							title={
 								'quotes' === metric
-									? __('Quote requests per day', 'catalogx')
-									: __('New enquiries per day', 'catalogx')
+									? __('Quote requests per day', 'woocommerce-catalog-enquiry')
+									: __('New enquiries per day', 'woocommerce-catalog-enquiry')
 							}
 							desc={sprintf(
 								/* translators: 1: number of requests, 2: number of days. */
-								__('%1$s in the last %2$s days', 'catalogx'),
+								__('%1$s in the last %2$s days', 'woocommerce-catalog-enquiry'),
 								numberFormat.format(
 									'quotes' === metric
 										? quotes.new.current
@@ -1059,17 +1059,17 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									<div
 										className="cx-insights-range"
 										role="group"
-										aria-label={__('Chart', 'catalogx')}
+										aria-label={__('Chart', 'woocommerce-catalog-enquiry')}
 									>
 										{(
 											[
 												[
 													'enquiries',
-													__('Enquiries', 'catalogx'),
+													__('Enquiries', 'woocommerce-catalog-enquiry'),
 												],
 												[
 													'quotes',
-													__('Quotes', 'catalogx'),
+													__('Quotes', 'woocommerce-catalog-enquiry'),
 												],
 											] as const
 										).map(([key, label]) => (
@@ -1119,7 +1119,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 												'Quote requests per day',
 												'catalogx'
 											),
-											column: __('Quote requests', 'catalogx'),
+											column: __('Quote requests', 'woocommerce-catalog-enquiry'),
 										}}
 										emptyText={__(
 											'No quote requests in this period yet. Each quote a customer sends shows up here.',
@@ -1147,7 +1147,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 												'New enquiries per day',
 												'catalogx'
 											),
-											column: __('Enquiries', 'catalogx'),
+											column: __('Enquiries', 'woocommerce-catalog-enquiry'),
 										}}
 										emptyText={__(
 											'No enquiries in this period yet. Each enquiry a customer sends shows up here.',
@@ -1159,7 +1159,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						</CardComponent>
 
 						<CardComponent
-							title={__('Most requested products', 'catalogx')}
+							title={__('Most requested products', 'woocommerce-catalog-enquiry')}
 							desc={sprintf(
 								/* translators: %s: number of days. */
 								__(
@@ -1174,17 +1174,17 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									<thead>
 										<tr>
 											<th scope="col">
-												{__('Product', 'catalogx')}
+												{__('Product', 'woocommerce-catalog-enquiry')}
 											</th>
 											<th scope="col">
-												{__('Enquiries', 'catalogx')}
+												{__('Enquiries', 'woocommerce-catalog-enquiry')}
 											</th>
 											<th scope="col" className="is-number">
-												{__('Quotes', 'catalogx')}
+												{__('Quotes', 'woocommerce-catalog-enquiry')}
 											</th>
 											<th scope="col">
 												<span className="screen-reader-text">
-													{__('Edit', 'catalogx')}
+													{__('Edit', 'woocommerce-catalog-enquiry')}
 												</span>
 											</th>
 										</tr>
@@ -1252,15 +1252,15 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						{team}
 						{setupCard}
 						<CardComponent
-							title={__('What is switched on', 'catalogx')}
+							title={__('What is switched on', 'woocommerce-catalog-enquiry')}
 							desc={
 								isPro
-									? __('CatalogX Pro is active', 'catalogx')
-									: __('CatalogX Free', 'catalogx')
+									? __('CatalogX Pro is active', 'woocommerce-catalog-enquiry')
+									: __('CatalogX Free', 'woocommerce-catalog-enquiry')
 							}
 							action={
 								<a className="cx-insights-more" href={TAB.modules}>
-									{__('Modules', 'catalogx')}
+									{__('Modules', 'woocommerce-catalog-enquiry')}
 									<i
 										className="adminfont-arrow-right"
 										aria-hidden="true"
@@ -1278,8 +1278,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 												aria-hidden="true"
 											/>
 											{on
-												? __('On', 'catalogx')
-												: __('Off', 'catalogx')}
+												? __('On', 'woocommerce-catalog-enquiry')
+												: __('Off', 'woocommerce-catalog-enquiry')}
 										</dd>
 									</div>
 								))}
@@ -1287,8 +1287,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						</CardComponent>
 
 						<CardComponent
-							title={__('Latest requests', 'catalogx')}
-							desc={__('Most recent first', 'catalogx')}
+							title={__('Latest requests', 'woocommerce-catalog-enquiry')}
+							desc={__('Most recent first', 'woocommerce-catalog-enquiry')}
 						>
 							{data.recent.length > 0 ? (
 								<ul className="cx-insights-recent">
@@ -1305,7 +1305,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 											<span className="cx-insights-recent-text">
 												<strong>
 													{request.customer ||
-														__('Guest', 'catalogx')}
+														__('Guest', 'woocommerce-catalog-enquiry')}
 												</strong>
 												<span>
 													{request.item ||
@@ -1331,7 +1331,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								</ul>
 							) : (
 								<p className="cx-insights-empty">
-									{__('No requests yet.', 'catalogx')}
+									{__('No requests yet.', 'woocommerce-catalog-enquiry')}
 								</p>
 							)}
 						</CardComponent>

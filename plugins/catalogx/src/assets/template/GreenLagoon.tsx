@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export const GreenLagoon = {
 	id: 'green-lagoon',
-	name: __('Green Lagoon', 'catalogx'),
+	name: __('Green Lagoon', 'woocommerce-catalog-enquiry'),
 	blocks: [
 		// Header with green accent
 		{
@@ -25,7 +25,7 @@ export const GreenLagoon = {
 						id: 2,
 						type: 'heading',
 						name: 'email-heading',
-						text: __('New Enquiry Submitted', 'catalogx'),
+						text: __('New Enquiry Submitted', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 2,
@@ -99,7 +99,7 @@ export const GreenLagoon = {
 						id: 7,
 						type: 'heading',
 						name: 'section-title',
-						text: __('Enquiry Details', 'catalogx'),
+						text: __('Enquiry Details', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 1.5,
@@ -156,7 +156,7 @@ export const GreenLagoon = {
 						id: 10,
 						type: 'heading',
 						name: 'customer-name-label',
-						text: __('Customer Name', 'catalogx'),
+						text: __('Customer Name', 'woocommerce-catalog-enquiry'),
 						level: 3,
 						style: {
 							fontSize: 0.85,
@@ -189,7 +189,7 @@ export const GreenLagoon = {
 						id: 12,
 						type: 'heading',
 						name: 'customer-email-label',
-						text: __('Customer Email', 'catalogx'),
+						text: __('Customer Email', 'woocommerce-catalog-enquiry'),
 						level: 3,
 						style: {
 							fontSize: 0.85,

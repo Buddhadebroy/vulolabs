@@ -25,7 +25,7 @@ export interface QuoteRow {
 
 /** This page, as the Pro card and the Pro popup name it. */
 const FEATURE: ProFeature = {
-    title: __('Quotation Requests', 'catalogx'),
+    title: __('Quotation Requests', 'woocommerce-catalog-enquiry'),
     description: __(
         'Price every quote request, send it with an expiry date and PDF, and let the customer accept it online.',
         'catalogx'
@@ -38,7 +38,7 @@ const QuoteRequests = () => {
     let tableProps: any;
     const headers = {
         order_id: {
-            label: __('Order', 'catalogx'),
+            label: __('Order', 'woocommerce-catalog-enquiry'),
             width: '50%',
             render: (row: QuoteRow) => (
                 <InformationItemComponent
@@ -50,13 +50,13 @@ const QuoteRequests = () => {
                     descriptions={
                         [
                             {
-                                label: __('By', 'catalogx'),
+                                label: __('By', 'woocommerce-catalog-enquiry'),
                                 icon: 'person',
                                 value: row.customer_name || '—',
                             },
                             {
                                 icon: 'calendar',
-                                label: __('Date', 'catalogx'),
+                                label: __('Date', 'woocommerce-catalog-enquiry'),
                                 value: formatDate(row.date),
                             },
                         ]}
@@ -64,25 +64,25 @@ const QuoteRequests = () => {
             ),
         },
         total: {
-            label: __('Total', 'catalogx'),
+            label: __('Total', 'woocommerce-catalog-enquiry'),
             type: 'currency'
         },
         status: {
-            label: __('Status', 'catalogx'),
+            label: __('Status', 'woocommerce-catalog-enquiry'),
             type: 'status',
             statusClass: (row: QuoteRow) => `${row.status}`
         },
         action: {
-            label: __('Action', 'catalogx'),
+            label: __('Action', 'woocommerce-catalog-enquiry'),
             type: 'action',
             actions: [
                 {
-                    label: __('View', 'catalogx'),
+                    label: __('View', 'woocommerce-catalog-enquiry'),
                     icon: 'eye',
                     onClick: (_row: any) => setopenPopup(true),
                 },
                 {
-                    label: __('Send Mail', 'catalogx'),
+                    label: __('Send Mail', 'woocommerce-catalog-enquiry'),
                     icon: 'mail',
                     onClick: (_row: any) => setopenPopup(true),
                 },
@@ -92,7 +92,7 @@ const QuoteRequests = () => {
 
     const buttonActions = [
         {
-            label: __('Download CSV', 'catalogx'),
+            label: __('Download CSV', 'woocommerce-catalog-enquiry'),
             icon: 'download',
             onClickWithQuery: () => setopenPopup(true),
         },
@@ -118,23 +118,23 @@ const QuoteRequests = () => {
             currencyPosition: appLocalizer.currency_position,
         },
         search: {
-            placeholder: __('Search...', 'catalogx'),
+            placeholder: __('Search...', 'woocommerce-catalog-enquiry'),
             size: 8,
             options: [
                 {
-                    label: __('Select', 'catalogx'),
+                    label: __('Select', 'woocommerce-catalog-enquiry'),
                     value: '',
                 },
                 {
-                    label: __('Order ID', 'catalogx'),
+                    label: __('Order ID', 'woocommerce-catalog-enquiry'),
                     value: 'order_id',
                 },
                 {
-                    label: __('Customer Name', 'catalogx'),
+                    label: __('Customer Name', 'woocommerce-catalog-enquiry'),
                     value: 'customer_name',
                 },
                 {
-                    label: __('Customer Email', 'catalogx'),
+                    label: __('Customer Email', 'woocommerce-catalog-enquiry'),
                     value: 'customer_email',
                 },
             ],
@@ -173,10 +173,10 @@ const QuoteRequests = () => {
                     'Quote requests are displayed with customer details, totals, and statuses to support sales and order management workflows.',
                     'catalogx'
                 )}
-                headerTitle={__('Quote Requests', 'catalogx')}
+                headerTitle={__('Quote Requests', 'woocommerce-catalog-enquiry')}
                 buttons={appLocalizer.khali_dabba ? [
                     {
-                        label: __('Add Quote', 'catalogx'),
+                        label: __('Add Quote', 'woocommerce-catalog-enquiry'),
                         icon: 'plus',
                         onClick: () => {
                             if (quoteModuleOn) {
@@ -197,11 +197,11 @@ const QuoteRequests = () => {
                 <ColumnComponent>
                     <ListGate
                         feature={FEATURE}
-                        module={{ id: 'quote', name: __('Quotation', 'catalogx') }}
+                        module={{ id: 'quote', name: __('Quotation', 'woocommerce-catalog-enquiry') }}
                         sample={sampleTable}
                         isEmpty={hasNoRecords}
                         empty={{
-                            heading: __('No quote requests yet', 'catalogx'),
+                            heading: __('No quote requests yet', 'woocommerce-catalog-enquiry'),
                             description: __(
                                 'When a customer adds products to a quote and sends it, the request lands here for you to price and reply to.',
                                 'catalogx'
@@ -212,13 +212,13 @@ const QuoteRequests = () => {
                                         className="cx-locked-button"
                                         href="#&tab=settings&subtab=customer-engagement"
                                     >
-                                        {__('Review the quote button', 'catalogx')}
+                                        {__('Review the quote button', 'woocommerce-catalog-enquiry')}
                                     </a>
                                     <a
                                         className="cx-locked-link"
                                         href="admin-ajax.php?action=add_quote_from_adminend"
                                     >
-                                        {__('Create a quote yourself', 'catalogx')}
+                                        {__('Create a quote yourself', 'woocommerce-catalog-enquiry')}
                                     </a>
                                 </>
                             ),

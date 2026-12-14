@@ -19,11 +19,11 @@ export default {
 		{
 			type: 'separator',
 			id: 'customer_engagement',
-			label: __('Customer engagement', 'catalogx'),
+			label: __('Customer engagement', 'woocommerce-catalog-enquiry'),
 		},
 		{
 			id: 'enquiry',
-			name: __('Enquiry & Communication', 'catalogx'),
+			name: __('Enquiry & Communication', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'An enquiry button on product pages, so customers can ask about a product and you reply from one inbox.',
 				'catalogx'
@@ -33,21 +33,21 @@ export default {
 			category: 'customer_engagement',
 			icon: 'enquiry',
 			freeFeatures: [
-				__('Enquiry button and form on product pages', 'catalogx'),
-				__('Product links in enquiry emails', 'catalogx'),
-				__('WPML compatibility', 'catalogx'),
+				__('Enquiry button and form on product pages', 'woocommerce-catalog-enquiry'),
+				__('Product links in enquiry emails', 'woocommerce-catalog-enquiry'),
+				__('WPML compatibility', 'woocommerce-catalog-enquiry'),
 			],
 			proFeatures: [
-				__('Enquiry inbox with replies and files', 'catalogx'),
-				__('Enquiry cart for several products', 'catalogx'),
-				__('Form builder', 'catalogx'),
-				__('Enquiry email templates', 'catalogx'),
-				__('Custom form position', 'catalogx'),
+				__('Enquiry inbox with replies and files', 'woocommerce-catalog-enquiry'),
+				__('Enquiry cart for several products', 'woocommerce-catalog-enquiry'),
+				__('Form builder', 'woocommerce-catalog-enquiry'),
+				__('Enquiry email templates', 'woocommerce-catalog-enquiry'),
+				__('Custom form position', 'woocommerce-catalog-enquiry'),
 			],
 		},
 		{
 			id: 'quote',
-			name: __('Quotation', 'catalogx'),
+			name: __('Quotation', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Customers request a quote for one or more products, and you answer with your own price. Ideal for B2B and bulk orders.',
 				'catalogx'
@@ -57,26 +57,26 @@ export default {
 			category: 'customer_engagement',
 			icon: 'quote',
 			freeFeatures: [
-				__('Add to quote button', 'catalogx'),
-				__('Variable product support', 'catalogx'),
-				__('Cart to quote conversion', 'catalogx'),
+				__('Add to quote button', 'woocommerce-catalog-enquiry'),
+				__('Variable product support', 'woocommerce-catalog-enquiry'),
+				__('Cart to quote conversion', 'woocommerce-catalog-enquiry'),
 			],
 			proFeatures: [
-				__('Create quotes for customers', 'catalogx'),
-				__('Accept, reject and expire quotes', 'catalogx'),
-				__('PDF quotes', 'catalogx'),
-				__('Quote list in My Account', 'catalogx'),
-				__('Custom thank-you page', 'catalogx'),
+				__('Create quotes for customers', 'woocommerce-catalog-enquiry'),
+				__('Accept, reject and expire quotes', 'woocommerce-catalog-enquiry'),
+				__('PDF quotes', 'woocommerce-catalog-enquiry'),
+				__('Quote list in My Account', 'woocommerce-catalog-enquiry'),
+				__('Custom thank-you page', 'woocommerce-catalog-enquiry'),
 			],
 		},
 		{
 			type: 'separator',
 			id: 'catalog',
-			label: __('Catalog', 'catalogx'),
+			label: __('Catalog', 'woocommerce-catalog-enquiry'),
 		},
 		{
 			id: 'catalog',
-			name: __('Catalog Showcase', 'catalogx'),
+			name: __('Catalog Showcase', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Show products without selling them: hide prices, the Add to cart button, and the cart and checkout pages.',
 				'catalogx'
@@ -86,19 +86,19 @@ export default {
 			category: 'catalog',
 			icon: 'catalog',
 			proFeatures: [
-				__('Hide prices and Add to cart', 'catalogx'),
-				__('Restrict cart and checkout', 'catalogx'),
-				__('Selling and enquiry side by side', 'catalogx'),
+				__('Hide prices and Add to cart', 'woocommerce-catalog-enquiry'),
+				__('Restrict cart and checkout', 'woocommerce-catalog-enquiry'),
+				__('Selling and enquiry side by side', 'woocommerce-catalog-enquiry'),
 			],
 		},
 		{
 			type: 'separator',
 			id: 'pricing',
-			label: __('Pricing', 'catalogx'),
+			label: __('Pricing', 'woocommerce-catalog-enquiry'),
 		},
 		{
 			id: 'wholesale',
-			name: __('Wholesale Pricing', 'catalogx'),
+			name: __('Wholesale Pricing', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Separate prices and minimum quantities for approved wholesale buyers.',
 				'catalogx'
@@ -108,16 +108,16 @@ export default {
 			category: 'pricing',
 			icon: 'wholesale',
 			proFeatures: [
-				__('Wholesale customer role and approval', 'catalogx'),
-				__('Wholesale prices per product or store-wide', 'catalogx'),
-				__('Minimum quantities per product or cart', 'catalogx'),
-				__('Wholesale order form', 'catalogx'),
-				__('Show or hide retail prices', 'catalogx'),
+				__('Wholesale customer role and approval', 'woocommerce-catalog-enquiry'),
+				__('Wholesale prices per product or store-wide', 'woocommerce-catalog-enquiry'),
+				__('Minimum quantities per product or cart', 'woocommerce-catalog-enquiry'),
+				__('Wholesale order form', 'woocommerce-catalog-enquiry'),
+				__('Show or hide retail prices', 'woocommerce-catalog-enquiry'),
 			],
 		},
 		{
 			id: 'rules',
-			name: __('Dynamic Pricing Rules', 'catalogx'),
+			name: __('Dynamic Pricing Rules', 'woocommerce-catalog-enquiry'),
 			desc: __(
 				'Discounts or markups that apply automatically by quantity, product, category or customer.',
 				'catalogx'
@@ -127,10 +127,10 @@ export default {
 			category: 'pricing',
 			icon: 'rules',
 			proFeatures: [
-				__('Rules by role, customer, product or category', 'catalogx'),
-				__('Quantity-based and multi-tier pricing', 'catalogx'),
-				__('Percentage or fixed discounts and markups', 'catalogx'),
-				__('Drag-and-drop rule priority', 'catalogx'),
+				__('Rules by role, customer, product or category', 'woocommerce-catalog-enquiry'),
+				__('Quantity-based and multi-tier pricing', 'woocommerce-catalog-enquiry'),
+				__('Percentage or fixed discounts and markups', 'woocommerce-catalog-enquiry'),
+				__('Drag-and-drop rule priority', 'woocommerce-catalog-enquiry'),
 			],
 		},
 	],

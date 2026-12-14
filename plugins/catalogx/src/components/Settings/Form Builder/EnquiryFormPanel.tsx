@@ -9,7 +9,7 @@ import '../../Popup/locked-preview.scss';
 
 const DefaultEnquiryFields: React.FC = () => (
 	<CardComponent
-		title={__('Enquiry form', 'catalogx')}
+		title={__('Enquiry form', 'woocommerce-catalog-enquiry')}
 		titleIcon="form"
 		desc={__(
 			'Name and email are collected by default on every "Send an enquiry" form.',
@@ -17,10 +17,10 @@ const DefaultEnquiryFields: React.FC = () => (
 		)}
 	>
 		<FormGroupWrapperComponent>
-			<FormGroupComponent row label={__('Name', 'catalogx')}>
+			<FormGroupComponent row label={__('Name', 'woocommerce-catalog-enquiry')}>
 				<TextInput value="" disabled onChange={() => {}} />
 			</FormGroupComponent>
-			<FormGroupComponent row label={__('Email', 'catalogx')}>
+			<FormGroupComponent row label={__('Email', 'woocommerce-catalog-enquiry')}>
 				<TextInput value="" disabled onChange={() => {}} />
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
@@ -33,15 +33,15 @@ const DefaultEnquiryFields: React.FC = () => (
 				{...({ inert: '' } as Record<string, unknown>)}
 			>
 				<FormGroupWrapperComponent>
-					<FormGroupComponent row label={__('Quantity', 'catalogx')}>
+					<FormGroupComponent row label={__('Quantity', 'woocommerce-catalog-enquiry')}>
 						<TextInput value="" disabled onChange={() => {}} />
 					</FormGroupComponent>
-					<FormGroupComponent row label={__('Budget', 'catalogx')}>
+					<FormGroupComponent row label={__('Budget', 'woocommerce-catalog-enquiry')}>
 						<TextInput value="" disabled onChange={() => {}} />
 					</FormGroupComponent>
 					<FormGroupComponent
 						row
-						label={__('Spec sheet upload', 'catalogx')}
+						label={__('Spec sheet upload', 'woocommerce-catalog-enquiry')}
 					>
 						<TextInput value="" disabled onChange={() => {}} />
 					</FormGroupComponent>
@@ -54,7 +54,7 @@ const DefaultEnquiryFields: React.FC = () => (
 						<i className="adminfont-form" />
 					</span>
 					<h2>
-						{__('Turn browsers into buyers', 'catalogx')}
+						{__('Turn browsers into buyers', 'woocommerce-catalog-enquiry')}
 					</h2>
 					<p>
 						{__(
@@ -68,8 +68,8 @@ const DefaultEnquiryFields: React.FC = () => (
 							href={appLocalizer.vuloform_enquiry.plugin_url}
 						>
 							{appLocalizer.vuloform_enquiry.can_activate
-								? __('Activate VuloForm', 'catalogx')
-								: __('Install VuloForm for free', 'catalogx')}
+								? __('Activate VuloForm', 'woocommerce-catalog-enquiry')
+								: __('Install VuloForm for free', 'woocommerce-catalog-enquiry')}
 						</a>
 						<a
 							className="cx-locked-link"
@@ -77,7 +77,7 @@ const DefaultEnquiryFields: React.FC = () => (
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{__('See what it adds', 'catalogx')}
+							{__('See what it adds', 'woocommerce-catalog-enquiry')}
 						</a>
 					</div>
 				</div>
@@ -87,7 +87,7 @@ const DefaultEnquiryFields: React.FC = () => (
 );
 
 const EnquiryFormPanel: React.FC = () => {
-	const loadErrorMessage = __('The form could not be loaded.', 'catalogx');
+	const loadErrorMessage = __('The form could not be loaded.', 'woocommerce-catalog-enquiry');
 	const { data: embed, error } = useVuloFormPreview(
 		appLocalizer.apiUrl,
 		appLocalizer.vuloform_enquiry.form_id,
