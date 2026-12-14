@@ -183,7 +183,7 @@ class ImportDummyData extends \WP_REST_Controller {
             // Image handling.
             if ( isset( $store->images->image ) ) {
                 foreach ( $store->images->image as $image ) {
-                    $src    = plugins_url( 'multivendorx/' . (string) $image->src );
+                    $src    = MultiVendorX()->plugin_url . (string) $image->src;
                     $upload = wc_rest_upload_image_from_url( esc_url_raw( $src ) );
 
                     if ( is_wp_error( $upload ) ) {
