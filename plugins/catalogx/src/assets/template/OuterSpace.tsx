@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export const OuterSpace = {
 	id: 'store-registration',
-	name: __('Outer Space', 'catalogx'),
+	name: __('Outer Space', 'woocommerce-catalog-enquiry'),
 	blocks: [
 		// first column (heading)
 		{
@@ -24,7 +24,7 @@ export const OuterSpace = {
 						id: 2,
 						type: 'heading',
 						name: 'email-heading-welcome',
-						text: __('New product enquiry', 'catalogx'),
+						text: __('New product enquiry', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 2,
@@ -99,7 +99,7 @@ export const OuterSpace = {
 						id: 2,
 						type: 'heading',
 						name: 'email-heading-welcome',
-						text: __('Enquiry Details', 'catalogx'),
+						text: __('Enquiry Details', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 1.713,
@@ -146,7 +146,7 @@ export const OuterSpace = {
 						id: 5,
 						type: 'heading',
 						name: 'user-name',
-						text: __('User Name', 'catalogx'),
+						text: __('User Name', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 1.25,
@@ -173,7 +173,7 @@ export const OuterSpace = {
 						id: 7,
 						type: 'heading',
 						name: 'user-name',
-						text: __('User Email', 'catalogx'),
+						text: __('User Email', 'woocommerce-catalog-enquiry'),
 						level: 2,
 						style: {
 							fontSize: 1.25,

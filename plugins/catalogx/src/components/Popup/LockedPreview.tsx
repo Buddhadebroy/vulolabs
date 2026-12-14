@@ -58,7 +58,7 @@ export function LockedPreview({
 								className="adminfont-pro-tag"
 								aria-hidden="true"
 							/>
-							{__('Pro', 'catalogx')}
+							{__('Pro', 'woocommerce-catalog-enquiry')}
 						</span>
 					) : (
 						<span className="cx-locked-icon" aria-hidden="true">
@@ -71,7 +71,7 @@ export function LockedPreview({
 						{heading ??
 							sprintf(
 								/* translators: %s: page title, e.g. "Wholesale Users". */
-								__('%s comes with CatalogX Pro', 'catalogx'),
+								__('%s comes with CatalogX Pro', 'woocommerce-catalog-enquiry'),
 								feature.title
 							)}
 					</h2>
@@ -84,7 +84,7 @@ export function LockedPreview({
 									className="cx-locked-button"
 									onClick={() => setOpen(true)}
 								>
-									{__('Upgrade to Pro', 'catalogx')}
+									{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
 								</button>
 								<a
 									className="cx-locked-link"
@@ -92,7 +92,7 @@ export function LockedPreview({
 									target="_blank"
 									rel="noreferrer"
 								>
-									{__('See pricing', 'catalogx')}
+									{__('See pricing', 'woocommerce-catalog-enquiry')}
 								</a>
 							</>
 						)}

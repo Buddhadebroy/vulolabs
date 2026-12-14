@@ -64,7 +64,7 @@ class Dashboard extends \WP_REST_Controller {
 					'permission_callback' => array( $this, 'catalogx_permissions_check' ),
 					'args'                => array(
 						'days' => array(
-							'description' => __( 'Length of the reporting period, in days.', 'catalogx' ),
+							'description' => __( 'Length of the reporting period, in days.', 'woocommerce-catalog-enquiry' ),
 							'type'        => 'integer',
 							'enum'        => self::PERIOD_CHOICES,
 							'default'     => self::PERIOD_DAYS,
@@ -136,7 +136,7 @@ class Dashboard extends \WP_REST_Controller {
 
 			return new \WP_Error(
 				'catalogx_dashboard_failed',
-				esc_html__( 'Could not load the dashboard.', 'catalogx' ),
+				esc_html__( 'Could not load the dashboard.', 'woocommerce-catalog-enquiry' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -580,7 +580,7 @@ class Dashboard extends \WP_REST_Controller {
 		return count( $product_ids ) > 1
 			? sprintf(
 				/* translators: 1: product name, 2: number of other products. */
-				__( '%1$s + %2$d more', 'catalogx' ),
+				__( '%1$s + %2$d more', 'woocommerce-catalog-enquiry' ),
 				$name,
 				count( $product_ids ) - 1
 			)

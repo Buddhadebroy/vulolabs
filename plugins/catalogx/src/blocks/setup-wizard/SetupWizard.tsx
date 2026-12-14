@@ -45,12 +45,12 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							key: 'logged_in_only',
-							label: __('Logged in only', 'catalogx'),
+							label: __('Logged in only', 'woocommerce-catalog-enquiry'),
 							value: 'logged_in_only',
 						},
 						{
 							key: 'everyone',
-							label: __('Everyone', 'catalogx'),
+							label: __('Everyone', 'woocommerce-catalog-enquiry'),
 							value: 'everyone',
 						},
 					],
@@ -72,12 +72,12 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							key: 'all_products',
-							label: __('All products', 'catalogx'),
+							label: __('All products', 'woocommerce-catalog-enquiry'),
 							value: 'all_products',
 						},
 						{
 							key: 'is_enable_out_of_stock',
-							label: __('Out-of-stock products only', 'catalogx'),
+							label: __('Out-of-stock products only', 'woocommerce-catalog-enquiry'),
 							value: 'is_enable_out_of_stock',
 						},
 					],
@@ -88,7 +88,7 @@ const SetupWizard: React.FC = () => {
 					position: 'right',
 					options: [
 						{
-							label: __('Next', 'catalogx'),
+							label: __('Next', 'woocommerce-catalog-enquiry'),
 							action: 'next',
 						},
 					],
@@ -97,8 +97,8 @@ const SetupWizard: React.FC = () => {
 		},
 		{
 			id: 'quotation_requests',
-			label: __('Set up quotation requests', 'catalogx'),
-			desc: __('Allow customers to request quotations and define how long quotes remain valid.', 'catalogx'),
+			label: __('Set up quotation requests', 'woocommerce-catalog-enquiry'),
+			desc: __('Allow customers to request quotations and define how long quotes remain valid.', 'woocommerce-catalog-enquiry'),
 			formFields: [
 				{
 					key: 'quote_user_permission',
@@ -117,12 +117,12 @@ const SetupWizard: React.FC = () => {
 					options: [
 						{
 							key: 'logged_in_only',
-							label: __('Logged in only', 'catalogx'),
+							label: __('Logged in only', 'woocommerce-catalog-enquiry'),
 							value: 'logged_in_only',
 						},
 						{
 							key: 'everyone',
-							label: __('Everyone', 'catalogx'),
+							label: __('Everyone', 'woocommerce-catalog-enquiry'),
 							value: 'everyone',
 						},
 					],
@@ -133,12 +133,12 @@ const SetupWizard: React.FC = () => {
 					position: 'right',
 					options: [
 						{
-							label: __('Back', 'catalogx'),
+							label: __('Back', 'woocommerce-catalog-enquiry'),
 							color: 'purple-bg',
 							action: 'back',
 						},
 						{
-							label: __('Next', 'catalogx'),
+							label: __('Next', 'woocommerce-catalog-enquiry'),
 							action: 'next',
 						},
 					],
@@ -147,14 +147,14 @@ const SetupWizard: React.FC = () => {
 		},
 		{
 			id: 'enquiry_form_tabs',
-			label: __('Build your enquiry form', 'catalogx'),
-			desc: __('Customize the information customers provide when submitting enquiries and quote requests.', 'catalogx'),
+			label: __('Build your enquiry form', 'woocommerce-catalog-enquiry'),
+			desc: __('Customize the information customers provide when submitting enquiries and quote requests.', 'woocommerce-catalog-enquiry'),
 			formFields: [
 				{
 					key: 'free_enquiry_form',
 					type: 'button',
-					name: __('Setup', 'catalogx'),
-					label: __('Setup', 'catalogx'),
+					name: __('Setup', 'woocommerce-catalog-enquiry'),
+					label: __('Setup', 'woocommerce-catalog-enquiry'),
 					onClick: () => {
 						window.open(
 							`${appLocalizer.admin_url}admin.php?page=catalogx#&tab=settings&subtab=enquiry-form-customization`,
@@ -168,12 +168,12 @@ const SetupWizard: React.FC = () => {
 					position: 'right',
 					options: [
 						{
-							label: __('Back', 'catalogx'),
+							label: __('Back', 'woocommerce-catalog-enquiry'),
 							color: 'purple-bg',
 							action: 'back',
 						},
 						{
-							label: __('Finish', 'catalogx'),
+							label: __('Finish', 'woocommerce-catalog-enquiry'),
 							action: 'next',
 							color: 'green',
 							redirect: `${appLocalizer.admin_url}admin.php?page=catalogx#&tab=modules`,
@@ -187,7 +187,7 @@ const SetupWizard: React.FC = () => {
 	const intro = (
 		<div className="welcome-wrapper">
 			<div className="wizard-title">
-				{__('Welcome to the CatalogX family!', 'catalogx')}
+				{__('Welcome to the CatalogX family!', 'woocommerce-catalog-enquiry')}
 			</div>
 			<div className="des">
 				{__(
@@ -201,7 +201,7 @@ const SetupWizard: React.FC = () => {
 	return (
 		<div className="wizard-container">
 			<SetupWizardInput
-				brandName={__('CatalogX', 'catalogx')}
+				brandName={__('CatalogX', 'woocommerce-catalog-enquiry')}
 				apilink="settings"
 				methods={methods}
 				value={value}

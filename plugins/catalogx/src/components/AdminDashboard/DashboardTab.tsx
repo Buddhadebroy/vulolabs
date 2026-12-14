@@ -25,7 +25,7 @@ interface WPPlugin {
 const PRO_FEATURES = [
 	{
 		icon: 'quote',
-		title: __('Professional quotations', 'catalogx'),
+		title: __('Professional quotations', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Price a request, send it as a quote with an expiry date, and let the customer accept it online.',
 			'catalogx'
@@ -33,7 +33,7 @@ const PRO_FEATURES = [
 	},
 	{
 		icon: 'wholesale',
-		title: __('Wholesale selling', 'catalogx'),
+		title: __('Wholesale selling', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Approve wholesale buyers and give them their own prices and order form.',
 			'catalogx'
@@ -41,7 +41,7 @@ const PRO_FEATURES = [
 	},
 	{
 		icon: 'rules',
-		title: __('Dynamic pricing rules', 'catalogx'),
+		title: __('Dynamic pricing rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Set prices by role, customer, product, category or quantity.',
 			'catalogx'
@@ -49,7 +49,7 @@ const PRO_FEATURES = [
 	},
 	{
 		icon: 'multi-product',
-		title: __('Multi-product enquiries', 'catalogx'),
+		title: __('Multi-product enquiries', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Customers add several products to one enquiry instead of sending one each.',
 			'catalogx'
@@ -57,7 +57,7 @@ const PRO_FEATURES = [
 	},
 	{
 		icon: 'enquiry',
-		title: __('Enquiry inbox', 'catalogx'),
+		title: __('Enquiry inbox', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Reply to every enquiry from one place, with files, tags and a quote button.',
 			'catalogx'
@@ -65,7 +65,7 @@ const PRO_FEATURES = [
 	},
 	{
 		icon: 'form-email',
-		title: __('Form builder', 'catalogx'),
+		title: __('Form builder', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Enquiry, quote and wholesale forms that ask exactly what you need to know.',
 			'catalogx'
@@ -85,7 +85,7 @@ interface HelpLink {
 const LEARN: HelpLink[] = [
 	{
 		icon: 'knowledgebase',
-		title: __('Documentation', 'catalogx'),
+		title: __('Documentation', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Guides for catalog mode, enquiries, quotes and wholesale.',
 			'catalogx'
@@ -94,7 +94,7 @@ const LEARN: HelpLink[] = [
 	},
 	{
 		icon: 'tools',
-		title: __('Setup wizard', 'catalogx'),
+		title: __('Setup wizard', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Walk through the main choices again, one screen at a time.',
 			'catalogx'
@@ -103,7 +103,7 @@ const LEARN: HelpLink[] = [
 	},
 	{
 		icon: 'global-community',
-		title: __('Community', 'catalogx'),
+		title: __('Community', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Ask other store owners and our team how they set things up.',
 			'catalogx'
@@ -116,7 +116,7 @@ const LEARN: HelpLink[] = [
 const TROUBLESHOOT: HelpLink[] = [
 	{
 		icon: 'module',
-		title: __('Check which modules are on', 'catalogx'),
+		title: __('Check which modules are on', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Catalog, Enquiry and Quotation each have to be switched on before their buttons show.',
 			'catalogx'
@@ -125,7 +125,7 @@ const TROUBLESHOOT: HelpLink[] = [
 	},
 	{
 		icon: 'exclude',
-		title: __('Review the access rules', 'catalogx'),
+		title: __('Review the access rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'A button missing on a product is often an exclusion for its category, role or user.',
 			'catalogx'
@@ -134,7 +134,7 @@ const TROUBLESHOOT: HelpLink[] = [
 	},
 	{
 		icon: 'report',
-		title: __('Check the logs', 'catalogx'),
+		title: __('Check the logs', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Errors CatalogX recorded. Attach them when you contact support.',
 			'catalogx'
@@ -147,7 +147,7 @@ const TROUBLESHOOT: HelpLink[] = [
 const CONTACT: HelpLink[] = [
 	{
 		icon: 'customer-support',
-		title: __('Contact support', 'catalogx'),
+		title: __('Contact support', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Send our team a ticket and get a reply by email.',
 			'catalogx'
@@ -156,7 +156,7 @@ const CONTACT: HelpLink[] = [
 	},
 	{
 		icon: 'coding',
-		title: __('Expert help', 'catalogx'),
+		title: __('Expert help', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Book our team to set up your catalog or build a custom feature.',
 			'catalogx'
@@ -167,7 +167,7 @@ const CONTACT: HelpLink[] = [
 		? [
 				{
 					icon: 'person',
-					title: __('Manage plan', 'catalogx'),
+					title: __('Manage plan', 'woocommerce-catalog-enquiry'),
 					desc: __(
 						'Download CatalogX Pro, manage license keys and renew.',
 						'catalogx'
@@ -227,7 +227,7 @@ const LinkRow = ({ item }: { item: HelpLink }) => (
 			/>
 			{isExternal(item.link) && (
 				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'catalogx')}
+					{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
 				</span>
 			)}
 		</a>
@@ -280,7 +280,7 @@ const DashboardTab: React.FC<object> = () => {
 
 		if (plugins.some((plugin) => plugin.plugin?.includes(slug))) {
 			NoticeManager.add({
-				title: __('Redirecting...', 'catalogx'),
+				title: __('Redirecting...', 'woocommerce-catalog-enquiry'),
 				message: __(
 					'Plugin already installed. Redirecting to activate...',
 					'catalogx'
@@ -306,10 +306,10 @@ const DashboardTab: React.FC<object> = () => {
 			})
 			.catch(() => {
 				NoticeManager.add({
-					title: __('Error!', 'catalogx'),
+					title: __('Error!', 'woocommerce-catalog-enquiry'),
 					message: sprintf(
 						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'catalogx'),
+						__('Could not install "%s".', 'woocommerce-catalog-enquiry'),
 						slug
 					),
 					type: 'error',
@@ -321,7 +321,7 @@ const DashboardTab: React.FC<object> = () => {
 
 	const proCard = isPro ? null : (
 		<CardComponent
-			title={__('Do more with CatalogX Pro', 'catalogx')}
+			title={__('Do more with CatalogX Pro', 'woocommerce-catalog-enquiry')}
 			desc={__(
 				'Quotations, wholesale selling, pricing rules and an enquiry inbox, in the admin you already use.',
 				'catalogx'
@@ -330,7 +330,7 @@ const DashboardTab: React.FC<object> = () => {
 			action={
 				<span className="cx-dash-pro-cta">
 					<span>
-						{__('15-day money-back guarantee', 'catalogx')}
+						{__('15-day money-back guarantee', 'woocommerce-catalog-enquiry')}
 					</span>
 					<button
 						type="button"
@@ -338,7 +338,7 @@ const DashboardTab: React.FC<object> = () => {
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
-						{__('Upgrade to Pro', 'catalogx')}
+						{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
 					</button>
 				</span>
 			}
@@ -364,8 +364,8 @@ const DashboardTab: React.FC<object> = () => {
 
 	const learnCard = (
 		<CardComponent
-			title={__('Learn CatalogX', 'catalogx')}
-			desc={__('Guides, the setup wizard and the community', 'catalogx')}
+			title={__('Learn CatalogX', 'woocommerce-catalog-enquiry')}
+			desc={__('Guides, the setup wizard and the community', 'woocommerce-catalog-enquiry')}
 		>
 			<ul className="cx-dash-list">
 				{LEARN.map((item) => (
@@ -379,7 +379,7 @@ const DashboardTab: React.FC<object> = () => {
 	const helpCard = (
 		<CardComponent
 			id="catalogx-help-support"
-			title={__('Help & Support', 'catalogx')}
+			title={__('Help & Support', 'woocommerce-catalog-enquiry')}
 			desc={__(
 				'Most problems are a module that is off or a rule that hides the button. Still stuck? We are a message away.',
 				'catalogx'
@@ -387,7 +387,7 @@ const DashboardTab: React.FC<object> = () => {
 		>
 			<div className="cx-dash-help-groups">
 				<section>
-					<h3>{__('Troubleshoot first', 'catalogx')}</h3>
+					<h3>{__('Troubleshoot first', 'woocommerce-catalog-enquiry')}</h3>
 					<ul className="cx-dash-list">
 						{TROUBLESHOOT.map((item) => (
 							<LinkRow key={item.title} item={item} />
@@ -395,7 +395,7 @@ const DashboardTab: React.FC<object> = () => {
 					</ul>
 				</section>
 				<section>
-					<h3>{__('Talk to our team', 'catalogx')}</h3>
+					<h3>{__('Talk to our team', 'woocommerce-catalog-enquiry')}</h3>
 					<ul className="cx-dash-list">
 						{CONTACT.map((item) => (
 							<LinkRow key={item.title} item={item} />
@@ -408,8 +408,8 @@ const DashboardTab: React.FC<object> = () => {
 
 	const teamCard = (
 		<CardComponent
-			title={__('More from the CatalogX team', 'catalogx')}
-			desc={__('Free plugins for your WooCommerce store', 'catalogx')}
+			title={__('More from the CatalogX team', 'woocommerce-catalog-enquiry')}
+			desc={__('Free plugins for your WooCommerce store', 'woocommerce-catalog-enquiry')}
 		>
 			<ul className="cx-dash-list">
 				{COMPANION_PLUGINS.map((companion) => {
@@ -430,8 +430,8 @@ const DashboardTab: React.FC<object> = () => {
 										className={`cx-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
 									>
 										{isActive
-											? __('Active', 'catalogx')
-											: __('Free', 'catalogx')}
+											? __('Active', 'woocommerce-catalog-enquiry')
+											: __('Free', 'woocommerce-catalog-enquiry')}
 									</span>
 								</strong>
 								<span>{companion.desc}</span>
@@ -445,11 +445,11 @@ const DashboardTab: React.FC<object> = () => {
 								>
 									{sprintf(
 										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'catalogx'),
+										__('Get %s Pro', 'woocommerce-catalog-enquiry'),
 										companion.name
 									)}
 									<span className="screen-reader-text">
-										{__('(opens in a new tab)', 'catalogx')}
+										{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
 									</span>
 								</a>
 							) : (
@@ -462,8 +462,8 @@ const DashboardTab: React.FC<object> = () => {
 									}
 								>
 									{isBusy
-										? __('Installing…', 'catalogx')
-										: __('Install', 'catalogx')}
+										? __('Installing…', 'woocommerce-catalog-enquiry')
+										: __('Install', 'woocommerce-catalog-enquiry')}
 								</button>
 							)}
 						</li>

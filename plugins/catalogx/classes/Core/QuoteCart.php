@@ -230,12 +230,12 @@ class QuoteCart {
         // Handle response messages.
         if ( 'true' === $quote_add_status ) {
             wc_add_notice(
-                __( 'Product added to quote cart.', 'catalogx' ),
+                __( 'Product added to quote cart.', 'woocommerce-catalog-enquiry' ),
                 'success'
 			);
         } elseif ( 'exists' === $quote_add_status ) {
             wc_add_notice(
-                __( 'Product already added to quote cart.', 'catalogx' ),
+                __( 'Product already added to quote cart.', 'woocommerce-catalog-enquiry' ),
                 'success'
 			);
         }

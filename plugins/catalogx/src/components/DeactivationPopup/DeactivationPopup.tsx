@@ -63,7 +63,7 @@ const DeactivationPopup: React.FC = () => {
             onClose={ () => setOpen( false ) }
             width={ 28 }
             height="auto"
-            header={ { title: __( 'Before you deactivate CatalogX…', 'catalogx' ) } }
+            header={ { title: __( 'Before you deactivate CatalogX…', 'woocommerce-catalog-enquiry' ) } }
         >
             {/* zyra's `footer` prop renders position:fixed/bottom:0 regardless of position
                 variant, which detaches it onto its own viewport-fixed layer instead of the
@@ -79,18 +79,18 @@ const DeactivationPopup: React.FC = () => {
                 position="right"
                 buttons={ [
                     {
-                        text: __( 'Cancel', 'catalogx' ),
+                        text: __( 'Cancel', 'woocommerce-catalog-enquiry' ),
                         color: 'red',
                         onClick: () => setOpen( false ),
                     },
                     {
-                        text: __( 'Deactivate Without Sending', 'catalogx' ),
+                        text: __( 'Deactivate Without Sending', 'woocommerce-catalog-enquiry' ),
                         onClick: goToDeactivateUrl,
                     },
                     {
                         text: sending
-                            ? __( 'Sending…', 'catalogx' )
-                            : __( 'Send report & Deactivate', 'catalogx' ),
+                            ? __( 'Sending…', 'woocommerce-catalog-enquiry' )
+                            : __( 'Send report & Deactivate', 'woocommerce-catalog-enquiry' ),
                         disabled: sending,
                         onClick: handleSend,
                     },

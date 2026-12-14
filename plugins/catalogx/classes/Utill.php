@@ -245,7 +245,7 @@ class Utill {
         if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
             $error = new \WP_Error(
                 'invalid_nonce',
-                esc_html__( 'Invalid nonce.', 'catalogx' ),
+                esc_html__( 'Invalid nonce.', 'woocommerce-catalog-enquiry' ),
                 array( 'status' => 403 )
             );
 
@@ -338,7 +338,7 @@ class Utill {
 
         return new \WP_Error(
             'server_error',
-            esc_html__( 'Unexpected server error.', 'catalogx' ),
+            esc_html__( 'Unexpected server error.', 'woocommerce-catalog-enquiry' ),
             array(
                 'status' => 500,
             )

@@ -6,8 +6,8 @@ import '../../Popup/locked-preview.scss';
 
 /** Sample values so the admin preview reads like a real enquiry instead of raw `{tag}` placeholders. */
 const demoTags = {
-	'{product_name}': __('Sample Product', 'catalogx'),
-	'{user_name}': __('Jane Doe', 'catalogx'),
+	'{product_name}': __('Sample Product', 'woocommerce-catalog-enquiry'),
+	'{user_name}': __('Jane Doe', 'woocommerce-catalog-enquiry'),
 	'{user_email}': 'jane.doe@example.com',
 	'{enquiry_details}': __(
 		'Is this product available in other colors?',
@@ -24,7 +24,7 @@ const substituteDemoTags = (text: string): string =>
 
 /** Settings → Email Customizer → Enquiry: a preview of the VuloMail-managed enquiry email. */
 const EnquiryEmailPanel: React.FC = () => {
-	const loadErrorMessage = __('The email could not be loaded.', 'catalogx');
+	const loadErrorMessage = __('The email could not be loaded.', 'woocommerce-catalog-enquiry');
 	const { data, error } = useVuloMailTemplatePreview(
 		appLocalizer.apiUrl,
 		appLocalizer.nonce,
@@ -65,7 +65,7 @@ const EnquiryEmailPanel: React.FC = () => {
 				>
 					<iframe
 						ref={previewFrame}
-						title={__('Email preview', 'catalogx')}
+						title={__('Email preview', 'woocommerce-catalog-enquiry')}
 						sandbox="allow-same-origin"
 						srcDoc={previewDocument}
 						onLoad={fitPreviewHeight}
@@ -86,7 +86,7 @@ const EnquiryEmailPanel: React.FC = () => {
 							<i className="adminfont-form" />
 						</span>
 						<h2>
-							{__('Enable VuloMail', 'catalogx')}
+							{__('Enable VuloMail', 'woocommerce-catalog-enquiry')}
 						</h2>
 						<p>
 							{__(
@@ -99,7 +99,7 @@ const EnquiryEmailPanel: React.FC = () => {
 								className="cx-locked-button"
 								href={appLocalizer.vulomail_enquiry.plugin_url}
 							>
-								{__('Install VuloMail for free', 'catalogx')}
+								{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
 							</a>
 							<a
 								className="cx-locked-link"
@@ -107,7 +107,7 @@ const EnquiryEmailPanel: React.FC = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{__('Learn more', 'catalogx')}
+								{__('Learn more', 'woocommerce-catalog-enquiry')}
 							</a>
 						</div>
 					</div>
@@ -125,19 +125,19 @@ const EnquiryEmailPanel: React.FC = () => {
 			subject={data?.subject}
 			content={data?.content}
 			error={error}
-			companionTitle={__('Enable VuloMail', 'catalogx')}
+			companionTitle={__('Enable VuloMail', 'woocommerce-catalog-enquiry')}
 			companionDesc={__(
 				'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
 				'catalogx'
 			)}
-			activateLabel={__('Activate VuloMail', 'catalogx')}
-			installLabel={__('Install VuloMail for free', 'catalogx')}
-			editLabel={__('Edit in VuloMail', 'catalogx')}
+			activateLabel={__('Activate VuloMail', 'woocommerce-catalog-enquiry')}
+			installLabel={__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
+			editLabel={__('Edit in VuloMail', 'woocommerce-catalog-enquiry')}
 			noticeText={__(
 				'This email is editable in VuloMail. Use Edit in VuloMail to change its subject, text and layout. Changes show here after you save it there and reload this page.',
 				'catalogx'
 			)}
-			subjectLabel={__('Subject:', 'catalogx')}
+			subjectLabel={__('Subject:', 'woocommerce-catalog-enquiry')}
 		/>
 	);
 };

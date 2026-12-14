@@ -153,7 +153,7 @@ const App = () => (
 				validity="lifetime"
 				displayPosition="banner"
 				message={bannerItem}
-				actionLabel={__('Upgrade Now', 'catalogx')}
+				actionLabel={__('Upgrade Now', 'woocommerce-catalog-enquiry')}
 				onAction={() => {
 					window.location.href = appLocalizer.pro_url;
 				}}

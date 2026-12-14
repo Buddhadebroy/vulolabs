@@ -79,7 +79,7 @@ class Quotes extends \WP_REST_Controller {
             $form_data = $request->get_param( 'formData' ) ?? $request->get_param( 'enquiry' ) ?? array();
 
             if ( empty( $form_data ) ) {
-                return new \WP_Error( 'invalid_data', __( 'Missing form data.', 'catalogx' ), array( 'status' => 400 ) );
+                return new \WP_Error( 'invalid_data', __( 'Missing form data.', 'woocommerce-catalog-enquiry' ), array( 'status' => 400 ) );
             }
 
             // Sanitize input fields.
@@ -101,7 +101,7 @@ class Quotes extends \WP_REST_Controller {
             // Create order.
             $order = wc_create_order( $args );
             if ( ! $order ) {
-                return new WP_Error( 'order_error', __( 'Failed to create order.', 'catalogx' ), array( 'status' => 500 ) );
+                return new WP_Error( 'order_error', __( 'Failed to create order.', 'woocommerce-catalog-enquiry' ), array( 'status' => 500 ) );
             }
 
             // Add customer details.
@@ -154,7 +154,7 @@ class Quotes extends \WP_REST_Controller {
 
                 $quote_rows .= sprintf(
                     '<tr><td>%s</td><td>%s</td></tr>',
-                    esc_html( $quote_product ? $quote_product->get_name() : __( 'Unknown product', 'catalogx' ) ),
+                    esc_html( $quote_product ? $quote_product->get_name() : __( 'Unknown product', 'woocommerce-catalog-enquiry' ) ),
                     esc_html( $item['quantity'] )
                 );
             }

@@ -77,7 +77,7 @@ class FrontendScripts {
 			return;
 		}
         wp_register_script( $handle, $path, $deps, $version, true );
-        wp_set_script_translations( $handle, 'catalogx' );
+        wp_set_script_translations( $handle, 'woocommerce-catalog-enquiry' );
     }
 
     /**
@@ -517,8 +517,8 @@ class FrontendScripts {
                             'content_before_form' => apply_filters( 'catalogx_add_content_before_form', '' ),
                             'content_after_form'  => apply_filters( 'catalogx_add_content_after_form', '' ),
                             'error_strings'       => array(
-                                'required' => __( 'This field is required', 'catalogx' ),
-                                'invalid'  => __( 'Invalid email format', 'catalogx' ),
+                                'required' => __( 'This field is required', 'woocommerce-catalog-enquiry' ),
+                                'invalid'  => __( 'Invalid email format', 'woocommerce-catalog-enquiry' ),
                             ),
                         )
                     ),
@@ -529,7 +529,7 @@ class FrontendScripts {
                         $base_rest,
                         array(
                             'loader'          => admin_url( 'images/wpspin_light.gif' ),
-                            'no_more_product' => __( 'No more product in Quote list!', 'catalogx' ),
+                            'no_more_product' => __( 'No more product in Quote list!', 'woocommerce-catalog-enquiry' ),
                         )
                     ),
                 ),

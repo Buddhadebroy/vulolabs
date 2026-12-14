@@ -60,7 +60,7 @@ export function ListGate({
 				}}
 				heading={sprintf(
 					/* translators: %s: module name, e.g. "Wholesale". */
-					__('Turn on %s', 'catalogx'),
+					__('Turn on %s', 'woocommerce-catalog-enquiry'),
 					module.name
 				)}
 				actions={
@@ -68,7 +68,7 @@ export function ListGate({
 						className="cx-locked-button"
 						href={`#&tab=settings&subtab=modules&module=${module.id}`}
 					>
-						{__('Open Modules', 'catalogx')}
+						{__('Open Modules', 'woocommerce-catalog-enquiry')}
 					</a>
 				}
 				note={__(
