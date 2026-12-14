@@ -209,7 +209,7 @@ final class MultiVendorX {
         new SetupWizard();
         if ( get_option( Utill::MULTIVENDORX_OTHER_SETTINGS['plugin_activated'] ) ) {
             delete_option( Utill::MULTIVENDORX_OTHER_SETTINGS['plugin_activated'] );
-            wp_safe_redirect( admin_url( 'admin.php?page=multivendorx-setup' ) );
+            wp_safe_redirect( admin_url( 'index.php?page=multivendorx-setup' ) );
             exit;
         }
     }

@@ -111,7 +111,7 @@ final class CatalogX {
         new SetupWizard();
         if ( get_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] ) ) {
             delete_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] );
-            wp_safe_redirect( admin_url( 'admin.php?page=catalogx-setup' ) );
+            wp_safe_redirect( admin_url( 'index.php?page=catalogx-setup' ) );
             exit;
         }
 
