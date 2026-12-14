@@ -106,11 +106,17 @@ Control what VuloMail stores on your website.
 - Store provider **passwords and API keys encrypted** in the database.
 - Choose whether plugin data is **kept or removed when uninstalling**.
 
-VuloMail makes no tracking calls and does not contact VuloLabs servers. Sending messages requires sharing the necessary message data with the providers you connect.
+Sending messages requires sharing the necessary message data with the providers you connect. See "External services" below for the optional usage-diagnostics connection to VuloLabs.
 
 == External services ==
 
-VuloMail only contacts a service after you add a connection for it and a message is sent through that connection. It then sends that message (recipients, sender, subject, body, attachments, or the phone number and text) and your credentials for that service.
+= Usage diagnostics (optional) =
+
+An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, email-delivery configuration) with VuloCloud, a service operated by VuloLabs, to help us improve VuloMail. It never collects the content of your emails or your recipients' personal information. Nothing is sent unless you accept.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
+VuloMail only contacts a provider after you add a connection for it and a message is sent through that connection. It then sends that message (recipients, sender, subject, body, attachments, or the phone number and text) and your credentials for that service.
 
 Native API connections:
 

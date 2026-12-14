@@ -164,6 +164,14 @@ The admin app under `assets/js/` (`index.js`, `vendors.js`, and the `block/` bun
 
 [Source](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima) | [Developer docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/developer) | [User docs](https://github.com/vulolabs/vulolabs/tree/main/plugins/notifima/docs/user)
 
+== External services ==
+
+= Usage diagnostics (optional) =
+
+An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, notification settings) with VuloCloud, a service operated by VuloLabs, to help us improve Notifima. It never collects your subscribers' personal information or email addresses. Nothing is sent unless you accept.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
+
 == Screenshots ==
 1. Stock alert plugin settings panel
 2. Prompt Messages

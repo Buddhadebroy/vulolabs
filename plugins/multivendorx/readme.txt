@@ -229,25 +229,53 @@ Ans. Obviously, you can! Join in on our [GitHub repository](https://github.com/m
 
 == External services ==
 
-MultiVendorX does not connect to any external service by default. The services below are used only if you choose to enable them, for the shipping-zone map in the Store Shipping module.
+= Store visitor geolocation (always on) =
+
+When a visitor who has already viewed a store views a product or store page again, MultiVendorX sends that visitor's IP address to ip-api.com to look up their country/city, so it can show store owners where their visitors come from. This is not optional and has no setting to turn it off; the result is cached for 2 months per IP address to limit repeat lookups.
+
+* Service: ip-api.com - [Terms](https://ip-api.com/docs/legal) | [Privacy Policy](https://ip-api.com/docs/legal)
+
+Each service below is used only if you choose to enable and configure it.
+
+= Usage diagnostics (optional) =
+
+An admin notice lets you opt in to sharing basic diagnostic data (site URL, admin name/email, active/inactive plugins, theme, PHP/WordPress/database version, hosting type, marketplace configuration) with VuloCloud, a service operated by VuloLabs, to help us improve MultiVendorX. It never collects personal data belonging to your customers or store owners. Nothing is sent unless you accept.
+
+* Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 
 = Google Maps (optional) =
 
 If you enter a Google Maps API key and choose Google Maps as your shipping-zone map provider, the page loads Google's Maps JavaScript API for every visitor who views that map, and Google receives information about the visitor's device and browsing behaviour while the map is displayed.
 
-* Service: Google Maps Platform
-* Terms of Service: https://cloud.google.com/maps-platform/terms
-* Privacy Policy: https://policies.google.com/privacy
+* Service: Google Maps Platform - [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
 
 = Mapbox (optional) =
 
 If you enter a Mapbox access token and choose Mapbox as your shipping-zone map provider, the page loads Mapbox GL JS and its stylesheet from Mapbox's servers, and sends map-tile and, for address lookups, geocoding requests to Mapbox for every visitor who views that map.
 
-* Service: Mapbox
-* Terms of Service: https://www.mapbox.com/legal/tos
-* Privacy Policy: https://www.mapbox.com/legal/privacy
+* Service: Mapbox - [Terms](https://www.mapbox.com/legal/tos) | [Privacy Policy](https://www.mapbox.com/legal/privacy)
 
 Mention whichever of these you enable in your own privacy policy. Without a configured API key/token, no map loads and nothing is sent to either service.
+
+= AI Intelligence (optional) =
+
+MultiVendorX's AI-assisted suggestions (e.g. product/store content drafting) are off until you enter your own API key for one of these providers under Settings → AI Intelligence and choose it as your provider. When used, the prompt text sent to the request (which can include product, store or other content you are asking it to help with) is sent to that provider; no other site data is sent.
+
+* Service: Google Gemini API - [Terms](https://ai.google.dev/gemini-api/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* Service: OpenAI - [Terms](https://openai.com/policies/terms-of-use) | [Privacy Policy](https://openai.com/policies/privacy-policy)
+* Service: OpenRouter - [Terms](https://openrouter.ai/terms) | [Privacy Policy](https://openrouter.ai/privacy)
+
+= Stripe Connect (optional) =
+
+If a store owner connects a Stripe account under Payment Settings, store payouts are processed through Stripe Connect: connecting sends your store and account details to Stripe to create/link the connected account, and each payout sends the order amount, currency and the connected account id to Stripe so it can transfer the funds. Disconnecting notifies Stripe to deauthorize the connected account.
+
+* Service: Stripe Connect - [Terms](https://stripe.com/legal/ssa) | [Connected Account Agreement](https://stripe.com/legal/connect-account) | [Privacy Policy](https://stripe.com/privacy)
+
+= PayPal Payouts (optional) =
+
+If "PayPal Payout" is enabled and configured with your PayPal API credentials under Payment Settings, each store payout sends the seller's PayPal email address, the payout amount and currency to PayPal (sandbox or live, depending on your configuration) to issue the payment.
+
+* Service: PayPal - [User Agreement](https://www.paypal.com/us/legalhub/useragreement-full) | [Privacy Statement](https://www.paypal.com/us/webapps/mpp/ua/privacy-full) (PayPal blocks automated link verification - please confirm these resolve for you)
 
 == Source Code ==
 
