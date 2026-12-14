@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -217,9 +217,9 @@ const buildInsights = (data: DashboardData): Insight[] => {
 				numberFormat.format(products.restocked_waiting)
 			),
 			cta: __('Review products', 'woocommerce-product-stock-alert'),
-			link: appLocalizer.khali_dabba
+			link: notifimaAppLocalizer.data_populated
 				? TAB.inventory
-				: `${appLocalizer.admin_url}edit.php?post_type=product&stock_status=instock`,
+				: `${notifimaAppLocalizer.admin_url}edit.php?post_type=product&stock_status=instock`,
 		});
 	}
 
@@ -628,8 +628,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 		setIsRefreshing(true);
 		axios
-			.get(getApiLink(appLocalizer, 'dashboard'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(notifimaAppLocalizer, 'dashboard'), {
+				headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce },
 				params: { days },
 			})
 			.then((response) => !cancelled && setData(response.data))
@@ -1064,7 +1064,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							title={__('Most-wanted products', 'woocommerce-product-stock-alert')}
 							desc={__('By shoppers waiting now', 'woocommerce-product-stock-alert')}
 							action={
-								appLocalizer.khali_dabba ? (
+								notifimaAppLocalizer.data_populated ? (
 									<a
 										className="nf-insights-more"
 										href={TAB.inventory}
@@ -1243,7 +1243,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							desc={__('Most recent first', 'woocommerce-product-stock-alert')}
 							action={
 								data.recent.length > 0 &&
-								appLocalizer.khali_dabba ? (
+								notifimaAppLocalizer.data_populated ? (
 									<a
 										className="nf-insights-more"
 										href={TAB.subscribers}

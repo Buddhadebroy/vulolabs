@@ -80,9 +80,9 @@ const Rules = () => {
                     return found?.label || id;
                 };
 
-                const product = getLabel(appLocalizer.products_data, row.product_id, 'Products');
-                const category = getLabel(appLocalizer.all_product_categories, row.category_id, 'Categories');
-                const brand = getLabel(appLocalizer.product_brands, row.brand_id, 'Brands');
+                const product = getLabel(catalogxAppLocalizer.products_data, row.product_id, 'Products');
+                const category = getLabel(catalogxAppLocalizer.all_product_categories, row.category_id, 'Categories');
+                const brand = getLabel(catalogxAppLocalizer.product_brands, row.brand_id, 'Brands');
 
                 const lines = [
                     product && (<span><b>{__('Product:', 'woocommerce-catalog-enquiry')}</b> {product}</span>),
@@ -112,8 +112,8 @@ const Rules = () => {
                     return found?.label || id;
                 };
 
-                const user = getLabel(appLocalizer.users_data, row.user_id, 'Users');
-                const role = getLabel(appLocalizer.role_array, row.role_id, 'Roles');
+                const user = getLabel(catalogxAppLocalizer.users_data, row.user_id, 'Users');
+                const role = getLabel(catalogxAppLocalizer.role_array, row.role_id, 'Roles');
 
                 const lines = [
                     user && (<span><b>{__('User:', 'woocommerce-catalog-enquiry')}</b> {user}</span>),
@@ -134,7 +134,7 @@ const Rules = () => {
                 const price =
                     row.type === 'percentage'
                         ? `${amount} Percent`
-                        : `${amount} ${appLocalizer.currency}`;
+                        : `${amount} ${catalogxAppLocalizer.currency}`;
 
                 return `${price} for min ${quantity || ''} quantity`;
             }

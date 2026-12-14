@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
@@ -26,11 +26,11 @@ const substituteDemoTags = (text: string): string =>
 const EnquiryEmailPanel: React.FC = () => {
 	const loadErrorMessage = __('The email could not be loaded.', 'woocommerce-catalog-enquiry');
 	const { data, error } = useVuloMailTemplatePreview(
-		appLocalizer.apiUrl,
-		appLocalizer.nonce,
-		appLocalizer.vulomail_enquiry.template_name,
-		appLocalizer.vulomail_enquiry.installed &&
-			appLocalizer.vulomail_enquiry.available,
+		catalogxAppLocalizer.apiUrl,
+		catalogxAppLocalizer.nonce,
+		catalogxAppLocalizer.vulomail_enquiry.template_name,
+		catalogxAppLocalizer.vulomail_enquiry.installed &&
+			catalogxAppLocalizer.vulomail_enquiry.available,
 		demoTags,
 		loadErrorMessage
 	);
@@ -46,9 +46,9 @@ const EnquiryEmailPanel: React.FC = () => {
 		}
 	};
 
-	if (!appLocalizer.vulomail_enquiry.installed) {
+	if (!catalogxAppLocalizer.vulomail_enquiry.installed) {
 		const previewHtml = substituteDemoTags(
-			appLocalizer.vulomail_enquiry.content
+			catalogxAppLocalizer.vulomail_enquiry.content
 		);
 		const previewDocument = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;font-family:${
 			window.getComputedStyle(window.document.body).fontFamily ||
@@ -97,7 +97,7 @@ const EnquiryEmailPanel: React.FC = () => {
 						<div className="cx-locked-actions">
 							<a
 								className="cx-locked-button"
-								href={appLocalizer.vulomail_enquiry.plugin_url}
+								href={catalogxAppLocalizer.vulomail_enquiry.plugin_url}
 							>
 								{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
 							</a>
@@ -118,10 +118,10 @@ const EnquiryEmailPanel: React.FC = () => {
 
 	return (
 		<EmailPreview
-			installed={appLocalizer.vulomail_enquiry.installed}
-			pluginUrl={appLocalizer.vulomail_enquiry.plugin_url}
-			available={appLocalizer.vulomail_enquiry.available}
-			editUrl={appLocalizer.vulomail_enquiry.edit_url}
+			installed={catalogxAppLocalizer.vulomail_enquiry.installed}
+			pluginUrl={catalogxAppLocalizer.vulomail_enquiry.plugin_url}
+			available={catalogxAppLocalizer.vulomail_enquiry.available}
+			editUrl={catalogxAppLocalizer.vulomail_enquiry.edit_url}
 			subject={data?.subject}
 			content={data?.content}
 			error={error}

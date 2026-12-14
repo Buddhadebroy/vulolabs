@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { CardComponent, NoticeManager } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
@@ -99,7 +99,7 @@ const LEARN: HelpLink[] = [
 			'Walk through the main choices again, one screen at a time.',
 			'woocommerce-catalog-enquiry'
 		),
-		link: `${appLocalizer.url}index.php?page=catalogx-setup`,
+		link: `${catalogxAppLocalizer.url}index.php?page=catalogx-setup`,
 	},
 	{
 		icon: 'global-community',
@@ -163,7 +163,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: EXPERTS_URL,
 	},
-	...(appLocalizer.khali_dabba
+	...(catalogxAppLocalizer.data_populated
 		? [
 				{
 					icon: 'person',
@@ -246,12 +246,12 @@ const DashboardTab: React.FC<object> = () => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!catalogxAppLocalizer.data_populated;
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wp/v2/plugins`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${catalogxAppLocalizer.apiUrl}/wp/v2/plugins`, {
+				headers: { 'X-WP-Nonce': catalogxAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const pluginList: WPPlugin[] = response.data;
@@ -289,7 +289,7 @@ const DashboardTab: React.FC<object> = () => {
 				position: 'float',
 			});
 
-			window.open(`${appLocalizer.url}plugins.php?s=${slug}`, '_blank');
+			window.open(`${catalogxAppLocalizer.url}plugins.php?s=${slug}`, '_blank');
 			return;
 		}
 
@@ -297,9 +297,9 @@ const DashboardTab: React.FC<object> = () => {
 
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wp/v2/plugins`,
+				`${catalogxAppLocalizer.apiUrl}/wp/v2/plugins`,
 				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': catalogxAppLocalizer.nonce } }
 			)
 			.then(() => {
 				window.location.reload();

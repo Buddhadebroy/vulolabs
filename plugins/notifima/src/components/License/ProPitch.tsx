@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PopupComponent } from '@zyra/components';
@@ -160,7 +160,7 @@ const ProPitch: React.FC = () => {
 									'woocommerce-product-stock-alert'
 								)}{' '}
 								<a
-									href={`${appLocalizer.admin_url}plugin-install.php?tab=upload`}
+									href={`${notifimaAppLocalizer.admin_url}plugin-install.php?tab=upload`}
 								>
 									{__('Upload plugin', 'woocommerce-product-stock-alert')}
 								</a>

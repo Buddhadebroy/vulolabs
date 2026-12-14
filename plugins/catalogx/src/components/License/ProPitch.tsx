@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { LICENSES, PRO_FEATURES, ProPopupDialog } from '../Popup/Popup';
@@ -162,7 +162,7 @@ const ProPitch: React.FC = () => {
 									'woocommerce-catalog-enquiry'
 								)}{' '}
 								<a
-									href={`${appLocalizer.url}plugin-install.php?tab=upload`}
+									href={`${catalogxAppLocalizer.url}plugin-install.php?tab=upload`}
 								>
 									{__('Upload plugin', 'woocommerce-catalog-enquiry')}
 								</a>

@@ -1,4 +1,4 @@
-/* global appLocalizer */import {
+/* global catalogxAppLocalizer */import {
 	ColumnComponent,
 	ContainerComponent,
 	NavigatorHeaderComponent,
@@ -30,9 +30,9 @@ const greeting = (): string => {
  * the Overview shows without a tab bar.
  */
 const AdminDashboard = () => {
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!catalogxAppLocalizer.data_populated;
 	const [proPopupOpen, setProPopupOpen] = useState(false);
-	const firstName = appLocalizer.user_first_name ?? '';
+	const firstName = catalogxAppLocalizer.user_first_name ?? '';
 	const location = useLocation();
 	const navigate = useNavigate();
 

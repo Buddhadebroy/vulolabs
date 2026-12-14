@@ -399,7 +399,7 @@ export const ProPopupDialog: React.FC<{
 		width={46}
 		height="auto"
 	>
-		{moduleName && appLocalizer.khali_dabba ? (
+		{moduleName && catalogxAppLocalizer.data_populated ? (
 			<ShowProPopup moduleName={moduleName} />
 		) : (
 			<ShowProPopup feature={feature} />

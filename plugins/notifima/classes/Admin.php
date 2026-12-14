@@ -90,7 +90,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::is_khali_dabba() ) {
+        if ( Utill::notifima_is_populated() ) {
             return;
         }
 
@@ -160,7 +160,7 @@ class Admin {
             );
 
             // Register upgrade to pro submenu page.
-            if ( ! Utill::is_khali_dabba() ) {
+            if ( ! Utill::notifima_is_populated() ) {
                 add_submenu_page(
                     'notifima',
                     __( 'Upgrade to Pro', 'woocommerce-product-stock-alert' ),
@@ -294,7 +294,7 @@ class Admin {
         $screen_id = $screen->id;
 
         if ( 'toplevel_page_notifima' === $screen_id || 'notifima_page_' . self::EMAIL_LOGS_PAGE_SLUG === $screen_id ) {
-            // Localizes `appLocalizer`, including the "Email Logs" page's VuloMail install
+            // Localizes `notifimaAppLocalizer`, including the "Email Logs" page's VuloMail install
             // state/CTA data (FrontendScripts::get_vulomail_data()).
             FrontendScripts::enqueue_admin_bundle();
         }

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
@@ -172,7 +172,7 @@ const formatAgo = (isoDateTime: string): string => {
 
 /** Where a quote request is handled: CatalogX Pro's Quotation Requests screen, or WooCommerce's orders screen. */
 const quotesLink = (data: DashboardData): string =>
-	appLocalizer.khali_dabba ? TAB.quoteRequests : data.links.quotes;
+	catalogxAppLocalizer.data_populated ? TAB.quoteRequests : data.links.quotes;
 
 /**
  * Turns the dashboard numbers into what needs doing, most urgent first. Switching a module on and the first request
@@ -604,8 +604,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 		setIsRefreshing(true);
 		axios
-			.get(getApiLink(appLocalizer, 'dashboard'), {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(getApiLink(catalogxAppLocalizer, 'dashboard'), {
+				headers: { 'X-WP-Nonce': catalogxAppLocalizer.nonce },
 				params: { days },
 			})
 			.then((response) => !cancelled && setData(response.data))
@@ -662,7 +662,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	// The figures start with the first request. Before it, every tile and chart would be zero, and the setup card
 	// already says what to do next, so it is the whole dashboard.
 	const hasData = enquiries.total + quotes.total > 0;
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!catalogxAppLocalizer.data_populated;
 	const topMax = Math.max(
 		1,
 		...data.top_products.map((product) => product.enquiries + product.quotes)

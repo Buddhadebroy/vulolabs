@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent, NoticeComponent } from '@zyra/components';
@@ -97,18 +97,18 @@ const DefaultWholesaleFields: React.FC<{
  */
 const WholesaleFormPanel: React.FC = () => {
 	const loadErrorMessage = __('The form could not be loaded.', 'woocommerce-catalog-enquiry');
-	const wholesale = appLocalizer.vuloform_wholesale;
+	const wholesale = catalogxAppLocalizer.vuloform_wholesale;
 
 	// Hooks must run unconditionally -- call it with a 0 form id (a no-op fetch) when there's
 	// nothing to preview yet (no license, or the field isn't localized for a free-tier site).
 	const { data: embed, error } = useVuloFormPreview(
-		appLocalizer.apiUrl,
+		catalogxAppLocalizer.apiUrl,
 		wholesale?.form_id ?? 0,
 		Boolean(wholesale?.installed),
 		loadErrorMessage
 	);
 
-	if (!appLocalizer.khali_dabba || !wholesale) {
+	if (!catalogxAppLocalizer.data_populated || !wholesale) {
 		return (
 			<ShowProPopup
 				feature={{
@@ -129,7 +129,7 @@ const WholesaleFormPanel: React.FC = () => {
 
 	return (
 		<FormPreview
-			adminUrl={appLocalizer.url}
+			adminUrl={catalogxAppLocalizer.url}
 			installed={wholesale.installed}
 			pluginUrl={wholesale.plugin_url}
 			canActivate={wholesale.can_activate}

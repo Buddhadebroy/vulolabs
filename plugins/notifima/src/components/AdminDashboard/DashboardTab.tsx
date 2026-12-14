@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
@@ -68,7 +68,7 @@ const TROUBLESHOOT: HelpLink[] = [
 			'Make sure it is enabled in WooCommerce, and preview what subscribers receive.',
 			'woocommerce-product-stock-alert'
 		),
-		link: `${appLocalizer.admin_url}admin.php?page=wc-settings&tab=email`,
+		link: `${notifimaAppLocalizer.admin_url}admin.php?page=wc-settings&tab=email`,
 	},
 	{
 		icon: 'automation',
@@ -92,7 +92,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: CONTACT_URL,
 	},
-	...(appLocalizer.khali_dabba
+	...(notifimaAppLocalizer.data_populated
 		? [
 				{
 					icon: 'person',
@@ -175,12 +175,12 @@ const DashboardTab: React.FC<object> = () => {
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!appLocalizer.khali_dabba;
+	const isPro = !!notifimaAppLocalizer.data_populated;
 
 	useEffect(() => {
 		axios
-			.get(`${appLocalizer.apiUrl}/wp/v2/plugins`, {
-				headers: { 'X-WP-Nonce': appLocalizer.nonce },
+			.get(`${notifimaAppLocalizer.apiUrl}/wp/v2/plugins`, {
+				headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce },
 			})
 			.then((response) => {
 				const pluginList: WPPlugin[] = response.data;
@@ -220,7 +220,7 @@ const DashboardTab: React.FC<object> = () => {
 			});
 
 			window.open(
-				`${appLocalizer.admin_url}plugins.php?s=${slug}`,
+				`${notifimaAppLocalizer.admin_url}plugins.php?s=${slug}`,
 				'_blank'
 			);
 			return;
@@ -230,9 +230,9 @@ const DashboardTab: React.FC<object> = () => {
 
 		axios
 			.post(
-				`${appLocalizer.apiUrl}/wp/v2/plugins`,
+				`${notifimaAppLocalizer.apiUrl}/wp/v2/plugins`,
 				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': appLocalizer.nonce } }
+				{ headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce } }
 			)
 			.then(() => {
 				window.location.reload();

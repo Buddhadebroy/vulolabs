@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useState } from 'react';
 import { SetupWizardInput } from '@zyra/inputs';
 import { __ } from '@wordpress/i18n';
@@ -157,7 +157,7 @@ const SetupWizard: React.FC = () => {
 					label: __('Setup', 'woocommerce-catalog-enquiry'),
 					onClick: () => {
 						window.open(
-							`${appLocalizer.admin_url}admin.php?page=catalogx#&tab=settings&subtab=enquiry-form-customization`,
+							`${catalogxAppLocalizer.admin_url}admin.php?page=catalogx#&tab=settings&subtab=enquiry-form-customization`,
 							'_blank'
 						);
 					},
@@ -176,7 +176,7 @@ const SetupWizard: React.FC = () => {
 							label: __('Finish', 'woocommerce-catalog-enquiry'),
 							action: 'next',
 							color: 'green',
-							redirect: `${appLocalizer.admin_url}admin.php?page=catalogx#&tab=modules`,
+							redirect: `${catalogxAppLocalizer.admin_url}admin.php?page=catalogx#&tab=modules`,
 						},
 					],
 				},

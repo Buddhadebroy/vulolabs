@@ -61,7 +61,7 @@ export default {
                     label: 'Home',
                     key: '',
                 },
-                ...appLocalizer.pages_data,
+                ...catalogxAppLocalizer.pages_data,
             ],
             dependent: {
                 key: 'enable_cart_checkout',
@@ -75,7 +75,7 @@ export default {
                     'woocommerce-catalog-enquiry'
                 ),
                 '<a href="' +
-                appLocalizer.pro_url +
+                catalogxAppLocalizer.pro_url +
                 '" target="_blank">CatalogX Pro</a>'
             ),
 
@@ -239,7 +239,7 @@ export default {
             type: 'select',
             label: __('Post enquiry submission redirect page', 'woocommerce-catalog-enquiry'),
             settingDescription: __('Select page where user will be redirected after successful enquiry.', 'woocommerce-catalog-enquiry'),
-            options: appLocalizer.pages_data,
+            options: catalogxAppLocalizer.pages_data,
             dependent: {
                 key: 'is_page_redirect',
                 set: true,

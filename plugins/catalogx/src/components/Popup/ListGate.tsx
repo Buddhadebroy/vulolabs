@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import LockedPreview from './LockedPreview';
@@ -7,7 +7,7 @@ import type { ProFeature } from './Popup';
 interface ListGateProps {
 	/** The page (title, description, icon); the Pro card names it and the Pro popup lists it first. */
 	feature: ProFeature;
-	/** The module the page belongs to: its id (as in `appLocalizer.active_modules`) and its name. */
+	/** The module the page belongs to: its id (as in `catalogxAppLocalizer.active_modules`) and its name. */
 	module: { id: string; name: string };
 	/** The page drawn with sample rows, shown dimmed behind every card. */
 	sample: ReactNode;
@@ -40,11 +40,11 @@ export function ListGate({
 	empty,
 	children,
 }: ListGateProps) {
-	if (!appLocalizer.khali_dabba) {
+	if (!catalogxAppLocalizer.data_populated) {
 		return <LockedPreview feature={feature}>{sample}</LockedPreview>;
 	}
 
-	if (!(appLocalizer.active_modules ?? []).includes(module.id)) {
+	if (!(catalogxAppLocalizer.active_modules ?? []).includes(module.id)) {
 		return (
 			<LockedPreview
 				feature={{

@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { __ } from '@wordpress/i18n';
 import './email-logs.scss';
 
@@ -44,7 +44,7 @@ const FEATURES: Feature[] = [
 ];
 
 const EmailLogs = () => {
-    const vulomail = appLocalizer.vulomail ?? {
+    const vulomail = notifimaAppLocalizer.vulomail ?? {
         is_vulomail_active: false,
         install_url: '',
         email_logs_url: '',

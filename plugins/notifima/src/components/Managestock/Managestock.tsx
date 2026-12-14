@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import { MultiCheckboxInput } from '@zyra/inputs';
 import {
     ColumnComponent,
@@ -190,7 +190,7 @@ const Managestock = () => {
                 actions: (
                     <a
                         className="nf-locked-button"
-                        href={`${appLocalizer.admin_url}post-new.php?post_type=product`}
+                        href={`${notifimaAppLocalizer.admin_url}post-new.php?post_type=product`}
                     >
                         {__('Add a product', 'woocommerce-product-stock-alert')}
                     </a>

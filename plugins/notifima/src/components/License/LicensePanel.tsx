@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global notifimaAppLocalizer */
 import React, { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import ProPitch from './ProPitch';
@@ -52,7 +52,7 @@ const Row: React.FC<{
  */
 const LicensePanel: React.FC = () => {
 	// PHP sends an empty array (not an object) for users who can't manage the license, or without Notifima Pro.
-	const license = appLocalizer.pro_data?.license;
+	const license = notifimaAppLocalizer.pro_data?.license;
 	const form =
 		license && !Array.isArray(license) ? license : undefined;
 

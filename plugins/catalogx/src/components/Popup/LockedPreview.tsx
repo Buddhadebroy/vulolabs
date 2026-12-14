@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import { useState, type ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { type ProFeature, ProPopupDialog } from './Popup';
@@ -88,7 +88,7 @@ export function LockedPreview({
 								</button>
 								<a
 									className="cx-locked-link"
-									href={appLocalizer.pro_url}
+									href={catalogxAppLocalizer.pro_url}
 									target="_blank"
 									rel="noreferrer"
 								>

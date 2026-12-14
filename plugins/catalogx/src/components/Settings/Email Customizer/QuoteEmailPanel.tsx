@@ -1,4 +1,4 @@
-/* global appLocalizer */
+/* global catalogxAppLocalizer */
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
@@ -25,13 +25,13 @@ const substituteDemoTags = (text: string): string =>
 /** Settings → Email Customizer → Quote: a preview of the VuloMail-managed quote email. */
 const QuoteEmailPanel: React.FC = () => {
 	const loadErrorMessage = __('The email could not be loaded.', 'woocommerce-catalog-enquiry');
-	const quote = appLocalizer.vulomail_quote;
+	const quote = catalogxAppLocalizer.vulomail_quote;
 
 	// Hooks must run unconditionally -- call it with install flags false (a no-op fetch) when
 	// there's nothing to preview yet (no license, or the field isn't localized for a free site).
 	const { data, error } = useVuloMailTemplatePreview(
-		appLocalizer.apiUrl,
-		appLocalizer.nonce,
+		catalogxAppLocalizer.apiUrl,
+		catalogxAppLocalizer.nonce,
 		quote?.template_name ?? '',
 		Boolean(quote?.installed && quote?.available),
 		demoTags,
@@ -49,7 +49,7 @@ const QuoteEmailPanel: React.FC = () => {
 		}
 	};
 
-	if (!appLocalizer.khali_dabba || !quote) {
+	if (!catalogxAppLocalizer.data_populated || !quote) {
 		return (
 			<ShowProPopup
 				feature={{
