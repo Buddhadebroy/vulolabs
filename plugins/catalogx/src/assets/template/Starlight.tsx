@@ -65,7 +65,7 @@ export const Starlight = {
 			name: 'message',
 			html: __(
 				'A customer has submitted a new product enquiry. Please review the details below.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 0.95,

@@ -48,7 +48,7 @@ export const PRO_FEATURES = [
 		name: __('Professional quotations', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Create, send and approve quotes with expiry dates and PDF downloads.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -56,7 +56,7 @@ export const PRO_FEATURES = [
 		name: __('Wholesale selling', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Wholesale roles, pricing and order forms for your B2B buyers.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -64,7 +64,7 @@ export const PRO_FEATURES = [
 		name: __('Dynamic pricing rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Prices by role, customer, product, category or quantity.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -72,7 +72,7 @@ export const PRO_FEATURES = [
 		name: __('Multi-product enquiries', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'One enquiry cart for several products, so one request covers them all.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -80,7 +80,7 @@ export const PRO_FEATURES = [
 		name: __('Enquiry conversations', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Reply to every enquiry from one inbox, with files, tags and quotes.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -88,7 +88,7 @@ export const PRO_FEATURES = [
 		name: __('Form builder', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Enquiry, quote and wholesale forms that ask exactly what you need.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -96,7 +96,7 @@ export const PRO_FEATURES = [
 		name: __('Catalog Showcase', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Hide prices and Add to cart, or show buying and enquiring side by side.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 	{
@@ -104,7 +104,7 @@ export const PRO_FEATURES = [
 		name: __('Email templates', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Design the enquiry, quote and wholesale emails your customers get.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 	},
 ];
@@ -200,7 +200,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							/* translators: %s: module name, e.g. "Wholesale". */
 							__(
 								'This needs the %s module. Switch it on under Settings → Modules, then come back.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							moduleLabel
 						)}
@@ -253,7 +253,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 							/* translators: %s: Plugin name. */
 							__(
 								'This feature requires the "%s" plugin to be active.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							),
 							required.name
 						)}
@@ -293,7 +293,7 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 				<p>
 					{__(
 						'Quotations, wholesale selling, dynamic pricing and a real enquiry inbox, in the admin you already use.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					)}
 				</p>
 				{props.feature && (

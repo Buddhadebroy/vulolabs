@@ -47,7 +47,7 @@ export const GreenLagoon = {
 			name: 'greeting',
 			html: __(
 				'Dear Admin,',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 1.1,
@@ -68,7 +68,7 @@ export const GreenLagoon = {
 			name: 'message',
 			html: __(
 				'A customer has submitted a new product enquiry. Please review the details below and respond at your earliest convenience.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 0.95,
@@ -118,7 +118,7 @@ export const GreenLagoon = {
 						name: 'section-subtext',
 						html: __(
 							'Customer information and enquiry details',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						style: {
 							textAlign: 'center',
@@ -173,7 +173,7 @@ export const GreenLagoon = {
 						name: 'customer-name',
 						html: __(
 							'[{name_enter_your_name}]',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						style: {
 							fontSize: 1.1,
@@ -206,7 +206,7 @@ export const GreenLagoon = {
 						name: 'customer-email',
 						html: __(
 							'[{email_enter_your_email}]',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						style: {
 							fontSize: 1.1,

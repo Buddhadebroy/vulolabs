@@ -424,13 +424,13 @@ const FreeVsProTab: React.FC = () => {
 					<h2>
 						{__(
 							'Everything in Free, plus quotations, wholesale selling and pricing rules',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</h2>
 					<p>
 						{__(
 							'Keep every product, enquiry and setting you have today. Pro adds an enquiry inbox, professional quotes and B2B selling on top.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 					<div className="cx-fvp-hero-actions">
@@ -473,7 +473,7 @@ const FreeVsProTab: React.FC = () => {
 					<p>
 						{__(
 							'Pro includes every Free feature. Rows marked Pro only are what you unlock.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 				</header>
@@ -507,7 +507,7 @@ const FreeVsProTab: React.FC = () => {
 													/* translators: %d: number of features only in Pro. */
 													__(
 														'+%d with Pro',
-														'catalogx'
+														'woocommerce-catalog-enquiry'
 													),
 													added
 												)}
@@ -529,7 +529,7 @@ const FreeVsProTab: React.FC = () => {
 												<span className="cx-fvp-tag">
 													{__(
 														'Pro only',
-														'catalogx'
+														'woocommerce-catalog-enquiry'
 													)}
 												</span>
 											)}
@@ -560,7 +560,7 @@ const FreeVsProTab: React.FC = () => {
 					<p>
 						{__(
 							'Every plan includes every Pro feature. Plans differ only in how many sites you activate.',
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						)}
 					</p>
 				</div>

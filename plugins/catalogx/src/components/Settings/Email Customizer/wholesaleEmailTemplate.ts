@@ -8,7 +8,7 @@ export default {
     headerTitle: __('Wholesale', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the wholesale registration email and edit it in VuloMail.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'wholesale',
     hideSettingHeader: true,

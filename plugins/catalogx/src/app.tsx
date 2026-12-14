@@ -95,35 +95,35 @@ const Route = () => {
 const bannerItem = [
 	__(
 		'<b>Advanced enquiry management:</b> Organize, track, and respond to every enquiry from one powerful dashboard.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	__(
 		'<b>Multi-product enquiries:</b> Let customers enquire about multiple products in a single request to generate more qualified leads.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	__(
 		'<b>Professional quotations:</b> Create, send, approve, and manage quotations with expiry dates and PDF downloads.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	__(
 		'<b>Wholesale selling:</b> Unlock B2B sales with wholesale pricing, customer roles, and bulk ordering tools.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	__(
 		'<b>Dynamic pricing rules:</b> Create advanced pricing strategies based on customer roles, quantities, products, and categories.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	__(
 		'<b>Visual page builder:</b> Build enquiry, quotation, and wholesale pages without writing a single line of code.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	__(
 		'<b>Custom form builder:</b> Design enquiry and quotation forms that collect exactly the information your business needs.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 	__(
 		'<b>Higher conversions:</b> Show both purchasing and enquiry options together so customers can buy or contact you their way.',
-		'catalogx'
+		'woocommerce-catalog-enquiry'
 	),
 ];
 

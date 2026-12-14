@@ -40,7 +40,7 @@ const FEATURE: ProFeature = {
     title: __('Dynamic Pricing Rules', 'woocommerce-catalog-enquiry'),
     description: __(
         'Set prices by role, customer, product, category or quantity, and order the rules by priority.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     icon: 'rules',
 };
@@ -221,7 +221,7 @@ const Rules = () => {
                 headerIcon="rules"
                 headerDescription={__(
                     'Create and manage rules to control product visibility, pricing behavior, and catalog conditions.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 )}
                 headerTitle={__('Rules', 'woocommerce-catalog-enquiry')}
                 buttons={[
@@ -252,7 +252,7 @@ const Rules = () => {
                             heading: __('No pricing rules yet', 'woocommerce-catalog-enquiry'),
                             description: __(
                                 'A rule changes the price for a role, a customer, a product, a category or a quantity. Add the first one to start.',
-                                'catalogx'
+                                'woocommerce-catalog-enquiry'
                             ),
                             actions: tableProps?.setAddingNewRule ? (
                                 <button
@@ -267,7 +267,7 @@ const Rules = () => {
                             ) : null,
                             note: __(
                                 'A preview with sample rules. Yours show here once you add them.',
-                                'catalogx'
+                                'woocommerce-catalog-enquiry'
                             ),
                         }}
                     >

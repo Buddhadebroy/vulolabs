@@ -24,7 +24,7 @@ const PluginModules: React.FC = () => (
 			headerTitle={__('Modules', 'woocommerce-catalog-enquiry')}
 			headerDescription={__(
 				'Turn on only the features your store uses. A module’s settings and pages appear once it is on; turning it off hides them again.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
 		/>
 		<ContainerComponent general>
@@ -53,7 +53,7 @@ const PluginModules: React.FC = () => (
 					requiredPluginsTitle: __('Required plugins missing', 'woocommerce-catalog-enquiry'),
 					requiredPluginsDesc: __(
 						'This module needs the following plugins to work.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 					pluginsRequired: __('Plugins required', 'woocommerce-catalog-enquiry'),
 					successTitle: __('Saved', 'woocommerce-catalog-enquiry'),

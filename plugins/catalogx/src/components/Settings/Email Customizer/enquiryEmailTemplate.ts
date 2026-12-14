@@ -8,7 +8,7 @@ export default {
     headerTitle: __('Enquiry', 'woocommerce-catalog-enquiry'),
     headerDescription: __(
         'Preview the enquiry email and edit it in VuloMail.',
-        'catalogx'
+        'woocommerce-catalog-enquiry'
     ),
     headerIcon: 'enquiry',
     hideSettingHeader: true,

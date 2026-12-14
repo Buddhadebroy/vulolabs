@@ -17,7 +17,7 @@ const QuoteThankYou = ({ orderId }: QuoteThankYouProps) => {
                 <p>
                     {__(
                         'Our team is reviewing your details and will get back to you shortly with a personalized quote. We appreciate your patience and look forward to serving you!',
-                        'catalogx'
+                        'woocommerce-catalog-enquiry'
                     )}
                 </p>
                 {quoteCart.khali_dabba && (

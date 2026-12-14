@@ -112,7 +112,7 @@ const AdminDashboard = () => {
 				}
 				headerDescription={__(
 					'How enquiries and quotes are coming in, what needs a look, and the next step to take.',
-					'catalogx'
+					'woocommerce-catalog-enquiry'
 				)}
 				headerCustomContent={actions}
 			/>

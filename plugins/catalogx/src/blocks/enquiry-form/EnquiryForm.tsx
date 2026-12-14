@@ -44,7 +44,7 @@ const DefaultEnquiryFields = ({
                     enquiryFormData.error_strings.required ??
                         __(
                             'Your enquiry could not be sent. Please try again.',
-                            'catalogx'
+                            'woocommerce-catalog-enquiry'
                         )
                 )
             )

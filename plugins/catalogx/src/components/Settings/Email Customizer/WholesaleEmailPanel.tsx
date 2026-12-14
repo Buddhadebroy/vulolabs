@@ -51,7 +51,7 @@ const WholesaleEmailPanel: React.FC = () => {
 					title: __('Wholesale email customizer', 'woocommerce-catalog-enquiry'),
 					description: __(
 						'Build and customize the wholesale registration email with VuloMail.',
-						'catalogx'
+						'woocommerce-catalog-enquiry'
 					),
 					icon: 'wholesale',
 				}}
@@ -100,7 +100,7 @@ const WholesaleEmailPanel: React.FC = () => {
 						<p>
 							{__(
 								'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
-								'catalogx'
+								'woocommerce-catalog-enquiry'
 							)}
 						</p>
 						<div className="cx-locked-actions">
@@ -134,14 +134,14 @@ const WholesaleEmailPanel: React.FC = () => {
 			companionTitle={__('Enable VuloMail', 'woocommerce-catalog-enquiry')}
 			companionDesc={__(
 				'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
 			activateLabel={__('Activate VuloMail', 'woocommerce-catalog-enquiry')}
 			installLabel={__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
 			editLabel={__('Edit in VuloMail', 'woocommerce-catalog-enquiry')}
 			noticeText={__(
 				'This email is editable in VuloMail. Use Edit in VuloMail to change its subject, text and layout. Changes show here after you save it there and reload this page.',
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			)}
 			subjectLabel={__('Subject:', 'woocommerce-catalog-enquiry')}
 		/>

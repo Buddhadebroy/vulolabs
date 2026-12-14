@@ -22,11 +22,11 @@ export default {
             type: 'choice-toggle',
             label: __(
                 'Approval of wholesale users',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             settingDescription: __(
                 'Review each signup yourself, or approve them the moment they register.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: [
                 {
@@ -49,7 +49,7 @@ export default {
             label: __('How should coupons work with wholesale', 'woocommerce-catalog-enquiry'),
             settingDescription: __(
                 'Let wholesale discounts stack with coupons, or keep them separate.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: [
                 {
@@ -72,7 +72,7 @@ export default {
             label: __('Wholesale offer visibility', 'woocommerce-catalog-enquiry'),
             settingDescription: __(
                 'Keep wholesale pricing private, or show it to regular shoppers to encourage sign-ups.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: [
                 {
@@ -103,7 +103,7 @@ export default {
             label: __('Product browsing experience', 'woocommerce-catalog-enquiry'),
             settingDescription: __(
                 'Show wholesale products inside the regular catalog, or on a dedicated page.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: [
                 {
@@ -127,7 +127,7 @@ export default {
             label: __('How wholesale pricing is managed', 'woocommerce-catalog-enquiry'),
             settingDescription: __(
                 'Set pricing per product, or apply one discount across everything.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             options: [
                 {

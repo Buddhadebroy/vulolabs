@@ -38,7 +38,7 @@ export const OuterSpace = {
 						name: 'email-text-welcome-message',
 						html: __(
 							"Admin notification",
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						style: {
 							textAlign: 'center',
@@ -58,7 +58,7 @@ export const OuterSpace = {
 			name: 'email-text-welcome-message',
 			html: __(
 				"Hello Admin,",
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 1,
@@ -72,7 +72,7 @@ export const OuterSpace = {
 			name: 'email-text-welcome-message',
 			html: __(
 				"A customer has submitted a product enquiry. Here are the full details below.",
-				'catalogx'
+				'woocommerce-catalog-enquiry'
 			),
 			style: {
 				fontSize: 0.95,
@@ -113,7 +113,7 @@ export const OuterSpace = {
 						name: 'email-text-welcome-message',
 						html: __(
 							"Admin notification",
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						style: {
 							textAlign: 'center',
@@ -159,7 +159,7 @@ export const OuterSpace = {
 						name: 'email-text-welcome-message',
 						html: __(
 							"[{name_enter_your_name}]",
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						style: {
 							fontSize: 1.125,
@@ -186,7 +186,7 @@ export const OuterSpace = {
 						name: 'email-text-welcome-message',
 						html: __(
 							"[{email_enter_your_email}]",
-							'catalogx'
+							'woocommerce-catalog-enquiry'
 						),
 						style: {
 							fontSize: 1.125,

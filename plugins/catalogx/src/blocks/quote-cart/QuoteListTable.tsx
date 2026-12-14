@@ -397,11 +397,11 @@ const QuoteList = () => {
                                             {responseStatus === 'error'
                                                 ? __(
                                                     'Something went wrong! Please try again.',
-                                                    'catalogx'
+                                                    'woocommerce-catalog-enquiry'
                                                 )
                                                 : __(
                                                     'Quote request sent successfully!',
-                                                    'catalogx'
+                                                    'woocommerce-catalog-enquiry'
                                                 )}
                                         </li>
                                     </ul>

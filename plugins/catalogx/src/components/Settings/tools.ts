@@ -17,7 +17,7 @@ export default {
             title: __('System', 'woocommerce-catalog-enquiry'),
             desc: __(
                 'Logs, diagnostics - for troubleshooting, not day-to-day configuration.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
         },
         {
@@ -28,11 +28,11 @@ export default {
             modeTitle: __('What to record', 'woocommerce-catalog-enquiry'),
             modeDesc: __(
                 'Basic records usual messages and errors. Advanced also records every catalog sync and import step in detail.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             modeWarning: __(
                 'Advanced recording is on, so the log grows quickly. Switch back to Basic when you are done troubleshooting.',
-                'catalogx'
+                'woocommerce-catalog-enquiry'
             ),
             modeLabels: {
                 on: __('Advanced', 'woocommerce-catalog-enquiry'),

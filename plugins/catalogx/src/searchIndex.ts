@@ -77,7 +77,7 @@ const PAGES: {
 		name: __('Dashboard', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Enquiries and quotes at a glance, setup, help and Free vs Pro.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		tab: 'dashboard',
 		icon: 'module',
@@ -87,7 +87,7 @@ const PAGES: {
 		name: __('Help & Support', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Documentation, the community, troubleshooting and contacting our team.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		tab: 'dashboard&view=help-support',
 		icon: 'customer-support',
@@ -118,7 +118,7 @@ const PAGES: {
 		name: __('Dynamic Pricing Rules', 'woocommerce-catalog-enquiry'),
 		desc: __(
 			'Prices by role, customer, product, category or quantity.',
-			'catalogx'
+			'woocommerce-catalog-enquiry'
 		),
 		tab: 'rules',
 		icon: 'rules',

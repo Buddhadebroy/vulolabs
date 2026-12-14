@@ -72,7 +72,7 @@ const DeactivationPopup: React.FC = () => {
             <p>
                 { __(
                     'Sending a final diagnostic report helps us understand why plugins get deactivated. Nothing is sent unless you choose to, and no customer or order data is ever included.',
-                    'catalogx'
+                    'woocommerce-catalog-enquiry'
                 ) }
             </p>
             <ButtonInput
