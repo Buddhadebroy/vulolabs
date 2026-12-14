@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T13:44:26+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:54:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-catalog-enquiry\n"
@@ -81,18 +81,18 @@ msgstr ""
 msgid "Upgrade to pro"
 msgstr ""
 
-#: classes/CatalogX.php:123
+#: classes/CatalogX.php:125
 #: modules/Quote/Frontend.php:104
 #: assets/js/block/quote-button/index.js:1
 msgid "Add to Quote"
 msgstr ""
 
-#: classes/CatalogX.php:124
+#: classes/CatalogX.php:126
 #: modules/Quote/Frontend.php:105
 msgid "View Quote"
 msgstr ""
 
-#: classes/CatalogX.php:125
+#: classes/CatalogX.php:127
 #: modules/Enquiry/Frontend.php:121
 #: modules/Enquiry/Frontend.php:335
 #: assets/js/block/enquiry-button/index.js:1
