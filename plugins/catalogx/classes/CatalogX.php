@@ -111,8 +111,6 @@ final class CatalogX {
         new SetupWizard();
         if ( get_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] ) ) {
             delete_option( Utill::CATALOGX_OTHER_SETTINGS['plugin_activated'] );
-            // The setup wizard is an add_dashboard_page() screen, so it lives under index.php -
-            // admin.php?page=... has no matching registered page and WP denies access to it.
             wp_safe_redirect( admin_url( 'index.php?page=catalogx-setup' ) );
             exit;
         }
