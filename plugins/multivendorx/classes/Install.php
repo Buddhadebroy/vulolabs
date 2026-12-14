@@ -1769,10 +1769,6 @@ class Install {
             $general_settings['setup_wizard_introduction'] = $previous_dashboard_settings['setup_wizard_introduction'];
         }
 
-        if ( ! empty( $previous_dashboard_settings['mvx_vendor_dashboard_custom_css'] ) ) {
-            $tool_settings['custom_css_product_page'] = $previous_dashboard_settings['mvx_vendor_dashboard_custom_css'];
-        }
-
         if ( ! empty( $previous_dashboard_settings['mvx_new_dashboard_site_logo'] ) ) {
             $appearance_settings['store_dashboard_site_logo'] = $previous_dashboard_settings['mvx_new_dashboard_site_logo'];
         }

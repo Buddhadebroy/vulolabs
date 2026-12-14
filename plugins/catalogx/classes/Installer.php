@@ -914,11 +914,6 @@ class Installer {
         );
         update_option( 'catalogx_pages_settings', $page_settings );
 
-        $tool_settings = array(
-            'custom_css_product_page' => ! empty( $previous_button_settings['custom_css_product_page'] ) ? $previous_button_settings['custom_css_product_page'] : '',
-        );
-        update_option( 'catalogx_tools_settings', $tool_settings );
-
         // Update form settings.
 
         // Free form migration.
