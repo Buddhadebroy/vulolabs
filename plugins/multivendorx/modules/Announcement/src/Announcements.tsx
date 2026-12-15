@@ -57,7 +57,7 @@ export const Announcements: React.FC = () => {
 	const [addAnnouncements, setAddAnnouncements] = useState(false);
 	const [rowIds, setRowIds] = useState<number[]>([]);
 
-	const [error, setError] = useState<string | null>(null);
+	const [, setError] = useState<string | null>(null);
 
 	const [editId, setEditId] = useState<number | null>(null);
 
@@ -145,7 +145,7 @@ export const Announcements: React.FC = () => {
 		if (!formData.stores || formData.stores.length === 0) {
 			errors.stores = __(
 				'Please select at least one store',
-				'multivendorx'
+				'dc-woocommerce-multi-vendor'
 			);
 		}
 
@@ -224,7 +224,7 @@ export const Announcements: React.FC = () => {
 				setError(
 					__(
 						'Failed to load announcement for editing',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					)
 				);
 			});
@@ -449,7 +449,7 @@ export const Announcements: React.FC = () => {
 						selectedAn
 							? __(
 									'Are you sure you want to delete this announcement?',
-									'multivendorx'
+									'dc-woocommerce-multi-vendor'
 								)
 							: ''
 					}
@@ -466,7 +466,7 @@ export const Announcements: React.FC = () => {
 				headerIcon="announcement"
 				headerDescription={__(
 					'Central hub for managing marketplace announcements. Review past updates and create new ones to keep stores informed.',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				headerTitle={__('Announcements', 'dc-woocommerce-multi-vendor')}
 				buttons={[
@@ -493,7 +493,7 @@ export const Announcements: React.FC = () => {
 						: __('Add Announcement', 'dc-woocommerce-multi-vendor'),
 					description: __(
 						'Publish important news, updates, or alerts that appear directly in store dashboards, ensuring sellers never miss critical information.',
-						'multivendorx'
+						'dc-woocommerce-multi-vendor'
 					),
 				}}
 				footer={
@@ -609,7 +609,7 @@ export const Announcements: React.FC = () => {
 						label={__('Status', 'dc-woocommerce-multi-vendor')}
 						desc={__(
 							'Select the status of the announcement.',
-							'multivendorx'
+							'dc-woocommerce-multi-vendor'
 						)}
 						htmlFor="status"
 					>
@@ -668,7 +668,7 @@ export const Announcements: React.FC = () => {
 									{
 										publish: __(
 											'Published',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										),
 										pending: __('Pending', 'dc-woocommerce-multi-vendor'),
 										draft: __('Draft', 'dc-woocommerce-multi-vendor'),
@@ -682,7 +682,7 @@ export const Announcements: React.FC = () => {
 							heading: __('No announcements yet', 'dc-woocommerce-multi-vendor'),
 							description: __(
 								'Send news and updates to every store, or just a few. They read them on their store dashboard.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 							actions: (
 								<>
@@ -696,14 +696,14 @@ export const Announcements: React.FC = () => {
 									>
 										{__(
 											'Add an announcement',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 									</button>
 								</>
 							),
 							note: __(
 								'A preview with sample announcements. Yours show here.',
-								'multivendorx'
+								'dc-woocommerce-multi-vendor'
 							),
 						}}
 					>

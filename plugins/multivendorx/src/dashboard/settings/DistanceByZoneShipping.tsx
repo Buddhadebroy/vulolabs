@@ -57,7 +57,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 	const [editingMethod, setEditingMethod] = useState<ShippingMethod | null>(
 		null
 	);
-	const [isLoadingShipping, setIsLoadingShipping] = useState(false);
+	const [, setIsLoadingShipping] = useState(false);
 	const [formData, setFormData] = useState<FormData>({
 		shippingMethod: '',
 		localPickupCost: '',
@@ -301,7 +301,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 					'Error ' +
 					(isEditing ? 'updating' : 'adding') +
 					' shipping method',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)
 			);
 		}
@@ -460,7 +460,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 																	(c) =>
 																		c.toUpperCase()
 																),
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 													},
 												]
@@ -472,7 +472,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 															value: 'local_pickup',
 															label: __(
 																'Local pickup',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 														},
 														{
@@ -480,7 +480,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 															value: 'free_shipping',
 															label: __(
 																'Free shipping',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 														},
 														{
@@ -488,7 +488,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 															value: 'flat_rate',
 															label: __(
 																'Flat Rate',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 														},
 													],
@@ -516,7 +516,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 											displayPosition="inline-notice"
 											message={__(
 												'Set the fee customers need to pay when choosing Local Pickup.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 									</FormGroupComponent>
@@ -540,7 +540,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 														value: 'min_order',
 														label: __(
 															'Min Order',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 													},
 													{
@@ -548,7 +548,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 														value: 'coupon',
 														label: __(
 															'Coupon',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 													},
 												]}
@@ -559,7 +559,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 												<label className="font-medium">
 													{__(
 														'Minimum Order Cost',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												</label>
 												<TextInput
@@ -581,7 +581,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 											displayPosition="inline-notice"
 											message={__(
 												'Free shipping is applied when the order reaches a minimum amount. Enter that value in the Minimum Order Amount field.',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										/>
 									</>
@@ -609,7 +609,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 												<b>{__('formula', 'dc-woocommerce-multi-vendor')}</b>
 												{__(
 													' if you want shipping to change based on the number of items or order value.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											</div>
 											<NoticeComponent
@@ -617,7 +617,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 												displayPosition="inline-notice"
 												message={__(
 													"Base shipping cost: <b>$10</b> + Heavy item adjustment: <b>$20</b>  Total shipping: <b>$30</b> <br> Leave empty if no additional cost is needed for this shipping class.",
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											/>
 										</FormGroupComponent>
@@ -625,7 +625,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 										<FormGroupComponent
 											label={__(
 												'Cost of Shipping Class',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 										>
 											<TextInput
@@ -645,7 +645,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 												<b>
 													{__(
 														'added to the base shipping cost.',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												</b>
 											</div>
@@ -654,7 +654,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 												displayPosition="inline-notice"
 												message={__(
 													"<b>10 </b> Fixed base shipping cost <br><b> 10 + (2 × [qty]) </b> Base cost + $2 per item <br><b>10 + [fee percent='10'] - </b>  Base cost + 10% of order value <br>  Use <b>[qty]</b> for item count and <b>[fee percent='x']</b> for percentage-based fees. You can also set <b>min_fee or max_fee.</b> <br> If you're unsure, simply enter a <b>fixed amount like 10.</b>",
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											/>
 										</FormGroupComponent>

@@ -226,6 +226,7 @@ class Utill {
 		'ga_anonymize_ip'                       => array(),
 		'ga_self_hosted_js'                     => array(),
 		'ga_exclude_logged_in_users'            => array(),
+		'gtm_install_tracking_code'             => array(),
 		'webmaster_bing_verification'           => '',
 		'webmaster_baidu_verification'          => '',
 		'webmaster_yandex_verification'         => '',

@@ -20,6 +20,7 @@ export default {
 		{ key: 'ga_anonymize_ip', type: 'checkbox', label: '', options: [] },
 		{ key: 'ga_self_hosted_js', type: 'checkbox', label: '', options: [] },
 		{ key: 'ga_exclude_logged_in_users', type: 'checkbox', label: '', options: [] },
+		{ key: 'gtm_install_tracking_code', type: 'checkbox', label: '', options: [] },
 		// Site Verification.
 		{ key: 'webmaster_google_verification', type: 'text', label: '' },
 		{ key: 'webmaster_google_verified_at', type: 'text', label: '' },

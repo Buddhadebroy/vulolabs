@@ -128,7 +128,7 @@ const DeveloperToolsPanel = () => {
 					icon="analytics"
 					title={__('Anonymous usage data', 'vulopilot')}
 					desc={__(
-						'When enabled, and only while this site is connected to VuloCloud AI, a daily report (site name, admin email, PHP/WordPress/theme versions, server software and host) is sent to VuloCloud. Off by default. Never site content, passwords or customer data.',
+						'When enabled, and only while this site is connected to VuloCloud AI, a daily report of your aggregate open-finding counts (by severity and category) is sent to VuloCloud. Off by default. Never finding content, URLs, site content, passwords or customer data. Turning this on also starts emailing you about critical issues (security, downtime, performance, SEO) without having to pick each type under Settings → Notifications - Critical issue alerts.',
 						'vulopilot'
 					)}
 				>

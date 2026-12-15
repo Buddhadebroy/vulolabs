@@ -39,7 +39,7 @@ interface LocationData {
 const BusinessAddress = () => {
 	const id = multivendorxAppLocalizer?.store_id;
 	const [formData, setFormData] = useState<FormData>({});
-	const [errorMsg, setErrorMsg] = useState<string | null>(null);
+	const [, setErrorMsg] = useState<string | null>(null);
 	const [mapConfig, setMapConfig] = useState<{
 		provider: string | null;
 		apiKey: string;
@@ -296,7 +296,7 @@ const BusinessAddress = () => {
 				onLocationUpdate={handleLocationUpdate}
 				placeholderSearch={__(
 					'Search for a location...',
-					'multivendorx'
+					'dc-woocommerce-multi-vendor'
 				)}
 				stores={null}
 				mapProvider={mapConfig.provider}

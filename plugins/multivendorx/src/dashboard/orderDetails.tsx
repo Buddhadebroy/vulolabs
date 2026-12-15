@@ -37,8 +37,7 @@ import { applyFilters } from '@wordpress/hooks';
 import './orders.scss';
 
 const OrderDetails: React.FC = () => {
-	const [isRefundLoading, setIsRefundLoading] = useState(false);
-	const [refundError, setRefundError] = useState('');
+	const [refundError] = useState('');
 	const [orderData, setOrderData] = useState(null);
 	const [customerData, setCustomerData] = useState();
 	const { context_id } = useParams();
@@ -46,9 +45,9 @@ const OrderDetails: React.FC = () => {
 	const [popupOpen, setPopupOpen] = useState(false);
 	const [rejectNote, setRejectNote] = useState('');
 	const [statusSelect, setStatusSelect] = useState(false);
-	const [isRefund, setIsRefund] = useState(false);
+	const [isRefund] = useState(false);
 	const [refundItems, setRefundItems] = useState({});
-	const [refundDetails, setRefundDetails] = useState({
+	const [, setRefundDetails] = useState({
 		refundAmount: 0,
 		restock: true,
 		reason: '',
@@ -219,11 +218,6 @@ const OrderDetails: React.FC = () => {
 		}
 		return map;
 	}, [orderData]);
-
-	const totalRefunded = (orderData?.refunds ?? []).reduce((sum, item) => {
-		const total = Math.abs(Number(item.total ?? 0));
-		return sum + total;
-	}, 0);
 
 	const handleStatusChange = (newStatus) => {
 		axios
@@ -825,7 +819,7 @@ const OrderDetails: React.FC = () => {
 														<td>
 															{__(
 																'Commission:',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)}
 														</td>
 														<td>
@@ -842,7 +836,7 @@ const OrderDetails: React.FC = () => {
 																<td>
 																	{__(
 																		'Shipping:',
-																		'multivendorx'
+																		'dc-woocommerce-multi-vendor'
 																	)}
 																</td>
 																<td>
@@ -857,7 +851,7 @@ const OrderDetails: React.FC = () => {
 														<td>
 															{__(
 																'Total:',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)}
 														</td>
 														<td>
@@ -871,7 +865,7 @@ const OrderDetails: React.FC = () => {
 														<td>
 															{__(
 																'Total Earned:',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)}
 														</td>
 														<td>
@@ -893,7 +887,7 @@ const OrderDetails: React.FC = () => {
 									<CardComponent
 										title={__(
 											'Refund Request - Action Required',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										titleIcon="refund"
 										desc="Review pending refund requests and take the necessary action."
@@ -905,7 +899,7 @@ const OrderDetails: React.FC = () => {
 															icon: 'refund',
 															text: __(
 																'Refund Accepted',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															color: 'green',
 															onClick: () =>
@@ -917,7 +911,7 @@ const OrderDetails: React.FC = () => {
 															icon: 'save',
 															text: __(
 																'Reject',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															color: 'red',
 															onClick: () =>
@@ -1095,11 +1089,11 @@ const OrderDetails: React.FC = () => {
 												icon: 'announcement',
 												title: __(
 													'Refund Request Details',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 												description: __(
 													'Review refund details before taking action.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												),
 											}}
 											footer={
@@ -1109,7 +1103,7 @@ const OrderDetails: React.FC = () => {
 															icon: 'save',
 															text: __(
 																'Reject',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															),
 															onClick: () =>
 																handleRefundReject(
@@ -1124,7 +1118,7 @@ const OrderDetails: React.FC = () => {
 												<FormGroupComponent
 													label={__(
 														'Reject Message',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 													htmlFor="content"
 												>
@@ -1132,7 +1126,7 @@ const OrderDetails: React.FC = () => {
 														value={rejectNote}
 														placeholder={__(
 															'Reject Note',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)}
 														onChange={(value) =>
 															setRejectNote(value)
@@ -1153,7 +1147,7 @@ const OrderDetails: React.FC = () => {
 										<CardComponent
 											title={__(
 												'Customer details',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											titleIcon="customer-support"
 											desc="View customer information and contact details for this order."
@@ -1175,11 +1169,11 @@ const OrderDetails: React.FC = () => {
 															? `${orderData?.billing?.first_name ?? ''} ${orderData?.billing?.last_name ?? ''}`
 															: __(
 																'Guest Customer',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)
 														: __(
 															'Customer',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)
 												}
 												avatar={{
@@ -1189,7 +1183,7 @@ const OrderDetails: React.FC = () => {
 													{
 														label: __(
 															'Customer ID',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 														value:
 															orderData?.customer_id &&
@@ -1253,7 +1247,7 @@ const OrderDetails: React.FC = () => {
 										<CardComponent
 											title={__(
 												'Billing address',
-												'multivendorx'
+												'dc-woocommerce-multi-vendor'
 											)}
 											titleIcon="location"
 											desc="Review the customer's billing information."
@@ -1263,7 +1257,7 @@ const OrderDetails: React.FC = () => {
 													row
 													label={__(
 														'Address',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												>
 													<div className="details">
@@ -1380,7 +1374,7 @@ const OrderDetails: React.FC = () => {
 															<div className="address">
 																{__(
 																	'No billing address provided',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																)}
 															</div>
 														)}
@@ -1390,14 +1384,14 @@ const OrderDetails: React.FC = () => {
 													row
 													label={__(
 														'Payment method',
-														'multivendorx'
+														'dc-woocommerce-multi-vendor'
 													)}
 												>
 													<div className="admin-badge blue">
 														{orderData?.payment_method_title ||
 															__(
 																'Not specified',
-																'multivendorx'
+																'dc-woocommerce-multi-vendor'
 															)}
 													</div>
 												</FormGroupComponent>
@@ -1413,7 +1407,7 @@ const OrderDetails: React.FC = () => {
 									<CardComponent
 										title={__(
 											'Shipping address',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										titleIcon="shipping"
 										desc="View the delivery address for this order."
@@ -1447,7 +1441,7 @@ const OrderDetails: React.FC = () => {
 										cols={6}
 										label={__(
 											'Shipping Providers',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="title"
 									>
@@ -1483,7 +1477,7 @@ const OrderDetails: React.FC = () => {
 									<FormGroupComponent
 										label={__(
 											'Enter Tracking Url ',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="tracking-number"
 									>
@@ -1500,7 +1494,7 @@ const OrderDetails: React.FC = () => {
 									<FormGroupComponent
 										label={__(
 											'Enter Tracking ID',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										htmlFor="tracking-number"
 									>
@@ -1528,11 +1522,11 @@ const OrderDetails: React.FC = () => {
 														''
 														? __(
 															'Update Shipment',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														)
 														: __(
 															'Create Shipment',
-															'multivendorx'
+															'dc-woocommerce-multi-vendor'
 														),
 												onClick: saveShipmentToOrder,
 											},
@@ -1553,7 +1547,7 @@ const OrderDetails: React.FC = () => {
 									<CardComponent
 										title={__(
 											'Order notes',
-											'multivendorx'
+											'dc-woocommerce-multi-vendor'
 										)}
 										titleIcon="order"
 										desc="View order updates, system messages, and important activity."
@@ -1573,7 +1567,7 @@ const OrderDetails: React.FC = () => {
 																note.author ||
 																__(
 																	'System Note',
-																	'multivendorx'
+																	'dc-woocommerce-multi-vendor'
 																),
 															desc: note.content,
 															icon: note.is_customer_note
@@ -1598,7 +1592,7 @@ const OrderDetails: React.FC = () => {
 											<ModuleGuardComponent
 												title={__(
 													'No order notes found.',
-													'multivendorx'
+													'dc-woocommerce-multi-vendor'
 												)}
 											/>
 										)}
