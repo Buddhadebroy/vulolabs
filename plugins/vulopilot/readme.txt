@@ -455,7 +455,7 @@ VuloPilot does not connect to any external service by default. Each service belo
 
 = VuloCloud AI Assistant (optional) =
 
-If you connect VuloPilot's AI Assistant (consuming AI credits), your prompts and the site content you ask it to analyse are sent to VuloCloud, a service operated by VuloLabs (this plugin's author), which forwards them to an AI provider and returns the result. While connected, VuloPilot also sends a daily report of your WordPress, PHP, theme and plugin details to VuloCloud so it can keep your credits connection in sync.
+If you connect VuloPilot's AI Assistant (consuming AI credits), your prompts and the site content you ask it to analyse are sent to VuloCloud, a service operated by VuloLabs (this plugin's author), which forwards them to an AI provider and returns the result. If you separately enable "Anonymous usage data" under Settings → Developer Tools, VuloPilot additionally sends a daily report of your site name, admin email, PHP/WordPress/theme versions, server software and host to VuloCloud while connected - off by default.
 
 * Service: VuloCloud (operated by VuloLabs) - [Terms](https://vulolabs.com/terms/) | [Privacy Policy](https://vulolabs.com/privacy/)
 
@@ -477,13 +477,11 @@ If you enable IndexNow and enter an API key under Settings → SEO & Content, Vu
 
 * Service: IndexNow (jointly operated by Microsoft Bing and Yandex) - [Terms](https://www.indexnow.org/terms) | [Bing Terms of Use](https://www.bing.com/new/termsofuse)
 
-= Google Tag Manager (optional) =
+= WordPress.com mShots (always on) =
 
-If you enter a Google Tag Manager container ID in Scanning > SEO & Content > Tag Manager, every visitor's browser loads Google's Tag Manager script for that container, and any tags/triggers you have configured in your own Tag Manager account then run on your site as Google Tag Manager normally does. VuloPilot itself sends nothing to Google beyond loading this script with the container ID you provided.
+The Website Health dashboard's site snapshot widget requests a homepage screenshot of your site's own public URL from WordPress.com's mShots service, so it can show that screenshot to you. No data about you or your visitors is sent - only your site's own already-public URL. Local/private hostnames (localhost, .local/.test, private IP ranges) are never sent and show no screenshot.
 
-* Service: Google Tag Manager - [Terms](https://marketingplatform.google.com/about/analytics/terms/us/) | [Privacy Policy](https://policies.google.com/privacy)
-
-Mention this in your own privacy policy. Sites without a configured container ID load nothing from Google Tag Manager.
+* Service: WordPress.com mShots (operated by Automattic) - [Terms](https://wordpress.com/tos/) | [Privacy Policy](https://automattic.com/privacy/)
 
 == Source Code ==
 
