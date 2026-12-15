@@ -1,6 +1,7 @@
 <?php
 namespace VuloPilot\AiAssistant;
 
+use VuloPilot\Utill;
 use VuloPilot\Utill\ServerRequest;
 
 defined( 'ABSPATH' ) || exit;
@@ -52,6 +53,13 @@ class SiteTelemetryReporter {
 	 */
 	public function report( string $site_id, string $secret ): bool {
 		if ( '' === trim( VULOPILOT_VULOCLOUD_URL ) ) {
+			return false;
+		}
+
+		// Settings → Developer Tools → "Anonymous usage data" - a separate, off-by-default
+		// opt-in from the VuloCloud AI connection itself.
+		$settings = get_option( Utill::VULOPILOT_SETTINGS_KEY, array() );
+		if ( empty( $settings['anonymous_usage_data'] ) || 'enabled' !== $settings['anonymous_usage_data'] ) {
 			return false;
 		}
 

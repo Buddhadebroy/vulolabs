@@ -128,7 +128,7 @@ const DeveloperToolsPanel = () => {
 					icon="analytics"
 					title={__('Anonymous usage data', 'vulopilot')}
 					desc={__(
-						'Share how features are used to help improve VuloPilot. Only your preference is saved for now - nothing is collected yet, and never site content, passwords or customer data.',
+						'When enabled, and only while this site is connected to VuloCloud AI, a daily report (site name, admin email, PHP/WordPress/theme versions, server software and host) is sent to VuloCloud. Off by default. Never site content, passwords or customer data.',
 						'vulopilot'
 					)}
 				>
