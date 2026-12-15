@@ -20,9 +20,6 @@ export default {
 		{ key: 'ga_anonymize_ip', type: 'checkbox', label: '', options: [] },
 		{ key: 'ga_self_hosted_js', type: 'checkbox', label: '', options: [] },
 		{ key: 'ga_exclude_logged_in_users', type: 'checkbox', label: '', options: [] },
-		// Tag Manager - moved in from Scanning → SEO & Content, rendered above Webmaster Tools.
-		{ key: 'tag_manager_enabled', type: 'checkbox', label: '', options: [] },
-		{ key: 'tag_manager_container_id', type: 'text', label: '' },
 		// Site Verification.
 		{ key: 'webmaster_google_verification', type: 'text', label: '' },
 		{ key: 'webmaster_google_verified_at', type: 'text', label: '' },

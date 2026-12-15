@@ -219,9 +219,6 @@ class Utill {
 		'html_sitemap_show_dates'               => array( 'html_sitemap_show_dates' ),
 		// Either the post title or the SEO title.
 		'html_sitemap_item_titles'              => 'post_title',
-		// Scanning > SEO & Content > Tag Manager.
-		'tag_manager_enabled'                   => array(),
-		'tag_manager_container_id'              => '',
 		// Scanning > Webmaster Tools.
 		'webmaster_google_verification'         => '',
 		// Connections > Google Services (GoogleServicesPanel.tsx).
