@@ -4,6 +4,7 @@ import {
 	CardComponent,
 	ModuleGridComponent,
 	NoticeManager,
+	LinkRowListComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
@@ -200,38 +201,6 @@ const COMPANION_PLUGINS = [
 	},
 ];
 
-const isExternal = (link: string) => /^https?:\/\//.test(link);
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="mvx-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="mvx-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="mvx-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`mvx-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
-				</span>
-			)}
-		</a>
-	</li>
-);
-
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
  * Insights.tsx, which places them around the setup card or the figures.
@@ -383,27 +352,27 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			<div className="mvx-dash-help-groups">
 				<section>
 					<h3>{__('Learn', 'dc-woocommerce-multi-vendor')}</h3>
-					<ul className="mvx-dash-list">
-						{LEARN.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={LEARN}
+					externalLabel={__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 				<section>
 					<h3>{__('Troubleshoot first', 'dc-woocommerce-multi-vendor')}</h3>
-					<ul className="mvx-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={TROUBLESHOOT}
+					externalLabel={__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'dc-woocommerce-multi-vendor')}</h3>
-					<ul className="mvx-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={CONTACT}
+					externalLabel={__('(opens in a new tab)', 'dc-woocommerce-multi-vendor')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 			</div>
 		</CardComponent>

@@ -4,9 +4,12 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	AttentionListComponent,
+	BarTrendChartComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	SegmentedControlComponent,
 	TrendStatComponent,
 } from '@zyra/components';
 import './insights.scss';
@@ -94,12 +97,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 	info: __('Info', 'woocommerce-catalog-enquiry'),
 };
 
-const SEVERITY_ICON: Record<Severity, string> = {
-	critical: 'error',
-	warning: 'attention',
-	info: 'info',
-};
-
 const SEVERITY_ORDER: Record<Severity, number> = {
 	critical: 0,
 	warning: 1,
@@ -141,9 +138,6 @@ const formatMoney = (
 /** "+25%" / "−10%" against the previous period; null when there is nothing to compare with. */
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
 	previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
-
-const formatDay = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
-	new Date(`${isoDate}T00:00:00`).toLocaleDateString(undefined, options);
 
 const relativeTime = new Intl.RelativeTimeFormat(undefined, {
 	numeric: 'auto',
@@ -408,16 +402,6 @@ const changeBadge = (
 	};
 };
 
-/** "Round" axis maximum: 1, 2, 5, 10, 20, 50… at or above the highest bar. */
-const niceMax = (value: number): number => {
-	if (value <= 1) {
-		return 1;
-	}
-	const magnitude = 10 ** Math.floor(Math.log10(value));
-	const step = [1, 2, 5, 10].find((m) => m * magnitude >= value) ?? 10;
-	return step * magnitude;
-};
-
 /**
  * One daily series (new enquiries or quote requests): thin bars, a hover tooltip, and the same figures as a table for
  * screen readers.
@@ -426,6 +410,7 @@ const DailyTrend = ({
 	daily,
 	valueOf,
 	formatValue,
+	formatAxis,
 	caption,
 	emptyText,
 }: {
@@ -436,109 +421,16 @@ const DailyTrend = ({
 	/** The screen-reader table's caption and its figure column. */
 	caption: { title: string; column: string };
 	emptyText: string;
-}) => {
-	const [hovered, setHovered] = useState<number | null>(null);
-	const total = daily.reduce((sum, day) => sum + valueOf(day), 0);
-	const max = niceMax(Math.max(0, ...daily.map(valueOf)));
-	const hoveredDay = null === hovered ? null : daily[hovered];
-
-	if (0 === total) {
-		return (
-			<div className="cx-insights-chart-empty">
-				<i className="adminfont-bar-chart" aria-hidden="true" />
-				<p>{emptyText}</p>
-			</div>
-		);
-	}
-
-	return (
-		<div className="cx-insights-chart">
-			<div className="cx-insights-chart-plot" aria-hidden="true">
-				<div className="cx-insights-chart-grid">
-					<span data-value={numberFormat.format(max)} />
-					<span data-value={numberFormat.format(max / 2)} />
-					<span data-value="0" />
-				</div>
-				<div
-					className="cx-insights-chart-bars"
-					onMouseLeave={() => setHovered(null)}
-				>
-					{daily.map((day, index) => (
-						<div
-							key={day.date}
-							className={`cx-insights-chart-slot${hovered === index ? ' is-hovered' : ''}`}
-							onMouseEnter={() => setHovered(index)}
-						>
-							<span
-								className="cx-insights-chart-bar"
-								style={{
-									height: `${(valueOf(day) / max) * 100}%`,
-								}}
-							/>
-						</div>
-					))}
-				</div>
-				{hoveredDay && null !== hovered && (
-					<div
-						className="cx-insights-chart-tooltip"
-						style={{
-							left: `${((hovered + 0.5) / daily.length) * 100}%`,
-						}}
-					>
-						<strong>{formatValue(valueOf(hoveredDay))}</strong>
-						<span>
-							{formatDay(hoveredDay.date, {
-								weekday: 'short',
-								month: 'short',
-								day: 'numeric',
-							})}
-						</span>
-					</div>
-				)}
-			</div>
-			<div className="cx-insights-chart-axis" aria-hidden="true">
-				<span>
-					{formatDay(daily[0].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>
-					{formatDay(daily[Math.floor(daily.length / 2)].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>{__('Today', 'woocommerce-catalog-enquiry')}</span>
-			</div>
-			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
-			<div className="screen-reader-text">
-				<table>
-					<caption>{caption.title}</caption>
-					<thead>
-						<tr>
-							<th scope="col">{__('Date', 'woocommerce-catalog-enquiry')}</th>
-							<th scope="col">{caption.column}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{daily.map((day) => (
-							<tr key={day.date}>
-								<td>
-									{formatDay(day.date, {
-										month: 'long',
-										day: 'numeric',
-									})}
-								</td>
-								<td>{formatValue(valueOf(day))}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	);
-};
+}) => (
+	<BarTrendChartComponent
+		data={daily.map((day) => ({ date: day.date, value: valueOf(day) }))}
+		formatValue={formatValue}
+		formatAxis={formatAxis}
+		caption={caption}
+		emptyText={emptyText}
+		labels={{ today: __('Today', 'woocommerce-catalog-enquiry'), date: __('Date', 'woocommerce-catalog-enquiry') }}
+	/>
+);
 
 interface InsightsProps {
 	/** The "Do more with CatalogX Pro" card; null with Pro active. */
@@ -841,28 +733,20 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					</span>
 				</p>
-				<div
-					className="cx-insights-range"
-					role="group"
-					aria-label={__('Reporting period', 'woocommerce-catalog-enquiry')}
-				>
-					{periodChoices.map((choice) => (
-						<button
-							key={choice}
-							type="button"
-							aria-pressed={choice === periodDays}
-							className={choice === periodDays ? 'is-active' : ''}
-							disabled={isRefreshing}
-							onClick={() => setDays(choice)}
-						>
-							{sprintf(
+				<SegmentedControlComponent
+					ariaLabel={__('Reporting period', 'woocommerce-catalog-enquiry')}
+					value={periodDays}
+					disabled={isRefreshing}
+					onChange={setDays}
+					options={periodChoices.map((choice) => ({
+						value: choice,
+						label: sprintf(
 								/* translators: %s: number of days; "30d" means 30 days. */
 								__('%sd', 'woocommerce-catalog-enquiry'),
 								choice
-							)}
-						</button>
-					))}
-				</div>
+							),
+					}))}
+				/>
 			</div>
 
 			<div className={isRefreshing ? 'cx-insights-refreshing' : ''}>
@@ -951,54 +835,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							>
 								{insights.length > 0 ? (
 									<>
-										<ul className="cx-insights-list">
-											{visibleInsights.map((insight) => (
-												<li
-													key={insight.id}
-													className={`is-${insight.severity}`}
-												>
-													<span
-														className="cx-insights-severity"
-														title={
-															SEVERITY_LABEL[
-																insight.severity
-															]
-														}
-													>
-														<i
-															className={`adminfont-${SEVERITY_ICON[insight.severity]}`}
-															aria-hidden="true"
-														/>
-														<span className="screen-reader-text">
-															{
-																SEVERITY_LABEL[
-																	insight
-																		.severity
-																]
-															}
-														</span>
-													</span>
-													<span className="cx-insights-list-text">
-														<strong>
-															{insight.title}
-														</strong>
-														<span>
-															{insight.detail}
-														</span>
-													</span>
-													<a
-														className="cx-insights-action"
-														href={insight.link}
-													>
-														{insight.cta}
-														<i
-															className="adminfont-arrow-right"
-															aria-hidden="true"
-														/>
-													</a>
-												</li>
-											))}
-										</ul>
+										<AttentionListComponent
+									severityLabels={SEVERITY_LABEL}
+									items={visibleInsights}
+								/>
 										{insights.length > INSIGHTS_SHOWN && (
 											<button
 												type="button"
@@ -1056,40 +896,15 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							)}
 							action={
 								quotes.enabled ? (
-									<div
-										className="cx-insights-range"
-										role="group"
-										aria-label={__('Chart', 'woocommerce-catalog-enquiry')}
-									>
-										{(
-											[
-												[
-													'enquiries',
-													__('Enquiries', 'woocommerce-catalog-enquiry'),
-												],
-												[
-													'quotes',
-													__('Quotes', 'woocommerce-catalog-enquiry'),
-												],
-											] as const
-										).map(([key, label]) => (
-											<button
-												key={key}
-												type="button"
-												aria-pressed={key === metric}
-												className={
-													key === metric
-														? 'is-active'
-														: ''
-												}
-												onClick={() =>
-													setChartMetric(key)
-												}
-											>
-												{label}
-											</button>
-										))}
-									</div>
+									<SegmentedControlComponent
+					ariaLabel={__('Chart', 'woocommerce-catalog-enquiry')}
+					value={metric}
+					onChange={setChartMetric}
+					options={[
+						{ value: 'enquiries', label: __('Enquiries', 'woocommerce-catalog-enquiry') },
+						{ value: 'quotes', label: __('Quotes', 'woocommerce-catalog-enquiry') },
+					]}
+				/>
 								) : undefined
 							}
 						>

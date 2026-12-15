@@ -4,9 +4,12 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	AttentionListComponent,
+	BarTrendChartComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	SegmentedControlComponent,
 	TrendStatComponent,
 } from '@zyra/components';
 import './insights.scss';
@@ -99,12 +102,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 	info: __('Info', 'woocommerce-product-stock-alert'),
 };
 
-const SEVERITY_ICON: Record<Severity, string> = {
-	critical: 'error',
-	warning: 'attention',
-	info: 'info',
-};
-
 const SEVERITY_ORDER: Record<Severity, number> = {
 	critical: 0,
 	warning: 1,
@@ -153,9 +150,6 @@ const formatMoney = (
 /** "+25%" / "−10%" against the previous period; null when there is nothing to compare with. */
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
 	previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
-
-const formatDay = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
-	new Date(`${isoDate}T00:00:00`).toLocaleDateString(undefined, options);
 
 const relativeTime = new Intl.RelativeTimeFormat(undefined, {
 	numeric: 'auto',
@@ -441,131 +435,28 @@ const changeBadge = (
 	};
 };
 
-/** "Round" axis maximum: 1, 2, 5, 10, 20, 50… at or above the highest bar. */
-const niceMax = (value: number): number => {
-	if (value <= 1) {
-		return 1;
-	}
-	const magnitude = 10 ** Math.floor(Math.log10(value));
-	const step = [1, 2, 5, 10].find((m) => m * magnitude >= value) ?? 10;
-	return step * magnitude;
-};
-
 /** New subscriptions per day: thin bars, a hover tooltip, and the same figures as a table for screen readers. */
-const DailyTrend = ({ daily }: { daily: DashboardData['daily'] }) => {
-	const [hovered, setHovered] = useState<number | null>(null);
-	const total = daily.reduce((sum, day) => sum + day.count, 0);
-	const max = niceMax(Math.max(0, ...daily.map((day) => day.count)));
-	const hoveredDay = null === hovered ? null : daily[hovered];
-	const describe = (count: number) =>
-		sprintf(
-			/* translators: %s: number of subscriptions. */
-			_n('%s subscription', '%s subscriptions', count, 'woocommerce-product-stock-alert'),
-			numberFormat.format(count)
-		);
-
-	if (0 === total) {
-		return (
-			<div className="nf-insights-chart-empty">
-				<i className="adminfont-bar-chart" aria-hidden="true" />
-				<p>
-					{__(
-						'No new subscriptions in this period yet. Each signup from an out-of-stock product shows up here.',
-						'woocommerce-product-stock-alert'
-					)}
-				</p>
-			</div>
-		);
-	}
-
-	return (
-		<div className="nf-insights-chart">
-			<div className="nf-insights-chart-plot" aria-hidden="true">
-				<div className="nf-insights-chart-grid">
-					<span data-value={numberFormat.format(max)} />
-					<span data-value={numberFormat.format(max / 2)} />
-					<span data-value="0" />
-				</div>
-				<div
-					className="nf-insights-chart-bars"
-					onMouseLeave={() => setHovered(null)}
-				>
-					{daily.map((day, index) => (
-						<div
-							key={day.date}
-							className={`nf-insights-chart-slot${hovered === index ? ' is-hovered' : ''}`}
-							onMouseEnter={() => setHovered(index)}
-						>
-							<span
-								className="nf-insights-chart-bar"
-								style={{
-									height: `${(day.count / max) * 100}%`,
-								}}
-							/>
-						</div>
-					))}
-				</div>
-				{hoveredDay && null !== hovered && (
-					<div
-						className="nf-insights-chart-tooltip"
-						style={{
-							left: `${((hovered + 0.5) / daily.length) * 100}%`,
-						}}
-					>
-						<strong>{describe(hoveredDay.count)}</strong>
-						<span>
-							{formatDay(hoveredDay.date, {
-								weekday: 'short',
-								month: 'short',
-								day: 'numeric',
-							})}
-						</span>
-					</div>
-				)}
-			</div>
-			<div className="nf-insights-chart-axis" aria-hidden="true">
-				<span>
-					{formatDay(daily[0].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>
-					{formatDay(daily[Math.floor(daily.length / 2)].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>{__('Today', 'woocommerce-product-stock-alert')}</span>
-			</div>
-			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
-			<div className="screen-reader-text">
-				<table>
-					<caption>{__('New subscriptions per day', 'woocommerce-product-stock-alert')}</caption>
-					<thead>
-						<tr>
-							<th scope="col">{__('Date', 'woocommerce-product-stock-alert')}</th>
-							<th scope="col">{__('Subscriptions', 'woocommerce-product-stock-alert')}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{daily.map((day) => (
-							<tr key={day.date}>
-								<td>
-									{formatDay(day.date, {
-										month: 'long',
-										day: 'numeric',
-									})}
-								</td>
-								<td>{describe(day.count)}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	);
-};
+const DailyTrend = ({ daily }: { daily: DashboardData['daily'] }) => (
+	<BarTrendChartComponent
+		data={daily.map((day) => ({ date: day.date, value: day.count }))}
+		formatValue={(count) =>
+			sprintf(
+				/* translators: %s: number of subscriptions. */
+				_n('%s subscription', '%s subscriptions', count, 'woocommerce-product-stock-alert'),
+				numberFormat.format(count)
+			)
+		}
+		caption={{
+			title: __('New subscriptions per day', 'woocommerce-product-stock-alert'),
+			column: __('Subscriptions', 'woocommerce-product-stock-alert'),
+		}}
+		emptyText={__(
+			'No new subscriptions in this period yet. Each signup from an out-of-stock product shows up here.',
+			'woocommerce-product-stock-alert'
+		)}
+		labels={{ today: __('Today', 'woocommerce-product-stock-alert'), date: __('Date', 'woocommerce-product-stock-alert') }}
+	/>
+);
 
 interface InsightsProps {
 	/** The "Do more with Notifima Pro" card; null with Pro active. */
@@ -817,28 +708,20 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					</span>
 				</p>
-				<div
-					className="nf-insights-range"
-					role="group"
-					aria-label={__('Reporting period', 'woocommerce-product-stock-alert')}
-				>
-					{periodChoices.map((choice) => (
-						<button
-							key={choice}
-							type="button"
-							aria-pressed={choice === periodDays}
-							className={choice === periodDays ? 'is-active' : ''}
-							disabled={isRefreshing}
-							onClick={() => setDays(choice)}
-						>
-							{sprintf(
+				<SegmentedControlComponent
+					ariaLabel={__('Reporting period', 'woocommerce-product-stock-alert')}
+					value={periodDays}
+					disabled={isRefreshing}
+					onChange={setDays}
+					options={periodChoices.map((choice) => ({
+						value: choice,
+						label: sprintf(
 								/* translators: %s: number of days; "30d" means 30 days. */
 								__('%sd', 'woocommerce-product-stock-alert'),
 								choice
-							)}
-						</button>
-					))}
-				</div>
+							),
+					}))}
+				/>
 			</div>
 
 			<div className={isRefreshing ? 'nf-insights-refreshing' : ''}>
@@ -947,54 +830,10 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							>
 								{insights.length > 0 ? (
 									<>
-										<ul className="nf-insights-list">
-											{visibleInsights.map((insight) => (
-												<li
-													key={insight.id}
-													className={`is-${insight.severity}`}
-												>
-													<span
-														className="nf-insights-severity"
-														title={
-															SEVERITY_LABEL[
-																insight.severity
-															]
-														}
-													>
-														<i
-															className={`adminfont-${SEVERITY_ICON[insight.severity]}`}
-															aria-hidden="true"
-														/>
-														<span className="screen-reader-text">
-															{
-																SEVERITY_LABEL[
-																	insight
-																		.severity
-																]
-															}
-														</span>
-													</span>
-													<span className="nf-insights-list-text">
-														<strong>
-															{insight.title}
-														</strong>
-														<span>
-															{insight.detail}
-														</span>
-													</span>
-													<a
-														className="nf-insights-action"
-														href={insight.link}
-													>
-														{insight.cta}
-														<i
-															className="adminfont-arrow-right"
-															aria-hidden="true"
-														/>
-													</a>
-												</li>
-											))}
-										</ul>
+										<AttentionListComponent
+									severityLabels={SEVERITY_LABEL}
+									items={visibleInsights}
+								/>
 										{insights.length > INSIGHTS_SHOWN && (
 											<button
 												type="button"

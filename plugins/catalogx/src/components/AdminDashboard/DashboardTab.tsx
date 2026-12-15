@@ -1,6 +1,6 @@
 /* global catalogxAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager } from '@zyra/components';
+import { CardComponent, NoticeManager, LinkRowListComponent} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import multivendorxIcon from '../../assets/images/multivendorx-icon.png';
@@ -202,38 +202,6 @@ const COMPANION_PLUGINS = [
 	},
 ];
 
-const isExternal = (link: string) => /^https?:\/\//.test(link);
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="cx-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="cx-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="cx-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`cx-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
-				</span>
-			)}
-		</a>
-	</li>
-);
-
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
  * Insights.tsx, which places them around the setup card or the figures.
@@ -367,11 +335,11 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Learn CatalogX', 'woocommerce-catalog-enquiry')}
 			desc={__('Guides, the setup wizard and the community', 'woocommerce-catalog-enquiry')}
 		>
-			<ul className="cx-dash-list">
-				{LEARN.map((item) => (
-					<LinkRow key={item.title} item={item} />
-				))}
-			</ul>
+			<LinkRowListComponent
+					items={LEARN}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 		</CardComponent>
 	);
 
@@ -388,19 +356,19 @@ const DashboardTab: React.FC<object> = () => {
 			<div className="cx-dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'woocommerce-catalog-enquiry')}</h3>
-					<ul className="cx-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={TROUBLESHOOT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'woocommerce-catalog-enquiry')}</h3>
-					<ul className="cx-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={CONTACT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
+					isExternal={(link) => /^https?:\/\//.test(link)}
+				/>
 				</section>
 			</div>
 		</CardComponent>

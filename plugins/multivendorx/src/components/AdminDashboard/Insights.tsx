@@ -4,9 +4,12 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	AttentionListComponent,
+	BarTrendChartComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	SegmentedControlComponent,
 	TrendStatComponent,
 } from '@zyra/components';
 import './insights.scss';
@@ -96,12 +99,6 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 	info: __('Info', 'dc-woocommerce-multi-vendor'),
 };
 
-const SEVERITY_ICON: Record<Severity, string> = {
-	critical: 'error',
-	warning: 'attention',
-	info: 'info',
-};
-
 const SEVERITY_ORDER: Record<Severity, number> = {
 	critical: 0,
 	warning: 1,
@@ -147,9 +144,6 @@ const formatMoney = (
 /** "+25%" / "−10%" against the previous period; null when there is nothing to compare with. */
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
 	previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
-
-const formatDay = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
-	new Date(`${isoDate}T00:00:00`).toLocaleDateString(undefined, options);
 
 const relativeTime = new Intl.RelativeTimeFormat(undefined, {
 	numeric: 'auto',
@@ -418,16 +412,6 @@ const changeBadge = (
 	};
 };
 
-/** "Round" axis maximum: 1, 2, 5, 10, 20, 50… at or above the highest bar. */
-const niceMax = (value: number): number => {
-	if (value <= 1) {
-		return 1;
-	}
-	const magnitude = 10 ** Math.floor(Math.log10(value));
-	const step = [1, 2, 5, 10].find((m) => m * magnitude >= value) ?? 10;
-	return step * magnitude;
-};
-
 /** One daily series (sales or orders): thin bars, a hover tooltip, and the same figures as a table for screen readers. */
 const DailyTrend = ({
 	daily,
@@ -446,109 +430,16 @@ const DailyTrend = ({
 	/** The screen-reader table's caption and its figure column. */
 	caption: { title: string; column: string };
 	emptyText: string;
-}) => {
-	const [hovered, setHovered] = useState<number | null>(null);
-	const total = daily.reduce((sum, day) => sum + valueOf(day), 0);
-	const max = niceMax(Math.max(0, ...daily.map(valueOf)));
-	const hoveredDay = null === hovered ? null : daily[hovered];
-
-	if (0 === total) {
-		return (
-			<div className="mvx-insights-chart-empty">
-				<i className="adminfont-bar-chart" aria-hidden="true" />
-				<p>{emptyText}</p>
-			</div>
-		);
-	}
-
-	return (
-		<div className="mvx-insights-chart">
-			<div className="mvx-insights-chart-plot" aria-hidden="true">
-				<div className="mvx-insights-chart-grid">
-					<span data-value={formatAxis(max)} />
-					<span data-value={formatAxis(max / 2)} />
-					<span data-value="0" />
-				</div>
-				<div
-					className="mvx-insights-chart-bars"
-					onMouseLeave={() => setHovered(null)}
-				>
-					{daily.map((day, index) => (
-						<div
-							key={day.date}
-							className={`mvx-insights-chart-slot${hovered === index ? ' is-hovered' : ''}`}
-							onMouseEnter={() => setHovered(index)}
-						>
-							<span
-								className="mvx-insights-chart-bar"
-								style={{
-									height: `${(valueOf(day) / max) * 100}%`,
-								}}
-							/>
-						</div>
-					))}
-				</div>
-				{hoveredDay && null !== hovered && (
-					<div
-						className="mvx-insights-chart-tooltip"
-						style={{
-							left: `${((hovered + 0.5) / daily.length) * 100}%`,
-						}}
-					>
-						<strong>{formatValue(valueOf(hoveredDay))}</strong>
-						<span>
-							{formatDay(hoveredDay.date, {
-								weekday: 'short',
-								month: 'short',
-								day: 'numeric',
-							})}
-						</span>
-					</div>
-				)}
-			</div>
-			<div className="mvx-insights-chart-axis" aria-hidden="true">
-				<span>
-					{formatDay(daily[0].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>
-					{formatDay(daily[Math.floor(daily.length / 2)].date, {
-						month: 'short',
-						day: 'numeric',
-					})}
-				</span>
-				<span>{__('Today', 'dc-woocommerce-multi-vendor')}</span>
-			</div>
-			{/* The class is on a div: a table ignores the 1px height it sets and would stretch the page. */}
-			<div className="screen-reader-text">
-				<table>
-					<caption>{caption.title}</caption>
-					<thead>
-						<tr>
-							<th scope="col">{__('Date', 'dc-woocommerce-multi-vendor')}</th>
-							<th scope="col">{caption.column}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{daily.map((day) => (
-							<tr key={day.date}>
-								<td>
-									{formatDay(day.date, {
-										month: 'long',
-										day: 'numeric',
-									})}
-								</td>
-								<td>{formatValue(valueOf(day))}</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
-		</div>
-	);
-};
+}) => (
+	<BarTrendChartComponent
+		data={daily.map((day) => ({ date: day.date, value: valueOf(day) }))}
+		formatValue={formatValue}
+		formatAxis={formatAxis}
+		caption={caption}
+		emptyText={emptyText}
+		labels={{ today: __('Today', 'dc-woocommerce-multi-vendor'), date: __('Date', 'dc-woocommerce-multi-vendor') }}
+	/>
+);
 
 /** Where the marketplace is, for the welcome block above the tabs: still setting up, or running. */
 export interface MarketplaceStage {
@@ -748,41 +639,10 @@ const Insights: React.FC<InsightsProps> = ({
 				)}
 			>
 				<>
-					<ul className="mvx-insights-list">
-						{visibleInsights.map((insight) => (
-							<li
-								key={insight.id}
-								className={`is-${insight.severity}`}
-							>
-								<span
-									className="mvx-insights-severity"
-									title={SEVERITY_LABEL[insight.severity]}
-								>
-									<i
-										className={`adminfont-${SEVERITY_ICON[insight.severity]}`}
-										aria-hidden="true"
-									/>
-									<span className="screen-reader-text">
-										{SEVERITY_LABEL[insight.severity]}
-									</span>
-								</span>
-								<span className="mvx-insights-list-text">
-									<strong>{insight.title}</strong>
-									<span>{insight.detail}</span>
-								</span>
-								<a
-									className="mvx-insights-action"
-									href={insight.link}
-								>
-									{insight.cta}
-									<i
-										className="adminfont-arrow-right"
-										aria-hidden="true"
-									/>
-								</a>
-							</li>
-						))}
-					</ul>
+					<AttentionListComponent
+									severityLabels={SEVERITY_LABEL}
+									items={visibleInsights}
+								/>
 					{insights.length > INSIGHTS_SHOWN && (
 						<button
 							type="button"
@@ -1017,38 +877,15 @@ const Insights: React.FC<InsightsProps> = ({
 								periodDays
 							)}
 							action={
-								<div
-									className="mvx-insights-range"
-									role="group"
-									aria-label={__('Chart', 'dc-woocommerce-multi-vendor')}
-								>
-									{(
-										[
-											[
-												'sales',
-												__('Sales', 'dc-woocommerce-multi-vendor'),
-											],
-											[
-												'orders',
-												__('Orders', 'dc-woocommerce-multi-vendor'),
-											],
-										] as const
-									).map(([key, label]) => (
-										<button
-											key={key}
-											type="button"
-											aria-pressed={key === chartMetric}
-											className={
-												key === chartMetric
-													? 'is-active'
-													: ''
-											}
-											onClick={() => setChartMetric(key)}
-										>
-											{label}
-										</button>
-									))}
-								</div>
+								<SegmentedControlComponent
+					ariaLabel={__('Chart', 'dc-woocommerce-multi-vendor')}
+					value={chartMetric}
+					onChange={setChartMetric}
+					options={[
+						{ value: 'sales', label: __('Sales', 'dc-woocommerce-multi-vendor') },
+						{ value: 'orders', label: __('Orders', 'dc-woocommerce-multi-vendor') },
+					]}
+				/>
 							}
 						>
 							<div

@@ -1,6 +1,6 @@
 /* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
+import { CardComponent, NoticeManager, PopupComponent, LinkRowListComponent} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import catalogx from '../../assets/images/catalogx.png';
@@ -130,38 +130,6 @@ const COMPANION_PLUGINS = [
 		proUrl: `https://multivendorx.com/pricing/?${UTM}`,
 	},
 ];
-
-const isExternal = (link: string) => !link.startsWith('#');
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="nf-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="nf-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="nf-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`nf-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
-				</span>
-			)}
-		</a>
-	</li>
-);
 
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
@@ -310,11 +278,10 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Learn Notifima', 'woocommerce-product-stock-alert')}
 			desc={__('Guides, the community and our team', 'woocommerce-product-stock-alert')}
 		>
-			<ul className="nf-dash-list">
-				{LEARN.map((item) => (
-					<LinkRow key={item.title} item={item} />
-				))}
-			</ul>
+			<LinkRowListComponent
+					items={LEARN}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
+				/>
 		</CardComponent>
 	);
 
@@ -331,19 +298,17 @@ const DashboardTab: React.FC<object> = () => {
 			<div className="nf-dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'woocommerce-product-stock-alert')}</h3>
-					<ul className="nf-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={TROUBLESHOOT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
+				/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'woocommerce-product-stock-alert')}</h3>
-					<ul className="nf-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+					items={CONTACT}
+					externalLabel={__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
+				/>
 				</section>
 			</div>
 		</CardComponent>

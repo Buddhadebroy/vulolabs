@@ -1,6 +1,11 @@
 /* global moowoodleAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, PopupComponent } from '@zyra/components';
+import {
+	CardComponent,
+	NoticeManager,
+	PopupComponent,
+	LinkRowListComponent,
+} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import catalogx from '../../assets/images/catalogx.png';
@@ -186,38 +191,6 @@ const COMPANION_PLUGINS = [
 	},
 ];
 
-const isExternal = (link: string) => !link.startsWith('#');
-
-/** One help row: icon, title and description, the whole row a link (external ones open in a new tab). */
-const LinkRow = ({ item }: { item: HelpLink }) => (
-	<li>
-		<a
-			className="mw-dash-row"
-			href={item.link}
-			{...(isExternal(item.link)
-				? { target: '_blank', rel: 'noopener noreferrer' }
-				: {})}
-		>
-			<span className="mw-dash-icon" aria-hidden="true">
-				<i className={`adminfont-${item.icon}`} />
-			</span>
-			<span className="mw-dash-row-text">
-				<strong>{item.title}</strong>
-				<span>{item.desc}</span>
-			</span>
-			<i
-				className={`mw-dash-row-arrow adminfont-${isExternal(item.link) ? 'external' : 'arrow-right'}`}
-				aria-hidden="true"
-			/>
-			{isExternal(item.link) && (
-				<span className="screen-reader-text">
-					{__('(opens in a new tab)', 'moowoodle')}
-				</span>
-			)}
-		</a>
-	</li>
-);
-
 /**
  * The Overview tab: builds the Learn, Help & Support, companion-plugin and (free sites) Pro cards, and hands them to
  * Insights.tsx, which places them around the setup card or the figures.
@@ -362,11 +335,10 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('Learn MooWoodle', 'moowoodle')}
 			desc={__('Guides, videos and the community', 'moowoodle')}
 		>
-			<ul className="mw-dash-list">
-				{LEARN.map((item) => (
-					<LinkRow key={item.title} item={item} />
-				))}
-			</ul>
+			<LinkRowListComponent
+				items={LEARN}
+				externalLabel={__('(opens in a new tab)', 'moowoodle')}
+			/>
 		</CardComponent>
 	);
 
@@ -383,19 +355,17 @@ const DashboardTab: React.FC<object> = () => {
 			<div className="mw-dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'moowoodle')}</h3>
-					<ul className="mw-dash-list">
-						{TROUBLESHOOT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+						items={TROUBLESHOOT}
+						externalLabel={__('(opens in a new tab)', 'moowoodle')}
+					/>
 				</section>
 				<section>
 					<h3>{__('Talk to our team', 'moowoodle')}</h3>
-					<ul className="mw-dash-list">
-						{CONTACT.map((item) => (
-							<LinkRow key={item.title} item={item} />
-						))}
-					</ul>
+					<LinkRowListComponent
+						items={CONTACT}
+						externalLabel={__('(opens in a new tab)', 'moowoodle')}
+					/>
 				</section>
 			</div>
 		</CardComponent>

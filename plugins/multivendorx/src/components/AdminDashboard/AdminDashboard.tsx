@@ -7,6 +7,7 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	TabsComponent,
+	SegmentedControlComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useCallback, useState } from 'react';
@@ -132,35 +133,27 @@ const AdminDashboard = () => {
 
 	// 7, 30 or 90 days: what the tiles, the chart and the top stores cover.
 	const periodSwitch = (
-		<div
-			className="mvx-insights-range"
-			role="group"
-			aria-label={__('Reporting period', 'dc-woocommerce-multi-vendor')}
-		>
-			{PERIOD_CHOICES.map((choice) => (
-				<button
-					key={choice}
-					type="button"
-					aria-pressed={choice === days}
-					className={choice === days ? 'is-active' : ''}
-					title={sprintf(
-						/* translators: %1$s: number of days (used twice). */
-						__(
-							'Last %1$s days, compared with the %1$s days before',
-							'dc-woocommerce-multi-vendor'
-						),
-						choice
-					)}
-					onClick={() => setDays(choice)}
-				>
-					{sprintf(
-						/* translators: %s: number of days; "30d" means 30 days. */
-						__('%sd', 'dc-woocommerce-multi-vendor'),
-						choice
-					)}
-				</button>
-			))}
-		</div>
+		<SegmentedControlComponent
+			ariaLabel={__('Reporting period', 'dc-woocommerce-multi-vendor')}
+			value={days}
+			onChange={setDays}
+			options={PERIOD_CHOICES.map((choice) => ({
+				value: choice,
+				title: sprintf(
+					/* translators: %1$s: number of days (used twice). */
+					__(
+						'Last %1$s days, compared with the %1$s days before',
+						'dc-woocommerce-multi-vendor'
+					),
+					choice
+				),
+				label: sprintf(
+					/* translators: %s: number of days; "30d" means 30 days. */
+					__('%sd', 'dc-woocommerce-multi-vendor'),
+					choice
+				),
+			}))}
+		/>
 	);
 
 	const welcomeLine = (() => {
