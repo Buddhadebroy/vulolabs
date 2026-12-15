@@ -14,7 +14,6 @@ const Attributes = ({ product, setProduct, productFields }) => {
     const [existingAttributes, setExistingAttributes] = useState([]);
     const [selectedAttribute, setSelectedAttribute] = useState(null);
     const [attribute, setAttribute] = useState([]);
-    const [, setProductAttributes] = useState([]);
     const [tempOptions, setTempOptions] = useState<Record<number, string>>({});
 
     useEffect(() => {
@@ -59,10 +58,8 @@ const Attributes = ({ product, setProduct, productFields }) => {
                 isEditing: false,
             }));
             setAttribute(formatted);
-            setProductAttributes(product.attributes);
         } else {
             setAttribute([]);
-            setProductAttributes([]);
         }
     }, [product]);
     const addAttribute = () => {
@@ -164,7 +161,6 @@ const Attributes = ({ product, setProduct, productFields }) => {
             visible: true,
         }));
 
-        setProductAttributes(formattedAttributes);
         setProduct({ ...product, attributes: formattedAttributes });
 
         axios

@@ -57,7 +57,6 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 	const [editingMethod, setEditingMethod] = useState<ShippingMethod | null>(
 		null
 	);
-	const [, setIsLoadingShipping] = useState(false);
 	const [formData, setFormData] = useState<FormData>({
 		shippingMethod: '',
 		localPickupCost: '',
@@ -109,7 +108,6 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		setEditingMethod(method);
 
 		setSelectedZone(zone);
-		setIsLoadingShipping(true);
 
 		try {
 			const response = await axios({
@@ -154,8 +152,6 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 		} catch (err) {
 			console.error('Error loading shipping method:', err);
 			alert('Error loading shipping method');
-		} finally {
-			setIsLoadingShipping(false);
 		}
 	};
 	const handleClosePopup = () => {

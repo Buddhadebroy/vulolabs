@@ -56,7 +56,6 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 	const [product, setProduct] = useState<[]>([]);
 	const [page, setPage] = useState(1);
 	const [total, setTotal] = useState(0);
-	const [apiKey] = useState('');
 	const [viewMode, setViewMode] = useState<'list' | 'split' | 'map'>('list');
 	const isWidget = !!storesList?.storeDetails?.storeId;
 
@@ -424,7 +423,7 @@ const MarketplaceStoreList: React.FC<StoresListProps> = ({
 					</div>
 
 					<div className="store-filter-wrapper">
-						{apiKey != '' && (
+						{mapConfig.apiKey != '' && (
 							<>
 								<div className="woocommerce-widget-layered-nav-list">
 									<div className="woocommerce-product-search">

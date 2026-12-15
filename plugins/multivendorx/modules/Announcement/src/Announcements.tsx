@@ -18,6 +18,7 @@ import {
 	FormGroupComponent,
 	PopupComponent,
 	NavigatorHeaderComponent,
+	NoticeManager,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import Popup from '../../../src/components/Popup/Popup';
@@ -57,8 +58,6 @@ export const Announcements: React.FC = () => {
 	const [addAnnouncements, setAddAnnouncements] = useState(false);
 	const [rowIds, setRowIds] = useState<number[]>([]);
 
-	const [, setError] = useState<string | null>(null);
-
 	const [editId, setEditId] = useState<number | null>(null);
 
 	// Form state
@@ -90,7 +89,13 @@ export const Announcements: React.FC = () => {
 				setStoreOptions(options);
 			})
 			.catch(() => {
-				setError(__('Failed to load stores', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					uniqueKey: 'multivendorx-announcements-load-stores',
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to load stores', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -163,7 +168,6 @@ export const Announcements: React.FC = () => {
 			status: 'draft',
 		});
 		setEditId(null);
-		setError(null);
 		setValidationErrors({});
 	};
 
@@ -199,7 +203,13 @@ export const Announcements: React.FC = () => {
 			})
 			.catch((err) => {
 				console.error('Bulk action failed:', err);
-				setError(__('Failed to perform bulk action.', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					uniqueKey: 'multivendorx-announcements-bulk-action',
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to perform bulk action.', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -221,12 +231,16 @@ export const Announcements: React.FC = () => {
 			})
 			.catch((err) => {
 				console.error('Failed to load announcement for editing', err);
-				setError(
-					__(
+				NoticeManager.add({
+					uniqueKey: 'multivendorx-announcements-load-edit',
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __(
 						'Failed to load announcement for editing',
 						'dc-woocommerce-multi-vendor'
-					)
-				);
+					),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -267,7 +281,13 @@ export const Announcements: React.FC = () => {
 					setEditId(null);
 					doRefreshTableData({});
 				} else {
-					setError(__('Failed to save announcement', 'dc-woocommerce-multi-vendor'));
+					NoticeManager.add({
+						uniqueKey: 'multivendorx-announcements-save',
+						title: __('Error', 'dc-woocommerce-multi-vendor'),
+						message: __('Failed to save announcement', 'dc-woocommerce-multi-vendor'),
+						type: 'error',
+						position: 'float',
+					});
 				}
 
 				// cleanup on success
@@ -275,7 +295,13 @@ export const Announcements: React.FC = () => {
 			})
 			.catch((err) => {
 				console.error('Failed to save announcement', err);
-				setError(__('Failed to save announcement', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					uniqueKey: 'multivendorx-announcements-save',
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to save announcement', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 
 				// cleanup on error
 				setSubmitting(false);
@@ -406,7 +432,13 @@ export const Announcements: React.FC = () => {
 			})
 			.catch((error) => {
 				console.error('Failed to fetch announcements', error);
-				setError(__('Failed to load announcements', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					uniqueKey: 'multivendorx-announcements-fetch-list',
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to load announcements', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 				setRows([]);
 				setTotalRows(0);
 				setIsLoading(false);
