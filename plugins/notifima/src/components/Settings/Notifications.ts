@@ -93,6 +93,11 @@ export default {
             ),
             options: [
                 {
+                    key: 'never',
+                    label: __('Never', 'woocommerce-product-stock-alert'),
+                    value: 'never',
+                },
+                {
                     key: 'daily',
                     label: __('Daily', 'woocommerce-product-stock-alert'),
                     value: 'daily',
