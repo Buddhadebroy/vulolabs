@@ -1,6 +1,9 @@
 /* global catalogxAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, LinkRowListComponent} from '@zyra/components';
+import { CardComponent, NoticeManager, LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
+} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import multivendorxIcon from '../../assets/images/multivendorx-icon.png';
@@ -311,19 +314,15 @@ const DashboardTab: React.FC<object> = () => {
 				</span>
 			}
 		>
-			<ul className="cx-dash-pro-features">
-				{PRO_FEATURES.map((feature) => (
-					<li key={feature.title}>
-						<span className="cx-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.title}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			<FeatureHighlightListComponent
+				className="cx-dash-pro-features"
+				items={PRO_FEATURES.map((feature) => ({
+					id: feature.title,
+					icon: feature.icon,
+					name: feature.title,
+					desc: feature.desc,
+				}))}
+			/>
 			{proPopupOpen && (
 				<ProPopupDialog onClose={() => setProPopupOpen(false)} />
 			)}
@@ -379,65 +378,27 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('More from the CatalogX team', 'woocommerce-catalog-enquiry')}
 			desc={__('Free plugins for your WooCommerce store', 'woocommerce-catalog-enquiry')}
 		>
-			<ul className="cx-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-					const isBusy = installing === companion.slug;
-
-					return (
-						<li key={companion.slug} className="cx-dash-row">
-							<img
-								className="cx-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="cx-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`cx-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'woocommerce-catalog-enquiry')
-											: __('Free', 'woocommerce-catalog-enquiry')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="cx-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'woocommerce-catalog-enquiry'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__('(opens in a new tab)', 'woocommerce-catalog-enquiry')}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="cx-dash-action"
-									disabled={!!installing}
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{isBusy
-										? __('Installing…', 'woocommerce-catalog-enquiry')
-										: __('Install', 'woocommerce-catalog-enquiry')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					installingSlug={installing}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'woocommerce-catalog-enquiry'),
+						free: __('Free', 'woocommerce-catalog-enquiry'),
+						install: __('Install', 'woocommerce-catalog-enquiry'),
+						installing: __('Installing…', 'woocommerce-catalog-enquiry'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'woocommerce-catalog-enquiry'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'woocommerce-catalog-enquiry'),
+					}}
+				/>
 		</CardComponent>
 	);
 

@@ -1,6 +1,9 @@
 /* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, PopupComponent, LinkRowListComponent} from '@zyra/components';
+import { CardComponent, NoticeManager, PopupComponent, LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
+} from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import catalogx from '../../assets/images/catalogx.png';
@@ -245,20 +248,16 @@ const DashboardTab: React.FC<object> = () => {
 				</span>
 			}
 		>
-			<ul className="nf-dash-pro-features">
-				{/* The first six of the features the Pro popup lists, so the two never disagree. */}
-				{PRO_FEATURES.slice(0, 6).map((feature) => (
-					<li key={feature.name}>
-						<span className="nf-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.name}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			{/* The first six of the features the Pro popup lists, so the two never disagree. */}
+			<FeatureHighlightListComponent
+				className="nf-dash-pro-features"
+				items={PRO_FEATURES.slice(0, 6).map((feature) => ({
+					id: feature.name,
+					icon: feature.icon,
+					name: feature.name,
+					desc: feature.desc,
+				}))}
+			/>
 			{proPopupOpen && (
 				<PopupComponent
 					position="lightbox"
@@ -319,65 +318,27 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('More from the Notifima team', 'woocommerce-product-stock-alert')}
 			desc={__('Free plugins for your WooCommerce store', 'woocommerce-product-stock-alert')}
 		>
-			<ul className="nf-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-					const isBusy = installing === companion.slug;
-
-					return (
-						<li key={companion.slug} className="nf-dash-row">
-							<img
-								className="nf-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="nf-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`nf-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'woocommerce-product-stock-alert')
-											: __('Free', 'woocommerce-product-stock-alert')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="nf-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'woocommerce-product-stock-alert'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__('(opens in a new tab)', 'woocommerce-product-stock-alert')}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="nf-dash-action"
-									disabled={!!installing}
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{isBusy
-										? __('Installing…', 'woocommerce-product-stock-alert')
-										: __('Install', 'woocommerce-product-stock-alert')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					installingSlug={installing}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'woocommerce-product-stock-alert'),
+						free: __('Free', 'woocommerce-product-stock-alert'),
+						install: __('Install', 'woocommerce-product-stock-alert'),
+						installing: __('Installing…', 'woocommerce-product-stock-alert'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'woocommerce-product-stock-alert'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'woocommerce-product-stock-alert'),
+					}}
+				/>
 		</CardComponent>
 	);
 

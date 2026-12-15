@@ -5,6 +5,8 @@ import {
 	ModuleGridComponent,
 	NoticeManager,
 	LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
@@ -318,19 +320,15 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				</span>
 			}
 		>
-			<ul className="mvx-dash-pro-features">
-				{PRO_FEATURES.map((feature) => (
-					<li key={feature.title}>
-						<span className="mvx-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.title}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			<FeatureHighlightListComponent
+				className="mvx-dash-pro-features"
+				items={PRO_FEATURES.map((feature) => ({
+					id: feature.title,
+					icon: feature.icon,
+					name: feature.title,
+					desc: feature.desc,
+				}))}
+			/>
 			{proPopupOpen && (
 				<ProPopupDialog onClose={() => setProPopupOpen(false)} />
 			)}
@@ -383,68 +381,27 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			title={__('More from the MultiVendorX team', 'dc-woocommerce-multi-vendor')}
 			desc={__('Free plugins for your WooCommerce store', 'dc-woocommerce-multi-vendor')}
 		>
-			<ul className="mvx-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-					const isBusy = installing === companion.slug;
-
-					return (
-						<li key={companion.slug} className="mvx-dash-row">
-							<img
-								className="mvx-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="mvx-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`mvx-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'dc-woocommerce-multi-vendor')
-											: __('Free', 'dc-woocommerce-multi-vendor')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="mvx-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'dc-woocommerce-multi-vendor'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__(
-											'(opens in a new tab)',
-											'dc-woocommerce-multi-vendor'
-										)}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="mvx-dash-action"
-									disabled={!!installing}
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{isBusy
-										? __('Installing…', 'dc-woocommerce-multi-vendor')
-										: __('Install', 'dc-woocommerce-multi-vendor')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					installingSlug={installing}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'dc-woocommerce-multi-vendor'),
+						free: __('Free', 'dc-woocommerce-multi-vendor'),
+						install: __('Install', 'dc-woocommerce-multi-vendor'),
+						installing: __('Installing…', 'dc-woocommerce-multi-vendor'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'dc-woocommerce-multi-vendor'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'dc-woocommerce-multi-vendor'),
+					}}
+				/>
 		</CardComponent>
 	);
 

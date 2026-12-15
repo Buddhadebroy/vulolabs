@@ -5,6 +5,8 @@ import {
 	NoticeManager,
 	PopupComponent,
 	LinkRowListComponent,
+	CompanionPluginListComponent,
+	FeatureHighlightListComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
@@ -303,19 +305,15 @@ const DashboardTab: React.FC<object> = () => {
 				</span>
 			}
 		>
-			<ul className="mw-dash-pro-features">
-				{PRO_FEATURES.map((feature) => (
-					<li key={feature.title}>
-						<span className="mw-dash-icon" aria-hidden="true">
-							<i className={`adminfont-${feature.icon}`} />
-						</span>
-						<span>
-							<strong>{feature.title}</strong>
-							<span>{feature.desc}</span>
-						</span>
-					</li>
-				))}
-			</ul>
+			<FeatureHighlightListComponent
+				className="mw-dash-pro-features"
+				items={PRO_FEATURES.map((feature) => ({
+					id: feature.title,
+					icon: feature.icon,
+					name: feature.title,
+					desc: feature.desc,
+				}))}
+			/>
 			{proPopupOpen && (
 				<PopupComponent
 					position="lightbox"
@@ -376,68 +374,27 @@ const DashboardTab: React.FC<object> = () => {
 			title={__('More from the MooWoodle team', 'moowoodle')}
 			desc={__('Free plugins for your WooCommerce store', 'moowoodle')}
 		>
-			<ul className="mw-dash-list">
-				{COMPANION_PLUGINS.map((companion) => {
-					const isActive = !!pluginStatus[companion.slug];
-					const isBusy = installing === companion.slug;
-
-					return (
-						<li key={companion.slug} className="mw-dash-row">
-							<img
-								className="mw-dash-logo"
-								src={companion.logo}
-								alt=""
-							/>
-							<span className="mw-dash-row-text">
-								<strong>
-									{companion.name}
-									<span
-										className={`mw-dash-tag ${isActive ? 'is-active' : 'is-free'}`}
-									>
-										{isActive
-											? __('Active', 'moowoodle')
-											: __('Free', 'moowoodle')}
-									</span>
-								</strong>
-								<span>{companion.desc}</span>
-							</span>
-							{isActive ? (
-								<a
-									className="mw-dash-action"
-									href={companion.proUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{sprintf(
-										/* translators: %s: plugin name. */
-										__('Get %s Pro', 'moowoodle'),
-										companion.name
-									)}
-									<span className="screen-reader-text">
-										{__(
-											'(opens in a new tab)',
-											'moowoodle'
-										)}
-									</span>
-								</a>
-							) : (
-								<button
-									type="button"
-									className="mw-dash-action"
-									disabled={!!installing}
-									onClick={() =>
-										installOrActivatePlugin(companion.slug)
-									}
-								>
-									{isBusy
-										? __('Installing…', 'moowoodle')
-										: __('Install', 'moowoodle')}
-								</button>
-							)}
-						</li>
-					);
-				})}
-			</ul>
+			<CompanionPluginListComponent
+					items={COMPANION_PLUGINS.map((companion) => ({
+						...companion,
+						active: !!pluginStatus[companion.slug],
+					}))}
+					installingSlug={installing}
+					onInstall={installOrActivatePlugin}
+					labels={{
+						active: __('Active', 'moowoodle'),
+						free: __('Free', 'moowoodle'),
+						install: __('Install', 'moowoodle'),
+						installing: __('Installing…', 'moowoodle'),
+						getPro: (name) =>
+							sprintf(
+								/* translators: %s: plugin name. */
+								__('Get %s Pro', 'moowoodle'),
+								name
+							),
+						opensInNewTab: __('(opens in a new tab)', 'moowoodle'),
+					}}
+				/>
 		</CardComponent>
 	);
 
