@@ -1,3 +1,5 @@
+@use './config.scss' as *;
+
 // Queue pages (zyra NavigatorComponent `variant="card"` with `className="mvx-queue-page"`): Approval Queue, and any
 // other card-tab page that opts in. The queues read as one tab bar, the same as Transaction history: icon and name side
 // by side on a hairline, the open queue purple with a 2px underline, and a count pill only when something is waiting.
@@ -8,7 +10,7 @@
 	> .tabs-wrapper.settings-tab {
 		align-items: flex-end;
 		margin-top: 1.75rem;
-		border-bottom: 1px solid var(--mvx-border, #e3e6ef);
+		border-bottom: 1px solid $border-color;
 
 		&::after {
 			display: none;
@@ -37,7 +39,7 @@
 			border-radius: 0.5rem 0.5rem 0 0;
 			background: transparent;
 			box-shadow: none;
-			color: var(--mvx-muted, #6b7280);
+			color: $sub-text-color;
 			text-decoration: none;
 			transition:
 				color 0.15s ease,
@@ -54,14 +56,14 @@
 			}
 
 			&:focus-visible {
-				outline: 2px solid var(--mvx-primary, #5007aa);
+				outline: 2px solid $theme-color;
 				outline-offset: -2px;
 			}
 
 			&.active-tab {
 				background: transparent;
-				box-shadow: inset 0 -2px 0 var(--mvx-primary, #5007aa);
-				color: var(--mvx-primary, #5007aa);
+				box-shadow: inset 0 -2px 0 $theme-color;
+				color: $theme-color;
 			}
 		}
 
@@ -102,7 +104,7 @@
 		}
 
 		.tab.active-tab .tab-name span {
-			background: var(--mvx-primary, #5007aa);
+			background: $theme-color;
 			color: #fff;
 		}
 
@@ -125,7 +127,7 @@
 
 		.typography-desc {
 			margin-top: 0.125rem;
-			color: var(--mvx-muted, #6b7280);
+			color: $sub-text-color;
 			font-size: 0.875rem;
 		}
 	}

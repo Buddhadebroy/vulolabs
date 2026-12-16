@@ -1,3 +1,5 @@
+@use '../components/config.scss' as *;
+
 // Scoped to the admin app (`#admin-main-wrapper`): the store dashboard uses the same zyra tables and selects.
 // Table, select and page-container fixes shared with VuloCart's admin (vulocart/src/app/app.scss).
 // zyra gives every page container a 1.5rem (!important) top margin, which left a tall empty band above the page
@@ -124,7 +126,7 @@
 
 		&:hover {
 			background: #f1effd;
-			color: var(--mvx-primary, #5007aa);
+			color: $theme-color;
 		}
 	}
 
@@ -169,7 +171,7 @@
 			&:hover {
 				border-color: #c9c3f0;
 				background: #f5f4fb;
-				color: var(--mvx-primary, #5007aa);
+				color: $theme-color;
 			}
 
 			&.btn-text-green {
@@ -189,7 +191,7 @@
 
 	.action-icons:has(.action-dropdown.show) > i {
 		background: #f1effd;
-		color: var(--mvx-primary, #5007aa);
+		color: $theme-color;
 	}
 
 	.inline-actions .tooltip-name {

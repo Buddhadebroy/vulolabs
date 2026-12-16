@@ -1,3 +1,5 @@
+@use '../../components/config.scss' as *;
+
 // Reports → Overview without Pro: a hero with a sample report beside it, then the three report types.
 .admin-main-wrapper.admin-main-wrapper .vp-rp {
 	display: flex;
@@ -13,11 +15,11 @@
 		box-sizing: border-box;
 		padding: 1.75rem;
 		overflow: hidden;
-		border: 1px solid var(--vp-border);
+		border: 1px solid $border-color;
 		border-radius: 0.75rem;
 		background:
-			radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--vp-primary) 10%, transparent), transparent 55%),
-			var(--vp-surface);
+			radial-gradient(circle at 100% 0%, color-mix(in srgb, $theme-color 10%, transparent), transparent 55%),
+			$background-white;
 		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
 
 		@media (width <= 960px) {
@@ -30,12 +32,12 @@
 		align-items: center;
 		gap: 0.375rem;
 		padding: 0.25rem 0.625rem;
-		border: 1px solid color-mix(in srgb, var(--vp-primary) 22%, transparent);
+		border: 1px solid color-mix(in srgb, $theme-color 22%, transparent);
 		border-radius: 1rem;
-		background: color-mix(in srgb, var(--vp-primary) 6%, #fff);
+		background: color-mix(in srgb, $theme-color 6%, #fff);
 		font-size: 0.75rem;
 		font-weight: 600;
-		color: var(--vp-primary);
+		color: $theme-color;
 	}
 
 	.vp-rp-hero-main {
@@ -47,7 +49,7 @@
 			font-weight: 700;
 			line-height: 1.25;
 			letter-spacing: -0.01em;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 
 		> p {
@@ -55,7 +57,7 @@
 			margin: 0;
 			font-size: 0.9375rem;
 			line-height: 1.55;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -73,7 +75,7 @@
 			margin: 0;
 			font-size: 0.8125rem;
 			line-height: 1.45;
-			color: var(--vp-text);
+			color: $text-color-2;
 		}
 
 		i {
@@ -104,7 +106,7 @@
 		padding: 0 1.125rem;
 		border: 1px solid #d9d9e3;
 		border-radius: 0.375rem;
-		background: var(--vp-surface);
+		background: $background-white;
 		font-size: 0.875rem;
 		font-weight: 500;
 		color: #4b4a57;
@@ -113,22 +115,22 @@
 		transition: background 0.15s, border-color 0.15s, color 0.15s;
 
 		i {
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 
 		&:hover {
 			border-color: #a9a8b6;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--vp-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
 
 		&.is-primary {
-			border-color: var(--vp-primary);
-			background: var(--vp-primary);
+			border-color: $theme-color;
+			background: $theme-color;
 			font-weight: 600;
 			color: #fff;
 
@@ -137,7 +139,7 @@
 			}
 
 			&:hover {
-				background: color-mix(in srgb, var(--vp-primary) 86%, #000);
+				background: color-mix(in srgb, $theme-color 86%, #000);
 			}
 		}
 	}
@@ -154,7 +156,7 @@
 		width: 100%;
 		max-width: 24rem;
 		padding: 1.125rem;
-		border: 1px solid var(--vp-border);
+		border: 1px solid $border-color;
 		border-radius: 0.75rem;
 		background: #fff;
 		box-shadow:
@@ -168,7 +170,7 @@
 		align-items: center;
 		gap: 0.625rem;
 		padding-bottom: 0.875rem;
-		border-bottom: 1px solid var(--vp-border-soft);
+		border-bottom: 1px solid $border-color-soft;
 
 		div {
 			display: flex;
@@ -179,12 +181,12 @@
 
 		strong {
 			font-size: 0.8125rem;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 
 		span {
 			font-size: 0.6875rem;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -193,7 +195,7 @@
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: 0.375rem;
-		background: linear-gradient(135deg, var(--vp-primary), color-mix(in srgb, var(--vp-primary) 55%, #fff));
+		background: linear-gradient(135deg, $theme-color, color-mix(in srgb, $theme-color 55%, #fff));
 	}
 
 	.vp-rp-doc-head .vp-rp-doc-tag {
@@ -229,7 +231,7 @@
 		b {
 			font-size: 1.25rem;
 			font-weight: 700;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 	}
 
@@ -246,13 +248,13 @@
 			border-radius: 0.5rem;
 			background: #fafafc;
 			font-size: 0.6875rem;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 
 		b {
 			font-size: 1rem;
 			font-weight: 700;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 
 		.is-good {
@@ -276,7 +278,7 @@
 		gap: 0.625rem;
 		align-items: center;
 		font-size: 0.6875rem;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 
 		// The track behind each bar.
 		&::before {
@@ -293,13 +295,13 @@
 			grid-column: 2;
 			height: 0.375rem;
 			border-radius: 1rem;
-			background: var(--vp-primary);
+			background: $theme-color;
 		}
 
 		b {
 			font-weight: 600;
 			text-align: right;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 	}
 
@@ -320,9 +322,9 @@
 		gap: 0.25rem;
 		box-sizing: border-box;
 		padding: 1rem;
-		border: 1px solid var(--vp-border);
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
-		background: var(--vp-surface);
+		background: $background-white;
 		font: inherit;
 		text-align: left;
 		color: inherit;
@@ -330,12 +332,12 @@
 		transition: border-color 0.15s, box-shadow 0.15s;
 
 		&:hover {
-			border-color: color-mix(in srgb, var(--vp-primary) 40%, transparent);
+			border-color: color-mix(in srgb, $theme-color 40%, transparent);
 			box-shadow: 0 4px 14px rgb(22 21 29 / 7%);
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--vp-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
 
@@ -343,13 +345,13 @@
 			margin-top: 0.625rem;
 			font-size: 0.9375rem;
 			font-weight: 600;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 
 		ul {
 			margin: 0.75rem 0 0;
 			padding: 0.75rem 0 0;
-			border-top: 1px dashed var(--vp-border);
+			border-top: 1px dashed $border-color;
 			list-style: none;
 		}
 
@@ -359,7 +361,7 @@
 			padding-left: 0.875rem;
 			font-size: 0.8125rem;
 			line-height: 1.45;
-			color: var(--vp-text);
+			color: $text-color-2;
 
 			&::before {
 				content: "";
@@ -386,7 +388,7 @@
 
 	.vp-rp-type-desc {
 		font-size: 0.8125rem;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
 
 	.vp-rp-lock {
@@ -398,6 +400,6 @@
 		background: #f4f5f9;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
 }

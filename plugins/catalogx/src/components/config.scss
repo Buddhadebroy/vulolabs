@@ -58,3 +58,8 @@
   "pinterest": (color: #E60023,
   )
 );
+ $background-muted: var(--background-muted);
+ $text-color-2: var(--text-color-2);
+ $border-color: var(--border-color);
+ $border-color-soft: var(--border-color-soft, #eef0f6);
+ $border-radius-md: var(--border-radius-md, 0.5rem);

@@ -1,21 +1,13 @@
+@use './config.scss' as *;
+
 // VuloMail design system - the same look VuloCart's admin screens use (vulocart/src/app/design-system.scss).
-// zyra draws the screens (header, tabs, tables, settings, empty states); this layer sets the shared tokens once and
+// zyra draws the screens (header, tabs, tables, settings, empty states); this layer takes zyra's theme variables from config.scss and
 // restyles zyra's building blocks to match VuloCart: a bold page title with one quiet line under it, flat white cards
 // with a hairline border, underline tabs, quiet uppercase table headings, one primary and one secondary button, a
 // soft-card notices (the settings layout, a section menu beside the cards, is zyra's own). It is scoped to `.admin-main-wrapper` (doubled, to outrank
 // zyra's own selectors). Keep it in step with VuloCart's file when that one changes.
 
 .admin-main-wrapper.admin-main-wrapper {
-	--vm-primary: var(--color-primary, #5007aa);
-	--vm-ink: #1f1b3e;
-	--vm-text: #374151;
-	--vm-muted: #6b7280;
-	--vm-border: #e3e6ef;
-	--vm-border-soft: #eef0f6;
-	--vm-surface: #fff;
-	--vm-surface-hover: #faf9fe;
-	--vm-radius: 0.5rem;
-
 	// ---- Page header: a large bold title and one quiet line under it. No icon and no divider. ----
 	.title-section {
 		align-items: flex-end;
@@ -52,16 +44,16 @@
 			margin: 0.25rem 0 0;
 			font-size: 0.875rem;
 			line-height: 1.5;
-			color: var(--vm-muted);
+			color: $sub-text-color;
 		}
 	}
 
 	// ---- Cards ----
 	.admin-table-wrapper,
 	.card-content {
-		border: 1px solid var(--vm-border);
-		border-radius: var(--vm-radius);
-		background: var(--vm-surface);
+		border: 1px solid $border-color;
+		border-radius: $border-radius-md;
+		background: $background-white;
 		box-shadow: 0 1px 2px rgb(16 24 40 / 4%);
 	}
 
@@ -73,7 +65,7 @@
 	// ---- Status filters ("All (4)", "Failed (2)"): zyra draws them as chips, laid out in one row here ----
 	.admin-table-wrapper .admin-top-filter {
 		padding-top: 0.25rem;
-		border-bottom: 1px solid var(--vm-border-soft);
+		border-bottom: 1px solid $border-color-soft;
 
 		.top-filter-wrapper .filters {
 			display: flex;
@@ -98,8 +90,8 @@
 		}
 
 		&:focus-within {
-			border-color: var(--vm-primary);
-			box-shadow: 0 0 0 3px color-mix(in srgb, var(--vm-primary) 14%, transparent);
+			border-color: $theme-color;
+			box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
 		}
 
 		input {
@@ -118,12 +110,12 @@
 		.adminfont-search {
 			order: -1;
 			padding: 0;
-			color: var(--vm-muted);
+			color: $sub-text-color;
 			font-size: 1rem;
 		}
 
 		&:focus-within .adminfont-search {
-			color: var(--vm-primary);
+			color: $theme-color;
 		}
 
 		.input-wrapper {
@@ -153,7 +145,7 @@
 			flex: 0 0 auto;
 			width: auto;
 			min-width: 8.5rem;
-			border-inline-end: 1px solid var(--vm-border);
+			border-inline-end: 1px solid $border-color;
 			background: #f8f8fb;
 
 			// zyra sets the field's width inline (searchSize); a minimum of its content wins over that.
@@ -179,7 +171,7 @@
 
 			.select-prefix__single-value {
 				overflow: visible;
-				color: var(--vm-text);
+				color: $text-color-2;
 				font-size: 0.8125rem;
 				font-weight: 500;
 			}
@@ -201,23 +193,23 @@
 			font-weight: 600;
 			letter-spacing: 0.06em;
 			text-transform: uppercase;
-			color: var(--vm-muted);
+			color: $sub-text-color;
 		}
 
 		.admin-table-header .header-row {
 			height: auto;
-			border-bottom: 1px solid var(--vm-border-soft);
+			border-bottom: 1px solid $border-color-soft;
 		}
 
 		.admin-table-body .admin-row {
 			margin: 0;
 			border-radius: 0;
 			background: transparent;
-			border-bottom: 1px solid var(--vm-border-soft);
+			border-bottom: 1px solid $border-color-soft;
 			transition: background 0.12s;
 
 			&:hover {
-				background: var(--vm-surface-hover);
+				background: $background-muted;
 			}
 
 			&:last-child {
@@ -228,7 +220,7 @@
 		.admin-table-body .admin-column {
 			padding: 0.875rem 0.75rem;
 			font-size: 0.875rem;
-			color: var(--vm-text);
+			color: $text-color-2;
 			vertical-align: middle;
 		}
 	}
@@ -239,7 +231,7 @@
 
 		.show-section {
 			font-size: 0.8125rem;
-			color: var(--vm-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -377,7 +369,7 @@
 		}
 
 		.select-prefix__menu {
-			color: var(--vm-ink);
+			color: $text-color;
 		}
 
 		.buttons-wrapper .admin-btn {
@@ -437,7 +429,7 @@
 			.search-field {
 				width: 17.5rem;
 				height: 2.25rem;
-				background: var(--vm-surface);
+				background: $background-white;
 				transition: width 0.2s ease, border-color 0.15s, box-shadow 0.15s;
 
 				&:focus-within {
@@ -452,9 +444,9 @@
 
 		> .table-wrapper {
 			padding: 0.25rem 1.25rem;
-			border: 1px solid var(--vm-border);
+			border: 1px solid $border-color;
 			border-radius: 0.625rem;
-			background: var(--vm-surface);
+			background: $background-white;
 			box-shadow: 0 1px 2px rgb(16 24 40 / 4%);
 		}
 
@@ -489,24 +481,24 @@
 
 	.admin-btn.btn-purple-bg {
 		&:hover:not(:disabled) {
-			background: color-mix(in srgb, var(--vm-primary) 86%, #000);
+			background: color-mix(in srgb, $theme-color 86%, #000);
 		}
 	}
 
 	.admin-btn.btn-purple {
 		border: 1px solid #d9d9e3;
-		background: var(--vm-surface);
+		background: $background-white;
 		color: #4b4a57;
 		font-weight: 500;
 
 		i {
-			color: var(--vm-muted);
+			color: $sub-text-color;
 		}
 
 		&:hover:not(:disabled) {
 			border-color: #a9a8b6;
-			background: var(--vm-surface);
-			color: var(--vm-ink);
+			background: $background-white;
+			color: $text-color;
 		}
 	}
 
@@ -521,13 +513,13 @@
 		padding: 0;
 		border: 1px solid #d9d9e3;
 		border-radius: 0.375rem;
-		background: var(--vm-surface);
+		background: $background-white;
 		color: #4b4a57;
 		cursor: pointer;
 
 		&:hover {
 			border-color: #a9a8b6;
-			color: var(--vm-ink);
+			color: $text-color;
 		}
 	}
 
@@ -538,12 +530,12 @@
 		gap: 0.375rem;
 		padding: 0 0.75rem 0 0.25rem;
 		background: transparent;
-		color: var(--vm-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		font-weight: 600;
 
 		i {
-			color: var(--vm-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -552,7 +544,7 @@
 		padding: 0;
 		background: transparent;
 		font-size: 1.125rem;
-		color: var(--vm-muted);
+		color: $sub-text-color;
 	}
 
 	.settings-left-section .title-wrapper .typography-title {
@@ -562,7 +554,7 @@
 		font-size: 1rem;
 		font-weight: 650;
 		line-height: 1.3;
-		color: var(--vm-ink);
+		color: $text-color;
 
 		i {
 			width: auto;
@@ -571,7 +563,7 @@
 			border-radius: 0;
 			background: transparent;
 			font-size: 1.125rem;
-			color: var(--vm-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -581,13 +573,13 @@
 		font-size: 0.9375rem;
 		font-weight: 600;
 		line-height: 1.3;
-		color: var(--vm-ink);
+		color: $text-color;
 	}
 
 	.card-content .card-header .des,
 	.card-content .card-header .typography-desc {
 		font-size: 0.8125rem;
-		color: var(--vm-muted);
+		color: $sub-text-color;
 	}
 
 	.form-group .settings-form-label .typography-title,
@@ -613,11 +605,11 @@
 			font-weight: 400;
 			font-size: 0.8125rem;
 			line-height: 1.5;
-			color: var(--vm-muted);
+			color: $sub-text-color;
 
 			a {
 				font-weight: 500;
-				color: var(--vm-primary);
+				color: $theme-color;
 			}
 		}
 	}
@@ -651,16 +643,16 @@
 		height: 3rem;
 		margin-bottom: 0.5rem;
 		border-radius: 0.75rem;
-		background: color-mix(in srgb, var(--vm-primary) 8%, #fff);
+		background: color-mix(in srgb, $theme-color 8%, #fff);
 		font-size: 1.375rem;
-		color: var(--vm-primary);
+		color: $theme-color;
 	}
 
 	.typography-title {
 		margin: 0;
 		font-size: 1rem;
 		font-weight: 600;
-		color: var(--vm-ink);
+		color: $text-color;
 	}
 
 	.typography-desc,
@@ -669,7 +661,7 @@
 		margin: 0;
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: var(--vm-muted);
+		color: $sub-text-color;
 	}
 
 	.admin-btn,
@@ -716,7 +708,7 @@
 		border: 0;
 		border-radius: 0.375rem;
 		background: transparent;
-		color: var(--vm-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		font-weight: 500;
 		cursor: pointer;
@@ -727,19 +719,19 @@
 		}
 
 		&:hover {
-			color: var(--vm-ink);
+			color: $text-color;
 		}
 	}
 
 	.toggle-option input:checked + label {
 		background: #fff;
 		box-shadow: 0 1px 2px rgb(16 24 40 / 10%), 0 0 0 1px rgb(16 24 40 / 4%);
-		color: var(--vm-ink);
+		color: $text-color;
 		font-weight: 600;
 	}
 
 	.toggle-option input:focus-visible + label {
-		outline: 2px solid var(--vm-primary);
+		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
 }
@@ -954,12 +946,12 @@
 		&.rmdp-today span {
 			background: transparent;
 			font-weight: 700;
-			color: var(--vm-primary, #5007aa);
+			color: $theme-color;
 		}
 
 		&.rmdp-range {
-			background: color-mix(in srgb, var(--vm-primary, #5007aa) 9%, #fff);
-			color: var(--vm-primary, #5007aa);
+			background: color-mix(in srgb, $theme-color 9%, #fff);
+			color: $theme-color;
 			box-shadow: none;
 
 			span {
@@ -980,7 +972,7 @@
 
 			&.start span,
 			&.end span {
-				background: var(--vm-primary, #5007aa);
+				background: $theme-color;
 				color: #fff;
 				font-weight: 600;
 			}
@@ -1261,7 +1253,7 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 		gap: 1rem;
 		padding: 0.875rem 0;
 		border: 0;
-		border-top: 1px solid var(--vm-border-soft);
+		border-top: 1px solid $border-color-soft;
 		background: transparent;
 
 		&:first-child {
@@ -1296,20 +1288,20 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 1.4;
-		color: var(--vm-ink);
+		color: $text-color;
 	}
 
 	.setting-row-body .desc {
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--vm-muted);
+		color: $sub-text-color;
 	}
 
 	.toggle-status {
 		min-width: 1.5rem;
 		font-size: 0.75rem;
 		font-weight: 500;
-		color: var(--vm-muted);
+		color: $sub-text-color;
 	}
 }
 
@@ -1321,7 +1313,7 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 	align-items: flex-start;
 	gap: 0.75rem;
 	padding: 0.75rem 1rem;
-	border: 1px solid var(--vm-border);
+	border: 1px solid $border-color;
 	border-left-width: 3px;
 	border-radius: 0.5rem;
 	box-shadow: none;
@@ -1358,7 +1350,7 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 	}
 
 	&.type-info {
-		border-left-color: var(--vm-primary);
+		border-left-color: $theme-color;
 		background: #faf7ff;
 	}
 

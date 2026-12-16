@@ -1,3 +1,5 @@
+@use '../../app/config.scss' as *;
+
 // ProSample.tsx: a Pro-only section's sample content (faded, opens the Pro popup), then a strip with the Pro tag, one
 // line and the action. A sample table (`table` inside the content) and sample tiles (`.vc-sample-tiles`) are styled
 // here so every section's sample looks alike.
@@ -64,7 +66,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--vc-primary, #5007aa);
+		outline: 2px solid $theme-color;
 		outline-offset: -2px;
 	}
 }
@@ -116,7 +118,7 @@
 		padding: 0 1rem;
 		border: 0;
 		border-radius: 0.5rem;
-		background: var(--vc-primary, #5007aa);
+		background: $theme-color;
 		box-shadow: none;
 		font: inherit;
 		font-size: 0.8125rem;
@@ -129,7 +131,7 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--vc-primary, #5007aa);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
 	}

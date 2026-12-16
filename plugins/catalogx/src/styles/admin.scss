@@ -1,3 +1,5 @@
+@use '../components/config.scss' as *;
+
 // Entry stylesheet for the CatalogX admin app (imported once, from src/app.tsx).
 
 // design-system.scss restyles zyra's building blocks; _table-and-controls.scss fixes the table, select and page
@@ -43,15 +45,15 @@
 // labels wrap), centred 16px headers and purple zebra rows. Lay them out like the rest of the settings cards: a
 // bordered table, one hairline per row, small headers.
 .admin-main-wrapper.admin-main-wrapper .multi-input-table {
-	border: 0.0625rem solid var(--cx-border);
-	border-radius: var(--cx-radius);
+	border: 0.0625rem solid $border-color;
+	border-radius: $border-radius-md;
 	font-size: 0.8125rem;
 
 	thead {
 		position: static;
-		background: var(--cx-surface-hover);
-		border-bottom: 0.0625rem solid var(--cx-border);
-		border-radius: var(--cx-radius) var(--cx-radius) 0 0;
+		background: $background-muted;
+		border-bottom: 0.0625rem solid $border-color;
+		border-radius: $border-radius-md $border-radius-md 0 0;
 	}
 
 	thead tr,
@@ -66,7 +68,7 @@
 	}
 
 	th {
-		color: var(--cx-muted);
+		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
@@ -85,20 +87,20 @@
 
 	tbody tr,
 	tbody tr:nth-child(odd) {
-		background: var(--cx-surface);
+		background: $background-white;
 	}
 
 	tbody tr + tr {
-		border-top: 0.0625rem solid var(--cx-border-soft);
+		border-top: 0.0625rem solid $border-color-soft;
 	}
 
 	tbody tr:last-child {
-		border-radius: 0 0 var(--cx-radius) var(--cx-radius);
+		border-radius: 0 0 $border-radius-md $border-radius-md;
 	}
 
 	td:first-child {
 		justify-content: flex-start;
-		color: var(--cx-ink);
+		color: $text-color;
 		font-weight: 500;
 	}
 }
@@ -145,23 +147,23 @@
 // settings tables, in place of zyra's purple header band.
 .admin-main-wrapper.admin-main-wrapper .shortcode-wrapper table {
 	overflow: hidden;
-	border: 0.0625rem solid var(--cx-border);
-	border-radius: var(--cx-radius);
+	border: 0.0625rem solid $border-color;
+	border-radius: $border-radius-md;
 	border-collapse: separate;
 	border-spacing: 0;
 
 	th,
 	td {
 		padding: 0.625rem 0.75rem;
-		background: var(--cx-surface);
+		background: $background-white;
 		text-align: left;
 		vertical-align: top;
 	}
 
 	th {
-		background: var(--cx-surface-hover);
-		border-bottom: 0.0625rem solid var(--cx-border);
-		color: var(--cx-muted);
+		background: $background-muted;
+		border-bottom: 0.0625rem solid $border-color;
+		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;

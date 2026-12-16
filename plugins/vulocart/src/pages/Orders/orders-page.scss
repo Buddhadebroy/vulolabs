@@ -1,3 +1,5 @@
+@use '../../app/config.scss' as *;
+
 .vulocart-order-status-action {
 	display: inline-block;
 	border: 1px solid #d1d5db;
@@ -1013,7 +1015,7 @@
 	--vo-faint: #8a8fa0;
 	--vo-line: #eceef4;
 	--vo-panel: #fafafd;
-	--vo-accent: var(--vc-primary, #5007aa);
+	--vo-accent: #{$theme-color};
 
 	.vc-order-meta {
 		display: flex;

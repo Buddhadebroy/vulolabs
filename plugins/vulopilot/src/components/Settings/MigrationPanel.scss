@@ -1,10 +1,12 @@
+@use '../config.scss' as *;
+
 // Settings → Migration: one card - what the import does and its button, then the SEO plugins whose data was found.
 .admin-main-wrapper.admin-main-wrapper .vp-migrate {
 	box-sizing: border-box;
 	padding: 1.25rem 1.375rem;
-	border: 1px solid var(--vp-border);
+	border: 1px solid $border-color;
 	border-radius: 0.625rem;
-	background: var(--vp-surface);
+	background: $background-white;
 	box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
 
 	.vp-migrate-head {
@@ -13,7 +15,7 @@
 		gap: 1rem;
 		align-items: center;
 		padding-bottom: 1rem;
-		border-bottom: 1px solid var(--vp-border-soft);
+		border-bottom: 1px solid $border-color-soft;
 
 		@media (width <= 782px) {
 			grid-template-columns: 2.25rem minmax(0, 1fr);
@@ -33,9 +35,9 @@
 		width: 2.25rem;
 		height: 2.25rem;
 		border-radius: 0.5rem;
-		background: color-mix(in srgb, var(--vp-primary) 9%, transparent);
+		background: color-mix(in srgb, $theme-color 9%, transparent);
 		font-size: 1.125rem;
-		color: var(--vp-primary);
+		color: $theme-color;
 	}
 
 	.vp-migrate-text {
@@ -46,7 +48,7 @@
 			font-size: 1rem;
 			font-weight: 650;
 			line-height: 1.4;
-			color: var(--vp-ink);
+			color: $text-color;
 		}
 
 		p {
@@ -54,7 +56,7 @@
 			margin: 0.125rem 0 0;
 			font-size: 0.8125rem;
 			line-height: 1.5;
-			color: var(--vp-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -72,14 +74,14 @@
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
 
 	.vp-migrate-empty {
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--vp-muted);
+		color: $sub-text-color;
 	}
 
 	.vp-migrate-source {
@@ -89,7 +91,7 @@
 		justify-content: space-between;
 		gap: 0.5rem 1rem;
 		padding: 0.625rem 0.875rem;
-		border: 1px solid var(--vp-border-soft);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.5rem;
 		background: #fafafc;
 
@@ -101,7 +103,7 @@
 	.vp-migrate-source-name {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--vp-ink);
+		color: $text-color;
 	}
 
 	.vp-migrate-source-count {

@@ -1,3 +1,5 @@
+@use '../config.scss' as *;
+
 // Transaction history (TransactionHistory.tsx): the store switcher sits in the page header, beside the title it
 // changes, as a labelled field rather than an icon and "Switch Store:" on the tab row.
 #admin-main-wrapper.admin-main-wrapper .mvx-transaction-history {
@@ -7,7 +9,7 @@
 		gap: 0.625rem;
 
 		label {
-			color: var(--mvx-muted, #6b7280);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 			font-weight: 600;
 		}
@@ -22,7 +24,7 @@
 // One line under the tabs saying what the open tab lists (e.g. Monthly tax reports, from MultiVendorX Pro).
 #admin-main-wrapper.admin-main-wrapper .mvx-transaction-history .mvx-tab-intro {
 	margin: 0 0 1rem;
-	color: var(--mvx-muted, #6b7280);
+	color: $sub-text-color;
 	font-size: 0.875rem;
 	line-height: 1.5;
 }
@@ -44,7 +46,7 @@
 #admin-main-wrapper.admin-main-wrapper .settings-wrapper.mvx-transaction-history > .tabs-wrapper.settings-tab {
 	align-items: flex-end;
 	margin-top: 1.75rem;
-	border-bottom: 1px solid var(--mvx-border, #e3e6ef);
+	border-bottom: 1px solid $border-color;
 
 	&::after {
 		display: none;
@@ -62,7 +64,7 @@
 		border-radius: 0.5rem 0.5rem 0 0;
 		background: transparent;
 		box-shadow: none;
-		color: var(--mvx-muted, #6b7280);
+		color: $sub-text-color;
 		transition:
 			color 0.15s ease,
 			background-color 0.15s ease;
@@ -96,14 +98,14 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--mvx-primary, #5007aa);
+			outline: 2px solid $theme-color;
 			outline-offset: -2px;
 		}
 
 		&.active-tab {
 			background: transparent;
-			box-shadow: inset 0 -2px 0 var(--mvx-primary, #5007aa);
-			color: var(--mvx-primary, #5007aa);
+			box-shadow: inset 0 -2px 0 $theme-color;
+			color: $theme-color;
 		}
 	}
 }

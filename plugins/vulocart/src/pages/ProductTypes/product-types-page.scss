@@ -1,3 +1,5 @@
+@use '../../app/config.scss' as *;
+
 // Product Types: one card per type, with an on/off switch. Kept plain - cards and header come from zyra.
 .vulocart-type-grid {
 	display: grid;
@@ -100,7 +102,7 @@
 			background: none;
 			font: inherit;
 			font-weight: 500;
-			color: var(--vc-primary, #5007aa);
+			color: $theme-color;
 			cursor: pointer;
 
 			&:hover {

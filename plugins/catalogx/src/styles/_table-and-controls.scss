@@ -1,3 +1,5 @@
+@use '../components/config.scss' as *;
+
 // Table, select and page-container fixes shared with VuloCart's admin (vulocart/src/app/app.scss).
 
 // zyra gives every page container a 1.5rem (!important) top margin, which left a tall empty band above the page
@@ -123,7 +125,7 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 
 		&:hover {
 			background: #f1effd;
-			color: var(--cx-primary, #5007aa);
+			color: $theme-color;
 		}
 	}
 
@@ -168,7 +170,7 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 			&:hover {
 				border-color: #c9c3f0;
 				background: #f5f4fb;
-				color: var(--cx-primary, #5007aa);
+				color: $theme-color;
 			}
 
 			&.btn-text-green {
@@ -188,7 +190,7 @@ body .admin-table-wrapper.admin-table-wrapper .table-action {
 
 	.action-icons:has(.action-dropdown.show) > i {
 		background: #f1effd;
-		color: var(--cx-primary, #5007aa);
+		color: $theme-color;
 	}
 
 	.inline-actions .tooltip-name {

@@ -1,3 +1,5 @@
+@use '../config.scss' as *;
+
 // ---- A store's page (Stores → a store): the dashboard's look ----
 // One breadcrumb back to the list, a compact hero card (short banner, logo, name, one line of facts, two figures),
 // underline tabs, then the tab's cards. The rules in ViewStore.scss stay for the parts not restyled here; these win
@@ -17,12 +19,12 @@
 
 		// The same side gutter as the cards under it.
 		margin: 1rem 1.25rem 0.75rem;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		line-height: 1.5;
 
 		a {
-			color: var(--mvx-primary);
+			color: $theme-color;
 			font-weight: 500;
 			text-decoration: none;
 
@@ -32,7 +34,7 @@
 		}
 
 		[aria-current="page"] {
-			color: var(--mvx-ink);
+			color: $text-color;
 			font-weight: 500;
 		}
 	}
@@ -44,10 +46,10 @@
 		position: relative;
 		margin: 0 1.25rem;
 		overflow: hidden;
-		border: 1px solid var(--mvx-border);
+		border: 1px solid $border-color;
 		border-bottom: 0;
 		border-radius: 0.875rem 0.875rem 0 0;
-		background: var(--mvx-surface);
+		background: $background-white;
 		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
 	}
 
@@ -78,7 +80,7 @@
 		border: 0;
 		border-radius: 0.5rem;
 		background: rgb(255 255 255 / 92%);
-		color: var(--mvx-ink);
+		color: $text-color;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		box-shadow: 0 1px 3px rgb(22 21 29 / 18%);
@@ -107,10 +109,10 @@
 		width: 6rem;
 		height: 6rem;
 		margin-top: -3rem;
-		border: 4px solid var(--mvx-surface);
+		border: 4px solid $background-white;
 		border-radius: 1.125rem;
 		background: linear-gradient(135deg, #f1eafc, #faf7ff);
-		color: var(--mvx-primary);
+		color: $theme-color;
 		font-size: 2.25rem;
 		font-weight: 700;
 		box-shadow: 0 4px 14px rgb(22 21 29 / 14%);
@@ -133,9 +135,9 @@
 		width: 1.875rem;
 		height: 1.875rem;
 		padding: 0;
-		border: 2px solid var(--mvx-surface);
+		border: 2px solid $background-white;
 		border-radius: 50%;
-		background: var(--mvx-primary);
+		background: $theme-color;
 		color: #fff;
 		font-size: 0.8125rem;
 		cursor: pointer;
@@ -157,7 +159,7 @@
 		h1 {
 			margin: 0;
 			padding: 0;
-			color: var(--mvx-ink);
+			color: $text-color;
 			font-size: 1.625rem;
 			font-weight: 700;
 			line-height: 1.2;
@@ -168,7 +170,7 @@
 	.mvx-store-hero-desc {
 		max-width: 48rem;
 		margin: 0.375rem 0 0;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
@@ -186,7 +188,7 @@
 			align-items: center;
 			gap: 0.375rem;
 			margin: 0;
-			color: var(--mvx-muted);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 		}
 
@@ -195,7 +197,7 @@
 		}
 
 		a {
-			color: var(--mvx-primary);
+			color: $theme-color;
 			font-weight: 500;
 			text-decoration: none;
 
@@ -294,7 +296,7 @@
 			margin: 0;
 
 			+ li {
-				border-left: 1px solid var(--mvx-border-soft);
+				border-left: 1px solid $border-color-soft;
 			}
 		}
 	}
@@ -324,11 +326,11 @@
 				color: inherit;
 
 				.mvx-figure-value {
-					color: var(--mvx-primary);
+					color: $theme-color;
 				}
 
 				.mvx-figure-label {
-					color: var(--mvx-primary);
+					color: $theme-color;
 					text-decoration: underline;
 					text-underline-offset: 0.1875rem;
 				}
@@ -336,7 +338,7 @@
 
 			&:focus-visible {
 				border-radius: 0.375rem;
-				outline: 2px solid var(--mvx-primary);
+				outline: 2px solid $theme-color;
 				outline-offset: 2px;
 			}
 		}
@@ -346,7 +348,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3125rem;
-		color: var(--mvx-ink);
+		color: $text-color;
 		font-size: 1.5rem;
 		font-weight: 700;
 		line-height: 1.15;
@@ -365,14 +367,14 @@
 		align-items: center;
 		gap: 0.3125rem;
 		margin-top: 0.1875rem;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 500;
 		white-space: nowrap;
 		transition: color 0.15s ease;
 
 		i {
-			color: var(--mvx-primary);
+			color: $theme-color;
 			font-size: 0.875rem;
 			opacity: 0.85;
 		}
@@ -383,7 +385,7 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--mvx-primary);
+		color: $theme-color;
 		font: inherit;
 		font-weight: 500;
 		cursor: pointer;
@@ -394,7 +396,7 @@
 
 		&:focus-visible {
 			border-radius: 0.25rem;
-			outline: 2px solid var(--mvx-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
 	}
@@ -409,10 +411,10 @@
 		// The column's own gap spaces the content below, as it spaces the cards.
 		margin: 0 1.25rem;
 		padding: 0 1.75rem;
-		border: 1px solid var(--mvx-border);
-		border-top: 1px solid var(--mvx-border-soft);
+		border: 1px solid $border-color;
+		border-top: 1px solid $border-color-soft;
 		border-radius: 0 0 0.875rem 0.875rem;
-		background: var(--mvx-surface);
+		background: $background-white;
 		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
 
 		.tabs-item {
@@ -432,7 +434,7 @@
 			border-bottom: 2px solid transparent;
 			border-radius: 0;
 			background: transparent;
-			color: var(--mvx-muted);
+			color: $sub-text-color;
 			font-size: 0.875rem;
 			font-weight: 500;
 			box-shadow: none;
@@ -442,13 +444,13 @@
 			}
 
 			&:hover {
-				color: var(--mvx-ink);
+				color: $text-color;
 			}
 
 			&.active-tab {
-				border-bottom-color: var(--mvx-primary);
+				border-bottom-color: $theme-color;
 				background: transparent;
-				color: var(--mvx-primary);
+				color: $theme-color;
 				font-weight: 600;
 				box-shadow: none;
 			}
@@ -475,10 +477,10 @@
 		width: 3.5rem;
 		height: 3.5rem;
 		overflow: hidden;
-		border: 1px solid var(--mvx-border);
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: #f6f6fa;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 1.25rem;
 
 		img {
@@ -494,7 +496,7 @@
 
 	.mvx-upload-state {
 		flex: 1;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
 
@@ -517,7 +519,7 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--mvx-primary);
+		color: $theme-color;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		white-space: nowrap;
@@ -539,12 +541,12 @@
 	.mvx-store-empty {
 		margin: 0;
 		padding: 0.25rem 0;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.875rem;
 	}
 
 	.mvx-store-muted {
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 	}
 
 	// Store details: label left, value right, a hairline between rows.
@@ -559,12 +561,12 @@
 			padding: 0.75rem 0;
 
 			+ div {
-				border-top: 1px solid var(--mvx-border-soft);
+				border-top: 1px solid $border-color-soft;
 			}
 		}
 
 		dt {
-			color: var(--mvx-muted);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 		}
 
@@ -576,14 +578,14 @@
 			gap: 0.25rem 0.75rem;
 			min-width: 0;
 			margin: 0;
-			color: var(--mvx-ink);
+			color: $text-color;
 			font-size: 0.875rem;
 			font-weight: 500;
 			text-align: right;
 			overflow-wrap: anywhere;
 
 			a {
-				color: var(--mvx-primary);
+				color: $theme-color;
 			}
 		}
 	}
@@ -637,9 +639,9 @@
 
 	.mvx-aside-card {
 		padding: 1.125rem 1.25rem;
-		border: 1px solid var(--mvx-border-soft);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.875rem;
-		background: var(--mvx-surface);
+		background: $background-white;
 
 		ul {
 			margin: 0;
@@ -654,7 +656,7 @@
 
 	.mvx-aside-title {
 		margin: 0;
-		color: var(--mvx-ink);
+		color: $text-color;
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -667,7 +669,7 @@
 		}
 
 		ul {
-			border-left: 2px solid var(--mvx-border-soft);
+			border-left: 2px solid $border-color-soft;
 		}
 
 		button {
@@ -678,7 +680,7 @@
 			border: 0;
 			border-left: 2px solid transparent;
 			background: none;
-			color: var(--mvx-muted);
+			color: $sub-text-color;
 			font: inherit;
 			font-size: 0.8125rem;
 			text-align: left;
@@ -688,17 +690,17 @@
 				border-color 0.15s ease;
 
 			&:hover {
-				color: var(--mvx-ink);
+				color: $text-color;
 			}
 
 			&.is-active {
-				border-left-color: var(--mvx-primary);
-				color: var(--mvx-primary);
+				border-left-color: $theme-color;
+				color: $theme-color;
 				font-weight: 600;
 			}
 
 			&:focus-visible {
-				outline: 2px solid var(--mvx-primary);
+				outline: 2px solid $theme-color;
 				outline-offset: 2px;
 				border-radius: 0.25rem;
 			}
@@ -714,7 +716,7 @@
 	}
 
 	.mvx-aside-count {
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 600;
 	}
@@ -724,13 +726,13 @@
 		margin: 0.75rem 0 0.625rem;
 		overflow: hidden;
 		border-radius: 1rem;
-		background: var(--mvx-border-soft);
+		background: $border-color-soft;
 
 		> span {
 			display: block;
 			height: 100%;
 			border-radius: inherit;
-			background: var(--mvx-primary);
+			background: $theme-color;
 			transition: width 0.4s ease;
 		}
 	}
@@ -738,7 +740,7 @@
 	.mvx-aside-note,
 	.mvx-aside-done {
 		margin: 0 0 0.75rem;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		line-height: 1.5;
 	}
@@ -762,7 +764,7 @@
 		border: 0;
 		border-radius: 0.5rem;
 		background: none;
-		color: var(--mvx-ink);
+		color: $text-color;
 		font: inherit;
 		font-size: 0.8125rem;
 		text-align: left;
@@ -771,7 +773,7 @@
 
 		&:hover,
 		&:focus-visible {
-			background: var(--mvx-surface-hover);
+			background: $background-muted;
 
 			.mvx-aside-go {
 				opacity: 1;
@@ -780,14 +782,14 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--mvx-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: 0;
 		}
 
 		&.is-done .mvx-aside-step-label {
-			color: var(--mvx-muted);
+			color: $sub-text-color;
 			text-decoration: line-through;
-			text-decoration-color: var(--mvx-border-soft);
+			text-decoration-color: $border-color-soft;
 		}
 	}
 
@@ -798,7 +800,7 @@
 		justify-content: center;
 		width: 1.125rem;
 		height: 1.125rem;
-		border: 1.5px solid var(--mvx-border);
+		border: 1.5px solid $border-color;
 		border-radius: 50%;
 		box-sizing: border-box;
 		font-size: 0.6875rem;
@@ -817,7 +819,7 @@
 
 	.mvx-aside-go {
 		flex: none;
-		color: var(--mvx-muted);
+		color: $sub-text-color;
 		font-size: 0.75rem;
 		opacity: 0;
 		transform: translateX(-0.25rem);
@@ -848,7 +850,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.mvx-field-flash {
 			animation-duration: 0.01s;
-			outline: 2px solid var(--mvx-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: 0.25rem;
 		}
 
@@ -951,7 +953,7 @@
 
 			> span {
 				flex: none;
-				color: var(--mvx-muted);
+				color: $sub-text-color;
 				font-weight: 600;
 			}
 		}
@@ -959,7 +961,7 @@
 		// The storefront's full address, under its input.
 		.mvx-store-url {
 			margin-top: 0.5rem;
-			color: var(--mvx-muted);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 			overflow-wrap: anywhere;
 		}
@@ -992,7 +994,7 @@
 			max-width: none;
 			margin: 0;
 			padding: 1.125rem 0;
-			border-top: 1px solid var(--mvx-border-soft);
+			border-top: 1px solid $border-color-soft;
 
 			// zyra's half-width fields (city beside zip) become rows of their own.
 			&[data-cols] {
@@ -1006,7 +1008,7 @@
 				padding: 0;
 
 				.typography-title {
-					color: var(--mvx-ink);
+					color: $text-color;
 					font-size: 0.875rem;
 					font-weight: 600;
 				}
@@ -1028,7 +1030,7 @@
 					grid-row: 1;
 					margin: 1.5rem 0 0;
 					padding: 0;
-					color: var(--mvx-muted);
+					color: $sub-text-color;
 					font-size: 0.8125rem;
 					line-height: 1.5;
 				}

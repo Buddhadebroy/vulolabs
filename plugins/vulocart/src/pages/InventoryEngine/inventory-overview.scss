@@ -1,3 +1,5 @@
+@use '../../app/config.scss' as *;
+
 
 // Inventory dashboard: tiles on top, then a two-column grid of panels (stock health, needs attention, and the
 // panels vulocart-pro adds: forecast, recent activity).
@@ -369,7 +371,7 @@
 	--inv-muted: #6b7280;
 	--inv-line: #e6e8f0;
 	--inv-soft: #eef0f6;
-	--inv-accent: var(--vc-primary, #5007aa);
+	--inv-accent: #{$theme-color};
 
 	display: flex;
 	flex-direction: column;

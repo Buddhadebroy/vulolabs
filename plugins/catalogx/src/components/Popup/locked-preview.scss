@@ -1,3 +1,5 @@
+@use '../config.scss' as *;
+
 // LockedPreview.tsx: the real page drawn with sample rows, dimmed and fading out, with the unlock card floating over
 // it. Ported from VuloCart's engine-screen.scss (`.vc-locked*`, `.vulocart-engine-required.is-floating`), on
 // CatalogX's design tokens.
@@ -38,7 +40,7 @@
 	padding: 2rem 2rem 1.75rem;
 	border: 1px solid #e4e6ef;
 	border-radius: 0.875rem;
-	background: var(--cx-surface, #fff);
+	background: $background-white;
 	box-shadow: 0 1.5rem 3rem -0.75rem rgb(22 21 29 / 22%), 0 0 0 1px rgb(22 21 29 / 2%);
 	text-align: center;
 
@@ -69,7 +71,7 @@
 	height: 2.75rem;
 	border-radius: 0.75rem;
 	background: #f4eefb;
-	color: var(--cx-primary, #5007aa);
+	color: $theme-color;
 	font-size: 1.375rem;
 }
 
@@ -89,7 +91,7 @@ a.cx-locked-button {
 	padding: 0 1.25rem;
 	border: 0;
 	border-radius: 0.5rem;
-	background: var(--cx-primary, #5007aa);
+	background: $theme-color;
 	box-shadow: none;
 	font: inherit;
 	font-size: 0.875rem;
@@ -102,7 +104,7 @@ a.cx-locked-button {
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--cx-primary, #5007aa);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 }
@@ -110,7 +112,7 @@ a.cx-locked-button {
 .cx-locked-link {
 	font-size: 0.875rem;
 	font-weight: 600;
-	color: var(--cx-primary, #5007aa);
+	color: $theme-color;
 	text-decoration: none;
 
 	&:hover {

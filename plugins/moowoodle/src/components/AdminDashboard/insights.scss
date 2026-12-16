@@ -1,4 +1,6 @@
-// Dashboard insights (Insights.tsx), on MooWoodle's design tokens (styles/design-system.scss). Status colours are kept
+@use '../config.scss' as *;
+
+// Dashboard insights (Insights.tsx), on MooWoodle's zyra theme variables (config.scss). Status colours are kept
 // for state only (good / warning / critical / info) and always sit beside an icon and a text label.
 $mw-good: #15803d;
 $mw-good-bg: #ecfdf3;
@@ -28,7 +30,7 @@ $mw-info-bg: #eff6ff;
 	h2 {
 		margin: 0;
 		padding: 0;
-		color: var(--mw-ink, #1f1b3e);
+		color: $text-color;
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -50,14 +52,14 @@ $mw-info-bg: #eff6ff;
 	}
 
 	a:focus-visible {
-		outline: 2px solid var(--mw-primary, #5007aa);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 		box-shadow: none;
 	}
 }
 
 .admin-main-wrapper .mw-insights-empty {
-	color: var(--mw-muted, #6b7280);
+	color: $sub-text-color;
 	font-size: 0.875rem;
 	line-height: 1.5;
 }
@@ -88,7 +90,7 @@ $mw-info-bg: #eff6ff;
 			bottom: 0.25rem;
 			left: 0.8125rem;
 			width: 1px;
-			background: var(--mw-border, #e3e6ef);
+			background: $border-color;
 		}
 	}
 }
@@ -100,10 +102,10 @@ $mw-info-bg: #eff6ff;
 	justify-content: center;
 	width: 1.625rem;
 	height: 1.625rem;
-	border: 1px solid var(--mw-border, #e3e6ef);
+	border: 1px solid $border-color;
 	border-radius: 50%;
-	background: var(--mw-surface, #fff);
-	color: var(--mw-muted, #6b7280);
+	background: $background-white;
+	color: $sub-text-color;
 	font-size: 0.75rem;
 	font-weight: 600;
 }
@@ -115,7 +117,7 @@ $mw-info-bg: #eff6ff;
 
 	strong {
 		display: block;
-		color: var(--mw-ink, #1f1b3e);
+		color: $text-color;
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -124,15 +126,15 @@ $mw-info-bg: #eff6ff;
 	p {
 		max-width: 36rem;
 		margin-top: 0.25rem;
-		color: var(--mw-muted, #6b7280);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		line-height: 1.55;
 	}
 }
 
 .admin-main-wrapper .mw-insights-steps > li.is-current .mw-insights-step-marker {
-	border-color: var(--mw-primary, #5007aa);
-	color: var(--mw-primary, #5007aa);
+	border-color: $theme-color;
+	color: $theme-color;
 }
 
 .admin-main-wrapper .mw-insights-steps > li.is-done .mw-insights-step-marker {
@@ -142,7 +144,7 @@ $mw-info-bg: #eff6ff;
 }
 
 .admin-main-wrapper .mw-insights-steps > li:is(.is-todo, .is-done) .mw-insights-step-body strong {
-	color: var(--mw-muted, #6b7280);
+	color: $sub-text-color;
 	font-weight: 500;
 }
 
@@ -159,13 +161,13 @@ $mw-info-bg: #eff6ff;
 	width: 8rem;
 	height: 0.25rem;
 	border-radius: 999px;
-	background: var(--mw-border-soft, #eef0f6);
+	background: $border-color-soft;
 
 	span {
 		display: block;
 		height: 100%;
 		border-radius: 999px;
-		background: var(--mw-primary, #5007aa);
+		background: $theme-color;
 	}
 }
 
@@ -173,7 +175,7 @@ $mw-info-bg: #eff6ff;
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	color: var(--mw-muted, #6b7280);
+	color: $sub-text-color;
 	font-size: 0.875rem;
 
 	i {
@@ -189,8 +191,8 @@ $mw-info-bg: #eff6ff;
 
 	th {
 		padding: 0 0 0.5rem;
-		border-bottom: 1px solid var(--mw-border, #e3e6ef);
-		color: var(--mw-muted, #6b7280);
+		border-bottom: 1px solid $border-color;
+		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 500;
 		text-align: left;
@@ -198,12 +200,12 @@ $mw-info-bg: #eff6ff;
 
 	td {
 		padding: 0.75rem 0;
-		color: var(--mw-text, #374151);
+		color: $text-color-2;
 		vertical-align: middle;
 	}
 
 	tr + tr td {
-		border-top: 1px solid var(--mw-border-soft, #eef0f6);
+		border-top: 1px solid $border-color-soft;
 	}
 
 	th:nth-child(2),
@@ -214,7 +216,7 @@ $mw-info-bg: #eff6ff;
 }
 
 .admin-main-wrapper .mw-insights-table-title {
-	color: var(--mw-ink, #1f1b3e);
+	color: $text-color;
 	font-weight: 600;
 }
 
@@ -225,7 +227,7 @@ $mw-info-bg: #eff6ff;
 	text-align: right;
 
 	a {
-		color: var(--mw-primary, #5007aa);
+		color: $theme-color;
 		font-size: 0.8125rem;
 		text-decoration: none;
 
@@ -253,14 +255,14 @@ $mw-info-bg: #eff6ff;
 	max-width: 8rem;
 	height: 0.375rem;
 	border-radius: 999px;
-	background: var(--mw-border-soft, #eef0f6);
+	background: $border-color-soft;
 	overflow: hidden;
 
 	span {
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: var(--mw-primary, #5007aa);
+		background: $theme-color;
 	}
 }
 
@@ -269,7 +271,7 @@ $mw-info-bg: #eff6ff;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.25rem;
-	color: var(--mw-primary, #5007aa);
+	color: $theme-color;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	text-decoration: none;
@@ -291,12 +293,12 @@ $mw-info-bg: #eff6ff;
 		padding: 0.625rem 0;
 
 		+ div {
-			border-top: 1px solid var(--mw-border-soft, #eef0f6);
+			border-top: 1px solid $border-color-soft;
 		}
 	}
 
 	dt {
-		color: var(--mw-muted, #6b7280);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
 
@@ -305,13 +307,13 @@ $mw-info-bg: #eff6ff;
 		align-items: center;
 		gap: 0.375rem;
 		margin: 0;
-		color: var(--mw-ink, #1f1b3e);
+		color: $text-color;
 		font-size: 0.875rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 
 		a {
-			color: var(--mw-primary, #5007aa);
+			color: $theme-color;
 		}
 	}
 }
@@ -338,7 +340,7 @@ $mw-info-bg: #eff6ff;
 	padding: 0.625rem 0;
 
 	+ li {
-		border-top: 1px solid var(--mw-border-soft, #eef0f6);
+		border-top: 1px solid $border-color-soft;
 	}
 }
 
@@ -351,7 +353,7 @@ $mw-info-bg: #eff6ff;
 	height: 2rem;
 	border-radius: 50%;
 	background: #f4eefb;
-	color: var(--mw-primary, #5007aa);
+	color: $theme-color;
 	font-size: 0.8125rem;
 	font-weight: 700;
 }
@@ -370,13 +372,13 @@ $mw-info-bg: #eff6ff;
 	}
 
 	strong {
-		color: var(--mw-ink, #1f1b3e);
+		color: $text-color;
 		font-size: 0.875rem;
 		font-weight: 600;
 	}
 
 	span {
-		color: var(--mw-muted, #6b7280);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
 }
@@ -422,7 +424,7 @@ $mw-info-bg: #eff6ff;
 	gap: 0.5rem;
 	margin-bottom: 1.25rem;
 	border-left: 3px solid $mw-critical;
-	color: var(--mw-text, #374151);
+	color: $text-color-2;
 	font-size: 0.875rem;
 
 	i {
@@ -437,7 +439,7 @@ $mw-info-bg: #eff6ff;
 	gap: 1rem;
 
 	> span {
-		color: var(--mw-muted, #6b7280);
+		color: $sub-text-color;
 		font-size: 0.75rem;
 	}
 
@@ -490,7 +492,7 @@ $mw-info-bg: #eff6ff;
 	h3 {
 		margin: 0 0 0.25rem;
 		padding: 0;
-		color: var(--mw-muted, #6b7280);
+		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
@@ -557,7 +559,7 @@ $mw-info-bg: #eff6ff;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem 1rem;
-		color: var(--mw-muted, #6b7280);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
 }
@@ -566,7 +568,7 @@ $mw-info-bg: #eff6ff;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
-	color: var(--mw-ink, #1f1b3e);
+	color: $text-color;
 	font-weight: 500;
 }
 

@@ -1,3 +1,5 @@
+@use '../config.scss' as *;
+
 // Settings → Modules (Modules.tsx): zyra's ModuleGridComponent restyled into VuloCart's compact module grid.
 // Ported from vulocart/src/app/design-system.scss; keep the two in step. The Pro tag look is in styles/design-system.scss.
 
@@ -40,9 +42,9 @@
 		gap: 0.375rem;
 		height: 2rem;
 		padding: 0 0.75rem;
-		border: 1px solid var(--cx-border);
+		border: 1px solid $border-color;
 		border-radius: 999px;
-		background: var(--cx-surface);
+		background: $background-white;
 		box-shadow: none;
 		font-size: 0.8125rem;
 		font-weight: 500;
@@ -55,18 +57,18 @@
 
 		&:hover {
 			border-color: #d6d9e4;
-			color: var(--cx-ink);
+			color: $text-color;
 		}
 
 		&.active {
 			border-color: transparent;
-			background: color-mix(in srgb, var(--cx-primary) 10%, #fff);
-			color: var(--cx-primary);
+			background: color-mix(in srgb, $theme-color 10%, #fff);
+			color: $theme-color;
 			font-weight: 600;
 
 			.filter-chip-count {
-				background: color-mix(in srgb, var(--cx-primary) 16%, #fff);
-				color: var(--cx-primary);
+				background: color-mix(in srgb, $theme-color 16%, #fff);
+				color: $theme-color;
 			}
 		}
 	}
@@ -81,7 +83,7 @@
 		background: #f1f2f6;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: var(--cx-muted);
+		color: $sub-text-color;
 	}
 
 	.list-toolbar-sub {
@@ -127,7 +129,7 @@
 			position: absolute;
 			left: 0.75rem;
 			font-size: 0.875rem;
-			color: var(--cx-muted);
+			color: $sub-text-color;
 			pointer-events: none;
 		}
 
@@ -135,16 +137,16 @@
 			width: 100%;
 			height: 2.25rem;
 			padding: 0 0.75rem 0 2.125rem;
-			border: 1px solid var(--cx-border);
+			border: 1px solid $border-color;
 			border-radius: 0.5rem;
-			background: var(--cx-surface);
+			background: $background-white;
 			box-shadow: none;
 			font-size: 0.8125rem;
 
 			&:focus {
-				border-color: var(--cx-primary);
+				border-color: $theme-color;
 				outline: 0;
-				box-shadow: 0 0 0 3px color-mix(in srgb, var(--cx-primary) 14%, transparent);
+				box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
 			}
 		}
 	}
@@ -190,12 +192,12 @@
 			}
 
 			&:has(input:checked) {
-				background: var(--cx-surface);
+				background: $background-white;
 				box-shadow: 0 1px 2px rgb(28 27 51 / 10%);
 
 				.details-title {
 					font-weight: 600;
-					color: var(--cx-ink);
+					color: $text-color;
 				}
 			}
 		}
@@ -223,9 +225,9 @@
 		margin: 0;
 		padding: 1rem 1rem 1.125rem 1.125rem;
 		overflow: hidden;
-		border: 1px solid var(--cx-border);
+		border: 1px solid $border-color;
 		border-radius: 0.75rem;
-		background: var(--cx-surface);
+		background: $background-white;
 		box-shadow: 0 1px 2px rgb(28 27 51 / 4%);
 		transition:
 			border-color 0.15s ease,
@@ -237,11 +239,11 @@
 		}
 
 		&:has(.toggle-checkbox input:checked) {
-			border-color: color-mix(in srgb, var(--cx-primary) 30%, var(--cx-border));
+			border-color: color-mix(in srgb, $theme-color 30%, $border-color);
 
 			.module-cover-mark {
-				background: color-mix(in srgb, var(--cx-primary) 9%, #fff);
-				color: var(--cx-primary);
+				background: color-mix(in srgb, $theme-color 9%, #fff);
+				color: $theme-color;
 			}
 		}
 
@@ -300,7 +302,7 @@
 		font-size: 0.9375rem;
 		font-weight: 600;
 		line-height: 1.3;
-		color: var(--cx-ink);
+		color: $text-color;
 	}
 
 	.module-eyebrow {
@@ -311,7 +313,7 @@
 		font-weight: 500;
 		letter-spacing: 0;
 		text-transform: capitalize;
-		color: var(--cx-muted);
+		color: $sub-text-color;
 	}
 
 	.typography-desc {
@@ -327,7 +329,7 @@
 		-webkit-line-clamp: 2;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--cx-text);
+		color: $text-color-2;
 	}
 
 	// Features: what is included free and what Pro adds, as two short lists under a hairline.
@@ -339,7 +341,7 @@
 		margin: 0.875rem 0 0;
 		padding: 0.875rem 0 0;
 		border: 0;
-		border-top: 1px solid var(--cx-border-soft);
+		border-top: 1px solid $border-color-soft;
 		border-radius: 0;
 		background: transparent;
 	}
@@ -369,7 +371,7 @@
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: var(--cx-muted);
+		color: $sub-text-color;
 
 		i {
 			display: none;
@@ -398,7 +400,7 @@
 			content: "+" counter(more) " more";
 			padding-left: 1.25rem;
 			font-size: 0.75rem;
-			color: var(--cx-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -428,11 +430,11 @@
 		}
 
 		.unlocked-text {
-			color: var(--cx-text);
+			color: $text-color-2;
 		}
 
 		.locked-text {
-			color: var(--cx-muted);
+			color: $sub-text-color;
 		}
 	}
 
@@ -458,12 +460,12 @@
 			width: 2rem;
 			height: 2rem;
 			border-radius: 0.5rem;
-			color: var(--cx-muted);
+			color: $sub-text-color;
 			text-decoration: none;
 
 			&:hover {
 				background: #f3f4f8;
-				color: var(--cx-ink);
+				color: $text-color;
 			}
 		}
 
@@ -502,7 +504,7 @@
 	.typography-desc {
 		margin: 0;
 		font-size: 0.875rem;
-		color: var(--cx-muted);
+		color: $sub-text-color;
 	}
 }
 
