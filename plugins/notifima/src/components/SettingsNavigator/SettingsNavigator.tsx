@@ -269,8 +269,8 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 				}
 				Link={Link}
 				settingName={title}
-				// `admin-settings` is the class zyra scopes its settings spacing under; `notifima-settings` is the
-				// one styles/design-system.scss draws the section menu and cards with.
+				// `admin-settings` is the class zyra draws the settings layout under (section menu, one card per section);
+				// `notifima-settings` scopes this plugin's own settings tweaks in styles/design-system.scss.
 				className="admin-settings notifima-settings"
 				menuIcon
 				saveStatus={isPanelTab ? undefined : saveStatus}
