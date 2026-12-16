@@ -2,17 +2,14 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent, type SaveStatus } from '@zyra/components';
+import {
+	PopupComponent,
+	type SaveStatus,
+	SettingToggle,
+} from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import ConnectionForm from './ConnectionForm';
-import {
-	Card,
-	EmptyState,
-	IconTile,
-	Pill,
-	Skeleton,
-	Switch,
-} from '../components/ui';
+import { Card, EmptyState, IconTile, Pill, Skeleton } from '../components/ui';
 import type { Status } from '../components/ui';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -255,7 +252,10 @@ const ChannelSettings = ({
 	const primaryWorks = Boolean(primary && isUsable(primary));
 
 	// The order a message tries them in, then the connections that have no place in it yet.
-	const inOrder = [...(primary ? [primary] : []), ...(backup ? [backup] : [])];
+	const inOrder = [
+		...(primary ? [primary] : []),
+		...(backup ? [backup] : []),
+	];
 	const spares = own.filter((item) => item !== primary && item !== backup);
 
 	/** Sends everything through a connection; the one it replaces becomes the backup, if that slot is free. */
@@ -295,7 +295,9 @@ const ChannelSettings = ({
 	 * backup when that slot is free. Saves the step of finding it again to choose it.
 	 */
 	const placeNew = (payload: ConnectionsPayload & { saved?: string }) => {
-		const added = payload.connections.find((item) => item.id === payload.saved);
+		const added = payload.connections.find(
+			(item) => item.id === payload.saved
+		);
 
 		if (!added || !isUsable(added)) {
 			notify('success', __('Connection saved.', 'vulomail'));
@@ -303,7 +305,9 @@ const ChannelSettings = ({
 		}
 
 		const routing = payload.routing;
-		const current = payload.connections.find((item) => item.id === routing[primaryKey]);
+		const current = payload.connections.find(
+			(item) => item.id === routing[primaryKey]
+		);
 
 		if (current?.id === added.id) {
 			notify(
@@ -339,7 +343,13 @@ const ChannelSettings = ({
 				)
 			);
 		} else {
-			notify('success', __('Connection saved. Make it primary or the backup to use it.', 'vulomail'));
+			notify(
+				'success',
+				__(
+					'Connection saved. Make it primary or the backup to use it.',
+					'vulomail'
+				)
+			);
 		}
 	};
 
@@ -493,187 +503,190 @@ const ChannelSettings = ({
 
 	/** One connection's row: its step in the order, what it does, the buttons that change that, and its tools. */
 	const renderConnection = (item: Connection) => {
-				const isPrimary = primaryId === item.id;
-				const isBackup = backupId === item.id;
-				const incomplete = item.missing.length > 0;
-				const usable = isUsable(item);
-				const step = isPrimary
-					? 1
-					: isBackup
-						? 2
-						: null;
+		const isPrimary = primaryId === item.id;
+		const isBackup = backupId === item.id;
+		const incomplete = item.missing.length > 0;
+		const usable = isUsable(item);
+		const step = isPrimary ? 1 : isBackup ? 2 : null;
 
-				let sub: string;
+		let sub: string;
 
-				if (incomplete) {
-					sub = sprintf(
-						/* translators: %s: comma-separated field names. */
-						__('Missing: %s', 'vulomail'),
-						item.missing.join(', ')
-					);
-				} else if (!item.enabled) {
-					sub = isPrimary || isBackup
-						? __('Switched off, so messages skip it', 'vulomail')
-						: __('Switched off', 'vulomail');
-				} else if (isPrimary) {
-					sub = __('Sends every message', 'vulomail');
-				} else if (isBackup) {
-					sub = sprintf(
-						/* translators: %s: primary connection name. */
-						__('Takes over if %s fails', 'vulomail'),
-						primary?.label ?? ''
-					);
-				} else {
-					sub = '';
-				}
+		if (incomplete) {
+			sub = sprintf(
+				/* translators: %s: comma-separated field names. */
+				__('Missing: %s', 'vulomail'),
+				item.missing.join(', ')
+			);
+		} else if (!item.enabled) {
+			sub =
+				isPrimary || isBackup
+					? __('Switched off, so messages skip it', 'vulomail')
+					: __('Switched off', 'vulomail');
+		} else if (isPrimary) {
+			sub = __('Sends every message', 'vulomail');
+		} else if (isBackup) {
+			sub = sprintf(
+				/* translators: %s: primary connection name. */
+				__('Takes over if %s fails', 'vulomail'),
+				primary?.label ?? ''
+			);
+		} else {
+			sub = '';
+		}
 
-				const meta = [item.provider_label, item.settings.account_email]
+		const meta = [item.provider_label, item.settings.account_email]
+			.filter(Boolean)
+			.join(' · ');
+
+		return (
+			<li
+				key={item.id}
+				className={[
+					item.enabled ? '' : 'is-off',
+					step ? '' : 'is-spare',
+				]
 					.filter(Boolean)
-					.join(' · ');
-
-				return (
-					<li
-						key={item.id}
-						className={[
-							item.enabled ? '' : 'is-off',
-							step ? '' : 'is-spare',
-						]
-							.filter(Boolean)
-							.join(' ')}
-					>
-						<span className="vm-set-step" aria-hidden={!step}>
-							{step ?? ''}
-						</span>
-						<div className="vm-set-conn-main">
-							<div className="vm-set-conn-title">
-								<strong>{item.label}</strong>
-								{isPrimary && (
-									<span className="vm-set-tag is-primary">
-										{__('Primary', 'vulomail')}
-									</span>
-								)}
-								{isBackup && (
-									<span className="vm-set-tag">
-										{__('Backup', 'vulomail')}
-									</span>
-								)}
-							</div>
-							<span
-								className={`vm-set-conn-sub${incomplete ? ' is-bad' : ''}`}
-							>
-								{incomplete ? sub : [sub, meta].filter(Boolean).join(' · ')}
+					.join(' ')}
+			>
+				<span className="vm-set-step" aria-hidden={!step}>
+					{step ?? ''}
+				</span>
+				<div className="vm-set-conn-main">
+					<div className="vm-set-conn-title">
+						<strong>{item.label}</strong>
+						{isPrimary && (
+							<span className="vm-set-tag is-primary">
+								{__('Primary', 'vulomail')}
 							</span>
-						</div>
-						<div className="vm-set-conn-roles">
-							{incomplete && (
-								<button
-									type="button"
-									className="vm-chip-link is-accent"
-									onClick={() => setEditing({ connection: item })}
-								>
-									{__('Finish setup', 'vulomail')}
-								</button>
-							)}
-							{usable && !isPrimary && (
-								<button
-									type="button"
-									className={`vm-chip-link${primaryWorks ? '' : ' is-accent'}`}
-									onClick={() => makePrimary(item)}
-								>
-									{__('Make primary', 'vulomail')}
-								</button>
-							)}
-							{usable && !isPrimary && !isBackup && primaryWorks && (
-								<button
-									type="button"
-									className="vm-chip-link"
-									onClick={() => useAsBackup(item)}
-								>
-									{__('Use as backup', 'vulomail')}
-								</button>
-							)}
-							{isBackup && (
-								<button
-									type="button"
-									className="vm-chip-link"
-									onClick={() => {
-										save({ [backupKey]: '' });
-										notify(
-											'success',
-											sprintf(
-												/* translators: %s: connection name. */
-												__('%s is no longer the backup.', 'vulomail'),
-												item.label
-											)
-										);
-									}}
-								>
-									{__('Remove backup', 'vulomail')}
-								</button>
-							)}
-						</div>
-						<div className="vm-set-conn-actions">
-							<a
-								className={`vm-set-icon-btn${incomplete ? ' is-disabled' : ''}`}
-								href={
-									incomplete
-										? undefined
-										: settingsUrl(`tools&connection=${item.id}`)
-								}
-								aria-disabled={incomplete}
-								title={__('Send a test', 'vulomail')}
-							>
-								<i className="adminfont-send" aria-hidden="true" />
-								<span className="screen-reader-text">
-									{sprintf(
+						)}
+						{isBackup && (
+							<span className="vm-set-tag">
+								{__('Backup', 'vulomail')}
+							</span>
+						)}
+					</div>
+					<span
+						className={`vm-set-conn-sub${incomplete ? ' is-bad' : ''}`}
+					>
+						{incomplete
+							? sub
+							: [sub, meta].filter(Boolean).join(' · ')}
+					</span>
+				</div>
+				<div className="vm-set-conn-roles">
+					{incomplete && (
+						<button
+							type="button"
+							className="vm-chip-link is-accent"
+							onClick={() => setEditing({ connection: item })}
+						>
+							{__('Finish setup', 'vulomail')}
+						</button>
+					)}
+					{usable && !isPrimary && (
+						<button
+							type="button"
+							className={`vm-chip-link${primaryWorks ? '' : ' is-accent'}`}
+							onClick={() => makePrimary(item)}
+						>
+							{__('Make primary', 'vulomail')}
+						</button>
+					)}
+					{usable && !isPrimary && !isBackup && primaryWorks && (
+						<button
+							type="button"
+							className="vm-chip-link"
+							onClick={() => useAsBackup(item)}
+						>
+							{__('Use as backup', 'vulomail')}
+						</button>
+					)}
+					{isBackup && (
+						<button
+							type="button"
+							className="vm-chip-link"
+							onClick={() => {
+								save({ [backupKey]: '' });
+								notify(
+									'success',
+									sprintf(
 										/* translators: %s: connection name. */
-										__('Send a test through %s', 'vulomail'),
+										__(
+											'%s is no longer the backup.',
+											'vulomail'
+										),
 										item.label
-									)}
-								</span>
-							</a>
-							<button
-								type="button"
-								className="vm-set-icon-btn"
-								title={__('Edit', 'vulomail')}
-								onClick={() => setEditing({ connection: item })}
-							>
-								<i className="adminfont-edit" aria-hidden="true" />
-								<span className="screen-reader-text">
-									{sprintf(
-										/* translators: %s: connection name. */
-										__('Edit %s', 'vulomail'),
-										item.label
-									)}
-								</span>
-							</button>
-							<button
-								type="button"
-								className="vm-set-icon-btn is-danger"
-								title={__('Delete', 'vulomail')}
-								onClick={() => setPendingDelete(item)}
-							>
-								<i className="adminfont-delete" aria-hidden="true" />
-								<span className="screen-reader-text">
-									{sprintf(
-										/* translators: %s: connection name. */
-										__('Delete %s', 'vulomail'),
-										item.label
-									)}
-								</span>
-							</button>
-							<Switch
-								checked={item.enabled}
-								onChange={() => toggleConnection(item)}
-								label={sprintf(
-									/* translators: %s: connection name. */
-									__('Use %s', 'vulomail'),
-									item.label
-								)}
-							/>
-						</div>
-					</li>
-				);
+									)
+								);
+							}}
+						>
+							{__('Remove backup', 'vulomail')}
+						</button>
+					)}
+				</div>
+				<div className="vm-set-conn-actions">
+					<a
+						className={`vm-set-icon-btn${incomplete ? ' is-disabled' : ''}`}
+						href={
+							incomplete
+								? undefined
+								: settingsUrl(`tools&connection=${item.id}`)
+						}
+						aria-disabled={incomplete}
+						title={__('Send a test', 'vulomail')}
+					>
+						<i className="adminfont-send" aria-hidden="true" />
+						<span className="screen-reader-text">
+							{sprintf(
+								/* translators: %s: connection name. */
+								__('Send a test through %s', 'vulomail'),
+								item.label
+							)}
+						</span>
+					</a>
+					<button
+						type="button"
+						className="vm-set-icon-btn"
+						title={__('Edit', 'vulomail')}
+						onClick={() => setEditing({ connection: item })}
+					>
+						<i className="adminfont-edit" aria-hidden="true" />
+						<span className="screen-reader-text">
+							{sprintf(
+								/* translators: %s: connection name. */
+								__('Edit %s', 'vulomail'),
+								item.label
+							)}
+						</span>
+					</button>
+					<button
+						type="button"
+						className="vm-set-icon-btn is-danger"
+						title={__('Delete', 'vulomail')}
+						onClick={() => setPendingDelete(item)}
+					>
+						<i className="adminfont-delete" aria-hidden="true" />
+						<span className="screen-reader-text">
+							{sprintf(
+								/* translators: %s: connection name. */
+								__('Delete %s', 'vulomail'),
+								item.label
+							)}
+						</span>
+					</button>
+					<SettingToggle
+						label={false}
+						checked={item.enabled}
+						onChange={() => toggleConnection(item)}
+						ariaLabel={sprintf(
+							/* translators: %s: connection name. */
+							__('Use %s', 'vulomail'),
+							item.label
+						)}
+					/>
+				</div>
+			</li>
+		);
 	};
 
 	return (
@@ -753,7 +766,10 @@ const ChannelSettings = ({
 												),
 												icon: 'send',
 												color: 'purple',
-												onClick: () => goToTab(`settings&subtab=tools&test=${channel}`),
+												onClick: () =>
+													goToTab(
+														`settings&subtab=tools&test=${channel}`
+													),
 											},
 										]
 									: []),
@@ -777,10 +793,11 @@ const ChannelSettings = ({
 									)}
 						</span>
 					</div>
-					<Switch
+					<SettingToggle
+						label={false}
 						checked={enabled}
 						onChange={() => save({ [enabledKey]: !enabled })}
-						label={switchLabel}
+						ariaLabel={switchLabel}
 					/>
 				</div>
 			</section>
@@ -863,7 +880,10 @@ const ChannelSettings = ({
 								<div className="vm-set-conn-main">
 									<div className="vm-set-conn-title">
 										<strong>
-											{__('WordPress default mailer', 'vulomail')}
+											{__(
+												'WordPress default mailer',
+												'vulomail'
+											)}
 										</strong>
 										<span className="vm-set-tag is-warn">
 											{__('Sending now', 'vulomail')}
@@ -891,7 +911,9 @@ const ChannelSettings = ({
 								<span className="vm-set-step">2</span>
 								<div className="vm-set-conn-main">
 									<div className="vm-set-conn-title">
-										<strong>{__('Add a backup', 'vulomail')}</strong>
+										<strong>
+											{__('Add a backup', 'vulomail')}
+										</strong>
 									</div>
 									<span className="vm-set-conn-sub">
 										{sprintf(
@@ -911,8 +933,14 @@ const ChannelSettings = ({
 										onClick={() => setEditing({})}
 									>
 										{isEmail
-											? __('Add backup connection', 'vulomail')
-											: __('Add backup gateway', 'vulomail')}
+											? __(
+													'Add backup connection',
+													'vulomail'
+												)
+											: __(
+													'Add backup gateway',
+													'vulomail'
+												)}
 									</button>
 								</div>
 							</li>
@@ -921,11 +949,16 @@ const ChannelSettings = ({
 						{/* Last stop for email: hand it to WordPress rather than lose it. */}
 						{isEmail && primaryWorks && (
 							<li className="is-wp">
-								<span className="vm-set-step">{backup && isUsable(backup) ? 3 : 2}</span>
+								<span className="vm-set-step">
+									{backup && isUsable(backup) ? 3 : 2}
+								</span>
 								<div className="vm-set-conn-main">
 									<div className="vm-set-conn-title">
 										<strong>
-											{__('WordPress default mailer', 'vulomail')}
+											{__(
+												'WordPress default mailer',
+												'vulomail'
+											)}
 										</strong>
 										<span className="vm-set-tag">
 											{__('Last resort', 'vulomail')}
@@ -944,14 +977,18 @@ const ChannelSettings = ({
 									</span>
 								</div>
 								<div className="vm-set-conn-actions">
-									<Switch
-										checked={Boolean(settings.fallback_to_default)}
+									<SettingToggle
+										label={false}
+										checked={Boolean(
+											settings.fallback_to_default
+										)}
 										onChange={() =>
 											save({
-												fallback_to_default: !settings.fallback_to_default,
+												fallback_to_default:
+													!settings.fallback_to_default,
 											})
 										}
-										label={__(
+										ariaLabel={__(
 											'Fall back to the WordPress default mailer',
 											'vulomail'
 										)}
@@ -960,7 +997,10 @@ const ChannelSettings = ({
 							</li>
 						)}
 						{spares.length > 0 && (
-							<li className="vm-set-conns-group" aria-hidden="true">
+							<li
+								className="vm-set-conns-group"
+								aria-hidden="true"
+							>
 								{__('Not in use', 'vulomail')}
 							</li>
 						)}

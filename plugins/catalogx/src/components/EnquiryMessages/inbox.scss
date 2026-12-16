@@ -1,3 +1,4 @@
+@use '../config.scss' as *;
 // Copy of CatalogX Pro's inbox stylesheet (catalogx-pro/src/blocks/enquiry-messages/inbox.scss), for the sample
 // inbox drawn behind the Pro card on free sites. The admin loads both when Pro is active, so keep the two identical:
 // change one, copy it to the other.
@@ -23,7 +24,7 @@ $cx-bad: #b42318;
 $cx-bad-bg: #fef3f2;
 $cx-warn: #b45309;
 $cx-warn-bg: #fffbeb;
-$cx-radius: 0.75rem;
+$cx-radius: $border-radius-medium;
 
 .cx-inbox {
 	--cx-inbox-height: min(48rem, calc(100vh - 13rem));
@@ -150,7 +151,7 @@ $cx-radius: 0.75rem;
 	justify-content: center;
 	width: 2.25rem;
 	height: 2.25rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	color: $cx-muted;
 	font-size: 1rem;
 	transition: background 0.15s, color 0.15s;
@@ -176,7 +177,7 @@ $cx-radius: 0.75rem;
 	min-height: 2.375rem;
 	padding: 0.5rem 0.875rem;
 	border: 1px solid $cx-border;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $cx-surface;
 	color: $cx-ink;
 	font-weight: 600;
@@ -265,7 +266,7 @@ $cx-radius: 0.75rem;
 	height: 2.375rem;
 	padding: 0 0.75rem;
 	border: 1px solid $cx-border;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $cx-surface;
 	color: $cx-muted;
 
@@ -348,7 +349,7 @@ $cx-radius: 0.75rem;
 .cx-inbox .cx-inbox-tabs {
 	display: inline-flex;
 	padding: 0.1875rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $cx-border-soft;
 
 	button {
@@ -356,7 +357,7 @@ $cx-radius: 0.75rem;
 		align-items: center;
 		gap: 0.375rem;
 		padding: 0.25rem 0.75rem;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		color: $cx-muted;
 		font-size: 0.8125rem;
 		font-weight: 600;
@@ -390,7 +391,7 @@ $cx-radius: 0.75rem;
 		height: 2rem;
 		padding: 0 0.5rem;
 		border: 1px solid $cx-border;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		font-size: 0.75rem;
 	}
 }
@@ -583,7 +584,7 @@ $cx-radius: 0.75rem;
 	flex: 1;
 	padding: 0.5rem;
 	overflow: hidden;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	font-size: 0.8125rem;
 	text-align: left;
 	-webkit-box-orient: vertical;
@@ -728,7 +729,7 @@ $cx-radius: 0.75rem;
 			justify-content: center;
 			width: 2rem;
 			height: 2rem;
-			border-radius: 0.5rem;
+			border-radius: $border-radius-md;
 			background: $cx-primary-soft;
 			color: $cx-primary;
 		}
@@ -889,7 +890,7 @@ $cx-radius: 0.75rem;
 	gap: 0.375rem;
 	margin-top: 0.5rem;
 	padding: 0.375rem 0.625rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: rgba(0, 0, 0, 0.05);
 	color: inherit;
 	font-size: 0.8125rem;
@@ -904,7 +905,7 @@ $cx-radius: 0.75rem;
 			display: block;
 			max-width: 100%;
 			max-height: 14rem;
-			border-radius: 0.5rem;
+			border-radius: $border-radius-md;
 		}
 	}
 }
@@ -918,7 +919,7 @@ $cx-radius: 0.75rem;
 	gap: 0.125rem;
 	padding: 0.1875rem;
 	border: 1px solid $cx-border;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $cx-surface;
 	box-shadow: 0 4px 12px rgba(16, 24, 40, 0.1);
 	opacity: 0;
@@ -932,7 +933,7 @@ $cx-radius: 0.75rem;
 		justify-content: center;
 		width: 1.875rem;
 		height: 1.875rem;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		color: $cx-muted;
 		font-size: 0.875rem;
 
@@ -970,7 +971,7 @@ $cx-radius: 0.75rem;
 	gap: 0.5rem;
 	margin-bottom: 0.5rem;
 	padding: 0.375rem 0.5rem 0.375rem 0.75rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $cx-primary-soft;
 	font-size: 0.8125rem;
 
@@ -1059,7 +1060,7 @@ $cx-radius: 0.75rem;
 	gap: 0.5rem;
 	height: 2.25rem;
 	padding: 0 0.875rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $cx-primary;
 	color: #fff;
 	font-weight: 600;
@@ -1084,7 +1085,7 @@ $cx-radius: 0.75rem;
 	overflow-y: auto;
 	padding: 0.25rem;
 	border: 1px solid $cx-border;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $cx-surface;
 	box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
 
@@ -1094,7 +1095,7 @@ $cx-radius: 0.75rem;
 		gap: 0.5rem;
 		width: 100%;
 		padding: 0.5rem 0.625rem;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		text-align: left;
 
 		&:hover,
@@ -1237,7 +1238,7 @@ $cx-radius: 0.75rem;
 		width: 2.5rem;
 		height: 2.5rem;
 		border: 1px solid $cx-border-soft;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		object-fit: cover;
 	}
 }

@@ -5,7 +5,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -296,21 +296,13 @@ function ProductQuickEdit( { row, onClose, onSaved }: { row: QuickEditRow; onClo
 					) }
 				</div>
 
-				<label className="vulocart-qe-switch">
-					<button
-						type="button"
-						role="switch"
-						aria-checked={ featured }
-						className={ `vulocart-switch${ featured ? ' is-on' : '' }` }
-						onClick={ () => setFeatured( ! featured ) }
-					>
-						<span aria-hidden="true" />
-					</button>
+				<div className="vulocart-qe-switch">
+					<SettingToggle label={ false } checked={ featured } onChange={ setFeatured } ariaLabel={ __( 'Featured', 'vulocart' ) } />
 					<div>
 						<strong>{ __( 'Featured', 'vulocart' ) }</strong>
 						<small>{ __( 'Highlight it in featured sections of your store.', 'vulocart' ) }</small>
 					</div>
-				</label>
+				</div>
 
 				{ error && <p className="vulocart-qe-error" role="alert">{ error }</p> }
 			</div>

@@ -1,33 +1,10 @@
+@use './config.scss' as *;
 // VuloMail UI kit (components/ui.tsx). The values are VuloCart's dashboard ones (vulocart/src/pages/Dashboard/
 // dashboard.scss, "Finish: clean, quiet surfaces"): one accent colour, neutral icon tiles, white cards with a
 // hairline and a barely-there shadow. Colour is kept for meaning (status, change, failures).
 // Type scale, used on every screen:
 //   page title 26/700 (zyra) · section heading 18/700 · card title 15/600 · body 13–14/400
 //   labels 13/500 muted · KPI figure 28/700 · small print 12.
-
-.admin-main-wrapper {
-	--ui-border: #eceef4;
-	--ui-line: #f2f3f8;
-	--ui-ink: #1c1b33;
-	--ui-text: #3c4257;
-	--ui-muted: #6b7086;
-	--ui-faint: #a9aec0;
-	--ui-accent: var(--color-primary, #5007aa);
-	--ui-accent-soft: #f3ecff;
-	--ui-surface: #fff;
-	--ui-sunken: #f7f7fa;
-	--ui-radius: 0.75rem;
-	--ui-shadow: 0 1px 2px rgb(28 27 51 / 4%), 0 1px 3px rgb(28 27 51 / 3%);
-	--ui-shadow-hover: 0 4px 12px -6px rgb(28 27 51 / 12%);
-	--ui-good: #15803d;
-	--ui-good-bg: #ecf7f0;
-	--ui-warn: #b45309;
-	--ui-warn-bg: #fdf4e6;
-	--ui-bad: #c42b2b;
-	--ui-bad-bg: #fdecec;
-	--ui-info: #2563eb;
-	--ui-info-bg: #eef3fe;
-}
 
 // ---- Page header: in line with the content under it ----
 // VuloCart draws each screen's header inside its content container; VuloMail's screens draw it just before it,
@@ -82,10 +59,10 @@
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius);
-	background: var(--ui-surface);
-	box-shadow: var(--ui-shadow);
+	border: 1px solid var(--border-color);
+	border-radius: $border-radius-lg;
+	background: var(--background-white);
+	box-shadow: $shadow-small;
 }
 
 .vm-card-head {
@@ -100,7 +77,7 @@
 		font-size: 0.9375rem;
 		font-weight: 600;
 		line-height: 1.4;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 
 	p {
@@ -108,7 +85,7 @@
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 
 	@media (width <= 600px) {
@@ -130,10 +107,10 @@
 	place-items: center;
 	width: 1.875rem;
 	height: 1.875rem;
-	border: 1px solid var(--ui-border);
-	border-radius: 0.5rem;
+	border: 1px solid var(--border-color);
+	border-radius: $border-radius-md;
 	background: #fff;
-	color: var(--ui-text);
+	color: var(--text-color-2);
 
 	i {
 		font-size: 0.9375rem;
@@ -159,7 +136,7 @@
 	padding-top: 0.25rem;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 	text-decoration: none;
 	white-space: nowrap;
 	transition: color 0.15s;
@@ -170,7 +147,7 @@
 
 	&:hover,
 	&:focus-visible {
-		color: var(--ui-accent);
+		color: $theme-color;
 	}
 }
 
@@ -188,7 +165,7 @@
 
 // ---- Icon tile ----
 .vm-icon {
-	--tone: var(--ui-text);
+	--tone: var(--text-color-2);
 	--tone-bg: #f3f4f8;
 
 	display: inline-grid;
@@ -196,7 +173,7 @@
 	place-items: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: var(--tone-bg);
 	color: var(--tone);
 
@@ -217,7 +194,7 @@
 	&.is-lg {
 		width: 2.75rem;
 		height: 2.75rem;
-		border-radius: 0.75rem;
+		border-radius: $border-radius-medium;
 
 		i {
 			font-size: 1.25rem;
@@ -230,23 +207,23 @@
 	}
 
 	&.is-blue {
-		--tone: var(--ui-info);
-		--tone-bg: var(--ui-info-bg);
+		--tone: #{$color-info};
+		--tone-bg: #{$color-info-soft};
 	}
 
 	&.is-green {
-		--tone: var(--ui-good);
-		--tone-bg: var(--ui-good-bg);
+		--tone: #{$color-success};
+		--tone-bg: #{$color-success-soft};
 	}
 
 	&.is-amber {
-		--tone: var(--ui-warn);
-		--tone-bg: var(--ui-warn-bg);
+		--tone: #{$color-warning};
+		--tone-bg: #{$color-warning-soft};
 	}
 
 	&.is-red {
-		--tone: var(--ui-bad);
-		--tone-bg: var(--ui-bad-bg);
+		--tone: #{$color-error};
+		--tone-bg: #{$color-error-soft};
 	}
 }
 
@@ -263,7 +240,7 @@
 		margin: 0;
 		font-size: 1.125rem;
 		font-weight: 700;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 }
 
@@ -273,8 +250,8 @@
 	align-items: center;
 	gap: 0.125rem;
 	padding: 0.1875rem;
-	border: 1px solid var(--ui-border);
-	border-radius: 0.5rem;
+	border: 1px solid var(--border-color);
+	border-radius: $border-radius-md;
 	background: #f7f7fb;
 
 	button {
@@ -286,20 +263,20 @@
 		margin: 0;
 		padding: 0 0.75rem;
 		border: 0;
-		border-radius: 0.375rem;
+		border-radius: $border-radius-sm;
 		background: transparent;
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 		cursor: pointer;
 		transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 
 		&:hover {
-			color: var(--ui-ink);
+			color: var(--text-color);
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--ui-accent);
+			outline: 2px solid $theme-color;
 			outline-offset: 1px;
 		}
 
@@ -307,7 +284,7 @@
 			background: #fff;
 			box-shadow: 0 1px 3px rgb(20 20 43 / 12%);
 			font-weight: 600;
-			color: var(--ui-accent);
+			color: $theme-color;
 		}
 	}
 
@@ -378,7 +355,7 @@
 }
 
 .vm-kpi {
-	--kpi: var(--ui-text);
+	--kpi: var(--text-color-2);
 	--kpi-bg: #f3f4f8;
 
 	display: flex;
@@ -386,10 +363,10 @@
 	gap: 0.25rem;
 	min-width: 0;
 	padding: 1.25rem 1.5rem;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius);
+	border: 1px solid var(--border-color);
+	border-radius: $border-radius-lg;
 	background: #fff;
-	box-shadow: var(--ui-shadow);
+	box-shadow: $shadow-small;
 	color: inherit;
 	text-decoration: none;
 	transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -416,18 +393,18 @@
 	}
 
 	&.is-red {
-		--kpi: var(--ui-bad);
-		--kpi-bg: var(--ui-bad-bg);
+		--kpi: #{$color-error};
+		--kpi-bg: #{$color-error-soft};
 	}
 
 	&.is-green {
-		--kpi: var(--ui-good);
-		--kpi-bg: var(--ui-good-bg);
+		--kpi: #{$color-success};
+		--kpi-bg: #{$color-success-soft};
 	}
 
 	&.is-blue {
-		--kpi: var(--ui-info);
-		--kpi-bg: var(--ui-info-bg);
+		--kpi: #{$color-info};
+		--kpi-bg: #{$color-info-soft};
 	}
 
 	&.is-violet {
@@ -436,21 +413,21 @@
 	}
 
 	&.is-amber {
-		--kpi: var(--ui-warn);
-		--kpi-bg: var(--ui-warn-bg);
+		--kpi: #{$color-warning};
+		--kpi-bg: #{$color-warning-soft};
 	}
 
 	&:is(a):hover {
 		border-color: #d9dbe5;
-		box-shadow: var(--ui-shadow-hover);
+		box-shadow: $shadow-hover;
 
 		.vm-kpi-label {
-			color: var(--ui-ink);
+			color: var(--text-color);
 		}
 	}
 
 	&:is(a):focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 }
@@ -462,7 +439,7 @@
 	margin-bottom: 0.5rem;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 	transition: color 0.15s;
 }
 
@@ -472,7 +449,7 @@
 	place-items: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: var(--kpi-bg);
 	color: var(--kpi);
 
@@ -490,21 +467,21 @@
 	font-weight: 700;
 	line-height: 1.2;
 	letter-spacing: -0.02em;
-	color: var(--ui-ink);
+	color: var(--text-color);
 }
 
 .vm-kpi-hint {
 	overflow: hidden;
 	font-size: 0.75rem;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
 // ---- Status pill ----
 .vm-pill {
-	--tone: var(--ui-good);
-	--tone-bg: var(--ui-good-bg);
+	--tone: #{$color-success};
+	--tone-bg: #{$color-success-soft};
 
 	display: inline-flex;
 	flex: none;
@@ -528,13 +505,13 @@
 	}
 
 	&.is-warn {
-		--tone: var(--ui-warn);
-		--tone-bg: var(--ui-warn-bg);
+		--tone: #{$color-warning};
+		--tone-bg: #{$color-warning-soft};
 	}
 
 	&.is-bad {
-		--tone: var(--ui-bad);
-		--tone-bg: var(--ui-bad-bg);
+		--tone: #{$color-error};
+		--tone-bg: #{$color-error-soft};
 	}
 
 	&.is-off {
@@ -543,8 +520,8 @@
 	}
 
 	&.is-info {
-		--tone: var(--ui-info);
-		--tone-bg: var(--ui-info-bg);
+		--tone: #{$color-info};
+		--tone-bg: #{$color-info-soft};
 	}
 }
 
@@ -567,13 +544,13 @@
 	strong {
 		font-size: 0.9375rem;
 		font-weight: 600;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 
 	span {
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 
 	.vm-empty-action {
@@ -609,7 +586,7 @@
 // ---- Loading placeholder ----
 .vm-skel {
 	height: 3rem;
-	border-radius: var(--ui-radius);
+	border-radius: $border-radius-lg;
 	background: linear-gradient(90deg, #f3f4f8 25%, #eceef4 50%, #f3f4f8 75%);
 	background-size: 200% 100%;
 	animation: vm-shimmer 1.4s ease-in-out infinite;
@@ -657,7 +634,7 @@
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0.75rem 0;
-		border-top: 1px solid var(--ui-line);
+		border-top: 1px solid var(--border-color-soft);
 
 		&:first-child {
 			border-top: 0;
@@ -697,7 +674,7 @@
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 1.4;
-		color: var(--ui-ink);
+		color: var(--text-color);
 		text-overflow: ellipsis;
 		white-space: nowrap;
 
@@ -709,7 +686,7 @@
 	span {
 		font-size: 0.8125rem;
 		line-height: 1.45;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 		overflow-wrap: anywhere;
 	}
 
@@ -720,7 +697,7 @@
 
 	&:is(a):hover strong,
 	a:hover strong {
-		color: var(--ui-accent);
+		color: $theme-color;
 	}
 }
 
@@ -728,20 +705,20 @@
 .vm-chip-link {
 	flex: none;
 	padding: 0.25rem 0.75rem;
-	border: 1px solid var(--ui-border);
+	border: 1px solid var(--border-color);
 	border-radius: 999px;
 	background: #fff;
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: var(--ui-text);
+	color: var(--text-color-2);
 	text-decoration: none;
 	white-space: nowrap;
 	transition: border-color 0.15s, color 0.15s;
 
 	&:hover,
 	&:focus-visible {
-		border-color: var(--ui-accent);
-		color: var(--ui-accent);
+		border-color: $theme-color;
+		color: $theme-color;
 	}
 }
 

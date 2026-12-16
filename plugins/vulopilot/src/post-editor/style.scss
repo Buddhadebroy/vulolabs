@@ -1,9 +1,5 @@
 .vulopilot-seo-panel {
-	padding: 8px 4px;
-
-	.components-base-control {
-		margin-bottom: 16px;
-	}
+	padding: 8px 4px
 }
 
 .vulopilot-seo-score-badges {
@@ -123,11 +119,7 @@
 
 .vulopilot-seo-snippet-editor {
 	margin-top: 16px;
-	padding-top: 4px;
-
-	.components-base-control {
-		margin-bottom: 16px;
-	}
+	padding-top: 4px
 }
 
 .vulopilot-seo-focus-keyword-help {
@@ -394,13 +386,6 @@
 	&__message {
 		flex-grow: 1;
 	}
-
-	&__fix-dropdown .components-button .dashicons {
-		width: 14px;
-		height: 14px;
-		font-size: 14px;
-		margin-left: 2px;
-	}
 }
 
 .vulopilot-seo-checklist__fix-menu {
@@ -408,12 +393,7 @@
 	flex-direction: column;
 	gap: 2px;
 	padding: 4px;
-	min-width: 160px;
-
-	.components-button {
-		justify-content: flex-start;
-		width: 100%;
-	}
+	min-width: 160px
 }
 
 @keyframes vulopilot-seo-highlight-pulse {
@@ -585,14 +565,6 @@
 	margin-bottom: 16px;
 }
 
-.vulopilot-topic-finder-modal {
-	width: min(900px, 90vw);
-
-	.components-tab-panel__tabs {
-		flex-wrap: wrap;
-	}
-}
-
 .vulopilot-keyword-picker {
 	margin-bottom: 12px;
 
@@ -611,12 +583,6 @@
 			&:last-child {
 				border-bottom: none;
 			}
-		}
-
-		.components-button {
-			width: 100%;
-			justify-content: flex-start;
-			padding: 6px 8px;
 		}
 	}
 }

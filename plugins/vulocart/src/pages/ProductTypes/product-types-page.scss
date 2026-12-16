@@ -34,7 +34,7 @@
 		place-items: center;
 		width: 2.25rem;
 		height: 2.25rem;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		background: color-mix(in srgb, var(--color-primary, #5007aa) 9%, #fff);
 		color: var(--color-primary, #5007aa);
 		font-size: 1.0625rem;
@@ -153,8 +153,4 @@
 		}
 	}
 
-	.vulocart-switch:disabled {
-		opacity: 0.5;
-		cursor: default;
-	}
 }

@@ -1,3 +1,4 @@
+@use '../../app/config.scss' as *;
 // Stat tiles above the stock table.
 .vulocart-inv-tiles {
 	display: grid;
@@ -17,7 +18,7 @@
 	gap: 0.25rem;
 	padding: 0.875rem 1rem 0.875rem 1.25rem;
 	border: 1px solid #e6e8f0;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: #fff;
 	overflow: hidden;
 
@@ -82,7 +83,7 @@
 	gap: 0.125rem;
 	padding: 0.75rem 1rem;
 	border: 1px solid #e6e8f0;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	background: #fbfbfe;
 }
 

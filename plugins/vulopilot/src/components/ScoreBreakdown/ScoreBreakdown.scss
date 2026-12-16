@@ -1,3 +1,4 @@
+@use '../config.scss' as *;
 // ScoreBreakdown.tsx: a score ring, then each part of the score with its own colour and bar.
 
 // The ring, coloured by band.
@@ -141,7 +142,7 @@
 	width: 100%;
 	padding: 0.5rem;
 	border: 0;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: none;
 	font: inherit;
 	text-align: left;
@@ -155,7 +156,7 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--color-primary, #5007aa);
+			outline: 2px solid $theme-color;
 			outline-offset: -2px;
 		}
 	}
@@ -168,7 +169,7 @@
 	justify-content: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: var(--vp-part-soft);
 	color: var(--vp-part);
 
@@ -256,7 +257,7 @@
 	div {
 		padding: 0.75rem 0.875rem;
 		border: 1px solid #eef0f6;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		background: #fafafc;
 	}
 

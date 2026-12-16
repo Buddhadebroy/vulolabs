@@ -47,7 +47,7 @@
             align-items: center;
             gap: 0.25rem;
             padding: 0.25rem 0.5rem;
-            border-radius: 0.5rem;
+            border-radius: $border-radius-md;
             border: 1px solid rgb(255 255 255 / 10%);
             font-size: 0.75rem;
             opacity: 0.5;
@@ -95,7 +95,7 @@
 
             input {
                 padding: 0.25rem 0.5rem;
-                border-radius: 0.5rem;
+                border-radius: $border-radius-md;
                 border: 1px solid rgb(255 255 255 / 20%);
                 background-color: rgb(255 255 255 / 5%);
                 outline: none;
@@ -104,7 +104,7 @@
 
         .add-recipient-button {
             padding: 0.25rem 0.5rem;
-            border-radius: 0.5rem;
+            border-radius: $border-radius-md;
             border: 1px dashed rgb(255 255 255 / 20%);
             background: none;
             cursor: pointer;

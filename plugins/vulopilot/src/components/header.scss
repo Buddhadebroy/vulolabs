@@ -1,3 +1,4 @@
+@use './config.scss' as *;
 // ---- The top bar (zyra's HeaderComponent, set up in app.tsx) ----
 // A flat white bar with a hairline, like VuloCart's: the brand and one quiet version pill on the left; the AI
 // credits chip, one search field and the account button on the right. zyra draws the markup; only its look
@@ -100,9 +101,9 @@
 		transition: border-color 0.15s, color 0.15s, background 0.15s;
 
 		&:hover {
-			border-color: var(--color-primary, #5007aa);
+			border-color: $theme-color;
 			background: #faf7ff;
-			color: var(--color-primary, #5007aa);
+			color: $theme-color;
 		}
 	}
 }
@@ -137,7 +138,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--color-primary, #5007aa);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 

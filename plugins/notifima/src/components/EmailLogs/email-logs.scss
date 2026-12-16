@@ -1,3 +1,4 @@
+@use '../config.scss' as *;
 // "Email Logs" landing page (EmailLogs.tsx) - a VuloMail install pitch, styled on the same
 // hero / feature-grid / closing-CTA pattern as Notifima's own Free vs Pro tab
 // (AdminDashboard/free-vs-pro.scss), since this page lives outside #admin-main-wrapper and
@@ -103,7 +104,7 @@
 	height: 3rem;
 	padding: 0 1.75rem;
 	border: 0;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: linear-gradient(135deg, #5007aa, #8b3fd9);
 	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 45%);
 	color: #fff;

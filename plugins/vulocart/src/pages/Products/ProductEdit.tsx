@@ -15,7 +15,7 @@ import axios from 'axios';
 import TaxFields from './TaxFields';
 import { getApiLink } from '@zyra/core';
 import { showErrorToast, showToast, errorMessageOf } from '../../lib/rest-errors';
-import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, SaveStatusComponent } from '@zyra/components';
+import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, SaveStatusComponent, SettingToggle } from '@zyra/components';
 import { TextInput, TextAreaInput, SelectInput, ButtonInput, MultiCheckboxInput, FileInput } from '@zyra/inputs';
 import { EmbedCodeSection } from './EmbedCodeSection';
 import { CollapsibleCard } from './CollapsibleCard';
@@ -1670,19 +1670,11 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							action={
 								<div className="vulocart-card-actions">
 									{ aiSlot( 'inventory' ) }
-									<label className="vulocart-switch-row vulocart-stock-toggle" htmlFor="vulocart-stock-switch">
-										<span>{ __( 'Track stock', 'vulocart' ) }</span>
-										<button
-											type="button"
-											role="switch"
-											id="vulocart-stock-switch"
-											aria-checked={ formData.stockManagement }
-											className={ `vulocart-switch${ formData.stockManagement ? ' is-on' : '' }` }
-											onClick={ () => update( { stockManagement: ! formData.stockManagement } ) }
-										>
-											<span aria-hidden="true" />
-										</button>
-									</label>
+									<SettingToggle
+										label={ __( 'Track stock', 'vulocart' ) }
+										checked={ formData.stockManagement }
+										onChange={ ( stockManagement ) => update( { stockManagement } ) }
+									/>
 								</div>
 							}
 						>

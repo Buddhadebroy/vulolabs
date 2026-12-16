@@ -1,3 +1,4 @@
+@use '../config.scss' as *;
 // VuloPilot's popups (Popup.tsx), drawn like the dashboard: white surfaces, hairlines, one accent colour.
 // zyra owns the frame (.popup-content) and its close icon; both are restyled here only when they hold one of ours.
 
@@ -68,7 +69,7 @@
 	--pm-muted: #6b7086;
 	--pm-line: #f2f3f8;
 	--pm-border: #eceef4;
-	--pm-accent: var(--color-primary, #5007aa);
+	--pm-accent: #{$theme-color};
 
 	box-sizing: border-box;
 	color: var(--pm-text);
@@ -152,7 +153,7 @@
 	margin-top: 0.5rem;
 	padding: 0.875rem 1rem;
 	border: 1px solid #e6dcfa;
-	border-radius: 0.75rem;
+	border-radius: $border-radius-medium;
 	background: #fff;
 	box-shadow: 0 0.5rem 1.5rem -0.75rem rgb(80 7 170 / 25%);
 
@@ -272,7 +273,7 @@
 		margin: 0;
 		padding: 0.875rem;
 		border: 1px solid var(--pm-border);
-		border-radius: 0.75rem;
+		border-radius: $border-radius-medium;
 		background: #fff;
 		transition: border-color 0.15s, box-shadow 0.15s;
 
@@ -321,7 +322,7 @@
 	place-items: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: #f3effd;
 	color: #6d28d9;
 

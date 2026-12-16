@@ -1,3 +1,4 @@
+@use '../../components/config.scss' as *;
 // ---- Security, free (pages/Security). The hero is components/AreaHero; the ring, feed and trend header are the
 // dashboard's (dashboard-widgets/dashboard.scss); the issue list is AI Copilot's (AIAssistant/copilot.scss). ----
 
@@ -25,7 +26,7 @@
 		padding: 0.75rem 0;
 
 		+ li {
-			border-top: 1px solid var(--ui-line);
+			border-top: 1px solid var(--border-color-soft);
 		}
 
 		@media (width <= 760px) {
@@ -44,7 +45,7 @@
 		font-weight: 600;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 }
 
@@ -57,25 +58,25 @@
 
 	&.is-critical,
 	&.is-high {
-		background: var(--ui-bad-bg);
-		color: var(--ui-bad);
+		background: $color-error-soft;
+		color: $color-error;
 	}
 
 	&.is-medium {
-		background: var(--ui-warn-bg);
-		color: var(--ui-warn);
+		background: $color-warning-soft;
+		color: $color-warning;
 	}
 
 	&.is-low {
-		background: var(--ui-info-bg);
-		color: var(--ui-info);
+		background: $color-info-soft;
+		color: $color-info;
 	}
 }
 
 .vp-incident-by,
 .vp-incident-when {
 	font-size: 0.75rem;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 }
 
 .vp-incident-when {

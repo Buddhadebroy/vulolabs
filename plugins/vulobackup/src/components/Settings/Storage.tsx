@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, ModuleGuardComponent, NoticeComponent } from '@zyra/components';
+import { BadgeComponent, CardComponent, ModuleGuardComponent, NoticeComponent, SettingToggle } from '@zyra/components';
 import { ButtonInput, TextAreaInput, TextInput } from '@zyra/inputs';
 import { Row, Section, Sections, Wide } from '../Section';
 import Switch from '../Switch';
@@ -239,20 +239,16 @@ const Storage = () => {
 										</span>
 									</span>
 									<BadgeComponent color={destination.ok ? 'green' : 'red'} text={destination.ok ? __('Connected', 'vulobackup') : __('Failing', 'vulobackup')} />
-									<button
-										type="button"
-										role="switch"
-										aria-checked={destination.enabled}
-										aria-label={sprintf(
+									<SettingToggle
+										label={false}
+										checked={destination.enabled}
+										onChange={(enabled) => act(destination.id, () => apiPost(`destinations/${destination.id}/enabled`, { enabled }))}
+										ariaLabel={sprintf(
 											/* translators: %s: destination name. */
 											__('Send new backups to %s', 'vulobackup'),
 											destination.name || destination.label
 										)}
-										className={`vulobackup-switch${destination.enabled ? ' is-on' : ''}`}
-										onClick={() => act(destination.id, () => apiPost(`destinations/${destination.id}/enabled`, { enabled: !destination.enabled }))}
-									>
-										<span aria-hidden="true" />
-									</button>
+									/>
 								</div>
 								<div className="vulobackup-popup-body">
 									{!destination.ok && destination.message && <NoticeComponent displayPosition="inline-notice" type="error" message={destination.message} />}

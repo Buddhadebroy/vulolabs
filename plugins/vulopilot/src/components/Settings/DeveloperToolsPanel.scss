@@ -67,7 +67,7 @@
 		align-self: start;
 		width: 2.25rem;
 		height: 2.25rem;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		background: color-mix(in srgb, $theme-color 9%, transparent);
 		font-size: 1.125rem;
 		color: $theme-color;
@@ -97,7 +97,6 @@
 		justify-content: flex-end;
 		min-width: 0;
 
-		.toggle-setting-wrapper,
 		.settings-input-content {
 			margin: 0;
 		}

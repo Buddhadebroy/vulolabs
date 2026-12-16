@@ -9,7 +9,7 @@ import {
 	SectionComponent,
 	SettingRowComponent
 } from '@zyra/inputs';
-import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager, PopupComponent } from '@zyra/components';
+import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager, PopupComponent, SettingToggle } from '@zyra/components';
 import ShowProPopup from '../../Popup/Popup';
 import { useSetting } from '../../../contexts/SettingContext';
 
@@ -307,12 +307,12 @@ const SecurityPanel = () => {
 				),
 				desc: row.desc,
 				control: (
-					<input
-						type="checkbox"
-						className="setting-row-checkbox"
+					<SettingToggle
+						label={false}
+						ariaLabel={row.label}
 						checked={isChecked(setting[row.flatKey])}
 						disabled={locked}
-						onChange={(e) => handleChange({ [row.id]: { enable: e.target.checked } })}
+						onChange={(enable) => handleChange({ [row.id]: { enable } })}
 					/>
 				),
 			};

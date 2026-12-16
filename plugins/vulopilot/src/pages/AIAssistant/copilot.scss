@@ -1,3 +1,4 @@
+@use '../../components/config.scss' as *;
 // ---- AI Copilot (pages/AIAssistant): the parts only it draws, in the dashboard's language (ui.scss tokens). ----
 // Layout: .vp-command (dashboard.scss) puts the chat beside the rail, as the dashboard puts Next steps beside it.
 // The shared chat bubbles (components/ChatComposerCard) keep their own look elsewhere; here they are restyled
@@ -41,21 +42,21 @@
 	justify-content: space-between;
 	gap: 1rem;
 	padding: 1.25rem 1.5rem 1rem;
-	border-bottom: 1px solid var(--ui-line);
+	border-bottom: 1px solid var(--border-color-soft);
 
 	h3 {
 		margin: 0;
 		font-size: 1rem;
 		font-weight: 700;
 		line-height: 1.4;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 
 	p {
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 
 	.vp-widget-tool {
@@ -64,8 +65,7 @@
 }
 
 // The guard's "AI Copilot is turned off" state, inside the card.
-.vp-chat > .module-guard,
-.vp-chat .module-guard-wrapper {
+.vp-chat > .module-guard {
 	margin: 1.5rem;
 }
 
@@ -105,13 +105,13 @@
 		margin: 0.625rem 0 0;
 		font-size: 1.125rem;
 		font-weight: 700;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 
 	p {
 		margin: 0 0 1rem;
 		font-size: 0.875rem;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 }
 
@@ -137,14 +137,14 @@
 		min-height: 2.75rem;
 		margin: 0;
 		padding: 0.5rem 0.875rem;
-		border: 1px solid var(--ui-border);
+		border: 1px solid var(--border-color);
 		border-radius: 0.625rem;
 		background: #fff;
-		box-shadow: var(--ui-shadow);
+		box-shadow: $shadow-small;
 		font-size: 0.8125rem;
 		font-weight: 500;
 		line-height: 1.35;
-		color: var(--ui-text);
+		color: var(--text-color-2);
 		text-align: left;
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
@@ -152,23 +152,23 @@
 		i {
 			flex: none;
 			font-size: 0.9375rem;
-			color: var(--ui-muted);
+			color: var(--sub-text-color);
 			transition: color 0.15s;
 		}
 
 		&:hover,
 		&:focus-visible {
-			border-color: var(--ui-accent);
-			box-shadow: var(--ui-shadow-hover);
-			color: var(--ui-accent);
+			border-color: $theme-color;
+			box-shadow: $shadow-hover;
+			color: $theme-color;
 
 			i {
-				color: var(--ui-accent);
+				color: $theme-color;
 			}
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--ui-accent);
+			outline: 2px solid $theme-color;
 			outline-offset: 1px;
 		}
 	}
@@ -193,7 +193,7 @@
 	.chat-message-avatar {
 		width: 2rem;
 		height: 2rem;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		background: #f3effd;
 		color: #6d28d9;
 
@@ -206,13 +206,13 @@
 		flex: 0 1 auto;
 		max-width: min(46rem, 100%);
 		padding: 0.75rem 1rem;
-		border: 1px solid var(--ui-border);
+		border: 1px solid var(--border-color);
 		border-radius: 0.25rem 0.75rem 0.75rem;
 		background: #fff;
-		box-shadow: var(--ui-shadow);
+		box-shadow: $shadow-small;
 		font-size: 0.875rem;
 		line-height: 1.6;
-		color: var(--ui-text);
+		color: var(--text-color-2);
 		overflow-wrap: anywhere;
 
 		> :first-child {
@@ -235,9 +235,9 @@
 		.chat-message-content {
 			border-color: transparent;
 			border-radius: 0.75rem 0.25rem 0.75rem 0.75rem;
-			background: var(--ui-accent-soft);
+			background: $theme-background-color;
 			box-shadow: none;
-			color: var(--ui-ink);
+			color: var(--text-color);
 		}
 	}
 
@@ -248,11 +248,11 @@
 		gap: 0.75rem;
 		margin-top: 0.75rem;
 		padding-top: 0.75rem;
-		border-top: 1px solid var(--ui-line);
+		border-top: 1px solid var(--border-color-soft);
 	}
 
 	.copilot-created-link-anchor {
-		color: var(--ui-accent);
+		color: $theme-color;
 		text-decoration: none;
 
 		&:hover {
@@ -262,7 +262,7 @@
 
 	.copilot-created-undo {
 		margin: 0;
-		color: var(--ui-bad);
+		color: $color-error;
 	}
 }
 
@@ -270,7 +270,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.625rem;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 }
 
 .vp-dots {
@@ -281,7 +281,7 @@
 		width: 0.375rem;
 		height: 0.375rem;
 		border-radius: 50%;
-		background: var(--ui-accent);
+		background: $theme-color;
 		opacity: 0.25;
 		animation: vp-dot 1.2s ease-in-out infinite;
 
@@ -317,7 +317,7 @@
 .vp-chat-note {
 	margin: 0;
 	font-size: 0.8125rem;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 }
 
 // ---- A starter prompt's guided questions, answered by tapping a choice ----
@@ -351,20 +351,20 @@
 		background: #fff;
 		font-size: 0.8125rem;
 		font-weight: 500;
-		color: var(--ui-text);
+		color: var(--text-color-2);
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s, background 0.15s;
 
 		i {
 			font-size: 0.75rem;
-			color: var(--ui-warn);
+			color: $color-warning;
 		}
 
 		&:hover,
 		&:focus-visible {
-			border-color: var(--ui-accent);
-			background: var(--ui-accent-soft);
-			color: var(--ui-accent);
+			border-color: $theme-color;
+			background: $theme-background-color;
+			color: $theme-color;
 		}
 	}
 }
@@ -381,11 +381,11 @@
 		min-height: 2.25rem;
 		padding: 0 0.75rem;
 		border: 1px solid #d9dbe5;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		font-size: 0.8125rem;
 
 		&:focus {
-			border-color: var(--ui-accent);
+			border-color: $theme-color;
 			outline: none;
 			box-shadow: 0 0 0 3px rgb(80 7 170 / 12%);
 		}
@@ -394,8 +394,8 @@
 	button {
 		padding: 0 0.875rem;
 		border: 0;
-		border-radius: 0.5rem;
-		background: var(--ui-accent);
+		border-radius: $border-radius-md;
+		background: $theme-color;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		color: #fff;
@@ -414,12 +414,12 @@
 	background: none;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 	cursor: pointer;
 
 	&:hover,
 	&:focus-visible {
-		color: var(--ui-bad);
+		color: $color-error;
 		text-decoration: underline;
 	}
 }
@@ -430,23 +430,23 @@
 	flex-direction: column;
 	gap: 0.625rem;
 	padding: 1rem 1.5rem 1.25rem;
-	border-top: 1px solid var(--ui-line);
+	border-top: 1px solid var(--border-color-soft);
 	background: #fff;
 }
 
 .vp-composer-box {
 	border: 1px solid #d9dbe5;
-	border-radius: 0.75rem;
+	border-radius: $border-radius-medium;
 	background: #fff;
 	transition: border-color 0.15s, box-shadow 0.15s;
 
 	&:focus-within {
-		border-color: var(--ui-accent);
+		border-color: $theme-color;
 		box-shadow: 0 0 0 3px rgb(80 7 170 / 10%);
 	}
 
 	&.is-locked {
-		background: var(--ui-sunken);
+		background: var(--background-muted);
 	}
 
 	textarea {
@@ -462,7 +462,7 @@
 		font-family: inherit;
 		font-size: 0.9375rem;
 		line-height: 1.5;
-		color: var(--ui-ink);
+		color: var(--text-color);
 		resize: none;
 
 		&:focus {
@@ -471,7 +471,7 @@
 		}
 
 		&::placeholder {
-			color: var(--ui-faint);
+			color: $text-color-faint;
 		}
 
 		&:disabled {
@@ -496,11 +496,11 @@
 	margin: 0;
 	padding: 0 0.625rem;
 	border: 0;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: transparent;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 	cursor: pointer;
 	transition: background 0.15s, color 0.15s;
 
@@ -514,19 +514,19 @@
 		min-width: 1.125rem;
 		height: 1.125rem;
 		border-radius: 999px;
-		background: var(--ui-accent);
+		background: $theme-color;
 		font-size: 0.6875rem;
 		color: #fff;
 	}
 
 	&:hover,
 	&.is-active {
-		background: var(--ui-sunken);
-		color: var(--ui-ink);
+		background: var(--background-muted);
+		color: var(--text-color);
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
 }
@@ -537,25 +537,11 @@
 	gap: 0.5rem;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--ui-text);
-
-	.vp-switch {
-		width: 2.125rem;
-		height: 1.25rem;
-
-		.vp-switch-track::before {
-			width: 0.9375rem;
-			height: 0.9375rem;
-		}
-
-		input:checked + .vp-switch-track::before {
-			transform: translateX(0.875rem);
-		}
-	}
+	color: var(--text-color-2);
 
 	i {
 		font-size: 0.875rem;
-		color: var(--ui-faint);
+		color: $text-color-faint;
 		cursor: help;
 	}
 }
@@ -563,7 +549,7 @@
 .vp-composer-hint {
 	margin-left: auto;
 	font-size: 0.75rem;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 
 	@media (width <= 700px) {
 		display: none;
@@ -580,7 +566,7 @@
 	padding: 0;
 	border: 0;
 	border-radius: 0.625rem;
-	background: var(--ui-accent);
+	background: $theme-color;
 	color: #fff;
 	cursor: pointer;
 	transition: background 0.15s, opacity 0.15s;
@@ -598,7 +584,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 
@@ -624,10 +610,10 @@
 		margin: 0;
 		padding: 0.25rem 0.375rem 0.25rem 0.625rem;
 		border-radius: 999px;
-		background: var(--ui-accent-soft);
+		background: $theme-background-color;
 		font-size: 0.75rem;
 		font-weight: 500;
-		color: var(--ui-accent);
+		color: $theme-color;
 
 		span {
 			overflow: hidden;
@@ -664,13 +650,13 @@
 	overflow-y: auto;
 	padding: 0.875rem 1rem;
 	border: 1px dashed #d9dbe5;
-	border-radius: 0.75rem;
-	background: var(--ui-sunken);
+	border-radius: $border-radius-medium;
+	background: var(--background-muted);
 
 	p {
 		margin: 0 0 0.625rem;
 		font-size: 0.8125rem;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 }
 
@@ -686,11 +672,11 @@
 
 		&:hover strong,
 		&:focus-visible strong {
-			color: var(--ui-accent);
+			color: $theme-color;
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--ui-accent);
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 			border-radius: 0.25rem;
 		}
@@ -708,12 +694,12 @@
 
 // "Start from an issue": a severity dot, the issue, and an Ask button.
 .vp-list.vp-starters > li {
-	--sev: var(--ui-faint);
+	--sev: #{$text-color-faint};
 
 	flex-wrap: nowrap;
 
 	&.is-critical {
-		--sev: var(--ui-bad);
+		--sev: #{$color-error};
 	}
 
 	&.is-high {
@@ -746,12 +732,12 @@
 	align-items: center;
 	gap: 0.3125rem;
 	padding: 0.3125rem 0.75rem;
-	border: 1px solid var(--ui-border);
+	border: 1px solid var(--border-color);
 	border-radius: 999px;
 	background: #fff;
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: var(--ui-accent);
+	color: $theme-color;
 	cursor: pointer;
 	transition: border-color 0.15s, background 0.15s;
 
@@ -761,17 +747,17 @@
 
 	&:hover:not(:disabled),
 	&:focus-visible {
-		border-color: var(--ui-accent);
-		background: var(--ui-accent-soft);
+		border-color: $theme-color;
+		background: $theme-background-color;
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
 
 	&:disabled {
-		color: var(--ui-faint);
+		color: $text-color-faint;
 		cursor: not-allowed;
 	}
 }
@@ -785,12 +771,12 @@
 	}
 
 	&.is-active strong {
-		color: var(--ui-accent);
+		color: $theme-color;
 	}
 
 	&.is-active .vp-list-main span {
 		font-weight: 600;
-		color: var(--ui-good);
+		color: $color-success;
 	}
 }
 
@@ -802,9 +788,9 @@
 	height: 1.875rem;
 	padding: 0;
 	border: 0;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: transparent;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 	cursor: pointer;
 	transition: background 0.15s, color 0.15s;
 
@@ -814,8 +800,8 @@
 
 	&:hover,
 	&:focus-visible {
-		background: var(--ui-sunken);
-		color: var(--ui-accent);
+		background: var(--background-muted);
+		color: $theme-color;
 	}
 }
 
@@ -847,8 +833,8 @@
 	min-width: 0;
 	margin: 0;
 	padding: 1rem 1.125rem;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius);
+	border: 1px solid var(--border-color);
+	border-radius: $border-radius-lg;
 	background: #fff;
 	font: inherit;
 	text-align: left;
@@ -859,21 +845,21 @@
 		font-size: 0.9375rem;
 		font-weight: 600;
 		line-height: 1.4;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 
 	&:hover,
 	&:focus-visible {
 		border-color: #d9dbe5;
-		box-shadow: var(--ui-shadow-hover);
+		box-shadow: $shadow-hover;
 
 		.vp-suggest-cta {
-			color: var(--ui-accent);
+			color: $theme-color;
 		}
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 }
@@ -888,10 +874,10 @@
 	font-weight: 600;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 
 	.is-red & {
-		color: var(--ui-bad);
+		color: $color-error;
 	}
 }
 
@@ -902,11 +888,11 @@
 	margin-left: auto;
 	padding: 0.0625rem 0.5rem;
 	border-radius: 999px;
-	background: var(--ui-accent-soft);
+	background: $theme-background-color;
 	font-size: 0.6875rem;
 	letter-spacing: 0;
 	text-transform: none;
-	color: var(--ui-accent);
+	color: $theme-color;
 
 	i {
 		font-size: 0.6875rem;
@@ -915,7 +901,7 @@
 
 .vp-suggest-detail {
 	font-size: 0.8125rem;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 }
 
 .vp-suggest-cta {
@@ -926,12 +912,12 @@
 	padding-top: 0.625rem;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: var(--ui-text);
+	color: var(--text-color-2);
 	transition: color 0.15s;
 
 	i {
 		font-size: 0.8125rem;
-		color: var(--ui-accent);
+		color: $theme-color;
 	}
 }
 
@@ -945,7 +931,7 @@
 	.vp-section-head p {
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 }
 
@@ -976,7 +962,7 @@
 	justify-content: space-between;
 	gap: 0.75rem 1rem;
 	padding: 1rem 1.5rem;
-	border-bottom: 1px solid var(--ui-line);
+	border-bottom: 1px solid var(--border-color-soft);
 
 	.vp-seg {
 		max-width: 100%;
@@ -997,12 +983,12 @@
 		min-height: 1.875rem;
 		margin: 0;
 		padding: 0 0.75rem;
-		border: 1px solid var(--ui-border);
+		border: 1px solid var(--border-color);
 		border-radius: 999px;
 		background: #fff;
 		font-size: 0.8125rem;
 		font-weight: 500;
-		color: var(--ui-text);
+		color: var(--text-color-2);
 		white-space: nowrap;
 		cursor: pointer;
 		transition: border-color 0.15s, background 0.15s, color 0.15s;
@@ -1010,22 +996,22 @@
 		b {
 			font-size: 0.75rem;
 			font-weight: 600;
-			color: var(--ui-faint);
+			color: $text-color-faint;
 		}
 
 		&:hover {
 			border-color: #d9dbe5;
-			color: var(--ui-ink);
+			color: var(--text-color);
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--ui-accent);
+			outline: 2px solid $theme-color;
 			outline-offset: 1px;
 		}
 
 		&.is-active {
-			border-color: var(--ui-ink);
-			background: var(--ui-ink);
+			border-color: var(--text-color);
+			background: var(--text-color);
 			color: #fff;
 
 			b {
@@ -1050,13 +1036,13 @@
 		margin: 0;
 
 		+ li {
-			border-top: 1px solid var(--ui-line);
+			border-top: 1px solid var(--border-color-soft);
 		}
 	}
 }
 
 .vp-issue-row {
-	--sev: var(--ui-faint);
+	--sev: #{$text-color-faint};
 	--sev-bg: #f3f4f8;
 
 	display: flex;
@@ -1074,35 +1060,35 @@
 	transition: background 0.15s;
 
 	&.is-critical {
-		--sev: var(--ui-bad);
-		--sev-bg: var(--ui-bad-bg);
+		--sev: #{$color-error};
+		--sev-bg: #{$color-error-soft};
 	}
 
 	&.is-high {
 		--sev: #e59a0b;
-		--sev-bg: var(--ui-warn-bg);
+		--sev-bg: #{$color-warning-soft};
 	}
 
 	&.is-medium {
 		--sev: #3b82f6;
-		--sev-bg: var(--ui-info-bg);
+		--sev-bg: #{$color-info-soft};
 	}
 
 	&.is-low .vp-issue-meta em,
 	&.is-info .vp-issue-meta em {
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 
 	&:hover {
 		background: #fcfbff;
 
 		strong {
-			color: var(--ui-accent);
+			color: $theme-color;
 		}
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: -2px;
 	}
 
@@ -1111,11 +1097,11 @@
 		background: #f8f5ff;
 
 		strong {
-			color: var(--ui-accent);
+			color: $theme-color;
 		}
 
 		.vp-issue-go {
-			color: var(--ui-accent);
+			color: $theme-color;
 			opacity: 1;
 		}
 	}
@@ -1144,7 +1130,7 @@
 	place-items: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: var(--sev-bg);
 	color: var(--sev);
 
@@ -1164,7 +1150,7 @@
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 1.4;
-		color: var(--ui-ink);
+		color: var(--text-color);
 		transition: color 0.15s;
 	}
 }
@@ -1176,7 +1162,7 @@
 	align-items: center;
 	gap: 0.375rem;
 	font-size: 0.75rem;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 
 	em {
 		font-size: 0.6875rem;
@@ -1194,11 +1180,11 @@
 	gap: 0.25rem;
 	padding: 0 0.5rem;
 	border-radius: 999px;
-	background: var(--ui-accent-soft);
+	background: $theme-background-color;
 	font-size: 0.6875rem;
 	font-weight: 600;
 	line-height: 1.6;
-	color: var(--ui-accent);
+	color: $theme-color;
 
 	i {
 		font-size: 0.6875rem;
@@ -1210,7 +1196,7 @@
 	overflow: hidden;
 	font-size: 0.8125rem;
 	line-height: 1.5;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 	-webkit-line-clamp: 1;
 	-webkit-box-orient: vertical;
 }
@@ -1219,14 +1205,14 @@
 	flex: none;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: var(--ui-text);
+	color: var(--text-color-2);
 	white-space: nowrap;
 }
 
 .vp-issue-go {
 	flex: none;
 	font-size: 0.625rem;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 	opacity: 0.6;
 	transition: color 0.15s, opacity 0.15s;
 }
@@ -1247,10 +1233,10 @@
 		height: 1.875rem;
 		margin: 0;
 		padding: 0;
-		border: 1px solid var(--ui-border);
-		border-radius: 0.5rem;
+		border: 1px solid var(--border-color);
+		border-radius: $border-radius-md;
 		background: #fff;
-		color: var(--ui-text);
+		color: var(--text-color-2);
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s;
 
@@ -1260,8 +1246,8 @@
 
 		&:hover:not(:disabled),
 		&:focus-visible {
-			border-color: var(--ui-accent);
-			color: var(--ui-accent);
+			border-color: $theme-color;
+			color: $theme-color;
 		}
 
 		&:disabled {

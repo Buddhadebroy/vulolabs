@@ -221,24 +221,6 @@ export const Skeleton = ({ size = 'row' }: { size?: 'row' | 'block' | 'hero' | '
 	<div className={`vm-skel is-${size}`} aria-hidden="true" />
 );
 
-/** An accessible on/off switch. */
-export const Switch = ({
-	checked,
-	onChange,
-	label,
-	disabled = false,
-}: {
-	checked: boolean;
-	onChange: () => void;
-	label: string;
-	disabled?: boolean;
-}) => (
-	<label className={`vulomail-switch${disabled ? ' is-disabled' : ''}`}>
-		<input type="checkbox" role="switch" checked={checked} onChange={onChange} aria-label={label} disabled={disabled} />
-		<span className="vulomail-switch-track" />
-	</label>
-);
-
 /** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
 export const greeting = (): string => {
 	const hour = new Date().getHours();

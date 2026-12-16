@@ -527,7 +527,7 @@ $mvx-info-bg: #eff6ff;
 	min-height: 2.5rem;
 	padding: 0 1.25rem;
 	border: 0;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: linear-gradient(135deg, #5007aa 0%, #7b2ff0 100%);
 	box-shadow: 0 0.5rem 1.25rem -0.5rem rgb(80 7 170 / 55%);
 	color: #fff;

@@ -139,7 +139,7 @@ const AreaHero = ({
 			</div>
 
 			<StatusRowListComponent
-				className="vp-hero-areas"
+				panel
 				title={areasTitle}
 				items={rows.map((area) => ({
 					id: area.id,

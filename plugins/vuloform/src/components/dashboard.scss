@@ -1,3 +1,4 @@
+@use './config.scss' as *;
 // ---- Dashboard (Dashboard.tsx): the parts only it draws. Cards, KPI tiles and lists are ui.scss. ----
 
 // First-send checklist: one soft strip with a pill per step, done steps in green (VuloCart's "Get ready for your
@@ -9,8 +10,8 @@
 	justify-content: space-between;
 	gap: 1rem;
 	padding: 1rem 1.5rem;
-	border: 1px solid var(--ui-border);
-	border-radius: var(--ui-radius);
+	border: 1px solid var(--border-color);
+	border-radius: $border-radius-lg;
 	background: #faf7ff;
 
 	> div {
@@ -22,12 +23,12 @@
 	strong {
 		font-size: 0.9375rem;
 		font-weight: 600;
-		color: var(--ui-ink);
+		color: var(--text-color);
 	}
 
 	span {
 		font-size: 0.8125rem;
-		color: var(--ui-muted);
+		color: var(--sub-text-color);
 	}
 
 	ol {
@@ -47,33 +48,33 @@
 			align-items: center;
 			gap: 0.5rem;
 			padding: 0.4375rem 0.875rem;
-			border: 1px solid var(--ui-border);
+			border: 1px solid var(--border-color);
 			border-radius: 999px;
 			background: #fff;
 			font-size: 0.8125rem;
 			font-weight: 500;
-			color: var(--ui-text);
+			color: var(--text-color-2);
 			text-decoration: none;
 			transition: border-color 0.15s, color 0.15s;
 
 			i {
-				color: var(--ui-accent);
+				color: $theme-color;
 			}
 
 			&:hover,
 			&:focus-visible {
-				border-color: var(--ui-accent);
-				color: var(--ui-accent);
+				border-color: $theme-color;
+				color: $theme-color;
 			}
 		}
 
 		&.is-done a {
 			border-color: #bde8cd;
 			background: #f0fbf4;
-			color: var(--ui-good);
+			color: $color-success;
 
 			i {
-				color: var(--ui-good);
+				color: $color-success;
 			}
 		}
 	}
@@ -94,13 +95,13 @@
 	justify-content: space-between;
 	padding: 0.25rem 0;
 	font-size: 0.6875rem;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 	text-align: right;
 }
 
 .vf-chart-plot {
 	position: relative;
-	border-bottom: 1px solid var(--ui-border);
+	border-bottom: 1px solid var(--border-color);
 	background: repeating-linear-gradient(to bottom, #f1f2f7 0, #f1f2f7 1px, transparent 1px, transparent 50%);
 
 	svg {
@@ -111,7 +112,7 @@
 
 	.vf-chart-line {
 		fill: none;
-		stroke: var(--ui-accent);
+		stroke: $theme-color;
 		stroke-width: 2;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -141,7 +142,7 @@
 		height: 0.625rem;
 		border: 2px solid #fff;
 		border-radius: 50%;
-		background: var(--ui-accent);
+		background: $theme-color;
 		box-shadow: 0 1px 4px rgb(80 7 170 / 45%);
 		transform: translate(-50%, -50%);
 	}
@@ -154,8 +155,8 @@
 	display: flex;
 	flex-direction: column;
 	padding: 0.375rem 0.625rem;
-	border-radius: 0.5rem;
-	background: var(--ui-ink);
+	border-radius: $border-radius-md;
+	background: var(--text-color);
 	color: #fff;
 	font-size: 0.75rem;
 	white-space: nowrap;
@@ -177,5 +178,5 @@
 	justify-content: space-between;
 	padding-top: 0.375rem;
 	font-size: 0.6875rem;
-	color: var(--ui-faint);
+	color: $text-color-faint;
 }

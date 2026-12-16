@@ -1,3 +1,4 @@
+@use '../../app/config.scss' as *;
 $engine-primary: #5007aa;
 $engine-border: #e3e6ef;
 $engine-muted: #6b7280;
@@ -72,7 +73,7 @@ $engine-muted: #6b7280;
 		border-spacing: 0;
 		background: #fff;
 		border: 1px solid $engine-border;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		margin-bottom: 1.25rem;
 		overflow: hidden;
 
@@ -250,7 +251,7 @@ $engine-muted: #6b7280;
 .vulocart-engine-required {
 	background: #fff;
 	border: 1px solid $engine-border;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	padding: 3rem 1.5rem;
 	text-align: center;
 
@@ -260,7 +261,7 @@ $engine-muted: #6b7280;
 		justify-content: center;
 		width: 3rem;
 		height: 3rem;
-		border-radius: 0.75rem;
+		border-radius: $border-radius-medium;
 		background: #f4eefb;
 		color: $engine-primary;
 		font-size: 1.5rem;
@@ -285,7 +286,7 @@ $engine-muted: #6b7280;
 	z-index: 100000;
 	max-width: 24rem;
 	padding: 0.75rem 1rem;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	background: #1f2937;
 	color: #fff;
 	font-size: 0.875rem;
@@ -320,7 +321,7 @@ $engine-muted: #6b7280;
 	width: 100%;
 	margin: 0 0 0.75rem;
 	border: 1px solid #dcdfea;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	background: #fff;
 
 	&:focus-within {
@@ -533,7 +534,7 @@ $engine-muted: #6b7280;
 	.vulocart-engine-button {
 		min-height: 2.5rem;
 		padding: 0 1.25rem;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 	}
 
 	.vulocart-engine-link {

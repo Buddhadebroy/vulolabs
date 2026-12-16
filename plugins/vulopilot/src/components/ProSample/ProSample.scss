@@ -1,8 +1,9 @@
+@use '../config.scss' as *;
 // ProSample.tsx: a Pro-only section's sample content (faded, opens the Pro popup), then a strip with the Pro tag, one
 // line and the action - VuloCart's pattern (vulocart/src/components/Popup/pro-sample.scss) in VuloPilot's tokens.
 .vp-sample {
 	overflow: hidden;
-	border: 1px solid var(--ui-border);
+	border: 1px solid var(--border-color);
 	border-radius: 0.625rem;
 	background: #fff;
 }
@@ -25,7 +26,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: -2px;
 	}
 }
@@ -41,7 +42,7 @@
 	background: #fff;
 	font-size: 0.6875rem;
 	font-weight: 500;
-	color: var(--ui-muted);
+	color: var(--sub-text-color);
 }
 
 .vp-sample-bar {
@@ -49,7 +50,7 @@
 	align-items: center;
 	gap: 0.75rem;
 	padding: 0.75rem 1rem;
-	border-top: 1px solid var(--ui-line);
+	border-top: 1px solid var(--border-color-soft);
 	background: #faf8ff;
 
 	p {
@@ -58,7 +59,7 @@
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.45;
-		color: var(--ui-text);
+		color: var(--text-color-2);
 	}
 
 	@media (width <= 782px) {
@@ -78,10 +79,10 @@
 	gap: 0.25rem;
 	padding: 0.125rem 0.5rem;
 	border-radius: 999px;
-	background: var(--ui-accent-soft);
+	background: $theme-background-color;
 	font-size: 0.6875rem;
 	font-weight: 600;
-	color: var(--ui-accent);
+	color: $theme-color;
 
 	i {
 		font-size: 0.6875rem;
@@ -97,8 +98,8 @@
 	margin: 0;
 	padding: 0 1rem;
 	border: 0;
-	border-radius: 0.5rem;
-	background: var(--ui-accent);
+	border-radius: $border-radius-md;
+	background: $theme-color;
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;
@@ -110,7 +111,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--ui-accent);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 }
@@ -129,5 +130,5 @@
 
 .vp-sample-tag.is-start {
 	background: #eef0f6;
-	color: var(--ui-text);
+	color: var(--text-color-2);
 }

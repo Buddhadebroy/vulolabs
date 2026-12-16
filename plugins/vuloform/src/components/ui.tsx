@@ -221,24 +221,6 @@ export const Skeleton = ({ size = 'row' }: { size?: 'row' | 'block' | 'hero' | '
 	<div className={`vf-skel is-${size}`} aria-hidden="true" />
 );
 
-/** An accessible on/off switch. */
-export const Switch = ({
-	checked,
-	onChange,
-	label,
-	disabled = false,
-}: {
-	checked: boolean;
-	onChange: () => void;
-	label: string;
-	disabled?: boolean;
-}) => (
-	<label className={`vuloform-switch${disabled ? ' is-disabled' : ''}`}>
-		<input type="checkbox" role="switch" checked={checked} onChange={onChange} aria-label={label} disabled={disabled} />
-		<span className="vuloform-switch-track" />
-	</label>
-);
-
 /**
  * An empty list drawn with sample data, the way VuloCart shows a page before it has records: the real table with
  * made-up rows, dimmed and not clickable, and a card over it saying what to do to fill it. Shows what the page will

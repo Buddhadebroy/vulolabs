@@ -1,9 +1,13 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { Delta, ScoreRing, Skeleton, scoreTone } from '../../components/ui';
+import { StatusRowListComponent } from '@zyra/components';
+import type { StatusRowTone } from '@zyra/components';
+import { ScoreRing, Skeleton, scoreTone } from '../../components/ui';
 import { getAreaScores, getRating, getRatingSummary } from './scoring';
 import type { DashboardSummary } from '../../dashboard-widgets/types';
+
+const AREA_TONE: Record<string, StatusRowTone> = { green: 'good', blue: 'info', amber: 'warn', red: 'bad' };
 
 export interface HeroAction {
 	label: string;
@@ -101,26 +105,19 @@ const HealthHero: React.FC<{
 				</div>
 			</div>
 
-			<div className="vp-hero-areas">
-				<span className="vp-hero-areas-title">{__('Scores by area', 'vulopilot')}</span>
-				<ul>
-					{areas.map((area) => (
-						<li key={area.key}>
-							<a href={area.href}>
-								<i className={`adminfont-${area.icon}`} aria-hidden="true" />
-								<span className="vp-area-name">{area.label}</span>
-								<span className="vp-area-bar" aria-hidden="true">
-									<i className={`is-${scoreTone(area.score)}`} style={{ width: `${Math.max(0, Math.min(100, area.score))}%` }} />
-								</span>
-								<span className="vp-area-score">{area.score}</span>
-								<span className="vp-area-delta">
-									<Delta change={area.delta} suffix="" />
-								</span>
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
+			<StatusRowListComponent
+				panel
+				title={__('Scores by area', 'vulopilot')}
+				items={areas.map((area) => ({
+					id: area.key,
+					icon: area.icon,
+					label: area.label,
+					score: area.score,
+					delta: area.delta,
+					href: area.href,
+					tone: AREA_TONE[scoreTone(area.score)],
+				}))}
+			/>
 		</section>
 	);
 };
