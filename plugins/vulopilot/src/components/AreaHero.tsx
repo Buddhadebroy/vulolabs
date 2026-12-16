@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
+import { StatusRowListComponent } from '@zyra/components';
 import { ScoreRing, Skeleton, scoreTone } from './ui';
 import type { FindingGroup } from './Issues/issuesTypes';
 import type { IssueArea } from '../pages/AIAssistant/IssuesList';
 import { getRating } from '../pages/Dashboard/scoring';
 import '../dashboard-widgets/dashboard.scss';
-import './AreaHero.scss';
 
 const SEVERITY_RANK: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
 
@@ -138,28 +138,18 @@ const AreaHero = ({
 				</div>
 			</div>
 
-			<div className="vp-hero-areas">
-				<span className="vp-hero-areas-title">{areasTitle}</span>
-				<ul className="vp-area-list">
-					{rows.map((area) => (
-						<li key={area.id}>
-							<button
-								type="button"
-								className={`is-${area.status.tone}`}
-								disabled={'good' === area.status.tone}
-								onClick={() => onReview(area.id)}
-							>
-								<i className={`adminfont-${area.icon}`} aria-hidden="true" />
-								<span className="vp-area-name">{area.label}</span>
-								<span className="vp-area-state">
-									{'good' === area.status.tone && <i className="adminfont-check" aria-hidden="true" />}
-									{area.status.text}
-								</span>
-							</button>
-						</li>
-					))}
-				</ul>
-			</div>
+			<StatusRowListComponent
+				className="vp-hero-areas"
+				title={areasTitle}
+				items={rows.map((area) => ({
+					id: area.id,
+					icon: area.icon,
+					label: area.label,
+					status: area.status.text,
+					tone: area.status.tone,
+				}))}
+				onSelect={onReview}
+			/>
 		</section>
 	);
 };

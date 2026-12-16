@@ -1,8 +1,7 @@
 @use './config.scss' as *;
 
 // Layout glue for VuloMail's own screens. The shared look (header, cards, tables, settings, empty states) is the
-// VuloCart design layer in design-system.scss; the rules below cover what only VuloMail draws.
-@import './design-system';
+// VuloCart design layer in zyra; the rules below cover what only VuloMail draws.
 @import './ui';
 @import './settings-tools';
 

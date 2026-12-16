@@ -3,7 +3,6 @@
 // VuloPilot's admin look: the VuloCart design layer (design-system.scss), the same one VuloForm and VuloMail use,
 // plus the UI kit (ui.scss) every screen builds on. Loaded once from index.tsx, so Free's screens and every Pro
 // module screen (drawn inside the same `.admin-main-wrapper`) share it.
-@import './design-system';
 @import './ui';
 @import './header';
 @import './settings-pages';

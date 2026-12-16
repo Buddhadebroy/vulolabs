@@ -26,53 +26,6 @@
 		gap: 0.625rem;
 	}
 
-	// ---- Versions: one pill, "Free 1.0.1 | Pro 1.0.1", nothing alarming ----
-	.version-tag {
-		gap: 0;
-		overflow: hidden;
-		border: 1px solid #eceef4;
-		border-radius: 999px;
-		background: #f7f7fa;
-
-		.admin-badge {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.3125rem;
-			margin: 0;
-			padding: 0.3125rem 0.875rem;
-			border: 0;
-			border-radius: 0;
-
-			// zyra tints these purple and red (.zyra-purple / .zyra-red); the pill stays one quiet grey.
-			background: transparent !important;
-			font-size: 0.875rem;
-			font-weight: 500;
-			line-height: 1.5;
-			color: #6b7086 !important;
-
-			i {
-				display: none;
-			}
-
-			b {
-				margin-right: 0.1875rem;
-				font-weight: 600;
-				color: #3c4257;
-			}
-
-			+ .admin-badge {
-				border-left: 1px solid #eceef4;
-			}
-		}
-
-		// The Pro segment: the Pro mark in the accent colour before the label.
-		.admin-badge + .admin-badge i {
-			display: inline-flex;
-			font-size: 1.125rem;
-			color: var(--color-primary, #5007aa);
-		}
-	}
-
 	// ---- Search: scope and query in one rounded field ----
 	.search-field {
 		height: 2.375rem;

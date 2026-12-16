@@ -115,7 +115,7 @@ export function ProductTypesPage() {
 										</div>
 										{ /* The Pro tag only tells an unlicensed store what Pro would add. */ }
 										{ row.pro_only && ! proActive && (
-										<span className="vulocart-type-pro">
+										<span className="vulocart-type-pro zyra-pro-tag">
 											<i className="adminfont-lock" aria-hidden="true" />
 											{ __( 'Pro', 'vulocart' ) }
 										</span>

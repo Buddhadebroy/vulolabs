@@ -10,11 +10,14 @@ import {
 	useModules,
 	useSetting,
 } from '@zyra/core';
-import { NavigatorComponent, type SaveStatus } from '@zyra/components';
+import {
+	NavigatorComponent,
+	useCollapsibleMenu,
+	type SaveStatus,
+} from '@zyra/components';
 import { getTemplateData } from '../../services/templateService';
 import ShowProPopup from '../Popup/Popup';
 import PluginModules from '../Modules/Modules';
-import useCollapsibleMenu from './useCollapsibleMenu';
 
 type NavigatorType = 'settings';
 
@@ -237,7 +240,11 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 	title,
 }) => {
 	const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
-	const { menuClassName, menuToggle } = useCollapsibleMenu();
+	const { menuClassName, menuToggle } = useCollapsibleMenu({
+		storageKey: 'catalogx_settings_menu_collapsed',
+		collapseLabel: __('Collapse menu', 'woocommerce-catalog-enquiry'),
+		expandLabel: __('Expand menu', 'woocommerce-catalog-enquiry'),
+	});
 	const settingsArray = expandSubTabs(
 		getAvailableSettings(
 			getTemplateData(type),

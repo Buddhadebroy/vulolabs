@@ -202,7 +202,7 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 	const card = (
 		<div className={ `vulocart-engine-required${ compact ? ' is-compact' : '' }${ preview ? ' is-floating' : '' }` }>
 			{ preview && needsUpgrade ? (
-				<span className="vulocart-engine-pro-tag">
+				<span className="vulocart-engine-pro-tag zyra-pro-tag">
 					<i className="adminfont-pro-tag" aria-hidden="true" />
 					{ __( 'Pro', 'vulocart' ) }
 				</span>

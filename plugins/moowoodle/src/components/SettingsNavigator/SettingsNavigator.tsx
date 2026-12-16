@@ -270,7 +270,7 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 				Link={Link}
 				settingName={title}
 				// `admin-settings` is the class zyra draws the settings layout under (section menu, one card per section);
-				// `moowoodle-settings` scopes this plugin's own settings tweaks in styles/design-system.scss.
+				// `moowoodle-settings` scopes this plugin's own settings tweaks in zyra.
 				className="admin-settings moowoodle-settings"
 				menuIcon
 				saveStatus={isPanelTab ? undefined : saveStatus}

@@ -29,7 +29,7 @@ interface LicenseFormData {
 	};
 }
 
-/** The section-card frame every settings tab is drawn in (styles/design-system.scss). */
+/** The section-card frame every settings tab is drawn in (zyra). */
 const Card: React.FC<{
 	icon: string;
 	title: string;
