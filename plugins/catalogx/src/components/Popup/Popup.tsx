@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ButtonInput } from '@zyra/inputs';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, ConfirmPopupComponent } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import './Popup.scss';
 import { UTM } from '../../services/links';
@@ -152,30 +152,14 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 
 	if (props.confirmMode) {
 		return (
-			<div className="popup-confirm">
-				<i className="popup-icon adminfont-suspended admin-badge red"></i>
-				<div className="title">
-					{props.title || __('Confirmation', 'woocommerce-catalog-enquiry')}
-				</div>
-				<div className="desc">{props.confirmMessage}</div>
-				<ButtonInput
-					position="center"
-					buttons={[
-						{
-							icon: 'close',
-							text: props.confirmNoText || __('Cancel', 'woocommerce-catalog-enquiry'),
-							color: 'red',
-							onClick: props.onCancel,
-						},
-						{
-							icon: 'delete',
-							text:
-								props.confirmYesText || __('Confirm', 'woocommerce-catalog-enquiry'),
-							onClick: props.onConfirm,
-						},
-					]}
-				/>
-			</div>
+			<ConfirmPopupComponent
+				title={props.title || __('Confirmation', 'woocommerce-catalog-enquiry')}
+				message={props.confirmMessage}
+				confirmText={ props.confirmYesText || __('Confirm', 'woocommerce-catalog-enquiry') }
+				cancelText={ props.confirmNoText || __('Cancel', 'woocommerce-catalog-enquiry') }
+				onConfirm={ props.onConfirm }
+				onCancel={ props.onCancel }
+			/>
 		);
 	}
 

@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import { ButtonInput } from '@zyra/inputs';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, ConfirmPopupComponent } from '@zyra/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import '../Popup/Popup.scss';
 
@@ -235,27 +235,14 @@ const ShowProPopup: React.FC<PopupProps> = (props) => {
 	return (
 		<>
 			{props.confirmMode ? (
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge red"></i>
-					<div className="title">{props.title || 'Confirmation'}</div>
-					<div className="desc">{props.confirmMessage}</div>
-					<ButtonInput
-						position="center"
-						buttons={[
-							{
-								icon: 'close',
-								text: props.confirmNoText || 'Cancel',
-								color: 'red',
-								onClick: props.onCancel,
-							},
-							{
-								icon: 'delete',
-								text: props.confirmYesText || 'Confirm',
-								onClick: props.onConfirm,
-							},
-						]}
-					/>
-				</div>
+				<ConfirmPopupComponent
+					title={props.title || 'Confirmation'}
+					message={props.confirmMessage}
+					confirmText={ props.confirmYesText || 'Confirm' }
+					cancelText={ props.confirmNoText || 'Cancel' }
+					onConfirm={ props.onConfirm }
+					onCancel={ props.onCancel }
+				/>
 			) : props.moduleName ? (
 				<div className="popup-wrapper">
 					<div className="popup-header">

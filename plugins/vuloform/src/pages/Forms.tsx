@@ -8,6 +8,7 @@ import {
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	PopupComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '../components/TableCard/TableCard';
@@ -924,19 +925,15 @@ const Forms = () => {
 				width={31.25}
 				height="auto"
 			>
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge zyra-red" />
-					<div className="title">
-						{1 === toDelete?.length
+				<ConfirmPopupComponent
+					title={ 1 === toDelete?.length
 							? __('Delete this form?', 'vuloform')
 							: sprintf(
 									/* translators: %d: number of forms. */
 									__('Delete %d forms?', 'vuloform'),
 									toDelete?.length ?? 0
-								)}
-					</div>
-					<div className="desc">
-						{1 === toDelete?.length
+								) }
+					message={ 1 === toDelete?.length
 							? sprintf(
 									/* translators: 1: form title, 2: number of submissions. */
 									_n(
@@ -951,29 +948,17 @@ const Forms = () => {
 							: __(
 									'The selected forms and all their submissions, including uploaded files, will be permanently deleted.',
 									'vuloform'
-								)}
-					</div>
-					<ButtonInput
-						position="center"
-						buttons={[
-							{
-								icon: 'close',
-								text: __('Cancel', 'vuloform'),
-								color: 'red',
-								disabled: isBusy,
-								onClick: () => setToDelete(null),
-							},
-							{
-								icon: 'delete',
-								text: isBusy
-									? __('Deleting…', 'vuloform')
-									: __('Delete', 'vuloform'),
-								disabled: isBusy,
-								onClick: confirmDelete,
-							},
-						]}
-					/>
-				</div>
+								) }
+					confirmText={
+						isBusy
+							? __('Deleting…', 'vuloform')
+							: __('Delete', 'vuloform')
+					}
+					cancelText={ __('Cancel', 'vuloform') }
+					disabled={ isBusy }
+					onConfirm={ confirmDelete }
+					onCancel={ () => setToDelete(null) }
+				/>
 			</PopupComponent>
 		</>
 	);

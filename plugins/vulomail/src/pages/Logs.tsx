@@ -9,6 +9,7 @@ import {
 	NavigatorHeaderComponent,
 	NoticeComponent,
 	PopupComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableCard } from '../components/TableCard/TableCard';
@@ -1153,10 +1154,8 @@ const Logs = () => {
 				width={31.25}
 				height="auto"
 			>
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge zyra-red" />
-					<div className="title">
-						{'all' === toDelete
+				<ConfirmPopupComponent
+					title={ 'all' === toDelete
 							? __('Delete all logs?', 'vulomail')
 							: sprintf(
 									/* translators: %d: number of log entries. */
@@ -1167,10 +1166,8 @@ const Logs = () => {
 										'vulomail'
 									),
 									toDelete?.length ?? 0
-								)}
-					</div>
-					<div className="desc">
-						{'all' === toDelete
+								) }
+					message={ 'all' === toDelete
 							? __(
 									'Every email and SMS log entry will be permanently deleted. This cannot be undone.',
 									'vulomail'
@@ -1178,29 +1175,17 @@ const Logs = () => {
 							: __(
 									'The message and its delivery details will be permanently deleted. This cannot be undone.',
 									'vulomail'
-								)}
-					</div>
-					<ButtonInput
-						position="center"
-						buttons={[
-							{
-								icon: 'close',
-								text: __('Cancel', 'vulomail'),
-								color: 'red',
-								disabled: isBusy,
-								onClick: () => setToDelete(null),
-							},
-							{
-								icon: 'delete',
-								text: isBusy
-									? __('Deleting…', 'vulomail')
-									: __('Delete', 'vulomail'),
-								disabled: isBusy,
-								onClick: confirmDelete,
-							},
-						]}
-					/>
-				</div>
+								) }
+					confirmText={
+						isBusy
+							? __('Deleting…', 'vulomail')
+							: __('Delete', 'vulomail')
+					}
+					cancelText={ __('Cancel', 'vulomail') }
+					disabled={ isBusy }
+					onConfirm={ confirmDelete }
+					onCancel={ () => setToDelete(null) }
+				/>
 			</PopupComponent>
 		</>
 	);

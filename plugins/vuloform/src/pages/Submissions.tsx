@@ -10,6 +10,7 @@ import {
 	NavigatorHeaderComponent,
 	NoticeComponent,
 	PopupComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '../components/TableCard/TableCard';
@@ -998,10 +999,8 @@ const Submissions = () => {
 				width={31.25}
 				height="auto"
 			>
-				<div className="popup-confirm">
-					<i className="popup-icon adminfont-suspended admin-badge zyra-red" />
-					<div className="title">
-						{sprintf(
+				<ConfirmPopupComponent
+					title={sprintf(
 							/* translators: %d: number of submissions. */
 							_n(
 								'Delete %d submission?',
@@ -1011,30 +1010,15 @@ const Submissions = () => {
 							),
 							toDelete?.length ?? 0
 						)}
-					</div>
-					<div className="desc">
-						{__(
+					message={__(
 							'Any files uploaded with them are deleted too. This cannot be undone.',
 							'vuloform'
 						)}
-					</div>
-					<ButtonInput
-						position="center"
-						buttons={[
-							{
-								icon: 'close',
-								text: __('Cancel', 'vuloform'),
-								color: 'red',
-								onClick: () => setToDelete(null),
-							},
-							{
-								icon: 'delete',
-								text: __('Delete', 'vuloform'),
-								onClick: remove,
-							},
-						]}
-					/>
-				</div>
+					confirmText={ __('Delete', 'vuloform') }
+					cancelText={ __('Cancel', 'vuloform') }
+					onConfirm={ remove }
+					onCancel={ () => setToDelete(null) }
+				/>
 			</PopupComponent>
 		</>
 	);
