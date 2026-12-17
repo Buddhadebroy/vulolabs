@@ -6,7 +6,6 @@ import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
 import ShowProPopup from '../../Popup/Popup';
 import { vuloFormPreviewLabels } from '../../../services/vuloFormPreviewLabels';
-import '../../Popup/locked-preview.scss';
 
 /** Settings → Wholesale: default name/email fields shown when VuloForm isn't active. */
 const DefaultWholesaleFields: React.FC<{
@@ -35,9 +34,9 @@ const DefaultWholesaleFields: React.FC<{
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
 
-		<div className="cx-locked" style={{ minHeight: '16rem' }}>
+		<div className="zyra-locked" style={{ minHeight: '16rem' }}>
 			<div
-				className="cx-locked-preview"
+				className="zyra-locked-preview"
 				style={{ maxHeight: '16rem' }}
 				aria-hidden="true"
 				{...({ inert: '' } as Record<string, unknown>)}
@@ -58,9 +57,9 @@ const DefaultWholesaleFields: React.FC<{
 				</FormGroupWrapperComponent>
 			</div>
 
-			<div className="cx-locked-overlay">
-				<div className="cx-locked-card">
-					<span className="cx-locked-icon" aria-hidden="true">
+			<div className="zyra-locked-overlay">
+				<div className="zyra-locked-card">
+					<span className="zyra-locked-icon" aria-hidden="true">
 						<i className="adminfont-form" />
 					</span>
 					<h2>{__('Qualify wholesale buyers upfront', 'woocommerce-catalog-enquiry')}</h2>
@@ -70,14 +69,14 @@ const DefaultWholesaleFields: React.FC<{
 							'woocommerce-catalog-enquiry'
 						)}
 					</p>
-					<div className="cx-locked-actions">
-						<a className="cx-locked-button" href={wholesale.plugin_url}>
+					<div className="zyra-locked-actions">
+						<a className="zyra-locked-button" href={wholesale.plugin_url}>
 							{wholesale.can_activate
 								? __('Activate VuloForm', 'woocommerce-catalog-enquiry')
 								: __('Install VuloForm for free', 'woocommerce-catalog-enquiry')}
 						</a>
 						<a
-							className="cx-locked-link"
+							className="zyra-locked-link"
 							href="https://wordpress.org/plugins/vuloform/"
 							target="_blank"
 							rel="noopener noreferrer"

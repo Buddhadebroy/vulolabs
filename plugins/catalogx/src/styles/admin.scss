@@ -2,9 +2,8 @@
 
 // Entry stylesheet for the CatalogX admin app (imported once, from src/app.tsx).
 
-// design-system.scss restyles zyra's building blocks; _table-and-controls.scss fixes the table, select and page
-// container spacing. The rules below cover what only CatalogX renders.
-@use './table-and-controls';
+// The shared look (building blocks, tables, selects, page spacing) comes from zyra.
+// The rules below cover what only CatalogX renders.
 
 // Settings → System: the log viewer (zyra's `log` field) takes the full width of its card instead of the control
 // column of the two-column row.

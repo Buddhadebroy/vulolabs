@@ -9,11 +9,12 @@
  * The builder itself now opens in a popup rather than sitting inline on the settings tab, and only
  * while VuloMail is installed/active -- otherwise the tab shows the real template rendered to HTML
  * (via `renderBlocksToHTML`, in a sandboxed iframe), dimmed, with an install/activate prompt
- * floating over it, same `mvx-locked*` pattern `RegistrationFormPanel.tsx` uses.
+ * floating over it, same `zyra-locked*` pattern `RegistrationFormPanel.tsx` uses.
  *
  * This diverges from CatalogX's identical copy of this file (which has no such VuloMail gate) --
  * a MultiVendorX-specific change, not one to port back there.
  */
+import '../../Popup/email-preview-frame.scss';
 import { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { FIELD_REGISTRY } from '@zyra/core';
@@ -31,7 +32,6 @@ import type {
 	EmailTemplate,
 	LegacyEmailBlock,
 } from '@zyra/builderform';
-import '../../Popup/locked-preview.scss';
 
 interface SavedEmailTemplate {
 	id: string;
@@ -228,12 +228,12 @@ const EmailTemplateField = ({
 
 	if (!installed) {
 		// No button/popup to click through -- the real template preview and the install prompt are
-		// both shown directly on the tab, same `mvx-locked*` dimmed-preview-plus-floating-card
+		// both shown directly on the tab, same `zyra-locked*` dimmed-preview-plus-floating-card
 		// pattern `RegistrationFormPanel.tsx` uses.
 		return (
-			<div className="mvx-locked" style={{ minHeight: '20rem' }}>
+			<div className="zyra-locked" style={{ minHeight: '20rem' }}>
 				<div
-					className="mvx-locked-preview"
+					className="zyra-locked-preview"
 					style={{ maxHeight: '20rem' }}
 					aria-hidden="true"
 					{...({ inert: '' } as Record<string, unknown>)}
@@ -241,9 +241,9 @@ const EmailTemplateField = ({
 					{previewFrameEl}
 				</div>
 
-				<div className="mvx-locked-overlay">
-					<div className="mvx-locked-card">
-						<span className="mvx-locked-icon" aria-hidden="true">
+				<div className="zyra-locked-overlay">
+					<div className="zyra-locked-card">
+						<span className="zyra-locked-icon" aria-hidden="true">
 							<i className="adminfont-form" />
 						</span>
 						<h2>
@@ -258,9 +258,9 @@ const EmailTemplateField = ({
 								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
-						<div className="mvx-locked-actions">
+						<div className="zyra-locked-actions">
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={multivendorxAppLocalizer.vulomail?.plugin_url}
 							>
 								{multivendorxAppLocalizer.vulomail?.can_activate
@@ -268,7 +268,7 @@ const EmailTemplateField = ({
 									: __('Install VuloMail for free', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
-								className="mvx-locked-link"
+								className="zyra-locked-link"
 								href="https://wordpress.org/plugins/vulomail/"
 								target="_blank"
 								rel="noopener noreferrer"

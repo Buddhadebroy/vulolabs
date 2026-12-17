@@ -4,7 +4,6 @@ import { __, sprintf } from '@wordpress/i18n';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
 import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
-import '../Popup/locked-preview.scss';
 
 /** Settings → Subscription Form Designer: default email field shown when VuloForm isn't active. */
 const DefaultSubscriptionField: React.FC = () => (
@@ -22,9 +21,9 @@ const DefaultSubscriptionField: React.FC = () => (
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
 
-		<div className="nf-locked" style={{ minHeight: '20rem' }}>
+		<div className="zyra-locked" style={{ minHeight: '20rem' }}>
 			<div
-				className="nf-locked-preview"
+				className="zyra-locked-preview"
 				style={{ maxHeight: '20rem' }}
 				aria-hidden="true"
 				{...({ inert: '' } as Record<string, unknown>)}
@@ -51,9 +50,9 @@ const DefaultSubscriptionField: React.FC = () => (
 				</FormGroupWrapperComponent>
 			</div>
 
-			<div className="nf-locked-overlay">
-				<div className="nf-locked-card">
-					<span className="nf-locked-icon" aria-hidden="true">
+			<div className="zyra-locked-overlay">
+				<div className="zyra-locked-card">
+					<span className="zyra-locked-icon" aria-hidden="true">
 						<i className="adminfont-form" />
 					</span>
 					<h2>{__('Catch every restock sale', 'woocommerce-product-stock-alert')}</h2>
@@ -63,9 +62,9 @@ const DefaultSubscriptionField: React.FC = () => (
 							'woocommerce-product-stock-alert'
 						)}
 					</p>
-					<div className="nf-locked-actions">
+					<div className="zyra-locked-actions">
 						<a
-							className="nf-locked-button"
+							className="zyra-locked-button"
 							href={notifimaAppLocalizer.vuloform.plugin_url}
 						>
 							{notifimaAppLocalizer.vuloform.can_activate
@@ -73,7 +72,7 @@ const DefaultSubscriptionField: React.FC = () => (
 								: __('Install VuloForm for free', 'woocommerce-product-stock-alert')}
 						</a>
 						<a
-							className="nf-locked-link"
+							className="zyra-locked-link"
 							href="https://wordpress.org/plugins/vuloform/"
 							target="_blank"
 							rel="noopener noreferrer"

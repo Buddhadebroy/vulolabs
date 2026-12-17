@@ -257,7 +257,7 @@ const Rules = () => {
                             actions: tableProps?.setAddingNewRule ? (
                                 <button
                                     type="button"
-                                    className="cx-locked-button"
+                                    className="zyra-locked-button"
                                     onClick={() =>
                                         tableProps.setAddingNewRule(true)
                                     }

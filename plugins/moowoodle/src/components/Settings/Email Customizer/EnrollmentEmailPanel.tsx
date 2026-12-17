@@ -2,7 +2,6 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
-import '../../Popup/locked-preview.scss';
 
 /** Sample values so the admin preview reads like a real enrollment instead of raw `{tag}` placeholders. */
 const demoTags = {
@@ -53,9 +52,9 @@ const EnrollmentEmailPanel: React.FC = () => {
 		}}body{padding:1rem}</style></head><body>${previewHtml}</body></html>`;
 
 		return (
-			<div className="mw-locked" style={{ minHeight: '20rem' }}>
+			<div className="zyra-locked" style={{ minHeight: '20rem' }}>
 				<div
-					className="mw-locked-preview"
+					className="zyra-locked-preview"
 					style={{ maxHeight: '20rem' }}
 					aria-hidden="true"
 					{...({ inert: '' } as Record<string, unknown>)}
@@ -77,9 +76,9 @@ const EnrollmentEmailPanel: React.FC = () => {
 					/>
 				</div>
 
-				<div className="mw-locked-overlay">
-					<div className="mw-locked-card">
-						<span className="mw-locked-icon" aria-hidden="true">
+				<div className="zyra-locked-overlay">
+					<div className="zyra-locked-card">
+						<span className="zyra-locked-icon" aria-hidden="true">
 							<i className="adminfont-mail" />
 						</span>
 						<h2>
@@ -94,15 +93,15 @@ const EnrollmentEmailPanel: React.FC = () => {
 								'moowoodle'
 							)}
 						</p>
-						<div className="mw-locked-actions">
+						<div className="zyra-locked-actions">
 							<a
-								className="mw-locked-button"
+								className="zyra-locked-button"
 								href={moowoodleAppLocalizer.vulomail.plugin_url}
 							>
 								{__('Install VuloMail for free', 'moowoodle')}
 							</a>
 							<a
-								className="mw-locked-link"
+								className="zyra-locked-link"
 								href="https://wordpress.org/plugins/vulomail/"
 								target="_blank"
 								rel="noopener noreferrer"

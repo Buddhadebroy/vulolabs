@@ -269,14 +269,14 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 								{onAddStore && (
 									<button
 										type="button"
-										className="mvx-locked-button"
+										className="zyra-locked-button"
 										onClick={onAddStore}
 									>
 										{__('Add a store', 'dc-woocommerce-multi-vendor')}
 									</button>
 								)}
 								<a
-									className="mvx-locked-link"
+									className="zyra-locked-link"
 									href="#&tab=settings&subtab=registration"
 								>
 									{__('Set up registration', 'dc-woocommerce-multi-vendor')}

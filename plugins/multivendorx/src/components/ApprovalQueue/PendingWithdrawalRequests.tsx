@@ -171,13 +171,13 @@ const PendingWithdrawal: React.FC<object> = () => {
 				actions: (
 					<>
 						<a
-							className="mvx-locked-button"
+							className="zyra-locked-button"
 							href={'#&tab=settings&subtab=payouts'}
 						>
 							{__('Payout settings', 'dc-woocommerce-multi-vendor')}
 						</a>
 						<a
-							className="mvx-locked-link"
+							className="zyra-locked-link"
 							href={'#&tab=transaction-history'}
 						>
 							{__('Transaction history', 'dc-woocommerce-multi-vendor')}

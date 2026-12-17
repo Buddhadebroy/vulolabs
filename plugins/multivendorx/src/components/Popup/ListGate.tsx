@@ -73,7 +73,7 @@ export function ListGate({
 				)}
 				actions={
 					<a
-						className="mvx-locked-button"
+						className="zyra-locked-button"
 						href={`${multivendorxAppLocalizer.admin_dashboard_url}#&tab=settings&subtab=modules&module=${module.id}`}
 					>
 						{__('Open Modules', 'dc-woocommerce-multi-vendor')}

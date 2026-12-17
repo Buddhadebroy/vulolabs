@@ -65,7 +65,7 @@ export function ListGate({
 				)}
 				actions={
 					<a
-						className="cx-locked-button"
+						className="zyra-locked-button"
 						href={`#&tab=settings&subtab=modules&module=${module.id}`}
 					>
 						{__('Open Modules', 'woocommerce-catalog-enquiry')}

@@ -2,7 +2,6 @@
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
-import '../../Popup/locked-preview.scss';
 
 /** Sample values so the admin preview reads like a real enquiry instead of raw `{tag}` placeholders. */
 const demoTags = {
@@ -56,9 +55,9 @@ const EnquiryEmailPanel: React.FC = () => {
 		}}body{padding:1rem}</style></head><body>${previewHtml}</body></html>`;
 
 		return (
-			<div className="cx-locked" style={{ minHeight: '20rem' }}>
+			<div className="zyra-locked" style={{ minHeight: '20rem' }}>
 				<div
-					className="cx-locked-preview"
+					className="zyra-locked-preview"
 					style={{ maxHeight: '20rem' }}
 					aria-hidden="true"
 					{...({ inert: '' } as Record<string, unknown>)}
@@ -80,9 +79,9 @@ const EnquiryEmailPanel: React.FC = () => {
 					/>
 				</div>
 
-				<div className="cx-locked-overlay">
-					<div className="cx-locked-card">
-						<span className="cx-locked-icon" aria-hidden="true">
+				<div className="zyra-locked-overlay">
+					<div className="zyra-locked-card">
+						<span className="zyra-locked-icon" aria-hidden="true">
 							<i className="adminfont-form" />
 						</span>
 						<h2>
@@ -94,15 +93,15 @@ const EnquiryEmailPanel: React.FC = () => {
 								'woocommerce-catalog-enquiry'
 							)}
 						</p>
-						<div className="cx-locked-actions">
+						<div className="zyra-locked-actions">
 							<a
-								className="cx-locked-button"
+								className="zyra-locked-button"
 								href={catalogxAppLocalizer.vulomail_enquiry.plugin_url}
 							>
 								{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
 							</a>
 							<a
-								className="cx-locked-link"
+								className="zyra-locked-link"
 								href="https://wordpress.org/plugins/vulomail/"
 								target="_blank"
 								rel="noopener noreferrer"

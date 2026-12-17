@@ -304,13 +304,13 @@ const Course: React.FC = () => {
 							actions={
 								<>
 									<a
-										className="mw-locked-button"
+										className="zyra-locked-button"
 										href="#&tab=synchronization&subtab=synchronize-course"
 									>
 										{__('Sync courses', 'moowoodle')}
 									</a>
 									<a
-										className="mw-locked-link"
+										className="zyra-locked-link"
 										href="#&tab=settings&subtab=connection-access"
 									>
 										{__('Connect Moodle™', 'moowoodle')}

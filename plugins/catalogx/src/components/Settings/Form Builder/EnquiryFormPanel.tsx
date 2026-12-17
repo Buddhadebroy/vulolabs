@@ -5,7 +5,6 @@ import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@z
 import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
 import { vuloFormPreviewLabels } from '../../../services/vuloFormPreviewLabels';
-import '../../Popup/locked-preview.scss';
 
 const DefaultEnquiryFields: React.FC = () => (
 	<CardComponent
@@ -25,9 +24,9 @@ const DefaultEnquiryFields: React.FC = () => (
 			</FormGroupComponent>
 		</FormGroupWrapperComponent>
 
-		<div className="cx-locked" style={{ minHeight: '20rem' }}>
+		<div className="zyra-locked" style={{ minHeight: '20rem' }}>
 			<div
-				className="cx-locked-preview"
+				className="zyra-locked-preview"
 				style={{ maxHeight: '20rem' }}
 				aria-hidden="true"
 				{...({ inert: '' } as Record<string, unknown>)}
@@ -48,9 +47,9 @@ const DefaultEnquiryFields: React.FC = () => (
 				</FormGroupWrapperComponent>
 			</div>
 
-			<div className="cx-locked-overlay">
-				<div className="cx-locked-card">
-					<span className="cx-locked-icon" aria-hidden="true">
+			<div className="zyra-locked-overlay">
+				<div className="zyra-locked-card">
+					<span className="zyra-locked-icon" aria-hidden="true">
 						<i className="adminfont-form" />
 					</span>
 					<h2>
@@ -62,9 +61,9 @@ const DefaultEnquiryFields: React.FC = () => (
 							'woocommerce-catalog-enquiry'
 						)}
 					</p>
-					<div className="cx-locked-actions">
+					<div className="zyra-locked-actions">
 						<a
-							className="cx-locked-button"
+							className="zyra-locked-button"
 							href={catalogxAppLocalizer.vuloform_enquiry.plugin_url}
 						>
 							{catalogxAppLocalizer.vuloform_enquiry.can_activate
@@ -72,7 +71,7 @@ const DefaultEnquiryFields: React.FC = () => (
 								: __('Install VuloForm for free', 'woocommerce-catalog-enquiry')}
 						</a>
 						<a
-							className="cx-locked-link"
+							className="zyra-locked-link"
 							href="https://wordpress.org/plugins/vuloform/"
 							target="_blank"
 							rel="noopener noreferrer"

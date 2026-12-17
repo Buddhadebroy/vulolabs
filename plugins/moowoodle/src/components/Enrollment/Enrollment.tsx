@@ -189,13 +189,13 @@ const Enrollment: React.FC = () => {
 								actions={
 									<>
 										<a
-											className="mw-locked-button"
+											className="zyra-locked-button"
 											href="#&tab=courses"
 										>
 											{__('Go to courses', 'moowoodle')}
 										</a>
 										<a
-											className="mw-locked-link"
+											className="zyra-locked-link"
 											href="#&tab=settings&subtab=course-enrollment"
 										>
 											{__(

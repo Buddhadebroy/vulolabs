@@ -153,7 +153,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				),
 				actions: (
 					<>
-						<a className="mvx-locked-button" href={'#&tab=stores'}>
+						<a className="zyra-locked-button" href={'#&tab=stores'}>
 							{__('View all stores', 'dc-woocommerce-multi-vendor')}
 						</a>
 					</>

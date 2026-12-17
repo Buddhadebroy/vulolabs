@@ -281,13 +281,13 @@ const PendingCoupons: React.FC<object> = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={'#&tab=settings&subtab=store-permissions'}
 							>
 								{__('Store permissions', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
-								className="mvx-locked-link"
+								className="zyra-locked-link"
 								href={`${multivendorxAppLocalizer.admin_url}edit.php?post_type=shop_coupon`}
 							>
 								{__('View coupons', 'dc-woocommerce-multi-vendor')}

@@ -209,13 +209,13 @@ const QuoteRequests = () => {
                             actions: (
                                 <>
                                     <a
-                                        className="cx-locked-button"
+                                        className="zyra-locked-button"
                                         href="#&tab=settings&subtab=customer-engagement"
                                     >
                                         {__('Review the quote button', 'woocommerce-catalog-enquiry')}
                                     </a>
                                     <a
-                                        className="cx-locked-link"
+                                        className="zyra-locked-link"
                                         href="admin-ajax.php?action=add_quote_from_adminend"
                                     >
                                         {__('Create a quote yourself', 'woocommerce-catalog-enquiry')}

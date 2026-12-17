@@ -9,7 +9,6 @@ import {
 } from '@zyra/components';
 import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
-import '../../Popup/locked-preview.scss';
 
 /** Settings → Registration: default store name/email fields shown when VuloForm isn't active. */
 const DefaultRegistrationFields: React.FC = () => (
@@ -46,9 +45,9 @@ const DefaultRegistrationFields: React.FC = () => (
 				</FormGroupComponent>
 			</FormGroupWrapperComponent>
 
-			<div className="mvx-locked" style={{ minHeight: '24rem' }}>
+			<div className="zyra-locked" style={{ minHeight: '24rem' }}>
 				<div
-					className="mvx-locked-preview"
+					className="zyra-locked-preview"
 					style={{ maxHeight: '24rem' }}
 					aria-hidden="true"
 					{...({ inert: '' } as Record<string, unknown>)}
@@ -81,9 +80,9 @@ const DefaultRegistrationFields: React.FC = () => (
 					</FormGroupWrapperComponent>
 				</div>
 
-				<div className="mvx-locked-overlay">
-					<div className="mvx-locked-card">
-						<span className="mvx-locked-icon" aria-hidden="true">
+				<div className="zyra-locked-overlay">
+					<div className="zyra-locked-card">
+						<span className="zyra-locked-icon" aria-hidden="true">
 							<i className="adminfont-form" />
 						</span>
 						<h2>
@@ -98,9 +97,9 @@ const DefaultRegistrationFields: React.FC = () => (
 								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
-						<div className="mvx-locked-actions">
+						<div className="zyra-locked-actions">
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={multivendorxAppLocalizer.vuloform.plugin_url}
 							>
 								{multivendorxAppLocalizer.vuloform.can_activate
@@ -111,7 +110,7 @@ const DefaultRegistrationFields: React.FC = () => (
 									: __('Install VuloForm for free', 'dc-woocommerce-multi-vendor')}
 							</a>
 							<a
-								className="mvx-locked-link"
+								className="zyra-locked-link"
 								href="https://wordpress.org/plugins/vuloform/"
 								target="_blank"
 								rel="noopener noreferrer"
