@@ -104,7 +104,7 @@
 		&:focus {
 			outline: none;
 			border-color: $theme-color;
-			box-shadow: 0 0 0 3px $color-primary-background;
+			box-shadow: 0 0 0 3px $theme-background-color;
 		}
 
 		&:disabled {

@@ -1,26 +1,5 @@
- $theme-color: var(--color-primary);
- $color-white: var(--color-white);
- $color-black: var(--color-black);
- $color-active: var(--color-primary);
- $text-color: var(--text-color);
- $sub-text-color: var(--sub-text-color);
- $background-color: var(--background-color);
- $background-white: var(--background-white);
- $theme-background-color: var(--background-primary);
- $border-light-small: var(--border-width, 0.063rem) solid var(--border-color);
- $border-light-medium: var(--border-width-medium, 0.120rem) solid var(--border-color);
- $border-black-small: var(--border-width, 0.063rem) solid var(--border-color);
- $border-theme-small: var(--border-width, 0.063rem) solid var(--color-primary);
- $border-theme-medium: var(--border-width-theme-medium, 0.115rem) solid var(--color-primary);
- $border-radius-small: 0.25rem;
- $accent-color: #e35047;
- $box-shadow: var(--box-shadow-size, 0 0.125rem 0.5rem 0) var(--box-shadow);
- $box-shadow-theme: 0 0.125rem 0.5rem 0 #65438fae;
- $background-muted: var(--background-muted);
- $text-color-2: var(--text-color-2);
- $border-color: var(--border-color);
- $border-color-soft: var(--border-color-soft, #eef0f6);
- $border-radius-md: var(--border-radius-md, 0.5rem);
-$border-radius-sm: var(--border-radius-sm, 0.375rem);
-$border-radius-medium: var(--border-radius-medium, 0.75rem);
-$border-radius-large: var(--border-radius-large, 2rem);
+// This plugin's Sass theme: zyra's variables (@multivendorx/zyra/scss/variables) with the few values it changes.
+// A variable zyra has is overridden in the `with (...)` list; one it doesn't have is defined below it. Add a
+// variable zyra's other plugins would use to zyra's theme first, not here.
+
+@forward '@multivendorx/zyra/scss/variables';
