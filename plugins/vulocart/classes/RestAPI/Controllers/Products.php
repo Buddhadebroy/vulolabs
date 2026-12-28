@@ -10,6 +10,9 @@ namespace VuloCart\RestAPI\Controllers;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Domain\Product\ProductType;
+use VuloCart\RestAPI\Paged;
+use VuloCart\RestAPI\Routes;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,6 +27,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Products extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
      * REST base for this controller's routes.
      *
@@ -36,7 +41,7 @@ class Products extends \WP_REST_Controller {
      * has (title, price, description and so on).
      *
      * Keyed by ProductType constant. Each value maps a field name to how it is sanitized: 'text'
-     * (sanitize_text_field), 'int' (absint-able, nullable), 'float' (nullable), 'bool' or 'key' (sanitize_key, for a
+     * (sanitize_text_field), 'lines' (text with line breaks), 'int' (absint-able, nullable), 'float' (nullable), 'bool' or 'key' (sanitize_key, for a
      * small fixed set of options). Types with no entry (physical, license) have no type-specific fields; physical
      * products use the Stock and Shipping sections.
      *
@@ -44,17 +49,39 @@ class Products extends \WP_REST_Controller {
      */
     const TYPE_DETAIL_FIELDS = array(
         'physical'     => array(
-            'release_date'   => 'text',
-            'preorder_limit' => 'int',
-            'lead_time_days' => 'int',
+            'release_date'      => 'text',
+            'preorder_limit'    => 'int',
+            'preorder_fee'      => 'float',
+            'charge_on_release' => 'bool',
+            'show_countdown'    => 'bool',
+            'allow_cancel'      => 'bool',
+            'lead_time_days'    => 'int',
+            'auction_starts'    => 'text',
+            'auction_ends'      => 'text',
+            'auction_step'      => 'float',
+            'auction_reserve'   => 'float',
+            'auction_buy_now'   => 'float',
+            'auction_proxy'     => 'bool',
+            'auction_extend'    => 'int',
+            'auction_pay_days'  => 'int',
+            'hs_code'           => 'text',
+            'made_in'           => 'text',
+            'no_returns'        => 'bool',
         ),
         'digital'      => array(
-            'download_url'         => 'text',
+            'download_url'         => 'link',
+            'download_files'       => 'link_lines',
             'download_limit'       => 'int',
             'download_expiry_days' => 'int',
             'activations_limit'    => 'int',
             'validity_days'        => 'int',
-            'access_url'           => 'text',
+            'software_version'     => 'text',
+            'software_changelog'   => 'lines',
+            'renewal_discount'     => 'int',
+            'own_keys'             => 'bool',
+            'stamp_pdf'            => 'bool',
+            'stream_media'         => 'bool',
+            'access_url'           => 'link',
         ),
         'subscription' => array(
             'billing_interval'           => 'key',
@@ -65,6 +92,10 @@ class Products extends \WP_REST_Controller {
             'sync_renewal_day'           => 'int',
             'one_time_shipping'          => 'bool',
             'allow_gifting'              => 'bool',
+            'allow_switching'            => 'bool',
+            'switch_products'            => 'text',
+            'allow_skip'                 => 'bool',
+            'allow_early_renewal'        => 'bool',
         ),
         'course'       => array(
             'lesson_count'     => 'int',
@@ -75,14 +106,22 @@ class Products extends \WP_REST_Controller {
             'live_sessions'    => 'int',
         ),
         'service'      => array(
+            'brief_questions'  => 'lines',
+            'service_extras'   => 'lines',
+            'service_tasks'    => 'lines',
             'duration_minutes' => 'int',
             'location_type'    => 'key',
             'delivery_days'    => 'int',
             'revisions'        => 'int',
+            'approval_days'    => 'int',
+            'deposit_percent'  => 'int',
+            'price_on_request' => 'bool',
         ),
         'membership'   => array(
             'membership_duration_days' => 'int',
             'renewal_type'             => 'key',
+            'member_discount_percent'  => 'float',
+            'member_only_products'     => 'text',
         ),
         'booking'      => array(
             'slot_duration_minutes'      => 'int',
@@ -98,23 +137,49 @@ class Products extends \WP_REST_Controller {
             'cancellation_window_hours'  => 'int',
         ),
         'rental'       => array(
-            'rental_period'    => 'key',
-            'deposit_amount'   => 'float',
-            'late_fee_per_day' => 'float',
-            'capacity'         => 'int',
+            'rental_period'      => 'key',
+            'rental_min_days'    => 'int',
+            'rental_max_days'    => 'int',
+            'rental_notice_days' => 'int',
+            'rental_prep_days'   => 'int',
+            'deposit_amount'     => 'float',
+            'late_fee_per_day'   => 'float',
+            'capacity'           => 'int',
         ),
         'bundle'       => array(
-            'bundle_items' => 'text',
-            'pick_count'   => 'int',
+            'bundle_items'    => 'text',
+            'pick_count'      => 'int',
+            'bundle_pricing'  => 'key',
+            'bundle_discount' => 'float',
+            'ship_separately' => 'bool',
+            'tax_per_item'    => 'bool',
+            'allow_swaps'     => 'bool',
+            'swap_days'       => 'int',
         ),
         'donation'     => array(
             'suggested_amounts'   => 'text',
             'allow_custom_amount' => 'bool',
+            'min_amount'          => 'float',
+            'max_amount'          => 'float',
             'goal_amount'         => 'float',
+            'fee_percent'         => 'float',
+            'fee_fixed'           => 'float',
+            'allow_tribute'       => 'bool',
+            'show_donors'         => 'bool',
+            'offer_at_checkout'   => 'bool',
+            'offer_round_up'      => 'bool',
+            'supporter_pages'     => 'bool',
+            'gift_aid'            => 'bool',
+            'receipt_note'        => 'text',
         ),
         'gift_card'    => array(
-            'denominations' => 'text',
-            'expiry_days'   => 'int',
+            'denominations'       => 'text',
+            'expiry_days'         => 'int',
+            'allow_custom_amount' => 'bool',
+            'min_amount'          => 'float',
+            'max_amount'          => 'float',
+            'bonus_min_spend'     => 'float',
+            'bonus_amount'        => 'float',
         ),
     );
 
@@ -123,7 +188,7 @@ class Products extends \WP_REST_Controller {
      * the editor's typeProfiles.ts lists the same values with their labels and the cards each one needs.
      */
     const SUBTYPES = array(
-        'physical'     => array( 'standard', 'variable', 'preorder', 'made_to_order' ),
+        'physical'     => array( 'standard', 'variable', 'preorder', 'made_to_order', 'auction' ),
         'digital'      => array( 'download', 'software', 'access' ),
         'subscription' => array( 'access', 'box' ),
         'course'       => array( 'self_paced', 'cohort' ),
@@ -131,7 +196,7 @@ class Products extends \WP_REST_Controller {
         'membership'   => array( 'fixed_term', 'recurring', 'lifetime' ),
         'booking'      => array( 'appointment', 'class', 'event' ),
         'rental'       => array( 'equipment', 'space' ),
-        'bundle'       => array( 'fixed', 'mix_and_match' ),
+        'bundle'       => array( 'fixed', 'mix_and_match', 'steps' ),
         'donation'     => array( 'general', 'campaign' ),
         'gift_card'    => array( 'digital', 'physical' ),
         'license'      => array( 'standard' ),
@@ -143,99 +208,25 @@ class Products extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes() {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base,
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'get_items_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => array( $this, 'create_item_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => array( $this, 'get_items_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'create_item_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'create_item_permissions_check' ),
-                ),
-            )
-        );
-
-        // Bulk endpoints - the Products list screen's bulk-actions bar
-        // (src/pages/Products/ProductsList.tsx). Registered as their own
-        // routes rather than teaching update_item()/delete_item() to accept
-        // an array of ids, matching Order\Rest.php's own
-        // `orders/bulk-payment-status`/`orders/bulk-fulfillment-status`
-        // precedent (one route per bulk operation, same permission gate as
-        // the single-item mutation it bulk-applies).
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-status',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_status' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-price',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_price' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-stock',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_stock' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/bulk-delete',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'bulk_delete' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/' . $this->rest_base . '/(?P<id>\d+)/duplicate',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'duplicate_item' ),
-                'permission_callback' => array( $this, 'create_item_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base, 'get_items', 'get_items_permissions_check' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base, 'create_item', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::READABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'get_item', 'get_items_permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'update_item', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/(?P<id>\d+)', 'delete_item', 'create_item_permissions_check' ),
+                // Bulk endpoints - the Products list screen's bulk-actions bar
+                // (src/pages/Products/ProductsList.tsx). Registered as their own
+                // routes rather than teaching update_item()/delete_item() to accept
+                // an array of ids, matching Order\Rest.php's own
+                // `orders/bulk-payment-status`/`orders/bulk-fulfillment-status`
+                // precedent (one route per bulk operation, same permission gate as
+                // the single-item mutation it bulk-applies).
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-status', 'bulk_update_status', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-price', 'bulk_update_price', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::EDITABLE, '/' . $this->rest_base . '/bulk-stock', 'bulk_update_stock', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::DELETABLE, '/' . $this->rest_base . '/bulk-delete', 'bulk_delete', 'create_item_permissions_check' ),
+                array( \WP_REST_Server::CREATABLE, '/' . $this->rest_base . '/(?P<id>\d+)/duplicate', 'duplicate_item', 'create_item_permissions_check' ),
             )
         );
     }
@@ -482,6 +473,25 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
+     * What a visitor may see of a product's meta: not the links that a digital product sells, nor the advice AI gave
+     * the store.
+     *
+     * @param mixed $meta Product meta.
+     * @return mixed
+     */
+    private static function public_meta( $meta ) {
+        if ( is_array( $meta ) ) {
+            unset( $meta['pricing_suggestion'], $meta['inventory_prediction'] );
+
+            if ( isset( $meta['type_details'] ) && is_array( $meta['type_details'] ) ) {
+                unset( $meta['type_details']['download_url'], $meta['type_details']['download_files'], $meta['type_details']['access_url'], $meta['type_details']['service_tasks'] );
+            }
+        }
+
+        return $meta;
+    }
+
+    /**
      * Converts a domain Product into the REST response shape.
      *
      * @param Product $product Product to convert to a REST response shape.
@@ -498,7 +508,7 @@ class Products extends \WP_REST_Controller {
             'status'     => $product->status,
             'price'      => $product->price,
             'currency'   => $product->currency,
-            'meta'       => $product->meta,
+            'meta'       => current_user_can( 'manage_options' ) ? $product->meta : self::public_meta( $product->meta ),
             'prices'     => $this->prepare_prices_for_response( $product ),
             'created_at' => $product->created_at,
             'updated_at' => $product->updated_at,
@@ -513,16 +523,15 @@ class Products extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page_param     = $request->get_param( 'page' );
-        $per_page_param = $request->get_param( 'per_page' );
-
-        $page     = absint( $page_param ? $page_param : 1 );
-        $per_page = absint( $per_page_param ? $per_page_param : 20 );
+        $per_page = Paged::size( $request );
         $type     = sanitize_key( (string) $request->get_param( 'type' ) );
         $status   = sanitize_key( (string) $request->get_param( 'status' ) );
         $search   = sanitize_text_field( (string) $request->get_param( 'search' ) );
         $category = sanitize_key( (string) $request->get_param( 'category' ) );
         $view     = sanitize_key( (string) $request->get_param( 'view' ) );
+        // The repository whitelists these (newest, oldest, title, title_desc, price_asc, price_desc); anything else
+        // falls back to newest first.
+        $orderby = sanitize_key( (string) $request->get_param( 'orderby' ) );
 
         // Anyone without manage_options is a public storefront request
         // (see get_items_permissions_check()'s docblock) - force
@@ -535,21 +544,18 @@ class Products extends \WP_REST_Controller {
 
         $result = VuloCart()->product_service->list_products(
             array(
-                'page'     => $page,
+                'page'     => Paged::page( $request ),
                 'per_page' => $per_page,
                 'type'     => $type,
                 'status'   => $status,
                 'search'   => $search,
                 'category' => $category,
                 'view'     => current_user_can( 'manage_options' ) ? $view : '',
+                'orderby'  => $orderby,
             )
         );
 
-        $response = rest_ensure_response( array_map( array( $this, 'prepare_product_for_response' ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / max( 1, $per_page ) ) );
-
-        return $response;
+        return Paged::response( array_map( array( $this, 'prepare_product_for_response' ), $result['data'] ), (int) $result['total'], $per_page );
     }
 
     /**
@@ -596,7 +602,10 @@ class Products extends \WP_REST_Controller {
             );
         }
 
-        if ( in_array( $type, \VuloCart\RestAPI\Controllers\ProductTypes::locked_types(), true ) ) {
+        // A migration may copy one in as a draft, which nobody can buy.
+        $migrated_draft = 'draft' === $request->get_param( 'status' ) && \VuloCart\Migration\AbstractMigrator::is_writing();
+
+        if ( ! $migrated_draft && in_array( $type, \VuloCart\RestAPI\Controllers\ProductTypes::locked_types(), true ) ) {
             return new \WP_Error(
                 'vulocart_product_type_needs_pro',
                 esc_html__( 'This product type needs VuloCart Pro.', 'vulocart' ),
@@ -623,33 +632,18 @@ class Products extends \WP_REST_Controller {
             $data['sku'] = sanitize_text_field( (string) $request->get_param( 'sku' ) );
         }
 
+        // Optional: the product's URL slug. Made from the title when left out (a migration keeps the old store's).
+        if ( null !== $request->get_param( 'slug' ) ) {
+            $data['slug'] = sanitize_title( (string) $request->get_param( 'slug' ) );
+        }
+
         $invalid = $this->validate_sku_and_price( $request, 0 );
 
         if ( $invalid ) {
             return $invalid;
         }
 
-        if ( null !== $request->get_param( 'status' ) ) {
-            $data['status'] = sanitize_key( (string) $request->get_param( 'status' ) );
-        }
-
-        if ( null !== $request->get_param( 'price' ) ) {
-            $data['price'] = (float) $request->get_param( 'price' );
-        }
-
-        if ( null !== $request->get_param( 'currency' ) ) {
-            $data['currency'] = sanitize_text_field( (string) $request->get_param( 'currency' ) );
-        }
-
-        if ( is_array( $request->get_param( 'meta' ) ) ) {
-            $data['meta'] = $this->sanitize_product_meta( $request->get_param( 'meta' ), $type );
-
-            list( $column_price, $data['meta'] ) = PriceCatalog::reconcile( isset( $data['price'] ) ? $data['price'] : null, $data['meta'] );
-
-            if ( null !== $column_price ) {
-                $data['price'] = $column_price;
-            }
-        }
+        $data = $this->sale_fields( $request, $type ) + $data;
 
         try {
             $product = VuloCart()->product_service->create_product( $data );
@@ -726,6 +720,27 @@ class Products extends \WP_REST_Controller {
             return $invalid;
         }
 
+        $data = $this->sale_fields( $request, $data['type'] ?? $existing_product->type ) + $data;
+
+        try {
+            $product = VuloCart()->product_service->update_product( $id, $data );
+        } catch ( \VuloCart\Domain\Product\ProductRuleViolation $violation ) {
+            return self::rule_error( $violation );
+        }
+
+        return rest_ensure_response( $this->prepare_product_for_response( $product ) );
+    }
+
+    /**
+     * The status, price, currency and meta in a request to save a product.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @param string           $type    Type the product has once it is saved.
+     * @return array<string, mixed>
+     */
+    private function sale_fields( $request, string $type ): array {
+        $data = array();
+
         if ( null !== $request->get_param( 'status' ) ) {
             $data['status'] = sanitize_key( (string) $request->get_param( 'status' ) );
         }
@@ -739,8 +754,7 @@ class Products extends \WP_REST_Controller {
         }
 
         if ( is_array( $request->get_param( 'meta' ) ) ) {
-            $effective_type = isset( $data['type'] ) ? $data['type'] : $existing_product->type;
-            $data['meta']   = $this->sanitize_product_meta( $request->get_param( 'meta' ), $effective_type );
+            $data['meta'] = $this->sanitize_product_meta( $request->get_param( 'meta' ), $type );
 
             list( $column_price, $data['meta'] ) = PriceCatalog::reconcile( isset( $data['price'] ) ? $data['price'] : null, $data['meta'] );
 
@@ -749,13 +763,7 @@ class Products extends \WP_REST_Controller {
             }
         }
 
-        try {
-            $product = VuloCart()->product_service->update_product( $id, $data );
-        } catch ( \VuloCart\Domain\Product\ProductRuleViolation $violation ) {
-            return self::rule_error( $violation );
-        }
-
-        return rest_ensure_response( $this->prepare_product_for_response( $product ) );
+        return $data;
     }
 
     /**
@@ -788,7 +796,7 @@ class Products extends \WP_REST_Controller {
             return null;
         }
 
-        $table = $wpdb->prefix . 'vulocart_products';
+        $table = $wpdb->prefix . Utill::TABLES['products'];
         $taken = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE sku = %s AND id <> %d LIMIT 1", $sku, (int) $exclude_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
         if ( $taken ) {
@@ -1014,6 +1022,16 @@ class Products extends \WP_REST_Controller {
     }
 
     /**
+     * Cleans one line that holds a link. `sanitize_text_field()` would remove the `%20` of a file called "My guide.pdf".
+     *
+     * @param string $value Raw value.
+     * @return string
+     */
+    private static function sanitize_link( string $value ): string {
+        return trim( (string) preg_replace( '/[\x00-\x1F\x7F]+/', ' ', wp_strip_all_tags( wp_check_invalid_utf8( $value ) ) ) );
+    }
+
+    /**
      * Sanitizes `meta.type_details` against TYPE_DETAIL_FIELDS' whitelist
      * for this specific product type - a field the current type doesn't
      * declare (e.g. `download_url` submitted for a `service` product,
@@ -1054,6 +1072,18 @@ class Products extends \WP_REST_Controller {
 
                 case 'key':
                     $sanitized[ $key ] = sanitize_key( (string) $value );
+                    break;
+
+                case 'lines':
+                    $sanitized[ $key ] = sanitize_textarea_field( (string) $value );
+                    break;
+
+                case 'link':
+                    $sanitized[ $key ] = self::sanitize_link( (string) $value );
+                    break;
+
+                case 'link_lines':
+                    $sanitized[ $key ] = implode( "\n", array_filter( array_map( array( self::class, 'sanitize_link' ), preg_split( '/\R/', (string) $value ) ), 'strlen' ) );
                     break;
 
                 default:

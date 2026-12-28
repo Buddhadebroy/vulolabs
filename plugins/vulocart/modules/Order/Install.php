@@ -7,6 +7,8 @@
 
 namespace VuloCart\Order;
 
+use VuloCart\Utill;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -37,7 +39,7 @@ class Install {
      *
      * @var string
      */
-    const TABLE_SCHEMA_VERSION = '1.0.0';
+    const TABLE_SCHEMA_VERSION = '1.2.0';
 
     /**
      * Install constructor.
@@ -53,7 +55,9 @@ class Install {
      * @return void
      */
     public function maybe_create_tables(): void {
-        if ( get_option( self::TABLE_SCHEMA_VERSION_OPTION ) === self::TABLE_SCHEMA_VERSION ) {
+        $installed = (string) get_option( self::TABLE_SCHEMA_VERSION_OPTION, '' );
+
+        if ( self::TABLE_SCHEMA_VERSION === $installed ) {
             return;
         }
 
@@ -71,7 +75,7 @@ class Install {
         //
         // `status` is kept next to `payment_status` and `fulfillment_status` (see Order.php) for older code that
         // reads it, but nothing in this plugin reads it.
-        $sql_orders = "CREATE TABLE `{$wpdb->prefix}vulocart_orders` (
+        $sql_orders = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['orders'] . "` (
             `id`                 bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `order_number`       varchar(32) NOT NULL,
             `access_token`       varchar(64) NOT NULL,
@@ -85,6 +89,7 @@ class Install {
             `fulfillment_status` varchar(20) NOT NULL DEFAULT 'pending',
             `refunded_amount`    decimal(19,4) DEFAULT NULL,
             `currency`           varchar(10) DEFAULT NULL,
+            `exchange_rate`      decimal(20,10) NOT NULL DEFAULT 1.0000000000,
             `subtotal`           decimal(19,4) NOT NULL DEFAULT 0.0000,
             `shipping_method`    varchar(50) DEFAULT NULL,
             `shipping_cost`      decimal(19,4) NOT NULL DEFAULT 0.0000,
@@ -97,6 +102,7 @@ class Install {
             `billing_address`    longtext DEFAULT NULL,
             `shipping_address`   longtext DEFAULT NULL,
             `meta`               longtext DEFAULT NULL,
+            `stock_taken`        tinyint(1) NOT NULL DEFAULT 0,
             `created_at`         timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
             `updated_at`         timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`),
@@ -111,7 +117,12 @@ class Install {
 
         dbDelta( $sql_orders );
 
-        $sql_order_items = "CREATE TABLE `{$wpdb->prefix}vulocart_order_items` (
+        // 1.1.0 added `stock_taken`. Orders paid before it are settled: a later payment event must not take their units.
+        if ( '' !== $installed && version_compare( $installed, '1.1.0', '<' ) ) {
+            $wpdb->query( $wpdb->prepare( "UPDATE %i SET stock_taken = 1 WHERE payment_status IN ( 'paid', 'refunded' )", $wpdb->prefix . Utill::TABLES['orders'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
+
+        $sql_order_items = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['order_items'] . "` (
             `id`         bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `order_id`   bigint(20) unsigned NOT NULL,
             `product_id`   bigint(20) unsigned NOT NULL,

@@ -4,7 +4,7 @@ How the free plugin is put together: how it boots, how its code is layered, how 
 
 ## What VuloCart is
 
-A commerce engine for WordPress that keeps its own tables (it does not use WooCommerce's data model) and exposes everything through a REST API. The free plugin contains the catalog, carts, orders, customers, payments (offline gateways), shipping (flat rate), taxes, the checkout engine, the storefront blocks and the admin app. [vulocart-pro](../../../../../plugins/vulocart-pro/docs/developer/README.md) adds more modules on top.
+A commerce engine for WordPress that keeps its own tables (it does not use WooCommerce's data model) and exposes everything through a REST API. The free plugin contains the catalog, carts, orders, customers, payments (Stripe, PayPal and three offline methods), shipping zones and rates, taxes, coupons, product variants, digital downloads, the checkout engine, the storefront blocks and the admin app. [vulocart-pro](../../../../../plugins/vulocart-pro/docs/developer/README.md) adds more modules on top.
 
 ## Folder map
 
@@ -26,7 +26,8 @@ vulocart/
 │   ├── Events/             EventDispatcher
 │   ├── RestAPI/            Rest dispatcher, Cors, Controllers/
 │   ├── Storefront/         Server-rendered product blocks, permalinks, product view
-│   ├── Notifications/      OrderEmails
+│   ├── Notifications/      OrderEmails, OrderSections, Mailer (every email to a customer), Html
+│   ├── Integrations/       VuloMail: the merchant's words and the delivery of emails
 │   └── AI/                 VuloCloud connection and AI client
 ├── modules/                Toggleable modules (Cart, Order, Payment, ...)
 ├── blocks/                 Server-rendered storefront blocks (block.json + editor/view JS)
@@ -49,12 +50,14 @@ Activation only sets a flag (`vulocart_run_installer`) and flushes rewrite rules
 
 | Key | Set by | What it is |
 |---|---|---|
-| `util` | core | `Utill` instance (logging, Pro check) |
+| `util` | core | `Utill` instance (Pro check, setting defaults) |
+| `logger`, `log_cleanup` | core | `VuloLabs\Logging\Logger` and `LogCleanup`, see [Logging](#logging) |
 | `service_container` | core | `ServiceContainer`, binds repository interfaces to implementations |
 | `event_dispatcher` | core | `Events\EventDispatcher` |
 | `product_service`, `term_service`, `attribute_service`, `checkout_service` | core | Application services |
 | `modules` | core | `Modules` loader |
-| `admin`, `rest`, `cors`, `block`, `storefront`, `permalinks`, `order_emails` | core | Hook-registering classes |
+| `product_stock` | core | `Application\ProductStock`: what can still be sold, and taking units of a paid order |
+| `admin`, `setup`, `rest`, `cors`, `block`, `storefront`, `permalinks`, `discovery`, `order_emails`, `privacy`, `engagement`, `vulomail` | core | Hook-registering classes |
 | `cart_service` | Cart module | Carts |
 | `order_service` | Order module | Orders |
 | `customer_service` | Customer module | Customers, addresses, notes |
@@ -62,6 +65,8 @@ Activation only sets a flag (`vulocart_run_installer`) and flushes rewrite rules
 | `shipping_service` | Shipping module | Shipping methods and cost |
 | `tax_service` | Taxes module | Tax calculation |
 | `payment_service` | Payment module | Gateways and the transaction ledger |
+| `order_payments` | Payment module | Paying an order that already exists |
+| `download_service` | Downloads module | Buyers' links to digital products |
 | `order_review_service` | Review module | Final totals for the Review step |
 | `review_service` | Product Reviews module | Product reviews |
 | `ai_client` | AI module | VuloCloud AI requests |
@@ -95,6 +100,33 @@ Rules the code follows:
 
 `EventDispatcher::dispatch( 'product_created', $payload )` fires the action `vulocart_product_created` with the payload array. A listener should react (send a webhook, clear a cache); it must not contain the rule that decided the event. The events are listed in [EXTENSION-POINTS](EXTENSION-POINTS.md#events).
 
+## Shared code
+
+Look here before you write a query, a route or a request: most of it exists. Pro uses these classes and files too, so a change to one changes both plugins, and both are tested and released together.
+
+| For | Use |
+|---|---|
+| The name of a table | `Utill::TABLES`, the only list of table names. A class that owns one says `const TABLE = Utill::TABLES['...'];` |
+| Rows of one table | The traits `Infrastructure\Database\Table` and `CustomerRows`; repositories use `Rows` |
+| Creating or upgrading tables | `Infrastructure\Database\Schema` |
+| REST routes | The traits `RestAPI\Routes` and `AdminOnly`, and the classes `Paged` (lists) and `CartToken` (the shopper's cart) |
+| A repeating task | The trait `Scheduled` |
+| Settings | `Utill::settings()`: saved settings over their defaults |
+| A percentage of a price | `Currency::percent_of()` |
+| What a cart costs | `Order\Application\CheckoutTotal` |
+| Whether an order was refunded in full | `Order::is_fully_refunded()` |
+| A payment provider's JSON API | `Payment\Gateways\JsonRequest` |
+
+In JavaScript:
+
+| For | Use |
+|---|---|
+| Admin requests | `client` in `src/lib/client.ts` |
+| Storefront requests | `client` in `src/blocks/shared/cart.ts`; `shopperClient.ts` and `cartToken.ts` beside it are what Pro builds its own from |
+| List pages | `components/ResourceList` (`ResourceList`, and `ListKit` for the header button, search and confirm popup) and `components/TableCard` |
+| Saved views | `src/lib/savedViews.ts` |
+| Buttons of a checkout step | `StepActions` and `ContinueButton` in `checkout-engine/steps/StepActions.tsx` |
+
 ## Modules
 
 A module is a folder under `modules/` that contains a `Module.php` (class `VuloCart\{Folder}\Module`). Everything else is optional: `Install.php`, `Rest.php`, `Application/`, `Domain/`, `Infrastructure/`, `src/`.
@@ -103,7 +135,7 @@ A module is a folder under `modules/` that contains a `Module.php` (class `VuloC
 - **Discovery.** `Modules::get_all_modules()` scans every source returned by the `vulocart_module_sources` filter. vulocart-pro adds its own `modules/` folder this way. If two sources have a module with the same id, the second is keyed `{namespace}_{id}`.
 - **Active list.** The ids are stored in the option `vulocart_all_active_module_list`. `Modules::load_active_modules()` runs once per request: it adds the core modules, adds companions, requires each `Module.php`, constructs the class and fires `vulocart_activated_module_{id}`. An id that does not resolve to an available module is dropped from the stored list.
 - **Availability.** A module can define a static `is_compatible()`. When it returns false the module is not available. Order, for example, requires the Cart module.
-- **Core modules.** `Modules::CORE_MODULE_IDS` (`cart`, `order`, `customer`, `address`, `payment`, `confirmation`, `review`) have no card on the Modules screen and are always active.
+- **Core modules.** `Modules::CORE_MODULE_IDS` (`cart`, `order`, `customer`, `address`, `payment`, `confirmation`, `review`, `downloads`) have no card on the Modules screen and are always active.
 - **Seeding.** A new install activates Cart, Order, the checkout modules and Product Reviews once; the one-time flag option `vulocart_modules_seeded` keeps the loader from switching them back on after the merchant turned them off.
 - **Companions.** One card on the Modules screen can switch several modules. `Modules::get_companion_map()` (filter `vulocart_module_companions`) maps a card to the modules that follow it, for example `shipping` to `fulfillment`, or `ai` to `catalog-ai`, `checkout-ai`, `support-ai` and `vector-search`. A companion that is not available (Pro missing or unlicensed) is simply dropped.
 - **Tables.** A module creates its own tables from `Install.php`, on the `vulocart_activated_module_{id}` action. The install runs only when the stored schema version differs from the module's current version, because that action fires on every request. Never write `CREATE TABLE IF NOT EXISTS` for `dbDelta()`: it would read `IF` as the table name.
@@ -125,9 +157,10 @@ The complete list is in [REST-API](REST-API.md).
 
 - One webpack entry, `src/index.tsx`. `Admin\Menu` prints a root element on each admin screen and `src/index.tsx` renders the matching tree (see its file comment). The main menu mounts into `#admin-main-wrapper`; Orders, Products, Customers, Inventory, Shipping, AI, Workflows and Marketing use their own root ids.
 - The tabs of the main menu are read from `location.hash` (`#&tab=dashboard`), registered in `src/routes.ts`.
-- `vulocartLocalizer` (printed by `Menu::enqueue_admin_script()`) carries the REST URL, nonce, active modules, formats and the Pro flag `khali_dabba`.
+- `vulocartLocalizer` (printed by `Menu::enqueue_admin_script()`) carries the REST URL, nonce, active modules, formats and the Pro flag `data_populated`.
 - Settings screens are described declaratively in `src/settings/*.ts` and drawn by zyra's `InputRenderer`. See [SETTINGS-SYSTEM](SETTINGS-SYSTEM.md).
 - Pro adds its screens through `@wordpress/hooks` filters (`vulocart_product_edit_sections`, `vulocart_ai_view`, ...). Free reads them with `applyFilters()`. The full list is in [EXTENSION-POINTS](EXTENSION-POINTS.md#javascript-filters).
+- `window.vulocartAdminKit` (`src/components/adminKit.ts`) hands Pro the components that must be the same copy as Free's: `ResourceList`, `RowOpenContext`, `TableCard` and `CollapsibleCard`.
 - `src/index.tsx` renders on `DOMContentLoaded` so Pro's bundle has already registered its filters.
 
 ## Storefront
@@ -135,13 +168,17 @@ The complete list is in [REST-API](REST-API.md).
 Two systems exist side by side:
 
 1. **Server-rendered blocks** in `blocks/` (product collection, product page, cart, ...), registered by `Storefront\Storefront`. They need no JavaScript to show products and are themed from the active theme's design tokens. See [STOREFRONT-BLOCKS](STOREFRONT-BLOCKS.md).
-2. **React blocks** in `src/blocks/` (`vulocart/checkout`, `vulocart/order-tracking`), discovered by `Block.php` from the built folder. The checkout is the [checkout engine](CHECKOUT-ENGINE.md).
+2. **React blocks** in `src/blocks/` (`vulocart/checkout`, `vulocart/account`, `vulocart/order-tracking`), discovered by `Block.php` from the built folder. The checkout is the [checkout engine](CHECKOUT-ENGINE.md).
 
-`Block::print_frontend_config()` prints `vulocartFrontendData` on every frontend page (checkout settings, current user, page URLs).
+`Block::enqueue_frontend_config()` adds `vulocartFrontendData` to every frontend page, as an inline script on the `vulocart-frontend-data` handle in the head (checkout settings, current user, page URLs).
 
 ## Pro detection
 
-`Utill::is_khali_dabba()` returns the value of the `kothay_dabba_vulocart` filter, which only vulocart-pro answers (true while it is installed, active and licensed). Free code never checks for the Pro plugin directly.
+`Utill::vulocart_is_data_populated()` returns the value of the `vulocart_has_populated_data` filter, which only vulocart-pro answers (true while it is installed, active and licensed). Free code never checks for the Pro plugin directly.
+
+## Logging
+
+`VuloCart()->logger` is the shared package `vulolabs/logging` (in `vendor/`, namespace `VuloLabs\Logging`). `log( $message, $type, $context )` always writes and accepts an exception or a `WP_Error`; `log_advanced()` writes only while Settings → Advanced → Logs → *What to record* is **Advanced** (`enable_debug_logging`). Entries go to one file per severity per day under `uploads/vulolabs-logs/vulocart/`; `LogCleanup` deletes days older than 30. The settings screen reads them through the package's `LogsController` (`/logs`).
 
 ## Related
 

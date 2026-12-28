@@ -23,7 +23,7 @@ const STOCK_STATUS_OPTIONS = [
 /** `Inventory::STOCK_TRACKED_TYPES` (classes/RestAPI/Controllers/Inventory.php) - the types this page lists. */
 const TRACKED_TYPE_OPTIONS = [ 'physical', 'rental', 'bundle', 'gift_card' ].map( ( type ) => ( { label: type.replace( '_', ' ' ), value: type } ) );
 
-const STATUS_BADGE: Record< string, string > = { in_stock: 'badge-active', out_of_stock: 'badge-inactive', backorder: 'badge-info' };
+const STATUS_BADGE: Record< string, string > = { in_stock: 'badge-active', out_of_stock: 'badge-danger', backorder: 'badge-info' };
 
 const DEFAULT_PER_PAGE = 20;
 
@@ -340,7 +340,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 				return (
 					<InformationItemComponent
 						title={ row.title as string }
-						badges={ [ { text: String( row.type ).replace( '_', ' ' ), className: 'badge-info' } ] }
+						badges={ [ { text: String( row.type ).replace( '_', ' ' ).replace( /^./, ( letter ) => letter.toUpperCase() ), className: 'badge-info' } ] }
 						descriptions={ row.sku ? [ { label: __( 'SKU', 'vulocart' ), value: String( row.sku ) } ] : [] }
 					/>
 				);
@@ -356,14 +356,21 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 				}
 
 				const quantity = row.stock_quantity as number | null;
+				const status = String( row.stock_status );
+				// One badge: "Low stock" says more than "In stock" when both are true.
+				const badge = row.low_stock
+					? { text: __( 'Low stock', 'vulocart' ), className: 'badge-pending' }
+					: { text: statusLabel( status ), className: STATUS_BADGE[ status ] ?? 'badge-info' };
+
+				// An untracked product's stored count means nothing (sales do not take from it), so it is not shown.
+				if ( ! row.stock_management ) {
+					return <InformationItemComponent title={ __( 'Not tracked', 'vulocart' ) } badges={ [ badge ] } />;
+				}
 
 				return (
 					<InformationItemComponent
 						title={ null === quantity ? '—' : sprintf( /* translators: %s: number of units. */ _n( '%s unit', '%s units', quantity, 'vulocart' ), quantity ) }
-						badges={ [
-							{ text: statusLabel( String( row.stock_status ) ), className: STATUS_BADGE[ String( row.stock_status ) ] ?? 'badge-info' },
-							...( row.low_stock ? [ { text: __( 'Low stock', 'vulocart' ), className: 'badge-pending' } ] : [] ),
-						] }
+						badges={ [ badge ] }
 					/>
 				);
 			},
@@ -424,6 +431,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 					downloadCSV( csvHeaders, items.filter( ( item ) => ids.includes( item.id ) ) as unknown as Record< string, unknown >[], `vulocart-inventory-selected-${ today() }.csv` )
 				}
 				emptyMessage={ __( 'No stock-tracked products yet.', 'vulocart' ) }
+				noun={ __( 'products', 'vulocart' ) }
 			/>
 		</>
 	);

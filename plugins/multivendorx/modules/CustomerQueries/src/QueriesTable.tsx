@@ -405,7 +405,7 @@ const Queries: React.FC = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={`${multivendorxAppLocalizer.admin_url}edit.php?post_type=product`}
 							>
 								{__('View products', 'dc-woocommerce-multi-vendor')}

@@ -1288,7 +1288,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							desc={__('Most recent first', 'moowoodle')}
 							action={
 								data.recent.length > 0 &&
-								moowoodleAppLocalizer.data_populated ? (
+								moowoodleAppLocalizer.is_data_populated ? (
 									<a
 										className="mw-insights-more"
 										href={TAB.enrollments}

@@ -5,6 +5,8 @@ import type { CheckoutStepContext } from '../registry';
 import { formatMoney } from '../../shared/money';
 import type { AddressFields } from './AddressStep';
 import { EMPTY_ADDRESS } from './AddressStep';
+import { cartNeedsShipping } from '../../shared/cart';
+import { StepActions } from './StepActions';
 
 registerCheckoutStep( {
 	id: 'review',
@@ -26,12 +28,15 @@ type Props = CheckoutStepContext;
  * coupon, gift card) and the button that places it.
  */
 function ReviewStepView( props: Props ) {
-	const { data, summary, mode, goBack, isFirstStep, onPlaceOrder } = props;
+	const { data, summary, mode, goBack, isFirstStep, onPlaceOrder, cart } = props;
 
 	const billing = ( data.billingAddress as AddressFields ) || EMPTY_ADDRESS;
 	const shippingSameAsBilling = false !== data.shippingSameAsBilling;
 	const shipping = shippingSameAsBilling ? billing : ( data.shippingAddress as AddressFields ) || EMPTY_ADDRESS;
-	const destination = [ shipping.full_name, shipping.address_1, shipping.city, countryName( shipping.country ) ].filter( Boolean ).join( ', ' );
+	// Nothing is shipped, so there is no "Ship to" line.
+	const destination = cartNeedsShipping( cart )
+		? [ shipping.full_name, shipping.address_1, shipping.city, countryName( shipping.country ) ].filter( Boolean ).join( ', ' )
+		: '';
 
 	return (
 		<div className="vulocart-checkout-step vulocart-checkout-step-review">
@@ -57,12 +62,7 @@ function ReviewStepView( props: Props ) {
 				</div>
 			) ) }
 
-			<div className="vulocart-checkout-step-actions">
-				{ 'multi_step' === mode && ! isFirstStep && (
-					<button type="button" className="is-secondary" onClick={ goBack }>
-						{ __( 'Back', 'vulocart' ) }
-					</button>
-				) }
+			<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>
 				<button
 					type="button"
 					className="is-primary wp-element-button"
@@ -71,7 +71,7 @@ function ReviewStepView( props: Props ) {
 				>
 					{ summary ? `${ __( 'Place order', 'vulocart' )} · ${ formatMoney( summary.total, summary.currency ) }` : __( 'Place order', 'vulocart' ) }
 				</button>
-			</div>
+			</StepActions>
 		</div>
 	);
 }

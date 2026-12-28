@@ -1,5 +1,6 @@
 /* global vulocartLocalizer */
 import { useRef, useState } from '@wordpress/element';
+import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
@@ -56,7 +57,7 @@ const optionLabel = ( options: { label: string; value: string }[], value: string
 
 /** An order row's total in its currency ($44.00), with the storefront's own formatter. */
 const formatMoney = ( row: TableRow ) =>
-	null !== row.total && undefined !== row.total ? formatAmount( Number( row.total ), row.currency as string | null ) : '-';
+	null !== row.total && undefined !== row.total ? formatAmount( Number( row.total ), row.currency as string | null ) : '—';
 
 interface OrderRow {
 	id: number;
@@ -148,6 +149,13 @@ function OrderStatusPopup( { order, onClose, onSaved }: { order: OrderRow; onClo
 	);
 }
 
+/** A bulk action a module adds with `vulocart_order_bulk_actions`. */
+interface ExtraBulkAction {
+	label: string;
+	value: string;
+	onApply: ( ids: number[], reload: () => void ) => void;
+}
+
 interface OrdersListProps {
 	/**
 	 * `draft`/`refunds`, from the "Draft Orders"/"Refunds" submenus
@@ -157,6 +165,16 @@ interface OrdersListProps {
 	 */
 	filter: string | null;
 }
+
+/**
+ * The calendar day the merchant picked, as `Y-m-d`. The picker gives local midnight, so `toISOString()` (UTC) would
+ * send the day before for anyone east of UTC: "Dec 1 – Dec 31" went out as 2026-11-30 to 2026-12-30.
+ */
+const pickedDay = ( value: Date | string ): string => {
+	const date = new Date( value );
+
+	return `${ date.getFullYear() }-${ String( date.getMonth() + 1 ).padStart( 2, '0' ) }-${ String( date.getDate() ).padStart( 2, '0' ) }`;
+};
 
 /**
  * Admin order list: `GET /orders` (admin only) shown in a `NavigatorHeaderComponent` and `TableCard`. "View" is a
@@ -190,12 +208,8 @@ export function OrdersList( { filter }: OrdersListProps ) {
 			payment_status:
 				'refunded' === category ? 'refunded' : query.filter?.payment_status || '',
 			search: query.searchValue || '',
-			date_from: query.filter?.created_at?.startDate
-				? new Date( query.filter.created_at.startDate ).toISOString().slice( 0, 10 )
-				: '',
-			date_to: query.filter?.created_at?.endDate
-				? new Date( query.filter.created_at.endDate ).toISOString().slice( 0, 10 )
-				: '',
+			date_from: query.filter?.created_at?.startDate ? pickedDay( query.filter.created_at.startDate ) : '',
+			date_to: query.filter?.created_at?.endDate ? pickedDay( query.filter.created_at.endDate ) : '',
 		};
 
 		if ( includePagination ) {
@@ -243,8 +257,17 @@ export function OrdersList( { filter }: OrdersListProps ) {
 			} );
 	};
 
+	const extraActions = applyFilters( 'vulocart_order_bulk_actions', [] ) as ExtraBulkAction[];
+
 	const handleBulkAction = ( action: string, selectedIds: number[] ) => {
 		if ( ! action || ! selectedIds.length ) {
+			return;
+		}
+
+		const extra = extraActions.find( ( candidate ) => candidate.value === action );
+
+		if ( extra ) {
+			extra.onApply( selectedIds, () => doRefreshTableData( lastQuery.current ) );
 			return;
 		}
 
@@ -406,7 +429,7 @@ export function OrdersList( { filter }: OrdersListProps ) {
 							onClick: () => downloadAllCSV( lastQuery.current ),
 						},
 						{
-							label: __( 'Add Order', 'vulocart' ),
+							label: __( 'Add order', 'vulocart' ),
 							icon: 'plus',
 							color: '',
 							onClick: () => {
@@ -459,12 +482,24 @@ export function OrdersList( { filter }: OrdersListProps ) {
 							label: __( 'Payment:', 'vulocart' ) + ' ' + option.label,
 							value: `payment:${ option.value }`,
 						} ) ),
+						...extraActions.map( ( { label, value } ) => ( { label, value } ) ),
 						{ label: __( 'Delete', 'vulocart' ), value: 'delete:confirm' },
 					] }
 					onBulkActionApply={ ( action: string, selectedIds: number[] ) =>
 						handleBulkAction( action, selectedIds )
 					}
 					onSelectCsvDownloadApply={ downloadSelectedCSV }
+					noun={ __( 'orders', 'vulocart' ) }
+					emptyState={
+						0 === categoryCounts.find( ( count ) => 'all' === count.value )?.count
+							? {
+									icon: 'order',
+									title: __( 'No orders yet', 'vulocart' ),
+									description: __( 'Orders show up here the moment a buyer checks out. You can also add one by hand, e.g. for a phone order.', 'vulocart' ),
+									actions: [ { label: __( 'Add order', 'vulocart' ), icon: 'plus', href: 'admin.php?page=orders&action=add', primary: true } ],
+							  }
+							: undefined
+					}
 				/>
 			</ColumnComponent>
 

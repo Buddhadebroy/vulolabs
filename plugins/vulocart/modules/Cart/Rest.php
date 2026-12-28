@@ -10,6 +10,8 @@ namespace VuloCart\Cart;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Cart\Domain\Cart as CartEntity;
 use VuloCart\Cart\Domain\CartItem;
+use VuloCart\RestAPI\CartToken;
+use VuloCart\RestAPI\Routes;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,6 +28,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * @var string
@@ -45,57 +49,14 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart',
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => '__return_true',
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'clear_cart' ),
-                    'permission_callback' => '__return_true',
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart/totals',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_totals' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart/items',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'add_item' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/cart/items/(?P<item_id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => '__return_true',
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'remove_item' ),
-                    'permission_callback' => '__return_true',
-                ),
+                array( \WP_REST_Server::READABLE, '/cart', 'get_item', '__return_true' ),
+                array( \WP_REST_Server::DELETABLE, '/cart', 'clear_cart', '__return_true' ),
+                array( \WP_REST_Server::READABLE, '/cart/totals', 'get_totals', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/cart/items', 'add_item', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/cart/items/(?P<item_id>\d+)', 'update_item', '__return_true' ),
+                array( \WP_REST_Server::DELETABLE, '/cart/items/(?P<item_id>\d+)', 'remove_item', '__return_true' ),
             )
         );
     }
@@ -112,25 +73,19 @@ class Rest extends \WP_REST_Controller {
      * @return string
      */
     private function resolve_token( \WP_REST_Request $request ): string {
-        $token = $request->get_header( 'X-Cart-Token' );
-
-        if ( ! $token ) {
-            $token = (string) $request->get_param( 'cart_token' );
-        }
-
-        $token = substr( preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $token ), 0, 64 );
+        $token = CartToken::of( $request );
 
         return '' !== $token ? $token : wp_generate_uuid4();
     }
 
     /**
-     * A small photo of a product for the cart, or null when it has none (or its file is gone).
+     * A small photo of a product for a cart or order line, or null when it has none (or its file is gone).
      *
-     * @param \VuloCart\Domain\Product\Product $product Product.
+     * @param \VuloCart\Domain\Product\Product|null $product Product, or null when it no longer exists.
      * @return string|null
      */
-    private function product_image_url( $product ): ?string {
-        $meta = is_array( $product->meta ) ? $product->meta : array();
+    public static function product_image_url( $product ): ?string {
+        $meta = $product && is_array( $product->meta ) ? $product->meta : array();
         $id   = isset( $meta['featured_image']['id'] ) ? (int) $meta['featured_image']['id'] : 0;
         $file = $id ? get_attached_file( $id ) : '';
 
@@ -160,13 +115,14 @@ class Rest extends \WP_REST_Controller {
             'product_id' => $item->product_id,
             'title'       => $product ? $product->title : null,
             'type'        => $product ? $product->type : null,
-            'image'       => $product ? $this->product_image_url( $product ) : null,
+            'image'       => self::product_image_url( $product ),
             'quantity'    => $item->quantity,
             'unit_price'  => $item->unit_price,
             'currency'    => $item->currency,
-            'subtotal'    => round( $item->unit_price * $item->quantity, 2 ),
+            'subtotal'    => \VuloCart\Currency::round( $item->unit_price * $item->quantity, $item->currency ),
             'price'       => PriceCatalog::line_price( $item->meta ),
             'details'     => self::line_details( $item->meta ),
+            'needs_shipping' => VuloCart()->cart_service->item_needs_shipping( $product, $item->meta ),
         );
     }
 
@@ -205,6 +161,8 @@ class Rest extends \WP_REST_Controller {
             'item_count' => array_sum( array_map( fn( $item ) => $item->quantity, $cart->items ) ),
             'items'      => array_map( array( $this, 'format_cart_item_for_response' ), $cart->items ),
             'totals'     => VuloCart()->cart_service->get_totals( $cart ),
+            // False when nothing in the cart is shipped: the checkout then skips the shipping address and method.
+            'needs_shipping' => VuloCart()->cart_service->needs_shipping( $cart ),
             'created_at' => $cart->created_at,
             'updated_at' => $cart->updated_at,
         );
@@ -221,7 +179,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function get_item( $request ) {
         $token = $this->resolve_token( $request );
-        $cart  = VuloCart()->cart_service->find_cart( $token );
+        $cart  = VuloCart()->cart_service->follow_shopper( $token );
 
         if ( ! $cart ) {
             return rest_ensure_response(
@@ -236,6 +194,7 @@ class Rest extends \WP_REST_Controller {
                         'subtotal'   => 0.0,
                         'total'      => 0.0,
                     ),
+                    'needs_shipping' => false,
                     'created_at' => null,
                     'updated_at' => null,
                 )
@@ -253,7 +212,7 @@ class Rest extends \WP_REST_Controller {
      */
     public function get_totals( $request ) {
         $token = $this->resolve_token( $request );
-        $cart  = VuloCart()->cart_service->find_cart( $token );
+        $cart  = VuloCart()->cart_service->follow_shopper( $token );
 
         if ( ! $cart ) {
             return rest_ensure_response(
@@ -292,6 +251,8 @@ class Rest extends \WP_REST_Controller {
         $quantity       = null === $quantity_param ? 1 : max( 1, absint( $quantity_param ) );
         $token          = $this->resolve_token( $request );
         $item_data      = $request->get_param( 'item_data' );
+
+        VuloCart()->cart_service->follow_shopper( $token );
 
         try {
             $cart = VuloCart()->cart_service->add_item( $token, $product_id, $quantity, $price_id, is_array( $item_data ) ? $item_data : array() );

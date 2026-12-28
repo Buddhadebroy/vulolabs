@@ -1,8 +1,7 @@
-import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { client } from '../../shared/cart';
 import { registerCheckoutStep } from '../registry';
 import { formatMoney } from '../../shared/money';
+import { ContinueButton, StepActions } from './StepActions';
 
 interface ShippingMethod {
 	id: string;
@@ -39,24 +38,10 @@ interface Props {
 
 /** Shipping step: lists the available shipping methods for the cart and records the shopper's choice. */
 function ShippingStepView( { data, update, currency, mode, goNext, goBack, isFirstStep }: Props ) {
-	const [ methods, setMethods ] = useState< ShippingMethod[] >( [] );
-	const [ isLoading, setIsLoading ] = useState( true );
-
+	// CheckoutEngine fetches these for the address and keeps the selection valid; undefined while it does.
+	const isLoading = undefined === data.shippingMethods;
+	const methods = ( data.shippingMethods as ShippingMethod[] | undefined ) || [];
 	const selected = ( data.selectedShippingMethod as string ) || '';
-
-	useEffect( () => {
-		client
-			.get< ShippingMethod[] >( '/shipping/methods' )
-			.then( ( response ) => {
-				setMethods( response.data );
-
-				if ( response.data.length > 0 && ! selected ) {
-					update( { selectedShippingMethod: response.data[ 0 ].id } );
-				}
-			} )
-			.finally( () => setIsLoading( false ) );
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- runs once on mount only.
-	}, [] );
 
 	return (
 		<div className="vulocart-checkout-step vulocart-checkout-step-shipping">
@@ -82,16 +67,9 @@ function ShippingStepView( { data, update, currency, mode, goNext, goBack, isFir
 			) ) }
 
 			{ 'multi_step' === mode && (
-				<div className="vulocart-checkout-step-actions">
-					{ ! isFirstStep && (
-						<button type="button" className="is-secondary" onClick={ goBack }>
-							{ __( 'Back', 'vulocart' ) }
-						</button>
-					) }
-					<button type="button" className="is-primary wp-element-button" disabled={ ! selected } onClick={ goNext }>
-						{ __( 'Continue', 'vulocart' ) }
-					</button>
-				</div>
+				<StepActions mode={ mode } isFirstStep={ isFirstStep } goBack={ goBack }>
+					<ContinueButton disabled={ isLoading || ! selected } onClick={ goNext } />
+				</StepActions>
 			) }
 		</div>
 	);

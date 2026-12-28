@@ -1,5 +1,5 @@
 /* global vulocartFrontendData */
-import axios from 'axios';
+import { shopperClient } from './shopperClient';
 
 /**
  * Shared across every public storefront block (`src/blocks/checkout/`) - so every block uses the
@@ -9,32 +9,9 @@ import axios from 'axios';
  * (which only looks for `index.js`/`view.js`) skips this folder - it's a
  * plain shared module, not a block.
  */
-export const CART_TOKEN_STORAGE_KEY = 'vulocart_cart_token';
+export { CART_TOKEN_STORAGE_KEY, getOrCreateCartToken } from './cartToken';
 
-export const client = axios.create( {
-	baseURL: `${ vulocartFrontendData.apiUrl }/${ vulocartFrontendData.restUrl }`,
-} );
-
-/**
- * Returns the shopper's cart token from localStorage, creating and saving a new one on first use. The token identifies
- * the guest cart on the server.
- */
-export function getOrCreateCartToken(): string {
-	const existing = window.localStorage.getItem( CART_TOKEN_STORAGE_KEY );
-
-	if ( existing ) {
-		return existing;
-	}
-
-	const token =
-		typeof window.crypto?.randomUUID === 'function'
-			? window.crypto.randomUUID()
-			: `vulocart-${ Date.now() }-${ Math.random().toString( 16 ).slice( 2 ) }`;
-
-	window.localStorage.setItem( CART_TOKEN_STORAGE_KEY, token );
-
-	return token;
-}
+export const client = shopperClient( `${ vulocartFrontendData.apiUrl }/${ vulocartFrontendData.restUrl }`, vulocartFrontendData.restNonce );
 
 export interface CartItem {
 	id: number;
@@ -59,6 +36,8 @@ export interface CartItem {
 	} | null;
 	/** Shopper-facing facts a module added to the line (a booking's date and time, a plan's renewal terms). */
 	details?: Array< { label: string; value: string } >;
+	/** Whether this line is shipped to the buyer. */
+	needs_shipping?: boolean;
 }
 
 export interface CartResponse {
@@ -67,4 +46,9 @@ export interface CartResponse {
 	item_count: number;
 	items: CartItem[];
 	totals: { currency: string | null; item_count: number; subtotal: number; total: number };
+	/** False when nothing in the cart is shipped (downloads, donations, e-gift cards): no shipping address or method. */
+	needs_shipping?: boolean;
 }
+
+/** Whether a cart has anything to ship. A cart from an older server without the flag is treated as shippable. */
+export const cartNeedsShipping = ( cart: CartResponse | null | undefined ): boolean => false !== cart?.needs_shipping;

@@ -3,7 +3,7 @@
     "displayName": "Notifima",
     "pluginSlug": "woocommerce-product-stock-alert",
     "description": "Notifima – WooCommerce Stock Manager, Inventory Management, Waitlist",
-    "version": "3.2.2",
+    "version": "3.2.3",
     "license": "GPL-2.0-or-later",
     "author": "MultiVendorX",
     "homepage": "https://github.com/multivendorx/multivendorx/blob/main/plugins/notifima/README.md",
@@ -16,9 +16,9 @@
     },
     "main": "index.js",
     "mainPluginFile": "product_stock_alert.php",
-    "packageManager": "pnpm@10.34.1",
+    "packageManager": "pnpm@12.30.1",
     "engines": {
-        "node": "^22.22.3"
+        "node": ">=24"
     },
     "scripts": {
         "build": "pnpm run build:project",

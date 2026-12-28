@@ -98,25 +98,12 @@ class Subscribers extends \WP_REST_Controller {
                 return true;
             }
 
-            // `unsubscribe` mutates an existing record - a guest has no account to
-            // verify ownership with, so require the token the subscribe response
-            // handed back for this exact email/product pair, proving the request
-            // isn't just guessing someone else's email.
-            $customer_email = sanitize_email( (string) $request->get_param( 'customer_email' ) );
-            $product_id     = absint( $request->get_param( 'product_id' ) );
-            $variation_id   = absint( $request->get_param( 'variation_id' ) );
-            $token          = sanitize_text_field( (string) $request->get_param( 'unsubscribe_token' ) );
-
-            $expected = Utill::get_unsubscribe_token( $customer_email, $variation_id > 0 ? $variation_id : $product_id );
-
-            if ( ! empty( $customer_email ) && hash_equals( $expected, $token ) ) {
-                return true;
-            }
-
+            // `unsubscribe` mutates an existing record - a guest has no account to verify
+            // ownership with, so guests must log in to unsubscribe.
             return new \WP_Error(
                 'notifima_forbidden_subscriber_action',
-                __( 'You are not allowed to modify this subscription.', 'woocommerce-product-stock-alert' ),
-                array( 'status' => 403 )
+                __( 'You must be logged in to unsubscribe from stock alerts.', 'woocommerce-product-stock-alert' ),
+                array( 'status' => 401 )
             );
         }
 
@@ -253,7 +240,7 @@ class Subscribers extends \WP_REST_Controller {
         $product_id     = absint( $request->get_param( 'product_id' ) );
         $product_title  = sanitize_text_field( $request->get_param( 'product_title' ) );
         $variation_id   = absint( $request->get_param( 'variation_id' ) );
-        $customer_phone = sanitize_text_field( $request->get_param( 'phone' ) );
+        $customer_phone = preg_replace( '/[^0-9+\-\s]/', '', (string) $request->get_param( 'phone' ) );
         $settings_array = Utill::get_form_settings_array();
 
         do_action( 'notifima_before_subscribe_product', $customer_email, $product_id, $variation_id );
@@ -278,6 +265,42 @@ class Subscribers extends \WP_REST_Controller {
 
         $product_id = $variation_id > 0 ? $variation_id : $product_id;
 
+        if ( ! Utill::get_visible_product( $product_id ) ) {
+            return rest_ensure_response(
+                array(
+                    'status'  => false,
+                    'message' => __( 'Invalid product.', 'woocommerce-product-stock-alert' ),
+                )
+            );
+        }
+
+        // Per-IP: slow down a script hammering this endpoint at all.
+        $ip_cooldown_key = 'notifima_subscribe_ip_' . md5( (string) filter_input( INPUT_SERVER, 'REMOTE_ADDR' ) );
+
+        if ( false !== get_transient( $ip_cooldown_key ) ) {
+            return rest_ensure_response(
+                array(
+                    'status'  => false,
+                    'message' => __( 'Please wait a moment before trying again.', 'woocommerce-product-stock-alert' ),
+                )
+            );
+        }
+
+        set_transient( $ip_cooldown_key, 1, 10 );
+
+        // Per email+product: stop a subscribe/unsubscribe loop from re-triggering the
+        // confirmation/admin-notification/double-opt-in emails for the same pair over and over.
+        $pair_cooldown_key = 'notifima_subscribe_pair_' . md5( strtolower( $customer_email ) . '|' . $product_id );
+
+        if ( false !== get_transient( $pair_cooldown_key ) ) {
+            return rest_ensure_response(
+                array(
+                    'status'  => false,
+                    'message' => __( 'Please wait before requesting this again.', 'woocommerce-product-stock-alert' ),
+                )
+            );
+        }
+
         if ( Subscriber::is_already_subscribed( $customer_email, $product_id ) ) {
             $message = str_replace(
                 array( '%product_title%', '%customer_email%' ),
@@ -285,21 +308,29 @@ class Subscribers extends \WP_REST_Controller {
                 $settings_array['alert_email_exist']
             );
 
-            return rest_ensure_response(
-                array(
-                    'status'             => false,
-                    'message'            => $message,
-                    'already_subscribed' => true,
-                    'customer_email'     => $customer_email,
-                    'product_id'         => $product_id,
-                    'variation_id'       => $variation_id,
-                    'unsubscribe_button' => array(
-                        'text' => $settings_array['unsubscribe_button_text'],
-                    ),
-                    'unsubscribe_token'  => Utill::get_unsubscribe_token( $customer_email, $product_id ),
-                )
+            $response = array(
+                'status'             => false,
+                'message'            => $message,
+                'already_subscribed' => true,
+                'customer_email'     => $customer_email,
+                'product_id'         => $product_id,
+                'variation_id'       => $variation_id,
             );
+
+            // Only a logged-in visitor who owns this email gets the unsubscribe token.
+            $current_user = Notifima()->current_user;
+
+            if ( ! empty( $current_user->ID ) && ! empty( $current_user->user_email ) && 0 === strcasecmp( $current_user->user_email, $customer_email ) ) {
+                $response['unsubscribe_button'] = array(
+                    'text' => $settings_array['unsubscribe_button_text'],
+                );
+                $response['unsubscribe_token']  = Utill::get_action_token( 'unsubscribe', $customer_email, $product_id );
+            }
+
+            return rest_ensure_response( $response );
         }
+
+        set_transient( $pair_cooldown_key, 1, 10 * MINUTE_IN_SECONDS );
 
         $subscription_status = apply_filters(
             'notifima_eligible_to_subscribe',
@@ -369,6 +400,17 @@ class Subscribers extends \WP_REST_Controller {
                 array(
                     'status'  => false,
                     'message' => __( 'Invalid product.', 'woocommerce-product-stock-alert' ),
+                )
+            );
+        }
+
+        $unsubscribe_token = (string) $request->get_param( 'unsubscribe_token' );
+
+        if ( ! $unsubscribe_token || ! hash_equals( Utill::get_action_token( 'unsubscribe', $customer_email, $product_id ), $unsubscribe_token ) ) {
+            return rest_ensure_response(
+                array(
+                    'status'  => false,
+                    'message' => __( 'Something went wrong. Please try again.', 'woocommerce-product-stock-alert' ),
                 )
             );
         }

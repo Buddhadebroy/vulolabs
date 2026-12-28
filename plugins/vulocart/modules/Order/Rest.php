@@ -10,6 +10,10 @@ namespace VuloCart\Order;
 use VuloCart\Application\PriceCatalog;
 use VuloCart\Order\Domain\Order as OrderEntity;
 use VuloCart\Order\Domain\OrderItem;
+use VuloCart\RestAPI\AdminOnly;
+use VuloCart\RestAPI\CartToken;
+use VuloCart\RestAPI\Paged;
+use VuloCart\RestAPI\Routes;
 use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,6 +30,9 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use AdminOnly;
+    use Routes;
 
     /**
      * @var string
@@ -45,133 +52,23 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders',
+        $this->add_routes(
             array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_items' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::CREATABLE,
-                    'callback'            => array( $this, 'create_item' ),
-                    'permission_callback' => '__return_true',
-                ),
+                array( \WP_REST_Server::READABLE, '/orders', 'get_items' ),
+                array( \WP_REST_Server::CREATABLE, '/orders', 'create_item', '__return_true' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/manual', 'create_manual_item' ),
+                array( \WP_REST_Server::READABLE, '/orders/track', 'track_item', '__return_true' ),
+                array( \WP_REST_Server::EDITABLE, '/orders/bulk-fulfillment-status', 'bulk_update_fulfillment_status' ),
+                array( \WP_REST_Server::DELETABLE, '/orders/bulk-delete', 'bulk_delete' ),
+                array( \WP_REST_Server::EDITABLE, '/orders/bulk-payment-status', 'bulk_update_payment_status' ),
+                array( \WP_REST_Server::READABLE, '/orders/(?P<id>\d+)', 'get_item' ),
+                array( \WP_REST_Server::EDITABLE, '/orders/(?P<id>\d+)', 'update_item' ),
+                array( \WP_REST_Server::DELETABLE, '/orders/(?P<id>\d+)', 'delete_item' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/(?P<id>\d+)/request-payment', 'request_payment' ),
+                array( \WP_REST_Server::READABLE, '/orders/(?P<id>\d+)/timeline', 'get_timeline' ),
+                array( \WP_REST_Server::CREATABLE, '/orders/(?P<id>\d+)/refund', 'refund_item' ),
             )
         );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/manual',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'create_manual_item' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/track',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'track_item' ),
-                'permission_callback' => '__return_true',
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/bulk-fulfillment-status',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_fulfillment_status' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/bulk-delete',
-            array(
-                'methods'             => \WP_REST_Server::DELETABLE,
-                'callback'            => array( $this, 'bulk_delete' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/bulk-payment-status',
-            array(
-                'methods'             => \WP_REST_Server::EDITABLE,
-                'callback'            => array( $this, 'bulk_update_payment_status' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)',
-            array(
-                array(
-                    'methods'             => \WP_REST_Server::READABLE,
-                    'callback'            => array( $this, 'get_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::EDITABLE,
-                    'callback'            => array( $this, 'update_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-                array(
-                    'methods'             => \WP_REST_Server::DELETABLE,
-                    'callback'            => array( $this, 'delete_item' ),
-                    'permission_callback' => array( $this, 'admin_permissions_check' ),
-                ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/request-payment',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'request_payment' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/timeline',
-            array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_timeline' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/orders/(?P<id>\d+)/refund',
-            array(
-                'methods'             => \WP_REST_Server::CREATABLE,
-                'callback'            => array( $this, 'refund_item' ),
-                'permission_callback' => array( $this, 'admin_permissions_check' ),
-            )
-        );
-    }
-
-    /**
-     * Checks whether the current user can manage orders.
-     *
-     * @return bool
-     */
-    public function admin_permissions_check() {
-        return current_user_can( 'manage_options' );
     }
 
     /**
@@ -218,8 +115,14 @@ class Rest extends \WP_REST_Controller {
             'fulfillment_status' => $order->fulfillment_status,
             'refunded_amount'    => $order->refunded_amount,
             'currency'           => $order->currency,
+            // One unit of the store currency in the order's; 1 when they are the same.
+            'exchange_rate'      => $order->exchange_rate,
+            'store_currency'     => \VuloCart\Currency::code(),
+            'store_total'        => $order->in_store_currency( (float) $order->total ),
             'subtotal'           => $order->subtotal,
             'shipping_method'    => $order->shipping_method,
+            // Its name, to show to people.
+            'shipping_label'     => $order->shipping_label(),
             'shipping_cost'      => $order->shipping_cost,
             'tax_amount'         => $order->tax_amount,
             'payment_method'     => $order->payment_method,
@@ -231,9 +134,19 @@ class Rest extends \WP_REST_Controller {
             'shipping_address'   => $order->shipping_address,
             'item_count'         => array_sum( array_map( fn( $item ) => $item->quantity, $order->items ) ),
             'items'              => array_map( array( $this, 'format_order_item_for_response' ), $order->items ),
-            'discount_total'     => max( 0, round( (float) $order->subtotal + (float) $order->shipping_cost + (float) $order->tax_amount - (float) $order->total, 2 ) ),
+            'discount_total'     => \VuloCart\Order\Domain\OrderCharges::discount( $order ),
+            // Charged besides products, shipping and tax, e.g. a refundable deposit.
+            'charges'            => \VuloCart\Order\Domain\OrderCharges::of_order( $order ),
+            // The coupon codes the order used and what each took off (Coupons module). `coupon` is the first, or null.
+            'coupons'            => \VuloCart\Coupons\Discounts::order_coupons( $order->meta ),
+            'coupon'             => \VuloCart\Coupons\Discounts::order_coupons( $order->meta )[0] ?? null,
             'payment_requests'   => isset( $order->meta['payment_requests'] ) && is_array( $order->meta['payment_requests'] ) ? array_values( $order->meta['payment_requests'] ) : array(),
             'tags'               => isset( $order->meta['tags'] ) && is_array( $order->meta['tags'] ) ? array_values( $order->meta['tags'] ) : array(),
+            // An order copied from another store (classes/Migration/): where from, and its number there.
+            'migrated_from'      => isset( $order->meta['migrated_from'] ) ? array(
+                'source'       => (string) $order->meta['migrated_from'],
+                'order_number' => (string) ( $order->meta[ $order->meta['migrated_from'] . '_order_number' ] ?? '' ),
+            ) : null,
             'customer'           => $this->customer_summary( $order ),
             'created_at'         => $order->created_at,
             'updated_at'         => $order->updated_at,
@@ -241,6 +154,9 @@ class Rest extends \WP_REST_Controller {
 
         if ( $include_token ) {
             $response['access_token'] = $order->access_token;
+            // Only for the buyer who just placed it: download links and codes carry their own credentials.
+            $response['sections']    = \VuloCart\Notifications\OrderSections::for_order( $order, 'confirmation' );
+            $response['account_url'] = \VuloCart\Notifications\OrderEmails::account_link( $order );
         }
 
         return $response;
@@ -256,8 +172,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response
      */
     public function get_items( $request ) {
-        $page               = absint( $request->get_param( 'page' ) ? $request->get_param( 'page' ) : 1 );
-        $per_page           = absint( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 );
+        $per_page           = Paged::size( $request );
         $payment_status     = sanitize_key( (string) $request->get_param( 'payment_status' ) );
         $fulfillment_status = sanitize_key( (string) $request->get_param( 'fulfillment_status' ) );
         $search             = sanitize_text_field( (string) $request->get_param( 'search' ) );
@@ -266,7 +181,7 @@ class Rest extends \WP_REST_Controller {
 
         $result = VuloCart()->order_service->list_orders(
             array(
-                'page'               => $page,
+                'page'               => Paged::page( $request ),
                 'per_page'           => $per_page,
                 'payment_status'     => $payment_status,
                 'fulfillment_status' => $fulfillment_status,
@@ -276,9 +191,7 @@ class Rest extends \WP_REST_Controller {
             )
         );
 
-        $response = rest_ensure_response( array_map( array( $this, 'prepare_order_for_response' ), $result['data'] ) );
-        $response->header( 'X-WP-Total', (string) $result['total'] );
-        $response->header( 'X-WP-TotalPages', (string) ceil( $result['total'] / max( 1, $per_page ) ) );
+        $response = Paged::response( array_map( array( $this, 'prepare_order_for_response' ), $result['data'] ), (int) $result['total'], $per_page );
 
         foreach ( VuloCart()->order_service->count_orders_by_fulfillment_status() as $status => $count ) {
             $response->header( 'X-WP-Count-' . $status, (string) $count );
@@ -328,7 +241,16 @@ class Rest extends \WP_REST_Controller {
             return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );
         }
 
-        return rest_ensure_response( $this->prepare_order_for_response( $order ) );
+        $response             = $this->prepare_order_for_response( $order );
+        $response['sections'] = \VuloCart\Notifications\OrderSections::for_order( $order, 'tracking' );
+        $response['payment']  = isset( VuloCart()->order_payments ) ? VuloCart()->order_payments->offer( $order ) : null;
+
+        // The buyer sees what they bought; the admin's order lists do without the lookups.
+        foreach ( $response['items'] as $index => $item ) {
+            $response['items'][ $index ]['image'] = \VuloCart\Cart\Rest::product_image_url( VuloCart()->product_service->get_product( (int) $item['product_id'] ) );
+        }
+
+        return rest_ensure_response( $response );
     }
 
     /**
@@ -346,7 +268,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function create_item( $request ) {
-        $settings = wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
+        $settings = Utill::settings();
 
         if ( empty( $settings['guest_checkout_enabled'] ) && ! is_user_logged_in() ) {
             return new \WP_Error(
@@ -356,13 +278,7 @@ class Rest extends \WP_REST_Controller {
             );
         }
 
-        $cart_token = $request->get_header( 'X-Cart-Token' );
-
-        if ( ! $cart_token ) {
-            $cart_token = (string) $request->get_param( 'cart_token' );
-        }
-
-        $cart_token = substr( preg_replace( '/[^a-zA-Z0-9-]/', '', (string) $cart_token ), 0, 64 );
+        $cart_token = CartToken::of( $request );
 
         if ( '' === $cart_token ) {
             return new \WP_Error(
@@ -389,18 +305,9 @@ class Rest extends \WP_REST_Controller {
             );
         }
 
-        // Address module's own sanitizer, called defensively - same
-        // "checkout still works without an optional module active" rule
-        // OrderService::resolve_optional_service() follows, just resolved
-        // here since address *validation* (as opposed to shipping/tax/
-        // payment calculation) has to happen before create_from_cart()
-        // is even called, to return a 400 instead of a half-taken order.
-        $address_service  = null;
-        try {
-            $address_service = VuloCart()->address_service;
-        } catch ( \Exception $e ) {
-            $address_service = null;
-        }
+        // The Address module's own check, before the order: a wrong address is refused instead of half an order. The
+        // checkout works without that module.
+        $address_service = VuloCart()->address_service ?? null;
 
         $billing_address_param  = $request->get_param( 'billing_address' );
         $shipping_address_param = $request->get_param( 'shipping_address' );
@@ -408,10 +315,14 @@ class Rest extends \WP_REST_Controller {
         $billing_address  = null;
         $shipping_address = null;
 
+        // Nothing to ship (downloads, online access): the billing address needs only a country.
+        $cart  = VuloCart()->cart_service->find_cart( $cart_token );
+        $ships = ! $cart || VuloCart()->cart_service->needs_shipping( $cart );
+
         if ( $address_service && is_array( $billing_address_param ) && ! empty( $billing_address_param ) ) {
             $billing_address = $address_service->sanitize( $billing_address_param );
 
-            if ( ! $address_service->validate( $billing_address ) ) {
+            if ( ! $address_service->validate( $billing_address, $ships ? null : \VuloCart\Address\Application\AddressService::BILLING_ONLY_REQUIRED_FIELDS ) ) {
                 return new \WP_Error( 'vulocart_invalid_billing_address', esc_html__( 'Billing address is missing required fields.', 'vulocart' ), array( 'status' => 400 ) );
             }
         }
@@ -440,6 +351,15 @@ class Rest extends \WP_REST_Controller {
                 $shipping_method,
                 $payment_method,
                 $payment_intent_id
+            );
+        } catch ( \VuloCart\Order\Domain\OrderRefused $exception ) {
+            return new \WP_Error(
+                'vulocart_cart_item_rejected',
+                $exception->getMessage(),
+                array(
+                    'status'    => 409,
+                    'pay_again' => $exception->pay_again,
+                )
             );
         } catch ( \VuloCart\Cart\Domain\CartItemRejected $exception ) {
             return new \WP_Error( 'vulocart_cart_item_rejected', $exception->getMessage(), array( 'status' => 409 ) );
@@ -703,6 +623,10 @@ class Rest extends \WP_REST_Controller {
 
         $order = VuloCart()->order_service->refund_order_via_gateway( absint( $request->get_param( 'id' ) ), (float) $amount );
 
+        if ( is_wp_error( $order ) ) {
+            return $order;
+        }
+
         if ( ! $order ) {
             return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );
         }
@@ -719,22 +643,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function bulk_update_fulfillment_status( $request ) {
-        $ids = $request->get_param( 'ids' );
-
-        if ( ! is_array( $ids ) || empty( $ids ) ) {
-            return new \WP_Error( 'vulocart_missing_order_ids', esc_html__( 'No order ids were provided.', 'vulocart' ), array( 'status' => 400 ) );
-        }
-
-        $ids    = array_map( 'absint', $ids );
-        $status = sanitize_key( (string) $request->get_param( 'status' ) );
-
-        try {
-            $updated = VuloCart()->order_service->bulk_update_fulfillment_status( $ids, $status );
-        } catch ( \InvalidArgumentException $exception ) {
-            return new \WP_Error( 'vulocart_invalid_status', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
-        }
-
-        return rest_ensure_response( array( 'updated' => $updated ) );
+        return $this->change_many( $request, array( VuloCart()->order_service, 'bulk_update_fulfillment_status' ) );
     }
 
     /**
@@ -745,22 +654,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function bulk_update_payment_status( $request ) {
-        $ids = $request->get_param( 'ids' );
-
-        if ( ! is_array( $ids ) || empty( $ids ) ) {
-            return new \WP_Error( 'vulocart_missing_order_ids', esc_html__( 'No order ids were provided.', 'vulocart' ), array( 'status' => 400 ) );
-        }
-
-        $ids    = array_map( 'absint', $ids );
-        $status = sanitize_key( (string) $request->get_param( 'status' ) );
-
-        try {
-            $updated = VuloCart()->order_service->bulk_update_payment_status( $ids, $status );
-        } catch ( \InvalidArgumentException $exception ) {
-            return new \WP_Error( 'vulocart_invalid_status', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
-        }
-
-        return rest_ensure_response( array( 'updated' => $updated ) );
+        return $this->change_many( $request, array( VuloCart()->order_service, 'bulk_update_payment_status' ) );
     }
 
     /**
@@ -770,11 +664,7 @@ class Rest extends \WP_REST_Controller {
      * @return \WP_REST_Response|\WP_Error
      */
     public function delete_item( $request ) {
-        if ( ! VuloCart()->order_service->delete_order( absint( $request->get_param( 'id' ) ) ) ) {
-            return new \WP_Error( 'vulocart_order_not_found', esc_html__( 'Order not found.', 'vulocart' ), array( 'status' => 404 ) );
-        }
-
-        return rest_ensure_response( array( 'deleted' => true ) );
+        return $this->deleted( VuloCart()->order_service->delete_order( absint( $request->get_param( 'id' ) ) ), 'vulocart_order_not_found', __( 'Order not found.', 'vulocart' ) );
     }
 
     /**
@@ -791,5 +681,26 @@ class Rest extends \WP_REST_Controller {
         }
 
         return rest_ensure_response( array( 'deleted' => VuloCart()->order_service->bulk_delete( array_map( 'absint', $ids ) ) ) );
+    }
+
+    /**
+     * Gives the orders in the request's `ids` its `status`.
+     *
+     * @param \WP_REST_Request $request Full request object.
+     * @param callable         $change  Changes them, from their ids and the status.
+     * @return \WP_REST_Response|\WP_Error
+     */
+    private function change_many( $request, callable $change ) {
+        $ids = $request->get_param( 'ids' );
+
+        if ( ! is_array( $ids ) || empty( $ids ) ) {
+            return new \WP_Error( 'vulocart_missing_order_ids', esc_html__( 'No order ids were provided.', 'vulocart' ), array( 'status' => 400 ) );
+        }
+
+        try {
+            return rest_ensure_response( array( 'updated' => $change( array_map( 'absint', $ids ), sanitize_key( (string) $request->get_param( 'status' ) ) ) ) );
+        } catch ( \InvalidArgumentException $exception ) {
+            return new \WP_Error( 'vulocart_invalid_status', esc_html( $exception->getMessage() ), array( 'status' => 400 ) );
+        }
     }
 }

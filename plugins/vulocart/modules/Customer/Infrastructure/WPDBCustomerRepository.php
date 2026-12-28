@@ -8,6 +8,8 @@
 namespace VuloCart\Customer\Infrastructure;
 
 use VuloCart\Customer\Domain\Customer;
+use VuloCart\Infrastructure\Database\Rows;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +34,7 @@ class WPDBCustomerRepository {
      */
     private function get_table(): string {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_customers';
+        return $wpdb->prefix . Utill::TABLES['customers'];
     }
 
     /**
@@ -86,20 +88,6 @@ class WPDBCustomerRepository {
     }
 
     /**
-     * Finds one customer by their linked WP user id.
-     *
-     * @param int $wp_user_id A candidate WP user id.
-     * @return Customer|null
-     */
-    public function find_by_wp_user_id( int $wp_user_id ): ?Customer {
-        global $wpdb;
-
-        $row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->get_table()} WHERE wp_user_id = %d", $wp_user_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-        return $row ? $this->hydrate( $row ) : null;
-    }
-
-    /**
      * The built-in customer views the list offers, each a fixed WHERE fragment (never user input). `high_value`
      * takes the spend threshold as its one placeholder.
      *
@@ -125,11 +113,6 @@ class WPDBCustomerRepository {
     public function paginate( array $args = array() ): array {
         global $wpdb;
 
-        $table    = $this->get_table();
-        $page     = max( 1, (int) ( $args['page'] ?? 1 ) );
-        $per_page = max( 1, min( 100, (int) ( $args['per_page'] ?? 20 ) ) );
-        $offset   = ( $page - 1 ) * $per_page;
-
         $where  = array();
         $values = array();
 
@@ -150,19 +133,11 @@ class WPDBCustomerRepository {
             }
         }
 
-        $clause = $where ? ' WHERE ' . implode( ' AND ', $where ) : '';
-
-        $count_sql = "SELECT COUNT(*) FROM {$table}{$clause}"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        $rows_sql  = "SELECT * FROM {$table}{$clause} ORDER BY id DESC LIMIT %d OFFSET %d"; // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-        $count_sql = $values ? $wpdb->prepare( $count_sql, $values ) : $count_sql; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-        $rows_sql  = $wpdb->prepare( $rows_sql, array_merge( $values, array( $per_page, $offset ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-
-        $rows = (array) $wpdb->get_results( $rows_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        list( $rows, $total ) = Rows::page( $this->get_table(), $args, $where, $values );
 
         return array(
             'data'  => array_map( array( $this, 'hydrate' ), $rows ),
-            'total' => (int) $wpdb->get_var( $count_sql ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            'total' => $total,
         );
     }
 
@@ -292,7 +267,7 @@ class WPDBCustomerRepository {
      *
      * - `total_orders`: orders actually placed - not drafts, not cancelled.
      * - `total_spent`: what was really paid - orders whose payment is paid or refunded, less what was refunded.
-     *   A pending or failed payment is not money spent.
+     *   A pending or failed payment is not money spent. In the store's currency.
      * - `last_order_at`: the newest of those orders.
      *
      * Counters kept by adding on order creation could never go down again (an unpaid, cancelled or refunded
@@ -304,17 +279,24 @@ class WPDBCustomerRepository {
     public function refresh_totals( ?string $email = null ): void {
         global $wpdb;
 
-        $customers = $this->get_table();
-        $orders    = $wpdb->prefix . 'vulocart_orders';
-        $where     = null === $email ? '1=1' : $wpdb->prepare( 'c.email = %s', $email ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-
-        $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            "UPDATE {$customers} c SET
-                c.total_orders = (SELECT COUNT(*) FROM {$orders} o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled')),
-                c.total_spent = (SELECT COALESCE(SUM(o.total - COALESCE(o.refunded_amount, 0)), 0) FROM {$orders} o WHERE o.customer_email = c.email AND o.payment_status IN ('paid','refunded') AND o.fulfillment_status <> 'cancelled'),
-                c.last_order_at = (SELECT MAX(o.created_at) FROM {$orders} o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled'))
-             WHERE {$where}"
+        // `%i` (an identifier) needs WordPress 6.2; the plugin requires 6.6. A null email updates every customer.
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->query(
+            $wpdb->prepare(
+                "UPDATE %i c SET
+                    c.total_orders = (SELECT COUNT(*) FROM %i o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled')),
+                    c.total_spent = (SELECT COALESCE(SUM((o.total - COALESCE(o.refunded_amount, 0)) / o.exchange_rate), 0) FROM %i o WHERE o.customer_email = c.email AND o.payment_status IN ('paid','refunded') AND o.fulfillment_status <> 'cancelled'),
+                    c.last_order_at = (SELECT MAX(o.created_at) FROM %i o WHERE o.customer_email = c.email AND o.fulfillment_status NOT IN ('draft','cancelled'))
+                WHERE ( %d = 1 OR c.email = %s )",
+                $this->get_table(),
+                $wpdb->prefix . Utill::TABLES['orders'],
+                $wpdb->prefix . Utill::TABLES['orders'],
+                $wpdb->prefix . Utill::TABLES['orders'],
+                null === $email ? 1 : 0,
+                (string) $email
+            )
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     /**

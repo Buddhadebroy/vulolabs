@@ -60,6 +60,15 @@ class AiClient {
 	}
 
 	/**
+	 * Whether AI can be used now: the Ai module is on and the store is connected.
+	 *
+	 * @return bool
+	 */
+	public static function is_ready(): bool {
+		return isset( VuloCart()->ai_client ) && VuloCart()->ai_client->is_configured();
+	}
+
+	/**
 	 * Sends a system + user message and returns the reply text.
 	 *
 	 * @param string          $feature      Short label for the usage log/credit history.
@@ -80,7 +89,7 @@ class AiClient {
 		if ( is_wp_error( $result ) ) {
 			$this->log( $feature, false, $result->get_error_message() );
 
-			throw new AIProviderException( $result->get_error_message() );
+			throw new AIProviderException( esc_html( $result->get_error_message() ) );
 		}
 
 		$this->log( $feature, true );
@@ -104,7 +113,7 @@ class AiClient {
 		$decoded = json_decode( trim( (string) $content ), true );
 
 		if ( ! is_array( $decoded ) ) {
-			throw new AIProviderException( __( 'The AI service did not return valid JSON.', 'vulocart' ) );
+			throw new AIProviderException( esc_html__( 'The AI service did not return valid JSON.', 'vulocart' ) );
 		}
 
 		return $decoded;
@@ -124,7 +133,7 @@ class AiClient {
 
 		$this->log( $feature, false, $message );
 
-		throw new AIProviderException( $message );
+		throw new AIProviderException( esc_html( $message ) );
 	}
 
 	/**
@@ -141,7 +150,7 @@ class AiClient {
 
 		$this->log( $feature, false, $message );
 
-		throw new AIProviderException( $message );
+		throw new AIProviderException( esc_html( $message ) );
 	}
 
 	/**

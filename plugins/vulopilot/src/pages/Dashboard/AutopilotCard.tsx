@@ -147,7 +147,7 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 				</ul>
 			)}
 
-			{!vulopilotAppLocalizer.data_populated && (
+			{!vulopilotAppLocalizer.is_data_populated && (
 				<a
 					className="vp-rail-upsell"
 					href={vulopilotAppLocalizer.shop_url}

@@ -154,7 +154,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: `https://dualcube.com/custom-development/?${UTM}`,
 	},
-	...(moowoodleAppLocalizer.data_populated
+	...(moowoodleAppLocalizer.is_data_populated
 		? [
 				{
 					icon: 'person',
@@ -198,14 +198,13 @@ const COMPANION_PLUGINS = [
  * Insights.tsx, which places them around the setup card or the figures.
  */
 const DashboardTab: React.FC<object> = () => {
-	const [installing, setInstalling] = useState<string>('');
 	const [pluginStatus, setPluginStatus] = useState<Record<string, boolean>>(
 		{}
 	);
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!moowoodleAppLocalizer.data_populated;
+	const isPro = !!moowoodleAppLocalizer.is_data_populated;
 
 	useEffect(() => {
 		axios
@@ -233,7 +232,7 @@ const DashboardTab: React.FC<object> = () => {
 	}, []);
 
 	const installOrActivatePlugin = (slug: string) => {
-		if (!slug || installing) {
+		if (!slug) {
 			return;
 		}
 
@@ -255,30 +254,13 @@ const DashboardTab: React.FC<object> = () => {
 			return;
 		}
 
-		setInstalling(slug);
-
-		axios
-			.post(
-				`${moowoodleAppLocalizer.apiUrl}/wp/v2/plugins`,
-				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': moowoodleAppLocalizer.nonce } }
-			)
-			.then(() => {
-				window.location.reload();
-			})
-			.catch(() => {
-				NoticeManager.add({
-					title: __('Error!', 'moowoodle'),
-					message: sprintf(
-						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'moowoodle'),
-						slug
-					),
-					type: 'error',
-					position: 'float',
-				});
-			})
-			.finally(() => setInstalling(''));
+		// Hands off to WordPress's own Add Plugins screen rather than installing/activating
+		// it ourselves via the REST API -- only the user's own click there, on WordPress's
+		// native install/activate UI, may install or activate a plugin.
+		window.open(
+			`${moowoodleAppLocalizer.admin_url}plugin-install.php?s=${slug}&tab=search&type=term`,
+			'_blank'
+		);
 	};
 
 	const proCard = isPro ? null : (
@@ -379,13 +361,11 @@ const DashboardTab: React.FC<object> = () => {
 						...companion,
 						active: !!pluginStatus[companion.slug],
 					}))}
-					installingSlug={installing}
 					onInstall={installOrActivatePlugin}
 					labels={{
 						active: __('Active', 'moowoodle'),
 						free: __('Free', 'moowoodle'),
 						install: __('Install', 'moowoodle'),
-						installing: __('Installing…', 'moowoodle'),
 						getPro: (name) =>
 							sprintf(
 								/* translators: %s: plugin name. */

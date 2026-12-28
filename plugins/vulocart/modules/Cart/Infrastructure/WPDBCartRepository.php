@@ -10,6 +10,8 @@ namespace VuloCart\Cart\Infrastructure;
 use VuloCart\Cart\Domain\Cart;
 use VuloCart\Cart\Domain\CartItem;
 use VuloCart\Cart\Domain\CartRepositoryInterface;
+use VuloCart\Infrastructure\Database\Rows;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,7 +39,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      */
     private function get_carts_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_carts';
+        return $wpdb->prefix . Utill::TABLES['carts'];
     }
 
     /**
@@ -47,7 +49,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      */
     private function get_cart_items_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_cart_items';
+        return $wpdb->prefix . Utill::TABLES['cart_items'];
     }
 
     /**
@@ -96,17 +98,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
      * @return CartItem[]
      */
     private function load_items( $cart_id ) {
-        global $wpdb;
-
-        $rows = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT * FROM {$this->get_cart_items_table()} WHERE cart_id = %d ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $cart_id
-            ),
-            ARRAY_A
-        );
-
-        return array_map( array( $this, 'hydrate_item' ), $rows ? $rows : array() );
+        return array_map( array( $this, 'hydrate_item' ), Rows::of( $this->get_cart_items_table(), 'cart_id', (int) $cart_id ) );
     }
 
     /**
@@ -216,6 +208,7 @@ class WPDBCartRepository implements CartRepositoryInterface {
             array(
                 'quantity'   => $item->quantity,
                 'unit_price' => $item->unit_price,
+                'currency'   => $item->currency,
                 'meta'       => wp_json_encode( $item->meta ),
             ),
             array( 'id' => $item->id )
@@ -271,6 +264,19 @@ class WPDBCartRepository implements CartRepositoryInterface {
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $wpdb->query( $wpdb->prepare( "UPDATE {$this->get_carts_table()} SET updated_at = %s WHERE id = %d", current_time( 'mysql' ), $cart_id ) );
+    }
+
+    /**
+     * Stores the currency a cart is charged in.
+     *
+     * @param int    $cart_id  Cart id.
+     * @param string $currency ISO 4217 code.
+     * @return void
+     */
+    public function set_currency( int $cart_id, string $currency ): void {
+        global $wpdb;
+
+        $wpdb->update( $this->get_carts_table(), array( 'currency' => $currency ), array( 'id' => $cart_id ) );
     }
 
     /**

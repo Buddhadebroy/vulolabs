@@ -6,9 +6,11 @@ This is the part your shoppers see: a **shop** that lists your products, a **pro
 
 ## Why it matters
 
-Nothing is shown to shoppers until you put these blocks on a page. VuloCart does not create pages for you.
+Nothing is shown to shoppers until these blocks are on a page. The [setup wizard](GETTING-STARTED.md#3-set-up-your-store) creates and publishes the Shop, Cart, Checkout and My account pages for you.
 
 ## Put the store on your site
+
+Skip this if the wizard made your pages. To build them yourself:
 
 1. Go to **Pages → Add New** and create a page called "Shop".
 2. In the editor press **+**, open **Patterns**, choose the **VuloCart** category and insert **Shop page**. It adds a heading, filters, the product grid and pagination.
@@ -18,7 +20,9 @@ Nothing is shown to shoppers until you put these blocks on a page. VuloCart does
 
 In a block theme you can also use the templates **Shop**, **Cart** and **Checkout** (Appearance → Editor → Templates): they put VuloCart between your theme's header and footer.
 
-Everything is server-rendered and takes its fonts and colours from your theme.
+Everything takes its fonts and colours from your theme.
+
+In the editor, the Cart, Checkout, account and order tracking blocks show a preview: your theme, your currency, your checkout steps and payment methods, with **sample products and orders**. Nothing in it can be clicked. To look at another step of the checkout, select the block and use **Step to show in the editor**; for the account, **Show the page as** switches to what a visitor sees who is not signed in. Neither changes the page.
 
 ### How shoppers move around
 
@@ -38,11 +42,13 @@ The checkout is a sequence of steps. By default it shows them one at a time:
 | Step | What the shopper does |
 |---|---|
 | **Customer** | Gives an email (and optionally name and phone). A signed-in shopper is prefilled |
-| **Address** | Enters billing and shipping addresses. The checkout warns about missing fields |
+| **Address** | Enters billing and shipping addresses. The checkout warns about missing fields. The state or region is only required in countries whose addresses use one, such as the United States, Canada, Australia, India and Japan, and the postcode is optional in countries that have none, such as the United Arab Emirates and Hong Kong. When nothing in the cart is shipped (downloads, online access) it asks only for country, region and postcode, which tax needs |
 | **Shipping** | Chooses a shipping method |
 | **Payment** | Chooses how to pay |
 | **Review** | Sees the final total with shipping and tax, then presses **Place order** |
 | **Confirmation** | A thank-you page with the order number and, for bank transfer, your instructions |
+
+Beside the steps, the order summary lists the items and the running total. While the Marketing module is on it has a **Have a coupon code?** link where the shopper applies a code (see [COUPONS](COUPONS.md)).
 
 You can change how it works under **Settings → Checkout**.
 
@@ -54,7 +60,7 @@ The Checkout tab has four sections.
 
 | Setting | What it does | Why you might change it |
 |---|---|---|
-| **Open checkout as** | Where "Proceed to checkout" and "Buy now" lead: *Checkout page* by default. Pro adds *Popup*, *Side drawer*, *Hosted page* and *One-click* | Keep shoppers on the product page with a popup |
+| **Open checkout as** | Where "Proceed to checkout" and "Buy now" lead: a checkout *Page* by default. Pro adds *Popup*, *Drawer*, *Hosted* and *One-click* | Keep shoppers on the product page with a popup |
 | **Layout** | *One step at a time* or *Everything on one page* | One page is faster for short checkouts |
 
 **What shoppers fill in**
@@ -63,7 +69,7 @@ The Checkout tab has four sections.
 |---|---|---|
 | **Steps** | Untick the steps you can skip: Address, Shipping, Review. Customer and Payment are always part of checkout | A digital store does not need Address or Shipping |
 | **Phone number** | *Do not ask*, *Ask, but optional* or *Required* | Couriers that need to call |
-| **Other details to ask for** | Name, Apartment/suite | Ask for less |
+| **Other details to ask for** | *Name*; *Apartment, suite, etc.* | Ask for less |
 | **Extras (Pro)** | Order notes, Address lookup | Let buyers leave a message; suggest addresses while they type |
 
 **Who can buy**
@@ -79,7 +85,7 @@ The Checkout tab has four sections.
 |---|---|---|
 | **Keep abandoned carts for (days)** | After this many days without activity a cart is deleted (default 14) | Keep carts longer for slow-moving products |
 
-A checkout block can also override the layout, steps and fields for its own page (select the block and turn on *Customize*).
+A checkout block can also override the layout, steps and fields for its own page (select the block and turn on **Customize this checkout**). The preview in the editor follows your choices.
 
 ## Checkout on any website
 
@@ -87,7 +93,9 @@ You are not limited to your WordPress pages. The JavaScript SDK puts a Buy butto
 
 ## Track an order
 
-A guest enters the **order number** and the **access token** they received to see their order's status. Both are needed; the number alone is not enough. Customers get both in their order confirmation email.
+On the page with the **VuloCart Order Tracking** block, a guest enters the **order number** and the **access token** and selects **Find order**. Both are needed; the number alone is not enough. Customers get both in their order confirmation email.
+
+The page then shows the order the way the account page does: its status and how far the delivery is, the products, the totals, downloads and codes, and the addresses. If the order is still unpaid and can be paid online, the customer can pay it there. **Find another order** goes back to the form.
 
 ## Related
 

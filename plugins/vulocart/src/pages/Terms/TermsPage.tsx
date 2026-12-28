@@ -265,7 +265,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 						</a>
 						{ row.description ? <div className="desc">{ row.description }</div> : null }
 						<div className="vulocart-product-cell-tags">
-							<span className={ `admin-badge ${ ( row.product_count ?? 0 ) > 0 ? 'badge-active' : 'badge-inactive' }` }>
+							<span className="admin-badge badge-info">
 								{ sprintf(
 									/* translators: %d: number of products. */
 									_n( '%d product', '%d products', row.product_count ?? 0, 'vulocart' ),
@@ -274,7 +274,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 							</span>
 							<span className="desc">{ row.slug }</span>
 							{ parent ? (
-								<span className="admin-badge badge-pending">
+								<span className="desc">
 									{ /* translators: %s: parent category name. */ sprintf( __( 'In %s', 'vulocart' ), parent ) }
 								</span>
 							) : null }
@@ -408,6 +408,33 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 									__( 'No %s yet', 'vulocart' ),
 									headerTitle.toLowerCase()
 								) }
+								noun={ headerTitle.toLowerCase() }
+								emptyState={
+									terms.length
+										? undefined
+										: {
+												icon: 'category',
+												title: sprintf(
+													/* translators: %s: plural title, e.g. Categories. */
+													__( 'No %s yet', 'vulocart' ),
+													headerTitle.toLowerCase()
+												),
+												description: sprintf(
+													/* translators: %s: item label, e.g. category. */
+													__( 'Add the first %s with the form. It is then ready to pick on any product.', 'vulocart' ),
+													itemLabel.toLowerCase()
+												),
+												actions: [
+													{
+														/* translators: %s: item label, e.g. category. */
+														label: sprintf( __( 'Add a %s', 'vulocart' ), itemLabel.toLowerCase() ),
+														icon: 'plus',
+														primary: true,
+														onClick: () => document.getElementById( 'vulocart-term-name' )?.focus(),
+													},
+												],
+										  }
+								}
 							/>
 						</CardComponent>
 					</div>

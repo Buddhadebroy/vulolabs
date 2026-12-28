@@ -1,6 +1,6 @@
 /* global vulocartLocalizer */
 import { billingText } from '../../lib/priceText';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { Fragment, useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
@@ -15,6 +15,7 @@ import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
 import { formatMoney } from '../../blocks/shared/money';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
 import { countryName, getCountries, getStates } from '../../blocks/shared/geo';
+import { OrderDownloads } from './OrderDownloads';
 
 /**
  * Order\Domain\FulfillmentStatus::all() (modules/Order/Domain/FulfillmentStatus.php).
@@ -77,8 +78,14 @@ interface OrderDetail {
 	fulfillment_status: string;
 	refunded_amount: number | null;
 	currency: string | null;
+	/** What the total is worth in the store's own currency, at the rate of the day of the order. */
+	exchange_rate: number;
+	store_currency: string;
+	store_total: number;
 	subtotal: number;
 	shipping_method: string | null;
+	/** What the shopper read when they chose it. */
+	shipping_label?: string;
 	shipping_cost: number;
 	tax_amount: number;
 	payment_method: string | null;
@@ -89,12 +96,22 @@ interface OrderDetail {
 	item_count: number;
 	items: OrderItem[];
 	discount_total: number;
+	/** Charged besides products, shipping and tax, e.g. a refundable deposit. */
+	charges?: { id: string; label: string; amount: number }[];
+	/** The coupon codes the order used, and what each took off. `coupon` is the first. */
+	coupons?: { code: string; discount: number }[];
+	/** Set on an order copied from another plugin (classes/Migration/). */
+	migrated_from?: { source: string; order_number: string } | null;
+	coupon: { code: string; discount: number } | null;
 	tags: string[];
 	payment_requests: string[];
 	customer_user_id: number | null;
 	customer: { id: number; is_registered: boolean; total_orders: number; total_spent: number; last_order_at: string | null; since: string } | null;
 	created_at: string;
 }
+
+/** The plugins orders can be copied from. */
+const MIGRATED_FROM: Record< string, string > = { woocommerce: 'WooCommerce', edd: 'Easy Digital Downloads', surecart: 'SureCart' };
 
 interface TimelineEvent {
 	type: string;
@@ -168,7 +185,7 @@ function MissingLink( { href, children }: { href?: string; children: string } ) 
 	}
 
 	return (
-		<a className="vulocart-order-missing" href={ href }>
+		<a className="admin-btn btn-text-purple vulocart-order-missing" href={ href }>
 			<i className="adminfont-plus" aria-hidden="true" />
 			{ children }
 		</a>
@@ -198,10 +215,7 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 
 	if ( ! open ) {
 		return (
-			<button type="button" className="vulocart-order-missing" onClick={ () => setOpen( true ) }>
-				<i className="adminfont-plus" aria-hidden="true" />
-				{ label }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
 		);
 	}
 
@@ -233,12 +247,8 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 					} }
 				/>
 			) }
-			<button type="button" className="vulocart-order-inline-save" disabled={ saving || ! value.trim() } onClick={ save }>
-				{ saving ? '…' : __( 'Save', 'vulocart' ) }
-			</button>
-			<button type="button" className="vulocart-order-inline-cancel" onClick={ () => setOpen( false ) }>
-				{ __( 'Cancel', 'vulocart' ) }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: saving ? '…' : __( 'Save', 'vulocart' ), className: 'is-small vulocart-order-inline-save', onClick: save, disabled: saving || ! value.trim() } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'purple', className: 'is-small vulocart-order-inline-cancel', onClick: () => setOpen( false ) } } />
 		</span>
 	);
 }
@@ -283,10 +293,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 
 	if ( ! open ) {
 		return (
-			<button type="button" className="vulocart-order-missing" onClick={ () => setOpen( true ) }>
-				<i className="adminfont-plus" aria-hidden="true" />
-				{ label }
-			</button>
+			<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
 		);
 	}
 
@@ -376,10 +383,10 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			) }
 
 			<div className="vc-addr-actions">
-				<button type="submit" className="vc-order-btn is-primary" disabled={ saving }>
+				<button type="submit" className="admin-btn btn-purple-bg" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
 				</button>
-				<button type="button" className="vc-order-btn" onClick={ close }>
+				<button type="button" className="admin-btn btn-purple" onClick={ close }>
 					{ __( 'Cancel', 'vulocart' ) }
 				</button>
 			</div>
@@ -748,7 +755,10 @@ export function OrderEdit( { id }: OrderEditProps ) {
 		!! order.shipping_address &&
 		!! order.billing_address &&
 		JSON.stringify( order.shipping_address ) === JSON.stringify( order.billing_address );
-	const methodLabel = order.payment_method ? methodLabels[ order.payment_method ] || order.payment_method : '';
+	// 'free': nothing was left to pay (a 100% coupon), so no gateway was used.
+	const methodLabel = order.payment_method
+		? methodLabels[ order.payment_method ] || ( 'free' === order.payment_method ? __( 'No payment needed', 'vulocart' ) : order.payment_method )
+		: '';
 	const shipTo = order.shipping_address ? [ order.shipping_address.city, order.shipping_address.state, order.shipping_address.country ].filter( Boolean ).join( ', ' ) : '';
 
 	// The next fulfilment step, offered as one button under the items (Shopify-style), and what it says.
@@ -783,7 +793,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 					<nav className="vulocart-breadcrumbs" aria-label={ __( 'Breadcrumb', 'vulocart' ) }>
 						<a href="admin.php?page=orders">{ __( 'Orders', 'vulocart' ) }</a>
 						<i className="adminfont-pagination-next-arrow" aria-hidden="true" />
-						<span aria-current="page">{ __( 'Edit Order', 'vulocart' ) }</span>
+						<span aria-current="page">{ __( 'Edit order', 'vulocart' ) }</span>
 					</nav>
 					<h1 className="vulocart-edit-page-title">
 						{ __( 'Order', 'vulocart' ) } #{ order.order_number }
@@ -793,6 +803,9 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						<span>{ sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ) }</span>
 						<span>{ money( order.total, order.currency ) }</span>
 						{ ( order.customer_name || order.customer_email ) && <span>{ order.customer_name || order.customer_email }</span> }
+						{ order.migrated_from?.order_number && (
+							<span>{ sprintf( /* translators: 1: the plugin the order was copied from, e.g. WooCommerce, 2: its number there. */ __( '%1$s order #%2$s', 'vulocart' ), MIGRATED_FROM[ order.migrated_from.source ] || order.migrated_from.source, order.migrated_from.order_number ) }</span>
+						) }
 					</div>
 				</div>
 
@@ -891,7 +904,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						<div className="vc-order-fulfil">
 							<div>
 								<small>{ __( 'Shipping method', 'vulocart' ) }</small>
-								{ order.shipping_method ? <span>{ order.shipping_method }</span> : <InlineAdd label={ __( 'Add shipping method', 'vulocart' ) } placeholder={ __( 'e.g. Standard delivery', 'vulocart' ) } onSave={ ( value ) => saveDetails( { shipping_method: value } ) } /> }
+								{ order.shipping_method ? <span>{ order.shipping_label || order.shipping_method }</span> : <InlineAdd label={ __( 'Add shipping method', 'vulocart' ) } placeholder={ __( 'e.g. Standard delivery', 'vulocart' ) } onSave={ ( value ) => saveDetails( { shipping_method: value } ) } /> }
 							</div>
 							<div>
 								<small>{ __( 'Shipping cost', 'vulocart' ) }</small>
@@ -906,15 +919,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						{ nextFulfilment && (
 							<div className="vc-order-card-foot">
 								<span>{ nextFulfilment.hint }</span>
-								<button
-									type="button"
-									className="vc-order-btn is-primary"
-									disabled={ !! quickBusy }
-									onClick={ () => quickStatus( 'fulfil', { fulfillment_status: nextFulfilment.value } ) }
-								>
-									<i className="adminfont-delivery" aria-hidden="true" />
-									{ 'fulfil' === quickBusy ? __( 'Saving…', 'vulocart' ) : nextFulfilment.label }
-								</button>
+								<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'delivery', text: 'fulfil' === quickBusy ? __( 'Saving…', 'vulocart' ) : nextFulfilment.label, onClick: () => quickStatus( 'fulfil', { fulfillment_status: nextFulfilment.value } ), disabled: !! quickBusy } } />
 							</div>
 						) }
 					</CardComponent>
@@ -938,10 +943,18 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						>
 							<div className="vc-order-sum">
 								{ summaryRow( __( 'Subtotal', 'vulocart' ), formatMoney( Number( order.subtotal ), order.currency ) ) }
-								{ order.discount_total > 0 && summaryRow( __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
-								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
+								{ order.discount_total > 0 && summaryRow( order.coupons?.length || order.coupon ? sprintf( /* translators: %s: coupon codes, comma-separated. */ __( 'Discount · %s', 'vulocart' ), ( order.coupons?.length ? order.coupons : [ order.coupon! ] ).map( ( used ) => used.code ).join( ', ' ) ) : __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
+								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_label || order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
 								{ order.tax_amount > 0 && summaryRow( __( 'Tax', 'vulocart' ), formatMoney( Number( order.tax_amount ), order.currency ) ) }
+								{ ( order.charges ?? [] ).map( ( charge ) => (
+									<Fragment key={ charge.id }>{ summaryRow( charge.label, formatMoney( charge.amount, order.currency ) ) }</Fragment>
+								) ) }
 								{ summaryRow( __( 'Total', 'vulocart' ), formatMoney( Number( order.total ), order.currency ), 'is-total' ) }
+								{ 1 !== order.exchange_rate && summaryRow(
+									/* translators: %s: store currency code. */
+									sprintf( __( 'In %s, at the rate of that day', 'vulocart' ), order.store_currency ),
+									formatMoney( order.store_total, order.store_currency )
+								) }
 							</div>
 							<div className="vc-order-sum is-settlement">
 								{ summaryRow( __( 'Paid by customer', 'vulocart' ), money( paidAmount, order.currency ) ) }
@@ -1002,12 +1015,8 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									<label htmlFor="vulocart-order-refund-amount">{ __( 'Refund amount', 'vulocart' ) }</label>
 									<div>
 										<TextInput name="refund_amount" type="number" value={ refundAmount } onChange={ ( value ) => setRefundAmount( value as string ) } />
-										<button type="button" className="vc-order-btn is-danger" disabled={ isRefunding } onClick={ handleRefund }>
-											{ isRefunding ? __( 'Refunding…', 'vulocart' ) : __( 'Confirm refund', 'vulocart' ) }
-										</button>
-										<button type="button" className="vc-order-btn" onClick={ () => setShowRefundForm( false ) }>
-											{ __( 'Cancel', 'vulocart' ) }
-										</button>
+										<ButtonInput wrapperClass="is-inline" buttons={ { text: isRefunding ? __( 'Refunding…', 'vulocart' ) : __( 'Confirm refund', 'vulocart' ), color: 'red', onClick: handleRefund, disabled: isRefunding } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: () => setShowRefundForm( false ) } } />
 									</div>
 								</div>
 							) }
@@ -1015,10 +1024,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							{ isPaid && ! showRefundForm && (
 								<div className="vc-order-card-foot">
 									<span>{ __( 'Money back to the customer goes through the same gateway.', 'vulocart' ) }</span>
-									<button type="button" className="vc-order-btn" onClick={ () => setShowRefundForm( true ) }>
-										<i className="adminfont-refund" aria-hidden="true" />
-										{ __( 'Issue refund', 'vulocart' ) }
-									</button>
+									<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'refund', text: __( 'Issue refund', 'vulocart' ), color: 'purple', onClick: () => setShowRefundForm( true ) } } />
 								</div>
 							) }
 
@@ -1033,17 +1039,11 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									</span>
 									<div className="vc-order-foot-actions">
 										{ order.customer_email ? (
-											<button type="button" className="vc-order-btn" disabled={ isRequesting } onClick={ askToPay }>
-												<i className="adminfont-mail" aria-hidden="true" />
-												{ isRequesting ? __( 'Sending…', 'vulocart' ) : order.payment_requests.length > 0 ? __( 'Ask again', 'vulocart' ) : __( 'Ask to pay', 'vulocart' ) }
-											</button>
+											<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'mail', text: isRequesting ? __( 'Sending…', 'vulocart' ) : order.payment_requests.length > 0 ? __( 'Ask again', 'vulocart' ) : __( 'Ask to pay', 'vulocart' ), color: 'purple', onClick: askToPay, disabled: isRequesting } } />
 										) : (
 											<InlineAdd label={ __( 'Add email', 'vulocart' ) } type="email" onSave={ ( value ) => saveDetails( { customer_email: value } ) } />
 										) }
-										<button type="button" className="vc-order-btn is-primary" disabled={ !! quickBusy } onClick={ () => quickStatus( 'pay', { payment_status: 'paid' } ) }>
-											<i className="adminfont-check" aria-hidden="true" />
-											{ 'pay' === quickBusy ? __( 'Saving…', 'vulocart' ) : __( 'Mark as paid', 'vulocart' ) }
-										</button>
+										<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'check', text: 'pay' === quickBusy ? __( 'Saving…', 'vulocart' ) : __( 'Mark as paid', 'vulocart' ), onClick: () => quickStatus( 'pay', { payment_status: 'paid' } ), disabled: !! quickBusy } } />
 									</div>
 								</div>
 							) }
@@ -1113,11 +1113,11 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								</div>
 								<div>
 									<dt>{ __( 'Total spent', 'vulocart' ) }</dt>
-									<dd>{ money( order.customer.total_spent, order.currency ) }</dd>
+									<dd>{ money( order.customer.total_spent, order.store_currency ) }</dd>
 								</div>
 								<div>
 									<dt>{ __( 'Avg. order', 'vulocart' ) }</dt>
-									<dd>{ order.customer.total_orders ? money( order.customer.total_spent / order.customer.total_orders, order.currency ) : '–' }</dd>
+									<dd>{ order.customer.total_orders ? money( order.customer.total_spent / order.customer.total_orders, order.store_currency ) : '–' }</dd>
 								</div>
 							</dl>
 						) }
@@ -1208,21 +1208,21 @@ export function OrderEdit( { id }: OrderEditProps ) {
 
 					{ null !== activeModules && ! activeModules.includes( 'pdf-invoices' ) && (
 						<CardComponent titleIcon="document" title={ __( 'Documents', 'vulocart' ) } desc={ __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ) }>
-							{ ! vulocartLocalizer.pro_version || ! vulocartLocalizer.data_populated ? (
+							{ ! vulocartLocalizer.pro_version || ! vulocartLocalizer.is_data_populated ? (
 								<div className="vc-order-locked">
 									<p>{ __( 'PDF invoices and packing slips are part of VuloCart Pro.', 'vulocart' ) }</p>
-									<UpgradeToPro className="vc-order-btn" feature={ { title: __( 'Documents', 'vulocart' ), description: __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ), icon: 'document' } } />
+									<UpgradeToPro className="admin-btn btn-purple" feature={ { title: __( 'Documents', 'vulocart' ), description: __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ), icon: 'document' } } />
 								</div>
 							) : (
 								<div className="vc-order-locked">
 									<p>{ __( 'Turn on PDF Invoices & Packing Slips to print them from this screen.', 'vulocart' ) }</p>
-									<button type="button" className="vc-order-btn" disabled={ activating } onClick={ activateDocuments }>
-										{ activating ? __( 'Turning on…', 'vulocart' ) : __( 'Turn on', 'vulocart' ) }
-									</button>
+									<ButtonInput wrapperClass="is-inline" buttons={ { text: activating ? __( 'Turning on…', 'vulocart' ) : __( 'Turn on', 'vulocart' ), color: 'purple', onClick: activateDocuments, disabled: activating } } />
 								</div>
 							) }
 						</CardComponent>
 					) }
+
+					<OrderDownloads orderId={ order.id } />
 
 					{ applyFilters( 'vulocart_order_edit_sections', null, { id: order.id } ) as ReactNode }
 				</div>

@@ -215,14 +215,13 @@ interface DashboardTabProps {
 }
 
 const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
-	const [installing, setInstalling] = useState<string>('');
 	const [pluginStatus, setPluginStatus] = useState<Record<string, boolean>>(
 		{}
 	);
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!multivendorxAppLocalizer.show_placeholder;
+	const isPro = !!multivendorxAppLocalizer.is_data_populated;
 
 	useEffect(() => {
 		axios
@@ -250,7 +249,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 	}, []);
 
 	const installOrActivatePlugin = (slug: string) => {
-		if (!slug || installing) {
+		if (!slug) {
 			return;
 		}
 
@@ -272,30 +271,10 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			return;
 		}
 
-		setInstalling(slug);
-
-		axios
-			.post(
-				`${multivendorxAppLocalizer.apiUrl}/wp/v2/plugins`,
-				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': multivendorxAppLocalizer.nonce } }
-			)
-			.then(() => {
-				window.location.reload();
-			})
-			.catch(() => {
-				NoticeManager.add({
-					title: __('Error!', 'dc-woocommerce-multi-vendor'),
-					message: sprintf(
-						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'dc-woocommerce-multi-vendor'),
-						slug
-					),
-					type: 'error',
-					position: 'float',
-				});
-			})
-			.finally(() => setInstalling(''));
+		window.open(
+			`${multivendorxAppLocalizer.admin_url}plugin-install.php?s=${slug}&tab=search&type=term`,
+			'_blank'
+		);
 	};
 
 	const proCard = isPro ? null : (
@@ -386,13 +365,11 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 						...companion,
 						active: !!pluginStatus[companion.slug],
 					}))}
-					installingSlug={installing}
 					onInstall={installOrActivatePlugin}
 					labels={{
 						active: __('Active', 'dc-woocommerce-multi-vendor'),
 						free: __('Free', 'dc-woocommerce-multi-vendor'),
 						install: __('Install', 'dc-woocommerce-multi-vendor'),
-						installing: __('Installing…', 'dc-woocommerce-multi-vendor'),
 						getPro: (name) =>
 							sprintf(
 								/* translators: %s: plugin name. */

@@ -99,6 +99,14 @@ class Order {
     public $currency;
 
     /**
+     * How much of the order's currency one unit of the store currency was worth when the order was placed. Reports
+     * divide by it.
+     *
+     * @var float 1 for an order in the store currency.
+     */
+    public $exchange_rate = 1.0;
+
+    /**
      * Sum of every line item's (unit_price * quantity), at order-creation
      * time.
      *
@@ -335,5 +343,59 @@ class Order {
         $this->gateway_transaction_id = $gateway_transaction_id;
         $this->authorized_amount      = $authorized_amount;
         $this->captured_amount        = $captured_amount;
+    }
+
+    /**
+     * One of the order's amounts in the store's currency, at the rate of the day it was placed.
+     *
+     * @param float $amount Amount in the order's currency.
+     * @return float
+     */
+    public function in_store_currency( float $amount ): float {
+        return $this->exchange_rate > 0 && 1.0 !== (float) $this->exchange_rate ? \VuloCart\Currency::round( $amount / $this->exchange_rate ) : $amount;
+    }
+
+    /**
+     * How the shipping method is called: what the shopper read when they chose it, else its id or what the store typed.
+     *
+     * @return string
+     */
+    public function shipping_label(): string {
+        $label = is_array( $this->meta ) ? (string) ( $this->meta['shipping_label'] ?? '' ) : '';
+
+        return '' === $label ? (string) $this->shipping_method : $label;
+    }
+
+    /**
+     * Who ordered, for another order of the same customer (OrderService::create_manual_order()).
+     *
+     * @return array<string, mixed>
+     */
+    public function customer(): array {
+        return array(
+            'email'            => $this->customer_email,
+            'name'             => $this->customer_name,
+            'phone'            => $this->customer_phone,
+            'user_id'          => $this->customer_user_id,
+            'billing_address'  => $this->billing_address,
+            'shipping_address' => $this->shipping_address,
+            'currency'         => $this->currency,
+        );
+    }
+
+    /**
+     * Whether all of the money was given back. A partial refund has the same payment status; an order marked as
+     * refunded by hand has no amount.
+     *
+     * @return bool
+     */
+    public function is_fully_refunded(): bool {
+        if ( PaymentStatus::REFUNDED !== $this->payment_status ) {
+            return false;
+        }
+
+        $refunded = (float) $this->refunded_amount;
+
+        return $refunded <= 0 || $refunded >= (float) $this->total - 0.0005;
     }
 }

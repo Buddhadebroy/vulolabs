@@ -18,14 +18,4 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class CartItemRejected extends \InvalidArgumentException {
-
-    /**
-     * Turns a listener's WP_Error into this exception.
-     *
-     * @param \WP_Error $error The listener's error.
-     * @return self
-     */
-    public static function from_error( \WP_Error $error ): self {
-        return new self( $error->get_error_message() );
-    }
 }

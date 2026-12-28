@@ -60,7 +60,7 @@ class Modules {
      * Checkout → Steps shown), not a module. Shipping and Taxes are real options - a store may not need them - so
      * they keep a card.
      */
-    const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review' );
+    const CORE_MODULE_IDS = array( 'cart', 'order', 'customer', 'address', 'payment', 'confirmation', 'review', 'downloads' );
 
     /**
      * Modules constructor.
@@ -274,32 +274,6 @@ class Modules {
     }
 
     /**
-     * Returns every discovered module's id.
-     *
-     * @return array Every discovered module's id.
-     */
-    public function get_all_modules_ids() {
-        return array_keys( $this->get_all_modules() );
-    }
-
-    /**
-     * Returns every discovered module's id that's currently available.
-     *
-     * @return array Ids of every discovered module that's currently available (file exists, is_compatible() passes).
-     */
-    public function get_available_modules(): array {
-        $available = array();
-
-        foreach ( $this->get_all_modules() as $id => $module ) {
-            if ( $this->is_module_available( $module ) ) {
-                $available[] = $id;
-            }
-        }
-
-        return $available;
-    }
-
-    /**
      * The companions map: card module => the modules that switch on and off with it. A single Modules-screen card
      * stands for the whole group (the free module plus the Pro modules that extend it, or one feature area made of
      * several modules), so toggling the card toggles all of them. An id that is not available - Pro not installed or
@@ -317,7 +291,7 @@ class Modules {
                 'taxes'       => array( 'stripe-tax', 'tax-ids' ),
                 'bulk-editor' => array( 'csv-import', 'product-templates' ),
                 'mcp'         => array( 'mcp-server' ),
-                'coupons'     => array( 'gift-cards', 'pricing-rules', 'abandoned-checkout', 'checkout-links', 'upsells' ),
+                'coupons'     => array( 'gift-cards', 'pricing-rules', 'abandoned-checkout', 'checkout-links', 'upsells', 'order-bumps' ),
                 'inventory'   => array( 'suppliers', 'stock-alerts' ),
                 'ai'          => array( 'catalog-ai', 'checkout-ai', 'support-ai', 'vector-search' ),
             )
@@ -390,16 +364,6 @@ class Modules {
         );
 
         return $this->active_modules;
-    }
-
-    /**
-     * Checks whether a module id is currently available.
-     *
-     * @param string $module_id A module's id.
-     * @return bool
-     */
-    public function is_available( $module_id ) {
-        return in_array( $module_id, $this->get_available_modules(), true );
     }
 
     /**

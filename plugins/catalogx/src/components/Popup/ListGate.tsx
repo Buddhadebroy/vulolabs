@@ -38,7 +38,7 @@ export function ListGate({ module, ...rest }: ListGateProps) {
 		<ListGateComponent
 			{...rest}
 			preview={LockedPreview}
-			locked={!catalogxAppLocalizer.data_populated}
+			locked={!catalogxAppLocalizer.is_data_populated}
 			moduleOff={
 				moduleOn
 					? undefined

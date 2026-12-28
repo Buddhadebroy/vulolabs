@@ -7,9 +7,11 @@
 
 namespace VuloCart\Order\Infrastructure;
 
+use VuloCart\Infrastructure\Database\Rows;
 use VuloCart\Order\Domain\Order;
 use VuloCart\Order\Domain\OrderItem;
 use VuloCart\Order\Domain\OrderRepositoryInterface;
+use VuloCart\Utill;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +46,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      */
     private function get_orders_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_orders';
+        return $wpdb->prefix . Utill::TABLES['orders'];
     }
 
     /**
@@ -54,7 +56,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      */
     private function get_order_items_table() {
         global $wpdb;
-        return $wpdb->prefix . 'vulocart_order_items';
+        return $wpdb->prefix . Utill::TABLES['order_items'];
     }
 
     /**
@@ -65,7 +67,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      * @return Order
      */
     private function hydrate_order( $row, $items ) {
-        return new Order(
+        $order = new Order(
             (int) $row['id'],
             $row['order_number'],
             $row['access_token'],
@@ -94,6 +96,10 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
             isset( $row['authorized_amount'] ) ? (float) $row['authorized_amount'] : 0.0,
             isset( $row['captured_amount'] ) ? (float) $row['captured_amount'] : 0.0
         );
+
+        $order->exchange_rate = isset( $row['exchange_rate'] ) && (float) $row['exchange_rate'] > 0 ? (float) $row['exchange_rate'] : 1.0;
+
+        return $order;
     }
 
     /**
@@ -123,17 +129,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      * @return OrderItem[]
      */
     private function load_items( $order_id ) {
-        global $wpdb;
-
-        $rows = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT * FROM {$this->get_order_items_table()} WHERE order_id = %d ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $order_id
-            ),
-            ARRAY_A
-        );
-
-        return array_map( array( $this, 'hydrate_item' ), $rows ? $rows : array() );
+        return array_map( array( $this, 'hydrate_item' ), Rows::of( $this->get_order_items_table(), 'order_id', (int) $order_id ) );
     }
 
     /**
@@ -211,11 +207,6 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
     public function paginate( array $args = array() ): array {
         global $wpdb;
 
-        $table    = $this->get_orders_table();
-        $page     = max( 1, (int) ( isset( $args['page'] ) ? $args['page'] : 1 ) );
-        $per_page = max( 1, min( 100, (int) ( isset( $args['per_page'] ) ? $args['per_page'] : 20 ) ) );
-        $offset   = ( $page - 1 ) * $per_page;
-
         $where_clauses = array();
         $where_values  = array();
 
@@ -239,6 +230,15 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
             $where_values[]  = gmdate( 'Y-m-d 23:59:59', strtotime( (string) $args['date_to'] ) );
         }
 
+        // One customer's own orders (the customer account): theirs by account, or placed with their email as a guest.
+        // Exact matches, unlike `search` below, so one customer never sees another's orders.
+        if ( ! empty( $args['customer_user_id'] ) || ! empty( $args['customer_email'] ) ) {
+            $where_clauses[] = '(customer_user_id = %d OR (customer_email = %s AND %s <> \'\'))';
+            $where_values[]  = (int) ( $args['customer_user_id'] ?? 0 );
+            $where_values[]  = (string) ( $args['customer_email'] ?? '' );
+            $where_values[]  = (string) ( $args['customer_email'] ?? '' );
+        }
+
         // Matches order number, customer email, and customer name - the
         // three fields the admin grid's search box is realistically used
         // to look someone/something up by (Orders.tsx's search prop).
@@ -250,35 +250,10 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
             $where_values[]  = $like;
         }
 
-        $where_sql = $where_clauses ? 'WHERE ' . implode( ' AND ', $where_clauses ) : '';
-
-        if ( $where_values ) {
-            $count_sql = $wpdb->prepare( "SELECT COUNT(*) FROM {$table} {$where_sql}", ...$where_values ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $where_sql's %s count matches $where_values' size at runtime; the sniff can't see that statically.
-            // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where_sql's own %s/%d count varies (0 to 7 placeholders depending on which filters are active) and is included in $where_values' size at runtime; the sniff only sees the literal string's 2 placeholders statically.
-            $rows_sql = $wpdb->prepare(
-                "SELECT * FROM {$table} {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                ...array_merge( $where_values, array( $per_page, $offset ) )
-            );
-        } else {
-            $count_sql = "SELECT COUNT(*) FROM {$table}"; // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-            $rows_sql  = $wpdb->prepare(
-                "SELECT * FROM {$table} ORDER BY id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                $per_page,
-                $offset
-            );
-        }
-
-        $total = (int) $wpdb->get_var( $count_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $rows  = $wpdb->get_results( $rows_sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-
-        $orders = array();
-
-        foreach ( $rows ? $rows : array() as $row ) {
-            $orders[] = $this->hydrate_order( $row, $this->load_items( (int) $row['id'] ) );
-        }
+        list( $rows, $total ) = Rows::page( $this->get_orders_table(), $args, $where_clauses, $where_values );
 
         return array(
-            'data'  => $orders,
+            'data'  => array_map( fn( $row ) => $this->hydrate_order( $row, $this->load_items( (int) $row['id'] ) ), $rows ),
             'total' => $total,
         );
     }
@@ -292,20 +267,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
      * @return array<string, int> Status value => count.
      */
     public function count_by_fulfillment_status(): array {
-        global $wpdb;
-
-        $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-            "SELECT fulfillment_status, COUNT(*) as total FROM {$this->get_orders_table()} GROUP BY fulfillment_status", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- static SQL, no user input.
-            ARRAY_A
-        );
-
-        $counts = array();
-
-        foreach ( $rows ? $rows : array() as $row ) {
-            $counts[ $row['fulfillment_status'] ] = (int) $row['total'];
-        }
-
-        return $counts;
+        return Rows::count_by( $this->get_orders_table(), 'fulfillment_status' );
     }
 
     /**
@@ -323,7 +285,9 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
         $wpdb->insert(
             $this->get_orders_table(),
             array(
-                'order_number'       => '',
+                // The number needs the row's id. Until then a value of its own: the column is unique, so two orders
+                // placed at the same moment must not both start out blank.
+                'order_number'       => 'new-' . wp_generate_password( 28, false ),
                 'access_token'       => $order->access_token,
                 'cart_token'         => $order->cart_token,
                 'customer_email'     => $order->customer_email,
@@ -334,6 +298,7 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
                 'payment_status'     => $order->payment_status,
                 'fulfillment_status' => $order->fulfillment_status,
                 'currency'           => $order->currency,
+                'exchange_rate'      => $order->exchange_rate,
                 'subtotal'           => $order->subtotal,
                 'shipping_method'    => $order->shipping_method,
                 'shipping_cost'      => $order->shipping_cost,
@@ -391,6 +356,19 @@ class WPDBOrderRepository implements OrderRepositoryInterface {
         unset( $this->cache[ $order->id ] );
 
         return $this->find( $order->id );
+    }
+
+    /**
+     * Marks an order's units as taken off stock. Atomic, and kept outside `Order`, so saving an older copy of the order
+     * can never clear it.
+     *
+     * @param int $id Order id.
+     * @return bool True for the one caller that may take the stock, false when it was already taken.
+     */
+    public function claim_stock( int $id ): bool {
+        global $wpdb;
+
+        return 1 === (int) $wpdb->query( $wpdb->prepare( "UPDATE {$this->get_orders_table()} SET stock_taken = 1 WHERE id = %d AND stock_taken = 0", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
     }
 
     /**

@@ -32,12 +32,27 @@ interface ProductRepositoryInterface {
     public function find( int $id ): ?Product;
 
     /**
+     * Finds one product by id, reading the database even when this request already loaded it.
+     *
+     * @param int $id Product id.
+     * @return Product|null
+     */
+    public function refresh( int $id ): ?Product;
+
+    /**
      * Returns a page of products, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, type?: string, status?: string} $args Pagination/filter args.
+     * @param array{page?: int, per_page?: int, type?: string, types?: string[], status?: string} $args Pagination/filter args. At most 100 per page.
      * @return array{data: Product[], total: int}
      */
     public function paginate( array $args = array() ): array;
+
+    /**
+     * Goes through every product, newest first, without loading them all at once.
+     *
+     * @return \Generator<int, Product>
+     */
+    public function all(): \Generator;
 
     /**
      * Persists a new product.

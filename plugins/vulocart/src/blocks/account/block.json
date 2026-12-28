@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "vulocart/account",
+	"title": "VuloCart Customer Account",
+	"category": "widgets",
+	"icon": "admin-users",
+	"description": "The customer's account: their orders, downloads and saved addresses, plus anything VuloCart Pro adds (subscriptions, bookings, memberships). A guest sees the order from the link in their order email.",
+	"editorScript": "file:./index.js",
+	"editorStyle": "vulocart-account",
+	"viewScript": "file:./view.js",
+	"textdomain": "vulocart",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	}
+}

@@ -7,6 +7,7 @@
 
 namespace VuloCart\Application;
 
+use VuloCart\Currency;
 use VuloCart\Domain\Product\Product;
 use VuloCart\Domain\Product\ProductRepositoryInterface;
 use VuloCart\Domain\Product\ProductRuleViolation;
@@ -57,17 +58,31 @@ class ProductService {
      * @return Product|null
      */
     public function get_product( $id ) {
-        return $this->repository->find( $id );
+        return Currency::localize( $this->repository->find( $id ) );
     }
 
     /**
      * Returns a page of products, optionally filtered.
      *
-     * @param array{page?: int, per_page?: int, type?: string, status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller.
+     * @param array{page?: int, per_page?: int, type?: string, types?: string[], status?: string, search?: string, category?: string, exclude?: int} $args Pagination/filter args, already sanitized by the caller. At most 100 per page; all_products() goes through every product.
      * @return array{data: Product[], total: int}
      */
     public function list_products( $args = array() ) {
-        return $this->repository->paginate( $args );
+        $result = $this->repository->paginate( $args );
+
+        $result['data'] = array_map( array( Currency::class, 'localize' ), $result['data'] );
+
+        return $result;
+    }
+
+    /**
+     * Goes through every product, newest first, for a figure about the whole catalog. Amounts are as stored, not in a
+     * shopper's currency.
+     *
+     * @return \Generator<int, Product>
+     */
+    public function all_products(): \Generator {
+        return $this->repository->all();
     }
 
     /**
@@ -82,23 +97,30 @@ class ProductService {
     /**
      * Creates a new product and broadcasts `product_created`.
      *
-     * @param array{type: string, title: string, sku?: string, status?: string, price?: float, currency?: string, meta?: array<string, mixed>} $data Already-sanitized input.
+     * @param array{type: string, title: string, slug?: string, sku?: string, status?: string, price?: float, currency?: string, meta?: array<string, mixed>} $data Already-sanitized input. `slug` defaults to one made from the title; either way a taken slug gets `-2`, `-3`...
      * @return Product
      * @throws ProductRuleViolation If the product would get a subtype whose module is off.
      */
     public function create_product( $data ) {
-        $this->guard_subtype( (string) $data['type'], isset( $data['meta'] ) ? $data['meta'] : array(), null );
+        $meta = isset( $data['meta'] ) && is_array( $data['meta'] ) ? $data['meta'] : array();
+
+        // An import or an API client may not name a kind. Without one, the editor would open the product as Variable.
+        if ( 'physical' === $data['type'] && empty( $meta['subtype'] ) ) {
+            $meta['subtype'] = 'standard';
+        }
+
+        $this->guard_subtype( (string) $data['type'], $meta, null );
 
         $product = new Product(
             null,
             $data['type'],
             $data['title'],
-            $this->unique_slug( sanitize_title( $data['title'] ) ),
+            $this->unique_slug( sanitize_title( ! empty( $data['slug'] ) ? $data['slug'] : $data['title'] ) ),
             isset( $data['sku'] ) ? $data['sku'] : null,
             isset( $data['status'] ) ? $data['status'] : 'draft',
             isset( $data['price'] ) ? (float) $data['price'] : null,
             isset( $data['currency'] ) ? $data['currency'] : null,
-            isset( $data['meta'] ) ? $data['meta'] : array()
+            $meta
         );
 
         $product = $this->repository->insert( $product );
@@ -129,7 +151,17 @@ class ProductService {
         $had = $current && $current->type === $type && is_array( $current->meta ) && ( $current->meta['subtype'] ?? '' ) === $subtype;
 
         if ( ! $had ) {
-            throw new ProductRuleViolation( __( 'Variable products need the Product Variants module. Turn it on under Modules first.', 'vulocart' ) );
+            $module = (string) \VuloCart\RestAPI\Controllers\ProductTypes::subtype_module( $type, $subtype );
+
+            throw new ProductRuleViolation(
+                esc_html(
+                    sprintf(
+                        /* translators: %s: module name, e.g. Product Variants. */
+                        __( 'This kind of product needs the %s module. Turn it on under Modules first.', 'vulocart' ),
+                        \VuloCart\RestAPI\Controllers\ProductTypes::module_label( $module )
+                    )
+                )
+            );
         }
     }
 
@@ -143,7 +175,7 @@ class ProductService {
         global $wpdb;
 
         $slug  = '' !== $slug ? $slug : 'product';
-        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['product'];
+        $table = $wpdb->prefix . \VuloCart\Utill::TABLES['products'];
         $try   = $slug;
 
         for ( $n = 2; $n < 500; $n++ ) {
@@ -172,6 +204,10 @@ class ProductService {
 
         if ( ! $product ) {
             return null;
+        }
+
+        if ( isset( $data['meta'] ) && is_array( $data['meta'] ) ) {
+            $data['meta'] = Currency::own_amounts( $data['meta'], $product );
         }
 
         $this->guard_subtype( isset( $data['type'] ) ? (string) $data['type'] : (string) $product->type, isset( $data['meta'] ) ? $data['meta'] : (array) $product->meta, $product );
@@ -329,6 +365,74 @@ class ProductService {
         }
 
         return $updated;
+    }
+
+    /**
+     * Takes sold units off a product's own stock, down to 0. The last unit also marks it out of stock, unless it may be
+     * bought on backorder. Does nothing when its stock is not counted (ProductStock::is_tracked()).
+     *
+     * @param int $id    Product id.
+     * @param int $units Units sold.
+     * @return bool Whether the stock changed.
+     */
+    public function reduce_stock( int $id, int $units ): bool {
+        return $this->change_stock( $id, -$units );
+    }
+
+    /**
+     * Puts units back into a product's own stock. A product that was sold out can be bought again. Does nothing when its
+     * stock is not counted.
+     *
+     * @param int $id    Product id.
+     * @param int $units Units that came back.
+     * @return bool Whether the stock changed.
+     */
+    public function add_stock( int $id, int $units ): bool {
+        return $units > 0 && $this->change_stock( $id, $units );
+    }
+
+    /**
+     * Changes a product's own stock count, never below 0, and the status that follows from it.
+     *
+     * @param int $id    Product id.
+     * @param int $delta Units added, or taken when negative.
+     * @return bool Whether the stock is counted.
+     */
+    private function change_stock( int $id, int $delta ): bool {
+        global $wpdb;
+
+        // Stock is part of the product's JSON meta, so two orders paid at the same moment take turns here; otherwise
+        // both could read the same count.
+        $lock = $wpdb->prefix . 'vulocart_stock_' . $id;
+        $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+        try {
+            $product  = $this->repository->refresh( $id );
+            $quantity = $product && ProductStock::is_tracked( $product ) ? ( $product->meta['stock_quantity'] ?? null ) : null;
+
+            if ( ! is_numeric( $quantity ) ) {
+                return false;
+            }
+
+            $left                            = max( 0, (int) $quantity + $delta );
+            $product->meta['stock_quantity'] = $left;
+            $status                          = $product->meta['stock_status'] ?? '';
+
+            if ( 0 === $left && 'backorder' !== $status ) {
+                $product->meta['stock_status'] = 'out_of_stock';
+            } elseif ( $delta > 0 && (int) $quantity <= 0 && 'out_of_stock' === $status ) {
+                // Not when units were left: then the store itself took it out of sale.
+                $product->meta['stock_status'] = 'in_stock';
+            }
+
+            $product = $this->repository->update( $product );
+        } finally {
+            $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
+
+        $this->events->dispatch( 'product_updated', array( 'product' => $product ) );
+
+        return true;
     }
 
     /**

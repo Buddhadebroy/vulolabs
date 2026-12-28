@@ -404,7 +404,7 @@ const StoreReviews: React.FC = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={'#&tab=settings&subtab=store-reviews'}
 							>
 								{__('Review settings', 'dc-woocommerce-multi-vendor')}

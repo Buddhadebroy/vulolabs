@@ -42,7 +42,7 @@ export function ListGate({ pro = false, module, ...rest }: ListGateProps) {
 		<ListGateComponent
 			{...rest}
 			preview={LockedPreview}
-			locked={pro && !multivendorxAppLocalizer.show_placeholder}
+			locked={pro && !multivendorxAppLocalizer.is_data_populated}
 			moduleOff={
 				moduleOff
 					? {

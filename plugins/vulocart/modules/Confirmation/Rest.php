@@ -7,6 +7,8 @@
 
 namespace VuloCart\Confirmation;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -18,6 +20,8 @@ defined( 'ABSPATH' ) || exit;
  * @author      VuloLabs
  */
 class Rest extends \WP_REST_Controller {
+
+    use Routes;
 
     /**
      * @var string
@@ -37,13 +41,9 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/confirmation/(?P<order_number>[A-Za-z0-9\-]+)',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_confirmation' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/confirmation/(?P<order_number>[A-Za-z0-9\-]+)', 'get_confirmation', '__return_true' ),
             )
         );
     }
@@ -90,6 +90,9 @@ class Rest extends \WP_REST_Controller {
                 'tax_amount'         => $order->tax_amount,
                 'total'              => $order->total,
                 'created_at'         => $order->created_at,
+                // What the buyer receives beyond the items: downloads, codes, bookings (Notifications\OrderSections).
+                'sections'           => \VuloCart\Notifications\OrderSections::for_order( $order, 'confirmation' ),
+                'account_url'        => \VuloCart\Notifications\OrderEmails::account_link( $order ),
             )
         );
     }

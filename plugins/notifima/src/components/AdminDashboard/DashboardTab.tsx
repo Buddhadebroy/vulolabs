@@ -95,7 +95,7 @@ const CONTACT: HelpLink[] = [
 		),
 		link: CONTACT_URL,
 	},
-	...(notifimaAppLocalizer.data_populated
+	...(notifimaAppLocalizer.is_data_populated
 		? [
 				{
 					icon: 'person',
@@ -139,14 +139,13 @@ const COMPANION_PLUGINS = [
  * Insights.tsx, which places them around the setup card or the figures.
  */
 const DashboardTab: React.FC<object> = () => {
-	const [installing, setInstalling] = useState<string>('');
 	const [pluginStatus, setPluginStatus] = useState<Record<string, boolean>>(
 		{}
 	);
 	const [plugins, setPlugins] = useState<WPPlugin[]>([]);
 	const [proPopupOpen, setProPopupOpen] = useState(false);
 
-	const isPro = !!notifimaAppLocalizer.data_populated;
+	const isPro = !!notifimaAppLocalizer.is_data_populated;
 
 	useEffect(() => {
 		axios
@@ -174,7 +173,7 @@ const DashboardTab: React.FC<object> = () => {
 	}, []);
 
 	const installOrActivatePlugin = (slug: string) => {
-		if (!slug || installing) {
+		if (!slug) {
 			return;
 		}
 
@@ -197,31 +196,13 @@ const DashboardTab: React.FC<object> = () => {
 			return;
 		}
 
-		setInstalling(slug);
-
-		axios
-			.post(
-				`${notifimaAppLocalizer.apiUrl}/wp/v2/plugins`,
-				{ slug, status: 'active' },
-				{ headers: { 'X-WP-Nonce': notifimaAppLocalizer.nonce } }
-			)
-			.then(() => {
-				window.location.reload();
-			})
-			.catch(() => {
-				NoticeManager.add({
-					uniqueKey: `notifima-plugin-install-${slug}`,
-					title: __('Error!', 'woocommerce-product-stock-alert'),
-					message: sprintf(
-						/* translators: %s: Plugin slug or plugin name. */
-						__('Could not install "%s".', 'woocommerce-product-stock-alert'),
-						slug
-					),
-					type: 'error',
-					position: 'float',
-				});
-			})
-			.finally(() => setInstalling(''));
+		// Hands off to WordPress's own Add Plugins screen rather than installing/activating
+		// it ourselves via the REST API -- only the user's own click there, on WordPress's
+		// native install/activate UI, may install or activate a plugin.
+		window.open(
+			`${notifimaAppLocalizer.admin_url}plugin-install.php?s=${slug}&tab=search&type=term`,
+			'_blank'
+		);
 	};
 
 	const proCard = isPro ? null : (
@@ -323,13 +304,11 @@ const DashboardTab: React.FC<object> = () => {
 						...companion,
 						active: !!pluginStatus[companion.slug],
 					}))}
-					installingSlug={installing}
 					onInstall={installOrActivatePlugin}
 					labels={{
 						active: __('Active', 'woocommerce-product-stock-alert'),
 						free: __('Free', 'woocommerce-product-stock-alert'),
 						install: __('Install', 'woocommerce-product-stock-alert'),
-						installing: __('Installing…', 'woocommerce-product-stock-alert'),
 						getPro: (name) =>
 							sprintf(
 								/* translators: %s: plugin name. */

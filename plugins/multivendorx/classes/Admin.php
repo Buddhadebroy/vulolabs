@@ -172,7 +172,7 @@ class Admin {
             }
 
             // Register upgrade to pro submenu page.
-            if ( ! Utill::multivendorx_is_populated() ) {
+            if ( ! Utill::multivendorx_is_data_populated() ) {
                 add_submenu_page(
                     'multivendorx',
                     __( 'Upgrade to Pro', 'dc-woocommerce-multi-vendor' ),
@@ -220,7 +220,7 @@ class Admin {
      * @return void
      */
     public function enqueue_upgrade_menu_style() {
-        if ( Utill::multivendorx_is_populated() ) {
+        if ( Utill::multivendorx_is_data_populated() ) {
             return;
         }
 
@@ -409,7 +409,7 @@ class Admin {
         $fixed_commission_per_product      = wc_format_decimal( filter_input( INPUT_POST, 'product_fixed_commission' ) );
         $percentage_commission_per_product = wc_format_decimal( filter_input( INPUT_POST, 'product_percentage_commission' ) );
 
-        if ( isset( $linked_store_id ) ) {
+        if ( $linked_store_id && ( current_user_can( 'manage_options' ) || StoreUtil::current_user_can_manage_store( $linked_store_id ) ) ) {
             update_post_meta( $post_id, Utill::POST_META_SETTINGS['store_id'], $linked_store_id );
         }
 

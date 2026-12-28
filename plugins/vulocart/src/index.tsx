@@ -13,8 +13,9 @@ import FulfillmentEngine from './pages/FulfillmentEngine/FulfillmentEngine';
 import AiEngine from './pages/AiEngine/AiEngine';
 import WorkflowsEngine from './pages/WorkflowsEngine/WorkflowsEngine';
 import { registerRestErrorToasts } from './lib/rest-errors';
-import { TableCard } from './components/TableCard/TableCard';
-import { CollapsibleCard } from './pages/Products/CollapsibleCard';
+import { adminKit, type AdminKit } from './components/adminKit';
+// Free's own pages for the module slots (coupons, shipping zones and rates, product variants).
+import './features';
 
 /**
  * Entry point of the admin app.
@@ -29,7 +30,7 @@ import { CollapsibleCard } from './pages/Products/CollapsibleCard';
  * list, add and edit is a full page load to a different `admin.php?page=...` URL (plain links), so reading the URL on
  * every load is correct.
  *
- * `configureZyra()` gives zyra the localized settings (apiUrl, restUrl, nonce, data_populated and so on; see
+ * `configureZyra()` gives zyra the localized settings (apiUrl, restUrl, nonce, is_data_populated and so on; see
  * global.d.ts). `initializeModules()` seeds zyra's `useModules()` store with the active module list.
  *
  * The app uses `BrowserRouter`, not `HashRouter`, because App.tsx reads the raw `location.hash` (`#&tab=...`) itself.
@@ -46,11 +47,8 @@ localStorage.setItem( 'force_vulocart_context_reload', 'true' );
 configureZyra( vulocartLocalizer );
 registerRestErrorToasts();
 
-// Pro's list pages render this same TableCard (filters that stay while rows are selected); see Pro's
-// src/components/TableCard.ts. Set when the script runs, before Pro's bundle loads.
-( window as unknown as { vulocartTableCard: typeof TableCard } ).vulocartTableCard = TableCard;
-// And the product editor's fold-away card, for the sections Pro modules add to it (Digital Product Passport, ...).
-( window as unknown as { vulocartCollapsibleCard: typeof CollapsibleCard } ).vulocartCollapsibleCard = CollapsibleCard;
+// For Pro's screens; set when the script runs, before Pro's bundle loads.
+( window as unknown as { vulocartAdminKit: AdminKit } ).vulocartAdminKit = adminKit;
 initializeModules( 'vulocart', 'free', 'modules' );
 
 /**

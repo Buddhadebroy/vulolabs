@@ -112,7 +112,7 @@ class Dashboard extends \WP_REST_Controller {
 				'period_days'    => $period_days,
 				'period_choices' => self::PERIOD_CHOICES,
 				'currency'       => get_woocommerce_currency(),
-				'data_populated' => Utill::catalogx_is_populated(),
+				'is_data_populated' => Utill::catalogx_is_data_populated(),
 				'features'       => $this->get_feature_state(),
 				'enquiries'      => $this->get_enquiry_counts( $enquiries, $period ),
 				'quotes'         => $this->get_quote_counts( $quotes, $period, $quote_on ),
@@ -578,17 +578,17 @@ class Dashboard extends \WP_REST_Controller {
 	/**
 	 * The products of an enquiry, as stored by the Enquiry module: a serialized `product id => quantity` array.
 	 *
-	 * @param string $product_info The stored value.
+	 * @param string $serialized_product_info The stored value.
 	 * @return array Product id => quantity; empty when the value can't be read.
 	 */
-	private static function parse_product_info( $product_info ) {
-		if ( ! is_string( $product_info ) || ! is_serialized( $product_info ) ) {
+	private static function parse_product_info( $serialized_product_info ) {
+		if ( ! is_string( $serialized_product_info ) || ! is_serialized( $serialized_product_info ) ) {
 			return array();
 		}
 
 		// Plain data only: no objects are rebuilt from the stored value.
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- the Enquiry module stores it with serialize().
-		$products = unserialize( $product_info, array( 'allowed_classes' => false ) );
+		$products = unserialize( $serialized_product_info, array( 'allowed_classes' => false ) );
 
 		if ( ! is_array( $products ) ) {
 			return array();

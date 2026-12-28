@@ -178,7 +178,7 @@ function ReviewsQueue() {
 						</div>
 						<div className="vulocart-product-cell-tags">
 							<span className="admin-badge badge-info">{ '★'.repeat( rating ) + '☆'.repeat( 5 - rating ) }</span>
-							<span className={ `admin-badge ${ STATUS_BADGE[ String( row.status ) ] ?? 'badge-info' }` }>{ String( row.status ) }</span>
+							<span className={ `admin-badge ${ STATUS_BADGE[ String( row.status ) ] ?? 'badge-info' }` }>{ STATUS_OPTIONS.find( ( option ) => option.value === row.status )?.label ?? String( row.status ) }</span>
 							{ row.created_at && <span className="desc">{ formatWpDate( row.created_at as string ) }</span> }
 						</div>
 					</div>
@@ -193,15 +193,13 @@ function ReviewsQueue() {
 					label: __( 'Approve', 'vulocart' ),
 					icon: 'check',
 					type: 'button' as const,
-					color: 'text-blue',
+					color: 'text-purple',
 					hidden: ( row: Record< string, unknown > ) => 'approved' === row.status,
 					onClick: ( row: Record< string, unknown > ) => moderate( row.id as number, 'approved' ),
 				},
 				{
 					label: __( 'Reject', 'vulocart' ),
 					icon: 'close',
-					type: 'button' as const,
-					color: 'text-blue',
 					hidden: ( row: Record< string, unknown > ) => 'rejected' === row.status,
 					onClick: ( row: Record< string, unknown > ) => moderate( row.id as number, 'rejected' ),
 				},
@@ -239,6 +237,12 @@ function ReviewsQueue() {
 					activeCategory="all"
 					search={ { placeholder: __( 'Search reviews…', 'vulocart' ) } }
 					emptyMessage={ __( 'No reviews yet', 'vulocart' ) }
+					noun={ __( 'reviews', 'vulocart' ) }
+					emptyState={ {
+						icon: 'star-o',
+						title: __( 'No reviews yet', 'vulocart' ),
+						description: __( 'When buyers review a product, the review waits here for your approval before it shows in your store.', 'vulocart' ),
+					} }
 					filters={ [ { key: 'product_id', label: __( 'Product', 'vulocart' ), type: 'select', size: 4, options: productOptions } ] }
 					bulkActions={ [
 						...STATUS_OPTIONS.filter( ( option ) => 'pending' !== option.value ).map( ( option ) => ( {

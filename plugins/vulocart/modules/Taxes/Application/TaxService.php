@@ -63,15 +63,6 @@ class TaxService {
     }
 
     /**
-     * Reads the stored settings option, defaults filled in.
-     *
-     * @return array Stored settings, defaults filled in for any never-saved key.
-     */
-    private function get_settings(): array {
-        return wp_parse_args( get_option( Utill::SETTINGS_KEY, array() ), Utill::SETTINGS_DEFAULTS );
-    }
-
-    /**
      * Whether tax is being charged: any rate entered, or a flat fallback rate above 0.
      *
      * @return bool
@@ -86,7 +77,7 @@ class TaxService {
      * @return float
      */
     public function get_rate_percent(): float {
-        return (float) $this->get_settings()['default_tax_rate_percent'];
+        return (float) Utill::settings()['default_tax_rate_percent'];
     }
 
     /**
@@ -95,7 +86,7 @@ class TaxService {
      * @return bool
      */
     public function prices_include_tax(): bool {
-        return ! empty( $this->get_settings()['prices_include_tax'] );
+        return ! empty( Utill::settings()['prices_include_tax'] );
     }
 
     /**
@@ -121,7 +112,7 @@ class TaxService {
      * @return array{country: string, state: string, postcode: string}
      */
     public function destination( $shipping_address, $billing_address ): array {
-        $settings = $this->get_settings();
+        $settings = Utill::settings();
         $based_on = (string) $settings['tax_based_on'];
         $address  = 'billing' === $based_on ? $billing_address : $shipping_address;
 
@@ -153,34 +144,186 @@ class TaxService {
      * @param array<string, mixed>|null $billing_address  Billing address, if any.
      * @param float                     $shipping_cost    Shipping charged on the order.
      * @param array<string, mixed>      $extra            Anything a provider or exemption handler may want (cart token, customer email).
-     * @return array{amount: float, included: float, inclusive: bool, lines: array<int, array{name: string, rate: float, amount: float}>, source: string}
+     * @return array{amount: float, included: float, inclusive: bool, lines: array<int, array{name: string, rate: float, amount: float}>, source: string, country: string, state: string, items: array, shipping: array|null}
+     *         `items` (one per cart line, in the same order) and `shipping` say what was taxed: `net` (without tax, after
+     *         discounts), `tax`, and `rates` with the name, rate and amount of each tax. A provider may leave them out.
+     *         A line whose products are taxed in different ways has the same for each part in `split`.
      */
     public function calculate_cart( $cart, $shipping_address = null, $billing_address = null, float $shipping_cost = 0.0, array $extra = array() ): array {
         $destination = $this->destination( $shipping_address, $billing_address );
         $inclusive   = $this->prices_include_tax();
         $items       = array();
+        $splits      = array();
 
         foreach ( (array) ( $cart->items ?? array() ) as $item ) {
-            $meta    = $this->product_tax_meta( (int) $item->product_id );
-            $items[] = array(
+            $items[]  = array(
                 'product_id' => (int) $item->product_id,
-                'amount'     => round( (float) $item->unit_price * (int) $item->quantity, 2 ),
-                'taxable'    => 'none' !== $meta['status'],
-                'tax_class'  => $meta['class'],
-                'tax_code'   => $meta['code'],
+                'amount'     => \VuloCart\Currency::round( (float) $item->unit_price * (int) $item->quantity, $cart->currency ?? null ),
+            ) + $this->taxed_as( (int) $item->product_id );
+            $splits[] = $this->split_of( $item );
+        }
+
+        /**
+         * Lets a discount lower what each line is taxed on. Free's Coupons module spreads the applied coupon across
+         * the lines, so tax is charged on the discounted price.
+         *
+         * @param array<int, array{product_id: int, amount: float, taxable: bool, tax_class: string, tax_code: string}> $items Lines, `amount` being price × quantity.
+         * @param array<string, mixed> $extra `cart_token`, `customer_email`.
+         */
+        $items  = array_values( (array) apply_filters( 'vulocart_tax_items', $items, $extra ) );
+        $counts = array();
+        $parts  = array();
+
+        foreach ( $items as $at => $item ) {
+            $pieces        = $this->pieces( $item, $splits[ $at ] ?? array(), $cart->currency ?? null );
+            $counts[ $at ] = count( $pieces );
+            $parts         = array_merge( $parts, $pieces );
+        }
+
+        $result = $this->work_out(
+            array(
+				'items'            => $parts,
+				'shipping_cost'    => $shipping_cost,
+				'destination'      => $destination,
+				'inclusive'        => $inclusive,
+				'currency'         => (string) ( $cart->currency ?? '' ),
+				'shipping_address' => $shipping_address,
+				'billing_address'  => $billing_address,
+				'extra'            => $extra,
+            )
+        );
+
+        $result['items'] = $this->join( (array) $result['items'], $counts, $splits );
+
+        return $result;
+    }
+
+    /**
+     * How a product is taxed, as the keys of a line.
+     *
+     * @param int $product_id Product id.
+     * @return array{taxable: bool, tax_class: string, tax_code: string}
+     */
+    private function taxed_as( int $product_id ): array {
+        $meta = $this->product_tax_meta( $product_id );
+
+        return array(
+            'taxable'   => 'none' !== $meta['status'],
+            'tax_class' => $meta['class'],
+            'tax_code'  => $meta['code'],
+        );
+    }
+
+    /**
+     * The parts of a line that are taxed in different ways. Products taxed the same way are one part.
+     *
+     * @param object $item The line.
+     * @return array<int, array{share: float, label: string, ships: bool, taxed_as: array<string, mixed>}> Shares add up to 1. Empty for a line that is taxed as its product.
+     */
+    private function split_of( $item ): array {
+        /**
+         * `vulocart_tax_item_split` - the products a line stands for, when each is taxed its own way (vulocart-pro's
+         * Bundles). The line's price is divided over them by `share`.
+         *
+         * @param array<int, array{product_id: int, share: float, label: string, ships: bool}> $split Empty: the line is taxed as its own product.
+         * @param object                                                                       $item  The line: `product_id`, `quantity`, `unit_price`, `meta`.
+         */
+        $split  = (array) apply_filters( 'vulocart_tax_item_split', array(), $item );
+        $total  = array_sum( array_map( static fn( $part ) => max( 0.0, (float) $part['share'] ), $split ) );
+        $groups = array();
+
+        foreach ( $total > 0 ? $split : array() as $part ) {
+            $taxed_as = $this->taxed_as( (int) $part['product_id'] );
+            $key      = (string) wp_json_encode( array( $taxed_as, ! empty( $part['ships'] ) ) );
+
+            $groups[ $key ]['share']    = ( $groups[ $key ]['share'] ?? 0.0 ) + max( 0.0, (float) $part['share'] ) / $total;
+            $groups[ $key ]['label']    = ( isset( $groups[ $key ]['label'] ) ? $groups[ $key ]['label'] . ', ' : '' ) . (string) $part['label'];
+            $groups[ $key ]['ships']    = ! empty( $part['ships'] );
+            $groups[ $key ]['taxed_as'] = $taxed_as;
+        }
+
+        return array_values( $groups );
+    }
+
+    /**
+     * A line as the amounts tax is worked out on: itself, or one per part. They add up to the line's amount.
+     *
+     * @param array<string, mixed>             $line     The line.
+     * @param array<int, array<string, mixed>> $split    See split_of().
+     * @param string|null                      $currency Currency.
+     * @return array<int, array<string, mixed>>
+     */
+    private function pieces( array $line, array $split, $currency ): array {
+        $pieces = array();
+        $left   = (float) $line['amount'];
+
+        foreach ( $split as $at => $part ) {
+            $amount   = count( $split ) - 1 === $at ? $left : \VuloCart\Currency::round( (float) $line['amount'] * $part['share'], $currency );
+            $left     = round( $left - $amount, 4 );
+            $pieces[] = array( 'amount' => $amount ) + $part['taxed_as'] + $line;
+        }
+
+        return $pieces ? $pieces : array( $line );
+    }
+
+    /**
+     * Puts the results of a line's parts together again, so there is one per line. A line with several parts keeps them
+     * as `split`, each with its `share` of the price, `label` and `ships`.
+     *
+     * @param array<int, array<string, mixed>>             $results One per amount that was taxed.
+     * @param array<int, int>                              $counts  How many of them each line has.
+     * @param array<int, array<int, array<string, mixed>>> $splits  See split_of(), by line.
+     * @return array<int, array<string, mixed>>
+     */
+    private function join( array $results, array $counts, array $splits ): array {
+        // A provider may leave them out.
+        if ( ! $results || count( $results ) !== array_sum( $counts ) ) {
+            return array_sum( $counts ) === count( $counts ) ? $results : array();
+        }
+
+        $lines = array();
+
+        foreach ( $counts as $at => $count ) {
+            $own = array_splice( $results, 0, $count );
+
+            if ( 1 === $count ) {
+                $lines[] = $own[0];
+                continue;
+            }
+
+            $rates = array();
+            $parts = array();
+
+            foreach ( $own as $index => $part ) {
+                foreach ( (array) $part['rates'] as $rate ) {
+                    $key           = $rate['name'] . '|' . $rate['rate'];
+                    $rates[ $key ] = array( 'amount' => round( ( $rates[ $key ]['amount'] ?? 0.0 ) + (float) $rate['amount'], 4 ) ) + $rate;
+                }
+
+                $parts[] = $part + array_intersect_key( $splits[ $at ][ $index ], array_flip( array( 'share', 'label', 'ships' ) ) );
+            }
+
+            $lines[] = array(
+                'net'   => round( array_sum( array_column( $own, 'net' ) ), 4 ),
+                'tax'   => round( array_sum( array_column( $own, 'tax' ) ), 4 ),
+                'rates' => array_values( $rates ),
+                'split' => $parts,
             );
         }
 
-        $context = array(
-            'items'            => $items,
-            'shipping_cost'    => $shipping_cost,
-            'destination'      => $destination,
-            'inclusive'        => $inclusive,
-            'currency'         => (string) ( $cart->currency ?? '' ),
-            'shipping_address' => $shipping_address,
-            'billing_address'  => $billing_address,
-            'extra'            => $extra,
-        );
+        return $lines;
+    }
+
+    /**
+     * The tax of a calculation: a provider's, none for an exempt buyer, or the store's own rates.
+     *
+     * @param array<string, mixed> $context What is taxed, and where.
+     * @return array<string, mixed> See calculate_cart(); `items` has one entry per entry of the context's.
+     */
+    private function work_out( array $context ): array {
+        $inclusive     = (bool) $context['inclusive'];
+        $destination   = $context['destination'];
+        $shipping_cost = (float) $context['shipping_cost'];
 
         /**
          * Lets a tax provider (vulocart-pro's Stripe Tax) supply the whole result. Return null to use the built-in rates.
@@ -196,6 +339,10 @@ class TaxService {
                 'inclusive' => $inclusive,
                 'lines'     => array(),
                 'source'    => 'provider',
+                'country'   => $destination['country'],
+                'state'     => $destination['state'],
+                'items'     => array(),
+                'shipping'  => null,
             );
         }
 
@@ -206,7 +353,17 @@ class TaxService {
          * @param array $context Same context as `vulocart_tax_calculation`.
          */
         if ( apply_filters( 'vulocart_tax_exempt', false, $context ) ) {
-            return $this->result( array(), $inclusive, 'exempt' );
+            $parts = array( array(), null );
+
+            foreach ( $context['items'] as $line ) {
+                $parts[0][] = $this->part( array(), (float) $line['amount'], $inclusive );
+            }
+
+            if ( $shipping_cost > 0 ) {
+                $parts[1] = $this->part( array(), $shipping_cost, $inclusive );
+            }
+
+            return $this->result( array(), $context, 'exempt', $parts );
         }
 
         return $this->from_rates( $context );
@@ -219,28 +376,32 @@ class TaxService {
      * @return array
      */
     private function from_rates( array $context ): array {
-        $settings  = $this->get_settings();
+        $settings  = Utill::settings();
         $inclusive = (bool) $context['inclusive'];
         $has_rates = $this->rates->count() > 0;
         // Shipping is only taxed once real rates exist, so a store on the old flat rate keeps its old totals.
         $tax_ship = $has_rates && ! empty( $settings['tax_shipping'] );
         $amounts  = array(); // "name|rate" => tax amount.
         $labels   = array();
+        $parts    = array( array(), null );
 
         foreach ( $context['items'] as $line ) {
             if ( ! $line['taxable'] || $line['amount'] <= 0 ) {
+                $parts[0][] = $this->part( array(), (float) $line['amount'], $inclusive );
                 continue;
             }
 
             $matched = $has_rates ? $this->match( (string) $line['tax_class'], $context['destination'], false ) : $this->flat_rate();
 
             $this->accumulate( $amounts, $labels, $matched, (float) $line['amount'], $inclusive );
+            $parts[0][] = $this->part( $matched, (float) $line['amount'], $inclusive );
         }
 
-        if ( $tax_ship && $context['shipping_cost'] > 0 ) {
-            $matched = $has_rates ? $this->match( 'standard', $context['destination'], true ) : $this->flat_rate();
+        if ( $context['shipping_cost'] > 0 ) {
+            $matched = $tax_ship ? $this->match( 'standard', $context['destination'], true ) : array();
 
             $this->accumulate( $amounts, $labels, $matched, (float) $context['shipping_cost'], $inclusive );
+            $parts[1] = $this->part( $matched, (float) $context['shipping_cost'], $inclusive );
         }
 
         $lines = array();
@@ -249,11 +410,11 @@ class TaxService {
             $lines[] = array(
                 'name'   => $labels[ $key ]['name'],
                 'rate'   => $labels[ $key ]['rate'],
-                'amount' => round( $amount, 2 ),
+                'amount' => \VuloCart\Currency::round( $amount, $context['currency'] ),
             );
         }
 
-        return $this->result( $lines, $inclusive, $has_rates ? 'rates' : 'flat' );
+        return $this->result( $lines, $context, $has_rates ? 'rates' : 'flat', $parts );
     }
 
     /**
@@ -299,6 +460,34 @@ class TaxService {
                 'rate' => (float) $rate['rate'],
             );
         }
+    }
+
+    /**
+     * What one amount is made of: its net and each tax on it. Not rounded to cents, so the parts add up to what was charged.
+     *
+     * @param array<int, array{name: string, rate: float}> $matched   Matched rates.
+     * @param float                                        $amount    The line (or shipping) amount.
+     * @param bool                                         $inclusive Whether the amount already includes tax.
+     * @return array{net: float, tax: float, rates: array<int, array{name: string, rate: float, amount: float}>}
+     */
+    private function part( array $matched, float $amount, bool $inclusive ): array {
+        $amounts = array();
+        $labels  = array();
+        $rates   = array();
+
+        $this->accumulate( $amounts, $labels, $matched, $amount, $inclusive );
+
+        foreach ( $amounts as $key => $tax ) {
+            $rates[] = $labels[ $key ] + array( 'amount' => round( $tax, 4 ) );
+        }
+
+        $tax = array_sum( $amounts );
+
+        return array(
+            'net'   => round( $inclusive ? $amount - $tax : $amount, 4 ),
+            'tax'   => round( $tax, 4 ),
+            'rates' => $rates,
+        );
     }
 
     /**
@@ -424,13 +613,16 @@ class TaxService {
     /**
      * The result shape: what is added to the total, what is already included, and the per-tax lines.
      *
-     * @param array<int, array{name: string, rate: float, amount: float}> $lines     Tax lines.
-     * @param bool                                                        $inclusive Whether prices include tax.
-     * @param string                                                      $source    Where the numbers came from.
-     * @return array{amount: float, included: float, inclusive: bool, lines: array, source: string}
+     * @param array<int, array{name: string, rate: float, amount: float}> $lines   Tax lines.
+     * @param array<string, mixed>                                        $context Calculation context.
+     * @param string                                                      $source  Where the numbers came from.
+     * @param array{0: array, 1: array|null}                              $parts   What each cart line and the shipping are made of, see part().
+     * @return array<string, mixed> See calculate_cart().
      */
-    private function result( array $lines, bool $inclusive, string $source ): array {
-        $sum = round( array_sum( array_column( $lines, 'amount' ) ), 2 );
+    private function result( array $lines, array $context, string $source, array $parts ): array {
+        $inclusive = (bool) $context['inclusive'];
+        // The lines are already rounded to the currency's decimals; this only clears float noise from the sum.
+        $sum = round( array_sum( array_column( $lines, 'amount' ) ), 4 );
 
         return array(
             'amount'    => $inclusive ? 0.0 : $sum,
@@ -438,6 +630,10 @@ class TaxService {
             'inclusive' => $inclusive,
             'lines'     => $lines,
             'source'    => $source,
+            'country'   => $context['destination']['country'],
+            'state'     => $context['destination']['state'],
+            'items'     => $parts[0],
+            'shipping'  => $parts[1],
         );
     }
 }

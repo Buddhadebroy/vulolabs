@@ -7,6 +7,8 @@
 
 namespace VuloCart\Shipping;
 
+use VuloCart\RestAPI\Routes;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -23,7 +25,11 @@ defined( 'ABSPATH' ) || exit;
  */
 class Rest extends \WP_REST_Controller {
 
+    use Routes;
+
     /**
+     * REST base for this controller's routes.
+     *
      * @var string
      */
     protected $rest_base = 'shipping';
@@ -41,13 +47,9 @@ class Rest extends \WP_REST_Controller {
      * @return void
      */
     public function register_routes(): void {
-        register_rest_route(
-            VuloCart()->rest_namespace,
-            '/shipping/methods',
+        $this->add_routes(
             array(
-                'methods'             => \WP_REST_Server::READABLE,
-                'callback'            => array( $this, 'get_methods' ),
-                'permission_callback' => '__return_true',
+                array( \WP_REST_Server::READABLE, '/shipping/methods', 'get_methods', '__return_true' ),
             )
         );
     }
@@ -85,6 +87,13 @@ class Rest extends \WP_REST_Controller {
                 'country' => sanitize_text_field( (string) $country ),
                 'state'   => $request->get_param( 'state' ) ? sanitize_text_field( (string) $request->get_param( 'state' ) ) : null,
             );
+
+            // A carrier's live rates (vulocart-pro) need these too.
+            foreach ( array( 'city', 'postcode' ) as $key ) {
+                if ( $request->get_param( $key ) && is_scalar( $request->get_param( $key ) ) ) {
+                    $context['shipping_address'][ $key ] = sanitize_text_field( (string) $request->get_param( $key ) );
+                }
+            }
         }
 
         $cart_token = $request->get_param( 'cart_token' );
@@ -93,20 +102,8 @@ class Rest extends \WP_REST_Controller {
             $cart = VuloCart()->cart_service->find_cart( sanitize_text_field( (string) $cart_token ) );
 
             if ( $cart && ! empty( $cart->items ) ) {
-                $weight   = 0.0;
-                $subtotal = 0.0;
-
-                foreach ( $cart->items as $item ) {
-                    $product = VuloCart()->product_service->get_product( $item->product_id );
-                    $subtotal += (float) $item->unit_price * (int) $item->quantity;
-
-                    if ( $product && ! empty( $product->meta['weight'] ) ) {
-                        $weight += (float) $product->meta['weight'] * (int) $item->quantity;
-                    }
-                }
-
-                $context['cart_weight']   = $weight;
-                $context['cart_subtotal'] = $subtotal;
+                $totals  = VuloCart()->cart_service->get_totals( $cart );
+                $context = VuloCart()->shipping_service->context_for_cart( $cart, isset( $context['shipping_address'] ) ? $context['shipping_address'] : null, (float) $totals['subtotal'] );
             }
         }
 

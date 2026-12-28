@@ -720,7 +720,7 @@ export const Announcements: React.FC = () => {
 								<>
 									<button
 										type="button"
-										className="mvx-locked-button"
+										className="zyra-locked-button"
 										onClick={() => {
 											setValidationErrors({});
 											setAddAnnouncements(true);

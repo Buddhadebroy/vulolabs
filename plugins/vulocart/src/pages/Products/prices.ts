@@ -16,6 +16,8 @@ export interface EditablePrice {
 	interval_count: string;
 	payments: string;
 	trial_days: string;
+	/** Sites a license bought at this price allows; empty uses the product's number. */
+	activations: string;
 	is_default: boolean;
 	active: boolean;
 }
@@ -42,13 +44,6 @@ export interface PriceTypeDef {
 	fields: PriceTypeField[];
 	defaults: Partial< EditablePrice >;
 }
-
-export const INTERVAL_OPTIONS = [
-	{ label: __( 'Day', 'vulocart' ), value: 'day' },
-	{ label: __( 'Week', 'vulocart' ), value: 'week' },
-	{ label: __( 'Month', 'vulocart' ), value: 'month' },
-	{ label: __( 'Year', 'vulocart' ), value: 'year' },
-];
 
 const ONE_TIME: PriceTypeDef = {
 	value: 'one_time',
@@ -81,6 +76,7 @@ export function newPrice( type: PriceTypeDef, overrides: Partial< EditablePrice 
 		interval_count: '1',
 		payments: '',
 		trial_days: '0',
+		activations: '',
 		is_default: false,
 		active: true,
 		...type.defaults,
@@ -115,6 +111,7 @@ export function toEditablePrices( raw: unknown, fallbackAmount: unknown, fallbac
 			interval_count: text( entry.interval_count, '1' ),
 			payments: text( entry.payments ),
 			trial_days: text( entry.trial_days, '0' ),
+			activations: text( entry.activations ),
 			is_default: flag( entry.is_default, false ),
 			active: flag( entry.active, true ),
 		} ) );
@@ -142,6 +139,7 @@ export function toPayloadPrice( price: EditablePrice ) {
 		interval_count: Number( price.interval_count ) || 1,
 		payments: price.payments ? Number( price.payments ) : null,
 		trial_days: Number( price.trial_days ) || 0,
+		activations: Number( price.activations ) || null,
 		is_default: price.is_default,
 		active: price.active,
 	};

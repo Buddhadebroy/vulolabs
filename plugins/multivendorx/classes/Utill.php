@@ -265,8 +265,8 @@ class Utill {
      *
      * @return bool
      */
-    public static function multivendorx_is_populated() {
-        return apply_filters( 'multivendorx_is_data_populated', false );
+    public static function multivendorx_is_data_populated() {
+        return apply_filters( 'multivendorx_has_populated_data', false );
     }
     /**
      * Check if a WordPress plugin is active
@@ -628,6 +628,6 @@ class Utill {
             return true;
         }
 
-        return self::current_user_has_capability( array_merge( array( 'manage_options', 'edit_stores' ), (array) $capability ) );
+        return self::current_user_has_capability( array_merge( array( 'manage_options' ), (array) $capability ) );
     }
 }

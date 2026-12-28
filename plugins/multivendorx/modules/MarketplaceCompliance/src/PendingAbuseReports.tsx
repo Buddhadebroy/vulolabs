@@ -245,7 +245,7 @@ const PendingReportAbuse: React.FC<object> = () => {
 					actions: (
 						<>
 							<a
-								className="mvx-locked-button"
+								className="zyra-locked-button"
 								href={
 									'#&tab=settings&subtab=product-compliance'
 								}
