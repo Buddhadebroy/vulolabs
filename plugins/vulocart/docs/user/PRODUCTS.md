@@ -94,7 +94,7 @@ A **Digital** product is delivered once the order is paid. The buyer gets their 
 
 | Kind | What you enter | What the buyer gets |
 |---|---|---|
-| **File download** | Upload the file (it is kept in a private folder, not reachable by its address) or give a URL. Optionally a download limit and a number of days the link lasts | A link that sends the file |
+| **File download** | Upload the file (it is kept in a private folder, not reachable by its address), choose one from the **Media Library** (anyone who has its address can open it) or give a URL. Optionally a download limit and a number of days the link lasts | A link that sends the file |
 | **Online access** | The address of the page they get access to. With VuloCart Pro's **Digital Files** module, also how many days the access lasts | A link that opens that page |
 | **Software & keys** | The file, how many sites a key works on and for how long. Needs VuloCart Pro's **Software Licensing** module | A license key, and a link that sends the file |
 

@@ -93,6 +93,7 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 					wrapperClass="is-inline"
 					buttons={ {
 						text: __( 'Media Library', 'vulocart' ),
+						color: 'purple',
 						disabled: uploading,
 						onClick: () => openMediaLibrary( { title: __( 'Choose the file buyers download', 'vulocart' ), button: __( 'Use this file', 'vulocart' ) }, ( [ file ] ) => file && onChange( file.url ) ),
 					} }
