@@ -10,7 +10,8 @@
  */
 
 .vulocart-collection,
-.vulocart-product-details {
+.vulocart-product-details,
+.vulocart-cart {
 	--vc-accent: var(--ast-global-color-0, currentColor);
 	--vc-on-accent: var(--ast-global-color-4, Canvas);
 	--vc-ink: var(--ast-global-color-2, currentColor);

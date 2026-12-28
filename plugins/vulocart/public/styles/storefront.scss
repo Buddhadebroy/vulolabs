@@ -9,7 +9,8 @@
  */
 
 .vulocart-collection,
-.vulocart-product-details {
+.vulocart-product-details,
+.vulocart-cart {
 	/* Shape */
 	--vc-radius: var(--wp--custom--border-radius, var(--wp--custom--radius, 0.375rem));
 	--vc-gap: clamp(1rem, 2.4cqi, 1.75rem);
@@ -60,7 +61,8 @@
  * Block themes never get this class - their template's layout already constrains the block.
  */
 .vulocart-collection.vulocart-classic,
-.vulocart-product-details.vulocart-classic {
+.vulocart-product-details.vulocart-classic,
+.vulocart-cart.vulocart-classic {
 	max-width: var(--vc-wide-width);
 	margin-inline: auto;
 }
@@ -1047,14 +1049,7 @@ body:has(.vulocart-product-details) .wp-block-post-title {
 /* ====================== Cart ====================== */
 
 .vulocart-cart {
-	--vc-radius: var(--wp--custom--border-radius, var(--wp--custom--radius, 0.375rem));
-	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
-	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
-	container-type: inline-size;
 	margin-block: 1.5rem 4rem;
-	font-size: 1rem;
-	line-height: 1.5;
 }
 
 .vulocart-cart.is-busy .vulocart-cart__layout {
@@ -1103,7 +1098,7 @@ body:has(.vulocart-product-details) .wp-block-post-title {
 .vulocart-cart__count {
 	margin: 0 0 0.5rem;
 	color: var(--vc-muted);
-	font-size: 0.875rem;
+	font-size: var(--vc-text-sm);
 }
 
 .vulocart-cart__list {
@@ -1162,7 +1157,7 @@ body:has(.vulocart-product-details) .wp-block-post-title {
 
 .vulocart-cart-item__title {
 	color: inherit;
-	font-weight: 600;
+	font-weight: var(--vc-weight-medium);
 	text-decoration: none;
 	text-wrap: balance;
 }
@@ -1175,7 +1170,7 @@ a.vulocart-cart-item__title:hover {
 .vulocart-cart-item__note,
 .vulocart-cart-item__unit {
 	color: var(--vc-muted);
-	font-size: 0.8125rem;
+	font-size: var(--vc-text-xs);
 }
 
 .vulocart-cart-item__remove {
@@ -1185,7 +1180,7 @@ a.vulocart-cart-item__title:hover {
 	background: none;
 	color: var(--vc-muted);
 	font: inherit;
-	font-size: 0.8125rem;
+	font-size: var(--vc-text-xs);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	cursor: pointer;
@@ -1193,7 +1188,7 @@ a.vulocart-cart-item__title:hover {
 
 .vulocart-cart-item__remove:hover,
 .vulocart-cart-item__remove:focus-visible {
-	color: var(--wp--preset--color--vivid-red, #dc2626);
+	color: var(--vc-error);
 }
 
 .vulocart-cart-item .vulocart-qty {
@@ -1225,8 +1220,8 @@ a.vulocart-cart-item__title:hover {
 
 .vulocart-cart-summary h2 {
 	margin: 0 0 1rem;
-	font-size: 1.125rem;
-	font-weight: 700;
+	font-size: var(--vc-text-lg);
+	font-weight: var(--vc-weight-bold);
 }
 
 .vulocart-cart-summary__rows {
@@ -1256,8 +1251,8 @@ a.vulocart-cart-item__title:hover {
 	margin-top: 0.375rem;
 	padding-top: 0.875rem;
 	border-top: 1px solid var(--vc-line);
-	font-size: 1.125rem;
-	font-weight: 700;
+	font-size: var(--vc-text-lg);
+	font-weight: var(--vc-weight-bold);
 }
 
 .vulocart-cart-summary__rows .is-total dt {
@@ -1267,9 +1262,10 @@ a.vulocart-cart-item__title:hover {
 .vulocart-cart-summary__note {
 	margin: 0.875rem 0 1.25rem;
 	color: var(--vc-muted);
-	font-size: 0.8125rem;
+	font-size: var(--vc-text-xs);
 }
 
+/* Layout only: paint is in the zero-specificity block below. */
 .vulocart-cart-summary .vulocart-cart-summary__checkout {
 	display: flex;
 	align-items: center;
@@ -1277,9 +1273,23 @@ a.vulocart-cart-item__title:hover {
 	box-sizing: border-box;
 	width: 100%;
 	min-height: 3rem;
-	border-radius: var(--vc-radius);
-	font-weight: 600;
 	text-align: center;
+}
+
+/*
+ * The default look for the cart's own buttons (checkout, "Try again", "Browse the shop"): these also carry
+ * `.wp-element-button` so a theme that styles that class directly (most block themes) still applies its own
+ * design, but the fallback paint below targets the plugin's own `.vulocart-cart__button` class instead of
+ * `.wp-element-button` - matching that core class would tie, at equal (zero) specificity, against core's own
+ * `:where(.wp-element-button)` default, a tie core can win regardless of source order. `applyThemeTokens()` in
+ * public/js/cart.js gives --vc-accent / --vc-on-accent the theme's real button colours even when the theme
+ * doesn't style `.wp-element-button` directly (a classic theme styling its own `button` class instead).
+ */
+body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
+	border-radius: var(--vc-radius);
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
+	font-weight: var(--vc-weight-medium);
 	text-decoration: none;
 }
 
@@ -1287,7 +1297,7 @@ a.vulocart-cart-item__title:hover {
 	display: block;
 	margin-top: 1rem;
 	color: inherit;
-	font-size: 0.875rem;
+	font-size: var(--vc-text-sm);
 	text-align: center;
 	text-underline-offset: 0.2em;
 }
@@ -1314,17 +1324,12 @@ a.vulocart-cart-item__title:hover {
 
 .vulocart-cart__empty h2 {
 	margin: 0.5rem 0 0;
-	font-size: 1.375rem;
+	font-size: var(--vc-text-lg);
 }
 
 .vulocart-cart__empty p {
 	margin: 0 0 0.75rem;
 	color: var(--vc-muted);
-}
-
-.vulocart-cart__empty .wp-element-button {
-	border-radius: var(--vc-radius);
-	text-decoration: none;
 }
 
 /* Cart link (mini cart) */
@@ -1353,10 +1358,10 @@ a.vulocart-cart-item__title:hover {
 	min-width: 1.125rem;
 	padding: 0 0.3125rem;
 	border-radius: var(--vc-radius);
-	background: var(--wp--preset--color--contrast, #111);
-	color: var(--wp--preset--color--base, #fff);
-	font-size: 0.6875rem;
-	font-weight: 700;
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
+	font-size: var(--vc-text-xs);
+	font-weight: var(--vc-weight-bold);
 	line-height: 1.125rem;
 	text-align: center;
 }

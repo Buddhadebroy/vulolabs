@@ -4,6 +4,8 @@
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
 	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--vc-accent: var(--wp--preset--color--contrast, currentColor);
+	--vc-on-accent: var(--wp--preset--color--base, Canvas);
 }
 
 .vulocart-checkout-notice {
@@ -47,6 +49,17 @@
 		border-radius: 999px;
 		text-decoration: none;
 	}
+}
+
+// The fallback look for "Browse the shop" when the theme has no button design of its own: targets our own class,
+// not `.wp-element-button` directly - matching that core class would tie, at equal (zero) specificity, against
+// core's own `:where(.wp-element-button)` default, a tie core can win regardless of source order.
+// `applyThemeTokens()` (ref on .vulocart-checkout-empty) gives --vc-accent / --vc-on-accent the theme's real
+// button colours even when the theme doesn't style `.wp-element-button` directly (a classic theme styling its
+// own `button` class instead).
+body:not(.vulocart-theme-buttons) .vulocart-checkout-empty__button {
+	background: var(--vc-accent);
+	color: var(--vc-on-accent);
 }
 
 .vulocart-checkout-loading {

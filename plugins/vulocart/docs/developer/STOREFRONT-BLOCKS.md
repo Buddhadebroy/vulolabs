@@ -67,7 +67,7 @@ What a shopper sees. There are two sets of blocks.
 
 ## Theme integration
 
-The storefront's design is the active theme's; switching themes restyles it with no setting. Done so far for the shop, category (the shop with `vc_cat`) and product pages; the cart, checkout and account pages follow.
+The storefront's design is the active theme's; switching themes restyles it with no setting. Done for the shop, category (the shop with `vc_cat`), product, cart, checkout and account pages.
 
 **Design tokens.** `public/styles/storefront.scss` opens with `--vc-*` custom properties on `.vulocart-collection` and `.vulocart-product-details`. Each resolves from the theme (`--wp--preset--*`, `--wp--style--global--*`, `--wp--custom--*`) with a neutral fallback: text sizes, weights, line heights, accent / ink / surface colours, content and wide width, and the status colours. The rest of the stylesheet uses only these tokens, so it carries layout: grid, gaps, container queries.
 
@@ -75,7 +75,12 @@ The storefront's design is the active theme's; switching themes restyles it with
 - The product title (`h1`) and section headings take the theme's heading styles. The card title keeps a card-sized scale, because a theme's `h3` is too large for a grid.
 - Status colours (`--vc-sale`, `--vc-success`, `--vc-error`, `--vc-warning`) use a palette colour the theme names `sale`, `success`, `error` or `warning`, and otherwise a neutral that keeps AA contrast against light text. Core's default `vivid-*` colours are deliberately skipped: every theme inherits them, and `vivid-green-cyan` is too light for white text.
 
-**Buttons and inputs.** Their look sits in `:where(…)` rules of zero specificity, so any rule a theme writes wins, and their layout (width, height, flex) sits in ordinary rules. A theme with a theme.json gets its whole button design from WordPress's global styles (`.wp-element-button`), so the defaults step aside entirely there: `Storefront::theme_styles_buttons()` adds `vulocart-theme-buttons` to the body. Inputs have no theme.json element, so the neutral field (theme font, theme colours) applies wherever the theme does not style inputs itself.
+**Buttons and inputs.** Their look sits in `:where(…)` rules of zero specificity, so any rule a theme writes wins, and their layout (width, height, flex) sits in ordinary rules. A theme that declares its own `styles.elements.button` (most block themes; Twenty Twenty-Five does, Astra does not, even though it ships a theme.json) gets its whole button design from WordPress's global styles (`.wp-element-button`), so the defaults step aside entirely there - `Storefront::theme_styles_buttons()` adds `vulocart-theme-buttons` to the body, checking the theme's own JSON (`get_theme_data( [], [ 'with_supports' => false ] )`), unmerged with core's, so a theme that merely ships a theme.json without a button style still gets the defaults. Inputs have no theme.json element, so the neutral field (theme font, theme colours) applies wherever the theme does not style inputs itself.
+
+The cart, checkout-empty state and checkout-engine's step buttons are built in JS, not PHP, so they cannot go through the Astra compat file's class swap (below). Two things cover them instead:
+
+- `applyThemeTokens()` (`src/blocks/checkout-engine/themeTokens.ts`, ported into `public/js/cart.js` for the cart) reads the real computed style of a bare, classless `<button>` - not one carrying `.wp-element-button` - and writes its background/text colour onto `--vc-accent` / `--vc-on-accent`. A classless probe reflects what the theme actually renders for an unstyled button (Astra's own blue, for instance); probing a `.wp-element-button`-classed element instead would read core's own `:root :where(.wp-element-button)` default on a theme like Astra, because that core rule and a plugin fallback rule matching the same class are both zero-specificity, and the tie is broken by source order - not by which theme the class "belongs to" - so core can win it regardless.
+- For the same reason, the CSS fallback that paints these buttons never targets `.wp-element-button` itself: it targets a dedicated plugin class instead (`.vulocart-cart__button`, `.vulocart-checkout-empty__button`, `.is-primary` scoped under `.vulocart-checkout-step-actions`, `.vulocart-account-primary`), gated by `body:not(.vulocart-theme-buttons)` and given real (non-`:where()`) specificity, so it reliably beats core's zero-specificity default without risking an override of a theme's own real button rule (which only applies when the theme-detection gate says the theme has none).
 
 **Spacing.** A theme's content styles (`.entry-content p`, `.entry-content ul`) outrank a single class, so the margins and padding of the storefront's lists and stacks are pinned at two-class strength near the top of the stylesheet.
 
@@ -95,7 +100,7 @@ The storefront's design is the active theme's; switching themes restyles it with
 
 **Theme compatibility files.** `Storefront\ThemeCompat` loads `templates/compat/{theme}.php` (hooks) and `templates/compat/{theme}.css` (added inline after the storefront stylesheet) only while that theme, or a child of it, is active. A child theme's own file wins over its parent's.
 
-- `astra.css` points the accent, ink and surface tokens at Astra's `--ast-global-color-*`.
+- `astra.css` points the accent, ink and surface tokens at Astra's `--ast-global-color-*` for the shop, product and cart wrappers.
 - `astra.php` turns off Astra's page title on product pages. It also swaps `wp-element-button` for Astra's `ast-button` on server-rendered VuloCart blocks, because core's `:root :where(.wp-element-button)` default would otherwise beat Astra's `button` rule and the buttons would not take Astra's Customizer colours.
 
 ## Product permalinks

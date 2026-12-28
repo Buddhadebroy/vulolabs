@@ -200,12 +200,18 @@ class Storefront {
 	 * @return bool
 	 */
 	public static function theme_styles_buttons() {
-		$styled = function_exists( 'wp_theme_has_theme_json' ) && wp_theme_has_theme_json();
+		// Not wp_theme_has_theme_json(): that is true for a classic/hybrid theme such as Astra, which ships a
+		// theme.json for editor support but declares no button style of its own - checking only that the file exists
+		// would read core's own merged-in default button (dark grey) as "the theme's design" and suppress ours for
+		// nothing. get_theme_data( [], [ 'with_supports' => false ] ) returns the theme's own JSON, unmerged with
+		// core's, so only a theme that actually declares `styles.elements.button` counts.
+		$styled = class_exists( 'WP_Theme_JSON_Resolver' )
+			&& isset( \WP_Theme_JSON_Resolver::get_theme_data( array(), array( 'with_supports' => false ) )->get_raw_data()['styles']['elements']['button'] );
 
 		/**
 		 * Filters whether the theme's own button design replaces the storefront's default buttons.
 		 *
-		 * @param bool $styled Whether the active theme has a theme.json.
+		 * @param bool $styled Whether the active theme declares its own `styles.elements.button`.
 		 */
 		return (bool) apply_filters( 'vulocart_theme_styles_buttons', $styled );
 	}
@@ -447,8 +453,9 @@ class Storefront {
 	}
 
 	/**
-	 * The extra class the shop and product page get under a classic theme. A block theme constrains them through its
-	 * template's layout; a classic theme has no layout to inherit, so they take the theme's own wide measure from CSS.
+	 * The extra class the shop, product page and cart get under a classic theme. A block theme constrains them through
+	 * its template's layout; a classic theme has no layout to inherit, so they take the theme's own wide measure from
+	 * CSS.
 	 *
 	 * @return string Class name, or '' for none.
 	 */
@@ -1462,10 +1469,11 @@ class Storefront {
 	public function render_cart( $attributes, $content, $block ) {
 		$shop     = $this->page_url_with( array( 'vulocart/product-collection' ) );
 		$checkout = $this->page_url_with( array( 'vulocart/checkout' ) );
+		$classic  = self::classic_class();
 
 		return sprintf(
 			'<div %1$s data-shop-url="%2$s" data-checkout-url="%3$s"><div class="vulocart-cart__loading" aria-hidden="true"><span></span><span></span><span></span></div><noscript><p class="vulocart-notice">%4$s</p></noscript></div>',
-			get_block_wrapper_attributes( array( 'class' => 'vulocart-cart' ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			get_block_wrapper_attributes( array( 'class' => 'vulocart-cart' . ( $classic ? ' ' . $classic : '' ) ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			esc_url( $shop ),
 			esc_url( $checkout ),
 			esc_html__( 'Please enable JavaScript to see your cart.', 'vulocart' )

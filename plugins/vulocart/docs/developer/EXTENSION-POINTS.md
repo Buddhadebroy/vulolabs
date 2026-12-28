@@ -161,7 +161,7 @@ How the shop and product pages take the active theme's design. See [STOREFRONT-B
 | `vulocart_template_path` | filter | `'vulocart'` | The folder, under the theme, that holds template overrides |
 | `vulocart_locate_template` | filter | `$file`, `$name` | The file a storefront template resolves to (`''` when none exists) |
 | `vulocart_classic_shop_wrapper` | filter | `'vulocart-classic'` or `''` | The class the shop and product page get under a classic theme. Return `''` to manage the width yourself |
-| `vulocart_theme_styles_buttons` | filter | `bool` (the theme has a theme.json) | Whether the theme's button design replaces the storefront's default buttons |
+| `vulocart_theme_styles_buttons` | filter | `bool` (the theme declares its own `styles.elements.button`) | Whether the theme's button design replaces the storefront's default buttons |
 | `vulocart_theme_compat_slugs` | filter | `string[]`, most specific first | The theme names a `templates/compat/` file is looked up under |
 
 ## vulocart-pro hooks

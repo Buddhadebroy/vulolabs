@@ -181,7 +181,41 @@
 
 	/* ---------------------------------------------------------------- Cart block */
 
+	/**
+	 * Copies the active theme's own button colours onto the cart root as CSS variables (`--vc-accent`,
+	 * `--vc-on-accent`). Probes a bare, classless <button> rather than a `.wp-element-button`-classed one:
+	 * core ships its own `:where(.wp-element-button)` default, which can outrank a theme's real (but
+	 * unlayered) `button` rule once that class is present, so a classed probe can read core's generic
+	 * grey instead of the theme's actual button colour (confirmed on Astra). A bare button has no such
+	 * collision and reflects what the theme itself renders for an unstyled button.
+	 *
+	 * @param {HTMLElement} root The cart's wrapper element.
+	 */
+	function applyThemeTokens( root ) {
+		var probe = document.createElement( 'button' );
+
+		probe.setAttribute( 'aria-hidden', 'true' );
+		probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;';
+		root.appendChild( probe );
+
+		var styles = window.getComputedStyle( probe );
+		var background = styles.backgroundColor;
+		var color = styles.color;
+
+		root.removeChild( probe );
+
+		function isSet( value ) {
+			return '' !== value && 'transparent' !== value && ! /^rgba\(\s*0,\s*0,\s*0,\s*0\s*\)$/.test( value );
+		}
+
+		if ( isSet( background ) && isSet( color ) ) {
+			root.style.setProperty( '--vc-accent', background );
+			root.style.setProperty( '--vc-on-accent', color );
+		}
+	}
+
 	function initCart( root ) {
+		applyThemeTokens( root );
 		var data = config();
 		var state = { cart: null, shipping: null, error: false, busy: false, focus: '' };
 				var live = h( 'div', { className: 'screen-reader-text', role: 'status', 'aria-live': 'polite' } );
@@ -338,7 +372,7 @@
 				h( 'h2', { text: __( 'Order summary', 'vulocart' ) } ),
 				rows,
 				h( 'p', { className: 'vulocart-cart-summary__note', text: __( 'Taxes and any discounts are applied at checkout.', 'vulocart' ) } ),
-				checkoutUrl ? h( 'a', { className: 'wp-element-button vulocart-cart-summary__checkout', href: checkoutUrl, text: __( 'Proceed to checkout', 'vulocart' ), onClick: function ( event ) {
+				checkoutUrl ? h( 'a', { className: 'wp-element-button vulocart-cart__button vulocart-cart-summary__checkout', href: checkoutUrl, text: __( 'Proceed to checkout', 'vulocart' ), onClick: function ( event ) {
 						// A popup, drawer, hosted page or one-click checkout, when the store uses one.
 						if ( window.vulocartStorefront && 'page' !== ( data.checkoutDelivery || 'page' ) ) {
 							event.preventDefault();
@@ -356,7 +390,7 @@
 				h( 'span', { className: 'vulocart-cart__empty-icon' }, icon( BAG, 36 ) ),
 				h( 'h2', { text: __( 'Your cart is empty', 'vulocart' ) } ),
 				h( 'p', { text: __( 'Looks like you haven\'t added anything yet.', 'vulocart' ) } ),
-				root.dataset.shopUrl ? h( 'a', { className: 'wp-element-button', 'data-key': 'continue', href: root.dataset.shopUrl, text: __( 'Browse the shop', 'vulocart' ) } ) : null
+				root.dataset.shopUrl ? h( 'a', { className: 'wp-element-button vulocart-cart__button', 'data-key': 'continue', href: root.dataset.shopUrl, text: __( 'Browse the shop', 'vulocart' ) } ) : null
 			);
 		}
 
@@ -365,7 +399,7 @@
 			var content;
 
 			if ( state.error && ! cart ) {
-				content = h( 'div', { className: 'vulocart-cart__empty' }, h( 'h2', { text: __( 'We couldn\'t load your cart', 'vulocart' ) } ), h( 'button', { type: 'button', className: 'wp-element-button', text: __( 'Try again', 'vulocart' ), onClick: load } ) );
+				content = h( 'div', { className: 'vulocart-cart__empty' }, h( 'h2', { text: __( 'We couldn\'t load your cart', 'vulocart' ) } ), h( 'button', { type: 'button', className: 'wp-element-button vulocart-cart__button', text: __( 'Try again', 'vulocart' ), onClick: load } ) );
 			} else if ( ! cart || 0 === cart.items.length ) {
 				content = empty();
 			} else {
