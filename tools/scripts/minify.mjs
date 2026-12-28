@@ -73,7 +73,6 @@ const cleanAssets = async () => {
 		{
 			cwd: pluginRoot,
 			absolute: true,
-			ignore: ['assets/js/vendor/tinymce/**'],
 		}
 	);
 
