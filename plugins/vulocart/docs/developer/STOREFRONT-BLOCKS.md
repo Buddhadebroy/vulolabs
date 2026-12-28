@@ -94,7 +94,9 @@ The cart, checkout-empty state and checkout-engine's step buttons are built in J
 | Page | Templates |
 |---|---|
 | Shop and category | `shop/filters.php`, `shop/product-card.php`, `shop/pagination.php`, `shop/no-results.php` |
-| Product | `product/breadcrumbs.php`, `product/gallery.php`, `product/purchase.php`, `product/stock.php`, `product/trust.php`, `product/facts.php`, `product/section.php`, `product/spec-table.php`, `product/faqs.php`, `product/reviews.php` |
+| Product | `product/breadcrumbs.php`, `product/gallery.php`, `product/purchase.php`, `product/stock.php`, `product/trust.php`, `product/facts.php`, `product/section.php`, `product/spec-table.php`, `product/faqs.php`, `product/reviews.php`, `product/image.php`, `product/title.php`, `product/price.php`, `product/summary.php`, `product/add-to-cart.php`, `product/rating.php`, `product/related.php`, `product/not-found.php` |
+
+`product/image.php`, `product/title.php`, `product/price.php`, `product/summary.php`, `product/add-to-cart.php` and `product/rating.php` are each a single card field, so overriding one changes every card that field appears on - the product page, the shop grid, related products, recently viewed and compare, since all of them render the same `vulocart/product-*` blocks (`Discovery::cards_html()` builds a card from the same five blocks).
 
 `Storefront::stars( $rating )` is public so an overridden template can draw the rating stars.
 
