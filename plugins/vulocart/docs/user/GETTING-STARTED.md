@@ -29,7 +29,7 @@ This page covers what you only need once: requirements, installing, your first s
 
 | Requirement | Minimum |
 |---|---|
-| WordPress | 6.6 |
+| WordPress | 6.4 (6.7 or newer to get the block-template storefront pages on a block theme) |
 | PHP | 8.0 |
 | Pretty permalinks | Recommended, so product pages get readable addresses |
 | WooCommerce | Not needed |

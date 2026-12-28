@@ -4028,6 +4028,11 @@
 	> :first-child {
 		flex: 1 1 16rem;
 	}
+
+	> .vulocart-field-hint {
+		flex-basis: 100%;
+		margin: 0;
+	}
 }
 
 .vulocart-download-file-current {

@@ -7,6 +7,7 @@ import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import { errorMessageOf, showErrorToast, showToast } from '../../services/rest-errors';
+import { hasMediaLibrary, openMediaLibrary } from '../../services/mediaLibrary';
 
 /**
  * A file stored in the private downloads folder (`vulocart-private://`, classes/Downloads/PrivateFiles.php)
@@ -87,8 +88,19 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 				} }
 			/>
 			<ButtonInput wrapperClass="is-inline" buttons={ { text: uploading ? __( 'Uploading…', 'vulocart' ) : isPrivate ? __( 'Replace file', 'vulocart' ) : __( 'Upload file', 'vulocart' ), color: 'purple', onClick: () => input.current?.click(), disabled: uploading } } />
+			{ hasMediaLibrary() && (
+				<ButtonInput
+					wrapperClass="is-inline"
+					buttons={ {
+						text: __( 'Media Library', 'vulocart' ),
+						disabled: uploading,
+						onClick: () => openMediaLibrary( { title: __( 'Choose the file buyers download', 'vulocart' ), button: __( 'Use this file', 'vulocart' ) }, ( [ file ] ) => file && onChange( file.url ) ),
+					} }
+				/>
+			) }
 			{ /* `vulocart_download_file_sources`: more places a file can come from (Pro's file storage). */ }
 			{ applyFilters( 'vulocart_download_file_sources', null, { value, onChange } ) as ReactNode }
+			{ ! isPrivate && '' !== value.trim() && <p className="vulocart-field-hint">{ __( 'Anyone who has this link can open the file. Upload it instead to keep it private.', 'vulocart' ) }</p> }
 		</div>
 	);
 }

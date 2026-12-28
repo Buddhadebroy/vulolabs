@@ -246,13 +246,25 @@ class Install {
     }
 
     /**
-     * Uninstall routine (register_uninstall_hook). Keeps everything unless Settings → Advanced says "Delete
-     * everything", so deleting the plugin by accident never destroys a store. VuloCart Pro's own tables and options,
-     * and the Shop, Cart, Checkout and My account pages, are left alone.
+     * Uninstall routine (register_uninstall_hook, wired in VuloCart::__construct). Keeps the store's own data unless
+     * Settings → Advanced says "Delete everything", so deleting the plugin by accident never destroys a store.
+     * VuloCart Pro's own tables and options, and the Shop, Cart, Checkout and My account pages, are left alone.
+     *
+     * Usage-tracking state is the exception: the VuloCloud connection, the verification token and the activation
+     * flags the shared Engagement framework keeps under this plugin's id go whatever the setting says, because they
+     * describe the install rather than the store, and keeping them would leave a deleted plugin reporting. This
+     * matches what the sibling plugins do from their own uninstall.php.
+     *
+     * Note for anyone tempted to add an uninstall.php here to match them: WordPress runs uninstall.php *instead of*
+     * a registered uninstall hook, so adding that file would silently disable everything below it.
      *
      * @return void
      */
     public static function uninstall() {
+        if ( class_exists( \VuloLabs\Engagement\Engagement::class ) ) {
+            \VuloLabs\Engagement\Engagement::uninstall_plugin_data( 'vulocart' );
+        }
+
         $settings = get_option( Utill::SETTINGS_KEY, array() );
 
         if ( ! is_array( $settings ) || 'delete_everything' !== ( $settings['keep_data_uninstall'] ?? 'keep_data' ) ) {
@@ -288,10 +300,6 @@ class Install {
 
         foreach ( array( \VuloCart\Cart\CartCleanupScheduler::HOOK, \VuloCart\Payment\AbandonedPayments::CRON_HOOK ) as $hook ) {
             wp_clear_scheduled_hook( $hook );
-        }
-
-        if ( class_exists( \VuloLabs\Engagement\Engagement::class ) ) {
-            \VuloLabs\Engagement\Engagement::uninstall_plugin_data( 'vulocart' );
         }
     }
 }
