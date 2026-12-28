@@ -153,6 +153,38 @@ class Install {
 
         dbDelta( $sql_attribute_values );
 
+        self::create_reviews_table();
+    }
+
+    /**
+     * Option holding the version of the reviews table, and that version. Bump it with a change to the table.
+     *
+     * @var string
+     */
+    const REVIEWS_TABLE_VERSION_OPTION = 'vulocart_review_table_version';
+
+    /**
+     * See REVIEWS_TABLE_VERSION_OPTION.
+     *
+     * @var string
+     */
+    const REVIEWS_TABLE_VERSION = '1.1.0';
+
+    /**
+     * Creates or updates `vulocart_reviews` when its version is behind (also from the ProductReviews module on each
+     * load, so a site that already had the table gets `user_id` and `media`).
+     *
+     * @return void
+     */
+    public static function create_reviews_table() {
+        global $wpdb;
+
+        if ( ! \VuloCart\Database\Schema::is_behind( self::REVIEWS_TABLE_VERSION_OPTION, self::REVIEWS_TABLE_VERSION ) ) {
+            return;
+        }
+
+        $collate = $wpdb->get_charset_collate();
+
         $sql_reviews = "CREATE TABLE `{$wpdb->prefix}" . Utill::TABLES['reviews'] . "` (
             `id`             bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             `product_id`       bigint(20) unsigned NOT NULL,
@@ -162,14 +194,19 @@ class Install {
             `title`          varchar(200) DEFAULT NULL,
             `content`        text DEFAULT NULL,
             `status`         varchar(20) NOT NULL DEFAULT 'pending',
+            `user_id`        bigint(20) unsigned DEFAULT NULL,
+            `media`          longtext DEFAULT NULL,
             `created_at`     timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
             `updated_at`     timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`),
             KEY `idx_product_id` (`product_id`),
-            KEY `idx_status` (`status`)
+            KEY `idx_status` (`status`),
+            KEY `idx_user_id` (`user_id`)
         ) $collate;";
 
         dbDelta( $sql_reviews );
+
+        update_option( self::REVIEWS_TABLE_VERSION_OPTION, self::REVIEWS_TABLE_VERSION );
     }
 
     /**

@@ -21,9 +21,11 @@ defined( 'ABSPATH' ) || exit;
 class ThemeCompat {
 
 	/**
-	 * The storefront stylesheet a theme's CSS is attached to.
+	 * The stylesheets a theme's CSS is attached to. The storefront blocks carry one between them; the checkout and
+	 * the account page each load their own and never the storefront's, so a fix that only reached the first handle
+	 * would leave those two pages on the neutral fallback while the shop beside them used the theme's own colours.
 	 */
-	const STYLE_HANDLE = 'vulocart-storefront';
+	const STYLE_HANDLES = array( 'vulocart-storefront', 'vulocart-checkout-engine', 'vulocart-account' );
 
 	/**
 	 * Constructor.
@@ -87,24 +89,30 @@ class ThemeCompat {
 	}
 
 	/**
-	 * Attaches the active theme's CSS fixes to the storefront stylesheet, so they print directly after it and only on
-	 * the pages that load it. A separate enqueue would be too late: the blocks enqueue their stylesheet while they
-	 * render, which under a classic theme is after `wp_enqueue_scripts` has run.
+	 * Attaches the active theme's CSS fixes to each storefront stylesheet that is registered, so they print directly
+	 * after it and only on the pages that load it. A separate enqueue would be too late: the blocks enqueue their
+	 * stylesheet while they render, which under a classic theme is after `wp_enqueue_scripts` has run.
 	 *
 	 * @return void
 	 */
 	public function enqueue() {
 		$file = self::file( 'css' );
 
-		if ( ! $file || ! wp_style_is( self::STYLE_HANDLE, 'registered' ) ) {
+		if ( ! $file ) {
 			return;
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a plugin file, not a remote one.
 		$css = (string) file_get_contents( $file );
 
-		if ( '' !== $css ) {
-			wp_add_inline_style( self::STYLE_HANDLE, $css );
+		if ( '' === $css ) {
+			return;
+		}
+
+		foreach ( self::STYLE_HANDLES as $handle ) {
+			if ( wp_style_is( $handle, 'registered' ) ) {
+				wp_add_inline_style( $handle, $css );
+			}
 		}
 	}
 }

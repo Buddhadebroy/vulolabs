@@ -975,6 +975,37 @@ class OrderService {
     }
 
     /**
+     * Sets the carrier, tracking number and link an order was shipped with (Tracking::clean(); empty removes them).
+     * With $notify, a change on a shipped order emails the customer (`vulocart_order_tracking_changed`).
+     *
+     * @param int   $id       Order id.
+     * @param mixed $tracking `{ carrier, number, url }`.
+     * @param bool  $notify   Whether to tell the customer.
+     * @return Order|null Null if no order with this id exists.
+     */
+    public function set_tracking( $id, $tracking, bool $notify = true ) {
+        $order = $this->repository->find( $id );
+
+        if ( ! $order ) {
+            return null;
+        }
+
+        $tracking = Tracking::clean( $tracking );
+
+        if ( Tracking::of_order( $order ) === $tracking ) {
+            return $order;
+        }
+
+        $order = $this->set_meta( $id, Tracking::META, $tracking );
+
+        if ( $notify && $order && $tracking && in_array( $order->fulfillment_status, Tracking::STATUSES, true ) ) {
+            $this->events->dispatch( 'order_tracking_changed', array( 'order' => $order ) );
+        }
+
+        return $order;
+    }
+
+    /**
      * Replaces an order's free-form tags (kept in the order's `meta`).
      *
      * @param int      $id   Order id.

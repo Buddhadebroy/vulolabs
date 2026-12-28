@@ -82,7 +82,7 @@ A Variable product is one product sold in several options, such as a T-shirt in 
 
 A product can have up to 250 variants. The product's own price becomes the lowest price of its variants that are on.
 
-**In the store:** the product page shows one dropdown per option, and the price, stock and *Add to cart* follow the combination chosen. Product cards show "From" the lowest price and send shoppers to the product page to choose. A sold-out combination cannot be added; the cart says how many are left when stock is low.
+**In the store:** the product page shows one dropdown per option, and the price, stock and *Add to cart* follow the combination chosen. Product cards and the product page show the price range, lowest to highest (for example $10.00 – $30.00), as WooCommerce does, and cards send shoppers to the product page to choose. A sold-out combination cannot be added; the cart says how many are left when stock is low.
 
 **After the sale:** the cart, checkout and order show the chosen options ("Size: M, Colour: Red"), and a paid order takes the units off that variant's stock. Shipping uses the variant's weight when it has one.
 

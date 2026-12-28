@@ -19,9 +19,21 @@
 	/* Ink, mixed from whatever the theme paints with */
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
-	--vc-accent: var(--wp--preset--color--contrast, currentColor);
-	--vc-on-accent: var(--wp--preset--color--base, Canvas);
+	/*
+	 * Secondary text, and most of it small: a struck price, a breadcrumb, a spec label, an inactive tab. At the 62%
+	 * this started at it measured 3.1-3.9:1 against the page on seven of the eleven themes checked - under AA for
+	 * text this size - because a theme's body colour is rarely pure black to begin with. 78% clears 4.5:1 on all of
+	 * them (4.57 on Blocksy, the lightest) and is still a clear step below the body text beside it.
+	 */
+	--vc-muted: color-mix(in srgb, currentColor 78%, transparent);
+	/*
+	 * The accent pair paints a filled button, so it never falls back to `currentColor`: in `background` that
+	 * resolves to the `color` set beside it, which would be a white button on white. `contrast`/`base` are
+	 * Twenty Twenty-Four's slugs, `foreground`/`background` Twenty Twenty-One's; last comes core's own
+	 * `.wp-element-button` default, so a button we paint and one core paints match on a theme with neither.
+	 */
+	--vc-accent: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #32373c));
+	--vc-on-accent: var(--wp--preset--color--base, var(--wp--preset--color--background, #fff));
 	--vc-ink: var(--wp--preset--color--contrast, currentColor); /* full-strength text inside muted text */
 	--vc-surface: var(--wp--preset--color--base, Canvas); /* the page background, for cards that sit on it */
 
@@ -29,7 +41,13 @@
 	--vc-text-base: 1em;
 	--vc-text-sm: var(--wp--preset--font-size--small, 0.875em);
 	--vc-text-xs: var(--wp--preset--font-size--x-small, 0.8125em);
-	--vc-text-lg: var(--wp--preset--font-size--large, 1.25rem);
+	/*
+	 * `large` is bounded, `x-large` is not. A theme's `large` preset is sometimes a heading size (Astra's is more
+	 * than twice Twenty Twenty-Five's), and this step is used for interface labels - an order-summary total that
+	 * wraps onto two lines is not what the theme meant by it. `clamp()` keeps the theme's voice inside a range an
+	 * interface can use; the two steps above are only ever used for real headings, so they take the preset whole.
+	 */
+	--vc-text-lg: clamp(1.0625rem, var(--wp--preset--font-size--large, 1.25rem), 1.5rem);
 	--vc-text-xl: var(--wp--preset--font-size--x-large, 2rem);
 	--vc-text-2xl: var(--wp--preset--font-size--xx-large, 2.5rem);
 	--vc-weight-medium: var(--wp--custom--font-weight--medium, 600);
@@ -48,6 +66,13 @@
 	 * neutral that keeps AA contrast against light text in any theme.
 	 */
 	--vc-sale: var(--wp--preset--color--sale, #b3261e);
+	/*
+	 * The price is type, not a status light: it sits in the summary column among the theme's own headings, so it
+	 * takes the theme's accent (its brand colour through a compat file, otherwise its `contrast`/`foreground`) and
+	 * changes with the theme. The red above stays for the badge, which sits on a photo where no theme colour is
+	 * guaranteed to read as "sale". A theme that names a `sale` slug means it for both.
+	 */
+	--vc-price-sale: var(--wp--preset--color--sale, var(--vc-accent));
 	--vc-success: var(--wp--preset--color--success, #0f7b3d);
 	--vc-error: var(--wp--preset--color--error, #b3261e);
 	--vc-warning: var(--wp--preset--color--warning, #a15c07);
@@ -102,6 +127,27 @@
 .vulocart-product-details :is(.vulocart-details-info, .vulocart-buybox) > :is(p, h1, h2, h3, h4, h5, h6),
 .vulocart-product-details :is(.vulocart-purchase, .vulocart-stock-block) > :is(p, fieldset) {
 	margin-block: 0;
+}
+
+/*
+ * A link drawn as a button, or as a row of a navigation list, never wants the theme's link underline (OceanWP,
+ * Storefront and Astra all underline links inside the content). This is the one place the storefront overrules a
+ * theme outright: the underline is hygiene, not design - no theme means a button or a menu row to be underlined -
+ * and themes write these rules at a specificity no sane selector reaches (OceanWP's is
+ * `.single-post:not(.elementor-page) .entry-content a:not(...):not(...)`). Only the underline; whatever paints the
+ * control, the theme or the defaults below, still sets its colours.
+ *
+ * The checkout and account blocks need the same thing and are not covered here: this stylesheet is only on a page
+ * that places a storefront block, so each of those carries the rule in its own stylesheet.
+ */
+:is(
+		.vulocart-collection,
+		.vulocart-product-details,
+		.vulocart-related,
+		.vulocart-recent,
+		.vulocart-cart
+	) a:is(.vulocart-add__button, .vulocart-buy__button, .vulocart-cart__button, .wp-element-button) {
+	text-decoration: none !important;
 }
 
 .vulocart-collection {
@@ -366,12 +412,15 @@
 	font-variant-numeric: tabular-nums;
 }
 
+/* `background` as well as the underline: a theme that marks up inserted text (Botiga highlights `ins` in yellow). */
 .vulocart-price ins {
+	background: transparent;
 	font-weight: var(--vc-weight-bold);
 	text-decoration: none;
 }
 
 .vulocart-price del {
+	background: transparent;
 	color: var(--vc-muted);
 	font-size: 0.875em;
 }
@@ -778,7 +827,7 @@ body:has(.vulocart-product-details) .wp-block-post-title {
 .vulocart-purchase {
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--vc-muted: color-mix(in srgb, currentColor 78%, transparent);
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
@@ -919,14 +968,20 @@ body:has(.vulocart-product-details) .wp-block-post-title {
 	padding: 0;
 	border: 0;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font-size: 1.25rem;
 	line-height: 1;
 	cursor: pointer;
 }
 
-.vulocart-qty button:hover {
+/* The stepper draws its own frame, so its two buttons stay plain in every state the theme has a rule for. */
+.vulocart-qty button:hover,
+.vulocart-qty button:focus,
+.vulocart-qty button:active {
 	background: var(--vc-soft);
+	box-shadow: none;
+	color: inherit;
 }
 
 .vulocart-qty button:first-child {
@@ -944,6 +999,7 @@ body:has(.vulocart-product-details) .wp-block-post-title {
 	padding: 0;
 	border: 0;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font: inherit;
 	font-variant-numeric: tabular-nums;
@@ -1178,6 +1234,7 @@ a.vulocart-cart-item__title:hover {
 	padding: 0;
 	border: 0;
 	background: none;
+	box-shadow: none;
 	color: var(--vc-muted);
 	font: inherit;
 	font-size: var(--vc-text-xs);
@@ -1186,8 +1243,13 @@ a.vulocart-cart-item__title:hover {
 	cursor: pointer;
 }
 
+/* Reads as a link, so it stays unpainted in the states a theme styles the bare `button` element in. */
 .vulocart-cart-item__remove:hover,
+.vulocart-cart-item__remove:focus,
+.vulocart-cart-item__remove:active,
 .vulocart-cart-item__remove:focus-visible {
+	background: none;
+	box-shadow: none;
 	color: var(--vc-error);
 }
 
@@ -1291,6 +1353,20 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 	color: var(--vc-on-accent);
 	font-weight: var(--vc-weight-medium);
 	text-decoration: none;
+}
+
+/*
+ * The hover is written out for the same reason the plain controls' is: a state the theme has a rule for and this
+ * stylesheet does not stays the theme's, whatever the resting state came out as - Sinatra recolours a hovered
+ * button's label to its own near-black, which on this fill leaves it invisible. The fill moves toward the page's
+ * ink, away from the page; `--vc-ink` is not used because it falls back to `currentColor`, and in a custom property
+ * that resolves against the element using it - here the button, whose colour is its own label.
+ */
+body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button:hover,
+body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button:focus,
+body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button:active {
+	background: color-mix(in srgb, var(--vc-accent) 88%, var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #111)));
+	color: var(--vc-on-accent);
 }
 
 .vulocart-cart-summary__continue {
@@ -1427,6 +1503,15 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 	}
 }
 
+/*
+ * A product photo is square here, so its height is its column's width: in a wide hero that alone can run past the
+ * fold and leave the summary beside it stranded in white space. Capping the gallery keeps the two columns close to
+ * the same height whatever width the page gives the column.
+ */
+.vulocart-gallery {
+	max-width: 32rem;
+}
+
 .vulocart-gallery__stage {
 	background: var(--vc-surface);
 	box-shadow: 0 0 0 1px var(--vc-line), 0 12px 32px -18px rgb(0 0 0 / 0.25);
@@ -1467,7 +1552,7 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 }
 
 .vulocart-details-info .vulocart-price:has(del) ins {
-	color: var(--vc-sale);
+	color: var(--vc-price-sale);
 }
 
 .vulocart-details-info .vulocart-price del {
@@ -1478,23 +1563,36 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 	color: color-mix(in srgb, currentColor 78%, transparent);
 }
 
-/* The buy box: everything needed to buy, in one card. */
+/*
+ * Everything needed to buy, as one block of the summary column rather than a card floating inside it: a shop page
+ * reads as a single column beside the photo, and a tinted panel in the middle of it competes with the button it
+ * contains. A rule above it is the whole separation.
+ */
 .vulocart-buybox {
 	display: grid;
-	gap: 1rem;
-	padding: 1.25rem;
-	border: 1px solid var(--vc-line);
-	border-radius: var(--vc-radius);
-	background: color-mix(in srgb, currentColor 3%, transparent);
-	box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.35);
+	gap: 1.25rem;
+	padding-block-start: 1.5rem;
+	border-top: 1px solid var(--vc-line);
 }
 
+/* The rule above the box is the separator; the purchase row brings its own, which would double it. */
+.vulocart-buybox .vulocart-purchase {
+	padding-block-start: 0;
+	border-top: 0;
+}
+
+/*
+ * Sits beside the price, and takes the theme's colour as a tint rather than as its text. The price carries the accent
+ * itself and is large enough to do so at any theme's contrast; this label is 13px, where AA wants 4.5:1, and a theme
+ * whose accent is a bright blue cannot reach that as small text on a light page (Blocksy's manages 4.31:1 at best).
+ * One accented thing in the summary column is also enough.
+ */
 .vulocart-savings {
 	align-self: flex-start;
 	padding: 0.25rem 0.75rem;
 	border-radius: var(--vc-radius);
-	background: color-mix(in srgb, var(--vc-sale) 12%, transparent);
-	color: var(--vc-sale);
+	background: color-mix(in srgb, var(--vc-price-sale) 10%, transparent);
+	color: inherit;
 	font-size: var(--vc-text-xs);
 	font-weight: var(--vc-weight-medium);
 }
@@ -1594,10 +1692,115 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 	}
 }
 
+/*
+ * The reading sections as a tab strip (view.js builds it; without JavaScript they stay stacked). Layout and rules
+ * only - the labels take the theme's own text colour, and the selected one is marked by the rule beneath it, so a
+ * dark theme and a light one both read correctly without naming a colour.
+ */
+.vulocart-tabs {
+	margin-block-start: clamp(1.5rem, 4cqi, 2.5rem);
+}
+
+/* The strip scrolls sideways rather than wrapping, so the rule under it stays one line at any width. */
+.vulocart-tabs__list {
+	display: flex;
+	gap: 0 1.75rem;
+	overflow-x: auto;
+	border-bottom: 1px solid var(--vc-line);
+	scrollbar-width: none;
+}
+
+.vulocart-tabs__list::-webkit-scrollbar {
+	display: none;
+}
+
+.vulocart-tabs__tab {
+	position: relative;
+	margin: 0;
+	padding: 0.75rem 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--vc-muted);
+	font: inherit;
+	font-size: var(--vc-text-base);
+	font-weight: var(--vc-weight-medium);
+	line-height: var(--vc-leading-tight);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.vulocart-tabs__tab::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	bottom: -1px;
+	height: 2px;
+	background: currentColor;
+	opacity: 0;
+}
+
+/*
+ * A tab is a `button`, so a theme's rules for the bare element reach it - and a state the theme has a rule for and
+ * this stylesheet does not is still the theme's, however the resting state came out. Astra fills every `button:hover`
+ * with its accent, which turned a tab into a blue block under the pointer with its label unreadable on it. Each state
+ * is written out, so the strip paints nothing of its own in any of them and only the label's colour moves.
+ */
+.vulocart-tabs__tab:hover,
+.vulocart-tabs__tab:focus,
+.vulocart-tabs__tab:active,
+.vulocart-tabs__tab.is-active {
+	background: none;
+	box-shadow: none;
+	color: inherit;
+}
+
+.vulocart-tabs__tab:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.vulocart-tabs__tab.is-active::after {
+	opacity: 1;
+}
+
+.vulocart-tabs__panel {
+	padding-block-start: clamp(1.25rem, 3cqi, 2rem);
+}
+
+/* A section spaced itself from what came before it down the page; inside a panel the panel does that. */
+.vulocart-tabs__panel > .vulocart-section {
+	margin-block: 0;
+}
+
+/* The panel's own heading repeats the tab that opened it. */
+.vulocart-tabs__panel > .vulocart-section > h2:first-child {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/*
+ * A reading measure, not the page measure: `--wp--style--global--content-size` is the width the theme gives a
+ * full-width column (1200px on Astra), which is far past the line length prose is read at.
+ */
+.vulocart-tabs__panel .vulocart-prose,
+.vulocart-tabs__panel .vulocart-section > p,
+.vulocart-tabs__panel .vulocart-faqs,
+.vulocart-tabs__panel .vulocart-spec-table {
+	max-width: min(100%, 72ch);
+}
+
 /* Product page sections as separate blocks: reading column and fact cards follow the theme's own colours. */
 .vulocart-details-more {
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--vc-muted: color-mix(in srgb, currentColor 78%, transparent);
 	gap: clamp(1.5rem, 4cqi, 3rem);
 	margin-block-start: clamp(1.5rem, 4cqi, 2.5rem);
 	padding-block-start: clamp(1.5rem, 4cqi, 2.5rem);
@@ -1771,6 +1974,37 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 	margin: 0;
 }
 
+/* A review's photos and videos, and the previews of those picked in the form (scoped, to beat a theme's nested-list indent). */
+.vulocart-reviews :is(.vulocart-review__media, .vulocart-review-form__previews) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0.25rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.vulocart-review__media :is(img, video),
+.vulocart-review-form__previews img {
+	display: block;
+	width: 4.5rem;
+	height: 4.5rem;
+	border: 1px solid var(--vc-line);
+	border-radius: var(--vc-radius);
+	object-fit: cover;
+}
+
+.vulocart-review-form__previews li:not(:has(img)) {
+	padding: 0.35rem 0.6rem;
+	border: 1px solid var(--vc-line);
+	border-radius: var(--vc-radius);
+	font-size: var(--vc-text-sm);
+}
+
+.vulocart-review-form__login {
+	margin: 0;
+}
+
 .vulocart-review-form > summary {
 	display: inline-block;
 	cursor: pointer;
@@ -1903,11 +2137,20 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 	padding: 0;
 	border: 0;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font: inherit;
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	cursor: pointer;
+}
+
+.vulocart-share button:hover,
+.vulocart-share button:focus,
+.vulocart-share button:active {
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
 }
 
 /* Compare */
@@ -1974,8 +2217,17 @@ body:not(.vulocart-theme-buttons) .vulocart-cart .vulocart-cart__button {
 	inset-inline-end: 0.5rem;
 	border: 0;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font-size: 1.25rem;
 	line-height: 1;
 	cursor: pointer;
+}
+
+.vulocart-compare__remove:hover,
+.vulocart-compare__remove:focus,
+.vulocart-compare__remove:active {
+	background: transparent;
+	box-shadow: none;
+	color: var(--vc-error);
 }

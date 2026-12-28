@@ -26,6 +26,17 @@ registerCheckoutStep( {
 			/>
 		);
 	},
+	summarize( { data, cart } ) {
+		const method = ( ( data.shippingMethods as ShippingMethod[] | undefined ) || [] ).find( ( candidate ) => candidate.id === data.selectedShippingMethod );
+
+		if ( ! method ) {
+			return [];
+		}
+
+		const cost = Number( method.cost ) > 0 ? formatMoney( Number( method.cost ), cart?.totals.currency ?? null ) : __( 'Free', 'vulocart' );
+
+		return [ { label: __( 'Shipping', 'vulocart' ), value: `${ method.label } · ${ cost }` } ];
+	},
 } );
 
 interface Props {

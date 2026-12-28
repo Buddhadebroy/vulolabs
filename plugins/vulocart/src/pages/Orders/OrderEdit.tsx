@@ -111,6 +111,14 @@ interface OrderDetail {
 	/** What a guest looks the order up with, and the link to it on the account page ('' without one). */
 	access_token?: string;
 	account_url?: string;
+	/** What it was shipped with; the customer sees it in their emails and account. */
+	tracking?: OrderTracking | null;
+}
+
+interface OrderTracking {
+	carrier: string;
+	number: string;
+	url: string;
 }
 
 /** The plugins orders can be copied from. */
@@ -390,6 +398,47 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
 				</button>
 				<button type="button" className="admin-btn btn-purple" onClick={ close }>
+					{ __( 'Cancel', 'vulocart' ) }
+				</button>
+			</div>
+		</form>
+	);
+}
+
+/** Carrier, tracking number and link, all optional: asked for when marking an order shipped, and to change them later. */
+function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initial?: OrderTracking | null; submitLabel: string; hint: string; onSave: ( tracking: OrderTracking ) => Promise< unknown >; onCancel: () => void } ) {
+	const [ tracking, setTracking ] = useState< OrderTracking >( { carrier: '', number: '', url: '', ...initial } );
+	const [ saving, setSaving ] = useState( false );
+
+	const field = ( key: keyof OrderTracking, text: string, props: { placeholder: string; type?: string; wide?: boolean } ) => (
+		<label className={ `vc-addr-field${ props.wide ? ' is-wide' : '' }` }>
+			<span>{ text }</span>
+			<input type={ props.type ?? 'text' } value={ tracking[ key ] } placeholder={ props.placeholder } onChange={ ( e ) => setTracking( ( current ) => ( { ...current, [ key ]: e.target.value } ) ) } />
+		</label>
+	);
+
+	return (
+		<form
+			className="vulocart-order-inline-address vc-addr-form vc-order-tracking-form"
+			onSubmit={ ( event ) => {
+				event.preventDefault();
+				setSaving( true );
+				onSave( tracking )
+					.catch( () => undefined )
+					.finally( () => setSaving( false ) );
+			} }
+		>
+			<p className="vulocart-field-hint">{ hint }</p>
+			<div className="vc-addr-grid">
+				{ field( 'carrier', __( 'Carrier', 'vulocart' ), { placeholder: __( 'e.g. UPS, FedEx, DHL', 'vulocart' ) } ) }
+				{ field( 'number', __( 'Tracking number', 'vulocart' ), { placeholder: __( 'e.g. 1Z999AA10123456784', 'vulocart' ) } ) }
+				{ field( 'url', __( 'Tracking link', 'vulocart' ), { placeholder: 'https://', type: 'url', wide: true } ) }
+			</div>
+			<div className="vc-addr-actions">
+				<button type="submit" className="admin-btn btn-purple-bg" disabled={ saving }>
+					{ saving ? __( 'Saving…', 'vulocart' ) : submitLabel }
+				</button>
+				<button type="button" className="admin-btn btn-purple" onClick={ onCancel } disabled={ saving }>
 					{ __( 'Cancel', 'vulocart' ) }
 				</button>
 			</div>
@@ -693,11 +742,13 @@ export function OrderEdit( { id }: OrderEditProps ) {
 	// One-click next steps (Mark as shipped, Mark as paid...): saved straight away, with any status picked in the
 	// header but not yet saved going along with it, so nothing the merchant chose is lost.
 	const [ quickBusy, setQuickBusy ] = useState( '' );
+	// The tracking form: under "Mark as shipped" ('ship'), or to add or change it on a shipped order ('edit').
+	const [ trackingForm, setTrackingForm ] = useState< '' | 'ship' | 'edit' >( '' );
 
-	const quickStatus = ( key: string, payload: { payment_status?: string; fulfillment_status?: string } ) => {
+	const quickStatus = ( key: string, payload: { payment_status?: string; fulfillment_status?: string; tracking?: OrderTracking } ) => {
 		setQuickBusy( key );
 
-		axios
+		return axios
 			.patch< OrderDetail >(
 				getApiLink( vulocartLocalizer, `orders/${ id }` ),
 				{ payment_status: paymentStatus, fulfillment_status: fulfillmentStatus, ...payload },
@@ -708,6 +759,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 				setPaymentStatus( response.data.payment_status );
 				setFulfillmentStatus( response.data.fulfillment_status );
 				savedStatuses.current = JSON.stringify( [ response.data.payment_status, response.data.fulfillment_status ] );
+				setTrackingForm( '' );
 				loadTransactions();
 				setSavedNotice( true );
 				window.setTimeout( () => setSavedNotice( false ), 3000 );
@@ -917,13 +969,62 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<small>{ __( 'Ship to', 'vulocart' ) }</small>
 								{ shipTo ? <span>{ shipTo }</span> : <span className="vc-order-muted">{ __( 'No shipping address yet', 'vulocart' ) }</span> }
 							</div>
+							{ [ 'shipped', 'completed' ].includes( order.fulfillment_status ) && (
+								<div>
+									<small>{ __( 'Tracking', 'vulocart' ) }</small>
+									{ order.tracking ? (
+										<span>
+											{ order.tracking.carrier && `${ order.tracking.carrier } · ` }
+											{ order.tracking.url ? (
+												<a href={ order.tracking.url } target="_blank" rel="noopener noreferrer">
+													{ order.tracking.number || __( 'Track package', 'vulocart' ) }
+												</a>
+											) : (
+												order.tracking.number
+											) }
+										</span>
+									) : null }
+									{ 'edit' !== trackingForm && (
+										<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: order.tracking ? 'edit' : 'plus', text: order.tracking ? __( 'Edit tracking', 'vulocart' ) : __( 'Add tracking', 'vulocart' ), color: 'text-purple', className: 'vulocart-order-missing', onClick: () => setTrackingForm( 'edit' ) } } />
+									) }
+								</div>
+							) }
 						</div>
 
-						{ nextFulfilment && (
+						{ 'edit' === trackingForm && (
+							<TrackingForm
+								initial={ order.tracking }
+								submitLabel={ __( 'Save tracking', 'vulocart' ) }
+								hint={ __( 'The customer is emailed these details and sees them in their account.', 'vulocart' ) }
+								onSave={ ( tracking ) => saveDetails( { tracking } ).then( () => setTrackingForm( '' ) ) }
+								onCancel={ () => setTrackingForm( '' ) }
+							/>
+						) }
+
+						{ nextFulfilment && 'ship' !== trackingForm && (
 							<div className="vc-order-card-foot">
 								<span>{ nextFulfilment.hint }</span>
-								<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'delivery', text: 'fulfil' === quickBusy ? __( 'Saving…', 'vulocart' ) : nextFulfilment.label, onClick: () => quickStatus( 'fulfil', { fulfillment_status: nextFulfilment.value } ), disabled: !! quickBusy } } />
+								<ButtonInput
+									wrapperClass="is-inline"
+									buttons={ {
+										icon: 'delivery',
+										text: 'fulfil' === quickBusy ? __( 'Saving…', 'vulocart' ) : nextFulfilment.label,
+										// Shipping asks for the tracking details first; delivering needs nothing more.
+										onClick: () => ( 'shipped' === nextFulfilment.value ? setTrackingForm( 'ship' ) : quickStatus( 'fulfil', { fulfillment_status: nextFulfilment.value } ) ),
+										disabled: !! quickBusy,
+									} }
+								/>
 							</div>
+						) }
+
+						{ 'ship' === trackingForm && (
+							<TrackingForm
+								initial={ order.tracking }
+								submitLabel={ __( 'Mark as shipped', 'vulocart' ) }
+								hint={ __( 'Add the tracking details, if you have them. They go out in the shipping email and show in the customer’s account.', 'vulocart' ) }
+								onSave={ ( tracking ) => quickStatus( 'fulfil', { fulfillment_status: 'shipped', tracking } ) }
+								onCancel={ () => setTrackingForm( '' ) }
+							/>
 						) }
 					</CardComponent>
 

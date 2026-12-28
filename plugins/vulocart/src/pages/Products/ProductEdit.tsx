@@ -1835,7 +1835,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 								<i className="adminfont-variable" aria-hidden="true" />
 								<span>
 									<strong>{ __( 'Priced per variant', 'vulocart' ) }</strong>
-									{ __( 'Add options like size or colour in Variants below, then give each variant its price. Customers see the lowest price as "From".', 'vulocart' ) }
+									{ __( 'Add options like size or colour in Variants below, then give each variant its price. Customers see the range, lowest to highest price.', 'vulocart' ) }
 								</span>
 							</p>
 						) : (
@@ -1862,8 +1862,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					{ /* A module's own card for the type's details (Bookings' Booking Details). */ }
 					{ typeDetailsCard ?? ( 'booking' === formData.type && <BookingDetailsSample subtype={ subtype.value } /> ) }
 
-					{ /* Right under the type's own card: a module's settings that belong with it (Bookings' Availability). */ }
-					{ applyFilters( 'vulocart_product_type_details_after', null, { id, type: formData.type, subtype: subtype.value } ) as ReactNode }
+					{ /* Right under the type's own card: a module's settings that belong with it (Bookings' Availability). A card with its own data calls onDirty and saves on `vulocart_product_after_save`. */ }
+					{ applyFilters( 'vulocart_product_type_details_after', null, { id, type: formData.type, subtype: subtype.value, onDirty: markExtrasDirty } ) as ReactNode }
 
 					{ ! typeDetailsCard && typeFields.length > 0 && (
 						<CardComponent

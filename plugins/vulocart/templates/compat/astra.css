@@ -11,9 +11,14 @@
 
 .vulocart-collection,
 .vulocart-product-details,
-.vulocart-cart {
-	--vc-accent: var(--ast-global-color-0, currentColor);
-	--vc-on-accent: var(--ast-global-color-4, Canvas);
+.vulocart-cart,
+.vulocart-checkout-block,
+.vulocart-checkout-engine,
+.vulocart-account {
+	/* The accent pair paints a filled button, so it keeps the stylesheet's own neutral rather than `currentColor`:
+	   in `background` that resolves to the `color` set beside it, which would be a white button on white. */
+	--vc-accent: var(--ast-global-color-0, #32373c);
+	--vc-on-accent: var(--ast-global-color-4, #fff);
 	--vc-ink: var(--ast-global-color-2, currentColor);
 	--vc-surface: var(--ast-global-color-4, Canvas);
 }

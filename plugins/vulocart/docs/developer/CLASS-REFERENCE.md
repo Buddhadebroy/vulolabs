@@ -26,6 +26,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Product\PriceCatalog` | `classes/Product/PriceCatalog.php` | The price types a product can be sold at, and cleaning/reconciling a product's price list |
 | `VuloCart\Product\ProductService` | `classes/Product/ProductService.php` | Where product business logic lives |
 | `VuloCart\Catalog\ReviewService` | `classes/Catalog/ReviewService.php` | Where Review business logic lives - backs `classes/RestAPI/Controllers/Reviews.php` |
+| `VuloCart\Catalog\ReviewMedia` | `classes/Catalog/ReviewMedia.php` | A review's photos and videos: uploads them as attachments of the reviewer (type checked, at most 5, 10 MB each), lists them for the storefront and the admin, and deletes them with the review |
 | `VuloCart\Catalog\TermService` | `classes/Catalog/TermService.php` | Where Category/Brand/Collection business logic lives - backs `classes/RestAPI/Controllers/Terms.php`'s three taxonomy-scoped route sets |
 | `VuloCart\Currency` | `classes/Currency.php` | Decimals of a currency (0 for JPY, KRW and other zero-decimal currencies, 3 for BHD, KWD and others, else 2; filter `vulocart_currency_decimals`), `round()` to them, and `code()`, the store currency. Every total is rounded with it, and Stripe and PayPal amounts are converted with it. Also converts prices to the currency a shopper uses (see [EXTENSION-POINTS](EXTENSION-POINTS.md#other-currencies)) |
 | `VuloCart\Block` | `classes/Block.php` | Each `src/blocks/{name}/` folder is built into `assets/js/block/{name}/` (with its block.json copied alongside). Gives the storefront (`vulocartFrontendData`) and the editor's previews (`vulocartEditorData`) their settings |
@@ -75,7 +76,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\RestAPI\Controllers\Modules` | `classes/RestAPI/Controllers/Modules.php` | `GET` / `POST /vulocart/v1/modules`: reads and changes which modules are active |
 | `VuloCart\RestAPI\Controllers\ProductTypes` | `classes/RestAPI/Controllers/ProductTypes.php` | Product Types REST controller: backs the "Product Types" page of the Products menu (`src/pages/ProductTypes/`) |
 | `VuloCart\RestAPI\Controllers\Products` | `classes/RestAPI/Controllers/Products.php` | Products REST controller: list (paginated), read, create, update, delete, duplicate and bulk-edit products |
-| `VuloCart\RestAPI\Controllers\Reviews` | `classes/RestAPI/Controllers/Reviews.php` | Backs the Products menu's "Reviews" admin page (`src/pages/Reviews/`). `POST /reviews` (submit) is public - same "guest-first" posture Cart/Order's own public routes take (Cart\Rest.php's own docblock) - everything else is… |
+| `VuloCart\RestAPI\Controllers\Reviews` | `classes/RestAPI/Controllers/Reviews.php` | Backs the Products menu's "Reviews" admin page (`src/pages/Reviews/`). `POST /reviews` (submit) is open to any signed-in shopper, with optional photos and videos (multipart `media[]`, Catalog\ReviewMedia); everything else is… |
 | `VuloCart\RestAPI\Controllers\Sdk` | `classes/RestAPI/Controllers/Sdk.php` | `GET /vulocart/v1/sdk/config`: the first call `@vulocart/sdk` makes to learn how the store is set up |
 | `VuloCart\RestAPI\Controllers\Setup` | `classes/RestAPI/Controllers/Setup.php` | `GET /setup`, `POST /setup/pages`, `POST /setup/done`: the setup wizard (src/pages/SetupWizard/SetupWizard.tsx) |
 | `VuloCart\RestAPI\Controllers\Settings` | `classes/RestAPI/Controllers/Settings.php` | `GET` / `POST /vulocart/v1/settings`: reads and saves the settings shown on src/pages/Settings/Settings.tsx |
@@ -234,7 +235,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | Class | File | Purpose |
 |---|---|---|
 | `VuloCart\ProductVariants\Checkout` | `modules/ProductVariants/Checkout.php` | The chosen variant's price, stock checks, line details and stock taken on payment |
-| `VuloCart\ProductVariants\Frontend` | `modules/ProductVariants/Frontend.php` | "From" prices on cards and the option picker on the product page |
+| `VuloCart\ProductVariants\Frontend` | `modules/ProductVariants/Frontend.php` | Price ranges on cards and the product page, and the option picker on the product page |
 | `VuloCart\ProductVariants\Module` | `modules/ProductVariants/Module.php` | Product Variants module |
 | `VuloCart\ProductVariants\Rest` | `modules/ProductVariants/Rest.php` | Variant setup and variant routes |
 | `VuloCart\ProductVariants\Util` | `modules/ProductVariants/Util.php` | The variant tables, setup sync, price range and stock log; copies vulocart-pro's old tables once |

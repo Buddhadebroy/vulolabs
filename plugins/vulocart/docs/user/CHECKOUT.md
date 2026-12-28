@@ -48,6 +48,8 @@ The checkout is a sequence of steps. By default it shows them one at a time:
 | **Review** | Sees the final total with shipping and tax, then presses **Place order** |
 | **Confirmation** | A thank-you page with the order number and, for bank transfer, your instructions |
 
+Once a step is done, what the shopper entered stays on view above the next steps (contact, where it ships, the shipping method), each line with a **Change** link back to its step.
+
 Beside the steps, the order summary lists the items and the running total. While the Marketing module is on it has a **Have a coupon code?** link where the shopper applies a code (see [COUPONS](COUPONS.md)).
 
 You can change how it works under **Settings → Checkout**.

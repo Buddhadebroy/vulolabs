@@ -166,7 +166,7 @@ const MODULES_CATALOG: {
 				__( 'Up to 3 options and 250 variants per product', 'vulocart' ),
 				__( 'Per-variant price, sale price, stock, SKU, weight and image', 'vulocart' ),
 				__( 'Option picker on the product page', 'vulocart' ),
-				__( '"From" prices on product cards', 'vulocart' ),
+				__( 'Price ranges on product cards', 'vulocart' ),
 			],
 		},
 		{

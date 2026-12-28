@@ -28,6 +28,8 @@ class Module {
      * Builds the review service (`VuloCart()->review_service`) and adds the reviews REST controller.
      */
     public function __construct() {
+        \VuloCart\Install::create_reviews_table();
+
         $container = VuloCart()->service_container;
 
         VuloCart()->review_service = new \VuloCart\Catalog\ReviewService(

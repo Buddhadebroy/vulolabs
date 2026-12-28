@@ -30,6 +30,7 @@ class OrderManager {
         new Install();
 
         add_action( 'vulocart_loaded', array( $this, 'wire_services' ) );
+        add_filter( 'vulocart_order_sections', array( Tracking::class, 'order_section' ), 10, 2 );
     }
 
 

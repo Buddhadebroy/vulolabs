@@ -93,7 +93,7 @@ class ReviewService {
      * caller sends, so a review only ever appears on the storefront after
      * an admin explicitly approves it (moderate_review()).
      *
-     * @param array{product_id: int, customer_name?: string, customer_email?: string, rating: int, title?: string, content?: string} $data Already-sanitized input.
+     * @param array{product_id: int, customer_name?: string, customer_email?: string, rating: int, title?: string, content?: string, user_id?: int, media?: int[]} $data Already-sanitized input.
      * @return Review
      * @throws \InvalidArgumentException If $data['product_id'] doesn't reference a real product, or $data['rating'] isn't 1-5.
      */
@@ -116,7 +116,11 @@ class ReviewService {
             $rating,
             isset( $data['title'] ) ? $data['title'] : null,
             isset( $data['content'] ) ? $data['content'] : null,
-            ReviewStatus::PENDING
+            ReviewStatus::PENDING,
+            null,
+            null,
+            isset( $data['user_id'] ) ? (int) $data['user_id'] : null,
+            isset( $data['media'] ) ? $data['media'] : array()
         );
 
         $review = $this->repository->insert( $review );
@@ -161,6 +165,12 @@ class ReviewService {
      * @return bool True if a review was found and deleted.
      */
     public function delete_review( $id ): bool {
+        $review = $this->repository->find( (int) $id );
+
+        if ( $review && $review->media ) {
+            ReviewMedia::delete( $review->media );
+        }
+
         return $this->repository->delete( $id );
     }
 }

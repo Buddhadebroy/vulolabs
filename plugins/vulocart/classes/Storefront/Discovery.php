@@ -306,7 +306,7 @@ class Discovery {
 
 		$rows = array(
 			__( 'Price', 'vulocart' )        => static function ( $view ) {
-				return $view['has_price'] ? ( ( $view['from'] ? __( 'From ', 'vulocart' ) : '' ) . $view['current'] ) : '—';
+				return $view['has_price'] ? ( ! empty( $view['to'] ) ? $view['current'] . ' – ' . $view['to'] : ( ( $view['from'] ? __( 'From ', 'vulocart' ) : '' ) . $view['current'] ) ) : '—';
 			},
 			__( 'Availability', 'vulocart' ) => static function ( $view ) {
 				if ( $view['sold_out'] ) {

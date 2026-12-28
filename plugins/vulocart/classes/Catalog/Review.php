@@ -12,11 +12,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * VuloCart Review entity.
  *
- * A customer's rating/comment on one Product. Submitted publicly (no
- * account required - same "guest-first" posture Cart/Order already take,
- * `customer_email` is informational only, not an authentication check),
- * always created as `ReviewStatus::PENDING` and never shown on the
- * storefront until an admin approves it (`Rest::update_item()`).
+ * A customer's rating/comment on one Product, with optional photos and videos (ReviewMedia). Only a signed-in
+ * shopper can write one: its name and email are the account's. It is always created as `ReviewStatus::PENDING` and
+ * never shown on the storefront until an admin approves it (`Rest::update_item()`).
  *
  * @class       Review class
  * @version     1.0.0
@@ -81,6 +79,20 @@ class Review {
     public $status;
 
     /**
+     * The account that wrote it; null on reviews from before sign-in was required.
+     *
+     * @var int|null
+     */
+    public $user_id;
+
+    /**
+     * Attachment ids of its photos and videos (ReviewMedia).
+     *
+     * @var int[]
+     */
+    public $media;
+
+    /**
      * Creation timestamp.
      *
      * @var string|null MySQL datetime string, once persisted.
@@ -107,6 +119,8 @@ class Review {
      * @param string      $status         One of ReviewStatus's constants.
      * @param string|null $created_at     MySQL datetime string, once persisted.
      * @param string|null $updated_at     MySQL datetime string, once persisted.
+     * @param int|null    $user_id        The account that wrote it.
+     * @param int[]       $media          Attachment ids of its photos and videos.
      */
     public function __construct(
         $id,
@@ -118,7 +132,9 @@ class Review {
         $content,
         $status = ReviewStatus::PENDING,
         $created_at = null,
-        $updated_at = null
+        $updated_at = null,
+        $user_id = null,
+        $media = array()
     ) {
         $this->id             = $id;
         $this->product_id    = $product_id;
@@ -130,5 +146,7 @@ class Review {
         $this->status         = $status;
         $this->created_at     = $created_at;
         $this->updated_at     = $updated_at;
+        $this->user_id        = $user_id;
+        $this->media          = array_values( array_map( 'intval', (array) $media ) );
     }
 }

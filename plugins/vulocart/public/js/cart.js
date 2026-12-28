@@ -196,6 +196,18 @@
 
 		probe.setAttribute( 'aria-hidden', 'true' );
 		probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;';
+
+		/*
+		 * `vulocart-theme-buttons` says the theme declares a button design of its own, which it paints through
+		 * `.wp-element-button` - so the probe wears that class there, and a theme with no `contrast` preset still
+		 * hands over its real button colour. Where the theme declares no button the probe stays bare: core's own
+		 * `:root :where(.wp-element-button)` default would then be the only rule matching the class, and its grey
+		 * would read as "the theme's colour" on a theme like Astra that styles `button` instead.
+		 */
+		if ( document.body.classList.contains( 'vulocart-theme-buttons' ) ) {
+			probe.className = 'wp-element-button';
+		}
+
 		root.appendChild( probe );
 
 		var styles = window.getComputedStyle( probe );
@@ -204,11 +216,50 @@
 
 		root.removeChild( probe );
 
-		function isSet( value ) {
-			return '' !== value && 'transparent' !== value && ! /^rgba\(\s*0,\s*0,\s*0,\s*0\s*\)$/.test( value );
+		function channels( value ) {
+			var match = String( value ).match( /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)\s*(?:[,/]\s*([\d.]+)\s*)?\)$/ );
+
+			return match ? { r: +match[ 1 ], g: +match[ 2 ], b: +match[ 3 ], a: undefined === match[ 4 ] ? 1 : +match[ 4 ] } : null;
 		}
 
-		if ( isSet( background ) && isSet( color ) ) {
+		function luminance( colour ) {
+			var parts = [ colour.r, colour.g, colour.b ].map( function ( value ) {
+				var channel = value / 255;
+
+				return channel <= 0.03928 ? channel / 12.92 : Math.pow( ( channel + 0.055 ) / 1.055, 2.4 );
+			} );
+
+			return 0.2126 * parts[ 0 ] + 0.7152 * parts[ 1 ] + 0.0722 * parts[ 2 ];
+		}
+
+		function ratio( one, two ) {
+			var a = luminance( one );
+			var b = luminance( two );
+
+			return ( Math.max( a, b ) + 0.05 ) / ( Math.min( a, b ) + 0.05 );
+		}
+
+		function pageColour( element ) {
+			for ( var node = element; node; node = node.parentElement ) {
+				var colour = channels( window.getComputedStyle( node ).backgroundColor );
+
+				if ( colour && 1 === colour.a ) {
+					return colour;
+				}
+			}
+
+			return { r: 255, g: 255, b: 255, a: 1 };
+		}
+
+		var fill = channels( background );
+		var label = channels( color );
+
+		/*
+		 * A fill counts as the theme's button design only if it reads as one. Storefront, Botiga, Sinatra and OceanWP
+		 * paint a bare button the same near-white as the page: as the checkout call to action that is no button at
+		 * all, so those keep the stylesheet's own accent, which is what the shop beside them uses.
+		 */
+		if ( fill && label && 1 === fill.a && ratio( fill, label ) >= 3 && ratio( fill, pageColour( root ) ) >= 1.5 ) {
 			root.style.setProperty( '--vc-accent', background );
 			root.style.setProperty( '--vc-on-accent', color );
 		}

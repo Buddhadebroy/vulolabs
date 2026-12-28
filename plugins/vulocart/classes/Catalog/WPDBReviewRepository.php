@@ -52,7 +52,9 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
             $row['content'],
             $row['status'],
             $row['created_at'],
-            $row['updated_at']
+            $row['updated_at'],
+            isset( $row['user_id'] ) ? (int) $row['user_id'] : null,
+            ! empty( $row['media'] ) ? (array) json_decode( $row['media'], true ) : array()
         );
     }
 
@@ -120,6 +122,8 @@ class WPDBReviewRepository implements ReviewRepositoryInterface {
                 'title'          => $review->title,
                 'content'        => $review->content,
                 'status'         => $review->status,
+                'user_id'        => $review->user_id,
+                'media'          => $review->media ? wp_json_encode( $review->media ) : null,
             )
         );
 

@@ -55,7 +55,7 @@ class Frontend {
     }
 
     /**
-     * "From $17" when variants differ in price, and no one-tap add on cards.
+     * "$17 – $30" when variants differ in price, and no one-tap add on cards.
      *
      * @param array<string, mixed>      $view    Card data.
      * @param \VuloCart\Product\Product $product The product.
@@ -76,6 +76,12 @@ class Frontend {
             $view['amount']  = ProductView::shown_price( (float) $range['min'], $product );
             $view['from']    = $range['min'] < $range['max'];
             $view['on_sale'] = false;
+
+            // Shown as a range, lowest – highest.
+            if ( $view['from'] ) {
+                $view['to_amount'] = ProductView::shown_price( (float) $range['max'], $product );
+                $view['to']        = ProductView::money( $view['to_amount'], $currency );
+            }
         }
 
         if ( ! $this->sellable_variants( (int) $product->id ) ) {

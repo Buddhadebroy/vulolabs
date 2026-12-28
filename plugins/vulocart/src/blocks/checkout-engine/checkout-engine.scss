@@ -14,9 +14,12 @@
 	--vc-line: color-mix(in srgb, currentColor 14%, transparent);
 	--vc-line-strong: color-mix(in srgb, currentColor 32%, transparent);
 	--vc-soft: color-mix(in srgb, currentColor 5%, transparent);
-	--vc-muted: color-mix(in srgb, currentColor 62%, transparent);
-	--vc-accent: var(--wp--preset--color--contrast, #111);
-	--vc-on-accent: var(--wp--preset--color--base, #fff);
+	--vc-muted: color-mix(in srgb, currentColor 78%, transparent);
+	--vc-accent: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #32373c));
+	--vc-on-accent: var(--wp--preset--color--base, var(--wp--preset--color--background, #fff));
+	// The pole opposite the page background, which is the direction a fill moves on hover. Never `currentColor`: a
+	// custom property resolves that against whatever element uses it, and on a filled button that is its own label.
+	--vc-ink: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #111));
 	// A theme's own `success` / `error` palette slug when it names one; core's default `vivid-*` slugs are skipped,
 	// since every theme inherits them whether it meant to or not.
 	--vc-success: var(--wp--preset--color--success, #0f7b3d);
@@ -231,6 +234,63 @@
 	}
 }
 
+// Multi-step: the steps already passed, one row each, above the open step.
+.vulocart-checkout-done {
+	margin: 0 0 1rem;
+	padding: 0 clamp(1.125rem, 3cqi, 1.75rem);
+	border: 1px solid var(--vc-line);
+	border-radius: var(--vc-radius);
+	font-size: 0.9375rem;
+}
+
+.vulocart-checkout-done-row {
+	display: grid;
+	grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+	gap: 0.25rem 1rem;
+	align-items: baseline;
+	margin: 0;
+	padding: 0.875rem 0;
+
+	& + & {
+		border-top: 1px solid var(--vc-line);
+	}
+
+	dt {
+		color: var(--vc-muted);
+	}
+
+	// Themes indent `dd`.
+	.vulocart-checkout-engine & dd {
+		margin: 0;
+		overflow-wrap: break-word;
+	}
+
+	@container (max-width: 26rem) {
+		grid-template-columns: 1fr auto;
+
+		dd {
+			grid-column: 1 / -1;
+			grid-row: 2;
+		}
+	}
+}
+
+.vulocart-checkout-engine .vulocart-checkout-done-change {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: 0.875rem;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+
+	&:hover {
+		color: var(--vc-accent);
+	}
+}
+
 .vulocart-checkout-engine-step-number {
 	display: inline-grid;
 	place-items: center;
@@ -260,6 +320,12 @@
 }
 
 // ------------------------------------------------------------------ Fields
+
+// A link drawn as a button never wants the theme's link underline; themes write those rules at a specificity no
+// sane selector reaches, so this is the one place the engine overrules a theme. Colour is left to the theme.
+.vulocart-checkout-engine a:is(.wp-element-button, .is-primary, .vulocart-checkout-confirmation-continue) {
+	text-decoration: none !important;
+}
 
 .vulocart-checkout-engine {
 	input:where([type='text'], [type='email'], [type='tel'], [type='number'], [type='password'], [type='search'], :not([type])),
@@ -549,7 +615,13 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 	color: var(--vc-on-accent);
 
 	&:hover:not(:disabled) {
-		background: color-mix(in srgb, var(--vc-accent) 86%, transparent);
+		// Toward the page's ink, not toward the page: fading the fill to 86% of itself moved it *closer* to the
+		// background behind it, so the white label on Astra's blue dropped from 5.2:1 to 4.07:1 under the pointer.
+		// Mixing with `--vc-ink` darkens it on a light page and lightens it on a dark one, which is the way round
+		// a hover should go whichever polarity the theme is.
+		background: color-mix(in srgb, var(--vc-accent) 88%, var(--vc-ink));
+		// Sinatra recolours a hovered button's label to its own near-black, which on this fill leaves it invisible.
+		color: var(--vc-on-accent);
 	}
 }
 
@@ -576,13 +648,18 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 	border: 1px solid var(--vc-line-strong);
 	border-radius: var(--vc-radius-input);
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font: inherit;
 	font-weight: 600;
 	cursor: pointer;
 
-	&:hover:not(:disabled) {
+	&:hover:not(:disabled),
+	&:focus:not(:disabled),
+	&:active:not(:disabled) {
 		background: var(--vc-soft);
+		box-shadow: none;
+		color: inherit;
 	}
 }
 
@@ -676,6 +753,7 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 	padding: 1rem 1.25rem;
 	border: 0;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font: inherit;
 	font-size: 0.9375rem;
@@ -685,6 +763,14 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 	span {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
+	}
+
+	&:hover,
+	&:focus,
+	&:active {
+		background: transparent;
+		box-shadow: none;
+		color: inherit;
 	}
 }
 
@@ -835,11 +921,17 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 	padding: 0;
 	border: 0;
 	background: none;
+	box-shadow: none;
 	color: inherit;
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 
-	&:hover {
+	// Drawn as a link but written as a `button`, so the states a theme styles the bare element in are spelled out:
+	// Astra fills `button:hover` with its accent, which painted a block behind this one line of text.
+	&:hover,
+	&:active {
+		background: none;
+		box-shadow: none;
 		color: var(--vc-accent);
 	}
 
@@ -865,11 +957,16 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 		border: 1px solid var(--vc-line-strong);
 		border-radius: var(--vc-radius-btn);
 		background: transparent;
+		box-shadow: none;
 		color: inherit;
 		font-weight: 600;
 
-		&:hover:not(:disabled) {
+		&:hover:not(:disabled),
+		&:focus:not(:disabled),
+		&:active:not(:disabled) {
 			background: var(--vc-soft);
+			box-shadow: none;
+			color: inherit;
 		}
 
 		&:disabled {
@@ -1037,14 +1134,19 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 	border: 1px solid var(--vc-line-strong);
 	border-radius: 999px;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;
 	cursor: pointer;
 
-	&:hover {
+	&:hover,
+	&:focus,
+	&:active {
 		background: var(--vc-soft);
+		box-shadow: none;
+		color: inherit;
 	}
 }
 
@@ -1068,12 +1170,21 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-engine button.is-primary {
 	padding: 0;
 	border: 0;
 	background: none;
+	box-shadow: none;
 	color: inherit;
 	font: inherit;
 	font-size: 0.875rem;
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
 	cursor: pointer;
+
+	&:hover,
+	&:focus,
+	&:active {
+		background: none;
+		box-shadow: none;
+		color: inherit;
+	}
 }
 
 .vulocart-checkout-hint {

@@ -172,6 +172,7 @@ class Rest extends \WP_REST_Controller {
         return array(
             'access_token' => $order->access_token,
             'account_url'  => \VuloCart\Notifications\OrderEmails::account_link( $order ),
+            'tracking'     => Tracking::of_order( $order ),
         ) + $this->prepare_order_for_response( $order );
     }
 
@@ -465,6 +466,13 @@ class Rest extends \WP_REST_Controller {
         $id = absint( $request->get_param( 'id' ) );
 
         $order = null;
+
+        // Saved first, so the status email of the same request carries it (and is the only email sent).
+        if ( null !== $request->get_param( 'tracking' ) ) {
+            $current  = VuloCart()->order_service->get_order( $id );
+            $shipping = $current && null !== $request->get_param( 'fulfillment_status' ) && sanitize_key( (string) $request->get_param( 'fulfillment_status' ) ) !== $current->fulfillment_status;
+            $order    = VuloCart()->order_service->set_tracking( $id, $request->get_param( 'tracking' ), ! $shipping );
+        }
 
         try {
             if ( null !== $request->get_param( 'fulfillment_status' ) ) {

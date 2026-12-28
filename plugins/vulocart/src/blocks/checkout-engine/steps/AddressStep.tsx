@@ -138,10 +138,30 @@ export function renderAddressFields( value: AddressFields, onChange: ( next: Add
  * it's a single checkbox gating "may I proceed", not independently
  * pluggable content in its own right).
  */
+/** An address on one line. */
+const oneLine = ( address: AddressFields ) =>
+	[ address.full_name, address.address_1, address.address_2, address.city, address.state, address.postcode, countryName( address.country ) ].filter( Boolean ).join( ', ' );
+
 registerCheckoutStep( {
 	id: 'address',
 	render( context ) {
 		return <AddressStepView { ...context } />;
+	},
+	summarize( { data, cart } ) {
+		const billing = ( data.billingAddress as AddressFields ) || EMPTY_ADDRESS;
+
+		if ( ! cartNeedsShipping( cart ) ) {
+			return [ { label: __( 'Billing address', 'vulocart' ), value: oneLine( billing ) } ];
+		}
+
+		if ( false !== data.shippingSameAsBilling ) {
+			return [ { label: __( 'Ship to', 'vulocart' ), value: oneLine( billing ) } ];
+		}
+
+		return [
+			{ label: __( 'Ship to', 'vulocart' ), value: oneLine( ( data.shippingAddress as AddressFields ) || EMPTY_ADDRESS ) },
+			{ label: __( 'Billing address', 'vulocart' ), value: oneLine( billing ) },
+		];
 	},
 } );
 

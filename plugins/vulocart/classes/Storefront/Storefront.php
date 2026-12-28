@@ -586,7 +586,8 @@ class Storefront {
 	}
 
 	/**
-	 * Price: current price, struck-through regular price when on sale, "From" for several prices, "/ month" for recurring.
+	 * Price: current price, struck-through regular price when on sale, "From" for several prices (lowest – highest when the
+	 * view gives a `to`), "/ month" for recurring.
 	 *
 	 * @param array<string, mixed> $attributes Block attributes.
 	 * @param string               $content    Unused.
@@ -612,7 +613,9 @@ class Storefront {
 
 		$html = '';
 
-		if ( $product['from'] ) {
+		$to = $product['from'] && ! empty( $product['to'] ) ? (string) $product['to'] : '';
+
+		if ( $product['from'] && '' === $to ) {
 			$html .= '<span class="vulocart-price__from">' . esc_html__( 'From', 'vulocart' ) . '</span> ';
 		}
 
@@ -621,6 +624,10 @@ class Storefront {
 		}
 
 		$html .= '<ins class="vulocart-price__current">' . esc_html( $product['current'] ) . '</ins>';
+
+		if ( '' !== $to ) {
+			$html .= '<span class="vulocart-price__sep" aria-hidden="true"> – </span><span class="screen-reader-text">' . esc_html__( 'to', 'vulocart' ) . '</span><ins class="vulocart-price__current">' . esc_html( $to ) . '</ins>';
+		}
 
 		if ( $product['per'] ) {
 			/* translators: %s: billing interval, e.g. month. */
@@ -1084,8 +1091,9 @@ class Storefront {
 	}
 
 	/**
-	 * Reviews: rating breakdown, the latest approved reviews and a form to write one. The form posts to the public
-	 * reviews route (public/js/view.js); a new review waits for approval in VuloCart → Reviews.
+	 * Reviews: rating breakdown, the latest approved reviews and a form to write one, for a signed-in shopper (a link
+	 * to log in otherwise). The form posts to the reviews route (public/js/view.js); a new review waits for approval
+	 * in VuloCart → Reviews.
 	 *
 	 * @param array<string, mixed> $attributes Block attributes.
 	 * @param string               $content    Unused.
@@ -1121,6 +1129,8 @@ class Storefront {
 				'summary'   => $summary,
 				'reviews'   => $result['data'],
 				'show_form' => $show_form,
+				'reviewer'  => is_user_logged_in() ? wp_get_current_user()->display_name : '',
+				'login_url' => wp_login_url( (string) get_permalink() . '#vulocart-reviews' ),
 			)
 		);
 	}
@@ -1788,10 +1798,16 @@ class Storefront {
 	 * Registers the Shop, Cart, Checkout and My account page templates (block themes): the theme's header and footer
 	 * around the page's layout. WordPress picks each for the page with that slug.
 	 *
+	 * Block themes only. A hybrid classic theme (Kadence, Botiga, Hello Elementor) declares `block-templates`
+	 * support without shipping `parts/header.html` or `parts/footer.html`, and WordPress would then pick these
+	 * templates and print "Template part has been deleted or is unavailable" in place of the theme's own header
+	 * and footer. Those themes take the classic path instead, where the blocks render inside the theme's own page
+	 * template - see `classic_class()`.
+	 *
 	 * @return void
 	 */
 	private function register_template() {
-		if ( ! function_exists( 'register_block_template' ) ) {
+		if ( ! function_exists( 'register_block_template' ) || ! wp_is_block_theme() ) {
 			return;
 		}
 

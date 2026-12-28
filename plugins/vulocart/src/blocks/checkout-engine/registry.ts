@@ -70,9 +70,17 @@ export interface CheckoutStepContext {
 	isLastStep: boolean;
 }
 
+/** One line of what a finished step holds ("Contact", "jo@example.com"). */
+export interface CheckoutStepSummaryLine {
+	label: string;
+	value: string;
+}
+
 export interface CheckoutStepDefinition {
 	id: string;
 	render: ( context: CheckoutStepContext ) => ReactNode;
+	/** In multi-step mode, what the shopper filled in here, listed above the later steps with a "Change" link. A step without it (or with no lines) is not listed. */
+	summarize?: ( context: CheckoutStepContext ) => CheckoutStepSummaryLine[];
 }
 
 /**

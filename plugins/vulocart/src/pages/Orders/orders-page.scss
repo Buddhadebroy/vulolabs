@@ -1084,6 +1084,14 @@
 		background: var(--vo-panel);
 	}
 
+	.vc-order-tracking-form {
+		margin-top: 1.25rem;
+
+		.vulocart-field-hint {
+			margin: 0;
+		}
+	}
+
 	@media (max-width: 782px) {
 		.vc-order-lines li {
 			grid-template-columns: 2.75rem minmax(0, 1fr) auto;

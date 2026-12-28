@@ -36,6 +36,7 @@ class OrderEmails {
         add_action( 'vulocart_order_created', array( $this, 'send_order_confirmation' ) );
         add_action( 'vulocart_order_fulfillment_status_changed', array( $this, 'send_fulfillment_status_update' ) );
         add_action( 'vulocart_order_payment_status_changed', array( $this, 'send_payment_status_update' ) );
+        add_action( 'vulocart_order_tracking_changed', array( $this, 'send_tracking_update' ) );
     }
 
     /**
@@ -203,6 +204,23 @@ class OrderEmails {
             $payload['order'],
             /* translators: 1: customer name or "there", 2: order number, 3: new fulfillment status. */
             __( "Hi %1\$s,\n\nYour order %2\$s fulfillment status is now: %3\$s.", 'vulocart' ),
+            $payload['order']->fulfillment_status,
+            'fulfillment_status'
+        );
+    }
+
+    /**
+     * Sends the buyer the tracking details an admin added or changed on an order already shipped
+     * (OrderService::set_tracking()); the details themselves come from the `tracking` order section.
+     *
+     * @param array{order: object} $payload Order\Order under the 'order' key.
+     * @return void
+     */
+    public function send_tracking_update( $payload ) {
+        $this->send_status_update_email(
+            $payload['order'],
+            /* translators: 1: customer name or "there", 2: order number. */
+            __( "Hi %1\$s,\n\nYour order %2\$s is on its way. You can follow it with the tracking details below.", 'vulocart' ),
             $payload['order']->fulfillment_status,
             'fulfillment_status'
         );

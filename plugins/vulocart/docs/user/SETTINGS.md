@@ -75,7 +75,7 @@ Your **Address**, **City**, **Postcode / ZIP**, **Country** and **State / region
 |---|---|
 | **Order confirmation email** | Emails the buyer right after they place an order |
 | **Order status update email** | Emails the buyer whenever you change their order's status |
-| **From address** | The address order emails come from. Leave blank to use your site's default mail sender. With VuloCart Pro you give all emails your own look under **VuloCart → Emails** |
+| **From address** | The address order emails come from. Leave blank to use your site's default mail sender; on a site without a real domain (such as `localhost`), where that sender is no valid address, your site's admin email is used. With VuloCart Pro you give all emails your own look under **VuloCart → Emails** |
 | **Emails to you** | Emails for you rather than the buyer. **New order**: each order once it is paid, or placed with an offline method such as bank transfer. **Low stock**: when a product drops to the low stock threshold. **Out of stock**: when it sells out. All three are on by default |
 | **Send them to** | One or more addresses, separated by commas. Leave blank to use the site's admin email |
 

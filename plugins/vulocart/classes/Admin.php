@@ -17,8 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * (render_admin_page()); the client-side route registry (src/routeRegistry.ts, src/routes.ts, src/app.tsx) reads `tab`
  * from `location.hash` to decide what to show.
  *
- * Orders, Products, Customers and Marketing have their own top-level menus. Inventory, Shipping, AI and Workflows are
- * submenus of the "VuloCart" menu with their own page slugs (they are separate screens, not tabs). Analytics has no
+ * Orders, Products, Customers and Marketing have their own top-level menus. Inventory is a submenu of Products, and
+ * Shipping, AI and Workflows of the "VuloCart" menu, each with its own page slug (they are separate screens, not tabs). Analytics has no
  * menu entry of its own: it redirects to the dashboard. See the add_*_menu() methods below.
  *
  * @class       Admin class
@@ -124,7 +124,6 @@ class Admin {
             'workflows',
             'workflows&view=webhooks',
             'workflows&view=emails',
-            'inventory',
             'shipping',
             'vulocart#&tab=reviews',
         );
@@ -307,14 +306,15 @@ class Admin {
      * this top-level menu is for the warehouse-aware engine sitting above
      * it, not a replacement.
      *
-     * Inventory is one submenu of VuloCart; stock levels, warehouses, suppliers, purchase orders and the rest are
-     * tabs on that page (`&view=`), filled in by `vulocart-pro` through `vulocart_inventory_view`.
+     * Inventory is one submenu of Products (page slug `inventory`, registered after Products' own items); stock levels,
+     * warehouses, suppliers, purchase orders and the rest are tabs on that page (`&view=`), filled in by `vulocart-pro`
+     * through `vulocart_inventory_view`.
      *
      * @return void
      */
     public function add_inventory_menu() {
         add_submenu_page(
-            'vulocart',
+            'products',
             __( 'VuloCart Inventory', 'vulocart' ),
             __( 'Inventory', 'vulocart' ),
             'manage_options',
@@ -564,8 +564,8 @@ class Admin {
             return $submenu_file;
         }
 
-        // Workflows, AI and others have no menu of their own: their items are in the VuloCart menu.
-        $items = ! empty( $submenu[ $page ] ) ? $submenu[ $page ] : ( $submenu['vulocart'] ?? array() );
+        // Inventory's items are in the Products menu; Workflows, AI and others' in the VuloCart menu.
+        $items = ! empty( $submenu[ $page ] ) ? $submenu[ $page ] : ( $submenu[ 'inventory' === $page ? 'products' : 'vulocart' ] ?? array() );
 
         $candidates = array();
 
