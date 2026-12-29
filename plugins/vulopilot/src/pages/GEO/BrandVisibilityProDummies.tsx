@@ -1,6 +1,13 @@
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
-import { AnalyticsComponent, BadgeComponent, CardComponent, ListComponent, TableElement } from '@zyra/components';
+import {
+	AnalyticsComponent,
+	BadgeComponent,
+	CardComponent,
+	ListComponent,
+	TableElement,
+	DummyDataComponent,
+} from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import {
 	CartesianGrid,
@@ -11,7 +18,6 @@ import {
 	XAxis,
 	YAxis,
 } from 'recharts';
-import DummyDataNotice from '../../components/DummyDataNotice';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import './SeoVisibility.scss';
 
@@ -43,7 +49,7 @@ const BlurredDummyContent = ({
 		<BlurredProContent contentClassName={contentClassName} onClick={onClick}>
 			{children}
 		</BlurredProContent>
-		<DummyDataNotice />
+		<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 	</CardComponent>
 );
 

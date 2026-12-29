@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { CardComponent, NoticeManager, SettingToggle } from '@zyra/components';
+import { CardComponent, NoticeManager, SettingToggle, BadgeComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { Pill, Segmented } from '../../components/ui';
+import { Segmented } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import {
 	formatWpDate,
@@ -313,9 +313,9 @@ const BuiltinAutomationCard = ({
 			title={
 				<>
 					{look.title}
-					<Pill status={isOn ? 'good' : 'off'}>
+					<BadgeComponent variant="pill" color={isOn ? 'good' : 'off'}>
 						{isOn ? __('On', 'vulopilot') : __('Off', 'vulopilot')}
-					</Pill>
+					</BadgeComponent>
 				</>
 			}
 			titleIcon={look.icon}

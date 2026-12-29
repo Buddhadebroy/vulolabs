@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
-import { IconTile } from '../../components/ui';
+import { CardComponent, IconComponent } from '@zyra/components';
+
 import type { Tone } from '../../components/ui';
 
 interface ManualCheck {
@@ -56,7 +56,7 @@ const AccessibilityManualTestingPanel = () => (
 		<ol className="vp-a11y-manual-list">
 			{MANUAL_CHECKS.map((check) => (
 				<li key={check.key}>
-					<IconTile icon={check.icon} tone={check.tone} />
+					<IconComponent variant="tile" name={check.icon} tone={check.tone} />
 					<div>
 						<strong>{check.title}</strong>
 						<span className="vp-a11y-manual-q">{check.question}</span>

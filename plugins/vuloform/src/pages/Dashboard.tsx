@@ -2,17 +2,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent } from '@zyra/components';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, TypographyComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
 import {
 	EmptyState,
-	IconTile,
-	Kpi,
-	KpiGrid,
-	SectionHead,
 	Segmented,
 	greeting,
 	percentChange,
@@ -168,7 +164,7 @@ const TrendChart = ({ series }: { series: Point[] }) => {
 /** One row of "Needs you" / "Get more from VuloForm": icon, a line of text, its action. */
 const ActionRow = ({ icon, tone, title, text, cta }: Omit<Action, 'id'>) => (
 	<li>
-		<IconTile icon={icon} tone={tone} />
+		<IconComponent variant="tile" name={icon} tone={tone} />
 		<a className="zyra-list-main" href={cta.href}>
 			<strong>{title}</strong>
 			<span>{text}</span>
@@ -502,54 +498,58 @@ const Dashboard = () => {
 						</div>
 
 						{/* 3. How the forms are doing. */}
-						<SectionHead title={__('Activity', 'vuloform')}>
+						<div className="zyra-section-head">
+<TypographyComponent variant="h4" as="h2">{__('Activity', 'vuloform')}</TypographyComponent>
 							<Segmented options={RANGES} value={days} onChange={setDays} label={__('Date range', 'vuloform')} />
-						</SectionHead>
+						</div>
 
-						<KpiGrid label={__('Key figures', 'vuloform')}>
-							{overview && totals && previous ? (
-								<>
-									<Kpi
-										icon="mail"
-										label={__('Submissions', 'vuloform')}
-										value={totals.submissions.toLocaleString()}
-										change={percentChange(totals.submissions, previous.submissions)}
-										hint={vsText}
-										href={tabUrl('submissions')}
-									/>
-									<Kpi
-										icon="notification"
-										label={__('Unread', 'vuloform')}
-										value={overview.unread.toLocaleString()}
-										tone={overview.unread > 0 ? 'blue' : undefined}
-										hint={overview.unread > 0 ? __('Waiting for you to open them', 'vuloform') : __('All read', 'vuloform')}
-										href={tabUrl('submissions')}
-									/>
-									<Kpi
-										icon="security"
-										label={__('Spam blocked', 'vuloform')}
-										value={totals.spam.toLocaleString()}
-										change={percentChange(totals.spam, previous.spam)}
-										inverse
-										hint={vsText}
-										href={tabUrl('submissions')}
-									/>
-									<Kpi
-										icon="form"
-										label={__('Live forms', 'vuloform')}
-										value={overview.forms.published.toLocaleString()}
-										hint={sprintf(
+						<AnalyticsComponent
+							variant="kpi"
+							ariaLabel={__('Key figures', 'vuloform')}
+							isLoading={!(overview && totals && previous)}
+							data={
+								overview && totals && previous
+									? [
+									{
+										icon: 'mail',
+										text: __('Submissions', 'vuloform'),
+										number: totals.submissions.toLocaleString(),
+										change: percentChange(totals.submissions, previous.submissions),
+										desc: vsText,
+										link: tabUrl('submissions'),
+									},
+									{
+										icon: 'notification',
+										text: __('Unread', 'vuloform'),
+										number: overview.unread.toLocaleString(),
+										colorClass: overview.unread > 0 ? 'blue' : undefined,
+										desc: overview.unread > 0 ? __('Waiting for you to open them', 'vuloform') : __('All read', 'vuloform'),
+										link: tabUrl('submissions'),
+									},
+									{
+										icon: 'security',
+										text: __('Spam blocked', 'vuloform'),
+										number: totals.spam.toLocaleString(),
+										change: percentChange(totals.spam, previous.spam),
+										inverse: true,
+										desc: vsText,
+										link: tabUrl('submissions'),
+									},
+									{
+										icon: 'form',
+										text: __('Live forms', 'vuloform'),
+										number: overview.forms.published.toLocaleString(),
+										desc: sprintf(
 											/* translators: %d: number of forms in total. */
 											_n('Of %d form', 'Of %d forms', overview.forms.total, 'vuloform'),
 											overview.forms.total
-										)}
-										href={tabUrl('forms')}
-									/>
-								</>
-							) : (
-								[0, 1, 2, 3].map((index) => <SkeletonComponent key={index} variant="rectangular" height={7} />)
-							)}
-						</KpiGrid>
+										),
+										link: tabUrl('forms'),
+									},
+									  ]
+									: [0, 1, 2, 3].map(() => ({ number: '', text: '' }))
+							}
+						/>
 
 						<div className="zyra-row is-wide-left">
 							<CardComponent
@@ -583,7 +583,7 @@ const Dashboard = () => {
 									<ul className="zyra-list">
 										{overview.top_forms.map((form) => (
 											<li key={form.id}>
-												<IconTile icon="form" tone="primary" size="sm" />
+												<IconComponent variant="tile" name="form" tone="primary" tileSize="sm" />
 												<a className="zyra-list-main" href={tabUrl(`submissions&form=${form.id}`)}>
 													<strong>{form.title}</strong>
 													<span>

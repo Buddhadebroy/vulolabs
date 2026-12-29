@@ -1,6 +1,6 @@
 import { __, sprintf, _n } from '@wordpress/i18n';
-import { SkeletonComponent, ButtonElement } from '@zyra/components';
-import { IconTile, Pill } from '../../components/ui';
+import { SkeletonComponent, ButtonElement, IconComponent, BadgeComponent } from '@zyra/components';
+
 import { useApiList } from '../../services/useApiList';
 import { ACCESSIBILITY_CHECKS } from './accessibilityChecks';
 
@@ -70,7 +70,7 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 						const { total, data } = results[index];
 						const body = (
 							<>
-								<IconTile icon={check.tileIcon ?? 'check'} tone={check.tone} />
+								<IconComponent variant="tile" name={check.tileIcon ?? 'check'} tone={check.tone} />
 								<span className="vp-a11y-check-text">
 									<strong>{check.title}</strong>
 									<span>
@@ -84,15 +84,15 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 									</span>
 								</span>
 								{total > 0 ? (
-									<Pill status="warn">
+									<BadgeComponent variant="pill" color="warn">
 										{sprintf(
 											/* translators: %d: number of open issues. */
 											_n('%d issue', '%d issues', total, 'vulopilot'),
 											total
 										)}
-									</Pill>
+									</BadgeComponent>
 								) : (
-									<Pill status="good">{__('Clear', 'vulopilot')}</Pill>
+									<BadgeComponent variant="pill" color="good">{__('Clear', 'vulopilot')}</BadgeComponent>
 								)}
 							</>
 						);

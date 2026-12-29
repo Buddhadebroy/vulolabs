@@ -1,7 +1,7 @@
 /* global catalogxAppLocalizer */
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ProPopupComponent } from '@zyra/components';
+import { ProPopupComponent, DummyDataComponent } from '@zyra/components';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
 
 /** Sample values so the admin preview reads like a real quote email instead of raw `{tag}` placeholders. */
@@ -71,58 +71,50 @@ const QuoteEmailPanel: React.FC = () => {
 		}}body{padding:1rem}</style></head><body>${previewHtml}</body></html>`;
 
 		return (
-			<div className="zyra-locked" style={{ minHeight: '20rem' }}>
-				<div
-					className="zyra-locked-preview"
-					style={{ maxHeight: '20rem' }}
-					aria-hidden="true"
-					{...({ inert: '' } as Record<string, unknown>)}
-				>
-					<iframe
-						ref={previewFrame}
-						title={__('Email preview', 'woocommerce-catalog-enquiry')}
-						sandbox="allow-same-origin"
-						srcDoc={previewDocument}
-						onLoad={fitPreviewHeight}
-						style={{
-							width: '100%',
-							height: previewHeight,
-							border: 0,
-							display: 'block',
-							pointerEvents: 'none',
-							margin: '0 auto',
-						}}
-					/>
-				</div>
-
-				<div className="zyra-locked-overlay">
-					<div className="zyra-locked-card">
-						<span className="zyra-locked-icon" aria-hidden="true">
-							<i className="adminfont-form" />
-						</span>
-						<h2>{__('Enable VuloMail', 'woocommerce-catalog-enquiry')}</h2>
-						<p>
-							{__(
-								'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
-								'woocommerce-catalog-enquiry'
-							)}
-						</p>
-						<div className="zyra-locked-actions">
-							<a className="zyra-locked-button" href={quote.plugin_url}>
-								{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
-							</a>
-							<a
-								className="zyra-locked-link"
-								href="https://wordpress.org/plugins/vulomail/"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{__('Learn more', 'woocommerce-catalog-enquiry')}
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+			<DummyDataComponent
+				compact
+				feature={{
+					icon: 'form',
+					title: __('Enable VuloMail', 'woocommerce-catalog-enquiry'),
+					description: __(
+						'This email is built with VuloMail. Activate the plugin to show it and edit it here.',
+						'woocommerce-catalog-enquiry'
+					),
+				}}
+				heading={__('Enable VuloMail', 'woocommerce-catalog-enquiry')}
+				actions={
+					<>
+						<a className="zyra-locked-button" href={quote.plugin_url}>
+							{__('Install VuloMail for free', 'woocommerce-catalog-enquiry')}
+						</a>
+						<a
+							className="zyra-locked-link"
+							href="https://wordpress.org/plugins/vulomail/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{__('Learn more', 'woocommerce-catalog-enquiry')}
+						</a>
+					</>
+				}
+				note=""
+			>
+				<iframe
+					ref={previewFrame}
+					title={__('Email preview', 'woocommerce-catalog-enquiry')}
+					sandbox="allow-same-origin"
+					srcDoc={previewDocument}
+					onLoad={fitPreviewHeight}
+					style={{
+						width: '100%',
+						height: previewHeight,
+						border: 0,
+						display: 'block',
+						pointerEvents: 'none',
+						margin: '0 auto',
+					}}
+				/>
+			</DummyDataComponent>
 		);
 	}
 

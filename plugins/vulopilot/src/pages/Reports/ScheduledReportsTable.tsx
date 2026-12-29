@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __ } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
+import {
+	BadgeComponent,
+	CardComponent,
+	PopupComponent,
+	ProPopupComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
-import DummyDataNotice from '../../components/DummyDataNotice';
 import { useFilterSlot } from '../../services/useFilterSlot';
 
 /** Fabricated preview rows - same "obviously fake" reasoning reportsOverview.ts's own `DUMMY_REPORT_ROWS` documents. */
@@ -74,7 +79,7 @@ const ScheduledReportsTable = ({ refreshSignal }: ScheduledReportsTableProps) =>
 							))}
 						</div>
 					</BlurredProContent>
-					<DummyDataNotice />
+					<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 					<PopupComponent
 						position="lightbox"
 						open={isProPopupOpen}

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
-import { IconTile } from '../../components/ui';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement, IconComponent } from '@zyra/components';
+
 import type { Tone } from '../../components/ui';
 import './ReportsProPreview.scss';
 
@@ -158,7 +158,7 @@ const ReportsProPreview = () => {
 					{REPORT_TYPES.map((type) => (
 						<ButtonElement type="button" key={type.title} className="vp-rp-type" onClick={openPro}>
 							<span className="vp-rp-type-head">
-								<IconTile icon={type.icon} tone={type.tone} />
+								<IconComponent variant="tile" name={type.icon} tone={type.tone} />
 								<span className="vp-rp-lock">
 									<i className="adminfont-lock" aria-hidden="true" />
 									{__('Pro', 'vulopilot')}

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { ChartComponent, CardComponent, SkeletonComponent } from '@zyra/components';
-import { Delta, EmptyState, Segmented, scoreTone } from '../../components/ui';
+import { ChartComponent, CardComponent, SkeletonComponent, BadgeComponent } from '@zyra/components';
+import { EmptyState, Segmented, scoreTone } from '../../components/ui';
 import ProSample from '../../components/ProSample/ProSample';
 import { useApiList } from '../../services/useApiList';
 import { useFilterSlot } from '../../services/useFilterSlot';
@@ -86,7 +86,7 @@ const SecurityTrendCard = () => {
 						</strong>
 						<div>
 							<span>{__('Latest score', 'vulopilot')}</span>
-							<Delta change={change} suffix="" />
+							<BadgeComponent variant="delta" change={change} suffix="" />
 						</div>
 					</div>
 				</div>

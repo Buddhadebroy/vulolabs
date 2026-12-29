@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, CardComponent, ProPopupComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, CardComponent, ProPopupComponent, TypographyComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { SectionHead } from '../../components/ui';
+
 import { DOCS_URL } from '../../services/links';
 import BuiltinAutomations from './BuiltinAutomations';
 import AutomationsProPreview, { CUSTOM_AUTOMATIONS } from './AutomationsProPreview';
@@ -38,7 +38,7 @@ const Automations = () => {
 			<ContainerComponent general>
 				<ColumnComponent>
 					<div className="zyra-page vp-automations">
-						<SectionHead title={__('Included with VuloPilot', 'vulopilot')} />
+						<div className="zyra-section-head"><TypographyComponent variant="h4" as="h2">{__('Included with VuloPilot', 'vulopilot')}</TypographyComponent></div>
 						<BuiltinAutomations />
 
 						<AutomationsProPreview onLearnMore={openPro} />

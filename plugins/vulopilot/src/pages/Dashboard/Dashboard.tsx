@@ -9,7 +9,7 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	NavigatorHeaderComponent,
-	CardComponent, ButtonElement,
+	CardComponent, ButtonElement, TypographyComponent,
 } from '@zyra/components';
 
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
@@ -21,7 +21,7 @@ import NextSteps from './NextSteps';
 import type { StepFilter } from './NextSteps';
 import AutopilotCard from './AutopilotCard';
 import ActivityFeed from './ActivityFeed';
-import { EmptyState, SectionHead, greeting } from '../../components/ui';
+import { EmptyState, greeting } from '../../components/ui';
 import '../../dashboard-widgets/dashboard.scss';
 
 import type { DashboardSummary } from '../../dashboard-widgets/types';
@@ -322,7 +322,8 @@ const Dashboard = () => {
 						</div>
 
 						{/* 3. Deeper analysis, arranged the way the user likes. */}
-						<SectionHead title={__('More insights', 'vulopilot')}>
+						<div className="zyra-section-head">
+<TypographyComponent variant="h4" as="h2">{__('More insights', 'vulopilot')}</TypographyComponent>
 							{isCustomizing ? (
 								<ButtonInput
 									buttons={[
@@ -349,7 +350,7 @@ const Dashboard = () => {
 									{__('Customize', 'vulopilot')}
 								</ButtonElement>
 							)}
-						</SectionHead>
+						</div>
 
 						{isCustomizing && (
 							<p className="vp-customize-note">

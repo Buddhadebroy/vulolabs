@@ -2,12 +2,12 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement, IconComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { VuloCloudInlineNotice, VuloCloudPopup } from '../../components/VuloCloud';
 import ContentToolPopup from './ContentToolPopup';
 import ProSample from '../../components/ProSample/ProSample';
-import { IconTile } from '../../components/ui';
+
 import type { Tone } from '../../components/ui';
 import { useFilterSlot, useIsRouteRegistered } from '../../services/useFilterSlot';
 import { useAiCredits } from '../../services/useAiCredits';
@@ -118,7 +118,7 @@ const TONE: Record<string, Tone> = {
 const ToolTile = ({ icon, tone, title, onClick }: { icon: string; tone: Tone; title: string; onClick?: () => void }) => {
 	const inner = (
 		<>
-			<IconTile icon={icon} tone={tone} size="sm" />
+			<IconComponent variant="tile" name={icon} tone={tone} tileSize="sm" />
 			<strong>{title}</strong>
 		</>
 	);
@@ -170,7 +170,7 @@ export const QuickStartCard = () => {
 				{FREE_TOOLS.map((tool) => (
 					<li key={tool.id}>
 						<ButtonElement type="button" onClick={() => open(tool)}>
-							<IconTile icon={tool.icon} tone={TONE[tool.color] ?? 'neutral'} size="sm" />
+							<IconComponent variant="tile" name={tool.icon} tone={TONE[tool.color] ?? 'neutral'} tileSize="sm" />
 							<span className="vp-quick-text">
 								<strong>{tool.title}</strong>
 								<span>{tool.desc}</span>

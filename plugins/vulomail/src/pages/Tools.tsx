@@ -5,7 +5,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import {
 	NoticeComponent,
 	CardComponent,
-	SkeletonComponent, ButtonElement,
+	SkeletonComponent, ButtonElement, IconComponent, BadgeComponent,
 } from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
@@ -18,7 +18,7 @@ import type {
 	ConnectionsPayload,
 	TestResult,
 } from '../services/types';
-import { EmptyState, IconTile, Pill, Segmented } from '../components/ui';
+import { EmptyState, Segmented } from '../components/ui';
 import type { Status, Tone } from '../components/ui';
 
 interface Check {
@@ -108,16 +108,13 @@ const CheckRow = ({ check }: { check: Check }) => (
 		open={'error' === check.status}
 	>
 		<summary>
-			<IconTile
-				icon={STATUS[check.status].icon}
-				tone={STATUS[check.status].tone}
-			/>
+			<IconComponent variant="tile" name={STATUS[check.status].icon} tone={STATUS[check.status].tone} />
 			<span className="vm-check-head">
 				<span className="vm-check-title">
 					<strong>{escapeHtml(check.label)}</strong>
-					<Pill status={STATUS[check.status].pill}>
+					<BadgeComponent variant="pill" color={STATUS[check.status].pill}>
 						{STATUS[check.status].text}
-					</Pill>
+					</BadgeComponent>
 				</span>
 				<span className="vm-check-line">{check.message}</span>
 			</span>
@@ -524,9 +521,7 @@ const Tools = () => {
 			aria-labelledby="vm-tools-hero"
 		>
 			<div className="vm-set-hero-main">
-				<IconTile
-					icon="security"
-					tone={
+				<IconComponent variant="tile" name="security" tone={
 						'good' === tone
 							? 'green'
 							: 'warn' === tone
@@ -534,15 +529,13 @@ const Tools = () => {
 								: 'bad' === tone
 									? 'red'
 									: 'neutral'
-					}
-					size="lg"
-				/>
+					} tileSize="lg" />
 				<div className="vm-set-hero-text">
 					<div className="vm-set-hero-title">
 						<h3 id="vm-tools-hero">
 							{__('Delivery health', 'vulomail')}
 						</h3>
-						<Pill status={tone}>{toneWord}</Pill>
+						<BadgeComponent variant="pill" color={tone}>{toneWord}</BadgeComponent>
 					</div>
 					<p>
 						{checks
@@ -643,7 +636,7 @@ const Tools = () => {
 									open={0 === toReview.length}
 								>
 									<summary>
-										<IconTile icon="check" tone="green" />
+										<IconComponent variant="tile" name="check" tone="green" />
 										<span className="vm-check-head">
 											<span className="vm-check-title">
 												<strong>

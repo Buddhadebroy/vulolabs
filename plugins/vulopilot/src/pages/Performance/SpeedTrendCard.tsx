@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { ChartComponent, CardComponent, SkeletonComponent } from '@zyra/components';
-import { Delta, EmptyState, Segmented, scoreTone } from '../../components/ui';
+import { ChartComponent, CardComponent, SkeletonComponent, BadgeComponent } from '@zyra/components';
+import { EmptyState, Segmented, scoreTone } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 
@@ -127,7 +127,7 @@ const SpeedTrendCard = () => {
 						</strong>
 						<div>
 							<span>{__('Latest speed score', 'vulopilot')}</span>
-							<Delta change={change} suffix="" />
+							<BadgeComponent variant="delta" change={change} suffix="" />
 						</div>
 					</div>
 				</div>

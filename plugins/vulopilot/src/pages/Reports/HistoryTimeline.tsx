@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { IconTile } from '../../components/ui';
+
 import type { Tone } from '../../components/ui';
 import { HistoryRow, dayLabel, rowStatusBadge, rowTime, rowTitle } from '../../services/historyTypes';
-import { ButtonElement } from '@zyra/components';
+import { ButtonElement, IconComponent } from '@zyra/components';
 
 interface HistoryTimelineProps {
 	rows: HistoryRow[];
@@ -153,7 +153,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 				onClick={() => onSelectRow(row)}
 			>
 				<span className="vp-hist-time">{rowTime(row.created_at)}</span>
-				<IconTile icon={look.icon} tone={look.tone} size="sm" />
+				<IconComponent variant="tile" name={look.icon} tone={look.tone} tileSize="sm" />
 				<span className="vp-hist-main">
 					<strong>{title}</strong>
 					{detail && <span>{detail}</span>}
@@ -177,7 +177,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			<div className={`vp-hist-run${isOpen ? ' is-open' : ''}${holdsSelected ? ' has-selected' : ''}`}>
 				<ButtonElement type="button" className="vp-hist-row is-run" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
 					<span className="vp-hist-time">{rowTime(run.at)}</span>
-					<IconTile icon="scan" tone="blue" size="sm" />
+					<IconComponent variant="tile" name="scan" tone="blue" tileSize="sm" />
 					<span className="vp-hist-main">
 						<strong>
 							{sprintf(

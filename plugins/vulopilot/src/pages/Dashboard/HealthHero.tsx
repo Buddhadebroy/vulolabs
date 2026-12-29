@@ -1,9 +1,9 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { StatusRowListComponent, SkeletonComponent } from '@zyra/components';
+import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent } from '@zyra/components';
 import type { StatusRowTone } from '@zyra/components';
-import { ScoreRing, scoreTone } from '../../components/ui';
+import { scoreTone } from '../../components/ui';
 import { getAreaScores, getRating, getRatingSummary } from './scoring';
 import type { DashboardSummary } from '../../dashboard-widgets/types';
 
@@ -68,7 +68,7 @@ const HealthHero: React.FC<{
 	return (
 		<section className="vp-hero" aria-label={__('Site health', 'vulopilot')}>
 			<div className="vp-hero-main">
-				<ScoreRing score={summary.overall_score} />
+				<ScoreRingComponent variant="banded" score={summary.overall_score} label={__('of 100', 'vulopilot')} />
 				<div className="vp-hero-copy">
 					<span className={`vp-hero-eyebrow is-${scoreTone(summary.overall_score)}`}>
 						{sprintf(

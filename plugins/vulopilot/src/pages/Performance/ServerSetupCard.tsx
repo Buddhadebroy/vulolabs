@@ -1,6 +1,6 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent } from '@zyra/components';
-import { IconTile } from '../../components/ui';
+import { CardComponent, SkeletonComponent, IconComponent } from '@zyra/components';
+
 import type { Tone } from '../../components/ui';
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
 
@@ -36,7 +36,7 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 				<ul className="vp-setup-checks">
 					{checks.map((check) => (
 						<li key={check.id} className={`is-${check.status.replace('_', '-')}`}>
-							<IconTile icon={(check.icon || 'setting').split(' ')[0]} tone={TONE[check.status] ?? 'neutral'} size="sm" />
+							<IconComponent variant="tile" name={(check.icon || 'setting').split(' ')[0]} tone={TONE[check.status] ?? 'neutral'} tileSize="sm" />
 							<div>
 								<strong>
 									{check.title}

@@ -7,9 +7,9 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	TabsComponent,
-	SegmentedControlComponent,
 	ProPopupDialog, ButtonElement,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import { __, sprintf } from '@wordpress/i18n';
 import { useCallback, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -133,12 +133,13 @@ const AdminDashboard = () => {
 
 	// 7, 30 or 90 days: what the tiles, the chart and the top stores cover.
 	const periodSwitch = (
-		<SegmentedControlComponent
+		<ToggleInput
+			variant="segmented"
 			ariaLabel={__('Reporting period', 'dc-woocommerce-multi-vendor')}
-			value={days}
-			onChange={setDays}
+			value={String(days)}
+			onChange={(next) => setDays(Number(next))}
 			options={PERIOD_CHOICES.map((choice) => ({
-				value: choice,
+				value: String(choice),
 				title: sprintf(
 					/* translators: %1$s: number of days (used twice). */
 					__(

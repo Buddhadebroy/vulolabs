@@ -5,7 +5,7 @@ import {
 	NoticeManager,
 	TooltipComponent,
 	SettingToggle,
-	CardComponent, ButtonElement, InputElement, TextareaElement,
+	CardComponent, ButtonElement, InputElement, TextareaElement, IconComponent,
 } from '@zyra/components';
 import { FileInput } from '@zyra/inputs';
 import AiCopilotGuard from '../../components/AiCopilotGuard';
@@ -13,7 +13,7 @@ import {
 	ChatMessage,
 	CopilotTurnBubble,
 } from '../../components/ChatComposerCard';
-import { IconTile } from '../../components/ui';
+
 import type {
 	CopilotAttachment,
 	useCopilotChat,
@@ -332,7 +332,7 @@ const CopilotChat = ({
 				>
 					{isEmpty ? (
 						<div className="vp-chat-welcome">
-							<IconTile icon="ai" tone="primary" size="lg" />
+							<IconComponent variant="tile" name="ai" tone="primary" tileSize="lg" />
 							<h4>
 								{__('How can I help you today?', 'vulopilot')}
 							</h4>

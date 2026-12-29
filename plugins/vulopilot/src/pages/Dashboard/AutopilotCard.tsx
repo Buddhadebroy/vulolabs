@@ -2,8 +2,8 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { SettingToggle, CardComponent, SkeletonComponent } from '@zyra/components';
-import { IconTile } from '../../components/ui';
+import { SettingToggle, CardComponent, SkeletonComponent, IconComponent } from '@zyra/components';
+
 import type { Tone } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 
@@ -109,11 +109,7 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 
 						return (
 							<li key={trigger} className={isOn ? '' : 'is-off'}>
-								<IconTile
-									icon={icon}
-									tone={isOn ? tone : 'neutral'}
-									size="sm"
-								/>
+								<IconComponent variant="tile" name={icon} tone={isOn ? tone : 'neutral'} tileSize="sm" />
 								<div className="zyra-list-main">
 									<strong>{row.name}</strong>
 									<span>

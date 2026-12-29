@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
+import {
+	CardComponent,
+	PopupComponent,
+	ProPopupComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
-import DummyDataNotice from '../../components/DummyDataNotice';
 import ReportsDummyRows from './ReportsDummyRows';
 import { useFilterSlot } from '../../services/useFilterSlot';
 
@@ -34,7 +38,7 @@ const ReportHistoryTable = ({ refreshSignal }: ReportHistoryTableProps) => {
 					>
 						<ReportsDummyRows />
 					</BlurredProContent>
-					<DummyDataNotice />
+					<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 					<PopupComponent
 						open={isProPopupOpen}
 						onClose={() => setIsProPopupOpen(false)}

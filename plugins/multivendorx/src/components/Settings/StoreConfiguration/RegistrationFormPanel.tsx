@@ -6,6 +6,7 @@ import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	NoticeComponent,
+	DummyDataComponent,
 } from '@zyra/components';
 import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
@@ -45,82 +46,75 @@ const DefaultRegistrationFields: React.FC = () => (
 				</FormGroupComponent>
 			</FormGroupWrapperComponent>
 
-			<div className="zyra-locked" style={{ minHeight: '24rem' }}>
-				<div
-					className="zyra-locked-preview"
-					style={{ maxHeight: '24rem' }}
-					aria-hidden="true"
-					{...({ inert: '' } as Record<string, unknown>)}
-				>
-					<FormGroupWrapperComponent>
-						<FormGroupComponent
-							row
-							label={__('Store description', 'dc-woocommerce-multi-vendor')}
+			<DummyDataComponent
+				compact
+				feature={{
+					icon: 'form',
+					title: __(
+						'Set the bar for new stores',
+						'dc-woocommerce-multi-vendor'
+					),
+					description: __(
+						'Store name and email are enough to get in the door. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new store is ready to sell from day one.',
+						'dc-woocommerce-multi-vendor'
+					),
+				}}
+				heading={__(
+					'Set the bar for new stores',
+					'dc-woocommerce-multi-vendor'
+				)}
+				actions={
+					<>
+						<a
+							className="zyra-locked-button"
+							href={multivendorxAppLocalizer.vuloform.plugin_url}
 						>
-							<TextInput value="" disabled onChange={() => {}} />
-						</FormGroupComponent>
-						<FormGroupComponent
-							row
-							label={__('Phone', 'dc-woocommerce-multi-vendor')}
+							{multivendorxAppLocalizer.vuloform.can_activate
+								? __(
+										'Activate VuloForm',
+										'dc-woocommerce-multi-vendor'
+									)
+								: __('Install VuloForm for free', 'dc-woocommerce-multi-vendor')}
+						</a>
+						<a
+							className="zyra-locked-link"
+							href="https://wordpress.org/plugins/vuloform/"
+							target="_blank"
+							rel="noopener noreferrer"
 						>
-							<TextInput value="" disabled onChange={() => {}} />
-						</FormGroupComponent>
-						<FormGroupComponent
-							row
-							label={__('PayPal email', 'dc-woocommerce-multi-vendor')}
-						>
-							<TextInput value="" disabled onChange={() => {}} />
-						</FormGroupComponent>
-						<FormGroupComponent
-							row
-							label={__('Address', 'dc-woocommerce-multi-vendor')}
-						>
-							<TextInput value="" disabled onChange={() => {}} />
-						</FormGroupComponent>
-					</FormGroupWrapperComponent>
-				</div>
-
-				<div className="zyra-locked-overlay">
-					<div className="zyra-locked-card">
-						<span className="zyra-locked-icon" aria-hidden="true">
-							<i className="adminfont-form" />
-						</span>
-						<h2>
-							{__(
-								'Set the bar for new stores',
-								'dc-woocommerce-multi-vendor'
-							)}
-						</h2>
-						<p>
-							{__(
-								'Store name and email are enough to get in the door. Install VuloForm to ask for tax IDs, store policies or ID verification upfront, so every new store is ready to sell from day one.',
-								'dc-woocommerce-multi-vendor'
-							)}
-						</p>
-						<div className="zyra-locked-actions">
-							<a
-								className="zyra-locked-button"
-								href={multivendorxAppLocalizer.vuloform.plugin_url}
-							>
-								{multivendorxAppLocalizer.vuloform.can_activate
-									? __(
-											'Activate VuloForm',
-											'dc-woocommerce-multi-vendor'
-										)
-									: __('Install VuloForm for free', 'dc-woocommerce-multi-vendor')}
-							</a>
-							<a
-								className="zyra-locked-link"
-								href="https://wordpress.org/plugins/vuloform/"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{__('See what it adds', 'dc-woocommerce-multi-vendor')}
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+							{__('See what it adds', 'dc-woocommerce-multi-vendor')}
+						</a>
+					</>
+				}
+				note=""
+			>
+				<FormGroupWrapperComponent>
+					<FormGroupComponent
+						row
+						label={__('Store description', 'dc-woocommerce-multi-vendor')}
+					>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent
+						row
+						label={__('Phone', 'dc-woocommerce-multi-vendor')}
+					>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent
+						row
+						label={__('PayPal email', 'dc-woocommerce-multi-vendor')}
+					>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+					<FormGroupComponent
+						row
+						label={__('Address', 'dc-woocommerce-multi-vendor')}
+					>
+						<TextInput value="" disabled onChange={() => {}} />
+					</FormGroupComponent>
+				</FormGroupWrapperComponent>
+			</DummyDataComponent>
 		</CardComponent>
 	</>
 );

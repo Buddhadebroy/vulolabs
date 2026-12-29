@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
+import { CardComponent, DummyDataComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 
 interface EmptySampleProps {
@@ -17,19 +17,22 @@ interface EmptySampleProps {
 }
 
 /**
- * A list with nothing in it yet: a CardComponent that says what is missing and runs the real next step, holding sample
- * rows in the list's own shape. ProSample without the Pro tag (VuloPilot Pro has the same component for its own
- * tables). Use it where empty means "not started yet", never where empty is good news.
+ * A list with nothing in it yet: says what is missing, runs the real next step and holds sample rows in the list's own
+ * shape. Use it where empty means "not started yet", never where empty is good news.
  */
 const EmptySample = ({ children, title, text, actionLabel, onAction, icon = 'info' }: EmptySampleProps) => (
-	<CardComponent
-		titleIcon={icon}
-		title={title}
-		desc={text}
-		badges={[{ text: __('Sample data', 'vulopilot') }]}
-		action={<ButtonInput buttons={{ text: actionLabel, color: 'primary', onClick: onAction }} />}
-	>
-		{children}
+	<CardComponent titleIcon={icon} title={title}>
+		<DummyDataComponent
+			variant="banner"
+			heading={text}
+			actions={<ButtonInput buttons={{ text: actionLabel, color: 'primary', onClick: onAction }} />}
+			labels={{
+				sample: __('Sample', 'vulopilot'),
+				bannerNote: __('This is dummy data for visualization purposes only.', 'vulopilot'),
+			}}
+		>
+			{children}
+		</DummyDataComponent>
 	</CardComponent>
 );
 

@@ -19,7 +19,7 @@ import { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { FIELD_REGISTRY } from '@zyra/core';
 import type { FieldComponent } from '@zyra/core';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, DummyDataComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import {
 	EmailBuilder,
@@ -231,54 +231,47 @@ const EmailTemplateField = ({
 		// both shown directly on the tab, same `zyra-locked*` dimmed-preview-plus-floating-card
 		// pattern `RegistrationFormPanel.tsx` uses.
 		return (
-			<div className="zyra-locked" style={{ minHeight: '20rem' }}>
-				<div
-					className="zyra-locked-preview"
-					style={{ maxHeight: '20rem' }}
-					aria-hidden="true"
-					{...({ inert: '' } as Record<string, unknown>)}
-				>
-					{previewFrameEl}
-				</div>
-
-				<div className="zyra-locked-overlay">
-					<div className="zyra-locked-card">
-						<span className="zyra-locked-icon" aria-hidden="true">
-							<i className="adminfont-form" />
-						</span>
-						<h2>
-							{__(
-								'Make this email sound like your marketplace',
-								'dc-woocommerce-multi-vendor'
-							)}
-						</h2>
-						<p>
-							{__(
-								'This is the stock wording every new vendor and buyer sees. Install VuloMail to drag in your logo, brand colors and own copy, block by block, instead of a generic notification.',
-								'dc-woocommerce-multi-vendor'
-							)}
-						</p>
-						<div className="zyra-locked-actions">
-							<a
-								className="zyra-locked-button"
-								href={multivendorxAppLocalizer.vulomail?.plugin_url}
-							>
-								{multivendorxAppLocalizer.vulomail?.can_activate
-									? __('Activate VuloMail', 'dc-woocommerce-multi-vendor')
-									: __('Install VuloMail for free', 'dc-woocommerce-multi-vendor')}
-							</a>
-							<a
-								className="zyra-locked-link"
-								href="https://wordpress.org/plugins/vulomail/"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{__('See what it adds', 'dc-woocommerce-multi-vendor')}
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+			<DummyDataComponent
+				compact
+				feature={{
+					icon: 'form',
+					title: __(
+						'Make this email sound like your marketplace',
+						'dc-woocommerce-multi-vendor'
+					),
+					description: __(
+						'This is the stock wording every new vendor and buyer sees. Install VuloMail to drag in your logo, brand colors and own copy, block by block, instead of a generic notification.',
+						'dc-woocommerce-multi-vendor'
+					),
+				}}
+				heading={__(
+					'Make this email sound like your marketplace',
+					'dc-woocommerce-multi-vendor'
+				)}
+				actions={
+					<>
+						<a
+							className="zyra-locked-button"
+							href={multivendorxAppLocalizer.vulomail?.plugin_url}
+						>
+							{multivendorxAppLocalizer.vulomail?.can_activate
+								? __('Activate VuloMail', 'dc-woocommerce-multi-vendor')
+								: __('Install VuloMail for free', 'dc-woocommerce-multi-vendor')}
+						</a>
+						<a
+							className="zyra-locked-link"
+							href="https://wordpress.org/plugins/vulomail/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{__('See what it adds', 'dc-woocommerce-multi-vendor')}
+						</a>
+					</>
+				}
+				note=""
+			>
+				{previewFrameEl}
+			</DummyDataComponent>
 		);
 	}
 

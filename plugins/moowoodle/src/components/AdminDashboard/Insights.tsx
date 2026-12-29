@@ -13,12 +13,12 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	EmptyStateComponent,
-	SegmentedControlComponent,
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
 	TrendStatComponent, TableElement,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
 
@@ -765,13 +765,14 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					</span>
 				</p>
-				<SegmentedControlComponent
+				<ToggleInput
+					variant="segmented"
 					ariaLabel={__('Reporting period', 'moowoodle')}
-					value={periodDays}
+					value={String(periodDays)}
 					disabled={isRefreshing}
-					onChange={setDays}
+					onChange={(next) => setDays(Number(next))}
 					options={periodChoices.map((choice) => ({
-						value: choice,
+						value: String(choice),
 						label: sprintf(
 							/* translators: %s: number of days; "30d" means 30 days. */
 							__('%sd', 'moowoodle'),
@@ -975,10 +976,13 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									)
 						}
 						action={
-							<SegmentedControlComponent
+							<ToggleInput
+								variant="segmented"
 								ariaLabel={__('Chart', 'moowoodle')}
 								value={chartMetric}
-								onChange={setChartMetric}
+								onChange={(next) =>
+									setChartMetric(next as typeof chartMetric)
+								}
 								options={[
 									{
 										value: 'enrollments',

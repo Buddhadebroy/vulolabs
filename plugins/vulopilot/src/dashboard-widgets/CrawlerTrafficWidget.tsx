@@ -2,10 +2,11 @@
 import React, { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { IconTile, Pill } from '../components/ui';
+
 import DashboardWidget from './DashboardWidget';
 import { formatWpDate } from '../services/formatWpDate';
 import { WidgetProps } from './types';
+import { IconComponent, BadgeComponent } from '@zyra/components';
 
 interface BotLastSeen {
 	bot_name: string;
@@ -80,7 +81,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 			<ul className="zyra-list">
 				{rows.map((bot) => (
 					<li key={bot.bot_name}>
-						<IconTile icon="ai" tone={bot.last_seen_at ? 'primary' : 'neutral'} size="sm" />
+						<IconComponent variant="tile" name="ai" tone={bot.last_seen_at ? 'primary' : 'neutral'} tileSize="sm" />
 						<div className="zyra-list-main">
 							<strong>{bot.bot_name}</strong>
 						</div>
@@ -93,7 +94,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 								)}
 							</span>
 						) : (
-							<Pill status="off">{__('Not seen yet', 'vulopilot')}</Pill>
+							<BadgeComponent variant="pill" color="off">{__('Not seen yet', 'vulopilot')}</BadgeComponent>
 						)}
 					</li>
 				))}

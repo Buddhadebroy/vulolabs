@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { CardComponent, ButtonElement } from '@zyra/components';
-import { Delta, Segmented } from '../../components/ui';
+import { CardComponent, ButtonElement, BadgeComponent } from '@zyra/components';
+import { Segmented } from '../../components/ui';
 
 interface StatMetric {
 	current: number;
@@ -82,14 +82,14 @@ const ContentStatsCard = () => {
 					<dt>{__('Pieces created', 'vulopilot')}</dt>
 					<dd>
 						{stats ? stats.content_created.current.toLocaleString() : '–'}
-						<Delta change={stats?.content_created.change_percent ?? null} />
+						<BadgeComponent variant="delta" change={stats?.content_created.change_percent ?? null} />
 					</dd>
 				</div>
 				<div>
 					<dt>{__('Words written', 'vulopilot')}</dt>
 					<dd>
 						{stats ? short(stats.words_generated.current) : '–'}
-						<Delta change={stats?.words_generated.change_percent ?? null} />
+						<BadgeComponent variant="delta" change={stats?.words_generated.change_percent ?? null} />
 					</dd>
 				</div>
 			</dl>

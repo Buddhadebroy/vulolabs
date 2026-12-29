@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { LockedPreviewComponent, ProPopupComponent, type ProFeature } from '@zyra/components';
+import { DummyDataComponent, ProPopupComponent, type ProFeature } from '@zyra/components';
 
 interface LockedPreviewProps {
 	/** The page drawn with sample rows: the same zyra table the real page uses. */
@@ -15,7 +15,7 @@ interface LockedPreviewProps {
 	note?: string;
 }
 
-/** A Pro-only page while MultiVendorX Pro isn't active: zyra's locked preview with this plugin's texts and Pro popup. */
+/** A Pro-only page while MultiVendorX Pro isn't active: zyra's dummy data card with this plugin's texts and Pro popup. */
 export function LockedPreview( {
 	children,
 	feature,
@@ -24,7 +24,7 @@ export function LockedPreview( {
 	note,
 }: LockedPreviewProps ) {
 	return (
-		<LockedPreviewComponent
+		<DummyDataComponent
 			feature={ feature }
 			heading={ heading }
 			actions={ actions }
@@ -41,14 +41,14 @@ export function LockedPreview( {
 					),
 				upgrade: __( 'Upgrade to Pro', 'dc-woocommerce-multi-vendor' ),
 				seePricing: __( 'See pricing', 'dc-woocommerce-multi-vendor' ),
-				note: __(
+				cardNote: __(
 					'A preview with sample data. Your own records show here once it is on.',
 					'dc-woocommerce-multi-vendor'
 				),
 			} }
 		>
 			{ children }
-		</LockedPreviewComponent>
+		</DummyDataComponent>
 	);
 }
 

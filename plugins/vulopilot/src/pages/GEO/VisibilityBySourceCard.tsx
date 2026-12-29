@@ -1,8 +1,12 @@
 /* global vulopilotAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
-import DummyDataNotice from '../../components/DummyDataNotice';
+import {
+	CardComponent,
+	PopupComponent,
+	ProPopupComponent,
+	DummyDataComponent,
+} from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import './SeoVisibility.scss';
@@ -57,7 +61,7 @@ const VisibilityBySourceCard = () => {
 						</div>
 					))}
 				</BlurredProContent>
-				<DummyDataNotice />
+				<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 			</CardComponent>
 			<PopupComponent
 				open={isProPopupOpen}

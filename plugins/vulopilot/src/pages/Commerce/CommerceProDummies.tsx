@@ -7,9 +7,9 @@ import {
 	ChartComponent,
 	ColumnComponent,
 	ListComponent,
+	DummyDataComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import DummyDataNotice from '../../components/DummyDataNotice';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 
 interface CommerceProDummiesProps {
@@ -54,7 +54,7 @@ const DummyCard = ({
 		>
 			{children}
 		</BlurredProContent>
-		<DummyDataNotice />
+		<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 	</CardComponent>
 );
 

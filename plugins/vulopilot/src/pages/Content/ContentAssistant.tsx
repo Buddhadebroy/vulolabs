@@ -4,11 +4,11 @@ import type { KeyboardEvent } from 'react';
 import axios from 'axios';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent, CardComponent, ButtonElement, TextareaElement } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent, ButtonElement, TextareaElement, IconComponent } from '@zyra/components';
 import { SelectInput } from '@zyra/inputs';
 import { VuloCloudPopup } from '../../components/VuloCloud';
 import { ChatMessage, CopilotTurnBubble } from '../../components/ChatComposerCard';
-import { IconTile } from '../../components/ui';
+
 import { useAiCredits } from '../../services/useAiCredits';
 
 interface WpRestPost {
@@ -245,7 +245,7 @@ const ContentAssistant = () => {
 			<div className="vp-chat-stream" ref={streamRef} aria-live="polite">
 				{isEmpty ? (
 					<div className="vp-chat-welcome">
-						<IconTile icon="edit" tone="primary" size="lg" />
+						<IconComponent variant="tile" name="edit" tone="primary" tileSize="lg" />
 						<h4>
 							{sprintf(
 								/* translators: %s: the user's display name. */

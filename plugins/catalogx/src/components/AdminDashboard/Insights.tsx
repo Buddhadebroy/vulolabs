@@ -13,12 +13,12 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	EmptyStateComponent,
-	SegmentedControlComponent,
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
 	TrendStatComponent, TableElement,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
 
@@ -739,16 +739,17 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					</span>
 				</p>
-				<SegmentedControlComponent
+				<ToggleInput
+					variant="segmented"
 					ariaLabel={__(
 						'Reporting period',
 						'woocommerce-catalog-enquiry'
 					)}
-					value={periodDays}
+					value={String(periodDays)}
 					disabled={isRefreshing}
-					onChange={setDays}
+					onChange={(next) => setDays(Number(next))}
 					options={periodChoices.map((choice) => ({
-						value: choice,
+						value: String(choice),
 						label: sprintf(
 							/* translators: %s: number of days; "30d" means 30 days. */
 							__('%sd', 'woocommerce-catalog-enquiry'),
@@ -922,13 +923,16 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 						action={
 							quotes.enabled ? (
-								<SegmentedControlComponent
+								<ToggleInput
+									variant="segmented"
 									ariaLabel={__(
 										'Chart',
 										'woocommerce-catalog-enquiry'
 									)}
 									value={metric}
-									onChange={setChartMetric}
+									onChange={(next) =>
+										setChartMetric(next as typeof metric)
+									}
 									options={[
 										{
 											value: 'enquiries',

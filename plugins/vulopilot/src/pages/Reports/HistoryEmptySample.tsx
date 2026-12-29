@@ -1,8 +1,9 @@
 import { __ } from '@wordpress/i18n';
 import EmptySample from '../../components/ProSample/EmptySample';
-import { IconTile } from '../../components/ui';
+
 import type { Tone } from '../../components/ui';
 import type { HistoryFilter } from '../../services/historyTypes';
+import { IconComponent } from '@zyra/components';
 
 interface SampleRow {
 	time: string;
@@ -102,7 +103,7 @@ const HistoryEmptySample = ({ filter }: { filter: HistoryFilter }) => {
 				{sample.rows.map((row) => (
 					<li key={row.title} className="vp-hist-row">
 						<span className="vp-hist-time">{row.time}</span>
-						<IconTile icon={row.icon} tone={row.tone} size="sm" />
+						<IconComponent variant="tile" name={row.icon} tone={row.tone} tileSize="sm" />
 						<span className="vp-hist-main">
 							<strong>{row.title}</strong>
 							<span>{row.detail}</span>

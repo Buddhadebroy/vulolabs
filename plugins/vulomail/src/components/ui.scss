@@ -1,4 +1,9 @@
 @use './config.scss' as *;
 @use '@multivendorx/zyra/scss/ui-kit' as *;
 // VuloMail's UI kit: zyra's rules (`zyra-` classes).
-@include ui-kit($pill-fit: false);
+@include ui-kit;
+
+// This plugin lets a pill stretch with its column.
+.admin-main-wrapper .zyra-pill {
+	width: auto;
+}

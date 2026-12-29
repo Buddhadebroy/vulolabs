@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import {
+import { DummyDataComponent,
 	BadgeComponent,
 	ColumnComponent,
 	ContainerComponent,
@@ -15,7 +15,7 @@ import {
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
-import { EmptyState, Pill, SamplePreview } from '../components/ui';
+import { EmptyState, } from '../components/ui';
 import { goToTab } from '../services/types';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -79,7 +79,7 @@ interface TableQuery {
 	};
 }
 
-/** Made-up submissions for the empty list's preview (SamplePreview). */
+/** Made-up submissions for the empty list's preview (DummyDataComponent). */
 const SAMPLE_ROWS: Row[] = [
 	{
 		id: 128,
@@ -484,11 +484,11 @@ const Submissions = () => {
 						{row.created_at_display}
 					</span>
 					{'spam' === row.status ? (
-						<Pill status="bad">{__('Spam', 'vuloform')}</Pill>
+						<BadgeComponent variant="pill" color="bad">{__('Spam', 'vuloform')}</BadgeComponent>
 					) : 'unread' === row.status ? (
-						<Pill status="info">{__('New', 'vuloform')}</Pill>
+						<BadgeComponent variant="pill" color="info">{__('New', 'vuloform')}</BadgeComponent>
 					) : (
-						<Pill status="off">{__('Read', 'vuloform')}</Pill>
+						<BadgeComponent variant="pill" color="off">{__('Read', 'vuloform')}</BadgeComponent>
 					)}
 				</div>
 			),
@@ -604,10 +604,9 @@ const Submissions = () => {
 							</CardComponent>
 						)}
 						{!error && forms && isEmpty && (
-							<SamplePreview
-								icon={0 === forms.length ? 'form' : 'mail'}
-								title={
-									0 === forms.length
+							<DummyDataComponent
+								variant="card"
+								feature={{ title: 0 === forms.length
 										? __('No forms yet', 'vuloform')
 										: hasLiveForm
 											? __(
@@ -617,10 +616,19 @@ const Submissions = () => {
 											: __(
 													'Publish a form to start collecting',
 													'vuloform'
+												), description: '', icon: 0 === forms.length ? 'form' : 'mail' }}
+								heading={0 === forms.length
+										? __('No forms yet', 'vuloform')
+										: hasLiveForm
+											? __(
+													'No submissions yet',
+													'vuloform'
 												)
-								}
-								text={
-									0 === forms.length
+											: __(
+													'Publish a form to start collecting',
+													'vuloform'
+												)}
+								description={0 === forms.length
 										? __(
 												'Create a form and add it to a page. What people send you shows up here, like this.',
 												'vuloform'
@@ -633,10 +641,8 @@ const Submissions = () => {
 											: __(
 													'Your forms are drafts, so nobody can fill them in yet. Publish one and add it to a page.',
 													'vuloform'
-												)
-								}
-								action={
-									<ButtonInput
+												)}
+								actions={<ButtonInput
 										buttons={
 											0 === forms.length
 												? {
@@ -662,8 +668,7 @@ const Submissions = () => {
 															goToTab('forms'),
 													}
 										}
-									/>
-								}
+									/>}
 								note={__(
 									'A preview with sample data. Real submissions show here as they arrive.',
 									'vuloform'
@@ -706,7 +711,7 @@ const Submissions = () => {
 									]}
 									isLoading={false}
 								/>
-							</SamplePreview>
+							</DummyDataComponent>
 						)}
 						{!error && forms && !isEmpty && (
 							<TableCard

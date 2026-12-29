@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
-import { IconTile } from '../../components/ui';
+import { CardComponent, IconComponent } from '@zyra/components';
+
 import type { Tone } from '../../components/ui';
 
 const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
@@ -40,7 +40,7 @@ const WhyAccessibilityMattersCard = () => (
 		<ul className="vp-a11y-why-list">
 			{REASONS.map((reason) => (
 				<li key={reason.title}>
-					<IconTile icon={reason.icon} tone={reason.tone} size="sm" />
+					<IconComponent variant="tile" name={reason.icon} tone={reason.tone} tileSize="sm" />
 					<div>
 						<strong>{reason.title}</strong>
 						<span>{reason.text}</span>

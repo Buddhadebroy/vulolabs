@@ -13,12 +13,12 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	EmptyStateComponent,
-	SegmentedControlComponent,
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
 	TrendStatComponent, TableElement,
 } from '@zyra/components';
+import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
 import { getModuleData } from '../../services/templateService';
@@ -867,13 +867,16 @@ const Insights: React.FC<InsightsProps> = ({
 							periodDays
 						)}
 						action={
-							<SegmentedControlComponent
+							<ToggleInput
+								variant="segmented"
 								ariaLabel={__(
 									'Chart',
 									'dc-woocommerce-multi-vendor'
 								)}
 								value={chartMetric}
-								onChange={setChartMetric}
+								onChange={(next) =>
+									setChartMetric(next as typeof chartMetric)
+								}
 								options={[
 									{
 										value: 'sales',

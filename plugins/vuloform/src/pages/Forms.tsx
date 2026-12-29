@@ -2,23 +2,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import {
+import { DummyDataComponent,
 	BadgeComponent,
 	ColumnComponent,
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
-	CardComponent, ButtonElement, InputElement,
+	CardComponent, ButtonElement, InputElement, IconComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
-import {
-	EmptyState,
-	IconTile,
-	Pill,
-	SamplePreview,
-} from '../components/ui';
+import { EmptyState, } from '../components/ui';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
 import { goToTab, tabUrl } from '../services/types';
@@ -64,7 +59,7 @@ interface MigrationResult {
 	references_updated?: number;
 }
 
-/** Made-up forms for the empty list's preview (SamplePreview). */
+/** Made-up forms for the empty list's preview (DummyDataComponent). */
 const SAMPLE_FORMS: FormRow[] = [
 	{
 		id: 1,
@@ -446,13 +441,13 @@ const Forms = () => {
 								{row.title || __('(no name)', 'vuloform')}
 							</a>
 							{'published' === row.status ? (
-								<Pill status="good">
+								<BadgeComponent variant="pill" color="good">
 									{__('Published', 'vuloform')}
-								</Pill>
+								</BadgeComponent>
 							) : (
-								<Pill status="off">
+								<BadgeComponent variant="pill" color="off">
 									{__('Draft', 'vuloform')}
-								</Pill>
+								</BadgeComponent>
 							)}
 						</span>
 						<span className="vuloform-cell-secondary">
@@ -482,13 +477,13 @@ const Forms = () => {
 					>
 						{row.submissions.toLocaleString()}
 						{row.unread > 0 && (
-							<Pill status="info">
+							<BadgeComponent variant="pill" color="info">
 								{sprintf(
 									/* translators: %d: number of unread submissions. */
 									__('%d new', 'vuloform'),
 									row.unread
 								)}
-							</Pill>
+							</BadgeComponent>
 						)}
 					</a>
 				),
@@ -598,7 +593,7 @@ const Forms = () => {
 						{/* Forms another plugin still holds: an opportunity, so it reads as one. */}
 						{!error && detectedSources.length > 0 && (
 							<section className="vf-banner">
-								<IconTile icon="import" tone="primary" />
+								<IconComponent variant="tile" name="import" tone="primary" />
 								<div>
 									<strong>
 										{sprintf(
@@ -639,7 +634,7 @@ const Forms = () => {
 						)}
 						{!error && migratedSources.length > 0 && (
 							<section className="vf-banner is-good">
-								<IconTile icon="check" tone="green" />
+								<IconComponent variant="tile" name="check" tone="green" />
 								<div>
 									<strong>
 										{__('Migration successful', 'vuloform')}
@@ -671,23 +666,22 @@ const Forms = () => {
 						)}
 
 						{!error && isEmpty && (
-							<SamplePreview
-								icon="form"
-								title={__('Create your first form', 'vuloform')}
-								text={__(
+							<DummyDataComponent
+								variant="card"
+								feature={{ title: __('Create your first form', 'vuloform'), description: '', icon: 'form' }}
+								heading={__('Create your first form', 'vuloform')}
+								description={__(
 									'Start from a template such as a contact form, or from a blank form. Your forms show up here, like this.',
 									'vuloform'
 								)}
-								action={
-									<ButtonInput
+								actions={<ButtonInput
 										buttons={{
 											text: __('New form', 'vuloform'),
 											icon: 'plus',
 											color: 'primary',
 											onClick: () => setIsChoosing(true),
 										}}
-									/>
-								}
+									/>}
 								note={__(
 									'A preview with sample data. Your own forms show here once you create one.',
 									'vuloform'
@@ -725,7 +719,7 @@ const Forms = () => {
 									totalRows={SAMPLE_FORMS.length}
 									isLoading={false}
 								/>
-							</SamplePreview>
+							</DummyDataComponent>
 						)}
 
 						{!error && !isEmpty && (

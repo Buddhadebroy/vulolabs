@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent } from '@zyra/components';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, TypographyComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
@@ -11,11 +11,6 @@ import { goToTab, settingsUrl, tabUrl } from '../services/types';
 import type { Failure } from '../services/errorHelp';
 import {
 	EmptyState,
-	IconTile,
-	Kpi,
-	KpiGrid,
-	Pill,
-	SectionHead,
 	Segmented,
 	greeting,
 	percentChange,
@@ -188,7 +183,7 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 /** One row of "Needs you" / "Get more from VuloMail": icon, a line of text, its action. */
 const ActionRow = ({ icon, tone, title, text, cta }: { icon: string; tone: Tone; title: ReactNode; text: string; cta: { label: string; href: string } }) => (
 	<li>
-		<IconTile icon={icon} tone={tone} />
+		<IconComponent variant="tile" name={icon} tone={tone} />
 		<a className="zyra-list-main" href={cta.href}>
 			<strong>{title}</strong>
 			<span>{text}</span>
@@ -234,12 +229,12 @@ const ChannelRow = ({ channel, state, icon }: { channel: 'email' | 'sms'; state:
 
 	return (
 		<li>
-			<IconTile icon={icon} tone={'email' === channel ? 'green' : 'blue'} />
+			<IconComponent variant="tile" name={icon} tone={'email' === channel ? 'green' : 'blue'} />
 			<a className="zyra-list-main" href={settingsUrl(channel)}>
 				<strong>{'email' === channel ? __('Email', 'vulomail') : __('SMS', 'vulomail')}</strong>
 				<span>{text}</span>
 			</a>
-			<Pill status={status}>{word}</Pill>
+			<BadgeComponent variant="pill" color={status}>{word}</BadgeComponent>
 		</li>
 	);
 };
@@ -574,52 +569,56 @@ const Dashboard = () => {
 						</div>
 
 						{/* 3. How delivery is going. */}
-						<SectionHead title={__('Delivery', 'vulomail')}>
+						<div className="zyra-section-head">
+<TypographyComponent variant="h4" as="h2">{__('Delivery', 'vulomail')}</TypographyComponent>
 							<Segmented options={RANGES} value={days} onChange={setDays} label={__('Date range', 'vulomail')} />
-						</SectionHead>
+						</div>
 
-						<KpiGrid label={__('Key figures', 'vulomail')}>
-							{email && sms && previous ? (
-								<>
-									<Kpi
-										icon="mail"
-										label={__('Emails delivered', 'vulomail')}
-										value={email.sent.toLocaleString()}
-										change={percentChange(email.sent, previous.email.sent)}
-										hint={vsText}
-										href={tabUrl('logs')}
-									/>
-									<Kpi
-										icon="send"
-										label={__('Text messages delivered', 'vulomail')}
-										value={sms.sent.toLocaleString()}
-										change={percentChange(sms.sent, previous.sms.sent)}
-										hint={vsText}
-										href={tabUrl('logs')}
-									/>
-									<Kpi
-										icon="analytics"
-										label={__('Delivery rate', 'vulomail')}
-										value={null === deliveryRate ? '—' : `${deliveryRate}%`}
-										change={null !== deliveryRate && null !== rateBefore ? deliveryRate - rateBefore : null}
-										hint={null === deliveryRate ? __('Nothing sent yet', 'vulomail') : __('Delivered out of every attempt', 'vulomail')}
-										href={tabUrl('logs')}
-									/>
-									<Kpi
-										icon="error"
-										label={__('Failed', 'vulomail')}
-										value={failed.toLocaleString()}
-										change={percentChange(failed, failedBefore)}
-										inverse
-										tone={failed > 0 ? 'red' : undefined}
-										hint={failed > 0 ? __('Open the log to see why', 'vulomail') : vsText}
-										href={tabUrl('logs')}
-									/>
-								</>
-							) : (
-								[0, 1, 2, 3].map((index) => <SkeletonComponent key={index} variant="rectangular" height={7} />)
-							)}
-						</KpiGrid>
+						<AnalyticsComponent
+							variant="kpi"
+							ariaLabel={__('Key figures', 'vulomail')}
+							isLoading={!(email && sms && previous)}
+							data={
+								email && sms && previous
+									? [
+									{
+										icon: 'mail',
+										text: __('Emails delivered', 'vulomail'),
+										number: email.sent.toLocaleString(),
+										change: percentChange(email.sent, previous.email.sent),
+										desc: vsText,
+										link: tabUrl('logs'),
+									},
+									{
+										icon: 'send',
+										text: __('Text messages delivered', 'vulomail'),
+										number: sms.sent.toLocaleString(),
+										change: percentChange(sms.sent, previous.sms.sent),
+										desc: vsText,
+										link: tabUrl('logs'),
+									},
+									{
+										icon: 'analytics',
+										text: __('Delivery rate', 'vulomail'),
+										number: null === deliveryRate ? '—' : `${deliveryRate}%`,
+										change: null !== deliveryRate && null !== rateBefore ? deliveryRate - rateBefore : null,
+										desc: null === deliveryRate ? __('Nothing sent yet', 'vulomail') : __('Delivered out of every attempt', 'vulomail'),
+										link: tabUrl('logs'),
+									},
+									{
+										icon: 'error',
+										text: __('Failed', 'vulomail'),
+										number: failed.toLocaleString(),
+										change: percentChange(failed, failedBefore),
+										inverse: true,
+										colorClass: failed > 0 ? 'red' : undefined,
+										desc: failed > 0 ? __('Open the log to see why', 'vulomail') : vsText,
+										link: tabUrl('logs'),
+									},
+									  ]
+									: [0, 1, 2, 3].map(() => ({ number: '', text: '' }))
+							}
+						/>
 
 						<div className="zyra-row is-wide-left">
 							<CardComponent

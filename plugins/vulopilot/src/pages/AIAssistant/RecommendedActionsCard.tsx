@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import type { ComponentType, FC } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement, IconComponent } from '@zyra/components';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import { formatAffected } from '../../components/Issues/issuesTypes';
-import { IconTile } from '../../components/ui';
+
 import type { Tone } from '../../components/ui';
 import type { IssuesFilter } from './types';
 
@@ -78,7 +78,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 							onClick={() => setIsProPopupOpen(true)}
 						>
 							<span className="vp-suggest-eyebrow">
-								<IconTile icon={meta.icon} tone={urgent ? 'red' : meta.tone} size="sm" />
+								<IconComponent variant="tile" name={meta.icon} tone={urgent ? 'red' : meta.tone} tileSize="sm" />
 								{urgent ? __('Critical', 'vulopilot') : meta.label}
 								<span className="vp-pro-tag">
 									<i className="adminfont-pro-tag" aria-hidden="true" />

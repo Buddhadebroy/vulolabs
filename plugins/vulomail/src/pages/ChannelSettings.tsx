@@ -7,11 +7,11 @@ import {
 	type SaveStatus,
 	SettingToggle,
 	CardComponent,
-	SkeletonComponent, ButtonElement, InputElement,
+	SkeletonComponent, ButtonElement, InputElement, IconComponent, BadgeComponent,
 } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import ConnectionForm from './ConnectionForm';
-import { EmptyState, IconTile, Pill } from '../components/ui';
+import { EmptyState } from '../components/ui';
 import type { Status } from '../components/ui';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -699,9 +699,7 @@ const ChannelSettings = ({
 				aria-labelledby={`vm-set-hero-${channel}`}
 			>
 				<div className="vm-set-hero-main">
-					<IconTile
-						icon={isEmail ? 'mail' : 'send'}
-						tone={
+					<IconComponent variant="tile" name={isEmail ? 'mail' : 'send'} tone={
 							'good' === tone
 								? 'green'
 								: 'warn' === tone
@@ -709,9 +707,7 @@ const ChannelSettings = ({
 									: 'bad' === tone
 										? 'red'
 										: 'neutral'
-						}
-						size="lg"
-					/>
+						} tileSize="lg" />
 					<div className="vm-set-hero-text">
 						<div className="vm-set-hero-title">
 							<h3 id={`vm-set-hero-${channel}`}>
@@ -719,7 +715,7 @@ const ChannelSettings = ({
 									? __('Email delivery', 'vulomail')
 									: __('Text messages (SMS)', 'vulomail')}
 							</h3>
-							<Pill status={tone}>{statusWord}</Pill>
+							<BadgeComponent variant="pill" color={tone}>{statusWord}</BadgeComponent>
 						</div>
 						<p>{statusText}</p>
 						{enabled && (
@@ -1170,7 +1166,7 @@ const ChannelSettings = ({
 						</FieldRow>
 					</CardComponent>
 					<a className="vm-set-link-card" href={tabUrl('sms-alerts')}>
-						<IconTile icon="notification" tone="primary" />
+						<IconComponent variant="tile" name="notification" tone="primary" />
 						<span>
 							<strong>{__('SMS alerts', 'vulomail')}</strong>
 							<span>

@@ -9,12 +9,12 @@ import {
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	NoticeManager,
-	PopupComponent,
+	PopupComponent, BadgeComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { getApiLink, scrollToId, sendApiResponse } from '@zyra/core';
 import { VuloCloudPopup } from '../../components/VuloCloud';
-import { Pill } from '../../components/ui';
+
 import { useAiCredits } from '../../services/useAiCredits';
 import { useCopilotChat } from '../../services/useCopilotChat';
 import { useGuidedCopilotFlow } from '../../services/useGuidedCopilotFlow';
@@ -160,10 +160,10 @@ const AIAssistant = () => {
 					'unknown' === cloudState ? undefined : (
 						<div className="vp-copilot-status">
 							{'on' === cloudState ? (
-								<Pill status="good">{__('VuloCloud connected', 'vulopilot')}</Pill>
+								<BadgeComponent variant="pill" color="good">{__('VuloCloud connected', 'vulopilot')}</BadgeComponent>
 							) : (
 								<>
-									<Pill status="off">{__('VuloCloud not connected', 'vulopilot')}</Pill>
+									<BadgeComponent variant="pill" color="off">{__('VuloCloud not connected', 'vulopilot')}</BadgeComponent>
 									<ButtonInput
 										buttons={{
 											text: __('Connect VuloCloud', 'vulopilot'),

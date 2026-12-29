@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { PopupComponent, CardComponent, ConfirmPopupComponent, ButtonElement } from '@zyra/components';
-import { IconTile } from '../../components/ui';
+import { PopupComponent, CardComponent, ConfirmPopupComponent, ButtonElement, IconComponent } from '@zyra/components';
+
 import type { Tone } from '../../components/ui';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
@@ -260,7 +260,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 				key={fix.id}
 				className={`vp-action${reason ? ' is-recommended' : ''}${result ? (result.ok ? ' is-done' : ' is-info') : ''}`}
 			>
-				<IconTile icon={result?.ok ? 'check' : fix.icon} tone={result?.ok ? 'green' : fix.tone} size="sm" />
+				<IconComponent variant="tile" name={result?.ok ? 'check' : fix.icon} tone={result?.ok ? 'green' : fix.tone} tileSize="sm" />
 				<div className="vp-action-main">
 					<div className="vp-action-name">
 						<strong className="vp-action-title">{fix.title}</strong>

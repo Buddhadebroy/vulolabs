@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { StatusRowListComponent, SkeletonComponent } from '@zyra/components';
-import { ScoreRing, scoreTone } from './ui';
+import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent } from '@zyra/components';
+import { scoreTone } from './ui';
 import type { FindingGroup } from './Issues/issuesTypes';
 import type { IssueArea } from '../pages/AIAssistant/IssuesList';
 import { getRating } from '../pages/Dashboard/scoring';
@@ -101,7 +101,7 @@ const AreaHero = ({
 	return (
 		<section className="vp-hero vp-area-hero" aria-label={label}>
 			<div className="vp-hero-main">
-				<ScoreRing score={shown} />
+				<ScoreRingComponent variant="banded" score={shown} label={__('of 100', 'vulopilot')} />
 				<div className="vp-hero-copy">
 					<span className={`vp-hero-eyebrow is-${scoreTone(shown)}`}>
 						{sprintf(
