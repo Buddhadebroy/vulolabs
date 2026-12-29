@@ -189,6 +189,31 @@ const sections: Section[] = [
 		],
 	},
 	{
+		title: __('Manage IOMAD companies and departments', 'moowoodle'),
+		features: [
+			{
+				name: __('IOMAD company and department synchronization', 'moowoodle'),
+				free: false,
+				pro: true,
+			},
+			{
+				name: __('Company licence synchronization', 'moowoodle'),
+				free: false,
+				pro: true,
+			},
+			{
+				name: __('IOMAD company-to-product mapping', 'moowoodle'),
+				free: false,
+				pro: true,
+			},
+			{
+				name: __('Create and update products from company data', 'moowoodle'),
+				free: false,
+				pro: true,
+			},
+		],
+	},
+	{
 		title: __('Flexible pricing and subscriptions', 'moowoodle'),
 		features: [
 			{
