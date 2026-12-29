@@ -526,7 +526,7 @@ class CommissionManager {
             $amount = max( 0, $amount );
         }
 
-        return apply_filters( 'store_commission_amount', $amount, $product_id, $item, $order );
+        return apply_filters( 'multivendorx_store_commission_amount', $amount, $product_id, $item, $order );
     }
 
     /**
