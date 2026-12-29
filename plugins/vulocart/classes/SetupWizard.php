@@ -7,7 +7,7 @@
 
 namespace VuloCart;
 
-use VuloCart\Storefront\Storefront;
+use VuloCart\Storefront\Patterns;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -95,25 +95,25 @@ class SetupWizard {
                 'title'       => __( 'Shop', 'vulocart' ),
                 'description' => __( 'Your products, with search and filters', 'vulocart' ),
                 'block'       => 'vulocart/product-collection',
-                'content'     => Storefront::shop_markup(),
+                'content'     => Patterns::shop_markup(),
             ),
             'cart'     => array(
                 'title'       => __( 'Cart', 'vulocart' ),
                 'description' => __( 'What the shopper is about to buy', 'vulocart' ),
                 'block'       => 'vulocart/cart',
-                'content'     => Storefront::cart_markup(),
+                'content'     => Patterns::cart_markup(),
             ),
             'checkout' => array(
                 'title'       => __( 'Checkout', 'vulocart' ),
                 'description' => __( 'Address, shipping and payment', 'vulocart' ),
                 'block'       => 'vulocart/checkout',
-                'content'     => Storefront::checkout_markup(),
+                'content'     => Patterns::checkout_markup(),
             ),
             'account'  => array(
                 'title'       => __( 'My account', 'vulocart' ),
                 'description' => __( 'Orders, downloads and addresses. Order emails link to it', 'vulocart' ),
                 'block'       => 'vulocart/account',
-                'content'     => Storefront::account_markup(),
+                'content'     => Patterns::account_markup(),
             ),
         );
     }

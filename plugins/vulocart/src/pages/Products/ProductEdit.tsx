@@ -328,9 +328,12 @@ export function ProductEdit( { id }: ProductEditProps ) {
 	// What the form looked like when it was last loaded or saved - anything different is an unsaved change.
 	const savedSnapshot = useRef< string | null >( null );
 
+	// On a product not saved yet, the type alone is no unsaved work: it lives in the address (see below).
+	const snapshotOf = ( data: ProductFormState ) => JSON.stringify( isEditMode ? data : { ...data, type: '', subtype: '' } );
+
 	useEffect( () => {
 		if ( ! isLoadingInitial && null === savedSnapshot.current ) {
-			savedSnapshot.current = JSON.stringify( formData );
+			savedSnapshot.current = snapshotOf( formData );
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- only the moment loading finishes matters here.
 	}, [ isLoadingInitial ] );
@@ -342,12 +345,13 @@ export function ProductEdit( { id }: ProductEditProps ) {
 		setExtrasDirty( true );
 		setExtrasRevision( ( n ) => n + 1 );
 	};
-	const isDirty = ( null !== savedSnapshot.current && JSON.stringify( formData ) !== savedSnapshot.current ) || extrasDirty;
+	const isDirty = ( null !== savedSnapshot.current && snapshotOf( formData ) !== savedSnapshot.current ) || extrasDirty;
 	// Set right before a saved new product moves to its edit page, which happens before React re-renders as clean.
 	const leavingSaved = useRef( false );
 
+	// Only a saved product warns before the page is left; Add product never does.
 	useEffect( () => {
-		if ( ! isDirty ) {
+		if ( ! isDirty || ! isEditMode ) {
 			return undefined;
 		}
 
@@ -657,15 +661,35 @@ export function ProductEdit( { id }: ProductEditProps ) {
 			.filter( Boolean )
 			.join( ' · ' ) || nothingSet;
 
-	// `...&action=add&type=booking` opens the editor with that type already chosen.
+	// `...&action=add&type=booking` (optionally `&kind=`) opens the editor with that type already chosen.
 	useEffect( () => {
-		const wanted = new URLSearchParams( window.location.search ).get( 'type' );
+		const query = new URLSearchParams( window.location.search );
+		const wanted = query.get( 'type' );
 
 		if ( ! isEditMode && wanted && TYPE_PROFILES.some( ( entry ) => entry.value === wanted ) ) {
-			update( { type: wanted, subtype: profileFor( wanted ).subtypes[ 0 ].value } );
+			update( { type: wanted, subtype: subtypeFor( wanted, query.get( 'kind' ) ?? '' ).value } );
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, on mount.
 	}, [] );
+
+	// The chosen type goes into the address, so a refresh reopens this editor instead of "What are you selling?".
+	useEffect( () => {
+		if ( isEditMode ) {
+			return;
+		}
+
+		const url = new URL( window.location.href );
+
+		if ( typeChosen ) {
+			url.searchParams.set( 'type', formData.type );
+			url.searchParams.set( 'kind', formData.subtype );
+		} else {
+			url.searchParams.delete( 'type' );
+			url.searchParams.delete( 'kind' );
+		}
+
+		window.history.replaceState( window.history.state, '', url );
+	}, [ isEditMode, typeChosen, formData.type, formData.subtype ] );
 
 	const applyPrefill = ( patch: Record< string, unknown > ) => {
 		const { prices, price, salePrice, ...rest } = patch;
@@ -1253,7 +1277,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					setFormData( saved );
 				}
 
-				savedSnapshot.current = JSON.stringify( saved );
+				savedSnapshot.current = snapshotOf( saved );
 
 				/**
 				 * `vulocart_product_after_save` - cards that keep their own data save it now that the product has an

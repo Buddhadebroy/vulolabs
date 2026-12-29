@@ -332,7 +332,22 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 		focusSoon( preset ? `#vadd-${ option.id }` : `[data-oname="${ option.id }"]` );
 	};
 
-	const done = ( option: Option ) => {
+	const done = ( editedOption: Option ) => {
+		// Values still sitting in the box (typed, Enter not pressed) count too.
+		const input = card.current?.querySelector< HTMLInputElement >( `#vadd-${ editedOption.id }` );
+		const latest = getState().options;
+		const typed = withTyped( latest.find( ( o ) => o.id === editedOption.id ) ?? editedOption, input?.value ?? '' );
+		const option = typed.option;
+		const options = latest.map( ( o ) => ( o.id === option.id ? option : o ) );
+
+		if ( input ) {
+			input.value = '';
+		}
+
+		if ( typed.added ) {
+			setOptions( options );
+		}
+
 		if ( ! option.name.trim() ) {
 			notify( 'error', __( 'Give the option a name', 'vulocart' ) );
 			setNameError( option.id );
@@ -345,7 +360,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 			return;
 		}
 
-		if ( s.options.some( ( other ) => other.id !== option.id && other.name.trim().toLowerCase() === option.name.trim().toLowerCase() ) ) {
+		if ( options.some( ( other ) => other.id !== option.id && other.name.trim().toLowerCase() === option.name.trim().toLowerCase() ) ) {
 			notify( 'error', __( 'Another option already uses that name', 'vulocart' ) );
 			return;
 		}
@@ -354,8 +369,8 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 			notify( 'success', __( 'Tip: some image swatches have no picture yet', 'vulocart' ) );
 		}
 
-		setState( { editing: s.editing.filter( ( id ) => id !== option.id ) } );
-		restructure( s.options );
+		setState( ( current ) => ( { editing: current.editing.filter( ( id ) => id !== option.id ) } ) );
+		restructure( options );
 	};
 
 	const deleteOption = ( option: Option ) => {
@@ -390,27 +405,36 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 		} ) );
 	};
 
-	const addValues = ( option: Option, input: HTMLInputElement ) => {
-		const labels = input.value.split( ',' ).map( ( label ) => label.trim() ).filter( Boolean );
+	// The option with the comma-separated text added as values (duplicates skipped).
+	const withTyped = ( option: Option, text: string ) => {
+		const labels = text.split( ',' ).map( ( label ) => label.trim() ).filter( Boolean );
 		const fresh = [ ...option.values ];
-		let added = 0;
 
 		for ( const label of labels ) {
-			if ( fresh.some( ( value ) => value.label.toLowerCase() === label.toLowerCase() ) ) {
-				continue;
+			if ( ! fresh.some( ( value ) => value.label.toLowerCase() === label.toLowerCase() ) ) {
+				fresh.push( { id: uid( 'v' ), label, color: 'color' === option.showAs ? guessColor( label ) : null, imageId: null } );
 			}
-
-			fresh.push( { id: uid( 'v' ), label, color: 'color' === option.showAs ? guessColor( label ) : null, imageId: null } );
-			added++;
 		}
 
-		if ( labels.length && ! added ) {
+		return { labels, option: { ...option, values: fresh }, added: fresh.length - option.values.length };
+	};
+
+	const addValues = ( option: Option, input: HTMLInputElement, refocus = true ) => {
+		const typed = withTyped( option, input.value );
+
+		if ( typed.labels.length && ! typed.added ) {
 			notify( 'error', __( 'That value already exists', 'vulocart' ) );
 		}
 
 		input.value = '';
-		updateOption( option.id, ( o ) => ( { ...o, values: fresh } ) );
-		input.focus();
+
+		if ( typed.added ) {
+			updateOption( option.id, () => typed.option );
+		}
+
+		if ( refocus ) {
+			input.focus();
+		}
 	};
 
 	const moveValue = ( option: Option, from: number, to: number ) => {
@@ -740,6 +764,14 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					if ( 'Enter' === event.key ) {
 						event.preventDefault();
 						addValues( option, event.currentTarget );
+					}
+				} }
+				onBlur={ ( event ) => {
+					// Done/Delete handle the typed text themselves; adding it here would shift the button away from the click.
+					const next = event.relatedTarget as HTMLElement | null;
+
+					if ( event.currentTarget.value.trim() && ! next?.closest( '.opt-foot' ) ) {
+						addValues( option, event.currentTarget, false );
 					}
 				} }
 			/>

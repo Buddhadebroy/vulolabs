@@ -8,10 +8,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 
 | Class | File | Purpose |
 |---|---|---|
-| `VuloCart\AI\AiClient` | `classes/AI/AiClient.php` | The single entry point every VuloCart AI feature calls - `VuloCart()->ai_client` |
-| `VuloCart\AI\AiUsageLogUtil` | `classes/AI/AiUsageLogUtil.php` | Insert-only log of every real AI provider call this site has made - `AiClient::send()`/`generate_image()`/`embed()` write one row per attempt (successful or not, `success` distinguishes), what the AI top-level menu's own Usage… |
-| `VuloCart\AI\ConnectBrokerCallbackHandler` | `classes/AI/ConnectBrokerCallbackHandler.php` | Handles the VuloCloud connect broker's redirect back to this site (`admin-post.php?action=vulocart_connect_broker_callback`, VuloCloudConnection::get_redirect_uri()) |
-| `VuloCart\AI\AIProviderException` | `classes/AI/AIProviderException.php` | Thrown when an AI call fails - no provider-configured, an HTTP/network failure, or a provider that doesn't support the requested capability (image generation/embeddings) |
+| `VuloCart\AI\AiClient` | `classes/AI/AiClient.php` | The single entry point every VuloCart AI feature calls - `VuloCart()->ai_client`; also owns the insert-only `vulocart_ai_usage_log`, one row per attempt (successful or not), which the AI menu's own Usage view reads back |
 | `VuloCart\AI\CredentialEncryption` | `classes/AI/CredentialEncryption.php` | Encrypts and decrypts secrets stored in the database (the VuloCloud site secret, and the VuloCloud tokens of vulocart-pro) |
 | `VuloCart\AI\VuloCloudConnection` | `classes/AI/VuloCloudConnection.php` | A passwordless connect flow gives the site a ConnectedSite id and secret (the secret is stored encrypted) |
 | `VuloCart\Product\ProductRuleViolation` | `classes/Product/ProductRuleViolation.php` | A product write the store's current setup does not allow, such as a Variable product while Product Variants is off |
@@ -159,7 +156,7 @@ This page is edited by hand: descriptions repeat the class docblock. Change it i
 | `VuloCart\Customer\Customer` | `classes/Customer/Customer.php` | The persistent profile this module previously deliberately didn't have (CustomerManager.php's own pre-existing docblock explained why a snapshot-only model was enough until now) - every downstream feature this plugin pair's own… |
 | `VuloCart\Customer\WPDBAddressRepository` | `classes/Customer/WPDBAddressRepository.php` | Owns `vulocart_customer_addresses` - the real address book `Checkout\AddressService`'s own docblock (pre-dating this pass) explicitly said this plugin didn't have yet |
 | `VuloCart\Customer\WPDBCustomerRepository` | `classes/Customer/WPDBCustomerRepository.php` | The only class in this codebase that runs SQL against `vulocart_customers` - same "one repository owns the raw SQL for its own table" convention `Order\WPDBOrderRepository` already establishes |
-| `VuloCart\Customer\WPDBNoteRepository` | `classes/Customer/WPDBNoteRepository.php` | Owns `vulocart_customer_notes` - admin-only internal notes about a customer (never shown to the customer themselves), same role `vulocart-pro`'s own OrderNotes module plays for an Order |
+| `VuloCart\Customer\WPDBNoteRepository` | `classes/Customer/WPDBNoteRepository.php` | Owns `vulocart_customer_notes` - admin-only internal notes about a customer (never shown to the customer themselves), same role `vulocart-pro`'s own order notes (classes/Orders/Notes) play for an Order |
 | `VuloCart\Customer\Install` | `classes/Customer/Install.php` | Owns `vulocart_customers`/`vulocart_customer_addresses`/ `vulocart_customer_notes` - this module's first-ever tables (Domain\ Customer's own docblock explains why a persistent entity is new here) |
 | `VuloCart\Customer\CustomerManager` | `classes/Customer/CustomerManager.php` | Every order dispatches `vulocart_order_created`; this module then finds or creates the customer and updates their order count and lifetime spend |
 | `VuloCart\Customer\Rest` | `classes/Customer/Rest.php` | `GET /customer/me` is public (it prefills the checkout) |
