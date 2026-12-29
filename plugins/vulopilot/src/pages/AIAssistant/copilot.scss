@@ -3,7 +3,6 @@
 // Layout: .vp-command (dashboard.scss) puts the chat beside the rail, as the dashboard puts Next steps beside it.
 // The shared chat bubbles (components/ChatComposerCard) keep their own look elsewhere; here they are restyled
 // under .vp-chat only.
-
 // ---- Page header: connection state and its fix, right-aligned like the dashboard's "Run scan" ----
 .vp-copilot-status {
 	display: flex;
@@ -11,31 +10,25 @@
 	align-items: center;
 	justify-content: flex-end;
 	gap: 0.75rem;
-
 	.buttons-wrapper {
 		margin: 0;
 	}
-
 	@media (width <= 782px) {
 		justify-content: flex-start;
 	}
 }
-
 .vp-copilot .vp-command {
 	// The rail is as tall as the chat at most; it never stretches the chat.
 	align-items: start;
 }
-
 .vp-copilot-main {
 	min-width: 0;
 	scroll-margin-top: 3.5rem;
 }
-
 // The guard's "AI Copilot is turned off" state, inside the card.
 .vp-chat .module-guard {
 	margin: 0;
 }
-
 .vp-chat-stream {
 	height: clamp(24rem, calc(100vh - 25rem), 38rem);
 	overflow-y: auto;
@@ -44,12 +37,10 @@
 	border-radius: $border-radius-md;
 	background: $background-muted;
 	scroll-behavior: smooth;
-
 	@media (prefers-reduced-motion: reduce) {
 		scroll-behavior: auto;
 	}
 }
-
 // ---- Nothing sent yet: a greeting and the starter prompts ----
 // Centred by auto margins, not justify-content: when the prompts outgrow the stream (phones), a centred flex
 // column would push its top out of reach; this way it falls back to starting at the top.
@@ -60,44 +51,36 @@
 	gap: 0.375rem;
 	min-height: 100%;
 	text-align: center;
-
 	> :first-child {
 		margin-top: auto;
 	}
-
 	> :last-child {
 		margin-bottom: auto;
 	}
-
 	h4 {
 		margin: 0.625rem 0 0;
 		font-size: 1.125rem;
 		font-weight: 700;
 		color: $text-color;
 	}
-
 	p {
 		margin: 0 0 1rem;
 		font-size: 0.875rem;
 		color: $sub-text-color;
 	}
 }
-
 .vp-prompts {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 0.625rem;
 	width: 100%;
 	max-width: 44rem;
-
 	@media (width <= 1280px) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-
 	@media (width <= 480px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-
 	button {
 		display: flex;
 		align-items: center;
@@ -116,39 +99,33 @@
 		text-align: left;
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
-
 		i {
 			flex: none;
 			font-size: 0.9375rem;
 			color: $sub-text-color;
 			transition: color 0.15s;
 		}
-
 		&:hover,
 		&:focus-visible {
 			border-color: $theme-color;
 			box-shadow: $shadow-hover;
 			color: $theme-color;
-
 			i {
 				color: $theme-color;
 			}
 		}
-
 		&:focus-visible {
 			outline: 2px solid $theme-color;
 			outline-offset: 1px;
 		}
 	}
 }
-
 // ---- Messages: the assistant on the left in white, the user on the right in the accent's tint ----
 .vp-chat-turns {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-
 .vp-chat,
 .vp-chat-preview {
 	.chat-message {
@@ -157,19 +134,16 @@
 		gap: 0.75rem;
 		padding: 0;
 	}
-
 	.chat-message-avatar {
 		width: 2rem;
 		height: 2rem;
 		border-radius: $border-radius-md;
 		background: color-mix(in srgb, $theme-color 5%, $background-white);
 		color: $theme-color;
-
 		i {
 			font-size: 0.9375rem;
 		}
 	}
-
 	.chat-message .chat-message-content {
 		flex: 0 1 auto;
 		max-width: min(46rem, 100%);
@@ -182,24 +156,19 @@
 		line-height: 1.6;
 		color: $text-color-2;
 		overflow-wrap: anywhere;
-
 		> :first-child {
 			margin-top: 0;
 		}
-
 		> :last-child {
 			margin-bottom: 0;
 		}
 	}
-
 	.chat-message-user {
 		flex-direction: row-reverse;
-
 		// The user's own words need no face beside them.
 		.chat-message-avatar {
 			display: none;
 		}
-
 		.chat-message-content {
 			border-color: transparent;
 			border-radius: 0.75rem 0.25rem 0.75rem 0.75rem;
@@ -208,7 +177,6 @@
 			color: $text-color;
 		}
 	}
-
 	.copilot-created-link {
 		display: flex;
 		flex-wrap: wrap;
@@ -218,33 +186,27 @@
 		padding-top: 0.75rem;
 		border-top: 1px solid $border-color-soft;
 	}
-
 	.copilot-created-link-anchor {
 		color: $theme-color;
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
-
 	.copilot-created-undo {
 		margin: 0;
 		color: $color-error;
 	}
 }
-
 .vp-chat-thinking {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.625rem;
 	color: $sub-text-color;
 }
-
 .vp-dots {
 	display: inline-flex;
 	gap: 0.25rem;
-
 	i {
 		width: 0.375rem;
 		height: 0.375rem;
@@ -252,16 +214,13 @@
 		background: $theme-color;
 		opacity: 0.25;
 		animation: vp-dot 1.2s ease-in-out infinite;
-
 		&:nth-child(2) {
 			animation-delay: 0.15s;
 		}
-
 		&:nth-child(3) {
 			animation-delay: 0.3s;
 		}
 	}
-
 	@media (prefers-reduced-motion: reduce) {
 		i {
 			animation: none;
@@ -269,32 +228,27 @@
 		}
 	}
 }
-
 @keyframes vp-dot {
 	0%,
 	80%,
 	100% {
 		opacity: 0.25;
 	}
-
 	40% {
 		opacity: 1;
 	}
 }
-
 .vp-chat-note {
 	margin: 0;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-
 // ---- A starter prompt's guided questions, answered by tapping a choice ----
 .vp-chat-guided {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-
 .vp-chat-guided-actions {
 	display: flex;
 	flex-direction: column;
@@ -302,12 +256,10 @@
 	gap: 0.75rem;
 	padding-left: 2.75rem;
 }
-
 .vp-chat-choices {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
-
 	button {
 		display: inline-flex;
 		align-items: center;
@@ -322,12 +274,10 @@
 		color: $text-color-2;
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s, background 0.15s;
-
 		i {
 			font-size: 0.75rem;
 			color: $color-warning;
 		}
-
 		&:hover,
 		&:focus-visible {
 			border-color: $theme-color;
@@ -336,13 +286,11 @@
 		}
 	}
 }
-
 .vp-chat-other {
 	display: flex;
 	gap: 0.5rem;
 	width: 100%;
 	max-width: 28rem;
-
 	input {
 		flex: 1;
 		min-width: 0;
@@ -351,14 +299,12 @@
 		border: 1px solid $border-color;
 		border-radius: $border-radius-md;
 		font-size: 0.8125rem;
-
 		&:focus {
 			border-color: $theme-color;
 			outline: none;
 			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 		}
 	}
-
 	button {
 		padding: 0 0.875rem;
 		border: 0;
@@ -368,14 +314,12 @@
 		font-weight: 600;
 		color: $color-on-accent;
 		cursor: pointer;
-
 		&:disabled {
 			opacity: 0.4;
 			cursor: not-allowed;
 		}
 	}
 }
-
 .vp-chat-cancel {
 	padding: 0;
 	border: 0;
@@ -384,36 +328,30 @@
 	font-weight: 500;
 	color: $sub-text-color;
 	cursor: pointer;
-
 	&:hover,
 	&:focus-visible {
 		color: $color-error;
 		text-decoration: underline;
 	}
 }
-
 // ---- Composer ----
 .vp-composer {
 	display: flex;
 	flex-direction: column;
 	gap: 0.625rem;
 }
-
 .vp-composer-box {
 	border: 1px solid $border-color;
 	border-radius: $border-radius-medium;
 	background: $background-white;
 	transition: border-color 0.15s, box-shadow 0.15s;
-
 	&:focus-within {
 		border-color: $theme-color;
 		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 10%, transparent);
 	}
-
 	&.is-locked {
 		background: $background-muted;
 	}
-
 	textarea {
 		display: block;
 		width: 100%;
@@ -429,22 +367,18 @@
 		line-height: 1.5;
 		color: $text-color;
 		resize: none;
-
 		&:focus {
 			outline: none;
 			box-shadow: none;
 		}
-
 		&::placeholder {
 			color: $text-color-faint;
 		}
-
 		&:disabled {
 			cursor: not-allowed;
 		}
 	}
 }
-
 .vp-composer-bar {
 	display: flex;
 	flex-wrap: wrap;
@@ -452,7 +386,6 @@
 	gap: 0.5rem 1rem;
 	padding: 0.375rem 0.5rem 0.5rem 0.625rem;
 }
-
 .vp-composer-tool {
 	display: inline-flex;
 	align-items: center;
@@ -468,11 +401,9 @@
 	color: $sub-text-color;
 	cursor: pointer;
 	transition: background 0.15s, color 0.15s;
-
 	i {
 		font-size: 0.9375rem;
 	}
-
 	b {
 		display: inline-grid;
 		place-items: center;
@@ -483,19 +414,16 @@
 		font-size: 0.6875rem;
 		color: $color-on-accent;
 	}
-
 	&:hover,
 	&.is-active {
 		background: $background-muted;
 		color: $text-color;
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
 }
-
 .vp-composer-auto {
 	display: inline-flex;
 	align-items: center;
@@ -503,24 +431,20 @@
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: $text-color-2;
-
 	i {
 		font-size: 0.875rem;
 		color: $text-color-faint;
 		cursor: help;
 	}
 }
-
 .vp-composer-hint {
 	margin-left: auto;
 	font-size: 0.75rem;
 	color: $text-color-faint;
-
 	@media (width <= 700px) {
 		display: none;
 	}
 }
-
 .vp-composer-send {
 	display: inline-grid;
 	flex: none;
@@ -535,30 +459,24 @@
 	color: $color-on-accent;
 	cursor: pointer;
 	transition: background 0.15s, opacity 0.15s;
-
 	.vp-composer-hint + & {
 		margin-left: 0;
 	}
-
 	i {
 		font-size: 1rem;
 	}
-
 	&:hover:not(:disabled) {
 		background: color-mix(in srgb, $theme-color 75%, $color-shadow);
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
-
 	&:disabled {
 		background: $border-color-strong;
 		cursor: not-allowed;
 	}
 }
-
 .vp-composer-files {
 	display: flex;
 	flex-wrap: wrap;
@@ -566,7 +484,6 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: inline-flex;
 		align-items: center;
@@ -579,14 +496,12 @@
 		font-size: 0.75rem;
 		font-weight: 500;
 		color: $theme-color;
-
 		span {
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;
 		}
 	}
-
 	button {
 		display: inline-grid;
 		place-items: center;
@@ -598,18 +513,15 @@
 		background: transparent;
 		color: inherit;
 		cursor: pointer;
-
 		i {
 			font-size: 0.625rem;
 		}
-
 		&:hover,
 		&:focus-visible {
 			background: color-mix(in srgb, $theme-color 12%, transparent);
 		}
 	}
 }
-
 .vp-composer-attach {
 	max-height: 14rem;
 	overflow-y: auto;
@@ -617,14 +529,12 @@
 	border: 1px dashed $border-color;
 	border-radius: $border-radius-medium;
 	background: $background-muted;
-
 	p {
 		margin: 0 0 0.625rem;
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
 }
-
 // ---- Rail cards ----
 .vp-copilot .vp-rail {
 	.zyra-list-main:is(button) {
@@ -634,12 +544,10 @@
 		background: none;
 		text-align: left;
 		cursor: pointer;
-
 		&:hover strong,
 		&:focus-visible strong {
 			color: $theme-color;
 		}
-
 		&:focus-visible {
 			outline: 2px solid $theme-color;
 			outline-offset: 2px;
@@ -647,7 +555,6 @@
 		}
 	}
 }
-
 .vp-rail-more {
 	align-self: flex-start;
 	margin: 0;
@@ -656,30 +563,23 @@
 	background: none;
 	cursor: pointer;
 }
-
 // "Start from an issue": a severity dot, the issue, and an Ask button.
 .zyra-list.vp-starters > li {
 	--sev: #{$text-color-faint};
-
 	flex-wrap: nowrap;
-
 	&.is-critical {
 		--sev: #{$color-error};
 	}
-
 	&.is-high {
 		--sev: var(--color-warning);
 	}
-
 	&.is-medium {
 		--sev: var(--color-info);
 	}
-
 	> .zyra-list-main {
 		flex-basis: auto;
 	}
 }
-
 .vp-starter-mark {
 	flex: none;
 	align-self: flex-start;
@@ -690,7 +590,6 @@
 	background: var(--sev);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--sev) 15%, transparent);
 }
-
 .vp-ask {
 	display: inline-flex;
 	flex: none;
@@ -705,46 +604,37 @@
 	color: $theme-color;
 	cursor: pointer;
 	transition: border-color 0.15s, background 0.15s;
-
 	i {
 		font-size: 0.75rem;
 	}
-
 	&:hover:not(:disabled),
 	&:focus-visible {
 		border-color: $theme-color;
 		background: $theme-background-color;
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 1px;
 	}
-
 	&:disabled {
 		color: $text-color-faint;
 		cursor: not-allowed;
 	}
 }
-
 // "Recent chats": the open conversation is marked; the eye previews.
 .zyra-list.vp-chats > li {
 	flex-wrap: nowrap;
-
 	> .zyra-list-main {
 		flex-basis: auto;
 	}
-
 	&.is-active strong {
 		color: $theme-color;
 	}
-
 	&.is-active .zyra-list-main span {
 		font-weight: 600;
 		color: $color-success;
 	}
 }
-
 .vp-icon-btn {
 	display: inline-grid;
 	flex: none;
@@ -758,38 +648,31 @@
 	color: $text-color-faint;
 	cursor: pointer;
 	transition: background 0.15s, color 0.15s;
-
 	i {
 		font-size: 0.875rem;
 	}
-
 	&:hover,
 	&:focus-visible {
 		background: $background-muted;
 		color: $theme-color;
 	}
 }
-
 .zyra-list.vp-scope > li {
 	align-items: flex-start;
 	flex-wrap: nowrap;
-
 	> .zyra-list-main {
 		flex-basis: auto;
-
 		strong {
 			white-space: normal;
 		}
 	}
 }
-
 // ---- Suggested by VuloPilot (the free card; Pro draws its own through the slot) ----
 .vp-suggest {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 	gap: 1rem;
 }
-
 .vp-suggest-tile {
 	display: flex;
 	flex-direction: column;
@@ -805,30 +688,25 @@
 	text-align: left;
 	cursor: pointer;
 	transition: border-color 0.15s, box-shadow 0.15s;
-
 	strong {
 		font-size: 0.9375rem;
 		font-weight: 600;
 		line-height: 1.4;
 		color: $text-color;
 	}
-
 	&:hover,
 	&:focus-visible {
 		border-color: $border-color;
 		box-shadow: $shadow-hover;
-
 		.vp-suggest-cta {
 			color: $theme-color;
 		}
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 }
-
 .vp-suggest-eyebrow {
 	display: flex;
 	align-items: center;
@@ -840,12 +718,10 @@
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	color: $sub-text-color;
-
 	.is-red & {
 		color: $color-error;
 	}
 }
-
 .vp-pro-tag {
 	display: inline-flex;
 	align-items: center;
@@ -858,17 +734,14 @@
 	letter-spacing: 0;
 	text-transform: none;
 	color: $theme-color;
-
 	i {
 		font-size: 0.6875rem;
 	}
 }
-
 .vp-suggest-detail {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-
 .vp-suggest-cta {
 	display: inline-flex;
 	align-items: center;
@@ -879,42 +752,35 @@
 	font-weight: 600;
 	color: $text-color-2;
 	transition: color 0.15s;
-
 	i {
 		font-size: 0.8125rem;
 		color: $theme-color;
 	}
 }
-
 // ---- Issues: one card of issue rows beside the chosen issue's details ----
 .vp-issues {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	scroll-margin-top: 3.5rem;
-
 	.zyra-section-head p {
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
 }
-
 .vp-issues-layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 24rem;
 	gap: 1.25rem;
 	align-items: start;
-
 	&.is-single {
 		grid-template-columns: minmax(0, 1fr);
 	}
-
 	@media (width <= 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 // Area tabs on the left, the priority switch on the right; they stack when the card is narrow.
 .vp-issue-toolbar {
 	display: flex;
@@ -924,19 +790,16 @@
 	gap: 0.75rem 1rem;
 	padding: 0 0 0.75rem;
 	border-bottom: 1px solid $border-color-soft;
-
 	.zyra-seg {
 		max-width: 100%;
 		overflow-x: auto;
 	}
 }
-
 .vp-tabs {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.375rem;
 	min-width: 0;
-
 	button {
 		display: inline-flex;
 		align-items: center;
@@ -953,59 +816,48 @@
 		white-space: nowrap;
 		cursor: pointer;
 		transition: border-color 0.15s, background 0.15s, color 0.15s;
-
 		b {
 			font-size: 0.75rem;
 			font-weight: 600;
 			color: $text-color-faint;
 		}
-
 		&:hover {
 			border-color: $border-color;
 			color: $text-color;
 		}
-
 		&:focus-visible {
 			outline: 2px solid $theme-color;
 			outline-offset: 1px;
 		}
-
 		&.is-active {
 			border-color: $text-color;
 			background: $color-shadow;
 			color: $color-on-accent;
-
 			b {
 				color: color-mix(in srgb, $color-on-accent 70%, transparent);
 			}
 		}
 	}
 }
-
 .vp-issue-list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 	transition: opacity 0.2s;
-
 	&.is-loading {
 		opacity: 0.55;
 		pointer-events: none;
 	}
-
 	li {
 		margin: 0;
-
 		+ li {
 			border-top: 1px solid $border-color-soft;
 		}
 	}
 }
-
 .vp-issue-row {
 	--sev: #{$text-color-faint};
 	--sev-bg: var(--background-color);
-
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -1019,72 +871,57 @@
 	text-align: left;
 	cursor: pointer;
 	transition: background 0.15s;
-
 	&.is-critical {
 		--sev: #{$color-error};
 		--sev-bg: #{$color-error-soft};
 	}
-
 	&.is-high {
 		--sev: var(--color-warning);
 		--sev-bg: #{$color-warning-soft};
 	}
-
 	&.is-medium {
 		--sev: var(--color-info);
 		--sev-bg: #{$color-info-soft};
 	}
-
 	&.is-low .vp-issue-meta em,
 	&.is-info .vp-issue-meta em {
 		color: $sub-text-color;
 	}
-
 	&:hover {
 		background: $background-muted;
-
 		strong {
 			color: $theme-color;
 		}
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: -2px;
 	}
-
 	// The chosen issue: tinted, and the arrow points at its details.
 	&.is-active {
 		background: $background-muted;
-
 		strong {
 			color: $theme-color;
 		}
-
 		.vp-issue-go {
 			color: $theme-color;
 			opacity: 1;
 		}
 	}
-
 	@media (width <= 600px) {
 		flex-wrap: wrap;
 		padding: 0.875rem 1rem;
-
 		.vp-issue-main {
 			flex-basis: calc(100% - 3rem);
 		}
-
 		.vp-issue-count {
 			margin-left: 2.875rem;
 		}
-
 		.vp-issue-go {
 			display: none;
 		}
 	}
 }
-
 .vp-issue-mark {
 	display: inline-grid;
 	flex: none;
@@ -1094,19 +931,16 @@
 	border-radius: $border-radius-md;
 	background: var(--sev-bg);
 	color: var(--sev);
-
 	i {
 		font-size: 0.9375rem;
 	}
 }
-
 .vp-issue-main {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	gap: 0.1875rem;
 	min-width: 0;
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
@@ -1115,7 +949,6 @@
 		transition: color 0.15s;
 	}
 }
-
 // Severity in its colour, then the area, as one quiet line above the title.
 .vp-issue-meta {
 	display: flex;
@@ -1124,7 +957,6 @@
 	gap: 0.375rem;
 	font-size: 0.75rem;
 	color: $sub-text-color;
-
 	em {
 		font-size: 0.6875rem;
 		font-style: normal;
@@ -1134,7 +966,6 @@
 		color: var(--sev);
 	}
 }
-
 .vp-issue-ai {
 	display: inline-flex;
 	align-items: center;
@@ -1146,12 +977,10 @@
 	font-weight: 600;
 	line-height: 1.6;
 	color: $theme-color;
-
 	i {
 		font-size: 0.6875rem;
 	}
 }
-
 .vp-issue-desc {
 	display: -webkit-box;
 	overflow: hidden;
@@ -1161,7 +990,6 @@
 	-webkit-line-clamp: 1;
 	-webkit-box-orient: vertical;
 }
-
 .vp-issue-count {
 	flex: none;
 	font-size: 0.8125rem;
@@ -1169,7 +997,6 @@
 	color: $text-color-2;
 	white-space: nowrap;
 }
-
 .vp-issue-go {
 	flex: none;
 	font-size: 0.625rem;
@@ -1177,16 +1004,13 @@
 	opacity: 0.6;
 	transition: color 0.15s, opacity 0.15s;
 }
-
 .vp-pager {
 	flex-wrap: wrap;
 }
-
 .vp-pager-nav {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-
 	button {
 		display: inline-grid;
 		place-items: center;
@@ -1200,31 +1024,26 @@
 		color: $text-color-2;
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s;
-
 		i {
 			font-size: 0.625rem;
 		}
-
 		&:hover:not(:disabled),
 		&:focus-visible {
 			border-color: $theme-color;
 			color: $theme-color;
 		}
-
 		&:disabled {
 			opacity: 0.4;
 			cursor: not-allowed;
 		}
 	}
 }
-
 // ---- The chosen issue's details (IssueDetailPanel, look="card") ----
 .vp-issues-detail {
 	position: sticky;
 	top: 3.5rem;
 	min-width: 0;
 	scroll-margin-top: 3.5rem;
-
 	@media (width <= 1100px) {
 		position: static;
 	}

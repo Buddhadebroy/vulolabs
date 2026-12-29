@@ -1,4 +1,3 @@
 // Notifima's dashboard insights. The rules are shared by three plugins: zyra's theme/src/_dashboard-insights.scss.
 @use '@multivendorx/zyra/scss/dashboard-insights' as *;
-
 @include insights(nf);

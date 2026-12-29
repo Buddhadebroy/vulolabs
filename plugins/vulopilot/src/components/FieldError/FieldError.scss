@@ -1,6 +1,5 @@
 @use '../config' as *;
 // FieldError.tsx: one look for every inline error in the settings.
-
 // An input and its error, stacked; the input takes the full width of the field.
 .vp-field {
 	display: flex;
@@ -10,20 +9,17 @@
 	max-width: 25rem;
 	min-width: 0;
 	margin-left: auto;
-
 	.input-wrapper,
 	.setting-form-input {
 		box-sizing: border-box;
 		width: 100%;
 		max-width: 100%;
 	}
-
 	&.is-invalid .input-wrapper {
 		border-color: $color-error;
 		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 10%, transparent);
 	}
 }
-
 .vp-field-error {
 	display: flex;
 	align-items: flex-start;
@@ -34,13 +30,11 @@
 	line-height: 1.45;
 	text-align: left;
 	color: $color-error;
-
 	i {
 		flex: none;
 		margin-top: 0.1875rem;
 		font-size: 0.8125rem;
 	}
-
 	// A whole card's error: a soft box rather than a bare line.
 	&.is-block {
 		padding: 0.625rem 0.875rem;

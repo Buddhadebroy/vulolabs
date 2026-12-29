@@ -1,20 +1,15 @@
 @use '../../components/config' as *;
-
 #security-metrics-grid-card {
 	.desc {
 		font-size: 0.75rem;
 	}
 }
-
 .sectioned-issues-table {
 	margin-top: 1.5rem;
 }
-
 .issue-detail-panel {
-
 	.issue-detail-section {
 		margin-top: 1rem;
-
 		h4 {
 			font-size: 0.75rem;
 			text-transform: uppercase;
@@ -22,25 +17,20 @@
 			color: $sub-text-color;
 			margin: 0 0 0.375rem;
 		}
-
 		p {
 			margin: 0 0 0.25rem;
 		}
 	}
-
 	.issue-detail-example-title {
 		font-weight: 600;
 	}
-
 	.issue-detail-example-desc {
 		color: $sub-text-color;
 	}
-
 	.issue-detail-where {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-
 		code {
 			background: $theme-background-color;
 			padding: 0.25rem 0.5rem;
@@ -50,29 +40,23 @@
 		}
 	}
 }
-
 .issue-detail-panel .adminfont-close {
 	cursor: pointer;
 	color: $sub-text-color;
-
 	&:hover {
 		color: $theme-color;
 	}
 }
-
 .backups-restore-confirm {
 	padding: 0.5rem;
-
 	h3 {
 		margin: 0 0 0.75rem;
 	}
-
 	p {
 		color: $sub-text-color;
 		font-size: 0.875rem;
 	}
 }
-
 .backups-restore-confirm-input {
 	width: 100%;
 	padding: 0.5rem 0.75rem;
@@ -81,19 +65,16 @@
 	margin: 0.5rem 0 1rem;
 	box-sizing: border-box;
 }
-
 .backups-restore-confirm-actions {
 	display: flex;
 	justify-content: flex-end;
 	gap: 0.625rem;
 }
-
 @keyframes vulopilot-issues-table-pulse {
 	0%,
 	100% {
 		box-shadow: 0 0 0 0 transparent;
 	}
-
 	40% {
 		box-shadow: 0 0 0 4px color-mix(in srgb, $color-shadow 35%, transparent);
 	}

@@ -1,49 +1,40 @@
 @use '../../components/config' as *;
-
 .admin-badge.badge-action-resolve {
 	color: $color-success;
 	background: color-mix(in srgb, #{$color-success} 14%, transparent);
 }
-
 .admin-badge.badge-action-fix-ai {
 	color: $color-orange;
 	background: color-mix(in srgb, $color-orange 14%, transparent);
 }
-
 .admin-badge.badge-action-ignore {
 	color: $color-error;
 	background: color-mix(in srgb, $color-error 14%, transparent);
 }
-
 .chat-thinking-spinner {
 	display: inline-block;
 	animation: chat-thinking-spin 1s linear infinite;
 }
-
 @keyframes chat-thinking-spin {
 	to {
 		transform: rotate(360deg);
 	}
 }
-
 .geo-overall-visibility {
 	display: flex;
 	align-items: center;
 	gap: 1.25rem;
 	flex-wrap: wrap;
-
 	.zyra-chart-pie-legend {
 		display: none !important;
 	}
 }
-
 .geo-fix-first-list .typography-desc {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	max-width: 32rem;
 }
-
 .geo-fix-first-copilot-banner {
 	display: flex;
 	align-items: center;
@@ -57,28 +48,23 @@
 	font-weight: 500;
 	text-decoration: none;
 }
-
 .geo-top-pages__list .title {
 	display: flex;
 	align-items: center;
 	gap: 0.375rem;
-
 	i.adminfont-check {
 		color: $color-success;
 	}
-
 	i.adminfont-error {
 		color: $color-error;
 	}
 }
-
 .geo-page-visibility-bar {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 	min-width: 8rem;
 }
-
 .geo-page-visibility-track {
 	flex: 1;
 	height: 0.5rem;
@@ -86,60 +72,48 @@
 	background: $border-color;
 	overflow: hidden;
 }
-
 .geo-page-visibility-fill {
 	height: 100%;
 	border-radius: 0.25rem;
 }
-
 .geo-page-visibility-bar.is-good .geo-page-visibility-fill {
 	background: $color-success;
 }
-
 .geo-page-visibility-bar.is-attention .geo-page-visibility-fill {
 	background: $color-orange;
 }
-
 .geo-page-visibility-bar.is-poor .geo-page-visibility-fill {
 	background: $color-error;
 }
-
 .geo-page-visibility-value {
 	font-size: 0.75rem;
 	font-weight: 600;
 	white-space: nowrap;
 }
-
 .geo-page-visibility-empty {
 	color: $sub-text-color;
 }
-
 .seo-health-score-row-value {
 	font-weight: 700;
 }
-
 .seo-health-score-row-suffix {
 	font-weight: 400;
 	color: $sub-text-color;
 	margin-left: 0.125rem;
 }
-
 .seo-issues-row-expand-trigger {
 	cursor: pointer;
 }
-
 .broken-link-continuation-row {
 	.info-item {
 		padding-left: 1.5rem;
 		opacity: 0.85;
 	}
-
 	.name {
 		font-style: italic;
 		color: $sub-text-color;
 	}
 }
-
 .broken-link-target-url {
 	display: inline-block;
 	max-width: 16rem;
@@ -148,161 +122,132 @@
 	white-space: nowrap;
 	vertical-align: bottom;
 }
-
 .redirect-stat-value {
 	font-weight: 700;
-
 	&.is-good {
 		color: $color-success;
 	}
-
 	&.is-attention {
 		color: $color-warning;
 	}
-
 	&.is-muted {
 		color: $sub-text-color;
 		font-size: 1rem;
 	}
 }
-
 .robots-blocked-count {
 	display: flex;
 	align-items: baseline;
 	gap: 0.5rem;
 	margin-bottom: 0.5rem;
-
 	.redirect-stat-value {
 		margin: 0;
 	}
 }
-
 .llms-txt-card-field {
 	.textarea-input {
 		width: 100%;
 		font-size: 0.8125rem;
 	}
 }
-
 .seo-issues-finding-title {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 	color: $sub-text-color;
 }
-
 .seo-issues-finding-arrow {
 	color: $border-color;
 	font-weight: 600;
 }
-
 .crawler-stat-value {
 	font-size: 1.5rem;
 	font-weight: 700;
 	margin-bottom: 0.25rem;
 }
-
 .crawler-change {
 	font-size: 0.75rem;
 	font-weight: 600;
-
 	&.is-up {
 		color: $color-success;
 	}
-
 	&.is-down {
 		color: $color-error;
 	}
-
 	&.is-neutral {
 		color: $sub-text-color;
 	}
 }
-
 .crawler-vendor-chart {
 	display: flex;
 	justify-content: center;
 	margin-bottom: 0.75rem;
 }
-
 .crawler-vendor-legend {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
 }
-
 .crawler-vendor-legend-row {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 	font-size: 0.8125rem;
 }
-
 .crawler-vendor-dot {
 	width: 0.625rem;
 	height: 0.625rem;
 	border-radius: 50%;
 	flex-shrink: 0;
 }
-
 .crawler-vendor-name {
 	flex: 1;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .crawler-vendor-count {
 	color: $sub-text-color;
 	font-size: 0.75rem;
 	white-space: nowrap;
 }
-
 .visibility-source-dummy {
 	font-size: 0.8125rem;
 }
-
 .visibility-source-dummy-total {
 	font-size: 2rem;
 	font-weight: 700;
 	margin-bottom: 0.75rem;
 }
-
 .visibility-source-dummy-row {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	padding: 0.5rem 0;
 }
-
 .visibility-source-dummy-dot {
 	width: 0.625rem;
 	height: 0.625rem;
 	border-radius: 0.1875rem;
 }
-
 .visibility-source-dummy-name {
 	width: 7rem;
 }
-
 .visibility-source-dummy-bar {
 	flex: 1;
 	height: 0.5rem;
 	background: $background-color;
 	border-radius: 0.25rem;
 	overflow: hidden;
-
 	span {
 		display: block;
 		height: 100%;
 	}
 }
-
 .crawler-table {
 	width: 100%;
 	font-size: 0.8125rem;
 	border-collapse: collapse;
-
 	th {
 		text-align: left;
 		color: $sub-text-color;
@@ -311,36 +256,30 @@
 		padding-bottom: 0.5rem;
 		border-bottom: $border-light-small;
 	}
-
 	td {
 		padding: 0.5rem 0;
 		border-bottom: $border-light-small;
 	}
-
 	tr:last-child td {
 		border-bottom: none;
 	}
 }
-
 .crawler-table-url {
 	max-width: 16rem;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .crawler-view-all-link {
 	display: inline-block;
 	margin-top: 0.75rem;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: $theme-color;
-
 	&:hover {
 		text-decoration: underline;
 	}
 }
-
 .schema-view-pages-link {
 	display: inline-flex;
 	align-items: center;
@@ -353,61 +292,50 @@
 	font-weight: 500;
 	font-size: inherit;
 	text-decoration: none;
-
 	&:hover {
 		text-decoration: underline;
 	}
-
 	i {
 		font-size: 0.75rem;
 	}
-
 	&.is-active {
 		text-decoration: underline;
 	}
 }
-
 .schema-detail-stats {
 	display: flex;
 	align-items: center;
 	gap: 0.625rem;
 	flex-wrap: wrap;
 	margin-bottom: 1rem;
-
 	.desc {
 		margin: 0;
 	}
 }
-
 .schema-detail-pages-heading {
 	font-weight: 600;
 	font-size: 0.8125rem;
 	margin-bottom: 0.5rem;
 }
-
 .schema-view-pages-actions {
 	display: flex;
 	gap: 0.75rem;
 	flex-shrink: 0;
 	font-size: 0.8125rem;
-
 	a {
 		color: $theme-color;
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
 }
-
 .schema-inspector-validator-hint {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	margin-top: 0.75rem;
 }
-
 .schema-knowledge-inline-section-heading {
 	display: flex;
 	align-items: center;
@@ -415,19 +343,16 @@
 	margin: 2rem 0 1rem;
 	padding-top: 2rem;
 	border-top: $border-light-small;
-
 	h2 {
 		margin: 0;
 		font-size: 1.125rem;
 	}
 }
-
 .schema-knowledge-section:first-child .schema-knowledge-inline-section-heading {
 	margin-top: 0;
 	padding-top: 0;
 	border-top: none;
 }
-
 .schema-inspector-check-list {
 	list-style: none;
 	margin: 0;
@@ -435,7 +360,6 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
-
 	li {
 		display: flex;
 		align-items: flex-start;
@@ -443,53 +367,42 @@
 		font-size: 0.8125rem;
 	}
 }
-
 .schema-inspector-check-icon--good {
 	color: $color-success;
 }
-
 .schema-inspector-check-icon--warn {
 	color: $color-orange;
 }
-
 .schema-inspector-check-icon--bad {
 	color: $color-error;
 }
-
 .schema-inspector-view-problems {
 	margin-top: 0.75rem;
 }
-
 .schema-inspector-preview {
 	border: $border-light-small;
 	border-radius: $border-radius-md;
 	padding: 0.875rem 1rem;
 }
-
 .schema-inspector-preview-title {
 	font-weight: 600;
 	margin-bottom: 0.25rem;
 }
-
 .schema-inspector-jsonld-actions {
 	display: flex;
 	gap: 0.5rem;
-
 	// Same real breathing room `.rt-editor-actions`'s own `margin-top`
 	// gives its own button-then-editor pairing (CrawlRobotsSitemapSection.tsx's
 	// "Test robots.txt") - without this the buttons sit flush against the
 	// "JSON-LD" label above and the code block right below.
 	margin: 0.625rem 0;
 }
-
 .schema-inspector-jsonld-block {
 	margin: 0 0 0.75rem;
-
 	&:last-child {
 		margin-bottom: 0;
 	}
 }
-
 .aeo-engine-testing-controls {
 	display: flex;
 	align-items: center;
@@ -497,11 +410,9 @@
 	flex-wrap: wrap;
 	margin-bottom: 1rem;
 }
-
 .aeo-engine-testing-answer-label {
 	margin-top: 0.75rem;
 }
-
 .aeo-engine-testing-answer {
 	margin: 0.25rem 0 0;
 	padding: 0.625rem 0.875rem;
@@ -511,25 +422,21 @@
 	font-style: italic;
 	color: $sub-text-color;
 }
-
 .keywords-connected-row {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	margin-bottom: 1rem;
 	flex-wrap: wrap;
-
 	i {
 		margin-right: 0.25rem;
 	}
 }
-
 .keyword-stat-card {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
 }
-
 .keyword-stat-header {
 	display: flex;
 	align-items: center;
@@ -537,78 +444,64 @@
 	color: $sub-text-color;
 	font-size: 0.75rem;
 	font-weight: 500;
-
 	i {
 		font-size: 0.9375rem;
 		color: $theme-color;
 	}
 }
-
 .keyword-stat-value {
 	font-size: 1.5rem;
 	font-weight: 700;
 	line-height: 1.2;
 }
-
 .keyword-stat-note {
 	color: $sub-text-color;
 	font-size: 0.6875rem;
 }
-
 .keyword-stat-sparkline {
 	margin-top: 0.25rem;
 }
-
 .keyword-change-new {
 	color: $theme-color;
 	font-size: 0.75rem;
 	font-weight: 600;
 }
-
 .keyword-view-page-link {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	color: $theme-color;
-
 	i {
 		font-size: 0.9375rem;
 	}
 }
-
 .broken-link-redirect-form {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
 }
-
 .broken-link-redirect-note {
 	margin-top: -0.5rem;
 }
-
 .broken-link-redirect-actions {
 	display: flex;
 	justify-content: flex-end;
 	gap: 0.625rem;
 	margin-top: 0.5rem;
 }
-
 .aeo-score-summary {
 	display: flex;
 	gap: 2rem;
 }
-
 .aeo-score-summary-gauge {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	flex: 0 0 14rem;
 }
-
 .geo-score-breakdown-table {
 	width: 100%;
 	border-collapse: collapse;
-
 	th,
 	td {
 		text-align: left;
@@ -616,17 +509,14 @@
 		border-bottom: 1px solid $border-color;
 		font-size: 0.8125rem;
 	}
-
 	th {
 		color: $sub-text-color;
 		font-weight: 600;
 	}
-
 	tr:last-child td {
 		border-bottom: none;
 	}
 }
-
 .admin-main-wrapper {
         .card-wrapper {
             &.row {
@@ -635,13 +525,11 @@
             }
         }
     }
-
 .business-name-panel {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-
 .business-name-panel-summary {
 	display: flex;
 	align-items: flex-start;
@@ -651,13 +539,11 @@
 	border-radius: $border-radius-md;
 	padding: 1rem;
 }
-
 .business-name-panel-summary-left {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 }
-
 .business-name-panel-summary-icon {
 	width: 2.25rem;
 	height: 2.25rem;
@@ -670,25 +556,20 @@
 	font-size: 1rem;
 	flex-shrink: 0;
 }
-
 .business-name-panel-summary-label {
 	color: $sub-text-color;
 	font-size: 0.75rem;
 }
-
 .business-name-panel-summary-value {
 	font-weight: 600;
 }
-
 .business-name-panel-summary-right {
 	text-align: right;
-
 	.desc {
 		margin-top: 0.25rem;
 		font-size: 0.75rem;
 	}
 }
-
 .business-name-panel-section {
 	h4 {
 		display: flex;
@@ -698,7 +579,6 @@
 		font-size: 0.875rem;
 	}
 }
-
 .business-name-panel-sources {
 	display: flex;
 	flex-direction: column;
@@ -707,18 +587,15 @@
 	border-radius: $border-radius-md;
 	overflow: hidden;
 }
-
 .business-name-panel-source-row {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	padding: 0.75rem;
-
 	&:not(:last-child) {
 		border-bottom: $border-light-small;
 	}
 }
-
 .business-name-panel-source-icon {
 	width: 2.25rem;
 	height: 2.25rem;
@@ -730,38 +607,31 @@
 	background: $theme-background-color;
 	color: $theme-color;
 	font-size: 1rem;
-
 	&.is-good {
 		background: $background-color;
 		color: $color-success;
 	}
-
 	&.is-muted {
 		background: $theme-background-color;
 		color: $sub-text-color;
 	}
-
 	&.color-green {
 		background: $background-color;
 		color: $color-success;
 	}
-
 	&.color-blue {
 		background: $background-muted;
 		color: $color-info;
 	}
-
 	&.color-indigo {
 		background: $background-muted;
 		color: $theme-color;
 	}
-
 	&.color-purple {
 		background: $background-muted;
 		color: $theme-color;
 	}
 }
-
 .business-name-panel-source-main {
 	flex: 1;
 	min-width: 0;
@@ -769,27 +639,22 @@
 	flex-direction: column;
 	gap: 0.25rem;
 }
-
 .business-name-panel-source-label {
 	font-weight: 600;
 }
-
 .business-name-panel-source-chevron {
 	color: $sub-text-color;
 	font-size: 0.75rem;
 }
-
 .business-name-panel-source-issues {
 	margin: 0.25rem 0 0;
 	padding-left: 1.125rem;
 	font-size: 0.75rem;
 	color: $sub-text-color;
-
 	li {
 		list-style: disc;
 	}
 }
-
 .business-name-panel-tip,
 .business-name-panel-recommendation {
 	display: flex;
@@ -797,33 +662,27 @@
 	gap: 0.625rem;
 	border-radius: $border-radius-md;
 	padding: 0.875rem;
-
 	.desc {
 		margin: 0.25rem 0 0;
 	}
 }
-
 .business-name-panel-tip {
 	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 }
-
 .business-name-panel-recommendation {
 	background: $background-color;
 	color: $color-success;
 }
-
 .kg-diagram-wrap {
 	position: relative;
 	height: 12.5rem;
 }
-
 .kg-diagram-lines {
 	position: absolute;
 	inset: 0;
 	width: 100%;
 	height: 100%;
-
 	line {
 		stroke: $theme-color;
 		stroke-width: 0.4;
@@ -832,7 +691,6 @@
 		vector-effect: non-scaling-stroke;
 	}
 }
-
 .kg-diagram-node {
 	position: absolute;
 	display: flex;
@@ -842,7 +700,6 @@
 	text-align: center;
 	transform: translate(-50%, -50%);
 }
-
 .kg-diagram-node--center {
 	left: 50%;
 	top: 50%;
@@ -853,7 +710,6 @@
 	border-radius: $border-radius-medium;
 	padding: 0.625rem 0.5rem;
 }
-
 .kg-diagram-node-center-icon {
 	display: flex;
 	align-items: center;
@@ -865,7 +721,6 @@
 	color: $theme-color;
 	font-size: 0.8125rem;
 }
-
 .kg-diagram-node-center-name {
 	font-size: 0.625rem;
 	font-weight: 700;
@@ -874,21 +729,17 @@
 	white-space: nowrap;
 	max-width: 100%;
 }
-
 .kg-diagram-node-center-sub {
 	font-size: 0.5625rem;
 	color: $theme-color;
 }
-
 .kg-diagram-node--satellite {
 	width: 5rem;
 }
-
 .kg-diagram-node-label {
 	font-size: 0.5625rem;
 	color: $sub-text-color;
 }
-
 .kg-diagram-node-box {
 	width: 100%;
 	background: $color-white;
@@ -899,18 +750,15 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 0.125rem;
-
 	&.is-missing {
 		background: $color-warning-soft;
 		border: 1.5px dashed $color-warning;
 	}
-
 	&.is-na {
 		background: $theme-background-color;
 		border-style: dashed;
 	}
 }
-
 .kg-diagram-node-value {
 	font-size: 0.625rem;
 	font-weight: 600;
@@ -919,28 +767,23 @@
 	white-space: nowrap;
 	max-width: 100%;
 }
-
 .kg-diagram-node-missing-text {
 	font-size: 0.625rem;
 	font-weight: 600;
 	color: $color-warning;
 }
-
 .kg-diagram-node-na-text {
 	font-size: 0.625rem;
 	color: $sub-text-color;
 }
-
 .kg-diagram-node-cta {
 	font-size: 0.625rem;
 	font-weight: 600;
 	color: $theme-color;
-
 	&:hover {
 		text-decoration: underline;
 	}
 }
-
 .broken-link-fix-static-value {
 	margin: 0;
 	padding: 0.5rem 0.75rem;
@@ -950,19 +793,15 @@
 	font-size: 0.875rem;
 	word-break: break-all;
 }
-
 .brand-authority-trends-dummy {
 	cursor: pointer;
-
 	.recharts-wrapper {
 		pointer-events: none;
 	}
 }
-
 .brand-knowledge-panel-dummy {
 	cursor: pointer;
 }
-
 .brand-knowledge-panel-dummy-list {
 	list-style: none;
 	margin: 0.75rem 0 0;
@@ -972,7 +811,6 @@
 	gap: 0.5rem;
 	pointer-events: none;
 }
-
 .brand-knowledge-panel-dummy-item {
 	display: flex;
 	align-items: center;
@@ -982,7 +820,6 @@
 	border-radius: $border-radius-small;
 	background: $background-white;
 }
-
 .brand-knowledge-panel-dummy-icon {
 	flex-shrink: 0;
 	display: flex;
@@ -993,12 +830,10 @@
 	border-radius: 50%;
 	background: color-mix(in srgb, $color-warning 14%, transparent);
 	color: $color-warning;
-
 	i {
 		font-size: 1rem;
 	}
 }
-
 .brand-knowledge-panel-dummy-title {
 	flex: 1;
 	min-width: 0;
@@ -1009,46 +844,37 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .brand-offsite-mentions-dummy {
 	cursor: pointer;
 }
-
 .brand-offsite-mentions-dummy-summary {
 	display: flex;
 	gap: 2rem;
 	margin-bottom: 1rem;
 }
-
 .brand-offsite-mentions-dummy-stat {
 	display: flex;
 	flex-direction: column;
 }
-
 .brand-offsite-mentions-dummy-value {
 	font-size: 1.5rem;
 	font-weight: 700;
 	color: $text-color;
 }
-
 .brand-offsite-mentions-dummy-list {
 	pointer-events: none;
 }
-
 .brand-competitor-comparison-dummy {
 	cursor: pointer;
 }
-
 .brand-competitor-comparison-dummy-table-wrapper {
 	overflow-x: auto;
 	pointer-events: none;
 }
-
 .brand-competitor-comparison-dummy-table {
 	width: 100%;
 	border-collapse: collapse;
 	font-size: 0.8125rem;
-
 	th,
 	td {
 		padding: 0.5rem 0.75rem;
@@ -1056,30 +882,24 @@
 		text-align: left;
 		white-space: nowrap;
 	}
-
 	th {
 		color: $sub-text-color;
 		font-weight: 600;
 	}
 }
-
 .brand-competitor-comparison-dummy-row-self {
 	background: $theme-background-color;
 	font-weight: 600;
 }
-
 // Crawl & URLs → Overall Crawl Health: the line under each check is its result, in the quiet text colour.
-
 // Brand Visibility: Brand, Trust and Authority, each a card with its ring on the right.
 .admin-main-wrapper.admin-main-wrapper .vp-brand-scores {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1rem;
-
 	@media (width <= 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-
 	.vp-brand-score {
 		display: flex;
 		align-items: center;
@@ -1090,34 +910,28 @@
 		border-radius: 0.625rem;
 		background: $background-white;
 		box-shadow: $shadow-small;
-
 		&:nth-child(1) .vp-brand-score-icon {
 			background: $theme-background-color;
 			color: $theme-color;
 		}
-
 		&:nth-child(2) .vp-brand-score-icon {
 			background: $color-info-soft;
 			color: $color-info;
 		}
-
 		&:nth-child(3) .vp-brand-score-icon {
 			background: color-mix(in srgb, $accent-color 10%, $background-white);
 			color: $accent-color;
 		}
 	}
-
 	.vp-brand-score-text {
 		flex: 1;
 		min-width: 0;
-
 		h3 {
 			margin: 0.625rem 0 0.25rem;
 			font-size: 0.9375rem;
 			font-weight: 650;
 			color: $text-color;
 		}
-
 		p {
 			margin: 0;
 			font-size: 0.8125rem;
@@ -1125,7 +939,6 @@
 			color: $sub-text-color;
 		}
 	}
-
 	.vp-brand-score-icon {
 		display: inline-flex;
 		align-items: center;
@@ -1134,7 +947,6 @@
 		height: 2.25rem;
 		border-radius: $border-radius-md;
 	}
-
 	.vp-brand-score-skel {
 		flex: 0 0 auto;
 		width: 6rem;
@@ -1143,7 +955,6 @@
 		background: $background-color;
 	}
 }
-
 // ---- Business Identity & Schema ----
 // A numbered heading over each half of the page.
 .admin-main-wrapper.admin-main-wrapper .vp-schema-section {
@@ -1151,21 +962,18 @@
 	align-items: center;
 	gap: 0.75rem;
 	margin: 0.5rem 0 -0.25rem;
-
 	h2 {
 		margin: 0;
 		font-size: 1.0625rem;
 		font-weight: 700;
 		color: $text-color;
 	}
-
 	p {
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-schema-section-step {
 	display: inline-flex;
 	flex: 0 0 auto;
@@ -1179,19 +987,16 @@
 	font-weight: 700;
 	color: $theme-color;
 }
-
 // Business profile: the score and progress on the left, the checklist on the right.
 .admin-main-wrapper.admin-main-wrapper .vp-profile-hero {
 	display: grid;
 	grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr);
 	gap: 2rem;
 	align-items: start;
-
 	@media (width <= 1000px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-hero-summary {
 	display: flex;
 	flex-direction: column;
@@ -1201,7 +1006,6 @@
 	border-radius: 0.625rem;
 	background: linear-gradient(180deg, $background-muted, $background-white);
 	text-align: center;
-
 	> p {
 		max-width: 16rem;
 		margin: 0;
@@ -1210,18 +1014,15 @@
 		color: $sub-text-color;
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-progress {
 	width: 100%;
 	max-width: 16rem;
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: $text-color;
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-progress-bar {
 	display: block;
 	height: 0.4375rem;
@@ -1229,7 +1030,6 @@
 	overflow: hidden;
 	border-radius: 1rem;
 	background: $border-color-soft;
-
 	i {
 		display: block;
 		height: 100%;
@@ -1237,7 +1037,6 @@
 		background: linear-gradient(90deg, $theme-color, $theme-color);
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-cta {
 	display: inline-flex;
 	align-items: center;
@@ -1249,14 +1048,12 @@
 	font-weight: 600;
 	color: $color-on-accent;
 	text-decoration: none;
-
 	&:hover,
 	&:focus {
 		background: color-mix(in srgb, $theme-color 86%, $color-shadow);
 		color: $color-on-accent;
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-checklist {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1264,11 +1061,9 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	@media (width <= 700px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-
 	li {
 		display: grid;
 		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
@@ -1280,14 +1075,12 @@
 		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
 		background: $background-white;
-
 		&.is-missing {
 			border-color: $color-warning-soft;
 			background: $color-warning-soft;
 		}
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-check-icon {
 	display: inline-flex;
 	grid-row: 1 / span 2;
@@ -1298,30 +1091,25 @@
 	border-radius: $border-radius-md;
 	background: $color-success-soft;
 	color: $color-success;
-
 	.is-missing & {
 		background: $color-warning-soft;
 		color: $color-orange;
 	}
-
 	.is-na & {
 		background: $background-color;
 		color: $sub-text-color;
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-check-text {
 	display: flex;
 	grid-row: 1 / span 2;
 	flex-direction: column;
 	min-width: 0;
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: $text-color;
 	}
-
 	span {
 		overflow: hidden;
 		font-size: 0.8125rem;
@@ -1329,36 +1117,30 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-
 	em {
 		font-style: normal;
 		color: $text-color-faint;
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-check-state {
 	justify-self: end;
 	padding: 0.0625rem 0.5rem;
 	border-radius: 1rem;
 	font-size: 0.6875rem;
 	font-weight: 600;
-
 	&.is-found {
 		background: $color-success-soft;
 		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
-
 	&.is-missing {
 		background: $color-warning-soft;
 		color: $color-orange;
 	}
-
 	&.is-na {
 		background: $background-color;
 		color: $sub-text-color;
 	}
 }
-
 .admin-main-wrapper.admin-main-wrapper .vp-profile-check-action {
 	grid-column: 3;
 	justify-self: end;
@@ -1370,7 +1152,6 @@
 	font-weight: 600;
 	color: $theme-color;
 	cursor: pointer;
-
 	&:hover {
 		text-decoration: underline;
 	}

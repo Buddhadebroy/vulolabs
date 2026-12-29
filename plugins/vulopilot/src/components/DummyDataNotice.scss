@@ -1,5 +1,4 @@
 @use './config' as *;
-
 .dummy-data-notice {
 	display: flex;
 	align-items: center;
@@ -10,14 +9,12 @@
 	background: color-mix(in srgb, $color-warning 8%, transparent);
 	color: $sub-text-color;
 	font-size: 0.8125rem;
-
 	> i {
 		flex-shrink: 0;
 		font-size: 1rem;
 		color: $sub-text-color;
 	}
 }
-
 .dummy-data-notice-divider {
 	flex-shrink: 0;
 	align-self: stretch;

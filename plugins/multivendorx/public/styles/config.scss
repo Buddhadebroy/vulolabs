@@ -9,26 +9,21 @@
     animation: skeleton-loading 1.4s ease infinite;
     font-size: inherit;
     line-height: inherit;
-
     &-text {
         height: 1em;
         border-radius: 0.313rem;
     }
-
     &-rectangular {
         border-radius: 0.313rem;
     }
-
     &-circular {
         border-radius: 50%;
     }
 }
-
 @keyframes skeleton-loading {
     0% {
         background-position: 100% 0;
     }
-
     100% {
         background-position: -100% 0;
     }

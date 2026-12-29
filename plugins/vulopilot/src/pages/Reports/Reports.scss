@@ -1,10 +1,8 @@
 @use '../../components/config' as *;
-
 .reports-overview-actions {
 	display: flex;
 	gap: 0.625rem;
 }
-
 .recent-reports-row-period-label {
 	margin: 0;
 	font-size: 0.6875rem;
@@ -13,17 +11,14 @@
 	letter-spacing: 0.03em;
 	color: $sub-text-color;
 }
-
 .recent-reports-row-period-value {
 	margin: 0.125rem 0 0;
 	font-size: 0.8125rem;
 }
-
 .reports-schedules-list {
 	display: flex;
 	flex-direction: column;
 }
-
 .reports-schedules-row {
 	display: grid;
 	grid-template-columns: minmax(9rem, 1.5fr) auto auto auto minmax(9rem, 1.5fr) auto minmax(16rem, 2fr);
@@ -31,34 +26,28 @@
 	gap: 0.875rem;
 	padding: 0.75rem 0;
 	border-bottom: $border-light-small;
-
 	&:last-child {
 		border-bottom: none;
 		padding-bottom: 0;
 	}
-
 	@media (max-width: 782px) {
 		grid-template-columns: 1fr;
 		justify-items: flex-start;
 	}
 }
-
 .reports-schedules-row-actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	justify-content: flex-end;
-
 	@media (max-width: 782px) {
 		justify-content: flex-start;
 	}
 }
-
 .reports-schedules-row-name {
 	font-weight: 600;
 	font-size: 0.875rem;
 }
-
 .reports-schedules-row-recipients {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
@@ -67,16 +56,13 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .reports-dummy-content {
 	pointer-events: none;
 }
-
 .reports-dummy-rows {
 	display: flex;
 	flex-direction: column;
 }
-
 .reports-dummy-row {
 	display: grid;
 	grid-template-columns: 1.5rem minmax(10rem, 2fr) auto auto minmax(6rem, 1fr) auto;
@@ -84,40 +70,33 @@
 	gap: 0.875rem;
 	padding: 0.75rem 0;
 	border-bottom: $border-light-small;
-
 	&:last-child {
 		border-bottom: none;
 		padding-bottom: 0;
 	}
-
 	@media (max-width: 782px) {
 		grid-template-columns: 1fr;
 		justify-items: flex-start;
 	}
 }
-
 .reports-dummy-row-icon {
 	color: $sub-text-color;
 }
-
 .reports-dummy-row-main {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
 }
-
 .reports-dummy-row-name {
 	font-weight: 600;
 	font-size: 0.875rem;
 }
-
 .reports-dummy-row-period,
 .reports-dummy-row-date,
 .reports-dummy-row-actions {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-
 .history-toolbar {
 	display: flex;
 	flex-wrap: wrap;
@@ -126,17 +105,14 @@
 	gap: 0.625rem;
 	width: 100%;
 }
-
 .category-filter{
 	margin-bottom: 1rem;
 }
-
 .create-report-progress-title {
 	margin: 0 0 0.875rem;
 	font-weight: 700;
 	font-size: 1rem;
 }
-
 .create-report-progress-steps {
 	list-style: none;
 	margin: 0;
@@ -145,42 +121,34 @@
 	flex-direction: column;
 	gap: 0.625rem;
 }
-
 .create-report-progress-step {
 	display: flex;
 	align-items: center;
 	gap: 0.625rem;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
-
 	&.is-done {
 		color: $text-color;
-
 		i {
 			color: $color-success;
 		}
 	}
-
 	&.is-active {
 		color: $text-color;
 		font-weight: 600;
-
 		i {
 			color: $theme-color;
 		}
 	}
 }
-
 .create-report-success-message {
 	margin: 0 0 1rem;
 	color: $sub-text-color;
 }
-
 .create-report-success-details {
 	display: flex;
 	flex-direction: column;
 	gap: 0.625rem;
-
 	> div {
 		display: flex;
 		align-items: center;
@@ -190,25 +158,20 @@
 		border-bottom: $border-light-small;
 		font-size: 0.8125rem;
 	}
-
 	> div:last-child {
 		border-bottom: none;
 		padding-bottom: 0;
 	}
 }
-
 .create-report-success-label {
 	color: $sub-text-color;
 }
-
 .create-report-success-value {
 	text-align: right;
 }
-
 .create-report-popup,
 .schedule-report-popup {
 	.popup-content[data-position="lightbox"] .popup-body {
 		padding-bottom: 7rem;
 	}
 }
-

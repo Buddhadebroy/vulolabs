@@ -1,5 +1,4 @@
 @use './config' as *;
-
 .info-banner {
     position: relative;
     display: flex;
@@ -13,12 +12,10 @@
     background-size: cover;
     overflow: hidden;
     border: 0.063rem solid color-mix(in srgb, $theme-color 10%, $background-white);
-
     @media (width <= 782px) {
         flex-wrap: wrap;
     }
 }
-
 .info-banner-icon {
        flex-shrink: 0;
     display: flex
@@ -32,59 +29,48 @@
     color: $theme-color;
     font-size: 1.813rem;
 }
-
 .info-banner-content {
     flex: 1;
     min-width: 0;
 }
-
 .info-banner-title {
     font-weight: 500;
     font-size: 1.25rem;
     padding-bottom: 0.313rem;
 }
-
 .info-banner-illustration {
     flex-shrink: 0;
     height: 5.5rem;
     width: auto;
-
     @media (width <= 782px) {
         display: none;
     }
 }
-
 .info-banner-action {
     flex-shrink: 0;
 }
-
 .info-banner-close {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
     cursor: pointer;
     color: $sub-text-color;
-
     &:hover {
         color: $text-color;
     }
 }
-
 // ---- State, pill and facts (BackupProtectionNotice) ----
 .info-banner {
 	padding-top: 1rem;
 	padding-bottom: 1rem;
-
 	&.is-warn .info-banner-icon {
 		background: $color-warning-soft;
 		color: $color-warning;
 	}
-
 	&.is-good .info-banner-icon {
 		background: $color-success-soft;
 		color: $color-success;
 	}
-
 	.info-banner-title {
 		display: flex;
 		flex-wrap: wrap;
@@ -93,12 +79,10 @@
 		padding-bottom: 0.25rem;
 		font-weight: 600;
 	}
-
 	.info-banner-action .admin-btn + .admin-btn {
 		margin-left: 0.5rem;
 	}
 }
-
 .info-banner-pill {
 	display: inline-flex;
 	align-items: center;
@@ -108,7 +92,6 @@
 	font-size: 0.75rem;
 	font-weight: 600;
 	line-height: 1.4;
-
 	&::before {
 		content: '';
 		width: 0.4375rem;
@@ -116,18 +99,15 @@
 		border-radius: 50%;
 		background: currentcolor;
 	}
-
 	&.is-warn {
 		background: $color-warning-soft;
 		color: $color-warning;
 	}
-
 	&.is-good {
 		background: $color-success-soft;
 		color: $color-success;
 	}
 }
-
 .info-banner-meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -137,19 +117,16 @@
 	list-style: none;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
-
 	li {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
 		margin: 0;
 	}
-
 	i {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	strong {
 		font-weight: 600;
 		color: $text-color;

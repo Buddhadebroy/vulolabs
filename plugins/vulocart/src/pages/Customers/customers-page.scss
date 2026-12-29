@@ -2,7 +2,6 @@
 .vulocart-customer-orders-table {
 	width: 100%;
 	border-collapse: collapse;
-
 	th, td {
 		text-align: left;
 		padding: 8px 0.625rem;
@@ -10,34 +9,28 @@
 		font-size: 0.812rem;
 	}
 }
-
 .vulocart-customer-notes {
 	list-style: none;
 	margin: 0.75rem 0 0;
 	padding: 0;
-
 	li {
 		padding: 8px 0;
 		border-top: 1px solid $border-color-soft;
 		font-size: 0.812rem;
-
 		p {
 			margin: 0 0 4px;
 		}
-
 		span {
 			color: $text-color-faint;
 			font-size: 0.688rem;
 			margin-right: 8px;
 		}
-
 		a {
 			font-size: 0.688rem;
 			color: $color-error;
 		}
 	}
 }
-
 // Customer cell in the customers list: avatar, then name, email and badges.
 .vulocart-cust-cell {
 	display: flex;
@@ -46,7 +39,6 @@
 	min-width: 0;
 	padding: 0.25rem 0;
 }
-
 // Single customer page. The header is Products' own (breadcrumb, title, pills); under it one summary band
 // answers "how valuable is this customer" at a glance, then orders (main) beside profile, addresses, notes.
 .vulocart-cust-summary {
@@ -57,34 +49,28 @@
 	border-radius: $border-radius-medium;
 	background: $background-white;
 	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
-
 	@media (max-width: 960px) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-
 .vulocart-cust-summary-item {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
 	padding: 1rem 1.5rem;
 	border-left: 1px solid $border-color-soft;
-
 	&:first-child {
 		border-left: 0;
 	}
-
 	@media (max-width: 960px) {
 		&:nth-child(odd) {
 			border-left: 0;
 		}
-
 		&:nth-child(n + 3) {
 			border-top: 1px solid $border-color-soft;
 		}
 	}
 }
-
 .vulocart-cust-summary-label {
 	font-size: 0.6875rem;
 	font-weight: 600;
@@ -92,25 +78,21 @@
 	text-transform: uppercase;
 	color: $sub-text-color;
 }
-
 .vulocart-cust-summary-value {
 	font-size: 1.5rem;
 	font-weight: 700;
 	line-height: 1.2;
 	color: $text-color;
 }
-
 .vulocart-cust-summary-hint {
 	font-size: 0.75rem;
 	color: $text-color-faint;
 }
-
 .vulocart-cust-addresses {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 0.75rem;
 }
-
 .vulocart-cust-address {
 	display: flex;
 	flex-direction: column;
@@ -119,22 +101,18 @@
 	border: 1px solid $border-color;
 	border-radius: $border-radius-md;
 	background: $background-muted;
-
 	p {
 		margin: 0;
 		font-size: 0.8125rem;
 	}
-
 	// "From order #…" links to the order.
 	a.admin-badge {
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
 }
-
 .vulocart-cust-address-head,
 .vulocart-cust-note-meta {
 	display: flex;
@@ -142,7 +120,6 @@
 	justify-content: space-between;
 	gap: 0.5rem;
 }
-
 .vulocart-cust-icon-button {
 	padding: 0.25rem;
 	border: 0;
@@ -150,17 +127,14 @@
 	background: transparent;
 	color: $text-color-faint;
 	cursor: pointer;
-
 	&:hover {
 		background: $color-error-soft;
 		color: $color-error;
 	}
 }
-
 .vulocart-cust-wide {
 	grid-column: 1 / -1;
 }
-
 .vulocart-customer-orders-table {
 	th {
 		font-size: 0.6875rem;
@@ -169,24 +143,20 @@
 		text-transform: uppercase;
 		color: $sub-text-color;
 	}
-
 	tbody tr:hover {
 		background: $background-muted;
 	}
 }
-
 .vulocart-customer-notes li {
 	margin-top: 0.5rem;
 	padding: 0.625rem 0.75rem;
 	border: 1px solid $border-color;
 	border-radius: $border-radius-md;
 	background: $background-muted;
-
 	p {
 		white-space: pre-wrap;
 	}
 }
-
 // ---- In the dashboard's look (Dashboard/dashboard.scss): hairline cards, sentence-case labels, pastel avatar ----
 .vulocart-customer-detail {
 	.vulocart-cust-hero {
@@ -194,12 +164,10 @@
 		align-items: center;
 		gap: 0.875rem;
 		min-width: 0;
-
 		> div {
 			min-width: 0;
 		}
 	}
-
 	.vulocart-cust-avatar.zyra-avatar {
 		flex: 0 0 auto;
 		width: 3.25rem;
@@ -207,24 +175,20 @@
 		border-radius: 50%;
 		font-size: 1.0625rem;
 	}
-
 	.vulocart-cust-since {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	.vulocart-cust-summary {
 		border-color: $border-color;
 		border-radius: 14px;
 		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
 	}
-
 	.vulocart-cust-summary-item {
 		gap: 0.125rem;
 		padding: 1.125rem 1.25rem 1rem;
 		border-color: $border-color-soft;
 	}
-
 	.vulocart-cust-summary-label {
 		font-size: 0.8125rem;
 		font-weight: 500;
@@ -232,7 +196,6 @@
 		text-transform: none;
 		color: $sub-text-color;
 	}
-
 	.vulocart-cust-summary-value {
 		font-size: 1.375rem;
 		font-weight: 700;
@@ -240,12 +203,10 @@
 		color: $text-color;
 		font-variant-numeric: tabular-nums;
 	}
-
 	.vulocart-cust-summary-hint {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	.vulocart-customer-orders-table {
 		th,
 		td {
@@ -254,33 +215,27 @@
 			font-size: 0.875rem;
 			color: $text-color;
 		}
-
 		th {
 			padding-top: 0.25rem;
 			font-size: 0.6875rem;
 			letter-spacing: 0.06em;
 			color: $sub-text-color;
 		}
-
 		tbody tr:last-child td {
 			border-bottom: 0;
 		}
-
 		tbody tr:hover {
 			background: $background-muted;
 		}
 	}
-
 	.vulocart-cust-order-link {
 		font-weight: 600;
 		color: $theme-color;
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
-
 	.vc-table-empty.is-compact {
 		padding: 1rem 1rem 0.5rem;
 	}

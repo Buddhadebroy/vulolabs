@@ -1,5 +1,4 @@
 @use '../config.scss' as *;
-
 // Settings → Migration: one card - what the import does and its button, then the SEO plugins whose data was found.
 .admin-main-wrapper.admin-main-wrapper .vp-migrate {
 	box-sizing: border-box;
@@ -8,7 +7,6 @@
 	border-radius: 0.625rem;
 	background: $background-white;
 	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
-
 	.vp-migrate-head {
 		display: grid;
 		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
@@ -16,17 +14,14 @@
 		align-items: center;
 		padding-bottom: 1rem;
 		border-bottom: 1px solid $border-color-soft;
-
 		@media (width <= 782px) {
 			grid-template-columns: 2.25rem minmax(0, 1fr);
-
 			> .buttons-wrapper,
 			> div:last-child {
 				grid-column: 2;
 			}
 		}
 	}
-
 	.vp-migrate-icon {
 		display: flex;
 		align-items: center;
@@ -39,10 +34,8 @@
 		font-size: 1.125rem;
 		color: $theme-color;
 	}
-
 	.vp-migrate-text {
 		min-width: 0;
-
 		h3 {
 			margin: 0;
 			font-size: 1rem;
@@ -50,7 +43,6 @@
 			line-height: 1.4;
 			color: $text-color;
 		}
-
 		p {
 			max-width: 40rem;
 			margin: 0.125rem 0 0;
@@ -59,15 +51,12 @@
 			color: $sub-text-color;
 		}
 	}
-
 	.vp-migrate-sources {
 		padding: 1rem 0 0 3.25rem;
-
 		@media (width <= 782px) {
 			padding-left: 0;
 		}
 	}
-
 	.vp-migrate-sources-title {
 		margin-bottom: 0.5rem;
 		font-size: 0.6875rem;
@@ -76,14 +65,12 @@
 		text-transform: uppercase;
 		color: $sub-text-color;
 	}
-
 	.vp-migrate-empty {
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
 		color: $sub-text-color;
 	}
-
 	.vp-migrate-source {
 		display: flex;
 		flex-wrap: wrap;
@@ -94,49 +81,40 @@
 		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
 		background: $background-muted;
-
 		& + .vp-migrate-source {
 			margin-top: 0.5rem;
 		}
 	}
-
 	.vp-migrate-source-name {
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: $text-color;
 	}
-
 	.vp-migrate-source-count {
 		font-size: 0.8125rem;
 		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
 }
-
 .vulopilot-migration-row-label {
 	font-weight: 600;
 }
-
 .vulopilot-migration-popup-row {
 	display: flex;
 	align-items: center;
 	gap: 1rem;
-
 	.vulopilot-migration-row-label {
 		flex-shrink: 0;
 	}
-
 	> div:has(> select),
 	.zyra-select-input {
 		flex: 1;
 	}
 }
-
 .vulopilot-migration-popup-empty {
 	flex: 1;
 	color: $sub-text-color;
 	font-size: 0.875rem;
 }
-
 // Same progress-row shape @zyra/inputs' TaskExecutorInput uses (the component MultiVendorX's own
 // migration wizard is built on) - a thin underline that fills while running, then locks to
 // completed (green)/failed (red), driven by the real migrate/run REST response rather than a
@@ -146,7 +124,6 @@
 	flex-direction: column;
 	width: 100%;
 	padding: 0.75rem 0 0;
-
 	.sequential-task {
 		position: relative;
 		display: flex;
@@ -156,7 +133,6 @@
 		padding: 0.625rem 0;
 		font-size: 0.95rem;
 		font-weight: 500;
-
 		&::after {
 			position: absolute;
 			bottom: 0;
@@ -166,44 +142,35 @@
 			content: '';
 			background-color: $theme-color;
 		}
-
 		&.running::after {
 			width: 60%;
 			animation: vulopilot-migration-progress 1.4s ease-in-out infinite alternate;
 		}
-
 		&.completed::after {
 			width: 100%;
 			background-color: $color-success;
 		}
-
 		&.failed::after {
 			width: 100%;
 			background-color: $color-error;
 		}
-
 		&.completed {
 			color: $color-success;
 		}
-
 		&.failed {
 			color: $color-error;
 		}
-
 		.status-wrapper {
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
 			font-weight: 400;
 			color: $sub-text-color;
-
 			i {
 				font-size: 1.125rem;
-
 				&.completed-icon {
 					color: $color-success;
 				}
-
 				&.failed-icon {
 					color: $color-error;
 				}
@@ -211,19 +178,16 @@
 		}
 	}
 }
-
 @keyframes vulopilot-migration-progress {
 	from {
 		left: 0;
 		width: 10%;
 	}
-
 	to {
 		left: 60%;
 		width: 40%;
 	}
 }
-
 .multivendorx-loader {
 	display: inline-block;
 	width: 1rem;
@@ -237,7 +201,6 @@
 	background-size: 0.3125rem 0.3125rem;
 	animation: vulopilot-migration-loader 1s infinite;
 	position: relative;
-
 	&::before {
 		content: '';
 		position: absolute;
@@ -248,7 +211,6 @@
 		border-radius: 50%;
 	}
 }
-
 @keyframes vulopilot-migration-loader {
 	100% {
 		transform: rotate(0.5turn);

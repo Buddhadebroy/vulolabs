@@ -1,6 +1,4 @@
 @use '../../styles/config.scss' as *;
-
-
 // Inventory dashboard: tiles on top, then a two-column grid of panels (stock health, needs attention, and the
 // panels vulocart-pro adds: forecast, recent activity).
 .vulocart-inv-overview {
@@ -8,59 +6,49 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 1rem;
 	align-items: start;
-
 	@media (max-width: 960px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vulocart-inv-panel {
 	padding: 1rem 1.25rem;
 	border: 1px solid $border-color;
 	border-radius: $border-radius-medium;
 	background: $background-white;
 	min-width: 0;
-
 	&.is-wide {
 		grid-column: 1 / -1;
 	}
-
 	p {
 		margin: 0;
 	}
 }
-
 .vulocart-inv-panel-head {
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 0.75rem;
 	margin-bottom: 0.875rem;
-
 	h3 {
 		margin: 0;
 		font-size: 0.9375rem;
 		font-weight: 600;
 		color: $text-color;
 	}
-
 	a {
 		font-size: 0.8125rem;
 	}
 }
-
 .vulocart-inv-panel-sub {
 	font-size: 0.75rem;
 	color: $text-color-faint;
 }
-
 .vulocart-inv-empty {
 	padding: 1.25rem 0;
 	font-size: 0.8125rem;
 	text-align: center;
 	color: $text-color-faint;
 }
-
 .vulocart-inv-health {
 	display: flex;
 	height: 0.625rem;
@@ -68,34 +56,27 @@
 	overflow: hidden;
 	border-radius: 999px;
 	background: $background-color;
-
 	span {
 		min-width: 4px;
-
 		&.is-good {
 			background: $color-success;
 		}
-
 		&.is-warn {
 			background: $color-warning;
 		}
-
 		&.is-info {
 			background: $color-info;
 		}
-
 		&.is-bad {
 			background: $color-error;
 		}
 	}
 }
-
 // Rows in a panel: label on the left, a badge or figure on the right.
 .vulocart-inv-rows {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		align-items: center;
@@ -105,16 +86,13 @@
 		padding: 0.625rem 0;
 		border-top: 1px solid $border-color-soft;
 		font-size: 0.8125rem;
-
 		&:first-child {
 			border-top: 0;
 			padding-top: 0;
 		}
-
 		&:last-child {
 			padding-bottom: 0;
 		}
-
 		> a,
 		> span:first-child {
 			min-width: 0;
@@ -124,34 +102,28 @@
 		}
 	}
 }
-
 .vulocart-inv-row-sub {
 	display: block;
 	font-size: 0.75rem;
 	color: $text-color-faint;
 }
-
 // ---- Modern pass: icon tiles and tone-coloured panels, in step with the Dashboard cards ----
 .vulocart-inv-panel {
 	--tone: var(--color-primary);
 	--tone-bg: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
-
 	&.is-good {
 		--tone: color-mix(in srgb, var(--color-success) 75%, var(--color-shadow));
 		--tone-bg: var(--color-success-soft);
 	}
-
 	&.is-warn {
 		--tone: var(--color-warning);
 		--tone-bg: var(--color-warning-soft);
 	}
-
 	&.is-bad {
 		--tone: var(--color-error);
 		--tone-bg: var(--color-error-soft);
 	}
 }
-
 .vulocart-inv-icon {
 	display: inline-grid;
 	flex: none;
@@ -161,34 +133,28 @@
 	border-radius: $border-radius-md;
 	background: var(--tone-bg);
 	color: var(--tone);
-
 	i {
 		font-size: 0.9375rem;
 		color: inherit;
 	}
 }
-
 .vulocart-inv-overview {
 	gap: 1rem;
 	align-items: stretch;
 }
-
 .vulocart-inv-panel {
 	padding: 1.25rem;
 	border-radius: $border-radius-md;
 }
-
 .vulocart-inv-panel-head {
 	align-items: center;
 	margin-bottom: 1rem;
-
 	h3 {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
 	}
 }
-
 .vulocart-inv-empty {
 	&.is-good {
 		display: flex;
@@ -199,31 +165,25 @@
 		border-radius: $border-radius-md;
 		background: $background-color;
 		color: color-mix(in srgb, $color-success 75%, $color-black);
-
 		i {
 			color: $color-success;
 		}
 	}
 }
-
 .vulocart-inv-forecast .vulocart-inv-muted {
 	font-size: 0.75rem;
 	color: $text-color-faint;
 }
-
 .vulocart-inv-health {
 	height: 0.75rem;
 }
-
 .vulocart-inv-panel-head h3 {
 	white-space: nowrap;
 }
-
 .vulocart-inv-panel-head .vulocart-inv-panel-sub {
 	min-width: 0;
 	text-align: right;
 }
-
 // ---- Inventory → Overview, action first (InventoryOverview.tsx) ----
 // A focus banner (what to do now), then the restock queue beside a narrow side column (stock health, products not
 // tracking stock, shortcuts). Colour is only for urgency: red sold out, amber low, green all clear.
@@ -234,23 +194,19 @@
 	--inv-line: var(--border-color);
 	--inv-soft: var(--border-color-soft);
 	--inv-accent: #{$theme-color};
-
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
-
 	h2,
 	h3,
 	p {
 		margin: 0;
 	}
 }
-
 // 1. Focus banner.
 .vulocart-inv-focus {
 	--focus: var(--text-color-2);
 	--focus-bg: var(--background-color);
-
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -259,31 +215,25 @@
 	border-left: 3px solid var(--focus);
 	border-radius: $border-radius-medium;
 	background: $background-white;
-
 	&.is-bad {
 		--focus: var(--color-error);
 		--focus-bg: var(--color-error-soft);
 	}
-
 	&.is-warn {
 		--focus: var(--color-warning);
 		--focus-bg: var(--color-warning-soft);
 	}
-
 	&.is-good {
 		--focus: var(--color-success);
 		--focus-bg: var(--color-success-soft);
 	}
-
 	@media (max-width: 782px) {
 		flex-wrap: wrap;
-
 		.admin-btn {
 			flex: 1 1 100%;
 		}
 	}
 }
-
 .vulocart-inv-focus-icon {
 	display: inline-grid;
 	flex: none;
@@ -293,42 +243,35 @@
 	border-radius: 0.625rem;
 	background: var(--focus-bg);
 	color: var(--focus);
-
 	i {
 		font-size: 1.125rem;
 	}
 }
-
 .vulocart-inv-focus-text {
 	flex: 1;
 	min-width: 0;
-
 	h2 {
 		font-size: 1rem;
 		font-weight: 650;
 		line-height: 1.35;
 		color: var(--inv-ink);
 	}
-
 	p {
 		margin-top: 0.125rem;
 		font-size: 0.8125rem;
 		color: var(--inv-muted);
 	}
 }
-
 // 2 + 3. Queue beside the side column.
 .vulocart-inv-cols {
 	display: grid;
 	grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
 	gap: 1rem;
 	align-items: start;
-
 	@media (max-width: 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vulocart-inv-count {
 	display: inline-grid;
 	place-items: center;
@@ -341,13 +284,11 @@
 	font-weight: 700;
 	color: var(--inv-text);
 }
-
 // The queue rows: units left, product (name, status, SKU), Restock.
 .vulocart-inv-dash .vulocart-inv-queue-list.vulocart-inv-queue-list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		align-items: center;
@@ -357,7 +298,6 @@
 		border-top: 1px solid var(--inv-soft);
 	}
 }
-
 .vulocart-inv-qty {
 	display: flex;
 	flex: none;
@@ -369,34 +309,28 @@
 	border-radius: 0.625rem;
 	line-height: 1;
 	white-space: nowrap;
-
 	strong {
 		font-size: 1.125rem;
 		font-weight: 700;
 	}
-
 	small {
 		margin-top: 0.125rem;
 		font-size: 0.625rem;
 		font-weight: 500;
 	}
-
 	.is-out & {
 		background: $color-error-soft;
 		color: $color-error;
 	}
-
 	.is-low & {
 		background: $color-warning-soft;
 		color: $color-orange;
 	}
-
 	.is-none & {
 		background: $background-color;
 		color: $text-color-2;
 	}
 }
-
 .vulocart-inv-queue-main {
 	display: flex;
 	flex: 1;
@@ -404,7 +338,6 @@
 	gap: 0.25rem;
 	min-width: 0;
 	text-decoration: none;
-
 	> strong {
 		overflow: hidden;
 		font-size: 0.875rem;
@@ -413,26 +346,22 @@
 		white-space: nowrap;
 		color: var(--inv-ink);
 	}
-
 	> span {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem;
 	}
-
 	&:hover > strong {
 		color: var(--inv-accent);
 	}
 }
-
 .vulocart-inv-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
 	font-size: 0.8125rem;
 	font-weight: 600;
-
 	&::before {
 		width: 0.375rem;
 		height: 0.375rem;
@@ -440,26 +369,21 @@
 		background: currentColor;
 		content: "";
 	}
-
 	&.is-out {
 		color: $color-error;
 	}
-
 	&.is-low {
 		color: $color-warning;
 	}
-
 	&.is-none {
 		color: $sub-text-color;
 	}
 }
-
 .vulocart-inv-sku {
 	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 	font-size: 0.6875rem;
 	color: var(--inv-muted);
 }
-
 .vulocart-inv-more-link {
 	display: block;
 	padding-top: 0.75rem;
@@ -469,7 +393,6 @@
 	text-decoration: none;
 	color: var(--inv-accent);
 }
-
 .vulocart-inv-clear {
 	display: flex;
 	flex-direction: column;
@@ -478,7 +401,6 @@
 	padding: 2rem 1rem;
 	border-top: 1px solid var(--inv-soft);
 	text-align: center;
-
 	i {
 		display: inline-grid;
 		place-items: center;
@@ -490,18 +412,15 @@
 		font-size: 1rem;
 		color: $color-success;
 	}
-
 	strong {
 		font-size: 0.9375rem;
 		color: var(--inv-ink);
 	}
-
 	span {
 		font-size: 0.8125rem;
 		color: var(--inv-muted);
 	}
 }
-
 .vulocart-inv-skeleton {
 	height: 9rem;
 	border-radius: $border-radius-md;
@@ -509,25 +428,21 @@
 	background-size: 200% 100%;
 	animation: vulocart-inv-shimmer 1.2s linear infinite;
 }
-
 @keyframes vulocart-inv-shimmer {
 	to {
 		background-position: -200% 0;
 	}
 }
-
 // Side column.
 .vulocart-inv-side {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	min-width: 0;
-
 	.vulocart-inv-health {
 		margin-top: 0.25rem;
 	}
 }
-
 .vulocart-inv-health-list {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -535,11 +450,9 @@
 	margin: 0.875rem 0 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
-
 	a {
 		display: flex;
 		align-items: center;
@@ -549,53 +462,42 @@
 		font-size: 0.8125rem;
 		text-decoration: none;
 		color: var(--inv-text);
-
 		&:hover {
 			background: $background-color;
 		}
-
 		span {
 			flex: 1;
 		}
-
 		strong {
 			font-weight: 700;
 			color: var(--inv-ink);
 		}
 	}
-
 	i {
 		width: 0.5rem;
 		height: 0.5rem;
 		border-radius: 50%;
-
 		&.is-good {
 			background: $color-success;
 		}
-
 		&.is-warn {
 			background: $color-warning;
 		}
-
 		&.is-info {
 			background: $color-info;
 		}
-
 		&.is-bad {
 			background: $color-error;
 		}
 	}
 }
-
 .vulocart-inv-links {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
-
 	a {
 		display: flex;
 		align-items: center;
@@ -606,30 +508,25 @@
 		font-weight: 500;
 		text-decoration: none;
 		color: var(--inv-text);
-
 		i {
 			width: 1rem;
 			font-size: 0.875rem;
 			text-align: center;
 			color: var(--inv-muted);
 		}
-
 		&:hover {
 			background: $background-color;
 			color: var(--inv-accent);
-
 			i {
 				color: inherit;
 			}
 		}
 	}
 }
-
 // Pro's forecast and activity panels keep their two-column grid under the queue.
 .vulocart-inv-extra {
 	margin: 0;
 }
-
 // WordPress admin and the engine page style bare lists and buttons; inside this dashboard, these win.
 .vulocart-inv-dash {
 	ul,
@@ -638,19 +535,16 @@
 		padding: 0;
 		list-style: none;
 	}
-
 	.vulocart-inv-health-list i.is-none,
 	.vulocart-inv-health span.is-none {
 		background: $border-color-strong;
 	}
 }
-
 // Untracked products, each with its own "Track" button.
 .vulocart-inv-untracked {
 	width: 100%;
 	margin: 0.125rem 0 0.25rem !important;
 	border-top: 1px solid color-mix(in srgb, $color-warning 35%, $background-white);
-
 	li {
 		display: flex;
 		align-items: center;
@@ -658,7 +552,6 @@
 		gap: 0.75rem;
 		padding: 0.5rem 0 !important;
 		border-bottom: 1px solid color-mix(in srgb, $color-warning 35%, $background-white);
-
 		a {
 			min-width: 0;
 			overflow: hidden;
@@ -668,7 +561,6 @@
 			text-overflow: ellipsis;
 			white-space: nowrap;
 			color: var(--inv-ink);
-
 			&:hover {
 				color: var(--inv-accent);
 			}

@@ -1,10 +1,8 @@
 @use '../../components/config' as *;
-
 .recommended-actions-grid {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 1rem;
-
 	.recommended-actions-details{
 		padding: 1rem;
 		background: var(--recommended-bg);
@@ -20,23 +18,19 @@
 		flex-direction: column;
 		border: 0.063rem solid var(--recommended-bg);
 		border-radius: 0.313rem;
-
 		&.tone-red {
 			--recommended-bg: #{color-mix(in srgb, var(--color-error) 8%, transparent)};
 			--recommended-fg: var(--color-error);
 		}
-
 		&.tone-green {
 			--recommended-bg: #{color-mix(in srgb, var(--color-success) 8%, transparent)};
 			--recommended-fg: var(--color-success);
 		}
-
 		&.tone-teal {
 			--recommended-bg: #{color-mix(in srgb, var(--color-teal) 8%, transparent)};
 			--recommended-fg: var(--color-teal);
 		}
 	}
-
 	.recommended-actions-card-eyebrow {
 		display: flex;
 		align-items: center;
@@ -44,45 +38,35 @@
 		font-size: 0.938rem;
 		font-weight: 600;
 		margin-bottom: 0.45rem;
-
 		.recommended-actions-card-icon {
 			font-size: 1.5rem;
 			padding-right: 0.5rem;
 		}
 	}
-
 	.recommended-actions-card-title {
 		font-size: 1.125rem;
 		padding: 0.313rem 0;
 		font-weight: 600;
 		color: $text-color;
 	}
-
 	.recommended-actions-card-detail {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
 }
-
 .ai-copilot-row-arrow {
 	font-size: 1.25rem;
 	cursor: pointer;
-
 }
-
 .zyra-chart.zyra-chart-pie--side .zyra-chart-pie-legend{
 	display: none !important;
 }
-
 .item-list.chip-grid .item {
 	display: flex !important;
 }
-
 .issue-detail-panel {
-
 	.issue-detail-section {
 		margin-top: 1rem;
-
 		h4 {
 			font-size: 0.75rem;
 			text-transform: uppercase;
@@ -90,25 +74,20 @@
 			color: $sub-text-color;
 			margin: 0 0 0.375rem;
 		}
-
 		p {
 			margin: 0 0 0.25rem;
 		}
 	}
-
 	.issue-detail-example-title {
 		font-weight: 600;
 	}
-
 	.issue-detail-example-desc {
 		color: $sub-text-color;
 	}
-
 	.issue-detail-where {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-
 		code {
 			background: $theme-background-color;
 			padding: 0.25rem 0.5rem;
@@ -117,14 +96,11 @@
 			overflow-wrap: anywhere;
 		}
 	}
-
 	.mini-card.report .item .details {
 		display: block;
-
 		.item-title {
 			display: inline;
 		}
-
 		.desc {
 			display: inline;
 			margin-left: 0.375rem;
@@ -132,53 +108,44 @@
 		}
 	}
 }
-
 .issue-detail-panel .adminfont-close {
 	cursor: pointer;
 	color: $sub-text-color;
-
 	&:hover {
 		color: $theme-color;
 	}
 }
-
 .history-auto-approved-note {
 	color: $sub-text-color;
 	font-size: 0.8125rem;
 	font-style: italic;
 }
-
 .history-related-action-time {
 	color: $sub-text-color;
 	font-size: 0.75rem;
 	white-space: nowrap;
 }
-
 .chat-thinking-spinner {
 	display: inline-block;
 	animation: chat-thinking-spin 1s linear infinite;
 }
-
 @keyframes chat-thinking-spin {
 	to {
 		transform: rotate(360deg);
 	}
 }
-
 .chat-message-attachments {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	margin-bottom: 0.5rem;
 }
-
 .chat-message-attachment-thumb {
 	max-width: 10rem;
 	max-height: 10rem;
 	border-radius: $border-radius-md;
 	object-fit: cover;
 }
-
 .chat-message-attachment-chip {
 	display: inline-flex;
 	align-items: center;
@@ -189,11 +156,9 @@
 	border-radius: 999px;
 	padding: 0.3rem 0.7rem;
 }
-
 .copilot-created-link {
 	margin-top: 0.5rem;
 }
-
 .copilot-created-link-anchor {
 	display: inline-flex;
 	align-items: center;
@@ -201,7 +166,6 @@
 	color: $theme-color;
 	text-decoration: underline;
 }
-
 .copilot-created-undo {
 	display: inline-flex;
 	align-items: center;
@@ -209,18 +173,15 @@
 	font-weight: 600;
 	color: $color-error;
 	cursor: pointer;
-
 	&:hover {
 		text-decoration: underline;
 	}
-
 	&.disabled {
 		color: $sub-text-color;
 		cursor: default;
 		pointer-events: none;
 	}
 }
-
 .guided-flow-panel {
 	margin-top: 0.75rem;
 	padding: 0.75rem;
@@ -228,12 +189,10 @@
 	border-radius: $border-radius-md;
 	max-height: 22rem;
 	overflow-y: auto;
-
 	.chat-message {
 		margin-bottom: 0.5rem;
 	}
 }
-
 .guided-flow-other-row {
 	display: flex;
 	align-items: center;

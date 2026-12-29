@@ -1,10 +1,8 @@
 @use '../components/config' as *;
-
 .run-audit-desc {
 	color: $sub-text-color;
 	margin-bottom: 1rem;
 }
-
 .run-audit-visual {
 	position: relative;
 	height: 4.5rem;
@@ -14,7 +12,6 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-
 	.run-audit-visual-icon {
 		display: flex;
 		align-items: center;
@@ -23,14 +20,12 @@
 		background: $background-white;
 		box-shadow: 0 0.125rem 0.5rem color-mix(in srgb, $color-shadow 10%, transparent);
 	}
-
 	.run-audit-visual-icon--search {
 		width: 3.25rem;
 		height: 3.25rem;
 		font-size: 1.375rem;
 		color: $theme-color;
 	}
-
 	.run-audit-visual-icon--ai {
 		position: absolute;
 		right: 34%;
@@ -42,7 +37,6 @@
 		background: $theme-color;
 	}
 }
-
 .category-score-widget {
 	display: flex;
 	flex-direction: column;
@@ -50,12 +44,10 @@
 	text-align: center;
 	gap: 0.5rem;
 }
-
 .category-score-desc {
 	color: $sub-text-color;
 	font-size: 0.75rem;
 }
-
 .score-card {
 	display: flex;
 	flex-direction: column;
@@ -64,25 +56,21 @@
 	border: $border-light-small;
 	border-radius: $border-radius-md;
 }
-
 $score-card-colors: (
 	'visibility': $color-info,
 	'health': $color-success,
 	'commerce': $color-orange,
 	'performance': $theme-color,
 );
-
 @each $name, $color in $score-card-colors {
 	.score-card--#{$name} .score-card-icon {
 		background: color-mix(in srgb, #{$color} 14%, transparent);
 		color: #{$color};
 	}
 }
-
 .seo-health-score-row-value {
 	font-weight: 700;
 }
-
 .seo-health-score-row-suffix {
 	font-weight: 400;
 	color: $sub-text-color;

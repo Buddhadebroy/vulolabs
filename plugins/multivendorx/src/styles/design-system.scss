@@ -1,7 +1,5 @@
 @use '../components/config.scss' as *;
-
 // MultiVendorX-only admin styling. The shared admin look lives in zyra.
-
 // ---- Settings: the sub-tab row inside a section (Store Configuration's Onboarding, Registration, … Policies) ----
 // zyra lays the row out as a flex item that never shrinks below its content, so nine tabs ran ~220px past the cards and
 // their labels wrapped and clipped ("Registratior"). Hold the row to the content column and keep every label on one
@@ -15,7 +13,6 @@
 	min-width: 0;
 	max-width: 100%;
 	border-bottom: 1px solid $border-color;
-
 	.tabs-item {
 		flex-wrap: wrap;
 		gap: 0 0.25rem;
@@ -23,18 +20,15 @@
 		min-width: 0;
 		margin-bottom: -1px;
 	}
-
 	.tab {
 		flex: none;
 		padding-inline: 0.75rem;
 		white-space: nowrap;
-
 		.tab-name {
 			white-space: nowrap;
 		}
 	}
 }
-
 @media (width <= 782px) {
 	#admin-main-wrapper.admin-main-wrapper .multivendorx-settings .general-wrapper > .tabs-wrapper.sub-tabs .tabs-item {
 		flex-wrap: nowrap;
@@ -42,34 +36,28 @@
 		overscroll-behavior-x: contain;
 		scrollbar-width: none;
 		mask-image: linear-gradient(to right, $color-shadow calc(100% - 2rem), transparent 100%);
-
 		&::-webkit-scrollbar {
 			display: none;
 		}
-
 		@supports (animation-timeline: scroll()) {
 			animation: mvx-tab-row-fade linear both;
 			animation-timeline: scroll(self inline);
 		}
 	}
 }
-
 // The phone fade follows the scroll position: no left fade at the start, no right fade at the end.
 @keyframes mvx-tab-row-fade {
 	0% {
 		mask-image: linear-gradient(to right, $color-shadow 0, $color-shadow calc(100% - 2rem), transparent 100%);
 	}
-
 	1%,
 	99% {
 		mask-image: linear-gradient(to right, transparent 0, $color-shadow 2rem, $color-shadow calc(100% - 2rem), transparent 100%);
 	}
-
 	100% {
 		mask-image: linear-gradient(to right, transparent 0, $color-shadow 2rem, $color-shadow 100%);
 	}
 }
-
 // The Publishing card's catalog-visibility/status/date rows (metaBoxes/publishingSection.tsx) have no styling of
 // their own anywhere in the codebase, so the value + chevron just flow as plain inline content: a short value like
 // "Draft" sits flush against the row's right edge, but a long one like "Shop and search results" wraps and drags its
@@ -79,18 +67,15 @@
 	display: flex;
 	justify-content: flex-end;
 	width: 100%;
-
 	> div {
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
 		cursor: pointer;
 	}
-
 	.catalog-visibility-value {
 		text-align: right;
 	}
-
 	.adminfont-arrow-down-up {
 		flex: none;
 	}

@@ -1,11 +1,9 @@
 @use '../../components/config.scss' as *;
-
 // Reports → Overview without Pro: a hero with a sample report beside it, then the three report types.
 .admin-main-wrapper.admin-main-wrapper .vp-rp {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
-
 	// ---- Hero ----
 	.vp-rp-hero {
 		display: grid;
@@ -21,12 +19,10 @@
 			radial-gradient(circle at 100% 0%, color-mix(in srgb, $theme-color 10%, transparent), transparent 55%),
 			$background-white;
 		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
-
 		@media (width <= 960px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-
 	.vp-rp-eyebrow {
 		display: inline-flex;
 		align-items: center;
@@ -39,10 +35,8 @@
 		font-weight: 600;
 		color: $theme-color;
 	}
-
 	.vp-rp-hero-main {
 		min-width: 0;
-
 		h2 {
 			margin: 0.875rem 0 0.5rem;
 			font-size: 1.5rem;
@@ -51,7 +45,6 @@
 			letter-spacing: -0.01em;
 			color: $text-color;
 		}
-
 		> p {
 			max-width: 34rem;
 			margin: 0;
@@ -60,7 +53,6 @@
 			color: $sub-text-color;
 		}
 	}
-
 	.vp-rp-perks {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -68,7 +60,6 @@
 		margin: 1.25rem 0 0;
 		padding: 0;
 		list-style: none;
-
 		li {
 			display: flex;
 			gap: 0.5rem;
@@ -77,26 +68,22 @@
 			line-height: 1.45;
 			color: $text-color-2;
 		}
-
 		i {
 			flex: 0 0 auto;
 			margin-top: 0.125rem;
 			font-size: 0.875rem;
 			color: $color-success;
 		}
-
 		@media (width <= 600px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-
 	.vp-rp-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.625rem;
 		margin-top: 1.5rem;
 	}
-
 	.vp-rp-btn {
 		display: inline-flex;
 		align-items: center;
@@ -113,44 +100,36 @@
 		text-decoration: none;
 		cursor: pointer;
 		transition: background 0.15s, border-color 0.15s, color 0.15s;
-
 		i {
 			color: $sub-text-color;
 		}
-
 		&:hover {
 			border-color: $border-color-strong;
 			color: $text-color;
 		}
-
 		&:focus-visible {
 			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
-
 		&.is-primary {
 			border-color: $theme-color;
 			background: $theme-color;
 			font-weight: 600;
 			color: $color-on-accent;
-
 			i {
 				color: inherit;
 			}
-
 			&:hover {
 				background: color-mix(in srgb, $theme-color 86%, $color-shadow);
 			}
 		}
 	}
-
 	// ---- The sample report ----
 	.vp-rp-sample {
 		display: flex;
 		justify-content: center;
 		padding: 0.5rem;
 	}
-
 	.vp-rp-doc {
 		box-sizing: border-box;
 		width: 100%;
@@ -164,32 +143,27 @@
 			0 2px 6px color-mix(in srgb, $color-shadow 5%, transparent);
 		transform: rotate(1.5deg);
 	}
-
 	.vp-rp-doc-head {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
 		padding-bottom: 0.875rem;
 		border-bottom: 1px solid $border-color-soft;
-
 		div {
 			display: flex;
 			flex: 1;
 			flex-direction: column;
 			min-width: 0;
 		}
-
 		strong {
 			font-size: 0.8125rem;
 			color: $text-color;
 		}
-
 		span {
 			font-size: 0.6875rem;
 			color: $sub-text-color;
 		}
 	}
-
 	.vp-rp-doc-logo {
 		flex: 0 0 auto;
 		width: 1.75rem;
@@ -197,7 +171,6 @@
 		border-radius: $border-radius-sm;
 		background: linear-gradient(135deg, $theme-color, color-mix(in srgb, $theme-color 55%, $background-white));
 	}
-
 	.vp-rp-doc-head .vp-rp-doc-tag {
 		padding: 0.125rem 0.5rem;
 		border-radius: 1rem;
@@ -207,17 +180,14 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
-
 	.vp-rp-doc-score {
 		display: flex;
 		align-items: center;
 		gap: 1rem;
 		padding: 1rem 0;
 	}
-
 	.vp-rp-ring {
 		--vp-rp-score: 0;
-
 		display: grid;
 		flex: 0 0 auto;
 		place-items: center;
@@ -227,20 +197,17 @@
 		background:
 			radial-gradient(closest-side, $background-white 78%, transparent 80%),
 			conic-gradient($color-success calc(var(--vp-rp-score) * 1%), $border-color-soft 0);
-
 		b {
 			font-size: 1.25rem;
 			font-weight: 700;
 			color: $text-color;
 		}
 	}
-
 	.vp-rp-doc-kpis {
 		display: grid;
 		flex: 1;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0.5rem;
-
 		span {
 			display: flex;
 			flex-direction: column;
@@ -250,28 +217,23 @@
 			font-size: 0.6875rem;
 			color: $sub-text-color;
 		}
-
 		b {
 			font-size: 1rem;
 			font-weight: 700;
 			color: $text-color;
 		}
-
 		.is-good {
 			color: $color-success;
 		}
-
 		.is-warn {
 			color: $color-orange;
 		}
 	}
-
 	.vp-rp-doc-bars {
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
 	}
-
 	.vp-rp-bar {
 		display: grid;
 		grid-template-columns: 5.5rem minmax(0, 1fr) 1.5rem;
@@ -279,7 +241,6 @@
 		align-items: center;
 		font-size: 0.6875rem;
 		color: $sub-text-color;
-
 		// The track behind each bar.
 		&::before {
 			content: "";
@@ -289,7 +250,6 @@
 			border-radius: 1rem;
 			background: $border-color-soft;
 		}
-
 		i {
 			grid-row: 1;
 			grid-column: 2;
@@ -297,25 +257,21 @@
 			border-radius: 1rem;
 			background: $theme-color;
 		}
-
 		b {
 			font-weight: 600;
 			text-align: right;
 			color: $text-color;
 		}
 	}
-
 	// ---- Report types ----
 	.vp-rp-types {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0.875rem;
-
 		@media (width <= 960px) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-
 	.vp-rp-type {
 		display: flex;
 		flex-direction: column;
@@ -330,31 +286,26 @@
 		color: inherit;
 		cursor: pointer;
 		transition: border-color 0.15s, box-shadow 0.15s;
-
 		&:hover {
 			border-color: color-mix(in srgb, $theme-color 40%, transparent);
 			box-shadow: 0 4px 14px color-mix(in srgb, $color-shadow 7%, transparent);
 		}
-
 		&:focus-visible {
 			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
-
 		strong {
 			margin-top: 0.625rem;
 			font-size: 0.9375rem;
 			font-weight: 600;
 			color: $text-color;
 		}
-
 		ul {
 			margin: 0.75rem 0 0;
 			padding: 0.75rem 0 0;
 			border-top: 1px dashed $border-color;
 			list-style: none;
 		}
-
 		li {
 			position: relative;
 			margin: 0 0 0.375rem;
@@ -362,7 +313,6 @@
 			font-size: 0.8125rem;
 			line-height: 1.45;
 			color: $text-color-2;
-
 			&::before {
 				content: "";
 				position: absolute;
@@ -373,24 +323,20 @@
 				border-radius: 50%;
 				background: $border-color-strong;
 			}
-
 			&:last-child {
 				margin-bottom: 0;
 			}
 		}
 	}
-
 	.vp-rp-type-head {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 	}
-
 	.vp-rp-type-desc {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	.vp-rp-lock {
 		display: inline-flex;
 		align-items: center;

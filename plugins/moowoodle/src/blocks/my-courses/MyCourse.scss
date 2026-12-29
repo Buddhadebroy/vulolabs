@@ -10,32 +10,25 @@
     animation: skeleton-loading 1.4s ease infinite;
     font-size: inherit;
     line-height: inherit;
-
     &-text {
         height: 1em;
         border-radius: 0.313rem;
     }
-
     &-rectangular {
         border-radius: 0.313rem;
     }
-
     &-circular {
         border-radius: 50%;
     }
 }
-
 @keyframes skeleton-loading {
     0% {
         background-position: 100% 0;
     }
-
     100% {
         background-position: -100% 0;
     }
 }
-
-
 .pagination {
   display: flex;
   align-items: center;
@@ -43,13 +36,11 @@
   gap: 0.5rem;
   margin-top: 1rem;
 }
-
 .moowoodle-course-filters {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 3rem;
-
   .filter-card {
     width: 100%;
     display: flex;
@@ -58,11 +49,9 @@
     border: 0.063rem solid color-mix(in srgb, $color-shadow 28%, transparent);
     border-radius: 0.313rem;
     cursor: pointer;
-
     &:focus {
       outline: 0 !important;
     }
-
     .filter-label {
       width: 100%;
       margin-top: 1.25rem;
@@ -70,13 +59,11 @@
       line-height: 1;
       font-weight: 400;
     }
-
     .filter-count {
       font-size: 2.063rem;
       line-height: 1;
       font-weight: 500;
     }
-
     .filter-icon {
       svg {
         display: flex;
@@ -90,7 +77,6 @@
         border-radius: 0.313rem;
       }
     }
-
     span {
       width: 100%;
       margin-top: 0.625rem;
@@ -98,14 +84,11 @@
       font-weight: 400;
       color: var(--theme-primary-color);
     }
-
     &.active {
       border-color: var(--theme-primary-color);
-
       .filter-icon {
         svg {
           background: var(--theme-background);
-
           path,
           circle {
             stroke: var(--theme-primary-color);
@@ -115,23 +98,19 @@
     }
   }
 }
-
 .course-details {
   display: flex;
-
   .course-thumbnail {
     min-width: 3rem;
     height: 3rem;
     margin-right: 0.625rem;
   }
-
    span {
       display: block;
       font-size: 0.913rem;
       line-height: 1;
       font-weight: 500;
     }
-
   img,
   svg {
     width: 100%;
@@ -140,7 +119,6 @@
     box-sizing: border-box;
     border-radius: 0.313rem;
     background: var(--theme-background);
-
     path {
       stroke: var(--theme-primary-color);
     }

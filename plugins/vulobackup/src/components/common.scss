@@ -2,50 +2,42 @@
 // Layout glue for VuloBackup's own screens. Colours, spacing and type come from zyra's design tokens
 // (the `--*` custom properties its components already define), so the plugin follows the VuloLabs
 // theme rather than declaring its own.
-
 // zyra's shared header always prints a "Pro: Not Installed" badge next to the version. There is no
 // VuloBackup Pro to install, so that badge would only mislead.
 .admin-header .version-tag > :nth-child(2) {
 	display: none;
 }
-
 .vulobackup-inline {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	flex-wrap: wrap;
 }
-
 .vulobackup-detail {
 	display: grid;
 	grid-template-columns: minmax(8rem, max-content) 1fr;
 	gap: 0.5rem 1rem;
 	margin: 0 0 1rem;
-
 	dt {
 		color: $sub-text-color;
 	}
-
 	dd {
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
 }
-
 .vulobackup-popup-body {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	padding: 1.25rem 1.5rem;
 }
-
 .vulobackup-form-footer {
 	display: flex;
 	justify-content: flex-end;
 	gap: 0.5rem;
 	flex-wrap: wrap;
 }
-
 // Tables: two stacked lines per cell keep the row short.
 .vulobackup-cell {
 	display: flex;
@@ -53,7 +45,6 @@
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 .vulobackup-primary {
 	display: inline-flex;
 	align-items: center;
@@ -61,19 +52,16 @@
 	font-weight: 600;
 	color: $text-color;
 }
-
 .vulobackup-secondary {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 	overflow-wrap: anywhere;
 }
-
 .vulobackup-badges {
 	display: flex;
 	gap: 0.375rem;
 	flex-wrap: wrap;
 }
-
 // A running job: what it is doing, how far along, and a way to stop it.
 .vulobackup-job {
 	display: flex;
@@ -85,29 +73,24 @@
 	border-radius: 0.5rem;
 	background: $background-white;
 }
-
 .vulobackup-job-head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
 	flex-wrap: wrap;
-
 	strong {
 		font-size: 1rem;
 	}
-
 	span {
 		color: $sub-text-color;
 	}
 }
-
 .vulobackup-bar {
 	height: 0.5rem;
 	border-radius: 0.25rem;
 	background: color-mix(in srgb, $text-color 8%, transparent);
 	overflow: hidden;
-
 	> span {
 		display: block;
 		height: 100%;
@@ -116,7 +99,6 @@
 		transition: width 0.4s ease;
 	}
 }
-
 // Lists inside cards: activity, checks, archives.
 .vulobackup-list {
 	display: flex;
@@ -124,7 +106,6 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	> li {
 		display: flex;
 		align-items: flex-start;
@@ -132,13 +113,11 @@
 		gap: 1rem;
 		padding: 0.625rem 0;
 		border-bottom: 0.063rem solid $border-color;
-
 		&:last-child {
 			border-bottom: 0;
 		}
 	}
 }
-
 .vulobackup-log {
 	max-height: 16rem;
 	overflow: auto;
@@ -149,39 +128,32 @@
 	background: $background-color;
 	font-size: 0.8125rem;
 	list-style: none;
-
 	li {
 		padding: 0.125rem 0;
 		overflow-wrap: anywhere;
 	}
-
 	.is-warning {
 		color: color-mix(in srgb, $color-warning 75%, $color-black);
 	}
-
 	.is-error {
 		color: $color-error;
 	}
-
 	time {
 		color: $sub-text-color;
 		margin-right: 0.5rem;
 	}
 }
-
 .vulobackup-hash {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.75rem;
 	color: $sub-text-color;
 	overflow-wrap: anywhere;
 }
-
 // Choices with a tick box: folders to back up or restore.
 .vulobackup-checks {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
-
 	label {
 		display: flex;
 		align-items: flex-start;
@@ -192,100 +164,84 @@
 		background: $background-white;
 		cursor: pointer;
 	}
-
 	input[type='checkbox'] {
 		margin: 0.2rem 0 0;
 	}
-
 	strong {
 		display: block;
 		font-weight: 600;
 	}
-
 	span {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
 }
-
 .vulobackup-confirm input {
 	max-width: 14rem;
 	font-weight: 600;
 	letter-spacing: 0.05em;
 }
-
 .vulobackup-control {
 	display: flex;
 	flex-direction: column;
 	gap: 0.3125rem;
 	min-width: 0;
 }
-
 // A short setting on one line: its label, then its control, so the two read as a pair.
 .vulobackup-control.is-inline {
 	display: grid;
 	grid-template-columns: 5.5rem minmax(0, 1fr);
 	align-items: center;
 	gap: 0.25rem 0.625rem;
-
 	.vulobackup-control-desc {
 		grid-column: 2;
 	}
 }
-
 .vulobackup-control-label {
 	font-size: 0.8125rem;
 	font-weight: 600;
 	line-height: 1.3;
 	color: $text-color;
 }
-
 .vulobackup-control-desc {
 	font-size: 0.75rem;
 	line-height: 1.4;
 	color: $sub-text-color;
 	overflow-wrap: anywhere;
 }
-
 .vulobackup-control-pair {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	align-items: start;
 	gap: 0.75rem;
 }
-
 .vulobackup-switch-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
 }
-
 .vulobackup-switch-text {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 // One notification or webhook in the form settings: a line that opens to edit.
 .vulobackup-item {
 	border: 0.063rem solid $border-color;
 	border-radius: 0.5rem;
 	background: $background-white;
-
 	&.is-open {
 		border-color: color-mix(in srgb, $theme-color 45%, $border-color);
 	}
 }
-
 .vulobackup-item-head {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.5rem 0.75rem 0.5rem 0;
 }
-
 .vulobackup-item-toggle {
 	display: grid;
 	flex: none;
@@ -297,22 +253,18 @@
 	background: none;
 	cursor: pointer;
 	place-items: center;
-
 	> i {
 		font-size: 1.25rem;
 		color: $theme-color;
 	}
-
 	&:focus-visible {
 		outline: 0.125rem solid $theme-color;
 	}
 }
-
 .vulobackup-item.is-off .vulobackup-item-toggle,
 .vulobackup-item.is-off .vulobackup-item-text {
 	opacity: 0.6;
 }
-
 .vulobackup-item-text {
 	display: flex;
 	flex: 1;
@@ -320,7 +272,6 @@
 	align-items: flex-start;
 	min-width: 0;
 }
-
 // The name, typed in place. It looks like a heading until it is pointed at or edited.
 .vulobackup-item-head input.vulobackup-item-name {
 	max-width: 100%;
@@ -336,18 +287,15 @@
 	font-weight: 600;
 	line-height: 1.5;
 	text-overflow: ellipsis;
-
 	&:hover {
 		border-color: $border-color;
 	}
-
 	&:focus {
 		border-color: $theme-color;
 		background: $background-white;
 		outline: none;
 	}
 }
-
 .vulobackup-item-summary {
 	max-width: 100%;
 	padding: 0;
@@ -362,23 +310,19 @@
 	overflow: hidden;
 	cursor: pointer;
 }
-
 .vulobackup-item-state {
 	font-size: 0.75rem;
 	color: $sub-text-color;
 }
-
 .vulobackup-item-head .is-flipped {
 	display: inline-block;
 	transform: rotate(180deg);
 }
-
 .vulobackup-item-body {
 	border-top: 0.063rem solid $border-color;
 	border-radius: 0 0 0.5rem 0.5rem;
 	overflow: hidden;
 }
-
 // Nothing in a list yet.
 .vulobackup-empty {
 	display: flex;
@@ -391,21 +335,17 @@
 	background: $background-white;
 	color: $sub-text-color;
 	text-align: center;
-
 	i {
 		font-size: 1.75rem;
 		color: $theme-color;
 	}
-
 	strong {
 		color: $text-color;
 	}
-
 	span {
 		max-width: 34rem;
 	}
 }
-
 .vulobackup-link {
 	padding: 0;
 	border: 0;
@@ -415,13 +355,11 @@
 	font-size: 0.8125rem;
 	text-decoration: underline;
 	cursor: pointer;
-
 	&:focus-visible {
 		outline: 0.125rem solid $theme-color;
 		outline-offset: 0.125rem;
 	}
 }
-
 // What a group is for, with its "Add" button.
 .vulobackup-subhead {
 	display: flex;
@@ -429,31 +367,25 @@
 	justify-content: space-between;
 	gap: 1rem;
 	flex-wrap: wrap;
-
 	p {
 		flex: 1 1 20rem;
 		margin: 0;
 		color: $sub-text-color;
 	}
 }
-
 .vulobackup-sections {
 	background: $background-white;
 }
-
 .vulobackup-section-action {
 	margin-top: 0.75rem;
 }
-
 .vulobackup-sections .typography-desc {
 	overflow-wrap: anywhere;
 }
-
 // A switch or notice that spans the settings column.
 .vulobackup-wide {
 	width: 100%;
 }
-
 .vulobackup-wide .vulobackup-switch-row {
 	width: 100%;
 	box-sizing: border-box;
@@ -461,7 +393,6 @@
 	border: 0.063rem solid $border-color;
 	border-radius: 0.5rem;
 }
-
 // A short caution inside a section, with a link to where it is resolved.
 .vulobackup-note {
 	margin: 0;
@@ -470,13 +401,11 @@
 	border-radius: 0.5rem;
 	background: $color-warning-soft;
 	color: color-mix(in srgb, $color-warning 75%, $color-black);
-
 	a {
 		font-weight: 600;
 		color: $theme-color;
 	}
 }
-
 // A quiet text button, for a secondary action beside a section's description.
 .vulobackup-link-button {
 	display: inline-flex;
@@ -489,17 +418,14 @@
 	font: inherit;
 	font-size: 0.8125rem;
 	cursor: pointer;
-
 	&.is-danger {
 		color: $color-error;
 	}
-
 	&:hover,
 	&:focus-visible {
 		text-decoration: underline;
 	}
 }
-
 // A titled block inside a settings group, such as Webhooks inside Integrations.
 .vulobackup-subhead h3 {
 	margin: 0 0 0.125rem;
@@ -507,16 +433,13 @@
 	font-weight: 600;
 	color: $text-color;
 }
-
 .vulobackup-subhead > div {
 	flex: 1 1 20rem;
 	min-width: 0;
 }
-
 .vulobackup-subhead > div p {
 	margin: 0;
 }
-
 // Blocks inside a settings section that take its whole width.
 .vulobackup-wide > .vulobackup-subhead,
 .vulobackup-wide > .vulobackup-item,
@@ -528,16 +451,13 @@
 	width: 100%;
 	min-width: 0;
 }
-
 .vulobackup-item .vulobackup-popup-body {
 	border-top: 0.063rem solid $border-color;
 	padding: 0.875rem 1rem;
 }
-
 .vulobackup-item-text > strong {
 	font-weight: 600;
 }
-
 details > summary {
 	cursor: pointer;
 }

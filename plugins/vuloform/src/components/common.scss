@@ -3,23 +3,19 @@
 // VuloCart design layer in zyra, the same one VuloMail uses; the rules below cover what only VuloForm draws.
 @import './ui';
 @import './dashboard';
-
 // zyra's shared header always prints a "Pro: Not Installed" badge; VuloForm has no Pro edition yet.
 .admin-header .version-tag > :nth-child(2) {
 	display: none;
 }
-
 // zyra scrolls the whole popup, header included. A VuloForm popup keeps its header in place and
 // scrolls only the body under it.
 .popup-content:has(.vuloform-popup-body) {
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
-
 	.popup-header {
 		flex: none;
 	}
-
 	.popup-body {
 		display: flex;
 		flex-direction: column;
@@ -27,28 +23,24 @@
 		min-height: 0;
 	}
 }
-
 .vuloform-popup-body {
 	flex: 1 1 auto;
 	min-height: 0;
 	padding: 1.25rem 1.5rem;
 	overflow-y: auto;
 }
-
 .vuloform-form-footer {
 	display: flex;
 	justify-content: flex-end;
 	gap: 0.5rem;
 	margin-top: 1rem;
 }
-
 .vuloform-inline {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	flex-wrap: wrap;
 }
-
 // One submission in the list: who it is from, a line of what they said, and where it came from.
 .vuloform-sub {
 	display: flex;
@@ -63,14 +55,12 @@
 	font: inherit;
 	text-align: left;
 	cursor: pointer;
-
 	&:focus-visible {
 		outline: 0.125rem solid $theme-color;
 		outline-offset: 0.25rem;
 		border-radius: $border-radius-sm;
 	}
 }
-
 .vuloform-sub-avatar {
 	display: grid;
 	flex: none;
@@ -82,14 +72,12 @@
 	font-weight: 700;
 	place-items: center;
 }
-
 .vuloform-sub-text {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 .vuloform-sub-title {
 	display: flex;
 	align-items: center;
@@ -98,15 +86,12 @@
 	font-weight: 500;
 	overflow-wrap: anywhere;
 }
-
 .vuloform-sub.is-new .vuloform-sub-title {
 	font-weight: 700;
 }
-
 .vuloform-sub:hover .vuloform-sub-title {
 	color: $theme-color;
 }
-
 .vuloform-sub-dot {
 	flex: none;
 	width: 0.5rem;
@@ -114,7 +99,6 @@
 	border-radius: 50%;
 	background: $theme-color;
 }
-
 // One line, like a mail client's preview: the row stays short however long the answers are (they are all in the popup).
 .vuloform-sub-line {
 	display: block;
@@ -123,24 +107,20 @@
 	color: $text-color;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-
 	> span:not(:last-child)::after {
 		content: '·';
 		margin: 0 0.5rem;
 		color: $sub-text-color;
 	}
-
 	em {
 		font-style: normal;
 		color: $sub-text-color;
 	}
 }
-
 .vuloform-sub-meta {
 	font-size: 0.75rem;
 	color: $sub-text-color;
 }
-
 // ---- Forms and Submissions lists, laid out like VuloCart's: one rich first column, short columns, icon actions ----
 .vf-row-main {
 	display: flex;
@@ -148,7 +128,6 @@
 	gap: 0.75rem;
 	min-width: 0;
 }
-
 .vf-list-icon {
 	display: inline-grid;
 	flex: none;
@@ -160,12 +139,10 @@
 	color: $theme-color;
 	font-size: 1rem;
 }
-
 .vf-list-date {
 	font-size: 0.875rem;
 	color: $sub-text-color;
 }
-
 // A date with a status pill under it (Submissions' Received column).
 .vf-list-when {
 	display: flex;
@@ -173,7 +150,6 @@
 	align-items: flex-start;
 	gap: 0.375rem;
 }
-
 // The shortcode with a copy button, one click instead of selecting the text.
 .vf-shortcode {
 	display: inline-flex;
@@ -184,7 +160,6 @@
 	border: $border-light-small;
 	border-radius: $border-radius-sm;
 	background: $background-color;
-
 	code {
 		overflow: hidden;
 		padding: 0.25rem 0.5rem;
@@ -193,7 +168,6 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-
 	button {
 		display: inline-grid;
 		flex: none;
@@ -206,18 +180,15 @@
 		background: none;
 		color: $sub-text-color;
 		cursor: pointer;
-
 		&:hover {
 			color: $theme-color;
 		}
-
 		&:focus-visible {
 			outline: 2px solid $theme-color;
 			outline-offset: -2px;
 		}
 	}
 }
-
 // A submission's answers: one row each, the question on the left and what was answered on the right.
 .vuloform-answers {
 	border: $border-light-small;
@@ -225,7 +196,6 @@
 	background: $background-white;
 	overflow: hidden;
 }
-
 .vuloform-answer {
 	display: grid;
 	grid-template-columns: minmax(9rem, 34%) 1fr;
@@ -233,21 +203,17 @@
 	align-items: start;
 	padding: 0.75rem 1rem;
 	border-bottom: $border-light-small;
-
 	&:last-child {
 		border-bottom: 0;
 	}
-
 	&:nth-child(even) {
 		background: color-mix(in srgb, $text-color 2.5%, transparent);
 	}
-
 	// A long answer gets the full width under its question.
 	&.is-long {
 		grid-template-columns: 1fr;
 	}
 }
-
 .vuloform-answer-label {
 	display: flex;
 	align-items: center;
@@ -255,14 +221,12 @@
 	font-size: 0.8125rem;
 	font-weight: 600;
 	color: $sub-text-color;
-
 	> i {
 		flex: none;
 		font-size: 1rem;
 		color: $theme-color;
 	}
 }
-
 .vuloform-answer-value {
 	min-width: 0;
 	color: $text-color;
@@ -270,29 +234,24 @@
 	line-height: 1.5;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
-
 	a {
 		color: $theme-color;
 		text-decoration: none;
-
 		&:hover,
 		&:focus-visible {
 			text-decoration: underline;
 		}
 	}
 }
-
 .vuloform-answer.is-long .vuloform-answer-value {
 	padding-left: 1.5rem;
 }
-
 .vuloform-answer-none {
 	font-size: 0.8125rem;
 	font-style: italic;
 	color: $sub-text-color;
 	opacity: 0.8;
 }
-
 .vuloform-answer-file {
 	display: inline-flex;
 	align-items: center;
@@ -306,17 +265,14 @@
 	font: inherit;
 	font-size: 0.875rem;
 	cursor: pointer;
-
 	&:hover,
 	&:focus-visible {
 		border-color: $theme-color;
 	}
-
 	small {
 		color: $sub-text-color;
 	}
 }
-
 // Where it came from: quieter than the answers.
 .vuloform-answer-meta {
 	display: flex;
@@ -325,27 +281,22 @@
 	margin: 0.875rem 0 0;
 	padding: 0 0.25rem;
 	font-size: 0.8125rem;
-
 	> div {
 		display: flex;
 		gap: 0.375rem;
 		min-width: 0;
 	}
-
 	dt {
 		color: $sub-text-color;
 	}
-
 	dd {
 		margin: 0;
 		overflow-wrap: anywhere;
 	}
-
 	a {
 		color: $theme-color;
 	}
 }
-
 .vuloform-popup-body > .notice-wrapper,
 .vuloform-popup-body > [class*='notice'] {
 	margin-top: 0.75rem;

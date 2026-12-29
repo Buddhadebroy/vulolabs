@@ -1,6 +1,5 @@
 @use '../../components/config' as *;
 // The wizard's page, rail, step pane, actions and done screen come from zyra's SetupWizardComponent.
-
 // Same progress-row visuals MigrationPanel.scss already defines (import on this module's own
 // bundle too, since SetupWizard.tsx is a separate page chunk that doesn't otherwise load it).
 .sequential-task-executor {
@@ -8,7 +7,6 @@
 	flex-direction: column;
 	width: 100%;
 	padding: 0.75rem 0 0;
-
 	.sequential-task {
 		position: relative;
 		display: flex;
@@ -18,7 +16,6 @@
 		padding: 0.625rem 0;
 		font-size: 0.95rem;
 		font-weight: 500;
-
 		&::after {
 			position: absolute;
 			bottom: 0;
@@ -28,12 +25,10 @@
 			content: '';
 			background-color: $theme-color;
 		}
-
 		&.running::after {
 			width: 60%;
 			animation: vulopilot-setup-wizard-progress 1.4s ease-in-out infinite alternate;
 		}
-
 		.status-wrapper {
 			display: flex;
 			align-items: center;
@@ -43,19 +38,16 @@
 		}
 	}
 }
-
 @keyframes vulopilot-setup-wizard-progress {
 	from {
 		left: 0;
 		width: 10%;
 	}
-
 	to {
 		left: 60%;
 		width: 40%;
 	}
 }
-
 .multivendorx-loader {
 	display: inline-block;
 	width: 1rem;
@@ -69,7 +61,6 @@
 	background-size: 0.3125rem 0.3125rem;
 	animation: vulopilot-setup-wizard-loader 1s infinite;
 	position: relative;
-
 	&::before {
 		content: '';
 		position: absolute;
@@ -80,7 +71,6 @@
 		border-radius: 50%;
 	}
 }
-
 @keyframes vulopilot-setup-wizard-loader {
 	100% {
 		transform: rotate(0.5turn);

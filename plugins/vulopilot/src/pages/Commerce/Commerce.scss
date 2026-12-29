@@ -1,5 +1,4 @@
 @use '../../components/config' as *;
-
 .ai-sales-optimize {
 	display: inline-flex;
 	align-items: center;
@@ -13,46 +12,38 @@
 	padding: 0.625rem 1rem;
 	margin-top: 0.75rem;
 	cursor: pointer;
-
 	&.disabled {
 		background: $border-color;
 		color: $sub-text-color;
 		cursor: not-allowed;
 	}
 }
-
 .store-health-banner {
 	padding-block: 1.75rem;
 	margin-bottom: 0;
 }
-
 .store-health-banner-count {
 	color: $color-error;
 	font-weight: 600;
 	margin-bottom: 0.25rem;
 }
-
 .store-health-banner.is-healthy .store-health-banner-count {
 	color: $sub-text-color;
 	font-weight: 400;
 }
-
 .woocommerce-category-rows {
 	margin-top: 0.625rem;
 }
-
 .woocommerce-category-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	font-size: 0.85rem;
 	padding: 0.25rem 0;
-
 	.value-warning {
 		color: $color-warning;
 		font-weight: 600;
 	}
-
 	.value-good {
 		color: $color-success;
 		font-weight: 600;
@@ -61,13 +52,11 @@
 		gap: 0.25rem;
 	}
 }
-
 .woocommerce-category-highlight {
 	color: $color-error;
 	font-weight: 700;
 	margin-top: 0.5rem;
 }
-
 .metric-tile-grid--woocommerce,
 .woocommerce-top-issues,
 .store-health-banner,
@@ -77,52 +66,42 @@
 			color: $color-error;
 			background: color-mix(in srgb, $color-error 14%, transparent);
 		}
-
 		&.orange {
 			color: $color-warning;
 			background: color-mix(in srgb, $color-warning 14%, transparent);
 		}
-
 		&.green {
 			color: $color-success;
 			background: color-mix(in srgb, $color-success 14%, transparent);
 		}
-
 		&.blue {
 			color: $color-info;
 			background: color-mix(in srgb, $color-info 14%, transparent);
 		}
-
 		&.purple {
 			color: $theme-color;
 			background: color-mix(in srgb, $theme-color 14%, transparent);
 		}
-
 		&.indigo {
 			color: $theme-color;
 			background: color-mix(in srgb, $theme-color 14%, transparent);
 		}
 	}
 }
-
 .store-intelligence-summary-card .item-list {
 	.item.is-orange .item-icon {
 		color: $color-orange;
 	}
-
 	.item.is-green .item-icon {
 		color: $color-success;
 	}
-
 	.item.is-red .item-icon {
 		color: $color-error;
 	}
-
 	.item.is-blue .item-icon {
 		color: $color-info;
 	}
 }
-
 .products-to-look-at .item-list {
 	.item.is-light .item-icon,
 	.item.is-grey .item-icon,
@@ -134,58 +113,47 @@
 		height: 2.5rem;
 		border-radius: $border-radius-md;
 	}
-
 	.item.is-light .item-icon {
 		background: color-mix(in srgb, $theme-color 12%, transparent);
 		color: $theme-color;
 	}
-
 	.item.is-grey .item-icon {
 		background: $border-color;
 		color: $sub-text-color;
 	}
-
 	.item.is-dark .item-icon {
 		background: $color-shadow;
 		color: $color-white;
 	}
 }
-
 .woocommerce-issues-table {
 	margin-top: 1.5rem;
 }
-
 .commerce-locked {
 	position: relative;
 }
-
 .commerce-locked-preview {
 	display: grid;
-
 	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 	gap: 1rem;
 	filter: blur(2px);
 	opacity: 0.6;
 	pointer-events: none;
 }
-
 .commerce-locked-tile {
 	border: $border-light-small;
 	border-radius: $border-radius-md;
 	padding: 1rem;
-
 	.commerce-locked-tile-title {
 		font-weight: 600;
 		margin-top: 0.5rem;
 	}
-
 	.commerce-locked-tile-desc {
 		color: $sub-text-color;
 		font-size: 0.8125rem;
 		margin-top: 0.25rem;
 	}
 }
-
 .commerce-dummy-field {
 	padding: 0.625rem 0.75rem;
 	margin-bottom: 0.625rem;

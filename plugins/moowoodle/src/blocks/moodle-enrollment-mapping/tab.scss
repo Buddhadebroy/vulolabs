@@ -4,24 +4,18 @@
 		display: flex;
 		align-items: center;
 		position: relative;
-
 		.components-radio-control {
 			margin-right: 0.625rem;
 		}
-
 		label {
 			width: 15%;
 		}
-
 		&.input input {
 			width: 55%;
 		}
-
 		.select-item {
 			width: 55%;
 		}
-
-
 		.pro-tag {
 			top: -0.625rem;
 			right: -1.25rem;
@@ -35,7 +29,6 @@
 			z-index: 1;
 		}
 	}
-
 	.components-radio {
 		.css-iqemdn-disabledStyles {
 			display: flex;
@@ -44,10 +37,8 @@
 			align-items: center;
 		}
 	}
-
 	.components-notice__content {
 		display: flex;
-
 		p {
 			margin: 0;
 			font-size: 0.875rem;

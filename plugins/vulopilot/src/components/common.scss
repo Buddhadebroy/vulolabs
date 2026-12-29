@@ -1,10 +1,7 @@
 @use './config' as *;
-
-
 .history-severity-breakdown {
     margin: 0 !important;
 }
-
 .issues-summary-cards {
     display: flex;
     gap: 1rem;
@@ -14,42 +11,33 @@
     border-radius: $border-radius-small;
     background: color-mix(in srgb, $color-on-accent 65%, transparent);
 }
-
 .seo-health-score-category-list {
     .item {
-
         .details .typography-desc {
             color: $color-error;
         }
     }
 }
-
 .broken-link-wrapper {
     display: flex;
     gap: 2.5rem;
-
     .broken-link-section {
         width: 50%;
-
         &.left-side {
             width: 30%;
         }
-
         &.right-side {
             width: 70%;
         }
     }
 }
-
 .list-wrapper {
     display: flex;
     gap: 1.5rem;
 }
-
 .rt-editor-wrap {
     position: relative;
 }
-
 .rt-editor {
     display: flex;
     align-items: flex-start;
@@ -59,7 +47,6 @@
     background: $theme-background-color;
     overflow: auto;
 }
-
 .rt-gutter {
     display: flex;
     flex-direction: column;
@@ -75,13 +62,11 @@
     position: sticky;
     left: 0;
 }
-
 .rt-code-wrap {
     position: relative;
     flex: 1;
     min-width: 0;
 }
-
 .rt-highlight,
 .rt-textarea {
     margin: 0;
@@ -92,13 +77,11 @@
     white-space: pre;
     box-sizing: border-box;
 }
-
 .rt-highlight {
     color: $text-color;
     background: $background-white;
     pointer-events: none;
 }
-
 .rt-textarea {
     position: absolute;
     inset: 0;
@@ -108,65 +91,52 @@
     caret-color: $text-color;
     resize: none;
     overflow: hidden;
-
     &:focus {
         outline: none;
     }
-
     &::placeholder {
         color: var(--text-secondary, $text-color-faint);
     }
 }
-
 .rt-directive {
     color: $color-info;
     font-weight: 600;
 }
-
 .rt-value {
     color: $color-success;
 }
-
 .rt-comment {
     color: $text-color-faint;
     font-style: italic;
 }
-
 .rt-editor-readonly {
     height: auto;
     max-height: 24rem;
 }
-
 .rt-editor-wrap>.buttons-wrapper {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
 }
-
 .overall-score-wrapper {
     display: flex;
     gap: 0.625rem;
-
     .overall-score-summary {
         gap: 0.5rem;
         width: 50%;
     }
 }
-
 .dashboard-widget {
     height: 100%;
 }
-
 .overall-score-summary {
     display: flex;
     flex-direction: column;
     align-items: center;
-
     .desc {
         text-align: center;
     }
 }
-
 .getting-started-banner {
     position: relative;
     border-radius: $border-radius-medium;
@@ -181,81 +151,66 @@
     justify-content: space-between;
     align-items: center;
     padding: 0 2rem;
-
     @media (max-width: 782px) {
         padding-inline-end: 1.75rem;
     }
-
     .details-wrapper {
         width: 75%;
     }
-
     img {
         width: 12rem;
     }
 }
-
 .getting-started-banner-close {
     position: absolute;
     top: 0.875rem;
     right: 0.875rem;
     cursor: pointer;
     color: var(--text-secondary, $sub-text-color);
-
     &:hover {
         color: $text-color;
     }
 }
-
 .getting-started-banner-title {
     font-size: 1.125rem;
     font-weight: 600;
     margin-bottom: 0.25rem;
 }
-
 .getting-started-banner-desc {
     font-size: 0.875rem;
     color: var(--text-secondary, $sub-text-color);
     margin-bottom: 1rem;
 }
-
 .getting-started-banner-buttons {
     flex-wrap: wrap;
 }
-
 .file-size-wrapper {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
 }
-
 .typography-desc {
     display: flex;
     gap: 0.313rem;
     align-items: center;
     font-size: 1.063rem;
 }
-
 .group-wrapper {
     display: flex;
     gap: 2rem;
-
     .group {
         width: 50%;
     }
 }
-
 .api-key-form {
     .settings-input-content {
         display: flex;
         flex-direction: column;
         gap: 1rem;
     }
-
     .divider-section {
         background: transparent !important;
     }
-
     .form-group-wrapper,
     .form-group {
         background: transparent !important;
@@ -265,17 +220,14 @@
         color: $theme-color !important;
     }
 }
-
 .site-identity-edit-variable-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
 }
-
 .robots-overview-wrapper {
     display: flex;
     gap: 1rem;
-
     .left-section,
     .right-section {
         display: flex;
@@ -289,7 +241,6 @@
         width: 70%;
      }
 }
-
 .settings-input-content:has(.repeater-field-wrapper){
     width: 100% !important;
 }

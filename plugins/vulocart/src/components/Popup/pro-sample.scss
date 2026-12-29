@@ -1,5 +1,4 @@
 @use '../../styles/config.scss' as *;
-
 // ProSample.tsx: a Pro-only section's sample content (faded, opens the Pro popup), then a strip with the Pro tag, one
 // line and the action. A sample table (`table` inside the content) and sample tiles (`.vc-sample-tiles`) are styled
 // here so every section's sample looks alike.
@@ -10,22 +9,18 @@
 	border-radius: 0.625rem;
 	background: $background-white;
 }
-
 .vc-sample-preview {
 	position: relative;
 	cursor: pointer;
-
 	.vc-sample-content {
 		opacity: 0.7;
 		transition: opacity 0.15s ease;
 	}
-
 	table {
 		width: 100%;
 		border-collapse: collapse;
 		font-size: 0.8125rem;
 	}
-
 	th {
 		padding: 0.625rem 1rem;
 		border-bottom: 1px solid $border-color-soft;
@@ -37,40 +32,33 @@
 		text-transform: uppercase;
 		color: $sub-text-color;
 	}
-
 	td {
 		padding: 0.6875rem 1rem;
 		border-bottom: 1px solid $border-color-soft;
 		vertical-align: top;
 		color: $text-color-2;
-
 		strong {
 			display: block;
 			font-weight: 600;
 			color: $text-color;
 		}
 	}
-
 	tr:last-child td {
 		border-bottom: 0;
 	}
-
 	.is-num {
 		text-align: right;
 		white-space: nowrap;
 	}
-
 	&:hover .vc-sample-content,
 	&:focus-visible .vc-sample-content {
 		opacity: 0.9;
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: -2px;
 	}
 }
-
 // "Sample data", top right over the header row.
 .vc-sample-label {
 	position: absolute;
@@ -84,7 +72,6 @@
 	font-weight: 500;
 	color: $sub-text-color;
 }
-
 .vc-sample-bar {
 	display: flex;
 	align-items: center;
@@ -92,7 +79,6 @@
 	padding: 0.75rem 1rem;
 	border-top: 1px solid $border-color-soft;
 	background: $background-muted;
-
 	p {
 		flex: 1;
 		min-width: 0;
@@ -100,17 +86,14 @@
 		font-size: 0.8125rem;
 		color: $text-color-2;
 	}
-
 	@media (max-width: 782px) {
 		flex-wrap: wrap;
-
 		p {
 			flex-basis: 100%;
 			order: -1;
 		}
 	}
 }
-
 // A sample right under a section title (no settings-card spacing around it).
 .vd .vc-sample {
 	margin: 0;

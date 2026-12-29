@@ -3,7 +3,6 @@
 // its bottom edge. Colour lives in surfaces (the band, the overdue tint, avatars, product tiles, sparklines), not in
 // buttons: one filled button in the band, one on the first To do row, every other action shows on hover.
 // The vulocart-pro Analytics module renders its insights card with the `vi-*` classes at the bottom of this file.
-
 .vcd {
 	--vcd-ink: var(--text-color);
 	--vcd-muted: var(--sub-text-color);
@@ -18,60 +17,49 @@
 	--vcd-warn: var(--color-warning);
 	--vcd-bad: var(--color-error);
 	--vcd-info: var(--color-info);
-
 	color: var(--vcd-ink);
 	font-size: 0.9375rem;
 	line-height: 1.5;
 	transition: opacity 0.15s ease;
-
 	&.is-loading .vcd-body {
 		opacity: 0.6;
 	}
-
 	a {
 		color: var(--vcd-accent);
 		text-decoration: none;
 	}
-
 	a:focus-visible,
 	button:focus-visible {
 		outline: 2px solid var(--vcd-accent);
 		outline-offset: 2px;
 		box-shadow: none;
 	}
-
 	h1,
 	h2 {
 		color: var(--vcd-ink);
 	}
 }
-
 .vcd-num {
 	font-variant-numeric: tabular-nums;
 	letter-spacing: -0.02em;
 }
-
 .vcd-muted {
 	color: var(--vcd-muted);
 }
-
 .is-up {
 	color: var(--vcd-good);
 	font-weight: 600;
 }
-
 .is-down {
 	color: var(--vcd-bad);
 	font-weight: 600;
 }
-
 // ---- The band ----
 .vcd-band {
 	position: relative;
 	overflow: hidden;
 	padding: 2.25rem 1.25rem 6rem;
 	background: color-mix(in srgb, $theme-color 6%, $background-white);
-
 	h1 {
 		margin: 0.25rem 0 0;
 		font-size: 1.875rem;
@@ -80,7 +68,6 @@
 		letter-spacing: -0.02em;
 	}
 }
-
 .vcd-band-in {
 	position: relative;
 	display: flex;
@@ -91,43 +78,36 @@
 	max-width: 76rem;
 	margin: 0 auto;
 }
-
 .vcd-deco {
 	position: absolute;
 	top: -10rem;
 	right: -7.5rem;
 	pointer-events: none;
-
 	circle {
 		fill: none;
 		stroke: color-mix(in srgb, $theme-color 13%, $background-white);
 		stroke-width: 1.5;
 	}
-
 	.is-fill {
 		fill: color-mix(in srgb, $theme-color 9%, $background-white);
 		stroke: none;
 	}
 }
-
 .vcd-date {
 	font-size: 0.8125rem;
 	font-weight: 600;
 	color: var(--vcd-accent);
 }
-
 .vcd-lede {
 	max-width: 40rem;
 	margin: 0.375rem 0 1rem;
 	font-size: 0.9375rem;
 	color: $text-color-2;
-
 	b {
 		font-weight: 600;
 		color: var(--vcd-ink);
 	}
 }
-
 // The white "Today" card on the band.
 .vcd-today {
 	width: 23.75rem;
@@ -137,7 +117,6 @@
 	background: $background-white;
 	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 10%, transparent);
 }
-
 .vcd-today-head {
 	display: flex;
 	align-items: center;
@@ -145,54 +124,44 @@
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: var(--vcd-muted);
-
 	span {
 		margin-left: auto;
 	}
 }
-
 .vcd-today-value {
 	margin-top: 0.625rem;
 	font-size: 2.5rem;
 	font-weight: 600;
 	line-height: 1.1;
 }
-
 .vcd-today-note {
 	margin-top: 0.125rem;
 	font-size: 0.8125rem;
 }
-
 .vcd-month {
 	margin-top: 1.125rem;
 	padding-top: 1rem;
 	border-top: 1px solid var(--vcd-hair);
 	font-size: 0.8125rem;
-
 	.vcd-track {
 		margin: 0.625rem 0 0.5rem;
 	}
 }
-
 .vcd-month-head {
 	display: flex;
 	gap: 0.5rem;
-
 	> b {
 		font-weight: 600;
 	}
-
 	span {
 		margin-left: auto;
 		color: var(--vcd-muted);
-
 		b {
 			font-weight: 600;
 			color: var(--vcd-ink);
 		}
 	}
 }
-
 // Status dots: payment state in Latest orders, and Today's live dot.
 .vcd-status {
 	display: inline-block;
@@ -201,24 +170,19 @@
 	height: 0.375rem;
 	border-radius: 50%;
 	background: $border-color-strong;
-
 	&.is-good {
 		background: var(--vcd-good);
 	}
-
 	&.is-warn {
 		background: var(--vcd-warn);
 	}
-
 	&.is-bad {
 		background: var(--vcd-bad);
 	}
-
 	&.is-info {
 		background: var(--vcd-info);
 	}
 }
-
 // ---- Layout ----
 .vcd-body {
 	display: flex;
@@ -229,30 +193,25 @@
 	padding: 0 1.25rem 2.5rem;
 	transition: opacity 0.15s ease;
 }
-
 .vcd-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 	gap: 1.25rem;
 	align-items: start;
-
 	&.is-lifted {
 		position: relative;
 		z-index: 1;
 		margin-top: -4.5rem;
 	}
-
 	@media (max-width: 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vcd-side {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-
 .vcd-foot {
 	margin-top: 0.375rem;
 	padding-top: 0.75rem;
@@ -260,13 +219,11 @@
 	font-size: 0.8125rem;
 	color: var(--vcd-muted);
 }
-
 .vcd-none {
 	margin: 0;
 	font-size: 0.875rem;
 	color: var(--vcd-muted);
 }
-
 .vcd-group-label {
 	display: flex;
 	align-items: center;
@@ -274,32 +231,26 @@
 	padding: 0.5rem 0 0.25rem;
 	font-size: 0.8125rem;
 	font-weight: 600;
-
 	i {
 		width: 0.375rem;
 		height: 0.375rem;
 		border-radius: 50%;
 		background: var(--vcd-ink);
 	}
-
 	span {
 		font-weight: 500;
 		color: var(--vcd-ghost);
 	}
-
 	.is-overdue & i {
 		background: var(--vcd-bad);
 	}
-
 	.is-start & i {
 		background: var(--vcd-accent);
 	}
-
 	.is-later & i {
 		background: $border-color-strong;
 	}
 }
-
 .vcd .vcd-item {
 	position: relative;
 	display: flex;
@@ -309,7 +260,6 @@
 	padding: 0.6875rem 0.625rem;
 	border-radius: 0.625rem;
 	color: var(--vcd-ink);
-
 	& + .vcd-item::before {
 		position: absolute;
 		top: 0;
@@ -318,50 +268,40 @@
 		border-top: 1px solid var(--vcd-hair);
 		content: "";
 	}
-
 	&:hover {
 		background: $background-muted;
 		color: var(--vcd-ink);
 	}
-
 	&.is-late {
 		background: $background-muted;
-
 		&:hover {
 			background: $color-error-soft;
 		}
-
 		.vcd-item-icon {
 			color: var(--vcd-bad);
 		}
-
 		.vcd-item-age {
 			font-weight: 600;
 			color: var(--vcd-bad);
 		}
-
 		& + .is-late::before {
 			border-color: $color-error-soft;
 		}
 	}
-
 	// The action shows on hover (and keyboard focus); the first row keeps its filled button.
 	.vcd-item-action {
 		display: none;
 	}
-
 	.vcd-item-action.is-kept,
 	&:hover .vcd-item-action,
 	&:focus-visible .vcd-item-action {
 		display: inline-flex;
 	}
-
 	&:hover .vcd-item-chevron,
 	&:focus-visible .vcd-item-chevron {
 		display: none;
 	}
 }
-
 .vcd-item-icon {
 	display: flex;
 	flex: none;
@@ -370,14 +310,12 @@
 	font-size: 1.125rem;
 	color: var(--vcd-faint);
 }
-
 .vcd-item-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	min-width: 0;
 }
-
 .vcd-item-title,
 .vcd-item-meta,
 .vcd-row-title,
@@ -386,21 +324,17 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
-
 .vcd-item-title {
 	font-size: 0.875rem;
 	font-weight: 500;
-
 	b {
 		font-weight: 600;
 	}
 }
-
 .vcd-item-meta {
 	font-size: 0.8125rem;
 	color: var(--vcd-faint);
 }
-
 .vcd-item-age {
 	flex: none;
 	width: 4rem;
@@ -409,14 +343,12 @@
 	text-align: right;
 	white-space: nowrap;
 }
-
 .vcd-item-chevron {
 	display: flex;
 	flex: none;
 	font-size: 0.75rem;
 	color: $text-color-faint;
 }
-
 .vcd-clear {
 	display: flex;
 	flex-direction: column;
@@ -424,7 +356,6 @@
 	gap: 0.25rem;
 	padding: 2rem 1.25rem 2.25rem;
 	text-align: center;
-
 	i {
 		display: grid;
 		place-items: center;
@@ -436,32 +367,26 @@
 		color: var(--vcd-good);
 		font-size: 1.125rem;
 	}
-
 	span {
 		font-size: 0.875rem;
 		color: var(--vcd-muted);
 	}
-
 	&.is-error i {
 		background: $color-error-soft;
 		color: var(--vcd-bad);
 	}
 }
-
 // ---- Latest orders, best sellers ----
 .vcd-rows {
 	margin: 0;
 	padding: 0.375rem 0 0.5rem;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
-
 	li + li a {
 		border-top: 1px solid var(--vcd-hair);
 	}
-
 	a {
 		display: flex;
 		align-items: center;
@@ -470,14 +395,12 @@
 		padding: 0.625rem;
 		border-radius: 0.625rem;
 		color: var(--vcd-ink);
-
 		&:hover {
 			background: $background-muted;
 			color: var(--vcd-ink);
 		}
 	}
 }
-
 .vcd-avatar,
 .vcd-thumb {
 	display: inline-flex;
@@ -490,26 +413,22 @@
 	font-size: 0.6875rem;
 	font-weight: 700;
 }
-
 .vcd-thumb {
 	width: 2.25rem;
 	height: 2.25rem;
 	border-radius: 0.5625rem;
 	font-size: 0.875rem;
 }
-
 .vcd-row-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	min-width: 0;
 }
-
 .vcd-row-title {
 	font-size: 0.875rem;
 	font-weight: 500;
 }
-
 .vcd-row-meta {
 	display: flex;
 	align-items: center;
@@ -517,14 +436,12 @@
 	font-size: 0.8125rem;
 	color: var(--vcd-muted);
 }
-
 .vcd-row-value {
 	flex: none;
 	margin-left: auto;
 	font-size: 0.875rem;
 	font-weight: 600;
 }
-
 .vcd-track {
 	display: block;
 	flex: 1;
@@ -532,34 +449,28 @@
 	overflow: hidden;
 	border-radius: 999px;
 	background: var(--vcd-quiet);
-
 	i {
 		display: block;
 		height: 100%;
 		border-radius: 999px;
 		background: var(--vcd-ink);
 	}
-
 	&.is-thick {
 		height: 0.375rem;
-
 		i {
 			background: var(--vcd-accent);
 		}
 	}
 }
-
 .vcd-best {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	margin: 0;
 	padding: 0.5rem 0 0.625rem;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
-
 	a {
 		display: flex;
 		align-items: center;
@@ -568,25 +479,21 @@
 		padding: 0.625rem;
 		border-radius: 0.625rem;
 		color: var(--vcd-ink);
-
 		&:hover {
 			background: $background-muted;
 			color: var(--vcd-ink);
 		}
 	}
-
 	@media (max-width: 900px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vcd-rank {
 	flex: none;
 	width: 0.875rem;
 	font-size: 0.8125rem;
 	color: var(--vcd-muted);
 }
-
 .vcd-best-main {
 	display: flex;
 	flex: 1;
@@ -594,46 +501,39 @@
 	gap: 0.375rem;
 	min-width: 0;
 }
-
 .vcd-best-line {
 	display: flex;
 	align-items: center;
 	gap: 0.625rem;
 	min-width: 0;
 }
-
 .vcd-warn {
 	flex: none;
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: var(--vcd-warn);
 	white-space: nowrap;
-
 	&.is-bad {
 		color: var(--vcd-bad);
 	}
 }
-
 .vcd-sold {
 	flex: none;
 	width: 3.75rem;
 	font-size: 0.75rem;
 	text-align: right;
 }
-
 // ---- Customers ----
 .vcd-big {
 	display: flex;
 	align-items: baseline;
 	gap: 0.5rem;
-
 	.vcd-num {
 		font-size: 2rem;
 		font-weight: 600;
 		line-height: 1.2;
 	}
 }
-
 .vcd-split {
 	display: flex;
 	gap: 3px;
@@ -641,23 +541,19 @@
 	margin: 0.875rem 0 0.625rem;
 	overflow: hidden;
 	border-radius: 999px;
-
 	span:first-child {
 		background: var(--vcd-accent);
 	}
-
 	span:last-child {
 		flex: 1;
 		background: $border-color;
 	}
 }
-
 .vcd-split-legend {
 	display: flex;
 	justify-content: space-between;
 	gap: 0.5rem;
 	font-size: 0.8125rem;
-
 	i {
 		display: inline-block;
 		width: 0.375rem;
@@ -666,13 +562,11 @@
 		border-radius: 50%;
 		background: $border-color-strong;
 		vertical-align: 1px;
-
 		&.is-accent {
 			background: var(--vcd-accent);
 		}
 	}
 }
-
 .vcd-pair {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -680,22 +574,18 @@
 	margin-top: 1.125rem;
 	padding-top: 1rem;
 	border-top: 1px solid var(--vcd-hair);
-
 	div {
 		display: flex;
 		flex-direction: column;
 	}
-
 	span {
 		font-size: 0.8125rem;
 	}
-
 	strong {
 		font-size: 1.25rem;
 		font-weight: 600;
 	}
 }
-
 .vcd-seg {
 	display: inline-flex;
 	gap: 2px;
@@ -703,7 +593,6 @@
 	padding: 3px;
 	border-radius: 0.625rem;
 	background: $background-color;
-
 	button {
 		padding: 0.375rem 0.75rem;
 		border: 0;
@@ -714,7 +603,6 @@
 		font-weight: 600;
 		color: var(--vcd-muted);
 		cursor: pointer;
-
 		&.is-on {
 			background: $background-white;
 			color: var(--vcd-ink);
@@ -722,61 +610,50 @@
 		}
 	}
 }
-
 .vcd-kpis {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	padding-bottom: 1rem;
 	border-bottom: 1px solid var(--vcd-hair);
-
 	@media (max-width: 900px) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-
 		.vcd-kpi:nth-child(odd) {
 			padding-left: 0;
 			border-left: 0;
 		}
 	}
 }
-
 .vcd-kpi {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
 	padding: 0 1rem;
-
 	&:first-child {
 		padding-left: 0;
 	}
-
 	& + & {
 		border-left: 1px solid var(--vcd-hair);
 	}
 }
-
 .vcd-kpi-label {
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: var(--vcd-muted);
 }
-
 .vcd-kpi-value {
 	font-size: 1.75rem;
 	font-weight: 600;
 	line-height: 1.2;
 }
-
 .vcd-kpi-note {
 	font-size: 0.8125rem;
 	color: var(--vcd-muted);
 }
-
 .vcd-spark {
 	display: block;
 	width: 100%;
 	height: 1.75rem;
 	margin-top: 0.625rem;
-
 	polyline {
 		fill: none;
 		stroke: var(--vcd-accent);
@@ -784,66 +661,54 @@
 		stroke-linejoin: round;
 		vector-effect: non-scaling-stroke;
 	}
-
 	.is-flat {
 		stroke: $text-color-faint;
 		stroke-width: 1.5;
 		stroke-dasharray: 3 3;
 	}
 }
-
 .vcd-caption {
 	margin: 0;
 	font-size: 0.75rem;
 	color: var(--vcd-muted);
 }
-
 .vcd-trend {
 	position: relative;
-
 	svg {
 		display: block;
 		max-width: 100%;
 	}
-
 	.vcd-grid {
 		display: initial;
 		stroke: var(--vcd-hair);
 	}
-
 	.vcd-base {
 		stroke: $text-color-faint;
 	}
-
 	.vcd-before {
 		fill: none;
 		stroke: $text-color-faint;
 		stroke-width: 1.5;
 		stroke-dasharray: 4 4;
 	}
-
 	.vcd-line {
 		fill: none;
 		stroke: var(--vcd-accent);
 		stroke-width: 2;
 	}
-
 	.vcd-cursor {
 		stroke: $text-color-faint;
 	}
-
 	.vcd-dot {
 		fill: $color-on-accent;
 		stroke: var(--vcd-accent);
 		stroke-width: 2;
 	}
-
 	.vcd-tick {
 		font-size: 0.75rem;
 		fill: var(--vcd-ghost);
 	}
 }
-
 .vcd-tip {
 	position: absolute;
 	display: flex;
@@ -859,14 +724,12 @@
 	line-height: 1.5;
 	color: var(--vcd-muted);
 	pointer-events: none;
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--vcd-ink);
 	}
 }
-
 .vcd-trend-empty {
 	position: absolute;
 	top: 44%;
@@ -879,24 +742,20 @@
 	background: color-mix(in srgb, $color-on-accent 92%, transparent);
 	text-align: center;
 	transform: translate(-50%, -50%);
-
 	strong {
 		font-weight: 600;
 	}
-
 	span {
 		font-size: 0.8125rem;
 		color: var(--vcd-muted);
 	}
 }
-
 // ---- Pro line ----
 .vcd-pro {
 	margin: 0;
 	font-size: 0.8125rem;
 	color: var(--vcd-muted);
 	text-align: center;
-
 	button {
 		padding: 0;
 		border: 0;
@@ -905,23 +764,19 @@
 		font-weight: 600;
 		color: var(--vcd-accent);
 		cursor: pointer;
-
 		&:hover {
 			color: var(--vcd-accent-dark);
 		}
 	}
 }
-
 @media (max-width: 600px) {
 	.vcd-today {
 		width: 100%;
 	}
-
 	.vcd .vcd-item {
 		flex-wrap: wrap;
 	}
 }
-
 // ---- Shimmer for loading placeholders (also used by vulocart-pro's Analytics card) ----
 .vulocart-dash-skeleton {
 	height: 5rem;
@@ -929,22 +784,18 @@
 	background: linear-gradient(90deg, $background-color 25%, $background-color 37%, $background-color 63%);
 	background-size: 400% 100%;
 	animation: vulocart-dash-shimmer 1.4s ease infinite;
-
 	&.is-chart {
 		height: 9rem;
 	}
 }
-
 @keyframes vulocart-dash-shimmer {
 	0% {
 		background-position: 100% 50%;
 	}
-
 	100% {
 		background-position: 0 50%;
 	}
 }
-
 // ---- Store insights (`vi-*`, rendered by vulocart-pro's Analytics module): groups of coloured tiles, then three cards ----
 .vi {
 	--vi-border: var(--border-color-soft);
@@ -959,13 +810,11 @@
 	background: $background-white;
 	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
 }
-
 .vi-head {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: 1rem;
-
 	h2 {
 		display: flex;
 		align-items: center;
@@ -974,7 +823,6 @@
 		font-size: 1.0625rem;
 		font-weight: 700;
 		color: var(--vi-ink);
-
 		i {
 			display: grid;
 			place-items: center;
@@ -986,14 +834,12 @@
 			color: $theme-color;
 		}
 	}
-
 	p {
 		margin: 0.25rem 0 0 2.25rem;
 		font-size: 0.8125rem;
 		color: var(--vi-muted);
 	}
 }
-
 .vi-ai {
 	display: flex;
 	gap: 0.75rem;
@@ -1001,43 +847,35 @@
 	border-radius: 0.625rem;
 	background: linear-gradient(135deg, color-mix(in srgb, $theme-color 6%, $background-white), $background-white 80%);
 	border: 1px solid color-mix(in srgb, $theme-color 14%, $background-white);
-
 	> i {
 		flex: none;
 		color: $theme-color;
 	}
-
 	p {
 		margin: 0;
 		font-size: 0.875rem;
 		line-height: 1.5;
 		color: $text-color-2;
 	}
-
 	&.is-error {
 		border-color: $color-error-soft;
 		background: $background-muted;
-
 		> i {
 			color: $color-error;
 		}
 	}
 }
-
 .vi-tiles {
 	display: grid;
 	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 0.75rem;
-
 	@media (max-width: 1180px) {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
-
 	@media (max-width: 720px) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-
 .vi-tile {
 	--tone: var(--color-info);
 	--tone-bg: var(--color-info-soft);
@@ -1054,12 +892,10 @@
 	border-radius: 0.625rem;
 	background: $background-white;
 	transition: border-color 0.2s, box-shadow 0.2s;
-
 	&:hover {
 		border-color: var(--tone);
 		box-shadow: 0 6px 16px -10px var(--tone);
 	}
-
 	strong {
 		grid-area: value;
 		margin-top: 0.5rem;
@@ -1068,24 +904,20 @@
 		letter-spacing: -0.02em;
 		color: var(--vi-ink);
 	}
-
 	&.is-violet {
 		--tone: var(--color-primary);
 		--tone-bg: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 	}
-
 	&.is-bad {
 		--tone: var(--color-error);
 		--tone-bg: var(--color-error-soft);
 		border-color: $color-error-soft;
 		background: $background-muted;
-
 		strong {
 			color: $color-error;
 		}
 	}
 }
-
 .vi-tile-icon {
 	display: grid;
 	grid-area: icon;
@@ -1097,34 +929,28 @@
 	font-size: 0.875rem;
 	color: var(--tone);
 }
-
 .vi-tile-label {
 	grid-area: label;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: $text-color-2;
 }
-
 .vi-tile-hint {
 	grid-area: hint;
 	font-size: 0.75rem;
 	color: var(--vi-muted);
 }
-
 .vi-cards {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1rem;
-
 	@media (max-width: 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vi-card {
 	min-width: 0;
 }
-
 .vi-funnel,
 .vi-people {
 	display: flex;
@@ -1133,12 +959,10 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
 }
-
 .vi-funnel-row {
 	display: flex;
 	align-items: baseline;
@@ -1146,121 +970,98 @@
 	margin-bottom: 0.375rem;
 	font-size: 0.8125rem;
 	color: $text-color-2;
-
 	strong {
 		font-size: 1rem;
 		color: var(--vi-ink);
 	}
 }
-
 .vi-funnel-bar {
 	display: block;
 	height: 0.5rem;
 	overflow: hidden;
 	border-radius: 999px;
 	background: $background-color;
-
 	&.is-thin {
 		height: 0.3125rem;
 	}
-
 	i {
 		display: block;
 		height: 100%;
 		border-radius: 999px;
 		background: linear-gradient(90deg, color-mix(in srgb, $color-info 35%, $background-white), $color-info);
-
 		&.is-good {
 			background: linear-gradient(90deg, color-mix(in srgb, $color-success 35%, $background-white), $color-success);
 		}
-
 		&.is-warn {
 			background: linear-gradient(90deg, $color-warning, $color-warning);
 		}
-
 		&.is-bad {
 			background: linear-gradient(90deg, color-mix(in srgb, $color-error 35%, $background-white), $color-error);
 		}
 	}
 }
-
 .vi-funnel li:nth-child(2) .vi-funnel-bar i {
 	background: linear-gradient(90deg, color-mix(in srgb, $theme-color 35%, $background-white), $theme-color);
 }
-
 .vi-funnel li:nth-child(3) .vi-funnel-bar i {
 	background: linear-gradient(90deg, color-mix(in srgb, $color-success 35%, $background-white), $color-success);
 }
-
 .vi-funnel-drop {
 	display: inline-block;
 	margin-top: 0.25rem;
 	font-size: 0.6875rem;
 	font-weight: 600;
-
 	&.is-good {
 		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
-
 	&.is-bad {
 		color: $color-error;
 	}
 }
-
 .vi-people {
 	gap: 0.625rem;
-
 	li {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
 		font-size: 0.8125rem;
 	}
-
 	strong {
 		margin-left: auto;
 		font-weight: 600;
 		color: var(--vi-ink);
 		white-space: nowrap;
-
 		&.is-bad {
 			color: $color-error;
 		}
-
 		&.is-warn {
 			color: $color-warning;
 		}
 	}
 }
-
 .vi-people-name {
 	overflow: hidden;
 	color: $text-color-2;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .vi-runout {
 	display: grid !important;
 	grid-template-columns: minmax(0, 1fr) auto;
 	row-gap: 0.375rem;
-
 	.vi-funnel-bar {
 		grid-column: 1 / -1;
 	}
 }
-
 .vi-runout-meta {
 	grid-column: 1 / -1;
 	font-size: 0.6875rem;
 	color: var(--vi-muted);
 }
-
 .vi-callout.is-good {
 	background: $background-color;
 	color: color-mix(in srgb, $color-success 75%, $color-black);
 }
-
 .vi-empty {
 	display: flex;
 	align-items: center;
@@ -1268,19 +1069,16 @@
 	margin: 0;
 	font-size: 0.8125rem;
 	color: var(--vi-muted);
-
 	&.is-good {
 		padding: 0.625rem 0.75rem;
 		border-radius: $border-radius-md;
 		background: $background-color;
 		color: color-mix(in srgb, $color-success 75%, $color-black);
-
 		i {
 			color: $color-success;
 		}
 	}
 }
-
 .vi-callout {
 	display: flex;
 	align-items: center;
@@ -1290,18 +1088,15 @@
 	border-radius: $border-radius-md;
 	font-size: 0.75rem;
 	font-weight: 500;
-
 	&.is-warn {
 		background: $color-warning-soft;
 		color: $color-orange;
 	}
-
 	&.is-bad {
 		background: $color-error-soft;
 		color: $color-error;
 	}
 }
-
 // The Pro insights prompt, as one row instead of a full-page locked card.
 .vcd .vulocart-engine-required.is-compact {
 	display: grid;
@@ -1315,35 +1110,29 @@
 	border-radius: $border-radius-medium;
 	background: $background-white;
 	text-align: left;
-
 	> i {
 		grid-row: 1 / span 2;
 		margin: 0;
 	}
-
 	h2 {
 		grid-column: 2;
 		margin: 0;
 		font-size: 0.9375rem;
 	}
-
 	p {
 		grid-column: 2;
 		max-width: none;
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
 	}
-
 	> a,
 	> div {
 		grid-column: 3;
 		grid-row: 1 / span 2;
 		margin: 0;
 	}
-
 	@media (max-width: 782px) {
 		grid-template-columns: auto minmax(0, 1fr);
-
 		> a,
 		> div {
 			grid-column: 1 / -1;

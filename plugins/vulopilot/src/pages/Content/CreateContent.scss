@@ -1,31 +1,25 @@
 @use '../../components/config' as *;
-
 .analytics-container .analytics-item.is-untracked .details .number {
 	color: $sub-text-color;
 }
-
 .content-quality-picker {
 	display: flex;
 	gap: 0.375rem;
 	min-width: 16rem;
 }
-
 .content-quality-picker-label {
 	color: $sub-text-color;
 }
-
 .content-quality-picker-hint {
 	display: flex;
 	align-items: center;
 	gap: 0.313rem;
 	font-size: 0.75rem;
 	color: $sub-text-color;
-
 	i {
 		color: $theme-color;
 	}
 }
-
 .content-quality-analyzing-banner {
 	display: flex;
 	align-items: center;
@@ -38,21 +32,17 @@
 	background: $theme-background-color;
 	font-size: 0.875rem;
 }
-
 .content-quality-analyzing-banner-label {
 	display: flex;
 	align-items: center;
 	gap: 0.375rem;
-
 	i {
 		color: $theme-color;
 	}
-
 	strong {
 		color: $theme-color;
 	}
 }
-
 .content-quality-analyzing-banner-hint {
 	display: flex;
 	align-items: center;
@@ -61,14 +51,12 @@
 	font-size: 0.813rem;
 	font-weight: 600;
 }
-
 .content-quality-body {
 	margin-top: 1rem;
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-
 .recent-content-toolbar {
 	display: flex;
 	flex-wrap: wrap;
@@ -76,21 +64,17 @@
 	justify-content: end;
 	gap: 0.625rem;
 }
-
 .content-tool-field {
 	margin-bottom: 1.25rem;
-
 	&:last-child {
 		margin-bottom: 0;
 	}
-
 	label {
 		display: block;
 		font-size: 0.813rem;
 		font-weight: 600;
 		margin-bottom: 0.5rem;
 	}
-
 	.content-tool-field-input {
 		width: 100%;
 		padding: 0.625rem 0.75rem;
@@ -100,25 +84,21 @@
 		font-family: inherit;
 		background: $theme-background-color;
 		transition: border-color 0.15s ease, box-shadow 0.15s ease;
-
 		&:focus {
 			outline: none;
 			border-color: $theme-color;
 			box-shadow: 0 0 0 3px $theme-background-color;
 		}
-
 		&:disabled {
 			background: $theme-background-color;
 			color: $sub-text-color;
 		}
 	}
-
 	textarea.content-tool-field-input {
 		resize: vertical;
 		min-height: 4.5rem;
 	}
 }
-
 .content-tool-loading {
 	display: flex;
 	flex-direction: column;
@@ -126,27 +106,23 @@
 	gap: 0.75rem;
 	padding: 2rem 0;
 	color: $sub-text-color;
-
 	.content-tool-spinner {
 		font-size: 1.5rem;
 		color: $theme-color;
 		animation: content-tool-spin 1s linear infinite;
 	}
 }
-
 @keyframes content-tool-spin {
 	to {
 		transform: rotate(360deg);
 	}
 }
-
 .content-tool-preview {
 	.content-tool-preview-title {
 		margin: 0 0 0.75rem;
 		font-size: 1rem;
 		font-weight: 600;
 	}
-
 	.content-tool-preview-label {
 		font-size: 0.688rem;
 		font-weight: 700;
@@ -154,12 +130,10 @@
 		letter-spacing: 0.04em;
 		color: $sub-text-color;
 		margin: 0.875rem 0 0.375rem;
-
 		&:first-of-type {
 			margin-top: 0;
 		}
 	}
-
 	.content-tool-preview-before,
 	.content-tool-preview-after {
 		margin: 0;
@@ -168,80 +142,64 @@
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
-
 	.content-tool-preview-before {
 		color: $sub-text-color;
 		background: color-mix(in srgb, $color-error 6%, transparent);
 		text-decoration: line-through;
 	}
-
 	.content-tool-preview-after {
 		font-weight: 500;
 		background: color-mix(in srgb, $color-success 8%, transparent);
 	}
 }
-
-
 // ---- The redesigned page (Content.tsx): the writing assistant beside the rail, then More AI tools. The chat is
 // AI Copilot's (AIAssistant/copilot.scss); cards, rail and samples are ui.scss / dashboard.scss / ProSample. ----
-
 // The chat fills the row's height, so it lines up with the rail beside it.
 .zyra-row.vp-content-top {
 	align-items: stretch;
 }
-
 .vp-writer {
 	min-height: 0;
-
 	.vp-chat-stream {
 		flex: 1;
 		height: auto;
 		min-height: 17rem;
 		max-height: 34rem;
 	}
-
 	.vp-prompts {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		max-width: 30rem;
 	}
 }
-
 .vp-writer-pick {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
-
 	> :first-child {
 		flex: 1;
 		min-width: 0;
 	}
 }
-
 // ---- Rail: your content ----
 .vp-cstats-card .card-header .zyra-seg {
 	flex: none;
 }
-
 .vp-cstats {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	margin: 0;
 	border: 1px solid $border-color-soft;
 	border-radius: 0.625rem;
-
 	> div {
 		padding: 0.75rem 0.875rem;
-
 		+ div {
 			border-left: 1px solid $border-color-soft;
 		}
 	}
-
 	dt {
 		font-size: 0.75rem;
 		color: $sub-text-color;
 	}
-
 	dd {
 		display: flex;
 		align-items: baseline;
@@ -254,7 +212,6 @@
 		color: $text-color;
 	}
 }
-
 .vp-cstats-issues {
 	display: flex;
 	align-items: center;
@@ -270,42 +227,34 @@
 	font-weight: 600;
 	text-align: left;
 	color: $color-success;
-
 	span {
 		flex: 1;
 	}
-
 	&.is-open {
 		background: $color-warning-soft;
 		color: $color-warning;
 		cursor: pointer;
-
 		&:hover,
 		&:focus-visible {
 			filter: brightness(0.97);
 		}
 	}
-
 	&:disabled {
 		cursor: default;
 	}
 }
-
 // ---- More AI tools: small tiles, five to a row ----
 .vp-wtools {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 0.625rem;
-
 	@media (width <= 1280px) {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
-
 	@media (width <= 900px) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-
 .vp-wtool {
 	display: flex;
 	align-items: center;
@@ -319,7 +268,6 @@
 	font: inherit;
 	text-align: left;
 	color: inherit;
-
 	strong {
 		overflow: hidden;
 		font-size: 0.8125rem;
@@ -328,23 +276,19 @@
 		text-overflow: ellipsis;
 		color: $text-color;
 	}
-
 	&:is(button) {
 		cursor: pointer;
 		transition: border-color 0.15s, box-shadow 0.15s;
-
 		&:hover,
 		&:focus-visible {
 			border-color: $theme-color;
 			box-shadow: $shadow-hover;
-
 			strong {
 				color: $theme-color;
 			}
 		}
 	}
 }
-
 // Licensed, but Content Optimization is off.
 .vp-wtools-off {
 	display: flex;
@@ -354,7 +298,6 @@
 	gap: 0.75rem;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
-
 	.buttons-wrapper {
 		margin: 0;
 	}

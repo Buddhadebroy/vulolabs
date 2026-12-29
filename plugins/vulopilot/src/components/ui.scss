@@ -1,22 +1,17 @@
 @use './config.scss' as *;
-@use '@multivendorx/zyra/scss/ui-kit' as kit;
-
+@use '@multivendorx/zyra/scss/ui-kit' as *;
 // VuloPilot's UI kit: zyra's rules (`zyra-` classes).
-@include kit.ui-kit;
-
+@include ui-kit;
 // ---- VuloPilot only ----
-
 // ---- A rail list of one-click actions: icon tile, name and one line, an arrow (Content quick start, Performance
 // quick fixes) ----
 .vp-quick {
 	margin: 0 -0.5rem;
 	padding: 0;
 	list-style: none;
-
 	li {
 		margin: 0;
 	}
-
 	button {
 		display: flex;
 		align-items: center;
@@ -32,67 +27,55 @@
 		color: inherit;
 		cursor: pointer;
 		transition: background 0.15s;
-
 		.vp-quick-text {
 			display: flex;
 			flex: 1;
 			flex-direction: column;
 			min-width: 0;
 		}
-
 		strong {
 			font-size: 0.8125rem;
 			font-weight: 600;
 			color: $text-color;
 		}
-
 		.vp-quick-text span {
 			font-size: 0.75rem;
 			color: $sub-text-color;
 		}
-
 		> i {
 			font-size: 0.6875rem;
 			color: $text-color-faint;
 			transition: color 0.15s, transform 0.15s;
 		}
-
 		&:hover,
 		&:focus-visible {
 			background: $background-muted;
-
 			strong,
 			> i {
 				color: $theme-color;
 			}
-
 			> i {
 				transform: translateX(2px);
 			}
 		}
-
 		&:disabled {
 			cursor: default;
 			opacity: 0.7;
 		}
 	}
 }
-
 .vp-spin {
 	display: inline-block;
 	animation: vp-spin 1s linear infinite;
-
 	@media (prefers-reduced-motion: reduce) {
 		animation: none;
 	}
 }
-
 @keyframes vp-spin {
 	to {
 		transform: rotate(360deg);
 	}
 }
-
 // zyra's tabbed page header (NavigatorComponent): on a phone its right side (scan button, "Last scan") wraps
 // instead of pushing the page wider than the screen.
 @media (width <= 600px) {
@@ -102,7 +85,6 @@
 		max-width: 100%;
 	}
 }
-
 // zyra tables: the row whose details are open beside the table (`activeRowId`, e.g. the page in Page analysis) is
 // one tinted band with an accent bar, and its action button is filled, so it is clear which row the panel shows.
 // The tint sits on the row, not the cells (zyra's rows are flex boxes, its cells are not equal height); the
@@ -111,12 +93,10 @@
 	background: color-mix(in srgb, $theme-color 4%, $background-white);
 	box-shadow: inset 3px 0 0 $theme-color;
 }
-
 body .admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table .admin-row.is-selected .admin-column.action .table-action .table-action-buttons .admin-btn {
 	border-color: $theme-color;
 	background: $theme-color;
 	color: $color-on-accent;
-
 	i {
 		color: $color-on-accent;
 	}

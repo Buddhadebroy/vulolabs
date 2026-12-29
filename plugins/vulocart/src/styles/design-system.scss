@@ -1,8 +1,6 @@
 @use './config.scss' as *;
-
 // VuloCart-only screen styling. The shared admin look (header, tables, search, buttons, cards, module grid, empty states,
 // notices, pro tag, date popup...) lives in zyra; only what targets VuloCart's own `.vulocart-*` markup stays here.
-
 .admin-main-wrapper.admin-main-wrapper {
 	// The dashboard's palette: near-black ink, warm greys, hairline borders, one purple accent.
 	--vc-primary: var(--color-primary);
@@ -15,33 +13,26 @@
 	--vc-surface-hover: var(--background-muted);
 	--vc-radius: 0.5rem;
 	--vc-radius-card: 14px;
-
 	// The dashboard's lavender behind every screen's header, fading into the page. The dashboard's rings stay on the
 	// dashboard: behind lists and forms they only showed as stray circles cut off by the cards.
 	background: linear-gradient(180deg, color-mix(in srgb, $theme-color 6%, $background-white) 0, color-mix(in srgb, $theme-color 6%, $background-white) 9rem, transparent 22rem) no-repeat;
-
 	// ---- Edit screens (product, order, customer, workflow): one root padding, one card chrome, one rhythm ----
 	// Pages carry their own tweaks (the order screen's "tighter" cards and padding); this layer outranks them
 	// so every edit screen shares the product page's spacing.
 	.vulocart-product-edit-page.vulocart-product-edit-page:not(.vulocart-detail-header) {
 		padding-top: 0;
 		padding-bottom: 2.5rem;
-
 		.vulocart-product-edit-grid {
 			gap: 1.5rem;
 		}
-
 		.vulocart-product-edit-col {
 			gap: 1.25rem;
 		}
 	}
-
 	// ---- Shared pieces any screen can use ----
-
 	// "Advanced" / "Use sample data": a quiet disclosure for options most people never need.
 	.vc-disclosure {
 		margin-top: 0.25rem;
-
 		summary {
 			display: inline-block;
 			margin-bottom: 0.5rem;
@@ -51,7 +42,6 @@
 			cursor: pointer;
 		}
 	}
-
 	// Output of a run (test results, logs).
 	.vc-code-result {
 		width: 100%;
@@ -63,7 +53,6 @@
 		background: $background-color;
 		font-size: 0.75rem;
 	}
-
 	// A highlighted call to action: icon, title, one line, then the button underneath.
 	.vc-callout {
 		display: grid;
@@ -75,7 +64,6 @@
 		border-radius: $border-radius-md;
 		background: linear-gradient(135deg, color-mix(in srgb, $theme-color 8%, $background-white) 0%, $background-white 70%);
 		box-shadow: 0 2px 8px color-mix(in srgb, $theme-color 10%, transparent);
-
 		.vc-callout-icon {
 			display: inline-flex;
 			align-items: center;
@@ -88,31 +76,26 @@
 			color: $color-on-accent;
 			font-size: 0.875rem;
 		}
-
 		h3 {
 			margin: 0;
 			font-size: 1rem;
 			font-weight: 700;
 			color: $text-color;
 		}
-
 		p {
 			margin: 0.125rem 0 0;
 			font-size: 0.8125rem;
 			color: $sub-text-color;
 		}
-
 		.vc-disclosure {
 			margin-top: 0.5rem;
 		}
-
 		> div:has(> .admin-btn),
 		> .buttons-wrapper,
 		> .vc-code-result {
 			grid-column: 1 / -1;
 		}
 	}
-
 	// A page title you can rename in place: reads as text until hovered or focused.
 	.vc-inline-title[type='text'] {
 		display: block;
@@ -120,13 +103,11 @@
 		min-width: 16rem;
 		max-width: 36rem;
 		min-height: 0;
-
 		// As wide as the name, so a longer one is not cut off.
 		@supports (field-sizing: content) {
 			width: auto;
 			field-sizing: content;
 		}
-
 		margin: -1px 0 -1px -0.375rem;
 		padding: 0 0.375rem;
 		border: 1px solid transparent;
@@ -136,17 +117,14 @@
 		color: inherit;
 		font: inherit;
 		letter-spacing: inherit;
-
 		&::placeholder {
 			color: $text-color-faint;
 			font-weight: 500;
 		}
-
 		&:hover {
 			border-color: $border-color;
 			background: $background-white;
 		}
-
 		&:focus {
 			border-color: $theme-color;
 			background: $background-white;
@@ -154,13 +132,11 @@
 			outline: 0;
 		}
 	}
-
 	// ---- Views: quick filters above a list (Products, Customers) ----
 	// Empty until a view is saved or a filter is on (see the list pages): then it takes no room at all.
 	.vulocart-saved-views:empty {
 		display: none;
 	}
-
 	.vulocart-saved-views {
 		display: flex;
 		flex-wrap: wrap;
@@ -168,7 +144,6 @@
 		gap: 0.5rem;
 		margin: 0 0 1rem;
 		font-size: 0.8125rem;
-
 		.vulocart-saved-views-label {
 			margin-right: 0.25rem;
 			font-size: 0.6875rem;
@@ -177,7 +152,6 @@
 			text-transform: uppercase;
 			color: $sub-text-color;
 		}
-
 		.vulocart-saved-view-chip {
 			display: inline-flex;
 			align-items: center;
@@ -188,7 +162,6 @@
 			background: $background-white;
 			font-weight: 500;
 			transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-
 			button {
 				height: 100%;
 				padding: 0 0.875rem;
@@ -200,24 +173,20 @@
 				color: $text-color-2;
 				white-space: nowrap;
 				cursor: pointer;
-
 				&:focus,
 				&:focus-visible {
 					outline: 0;
 					box-shadow: none;
 				}
 			}
-
 			&:has(button:focus-visible) {
 				border-color: $theme-color;
 				box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 18%, transparent);
 			}
-
 			// A saved view also carries its delete cross: tighten the label and give the cross room.
 			button:has(+ i) {
 				padding-right: 0.25rem;
 			}
-
 			i {
 				display: grid;
 				place-items: center;
@@ -228,35 +197,29 @@
 				font-size: 0.5625rem;
 				color: $text-color-faint;
 				cursor: pointer;
-
 				&:hover {
 					background: $color-error-soft;
 					color: $color-error;
 				}
 			}
-
 			&:hover {
 				border-color: color-mix(in srgb, $theme-color 40%, $border-color);
 				background: $background-muted;
 			}
-
 			// The selected view is filled, the same as the status chips in the list toolbar.
 			&.is-active {
 				border-color: $text-color;
 				background: $text-color;
 				box-shadow: none;
-
 				button {
 					font-weight: 600;
 					color: $color-on-accent;
 				}
-
 				i {
 					color: color-mix(in srgb, $color-on-accent 70%, transparent);
 				}
 			}
 		}
-
 		.vulocart-save-view-button {
 			display: inline-flex;
 			align-items: center;
@@ -270,7 +233,6 @@
 			color: $sub-text-color;
 			cursor: pointer;
 			transition: border-color 0.15s, color 0.15s, background 0.15s;
-
 			&:hover {
 				border-color: $theme-color;
 				background: color-mix(in srgb, $theme-color 6%, $background-white);
@@ -279,7 +241,6 @@
 		}
 	}
 }
-
 // A list row's main cell (avatar, title, badges, details) gets the room it needs, so its badges stay on one line.
 // zyra lays each row out as a flex row with an equal share per cell (`body .admin-table-wrapper ... :not(.select)
 // :not(.id)...`), so that column gets a double share, in the header and the rows alike. The selectors repeat zyra's
@@ -290,7 +251,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		flex: 2 1 0;
 	}
 }
-
 // Customers has one more column than Orders: a smaller extra share keeps its row actions on one line.
 body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table:has(.vulocart-cust-cell) {
 	.admin-table-header .header-row .header-col:nth-child(2):not(.select):not(.id):not(.drag):not(.expand),
@@ -298,7 +258,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		flex: 1.5 1 0;
 	}
 }
-
 // The same for the main cell of a Pro list (Pro's RecordCell), whose table can come without a checkbox column.
 body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table:has(.vc-record) {
 	.admin-table-header .header-row .header-col:first-child:not(.select):not(.id):not(.drag):not(.expand),
@@ -308,7 +267,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		flex: 1.75 1 0;
 	}
 }
-
 // A status is a small coloured dot and a word, never a filled chip: green good, amber (an open dot) waiting, red wrong,
 // grey over. Lists write it as `.vc-status`; zyra's own cells write `.admin-badge`, which is drawn the same way here.
 .admin-main-wrapper.admin-main-wrapper {
@@ -328,7 +286,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		letter-spacing: 0;
 		text-transform: none;
 		white-space: nowrap;
-
 		&::before {
 			flex: none;
 			box-sizing: border-box;
@@ -339,57 +296,46 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 			content: "";
 		}
 	}
-
 	.vc-status.is-good,
 	.admin-badge:is(.badge-active, .zyra-green):not(.popup-icon) {
 		color: $color-success;
 	}
-
 	.vc-status.is-wait,
 	.admin-badge.badge-pending:not(.popup-icon) {
 		color: $color-warning;
-
 		&::before {
 			border: 1.5px solid currentColor;
 			background: transparent;
 		}
 	}
-
 	.vc-status.is-bad,
 	.admin-badge.badge-danger:not(.popup-icon) {
 		color: $color-error;
 	}
-
 	.vc-status.is-off,
 	.admin-badge:is(.badge-inactive, .zyra-yellow):not(.popup-icon) {
 		color: $sub-text-color;
 	}
-
 	// zyra colours its own badge names with `!important`.
 	.admin-badge:is(.zyra-green, .zyra-yellow):not(.popup-icon) {
 		padding: 0 !important;
 		background: none !important;
 	}
-
 	.admin-badge.zyra-green:not(.popup-icon) {
 		color: $color-success !important;
 	}
-
 	.admin-badge.zyra-yellow:not(.popup-icon) {
 		color: $sub-text-color !important;
 	}
-
 	// zyra makes the badge of its InformationItemComponent a block, which would drop the dot.
 	.info-item .admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive):not(.popup-icon) {
 		display: inline-flex !important;
 	}
-
 	// The name of a row: ink, and purple only under the pointer.
 	:is(a, button).vc-record-title:not(:hover, :focus-visible),
 	.vc-record-title a:not(:hover, :focus-visible) {
 		color: $text-color;
 	}
-
 	// A plain tag (a type, a count): quiet grey.
 	.admin-badge:is(.badge-info, .blue, .zyra-blue):not(.popup-icon) {
 		margin: 0;
@@ -404,17 +350,14 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		text-transform: none;
 		color: $text-color-2;
 	}
-
 	// Units or money that came in and went out.
 	.vc-plus {
 		color: $color-success;
 	}
-
 	.vc-minus {
 		color: $color-error;
 	}
 }
-
 // Page tabs of an engine screen (Inventory, AI, ...): the same underline tabs as a table's status tabs above.
 .admin-main-wrapper.admin-main-wrapper .vulocart-engine-tabs {
 	display: flex;
@@ -424,7 +367,6 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	gap: 1.5rem;
 	margin: 0 0 1.25rem;
 	border-bottom: 1px solid $border-color;
-
 	button {
 		position: relative;
 		display: inline-block;
@@ -441,12 +383,10 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		color: $sub-text-color;
 		cursor: pointer;
 		transition: color 0.15s, border-color 0.15s;
-
 		&:hover:not(:disabled) {
 			background: transparent;
 			color: $text-color;
 		}
-
 		&.is-active,
 		&.is-active:hover:not(:disabled) {
 			border-bottom-color: $theme-color;
@@ -456,14 +396,12 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		}
 	}
 }
-
 // Zone rates (Settings → Shipping & Tax → Shipping rates) sit in a settings section: same inset as the fields above.
 .admin-main-wrapper.admin-main-wrapper .vulocart-zone-rates .settings-right-section {
 	box-sizing: border-box;
 	min-width: 0;
 	padding: 1rem 1rem 1rem 1.5rem;
 }
-
 // =============================================================================================================
 // Educube patterns: breadcrumbs, the settings panel, table row actions and status badges.
 .admin-main-wrapper.admin-main-wrapper {
@@ -477,22 +415,18 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		font-size: 0.8125rem;
 		line-height: 1.4;
 		color: $sub-text-color;
-
 		a {
 			font-weight: 400;
 			color: $sub-text-color;
 			text-decoration: none;
-
 			&:hover {
 				color: $theme-color;
 			}
 		}
-
 		// The arrow icon between crumbs reads as a plain slash.
 		> i {
 			font-size: 0;
 			line-height: 1;
-
 			&::before {
 				content: '/';
 				font-family: inherit;
@@ -501,13 +435,11 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 				color: $text-color-faint;
 			}
 		}
-
 		[aria-current='page'] {
 			font-weight: 500;
 			color: $text-color;
 		}
 	}
-
 	// Stat labels ("Total spent", "Orders"): sentence case, like Educube's stat strip, not tiny uppercase.
 	.vulocart-cust-summary-label {
 		font-size: 0.8125rem;
@@ -521,15 +453,12 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 .admin-main-wrapper.admin-main-wrapper .search-field .search-action {
 	flex: 0 0 8.5rem;
 	width: 8.5rem;
-
 	.form-select-field,
 	.select-wrapper {
 		width: 100% !important;
 	}
-
 	.select-prefix__control {
 		width: 100%;
-
 // ---- Where VuloCart's look differs from the shared one in zyra ----
 // `body` outranks zyra's own selectors, whichever stylesheet loads last.
 body .admin-main-wrapper.admin-main-wrapper {
@@ -538,25 +467,20 @@ body .admin-main-wrapper.admin-main-wrapper {
 		border-radius: var(--vc-radius-card);
 		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
 	}
-
 	.admin-btn {
 		border-radius: 9px;
 	}
-
 	.admin-btn.btn-purple {
 		border-color: $border-color;
 		color: var(--vc-text);
 	}
-
 	.vulocart-settings .settings-input-content .choice-toggle-wrapper:has(.pro-tag) {
 		margin-top: 0;
-
 		.toggle-option:has(> .pro-tag) > label {
 			padding-right: 1.5rem;
 		}
 	}
 }
-
 // A locked segment ("Open checkout as") carries just the lock, inside the segment after its label: the field's own
 // help text already says these need VuloCart Pro, so a "Pro" pill over every segment only added noise.
 #wpbody .vulocart-settings .choice-toggle-wrapper .toggle-option > .admin-tag.pro-tag {
@@ -576,14 +500,12 @@ body .admin-main-wrapper.admin-main-wrapper {
 	color: var(--vc-muted);
 	transform: translateY(-50%);
 	pointer-events: none;
-
 	i {
 		font-size: 0.6875rem;
 	}
 }
 	}
 }
-
 // Avatars: the dashboard's pastel initials instead of zyra's solid purple disc. Every avatar is lavender; in list rows
 // they cycle through the dashboard's five pastels so neighbouring rows are told apart without a loud colour.
 .admin-main-wrapper.admin-main-wrapper .zyra-avatar {
@@ -592,16 +514,13 @@ body .admin-main-wrapper.admin-main-wrapper {
 	font-weight: 600;
 	box-shadow: none;
 }
-
 $vc-avatar-pastels: (color-mix(in srgb, $theme-color 7%, $background-white) $theme-color) ($color-success-soft $color-success) ($color-warning-soft $color-warning) ($color-info-soft $color-info) ($color-pink-soft $color-pink);
-
 @for $i from 1 through 5 {
 	.admin-main-wrapper.admin-main-wrapper .admin-table-body .admin-row:nth-child(5n + #{$i}) .zyra-avatar {
 		background: nth(nth($vc-avatar-pastels, $i), 1);
 		color: nth(nth($vc-avatar-pastels, $i), 2);
 	}
 }
-
 // ---- Settings, in the dashboard's look ----
 // Section cards get the dashboard's 14px corners and each heading icon sits in a lavender chip, like the dashboard's
 // list icons. Fields are as wide as what goes in them: a postcode or a "5" in a 560px box read as an unfinished form.
@@ -612,11 +531,9 @@ $vc-avatar-pastels: (color-mix(in srgb, $theme-color 7%, $background-white) $the
 		border-radius: 14px;
 		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
 	}
-
 	.settings-left-section .divider-section {
 		column-gap: 0.875rem;
 	}
-
 	.settings-left-section .title-wrapper i {
 		display: grid;
 		place-items: center;
@@ -629,52 +546,43 @@ $vc-avatar-pastels: (color-mix(in srgb, $theme-color 7%, $background-white) $the
 		font-size: 1.0625rem;
 		color: var(--vc-primary);
 	}
-
 	.settings-right-section .settings-input-content {
 		> .setting-form-input,
 		> .form-select-field {
 			max-width: 26rem;
 		}
-
 		> .setting-form-input:has(> input[type="number"]) {
 			max-width: 9rem;
 		}
 	}
 }
-
 // Settings → Advanced → Logs: the console stays dark once it holds log lines (they read best as a terminal), but
 // "empty", "loading" and "could not load" are messages, not output: light, like every other empty state.
 #wpbody .vulocart-settings .log-console:has(> .log-state) {
 	border: 1px solid var(--vc-border-soft, $border-color-soft);
 	background: $background-muted;
-
 	.log-state-title {
 		font-weight: 600;
 		color: var(--vc-ink, $text-color);
 	}
-
 	.log-state-text {
 		color: var(--vc-muted, $sub-text-color);
 	}
 }
-
 // A settings folder with a single page (Advanced → Logs) shows no sub-tab bar: one tab is not a choice.
 .admin-main-wrapper.admin-main-wrapper .vulocart-settings .tabs-wrapper.sub-tabs:has(> .tabs-item > .tab:only-child) {
 	display: none;
 }
-
 // The log sits in a settings card like every other tab's section, not on a square white sheet.
 .admin-main-wrapper.admin-main-wrapper .vulocart-settings .form-group.row.log-section {
 	padding: 1.25rem 1.5rem;
 	border: 1px solid $border-color;
 	border-radius: 14px;
 	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
-
 	.log-panel {
 		border-color: $border-color;
 		border-radius: 12px;
 	}
-
 	.log-console {
 		border-radius: 0 0 12px 12px;
 	}

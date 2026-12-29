@@ -1,6 +1,5 @@
 @use './config.scss' as *;
-@use '@multivendorx/zyra/scss/ui-kit' as kit;
-
+@use '@multivendorx/zyra/scss/ui-kit' as *;
 // VuloForm's UI kit: zyra's rules (`zyra-` classes).
-@include kit.ui-kit;
-@include kit.sample-preview;
+@include ui-kit;
+@include sample-preview;

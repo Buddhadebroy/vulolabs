@@ -1,16 +1,13 @@
 @use '../../config' as *;
-
 .site-identity-title-formats {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 }
-
 .site-identity-separator-action {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-
 	label {
 		font-size: 0.85rem;
 		color: $sub-text-color;

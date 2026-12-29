@@ -1,23 +1,19 @@
 @use './config.scss' as *;
-
 // Layout glue for VuloMail's own screens. The shared look (header, cards, tables, settings, empty states) is the
 // VuloCart design layer in zyra; the rules below cover what only VuloMail draws.
 @import './ui';
 @import './settings-tools';
-
 // zyra's shared header always prints a "Pro: Not Installed" badge next to the version. VuloMail has
 // no Pro edition, so that badge would only mislead.
 .admin-header .version-tag > :nth-child(2) {
 	display: none;
 }
-
 .vulomail-inline {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	flex-wrap: wrap;
 }
-
 .vulomail-message-body {
 	max-height: 18rem;
 	overflow: auto;
@@ -30,7 +26,6 @@
 	overflow-wrap: anywhere;
 	font-family: inherit;
 }
-
 .vulomail-message-preview {
 	width: 100%;
 	height: 18rem;
@@ -39,7 +34,6 @@
 	border-radius: 0.45rem;
 	background: $background-white;
 }
-
 // A text message has no markup to render differently, so "Preview" would otherwise show the
 // exact same string as "Plain text" (same class, same text). A chat-bubble look still makes it
 // read as "what the recipient received" rather than a second copy of the raw-source view.
@@ -54,16 +48,13 @@
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 	font-family: inherit;
-
 	a {
 		color: $theme-color;
 	}
 }
-
 .vulomail-popup-body {
 	padding: 1.25rem 1.5rem;
 }
-
 // zyra's lightbox footer is `position: fixed`, which - because the popup box itself has a CSS
 // transform - pins it over whatever of a long message is scrolled underneath it instead of
 // below it. Scoped to this popup only: let the body scroll on its own, with the footer back in
@@ -72,23 +63,16 @@
 	display: flex;
 	flex-direction: column;
 	overflow: hidden !important;
-
 	.popup-body {
 		flex: 1 1 auto;
 		min-height: 0;
 		overflow-y: auto;
 	}
-
 	.popup-footer {
 		position: static;
 		width: auto;
 	}
 }
-
-
-
-
-
 // Log table: two stacked lines per cell keep the row short.
 .vulomail-log-cell {
 	display: flex;
@@ -96,7 +80,6 @@
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 .vulomail-log-primary {
 	display: inline-flex;
 	align-items: center;
@@ -104,32 +87,27 @@
 	font-weight: 600;
 	color: $text-color;
 	overflow-wrap: anywhere;
-
 	i {
 		color: $theme-color;
 	}
 }
-
 .vulomail-log-secondary {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 	overflow-wrap: anywhere;
 }
-
 // Log list (Logs.tsx), laid out like VuloCart's lists: one rich Message cell, then short columns and the row's actions.
 // The page's only content: take the full width of the container row, like VuloCart's tables.
 .vm-log-list {
 	flex: 1 0 100%;
 	min-width: 0;
 }
-
 .vm-log-message {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.75rem;
 	min-width: 0;
 }
-
 .vm-log-icon {
 	display: inline-grid;
 	flex: none;
@@ -140,13 +118,11 @@
 	background: color-mix(in srgb, $theme-color 7%, $background-white);
 	color: $theme-color;
 	font-size: 1rem;
-
 	&.is-sms {
 		background: $color-info-soft;
 		color: $color-info;
 	}
 }
-
 // The subject opens the entry, like a product name opens its product in VuloCart.
 .vm-log-title {
 	padding: 0;
@@ -158,19 +134,16 @@
 	color: $text-color;
 	cursor: pointer;
 	overflow-wrap: anywhere;
-
 	&:hover {
 		color: $theme-color;
 		text-decoration: underline;
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 		border-radius: 2px;
 	}
 }
-
 .vm-log-error {
 	display: -webkit-box;
 	overflow: hidden;
@@ -179,84 +152,70 @@
 	font-size: 0.8125rem;
 	color: $color-error;
 }
-
 .vm-log-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.375rem;
 }
-
 .vm-log-date {
 	white-space: nowrap;
 	font-size: 0.875rem;
 	color: $sub-text-color;
 }
-
 // Log detail popup (Logs.tsx): a summary line, the From/To card, then the message beside a column of details.
 .vm-log-detail {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
-
 	.vulomail-log-route,
 	.vulomail-log-message {
 		margin: 0;
 	}
 }
-
 .vm-log-summary {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem 0.875rem;
 }
-
 .vm-log-summary-meta {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-
 .vm-log-detail-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
 	gap: 1rem;
 	align-items: start;
-
 	@media (width <= 900px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vm-log-side {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	min-width: 0;
 }
-
 // Each group on the right: a hairline card, like the cards on VuloCart's detail screens.
 .vm-log-side .vm-log-panel {
 	padding: 0.875rem 1rem;
 	border: $border-light-small;
 	border-radius: $border-radius-medium;
 	background: $background-white;
-
 	.vulomail-section-title {
 		margin-bottom: 0.625rem;
 	}
 }
-
 .vm-log-facts {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
 	gap: 0.5rem 1rem;
 	margin: 0;
 	font-size: 0.8125rem;
-
 	dt {
 		color: $sub-text-color;
 	}
-
 	dd {
 		margin: 0;
 		font-weight: 500;
@@ -265,14 +224,12 @@
 		overflow-wrap: anywhere;
 	}
 }
-
 .vm-log-id {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
 	gap: 0.25rem;
 	min-width: 0;
-
 	code {
 		overflow: hidden;
 		padding: 0.125rem 0.375rem;
@@ -283,7 +240,6 @@
 		white-space: nowrap;
 	}
 }
-
 .vm-log-copy {
 	display: inline-grid;
 	flex: none;
@@ -296,17 +252,14 @@
 	background: transparent;
 	color: $sub-text-color;
 	cursor: pointer;
-
 	&:hover {
 		background: $background-color;
 		color: $theme-color;
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 	}
 }
-
 // Delivery attempts: a short timeline, red for a failure and green for the one that got through.
 .vm-log-attempts {
 	display: flex;
@@ -315,13 +268,11 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		position: relative;
 		display: flex;
 		gap: 0.625rem;
 		margin: 0;
-
 		&:not(:last-child)::after {
 			content: '';
 			position: absolute;
@@ -332,12 +283,10 @@
 			background: $border-color;
 		}
 	}
-
 	.vulomail-log-primary {
 		font-size: 0.8125rem;
 	}
 }
-
 .vm-log-attempt-dot {
 	flex: none;
 	width: 0.6875rem;
@@ -346,20 +295,17 @@
 	border-radius: 999px;
 	background: $color-error;
 	box-shadow: 0 0 0 3px $color-error-soft;
-
 	.is-good & {
 		background: color-mix(in srgb, $color-success 75%, $color-shadow);
 		box-shadow: 0 0 0 3px $color-shadow;
 	}
 }
-
 // Opens and clicks: two small numbers, then the links that were clicked.
 .vm-log-stats {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 0.5rem;
 }
-
 .vm-log-stat {
 	display: flex;
 	flex-direction: column;
@@ -368,19 +314,16 @@
 	border-radius: $border-radius-md;
 	background: $background-color;
 }
-
 .vm-log-stat-value {
 	font-size: 1.25rem;
 	font-weight: 700;
 	line-height: 1.2;
 	color: $text-color;
 }
-
 .vm-log-stat-when {
 	font-size: 0.6875rem;
 	color: $sub-text-color;
 }
-
 .vm-log-links {
 	display: flex;
 	flex-direction: column;
@@ -388,7 +331,6 @@
 	margin: 0.75rem 0 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		flex-direction: column;
@@ -396,7 +338,6 @@
 		margin: 0;
 	}
 }
-
 .vm-log-link-url {
 	overflow: hidden;
 	font-size: 0.8125rem;
@@ -405,14 +346,12 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-
 .vm-log-note {
 	margin: 0.75rem 0 0;
 	font-size: 0.75rem;
 	line-height: 1.45;
 	color: $sub-text-color;
 }
-
 .vulomail-log-route {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -423,14 +362,12 @@
 	border-radius: $border-radius-medium;
 	background: $background-color;
 }
-
 .vulomail-log-party {
 	display: flex;
 	gap: 0.625rem;
 	align-items: center;
 	min-width: 0;
 }
-
 .vulomail-log-avatar {
 	display: grid;
 	flex-shrink: 0;
@@ -442,52 +379,44 @@
 	font-weight: 600;
 	background: $background-white;
 	color: $sub-text-color;
-
 	&.is-from {
 		background: $theme-background-color;
 		color: $theme-color;
 	}
 }
-
 .vulomail-log-message {
 	margin: 0 0 1rem;
 	border: $border-light-small;
 	border-radius: $border-radius-medium;
 	overflow: hidden;
-
 	.vulomail-message-body {
 		margin: 0;
 		border: none;
 		border-radius: 0;
 	}
 }
-
 .vulomail-log-message-bar {
 	padding: 0.625rem 0.875rem;
 	border-bottom: $border-light-small;
 	background: $background-color;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
-
 	strong {
 		font-weight: 600;
 		color: $text-color;
 	}
 }
-
 .vulomail-log-message-head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
 	margin: 0 0 0.625rem;
-
 	// .vulomail-section-title normally has its own bottom margin; here the toggle sits beside it.
 	h4 {
 		margin: 0;
 	}
 }
-
 // A small uppercase heading over a group (Logs).
 .vulomail-section-title {
 	margin: 0 0 0.75rem;
@@ -497,9 +426,7 @@
 	text-transform: uppercase;
 	color: $sub-text-color;
 }
-
 // ---- Dashboard (Dashboard.tsx): the parts only it draws. Cards, KPI tiles and lists are ui.scss. ----
-
 // First-send checklist: one soft strip with a pill per step, done steps in green (VuloCart's "Get ready for your
 // first order").
 .vm-setup {
@@ -512,24 +439,20 @@
 	border: 1px solid $border-color;
 	border-radius: $border-radius-lg;
 	background: $background-muted;
-
 	> div {
 		display: flex;
 		flex-direction: column;
 		gap: 0.125rem;
 	}
-
 	strong {
 		font-size: 0.9375rem;
 		font-weight: 600;
 		color: $text-color;
 	}
-
 	span {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	ol {
 		display: flex;
 		flex-wrap: wrap;
@@ -538,10 +461,8 @@
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		margin: 0;
-
 		a {
 			display: inline-flex;
 			align-items: center;
@@ -555,30 +476,25 @@
 			color: $text-color-2;
 			text-decoration: none;
 			transition: border-color 0.15s, color 0.15s;
-
 			i {
 				color: $theme-color;
 			}
-
 			&:hover,
 			&:focus-visible {
 				border-color: $theme-color;
 				color: $theme-color;
 			}
 		}
-
 		&.is-done a {
 			border-color: color-mix(in srgb, $color-success 35%, $background-white);
 			background: $background-color;
 			color: $color-success;
-
 			i {
 				color: $color-success;
 			}
 		}
 	}
 }
-
 // ---- Trend chart (VuloCart's sales chart) ----
 .vm-chart {
 	display: grid;
@@ -587,7 +503,6 @@
 	column-gap: 0.75rem;
 	margin-top: 0.25rem;
 }
-
 .vm-chart-grid {
 	display: flex;
 	flex-direction: column;
@@ -597,18 +512,15 @@
 	color: $text-color-faint;
 	text-align: right;
 }
-
 .vm-chart-plot {
 	position: relative;
 	border-bottom: 1px solid $border-color;
 	background: repeating-linear-gradient(to bottom, $background-color 0, $background-color 1px, transparent 1px, transparent 50%);
-
 	svg {
 		display: block;
 		width: 100%;
 		height: 100%;
 	}
-
 	.vm-chart-line {
 		fill: none;
 		stroke: $theme-color;
@@ -616,7 +528,6 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		vector-effect: non-scaling-stroke;
-
 		&.is-failed {
 			stroke: $color-error;
 			stroke-width: 1.5;
@@ -624,16 +535,13 @@
 		}
 	}
 }
-
 .vm-chart-hit {
 	position: absolute;
 	top: 0;
 	bottom: 0;
-
 	&.is-hover {
 		background: linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in srgb, $theme-color 25%, transparent) calc(50% - 0.5px), color-mix(in srgb, $theme-color 25%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px));
 	}
-
 	i {
 		position: absolute;
 		left: 50%;
@@ -646,7 +554,6 @@
 		transform: translate(-50%, -50%);
 	}
 }
-
 .vm-chart-tip {
 	position: absolute;
 	top: 0.25rem;
@@ -661,16 +568,13 @@
 	white-space: nowrap;
 	pointer-events: none;
 	transform: translateX(-50%);
-
 	strong {
 		font-size: 0.8125rem;
 	}
-
 	span {
 		opacity: 0.7;
 	}
 }
-
 .vm-chart-axis {
 	display: flex;
 	grid-column: 2;
@@ -679,7 +583,6 @@
 	font-size: 0.6875rem;
 	color: $text-color-faint;
 }
-
 // "Requires <plugin>" popup. Same structure and class names as VuloPilot's module-required popup
 // (its Popup.scss), which zyra itself doesn't style.
 .popup-wrapper {
@@ -689,30 +592,25 @@
 		justify-content: center;
 		height: 12rem;
 		background: $theme-color;
-
 		i {
 			font-size: 6rem;
 			color: $color-on-accent;
 		}
 	}
-
 	.popup-body {
 		padding: 2rem;
 	}
-
 	.module-name {
 		margin: 0;
 		font-size: 1.75rem;
 		text-align: center;
 	}
-
 	.module-desc {
 		padding: 1rem 0;
 		font-size: 1.063rem;
 		text-align: center;
 	}
 }
-
 // An alert's message, shown inside its own row while the alert is switched on.
 // zyra keeps a row's text narrow; a row holding a message box uses the full width instead.
 .setting-row-main:has(.vulomail-alert-message),
@@ -721,7 +619,6 @@
 	flex: 1;
 	max-width: none;
 }
-
 // Absorbs Chrome's login autofill so it doesn't land in "Connection name"/a secret field
 // (ConnectionForm.tsx) - kept in normal flow rather than display:none, which Chrome's autofill
 // heuristic ignores entirely.
@@ -733,18 +630,15 @@
 	opacity: 0;
 	pointer-events: none;
 }
-
 // The connection popup (Connections.tsx, ConnectionForm.tsx). zyra scrolls a whole lightbox, header
 // included; here the header and the buttons stay in place and only the fields scroll between them.
 .vulomail-connection-popup .popup-content {
 	display: flex;
 	flex-direction: column;
 	overflow: hidden !important;
-
 	.popup-header {
 		flex: none;
 	}
-
 	.popup-body {
 		display: flex;
 		flex-direction: column;
@@ -752,21 +646,18 @@
 		min-height: 0;
 	}
 }
-
 .vulomail-connection-form {
 	display: flex;
 	flex-direction: column;
 	flex: 1 1 auto;
 	min-height: 0;
 }
-
 .vulomail-connection-scroll {
 	flex: 1 1 auto;
 	min-height: 0;
 	padding: 1.25rem 1.5rem;
 	overflow-y: auto;
 }
-
 .vulomail-connection-footer {
 	display: flex;
 	flex: none;
@@ -776,19 +667,16 @@
 	padding: 0.875rem 1.5rem;
 	border-top: $border-light-small;
 	background: $background-white;
-
 	> span {
 		flex: 1 1 0;
 		min-width: 0;
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	> :last-child {
 		flex: none;
 	}
 }
-
 .vulomail-fields-title {
 	margin: 1.25rem 0 0.5rem;
 	font-size: 0.8125rem;
@@ -797,25 +685,20 @@
 	color: $sub-text-color;
 	text-transform: uppercase;
 }
-
 // "Sign in with Google" for the Gmail connection (GoogleSignIn.tsx).
 .vulomail-google {
 	margin-top: 1rem;
 	border: $border-light-small;
 	border-radius: 0.45rem;
-
 }
-
 .vulomail-google-control {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.75rem;
 }
-
 .vulomail-google-advanced {
 	border-top: $border-light-small;
-
 	summary {
 		padding: 0.75rem 1rem;
 		font-size: 0.8125rem;
@@ -823,46 +706,38 @@
 		color: $theme-color;
 		cursor: pointer;
 	}
-
 	> .form-group-wrapper {
 		margin: 0 1rem;
 	}
 }
-
 .vulomail-google-steps {
 	padding: 0.75rem 1rem 1rem;
 	font-size: 0.8125rem;
 	line-height: 1.5;
 	color: $sub-text-color;
-
 	ol {
 		margin: 0.5rem 0 0 1.25rem;
 		padding: 0;
 	}
-
 	li {
 		margin-bottom: 0.5rem;
 	}
-
 	a {
 		color: $theme-color;
 		font-weight: 600;
 	}
 }
-
 .vulomail-google-steps-title {
 	margin: 0;
 	font-weight: 600;
 	color: $text-color;
 }
-
 .vulomail-google-uri {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem;
 	margin-top: 0.375rem;
-
 	code {
 		padding: 0.25rem 0.5rem;
 		border-radius: 0.3rem;
@@ -871,13 +746,11 @@
 		overflow-wrap: anywhere;
 	}
 }
-
 .vulomail-google-warning {
 	margin: 0.5rem 0 0;
 	color: $text-color;
 	font-weight: 600;
 }
-
 .vulomail-field-how {
 	display: flex;
 	align-items: flex-start;
@@ -886,68 +759,56 @@
 	font-size: 0.8125rem;
 	line-height: 1.4;
 	color: $sub-text-color;
-
 	> i {
 		flex: none;
 		margin-top: 0.125rem;
 		color: $theme-color;
 	}
-
 	a {
 		font-weight: 600;
 		color: $theme-color;
 		text-decoration: none;
-
 		&:hover,
 		&:focus-visible {
 			text-decoration: underline;
 		}
 	}
 }
-
 // Briefly marks the card a "Test" button on Connections sent the visitor to (Tools.tsx).
 .vulomail-highlight {
 	animation: vulomail-highlight-flash 2s ease-out;
 }
-
 @keyframes vulomail-highlight-flash {
 	0%,
 	40% {
 		box-shadow: 0 0 0 0.125rem $theme-color;
 	}
-
 	100% {
 		box-shadow: 0 0 0 0 transparent;
 	}
 }
-
 .vulomail-alert-message {
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
 	margin-top: 0.75rem;
-
 	label {
 		font-weight: 600;
 		color: $text-color;
 	}
-
 	textarea {
 		width: 100%;
 	}
-
 	.vulomail-alert-message-hint {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
 }
-
 // Email Templates: the list of every email, grouped by section. The toolbar above it (zyra's ListToolbarComponent)
 // is styled like VuloCart's Modules screen: category pills, then the audience switch and the search on one line.
 // Doubled scope: zyra's toolbar styles load after this sheet and would otherwise win (a black "All" chip).
 .admin-main-wrapper.admin-main-wrapper .vulomail-emails {
 	width: 100%;
-
 	// Skeleton row shown while the list loads.
 	&-toolbar {
 		display: flex;
@@ -957,7 +818,6 @@
 		justify-content: space-between;
 		margin-bottom: 1.25rem;
 	}
-
 	// ---- Toolbar ----
 	.list-toolbar {
 		display: flex;
@@ -968,19 +828,16 @@
 		border: 0;
 		background: transparent;
 	}
-
 	.list-toolbar-main,
 	.list-toolbar-filters {
 		margin: 0;
 		padding: 0;
 	}
-
 	.filter-chips {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.375rem;
 	}
-
 	.filter-chip {
 		display: inline-flex;
 		align-items: center;
@@ -999,25 +856,21 @@
 			background 0.15s ease,
 			border-color 0.15s ease,
 			color 0.15s ease;
-
 		&:hover {
 			border-color: $border-color-strong;
 			color: $text-color;
 		}
-
 		&.active {
 			border-color: transparent;
 			background: color-mix(in srgb, $theme-color 10%, $background-white);
 			color: $theme-color;
 			font-weight: 600;
-
 			.filter-chip-count {
 				background: color-mix(in srgb, $theme-color 16%, $background-white);
 				color: $theme-color;
 			}
 		}
 	}
-
 	.filter-chip-count {
 		display: inline-grid;
 		place-items: center;
@@ -1030,7 +883,6 @@
 		font-weight: 600;
 		color: $sub-text-color;
 	}
-
 	.list-toolbar-sub {
 		display: flex;
 		flex-wrap: wrap;
@@ -1040,7 +892,6 @@
 		margin: 0;
 		padding: 0;
 	}
-
 	.list-toolbar-summary-group {
 		display: flex;
 		flex-wrap: wrap;
@@ -1049,7 +900,6 @@
 		font-size: 0.8125rem;
 		color: $sub-text-color;
 	}
-
 	.list-toolbar-secondary {
 		display: flex;
 		flex: 1;
@@ -1058,14 +908,12 @@
 		gap: 0.75rem;
 		margin: 0;
 	}
-
 	// Audience switch on the left, search on the right.
 	.list-toolbar-secondary > .choice-toggle-container {
 		order: -1;
 		width: auto;
 		margin: 0;
 	}
-
 	.list-toolbar-search {
 		position: relative;
 		display: flex;
@@ -1076,7 +924,6 @@
 		border: 0;
 		background: transparent;
 		box-shadow: none;
-
 		i {
 			position: absolute;
 			left: 0.75rem;
@@ -1084,7 +931,6 @@
 			color: $sub-text-color;
 			pointer-events: none;
 		}
-
 		input {
 			width: 100%;
 			height: 2.25rem;
@@ -1094,7 +940,6 @@
 			background: $background-white;
 			box-shadow: none;
 			font-size: 0.8125rem;
-
 			&:focus {
 				border-color: $theme-color;
 				outline: 0;
@@ -1102,7 +947,6 @@
 			}
 		}
 	}
-
 	// Anyone / Customers / Admins: one segmented control.
 	.choice-toggle-wrapper.chips {
 		display: inline-flex;
@@ -1111,7 +955,6 @@
 		border: 0;
 		border-radius: $border-radius-md;
 		background: $background-color;
-
 		.toggle-option {
 			margin: 0;
 			padding: 0;
@@ -1119,7 +962,6 @@
 			border-radius: $border-radius-sm;
 			background: transparent;
 			box-shadow: none;
-
 			// `input:checked + label` too: zyra paints a checked chip's label dark, which would sit under the dark title.
 			label,
 			input:checked + label {
@@ -1132,7 +974,6 @@
 				color: $text-color-2;
 				cursor: pointer;
 			}
-
 			.details-title {
 				font-size: 0.8125rem;
 				font-weight: 500;
@@ -1140,15 +981,12 @@
 				white-space: nowrap;
 				color: $text-color-2;
 			}
-
 			.toggle-count {
 				color: $sub-text-color;
 			}
-
 			&:has(input:checked) {
 				background: $background-white;
 				box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 10%, transparent);
-
 				.details-title,
 				.toggle-count {
 					font-weight: 600;
@@ -1157,33 +995,27 @@
 			}
 		}
 	}
-
 	@media (width <= 782px) {
 		.list-toolbar-secondary {
 			flex-wrap: wrap;
 		}
-
 		.list-toolbar-search {
 			flex-basis: 100%;
 		}
 	}
-
 	// ---- Sections ----
 	&-section {
 		margin-bottom: 1.75rem;
-
 		> header {
 			display: flex;
 			align-items: baseline;
 			justify-content: space-between;
 			margin-bottom: 0.625rem;
-
 			h3 {
 				margin: 0;
 				font-size: 0.9375rem;
 				font-weight: 600;
 				color: $text-color;
-
 				span {
 					margin-left: 0.4rem;
 					color: $sub-text-color;
@@ -1191,7 +1023,6 @@
 					font-weight: 400;
 				}
 			}
-
 			button {
 				border: 0;
 				background: none;
@@ -1200,13 +1031,11 @@
 				font-size: 0.8125rem;
 				font-weight: 500;
 				cursor: pointer;
-
 				&:hover {
 					color: $theme-color;
 				}
 			}
 		}
-
 		ul {
 			margin: 0;
 			padding: 0 1.25rem;
@@ -1217,32 +1046,27 @@
 			box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 			list-style: none;
 		}
-
 		li {
 			display: flex;
 			gap: 1rem;
 			align-items: center;
 			margin: 0;
 			padding: 0.875rem 0;
-
 			+ li {
 				border-top: 1px solid $border-color-soft;
 			}
 		}
 	}
-
 	&-text {
 		display: flex;
 		flex: 1;
 		flex-direction: column;
 		gap: 0.15rem;
 		min-width: 0;
-
 		strong {
 			font-size: 0.875rem;
 			font-weight: 600;
 			color: $text-color;
-
 			em {
 				margin-left: 0.5rem;
 				padding: 0.05rem 0.4rem;
@@ -1254,13 +1078,11 @@
 				font-weight: 500;
 			}
 		}
-
 		span {
 			color: $sub-text-color;
 			font-size: 0.8125rem;
 		}
 	}
-
 	// Who receives it, as a coloured dot and a word, like VuloCart's status dots.
 	&-pill {
 		display: inline-flex;
@@ -1271,7 +1093,6 @@
 		font-weight: 600;
 		color: $theme-color;
 		white-space: nowrap;
-
 		&::before {
 			content: '';
 			width: 0.4375rem;
@@ -1279,16 +1100,13 @@
 			border-radius: 50%;
 			background: currentcolor;
 		}
-
 		&.is-customer {
 			color: $color-info;
 		}
-
 		&.is-admin {
 			color: $color-warning;
 		}
 	}
-
 	// The secondary button look (VuloCart `btn-purple`): white, a hairline border and dark text.
 	&-edit {
 		flex: none;
@@ -1304,12 +1122,10 @@
 		font-weight: 500;
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s;
-
 		&:hover {
 			border-color: $border-color-strong;
 			color: $text-color;
 		}
-
 		&:focus-visible {
 			outline: 2px solid $theme-color;
 			outline-offset: 1px;

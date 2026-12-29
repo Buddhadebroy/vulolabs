@@ -1,11 +1,9 @@
 @use '../../styles/config' as *;
 // Settings → Integrations → VuloCloud AI (VuloCloudAiPanel.tsx): one connection row in the look of the Payments tab's
 // method rows - icon chip, name with a soft state pill, one line on what that state means, and the next step.
-
 .form-group-wrapper:has(> .vc-connect) {
 	width: 100%;
 }
-
 .vc-connect {
 	display: grid;
 	box-sizing: border-box;
@@ -17,16 +15,13 @@
 	border: 1px solid $border-color;
 	border-radius: 12px;
 	background: $background-white;
-
 	@media (max-width: 782px) {
 		grid-template-columns: auto minmax(0, 1fr);
-
 		.vc-connect-action {
 			grid-column: 1 / -1;
 		}
 	}
 }
-
 .vc-connect-chip {
 	display: grid;
 	place-items: center;
@@ -36,17 +31,14 @@
 	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 	font-size: 1.125rem;
-
 	.is-good & {
 		color: $color-success;
 	}
-
 	.is-warn & {
 		background: $color-warning-soft;
 		color: $color-warning;
 	}
 }
-
 .vc-connect-title {
 	display: flex;
 	flex-wrap: wrap;
@@ -56,7 +48,6 @@
 	font-weight: 600;
 	color: $text-color;
 }
-
 .vc-connect-pill {
 	display: inline-flex;
 	align-items: center;
@@ -64,7 +55,6 @@
 	font-size: 0.8125rem;
 	font-weight: 600;
 	color: $sub-text-color;
-
 	&::before {
 		width: 0.375rem;
 		height: 0.375rem;
@@ -72,25 +62,20 @@
 		background: currentColor;
 		content: "";
 	}
-
 	.is-good & {
 		color: $color-success;
 	}
-
 	.is-warn & {
 		color: $color-warning;
 	}
 }
-
 .vc-connect .vc-connect-desc {
 	margin: 0.125rem 0 0;
 	font-size: 0.8125rem;
 	line-height: 1.5;
 	color: $sub-text-color;
-
 	a {
 		color: $theme-color;
 		font-weight: 600;
 	}
 }
-

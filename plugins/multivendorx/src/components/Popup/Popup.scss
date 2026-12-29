@@ -1,5 +1,4 @@
 @use '../config.scss' as *;
-
 // Store dashboard > Coupons > Add Coupon, and Stores > Add Store: both pass `className="popup-drawer"`
 // with no explicit `position`/`height` prop, which zyra resolves to its
 // `.popup.popup-drawer .popup-content[data-position^="slide-"]` rule -- a full-viewport overlay
@@ -16,7 +15,6 @@ body.admin-bar .popup.popup-drawer .popup-content[data-position^="slide-"] {
     top: 2rem !important; // #wpadminbar's own desktop height
     height: calc(100vh - 2rem) !important;
     max-height: calc(100vh - 2rem) !important;
-
     // #wpadminbar grows to 46px below WP core's own 782px admin-bar breakpoint.
     @media screen and (max-width: 782px) {
         top: 2.875rem !important;
@@ -24,11 +22,9 @@ body.admin-bar .popup.popup-drawer .popup-content[data-position^="slide-"] {
         max-height: calc(100vh - 2.875rem) !important;
     }
 }
-
 // requied plugin popup
 .required-popup {
     padding: 1.5rem 1.5rem 5.5rem;
-
     .item {
         display: flex;
         justify-content: space-between;
@@ -37,7 +33,6 @@ body.admin-bar .popup.popup-drawer .popup-content[data-position^="slide-"] {
         background: color-mix(in srgb, $border-color 64%, transparent);
         border-radius: $border-radius-small;
         margin-top: 0.625rem;
-
         .plugin-name{
             font-size: 1.063rem;
             font-weight: 500;

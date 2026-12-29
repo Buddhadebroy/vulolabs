@@ -1,5 +1,4 @@
 @use '../config.scss' as *;
-
 // Dashboard insights (Insights.tsx), on MultiVendorX's zyra theme variables (config.scss). Status colours are kept
 // for state only (good / warning / critical / info) and always sit beside an icon and a text label.
 $mvx-good: color-mix(in srgb, $color-success 75%, $color-shadow);
@@ -10,22 +9,18 @@ $mvx-critical: $color-error;
 $mvx-critical-bg: $color-error-soft;
 $mvx-info: $color-info;
 $mvx-info-bg: $color-info-soft;
-
 // Soft tints for the checklist's icon circles (ActivityListComponent takes any CSS colour).
 #admin-main-wrapper.admin-main-wrapper .mvx-dash {
 	--mvx-primary-soft: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
 	--mvx-good-soft: #{$mvx-good-bg};
 }
-
 #admin-main-wrapper.admin-main-wrapper .mvx-insights {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-
 #admin-main-wrapper.admin-main-wrapper .mvx-insights {
 	margin-bottom: 1.25rem;
-
 	h2 {
 		margin: 0;
 		padding: 0;
@@ -34,35 +29,29 @@ $mvx-info-bg: $color-info-soft;
 		font-weight: 600;
 		line-height: 1.4;
 	}
-
 	p {
 		margin: 0;
 	}
-
 	ul,
 	ol {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		margin: 0;
 	}
-
 	a:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 		box-shadow: none;
 	}
 }
-
 // ---- Top courses ----
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-table {
 	width: 100%;
 	border-collapse: collapse;
 	font-size: 0.875rem;
-
 	th {
 		padding: 0 0 0.5rem;
 		border-bottom: 1px solid $border-color;
@@ -71,46 +60,38 @@ $mvx-info-bg: $color-info-soft;
 		font-weight: 500;
 		text-align: left;
 	}
-
 	td {
 		padding: 0.75rem 0;
 		color: $text-color-2;
 		vertical-align: middle;
 	}
-
 	tr + tr td {
 		border-top: 1px solid $border-color-soft;
 	}
-
 	th:nth-child(2),
 	td:nth-child(2) {
 		width: 40%;
 		padding-left: 1rem;
 	}
 }
-
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-table-title {
 	color: $text-color;
 	font-weight: 600;
 }
-
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-table td.mvx-insights-table-action {
 	width: 1%;
 	padding-left: 1.5rem;
 	white-space: nowrap;
 	text-align: right;
-
 	a {
 		color: $theme-color;
 		font-size: 0.8125rem;
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
 }
-
 // "All courses →" in a card's header.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-more {
 	display: inline-flex;
@@ -120,33 +101,27 @@ $mvx-info-bg: $color-info-soft;
 	font-size: 0.8125rem;
 	font-weight: 500;
 	text-decoration: none;
-
 	&:hover {
 		text-decoration: underline;
 	}
 }
-
 // ---- Moodle™ connection ----
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-pulse {
 	margin: 0;
-
 	> div {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
 		padding: 0.625rem 0;
-
 		+ div {
 			border-top: 1px solid $border-color-soft;
 		}
 	}
-
 	dt {
 		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
-
 	dd {
 		display: inline-flex;
 		align-items: center;
@@ -156,15 +131,12 @@ $mvx-info-bg: $color-info-soft;
 		font-size: 0.875rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
-
 		a {
 			color: $theme-color;
 		}
 	}
 }
-
 // ---- Latest enrollments ----
-
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-failed {
 	display: flex;
 	align-items: center;
@@ -173,51 +145,42 @@ $mvx-info-bg: $color-info-soft;
 	border-left: 3px solid $mvx-critical;
 	color: $text-color-2;
 	font-size: 0.875rem;
-
 	i {
 		color: $mvx-critical;
 	}
 }
-
 // ---- Pro panel (free sites) ----
 #admin-main-wrapper.admin-main-wrapper .mvx-dash-pro-cta {
 	display: inline-flex;
 	align-items: center;
 	gap: 1rem;
-
 	> span {
 		color: $sub-text-color;
 		font-size: 0.75rem;
 	}
-
 	@media (width <= 600px) {
 		flex-direction: column-reverse;
 		align-items: flex-start;
 		gap: 0.375rem;
 	}
 }
-
 // ---- Grid ----
 // zyra's 12-column grid (ContainerComponent/ColumnComponent), without its own outer padding: the page already has it.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-grid {
 	padding: 0;
 }
-
 // Two cards side by side (setup and help, Pro and the team's plugins) end on the same line.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-grid.is-equal > .card-wrapper > .card-content {
 	height: 100%;
 	box-sizing: border-box;
 }
-
 // The Pro card beside the team's plugins is two-thirds wide: its features go two to a row.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-grid.is-equal > .card-wrapper .mvx-dash-pro-features {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-
 	@media (width <= 600px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 // …and the guarantee sits under its button, so the card's title keeps the width.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-grid.is-equal > .card-wrapper .mvx-dash-pro-cta {
 	flex-direction: column-reverse;
@@ -225,22 +188,18 @@ $mvx-info-bg: $color-info-soft;
 	gap: 0.25rem;
 	white-space: nowrap;
 }
-
 // Help & resources: Learn, Troubleshoot first and Talk to our team as three equal columns (two on a laptop, one on
 // a phone).
 #admin-main-wrapper.admin-main-wrapper .mvx-dash-help-groups {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 0.5rem 2rem;
-
 	@media (width <= 1200px) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-
 	@media (width <= 782px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-
 	h3 {
 		margin: 0 0 0.25rem;
 		padding: 0;
@@ -251,7 +210,6 @@ $mvx-info-bg: $color-info-soft;
 		text-transform: uppercase;
 	}
 }
-
 // ---- Header: Upgrade to Pro (free sites) ----
 // The dashboard's one prominent button: the Pro gradient, white label and a soft lift, so it reads as the upgrade and
 // not as another page action. `#wpbody` outranks the design system's plain `.admin-btn` styles.
@@ -272,32 +230,26 @@ $mvx-info-bg: $color-info-soft;
 	font-weight: 600;
 	cursor: pointer;
 	transition: box-shadow 0.15s ease, transform 0.15s ease, filter 0.15s ease;
-
 	i {
 		color: $color-on-accent;
 		font-size: 1rem;
 	}
-
 	&:hover {
 		box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, $color-shadow 65%, transparent);
 		filter: brightness(1.08);
 		transform: translateY(-1px);
 	}
-
 	&:focus-visible {
 		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
-
 	@media (prefers-reduced-motion: reduce) {
 		transition: none;
-
 		&:hover {
 			transform: none;
 		}
 	}
 }
-
 // ---- Toolbar: which Moodle™ site, which period, and the range switch ----
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-toolbar {
 	display: flex;
@@ -305,7 +257,6 @@ $mvx-info-bg: $color-info-soft;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
-
 	p {
 		display: flex;
 		flex-wrap: wrap;
@@ -315,14 +266,12 @@ $mvx-info-bg: $color-info-soft;
 		font-size: 0.8125rem;
 	}
 }
-
 // New figures on their way: keep the old ones, dimmed.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-refreshing {
 	opacity: 0.55;
 	transition: opacity 0.15s;
 	pointer-events: none;
 }
-
 // Scoped like the table's own `td` rule, so this padding wins over its `padding: 0.75rem 0`.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-table :is(th, td).is-number {
 	padding-left: 1rem;
@@ -330,33 +279,27 @@ $mvx-info-bg: $color-info-soft;
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
-
 // The setup row: "Get MultiVendorX ready" 60%, the team's plugins 40%. Between zyra's 12 columns (7/5 is 58/42), so
 // set here; on a phone zyra's own full-width rule (!important) still stacks them.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-grid > .mvx-col-60 {
 	flex: 0 0 calc(60% - 0.5rem);
 	max-width: calc(60% - 0.5rem);
 }
-
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-grid > .mvx-col-40 {
 	flex: 0 0 calc(40% - 0.5rem);
 	max-width: calc(40% - 0.5rem);
 }
-
 // ---- Welcome: the dashboard's page header ----
 // The mascot leads at the left, the date sits over the title, and the actions sit at the right.
 #admin-main-wrapper.admin-main-wrapper .mvx-dash-welcome {
-
 	.mvx-dash-welcome-body {
 		display: flex;
 		align-items: center;
 		gap: 1.5rem;
 	}
-
 	.mvx-dash-welcome-text {
 		flex: 1;
 		min-width: 0;
-
 		// Today's date, small and quiet over the greeting.
 		.mvx-dash-welcome-date {
 			display: block;
@@ -365,7 +308,6 @@ $mvx-info-bg: $color-info-soft;
 			font-size: 0.8125rem;
 			line-height: 1.4;
 		}
-
 		// The page title, sized like every other screen's.
 		h1 {
 			margin: 0 0 0.25rem;
@@ -376,7 +318,6 @@ $mvx-info-bg: $color-info-soft;
 			line-height: 1.2;
 			letter-spacing: -0.02em;
 		}
-
 		p {
 			max-width: 40rem;
 			margin: 0;
@@ -385,7 +326,6 @@ $mvx-info-bg: $color-info-soft;
 			line-height: 1.5;
 		}
 	}
-
 	.mvx-dash-welcome-actions {
 		display: flex;
 		flex: none;
@@ -394,32 +334,27 @@ $mvx-info-bg: $color-info-soft;
 		justify-content: flex-end;
 		gap: 0.75rem 1rem;
 	}
-
 	.mvx-dash-welcome-mascot {
 		flex: none;
 		width: auto;
 		height: 5rem;
 	}
-
 	// A running marketplace: the same header, tighter, so the figures start higher on a page visited every day.
 	&.is-compact {
 		.mvx-dash-welcome-mascot {
 			height: 4.5rem;
 		}
 	}
-
 	// Laptops: the actions drop under the text, still in order, so the greeting keeps its width.
 	@media (width <= 1100px) {
 		.mvx-dash-welcome-body {
 			flex-wrap: wrap;
 		}
-
 		.mvx-dash-welcome-actions {
 			flex-basis: 100%;
 			justify-content: flex-start;
 		}
 	}
-
 	// Phones: no mascot (no room beside the title).
 	@media (width <= 600px) {
 		.mvx-dash-welcome-mascot {
@@ -427,7 +362,6 @@ $mvx-info-bg: $color-info-soft;
 		}
 	}
 }
-
 // Upgrade to Pro beside the welcome block's main action: the Pro colour as an outline, so it stays the second choice.
 #wpbody .admin-btn.mvx-upgrade-btn.is-outline {
 	// The same size as the standard button beside it, not the larger Pro button.
@@ -439,11 +373,9 @@ $mvx-info-bg: $color-info-soft;
 	background: $background-white;
 	box-shadow: none;
 	color: $theme-color;
-
 	i {
 		color: $theme-color;
 	}
-
 	&:hover {
 		border-color: $theme-color;
 		background: color-mix(in srgb, $theme-color 5%, transparent);
@@ -451,7 +383,6 @@ $mvx-info-bg: $color-info-soft;
 		filter: none;
 	}
 }
-
 // ---- Tabs and period on one line ----
 // The tabs sit on the page, not in a card of their own: an underline under the active tab, one hairline under the
 // row, and the period switch at its right. With Pro (no tabs) the switch keeps that row by itself.
@@ -460,7 +391,6 @@ $mvx-info-bg: $color-info-soft;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-
 	// The column's own gap spaces it from the tiles, as it spaces the cards.
 	margin: 0;
 	padding: 0;
@@ -469,46 +399,38 @@ $mvx-info-bg: $color-info-soft;
 	border-radius: 0;
 	background: transparent;
 	box-shadow: none;
-
 	.tabs-item {
 		gap: 0.25rem;
 		border: 0;
 	}
-
 	.tab {
 		margin-bottom: -1px;
 		padding: 0.625rem 0.75rem;
 		border-bottom: 2px solid transparent;
 		background: transparent;
 	}
-
 	.tab.active-tab {
 		border-bottom-color: $theme-color;
 	}
-
 	.tabs-header-extra {
 		margin-left: auto;
 		padding-bottom: 0.375rem;
 	}
 }
-
 #admin-main-wrapper.admin-main-wrapper .mvx-dash-tabs-row {
 	display: flex;
 	justify-content: flex-end;
 	margin: 0 0 1rem;
 }
-
 // ---- Tiles: one shape for all four ----
 // The badge row keeps its height when a tile has no badge, so every value, caption and line starts at the same place.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights .trend-stat-head {
 	min-height: 1.5rem;
 }
-
 // A store's name in the newest stores list links to it, without looking like a link until pointed at.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights .activity-rows a {
 	color: inherit;
 	text-decoration: none;
-
 	&:hover,
 	&:focus-visible {
 		color: $theme-color;

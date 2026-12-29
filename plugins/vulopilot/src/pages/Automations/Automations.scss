@@ -2,25 +2,21 @@
 // ---- Automations (pages/Automations): the two built-ins (also shown on Pro's page through the
 // `vulopilot_builtin_automations` filter), the summary, the Pro description and the guide link.
 // Cards, pills, switch and segmented control are ui.scss.
-
 .vp-auto-builtins {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	min-width: 0;
 }
-
 .vp-auto-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 1.25rem;
 	align-items: stretch;
-
 	@media (width <= 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 // ---- One line of status above the cards ----
 .vp-auto-summary {
 	display: grid;
@@ -32,43 +28,35 @@
 	background: $background-white;
 	box-shadow: $shadow-small;
 	list-style: none;
-
 	@media (width <= 782px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
 .vp-auto-sum {
 	--sum-tone: #{$theme-color};
 	--sum-tone-bg: #{$theme-background-color};
-
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	min-width: 0;
 	margin: 0;
 	padding: 0.875rem 1.25rem;
-
 	& + & {
 		border-left: 1px solid $border-color-soft;
-
 		@media (width <= 782px) {
 			border-top: 1px solid $border-color-soft;
 			border-left: 0;
 		}
 	}
-
 	&.is-good {
 		--sum-tone: #{$color-success};
 		--sum-tone-bg: #{$color-success-soft};
 	}
-
 	&.is-bad {
 		--sum-tone: #{$color-error};
 		--sum-tone-bg: #{$color-error-soft};
 	}
 }
-
 .vp-auto-sum-icon {
 	display: inline-flex;
 	flex: none;
@@ -81,7 +69,6 @@
 	font-size: 0.9375rem;
 	color: var(--sum-tone);
 }
-
 .vp-auto-sum-text {
 	display: flex;
 	flex-direction: column;
@@ -89,18 +76,15 @@
 	font-size: 0.75rem;
 	color: $sub-text-color;
 }
-
 .vp-auto-sum-value {
 	font-size: 0.9375rem;
 	font-weight: 600;
 	line-height: 1.35;
 	color: $text-color;
-
 	.is-bad & {
 		color: $color-error;
 	}
 }
-
 // ---- A built-in automation ----
 .vp-auto {
 	// Cards in a row are equally tall, so their footers line up at the bottom.
@@ -108,7 +92,6 @@
 		flex: 1;
 	}
 }
-
 // "When … Then …": what starts it and what it does, in words.
 .vp-auto-recipe {
 	display: flex;
@@ -120,32 +103,27 @@
 	background: $background-muted;
 	list-style: none;
 	counter-reset: none;
-
 	li {
 		display: flex;
 		align-items: baseline;
 		gap: 0.625rem;
 		margin: 0;
 	}
-
 	strong {
 		font-size: 0.8125rem;
 		font-weight: 400;
 		line-height: 1.5;
 		color: $text-color;
 	}
-
 	a {
 		font-weight: 500;
 		color: $theme-color;
 		text-decoration: none;
-
 		&:hover {
 			text-decoration: underline;
 		}
 	}
 }
-
 .vp-auto-step {
 	flex: none;
 	width: 2.75rem;
@@ -158,35 +136,29 @@
 	text-align: center;
 	text-transform: uppercase;
 	color: $color-info;
-
 	&.is-then {
 		background: $theme-background-color;
 		color: $theme-color;
 	}
 }
-
 .vp-auto.is-off .vp-auto-recipe {
 	opacity: 0.7;
 }
-
 .vp-auto-schedule {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.625rem 0.75rem;
-
 	.zyra-seg {
 		max-width: 100%;
 		overflow-x: auto;
 	}
 }
-
 .vp-auto-label {
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: $text-color-2;
 }
-
 .vp-auto-foot {
 	display: flex;
 	flex-wrap: wrap;
@@ -196,19 +168,16 @@
 	margin-top: auto;
 	padding: 0.875rem 0 0;
 	border-top: 1px solid $border-color-soft;
-
 	.buttons-wrapper {
 		margin: 0;
 	}
 }
-
 .vp-auto-when {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
 	min-width: 0;
 }
-
 .vp-auto-next {
 	display: inline-flex;
 	align-items: center;
@@ -217,20 +186,17 @@
 	font-weight: 500;
 	color: $text-color-2;
 }
-
 .vp-auto-dot {
 	flex: none;
 	width: 0.5rem;
 	height: 0.5rem;
 	border-radius: 50%;
 	background: $text-color-faint;
-
 	.is-on > & {
 		background: $color-success;
 		box-shadow: 0 0 0 3px $color-success-soft;
 	}
 }
-
 .vp-auto-last {
 	display: inline-flex;
 	align-items: center;
@@ -238,13 +204,11 @@
 	padding-left: 1rem;
 	font-size: 0.75rem;
 	color: $sub-text-color;
-
 	&.is-bad {
 		font-weight: 500;
 		color: $color-error;
 	}
 }
-
 // ---- What needs the user, above the cards ----
 .vp-auto-alert {
 	display: flex;
@@ -255,13 +219,11 @@
 	border-radius: $border-radius-lg;
 	background: $color-error-soft;
 	color: $color-error;
-
 	ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		margin: 0;
 		font-size: 0.8125rem;
@@ -270,7 +232,6 @@
 		color: $text-color;
 	}
 }
-
 .vp-auto-pro-points {
 	display: flex;
 	flex-direction: column;
@@ -278,7 +239,6 @@
 	margin: 0.25rem 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		align-items: flex-start;
@@ -288,7 +248,6 @@
 		line-height: 1.5;
 		color: $text-color-2;
 	}
-
 	i {
 		flex: none;
 		margin-top: 0.1875rem;
@@ -296,12 +255,10 @@
 		color: $theme-color;
 	}
 }
-
 .vp-auto-pro-examples {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
-
 	ul {
 		display: flex;
 		flex-direction: column;
@@ -310,7 +267,6 @@
 		padding: 0;
 		list-style: none;
 	}
-
 	li {
 		display: flex;
 		align-items: flex-start;
@@ -320,7 +276,6 @@
 		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: $background-white;
-
 		> div {
 			display: flex;
 			flex-direction: column;
@@ -328,14 +283,12 @@
 			min-width: 0;
 		}
 	}
-
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: $text-color;
 	}
 }
-
 .vp-auto-pro-eyebrow {
 	font-size: 0.6875rem;
 	font-weight: 600;
@@ -343,7 +296,6 @@
 	text-transform: uppercase;
 	color: $sub-text-color;
 }
-
 .vp-auto-pro-flow {
 	display: flex;
 	align-items: baseline;
@@ -351,7 +303,6 @@
 	font-size: 0.75rem;
 	line-height: 1.5;
 	color: $text-color-2;
-
 	em {
 		flex: none;
 		width: 2.5rem;
@@ -364,7 +315,6 @@
 		text-align: center;
 		text-transform: uppercase;
 		color: $color-info;
-
 		&.is-then {
 			background: $theme-background-color;
 			color: $theme-color;

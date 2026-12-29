@@ -4,7 +4,6 @@
 	display: flex;
 	align-items: center;
 }
-
 .ai-credits-balance-panel {
 	padding: 1rem;
 	display: flex;
@@ -25,27 +24,23 @@
 	align-items: center;
 	justify-content: center;
 	margin-bottom: 0.75rem;
-
 	i {
 		font-size: 1.75rem;
 		color: $theme-color;
 	}
 }
-
 .ai-credits-balance-panel-count {
 	font-size: 2.5rem;
 	font-weight: 700;
 	color: $theme-color;
 	line-height: 1;
 }
-
 .ai-credits-balance-panel-label {
 	font-size: 0.938rem;
 	font-weight: 600;
 	color: $text-color;
 	margin-bottom: 1rem;
 }
-
 .ai-credits-balance-panel-progress {
 	width: 100%;
 	height: 6px;
@@ -54,14 +49,12 @@
 	overflow: hidden;
 	margin-bottom: 8px;
 }
-
 .ai-credits-balance-panel-progress-fill {
 	height: 100%;
 	border-radius: 3px;
 	background: $theme-color;
 	transition: width 0.3s ease;
 }
-
 .ai-credits-balance-panel-stats {
 	display: flex;
 	justify-content: space-between;
@@ -70,7 +63,6 @@
 	color: $sub-text-color;
 	margin-bottom: 1rem;
 }
-
 .ai-credits-balance-panel-tip {
 	display: flex;
 	align-items: flex-start;
@@ -82,7 +74,6 @@
 	text-align: left;
 	margin-bottom: 1rem;
 }
-
 .ai-credits-balance-panel-tip-icon {
 	width: 2rem;
 	height: 2rem;
@@ -92,26 +83,22 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-
 	i {
 		font-size: 1rem;
 		color: $theme-color;
 	}
 }
-
 .ai-credits-balance-panel-tip-title {
 	font-size: 0.812rem;
 	font-weight: 600;
 	color: $text-color;
 	line-height: 1.4;
 }
-
 .ai-credits-balance-panel-tip-desc {
 	font-size: 0.75rem;
 	color: $sub-text-color;
 	margin-top: 2px;
 }
-
 .ai-credits-balance-panel-refresh {
 	margin-top: 1rem;
 	padding-top: 1rem;
@@ -129,12 +116,10 @@
 	font-size: 0.812rem;
 	cursor: pointer;
 	text-decoration: underline;
-
 	i {
 		font-size: 0.812rem;
 		text-decoration: none;
 	}
-
 	&:hover {
 		color: $text-color;
 	}

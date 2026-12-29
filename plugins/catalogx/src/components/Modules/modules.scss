@@ -1,19 +1,14 @@
 @use '../config.scss' as *;
-
-
 // The panel's own "Modules" heading repeats the page title; keep its description only.
 .admin-main-wrapper.admin-main-wrapper .catalogx-settings .tab-content > .title-section:has(~ .container-wrapper .module-container) {
 	margin: 0 0 1rem;
 	padding: 0;
-
 	.typography-title {
 		display: none;
 	}
-
 	.typography-desc {
 		margin: 0;
 		font-size: 0.875rem;
 		color: $sub-text-color;
 	}
 }
-

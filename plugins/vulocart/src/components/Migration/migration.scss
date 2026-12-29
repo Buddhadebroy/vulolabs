@@ -1,17 +1,14 @@
 @use '../../styles/config' as *;
 // The "Bring your WooCommerce store into VuloCart" card on the Dashboard (MigrationCard.tsx). It sits inside `.vcd`
 // and uses the Dashboard's colours and buttons (dashboard.scss); its icon turns green once everything is migrated.
-
 .vcm-in {
 	display: flex;
 	align-items: flex-start;
 	gap: 1rem;
-
 	@media (max-width: 782px) {
 		flex-wrap: wrap;
 	}
 }
-
 // Two classes: the icon font sets `display: block` on every icon.
 .vcm .vcm-icon {
 	display: grid;
@@ -24,34 +21,28 @@
 	color: var(--vcd-accent);
 	font-size: 1.125rem;
 }
-
 .vcm.is-done .vcm-icon {
 	background: $color-success-soft;
 	color: var(--vcd-good);
 }
-
 .vcm-main {
 	flex: 1;
 	min-width: 0;
-
 	h2 {
 		margin: 0.125rem 0 0.25rem;
 		font-size: 1rem;
 		font-weight: 600;
 	}
 }
-
 .vcm-text {
 	margin: 0;
 	color: var(--vcd-muted);
 	font-size: 0.875rem;
 }
-
 .vcm-actions {
 	flex: none;
 	align-self: center;
 }
-
 .vcm-steps {
 	display: flex;
 	flex-wrap: wrap;
@@ -59,7 +50,6 @@
 	margin: 0.875rem 0 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: inline-flex;
 		align-items: center;
@@ -70,19 +60,16 @@
 		border-radius: 999px;
 		background: $background-white;
 		font-size: 0.8125rem;
-
 		&.is-current {
 			border-color: var(--vcd-accent);
 			color: var(--vcd-accent);
 		}
 	}
 }
-
 .vcm-notices {
 	margin: 0.875rem 0 0;
 	padding: 0;
 	list-style: none;
-
 	li {
 		display: flex;
 		gap: 0.5rem;
@@ -90,13 +77,11 @@
 		color: var(--vcd-warn);
 		font-size: 0.8125rem;
 	}
-
 	i {
 		flex: none;
 		margin-top: 0.1875rem;
 	}
 }
-
 .vcm-progress {
 	display: flex;
 	flex-direction: column;
@@ -104,14 +89,12 @@
 	margin-top: 1rem;
 	font-size: 0.8125rem;
 }
-
 .vcm-bar {
 	display: block;
 	overflow: hidden;
 	height: 0.375rem;
 	border-radius: 999px;
 	background: color-mix(in srgb, $theme-color 13%, $background-white);
-
 	i {
 		display: block;
 		height: 100%;
@@ -120,37 +103,29 @@
 		transition: width 0.3s ease;
 	}
 }
-
 .vcm-report {
 	margin-top: 1rem;
 	font-size: 0.8125rem;
-
 	p {
 		margin: 0 0 0.5rem;
 	}
 }
-
 .vcm-good {
 	color: var(--vcd-good);
 	font-weight: 600;
 }
-
 .vcm-bad {
 	color: var(--vcd-bad);
 }
-
 .vcm-list {
 	margin-top: 0.5rem;
-
 	summary {
 		font-weight: 600;
 		cursor: pointer;
 	}
-
 	&.is-bad summary {
 		color: var(--vcd-bad);
 	}
-
 	ul {
 		overflow: auto;
 		max-height: 16rem;
@@ -161,12 +136,10 @@
 		background: $background-white;
 		list-style: none;
 	}
-
 	li {
 		margin: 0;
 		padding: 0.25rem 0;
 		color: var(--vcd-muted);
-
 		& + li {
 			border-top: 1px solid var(--vcd-hair);
 		}
