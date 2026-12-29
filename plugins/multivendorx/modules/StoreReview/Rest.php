@@ -311,10 +311,11 @@ class Rest extends \WP_REST_Controller {
                 return rest_ensure_response( $overall );
             }
 
-            $review_id = $request->get_param( 'id' );
+            $review_id = absint( $request->get_param( 'id' ) );
 
             // --- Step 6: Fetch Review Data ---.
-            $review = reset( Util::query_reviews( array( 'review_id' => $review_id ) ) );
+            $reviews = Util::query_reviews( array( 'review_id' => $review_id ) );
+            $review  = reset( $reviews );
 
             $response = rest_ensure_response( array() );
 
@@ -602,7 +603,8 @@ class Rest extends \WP_REST_Controller {
             }
 
             // 🔹 Fetch the review (to confirm it exists).
-            $review = reset( Util::query_reviews( array( 'review_id' => $id ) ) );
+            $reviews = Util::query_reviews( array( 'review_id' => $id ) );
+            $review  = reset( $reviews );
             if ( ! $review ) {
                 return new \WP_Error(
                     'not_found',
