@@ -106,6 +106,19 @@ class Registration {
 
         set_transient( $limit, $tries + 1, HOUR_IN_SECONDS );
 
+        $login = $this->new_login( $email );
+
+        // WordPress's own registration checks, as register_new_user() runs them, so security and anti-spam plugins
+        // that refuse a sign-up there refuse this one too. Before the account lookup, so a refusal looks the same
+        // whether or not the address has an account.
+        $errors = new \WP_Error();
+        do_action( 'register_post', $login, $email, $errors ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook.
+        $errors = apply_filters( 'registration_errors', $errors, $login, $email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook.
+
+        if ( is_wp_error( $errors ) && $errors->has_errors() ) {
+            return new \WP_Error( 'vulocart_registration_refused', wp_strip_all_tags( $errors->get_error_message() ), array( 'status' => 400 ) );
+        }
+
         $user = get_user_by( 'email', $email );
 
         if ( $user ) {
@@ -116,7 +129,7 @@ class Registration {
 
         $user_id = wp_insert_user(
             array(
-                'user_login'   => $this->new_login( $email ),
+                'user_login'   => $login,
                 'user_email'   => $email,
                 'user_pass'    => wp_generate_password( 32, true, true ),
                 'display_name' => $name,
