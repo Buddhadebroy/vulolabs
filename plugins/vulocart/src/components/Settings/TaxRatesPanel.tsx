@@ -2,7 +2,7 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
-import { FilterComponent, NoticeManager, CardComponent, ButtonElement, InputElement, SelectElement, TableElement } from '@zyra/components';
+import { FilterComponent, NoticeManager, CardComponent, InputElement, SelectElement, TableElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
@@ -323,9 +323,9 @@ function TaxRatesEditor() {
 											<InputElement type="checkbox" checked={ row.shipping } onChange={ ( event ) => edit( row.id, { shipping: event.target.checked }, true ) } aria-label={ __( 'Applies to shipping', 'vulocart' ) } />
 										</td>
 										<td>
-											<ButtonElement type="button" className="vulocart-taxrates-remove" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
+											<ButtonInput unstyled type="button" className="vulocart-taxrates-remove" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
 												<i className="adminfont-delete" />
-											</ButtonElement>
+											</ButtonInput>
 										</td>
 									</tr>
 								) ) }

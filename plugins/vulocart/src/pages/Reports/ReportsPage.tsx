@@ -4,7 +4,7 @@ import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComponent, ButtonElement, SelectElement, TableElement } from '@zyra/components';
+import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComponent, SelectElement, TableElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { downloadCsv } from '../../components/ResourceList/ListKit';
 import type { ReactNode } from 'react';
@@ -423,9 +423,9 @@ function ViewSwitch( { views, current, onChange }: { views: ReportView[]; curren
 	return (
 		<div className="vulocart-engine-tabs" role="tablist">
 			{ [ { id: '', label: __( 'Sales', 'vulocart' ) }, ...views ].map( ( view ) => (
-				<ButtonElement key={ view.id } type="button" role="tab" aria-selected={ view.id === current } className={ view.id === current ? 'is-active' : '' } onClick={ () => onChange( view.id ) }>
+				<ButtonInput unstyled key={ view.id } type="button" role="tab" aria-selected={ view.id === current } className={ view.id === current ? 'is-active' : '' } onClick={ () => onChange( view.id ) }>
 					{ view.label }
-				</ButtonElement>
+				</ButtonInput>
 			) ) }
 		</div>
 	);

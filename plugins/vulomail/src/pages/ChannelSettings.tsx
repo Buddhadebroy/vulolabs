@@ -7,7 +7,10 @@ import {
 	type SaveStatus,
 	SettingToggle,
 	CardComponent,
-	SkeletonComponent, ButtonElement, InputElement, IconComponent, BadgeComponent,
+	SkeletonComponent,
+	InputElement,
+	IconComponent,
+	BadgeComponent,
 } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import ConnectionForm from './ConnectionForm';
@@ -577,34 +580,34 @@ const ChannelSettings = ({
 				</div>
 				<div className="vm-set-conn-roles">
 					{incomplete && (
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className="zyra-chip-link is-accent"
 							onClick={() => setEditing({ connection: item })}
 						>
 							{__('Finish setup', 'vulomail')}
-						</ButtonElement>
+						</ButtonInput>
 					)}
 					{usable && !isPrimary && (
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className={`zyra-chip-link${primaryWorks ? '' : ' is-accent'}`}
 							onClick={() => makePrimary(item)}
 						>
 							{__('Make primary', 'vulomail')}
-						</ButtonElement>
+						</ButtonInput>
 					)}
 					{usable && !isPrimary && !isBackup && primaryWorks && (
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className="zyra-chip-link"
 							onClick={() => useAsBackup(item)}
 						>
 							{__('Use as backup', 'vulomail')}
-						</ButtonElement>
+						</ButtonInput>
 					)}
 					{isBackup && (
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className="zyra-chip-link"
 							onClick={() => {
@@ -623,7 +626,7 @@ const ChannelSettings = ({
 							}}
 						>
 							{__('Remove backup', 'vulomail')}
-						</ButtonElement>
+						</ButtonInput>
 					)}
 				</div>
 				<div className="vm-set-conn-actions">
@@ -646,7 +649,7 @@ const ChannelSettings = ({
 							)}
 						</span>
 					</a>
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className="vm-set-icon-btn"
 						title={__('Edit', 'vulomail')}
@@ -660,8 +663,8 @@ const ChannelSettings = ({
 								item.label
 							)}
 						</span>
-					</ButtonElement>
-					<ButtonElement
+					</ButtonInput>
+					<ButtonInput unstyled
 						type="button"
 						className="vm-set-icon-btn is-danger"
 						title={__('Delete', 'vulomail')}
@@ -675,7 +678,7 @@ const ChannelSettings = ({
 								item.label
 							)}
 						</span>
-					</ButtonElement>
+					</ButtonInput>
 					<SettingToggle
 						label={false}
 						checked={item.enabled}
@@ -925,7 +928,7 @@ const ChannelSettings = ({
 									</span>
 								</div>
 								<div className="vm-set-conn-roles">
-									<ButtonElement
+									<ButtonInput unstyled
 										type="button"
 										className="zyra-chip-link is-accent"
 										onClick={() => setEditing({})}
@@ -939,7 +942,7 @@ const ChannelSettings = ({
 													'Add backup gateway',
 													'vulomail'
 												)}
-									</ButtonElement>
+									</ButtonInput>
 								</div>
 							</li>
 						)}

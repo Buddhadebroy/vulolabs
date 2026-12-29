@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import './views-menu.scss';
-import { ButtonElement, InputElement } from '@zyra/components';
+import { ButtonInput, InputElement } from '@zyra/components';
 
 export interface ViewsConfig {
 	/** Whether the Views row is shown at all. */
@@ -90,7 +90,7 @@ export function ViewsMenu( {
 
 	return (
 		<div className="vulocart-views-menu" ref={ ref }>
-			<ButtonElement
+			<ButtonInput unstyled
 				type="button"
 				className="vulocart-views-menu-button"
 				aria-haspopup="menu"
@@ -100,7 +100,7 @@ export function ViewsMenu( {
 				onClick={ () => setOpen( ! open ) }
 			>
 				<i className="adminfont-more-vertical" aria-hidden="true" />
-			</ButtonElement>
+			</ButtonInput>
 
 			{ open && (
 				<div className="vulocart-views-menu-panel" role="menu">
@@ -127,7 +127,7 @@ export function ViewsMenu( {
 						</label>
 					) ) }
 
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className="vulocart-views-menu-restore"
 						disabled={ isDefault }
@@ -138,7 +138,7 @@ export function ViewsMenu( {
 					>
 						<i className="adminfont-refresh" aria-hidden="true" />
 						{ __( 'Restore defaults', 'vulocart' ) }
-					</ButtonElement>
+					</ButtonInput>
 				</div>
 			) }
 		</div>

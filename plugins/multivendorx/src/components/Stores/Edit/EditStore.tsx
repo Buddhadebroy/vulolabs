@@ -12,7 +12,8 @@ import {
 	PopupComponent,
 	ListComponent,
 	NoticeManager,
-	NavigatorComponent, ButtonElement, TextareaElement,
+	NavigatorComponent,
+	TextareaElement,
 } from '@zyra/components';
 
 import StoreSettings from './StoreSettings';
@@ -356,7 +357,7 @@ const EditStore = () => {
 						: __('None', 'dc-woocommerce-multi-vendor')}
 				</span>
 				<span className="mvx-upload-actions">
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className="admin-btn btn-secondary"
 						onClick={() => runUploader(key)}
@@ -364,15 +365,15 @@ const EditStore = () => {
 						{data?.[key]
 							? __('Replace', 'dc-woocommerce-multi-vendor')
 							: __('Upload', 'dc-woocommerce-multi-vendor')}
-					</ButtonElement>
+					</ButtonInput>
 					{data?.[key] && (
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className="mvx-store-more is-danger"
 							onClick={() => removeImage(key)}
 						>
 							{__('Remove', 'dc-woocommerce-multi-vendor')}
-						</ButtonElement>
+						</ButtonInput>
 					)}
 				</span>
 			</div>
@@ -678,7 +679,7 @@ const EditStore = () => {
 										: undefined
 								}
 							>
-								<ButtonElement
+								<ButtonInput unstyled
 									type="button"
 									className="mvx-store-cover-edit"
 									onClick={() => runUploader('banner')}
@@ -690,7 +691,7 @@ const EditStore = () => {
 									{data?.banner
 										? __('Change cover', 'dc-woocommerce-multi-vendor')
 										: __('Add cover', 'dc-woocommerce-multi-vendor')}
-								</ButtonElement>
+								</ButtonInput>
 							</div>
 							<div className="mvx-store-hero-main">
 								<span className="mvx-store-hero-logo">
@@ -703,7 +704,7 @@ const EditStore = () => {
 												.toUpperCase()}
 										</span>
 									)}
-									<ButtonElement
+									<ButtonInput unstyled
 										type="button"
 										className="mvx-store-logo-edit"
 										onClick={() => runUploader('image')}
@@ -728,7 +729,7 @@ const EditStore = () => {
 											className="adminfont-edit"
 											aria-hidden="true"
 										/>
-									</ButtonElement>
+									</ButtonInput>
 								</span>
 								<div className="mvx-store-hero-text">
 									<div className="mvx-store-hero-title">
@@ -806,7 +807,7 @@ const EditStore = () => {
 														'Owned by',
 														'dc-woocommerce-multi-vendor'
 													)}{' '}
-													<ButtonElement
+													<ButtonInput unstyled
 														type="button"
 														className="mvx-store-hero-link"
 														onClick={() =>
@@ -822,7 +823,7 @@ const EditStore = () => {
 																.primary_owner_info
 																.display_name
 														}
-													</ButtonElement>
+													</ButtonInput>
 												</span>
 											</li>
 										)}
@@ -916,7 +917,7 @@ const EditStore = () => {
 													)}
 													{!figure.href &&
 														figure.onClick && (
-															<ButtonElement
+															<ButtonInput unstyled
 																type="button"
 																className="mvx-figure is-link"
 																onClick={
@@ -924,7 +925,7 @@ const EditStore = () => {
 																}
 															>
 																{inner}
-															</ButtonElement>
+															</ButtonInput>
 														)}
 													{!figure.href &&
 														!figure.onClick && (

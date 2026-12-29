@@ -2,7 +2,7 @@ import { createPortal, useEffect, useRef, useState } from '@wordpress/element';
 import type { RefObject } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { useDockedPosition } from './useDockedPosition';
-import { ButtonElement } from '@zyra/components';
+import { ButtonInput } from '@zyra/components';
 
 /** `group`: shown with the others of its group in one menu named after it ("Payment"), with `label` as the item. */
 type Action = { label: string; value: string; group?: string };
@@ -78,15 +78,15 @@ export function BulkBar( {
 
 	const renderMenu = ( key: string, label: string, items: Action[] ) => (
 		<div key={ key } className="vc-bulk-more">
-			<ButtonElement type="button" aria-haspopup="menu" aria-expanded={ key === menu } onClick={ () => setMenu( ( open ) => ( key === open ? null : key ) ) }>
+			<ButtonInput unstyled type="button" aria-haspopup="menu" aria-expanded={ key === menu } onClick={ () => setMenu( ( open ) => ( key === open ? null : key ) ) }>
 				{ label }
 				<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-			</ButtonElement>
+			</ButtonInput>
 			{ key === menu && (
 				<ul role="menu" aria-label={ label }>
 					{ items.map( ( action ) => (
 						<li key={ action.value } role="none">
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								role="menuitem"
 								onClick={ () => {
@@ -95,7 +95,7 @@ export function BulkBar( {
 								} }
 							>
 								{ action.label }
-							</ButtonElement>
+							</ButtonInput>
 						</li>
 					) ) }
 				</ul>
@@ -112,17 +112,17 @@ export function BulkBar( {
 			</span>
 
 			{ count < pageCount && (
-				<ButtonElement type="button" className="vc-bulk-link" onClick={ onToggleAll }>
+				<ButtonInput unstyled type="button" className="vc-bulk-link" onClick={ onToggleAll }>
 					{ sprintf( /* translators: %d: rows on this page. */ __( 'Select all %d on this page', 'vulocart' ), pageCount ) }
-				</ButtonElement>
+				</ButtonInput>
 			) }
 
 			{ ( shown.length > 0 || groups.length > 0 || onExport ) && <span className="vc-bulk-divider" aria-hidden="true" /> }
 
 			{ shown.map( ( action ) => (
-				<ButtonElement key={ action.value } type="button" onClick={ () => onApply( action.value ) }>
+				<ButtonInput unstyled key={ action.value } type="button" onClick={ () => onApply( action.value ) }>
 					{ action.label }
-				</ButtonElement>
+				</ButtonInput>
 			) ) }
 
 			{ groups.map( ( group ) =>
@@ -136,25 +136,25 @@ export function BulkBar( {
 			{ more.length > 0 && renderMenu( 'more', __( 'More', 'vulocart' ), more ) }
 
 			{ onExport && (
-				<ButtonElement type="button" onClick={ onExport }>
+				<ButtonInput unstyled type="button" onClick={ onExport }>
 					<i className="adminfont-download" aria-hidden="true" />
 					{ __( 'Export CSV', 'vulocart' ) }
-				</ButtonElement>
+				</ButtonInput>
 			) }
 
 			{ danger.length > 0 && <span className="vc-bulk-divider" aria-hidden="true" /> }
 
 			{ danger.map( ( action ) => (
-				<ButtonElement key={ action.value } type="button" className="is-danger" onClick={ () => onApply( action.value ) }>
+				<ButtonInput unstyled key={ action.value } type="button" className="is-danger" onClick={ () => onApply( action.value ) }>
 					<i className="adminfont-delete" aria-hidden="true" />
 					{ action.label }
-				</ButtonElement>
+				</ButtonInput>
 			) ) }
 
 			<span className="vc-bulk-divider" aria-hidden="true" />
-			<ButtonElement type="button" className="vc-bulk-close" aria-label={ __( 'Clear selection', 'vulocart' ) } onClick={ onClear }>
+			<ButtonInput unstyled type="button" className="vc-bulk-close" aria-label={ __( 'Clear selection', 'vulocart' ) } onClick={ onClear }>
 				<i className="adminfont-close" aria-hidden="true" />
-			</ButtonElement>
+			</ButtonInput>
 		</div>,
 		document.body
 	);

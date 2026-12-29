@@ -2,7 +2,6 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { ButtonInput, TextAreaInput, TextInput } from '@zyra/inputs';
 import type { ReactNode } from 'react';
-import { ButtonElement } from '@zyra/components';
 
 export interface SpecRow {
 	key: string;
@@ -96,9 +95,9 @@ export function SpecsEditor( { rows, onChange }: { rows: SpecRow[]; onChange: ( 
 						value={ row.value }
 						onChange={ ( value ) => onChange( rows.map( ( current, at ) => ( at === index ? { ...current, value: String( value ) } : current ) ) ) }
 					/>
-					<ButtonElement type="button" className="vulocart-row-remove" aria-label={ __( 'Remove row', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
+					<ButtonInput unstyled type="button" className="vulocart-row-remove" aria-label={ __( 'Remove row', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
 						<i className="adminfont-close" aria-hidden="true" />
-					</ButtonElement>
+					</ButtonInput>
 				</div>
 			) ) }
 		</div>
@@ -125,9 +124,9 @@ export function FaqEditor( { rows, onChange }: { rows: FaqRow[]; onChange: ( row
 							onChange={ ( value ) => onChange( rows.map( ( current, at ) => ( at === index ? { ...current, answer: value } : current ) ) ) }
 						/>
 					</div>
-					<ButtonElement type="button" className="vulocart-row-remove" aria-label={ __( 'Remove question', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
+					<ButtonInput unstyled type="button" className="vulocart-row-remove" aria-label={ __( 'Remove question', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
 						<i className="adminfont-close" aria-hidden="true" />
-					</ButtonElement>
+					</ButtonInput>
 				</div>
 			) ) }
 		</div>
@@ -156,11 +155,11 @@ export function TranslationsEditor( {
 			<ul>
 				{ locales.map( ( locale ) => (
 					<li key={ locale } className={ openLocale === locale ? 'is-open' : '' }>
-						<ButtonElement type="button" onClick={ () => setOpenLocale( openLocale === locale ? null : locale ) } aria-expanded={ openLocale === locale }>
+						<ButtonInput unstyled type="button" onClick={ () => setOpenLocale( openLocale === locale ? null : locale ) } aria-expanded={ openLocale === locale }>
 							<b>{ locale.toUpperCase() }</b>
 							<span>{ translations[ locale ].title || __( '(no title)', 'vulocart' ) }</span>
-						</ButtonElement>
-						<ButtonElement
+						</ButtonInput>
+						<ButtonInput unstyled
 							type="button"
 							className="vulocart-row-remove"
 							aria-label={ sprintf( /* translators: %s: language code. */ __( 'Remove %s translation', 'vulocart' ), locale.toUpperCase() ) }
@@ -173,7 +172,7 @@ export function TranslationsEditor( {
 							} }
 						>
 							<i className="adminfont-close" aria-hidden="true" />
-						</ButtonElement>
+						</ButtonInput>
 					</li>
 				) ) }
 			</ul>

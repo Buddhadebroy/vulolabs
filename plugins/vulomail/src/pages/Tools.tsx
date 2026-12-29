@@ -5,7 +5,9 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import {
 	NoticeComponent,
 	CardComponent,
-	SkeletonComponent, ButtonElement, IconComponent, BadgeComponent,
+	SkeletonComponent,
+	IconComponent,
+	BadgeComponent,
 } from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
@@ -119,7 +121,7 @@ const CheckRow = ({ check }: { check: Check }) => (
 				<span className="vm-check-line">{check.message}</span>
 			</span>
 			{check.action && (
-				<ButtonElement
+				<ButtonInput unstyled
 					type="button"
 					className="zyra-chip-link"
 					onClick={(event) => {
@@ -128,7 +130,7 @@ const CheckRow = ({ check }: { check: Check }) => (
 					}}
 				>
 					{check.action.label}
-				</ButtonElement>
+				</ButtonInput>
 			)}
 			<span className="vm-check-chevron" aria-hidden="true" />
 		</summary>

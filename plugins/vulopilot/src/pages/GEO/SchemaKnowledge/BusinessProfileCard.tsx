@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { CardComponent, ColumnComponent, ListComponent, ModuleGuardComponent, PopupComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
+import { CardComponent, ColumnComponent, ListComponent, ModuleGuardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import type { EntitiesResponse } from './KnowledgeGraphSection';
 import { ENTITY_SETTINGS_URL } from './KnowledgeGraphSection';
@@ -392,9 +392,9 @@ const BusinessProfileCard = () => {
 												{'na' === state && __('N/A', 'vulopilot')}
 											</span>
 											{action && (
-												<ButtonElement type="button" className="vp-profile-check-action" onClick={action.onClick}>
+												<ButtonInput unstyled type="button" className="vp-profile-check-action" onClick={action.onClick}>
 													{action.label}
-												</ButtonElement>
+												</ButtonInput>
 											)}
 										</li>
 									);

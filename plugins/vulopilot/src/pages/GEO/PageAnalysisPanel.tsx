@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
-import { CardComponent, SkeletonComponent, ButtonElement } from '@zyra/components';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
 import { EmptyState } from '../../components/ui';
 import { buildEditLink } from './seoIssuesShared';
 import { PAGE_ANALYSIS_CHECK_QUERY_PARAM } from '../../services/seoIssueEditorTarget';
@@ -211,11 +211,11 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 						<section key={status} className={`vp-pa-group is-${status}`}>
 							<header>
 								{'pass' === status ? (
-									<ButtonElement type="button" onClick={() => setShowPassing((open) => !open)} aria-expanded={!folded}>
+									<ButtonInput unstyled type="button" onClick={() => setShowPassing((open) => !open)} aria-expanded={!folded}>
 										{title}
 										<span className="vp-pa-n">{rows.length}</span>
 										<i className={`vp-pa-fold adminfont-keyboard-arrow-down${folded ? '' : ' is-open'}`} aria-hidden="true" />
-									</ButtonElement>
+									</ButtonInput>
 								) : (
 									<h4>
 										{title}
@@ -272,7 +272,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 				  )
 				: __('Checking this page’s SEO and AI-search signals…', 'vulopilot')}
 			action={
-				<ButtonElement
+				<ButtonInput unstyled
 					type="button"
 					className="vp-pa-recheck"
 					onClick={() => setReloadToken((n) => n + 1)}
@@ -281,7 +281,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 					title={__('Check again', 'vulopilot')}
 				>
 					<i className={`adminfont-refresh${isLoading ? ' vp-spin' : ''}`} aria-hidden="true" />
-				</ButtonElement>
+				</ButtonInput>
 			}
 		>
 			<div className="vp-pa-body">{body}</div>

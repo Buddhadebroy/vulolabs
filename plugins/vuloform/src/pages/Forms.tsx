@@ -2,14 +2,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { DummyDataComponent,
+import {
+	DummyDataComponent,
 	BadgeComponent,
 	ColumnComponent,
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
-	CardComponent, ButtonElement, InputElement, IconComponent,
+	CardComponent,
+	InputElement,
+	IconComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -494,14 +497,14 @@ const Forms = () => {
 			render: (row: FormRow) => (
 				<span className="vf-shortcode">
 					<code>{`[vuloform id="${row.id}"]`}</code>
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						onClick={() => copyShortcode(row.id)}
 						aria-label={__('Copy shortcode', 'vuloform')}
 						title={__('Copy', 'vuloform')}
 					>
 						<i className="adminfont-copy" aria-hidden="true" />
-					</ButtonElement>
+					</ButtonInput>
 				</span>
 			),
 		},
@@ -813,7 +816,7 @@ const Forms = () => {
 				<div className="vuloform-popup-body">
 					<div className="vuloform-template-picker">
 						<div className="vuloform-template-categories">
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								className={
 									'all' === templateCategory
@@ -826,9 +829,9 @@ const Forms = () => {
 								<span>
 									{vuloformAppLocalizer.templates.length}
 								</span>
-							</ButtonElement>
+							</ButtonInput>
 							{templateCategories.map((category) => (
-								<ButtonElement
+								<ButtonInput unstyled
 									type="button"
 									key={category.id}
 									className={
@@ -842,11 +845,11 @@ const Forms = () => {
 								>
 									{category.label}
 									<span>{category.count}</span>
-								</ButtonElement>
+								</ButtonInput>
 							))}
 						</div>
 						<div className="vuloform-templates">
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								className="vuloform-template"
 								disabled={isBusy}
@@ -863,9 +866,9 @@ const Forms = () => {
 										'vuloform'
 									)}
 								</span>
-							</ButtonElement>
+							</ButtonInput>
 							{visibleTemplates.map((template) => (
-								<ButtonElement
+								<ButtonInput unstyled
 									type="button"
 									className="vuloform-template"
 									key={template.id}
@@ -886,7 +889,7 @@ const Forms = () => {
 										/>
 									)}
 									<span>{template.desc}</span>
-								</ButtonElement>
+								</ButtonInput>
 							))}
 						</div>
 					</div>

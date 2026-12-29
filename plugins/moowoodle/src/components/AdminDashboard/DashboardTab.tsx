@@ -7,7 +7,8 @@ import {
 	LinkRowListComponent,
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
-	ProPopupComponent, ButtonElement,
+	ProPopupComponent,
+	ButtonInput,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
@@ -275,14 +276,14 @@ const DashboardTab: React.FC<object> = () => {
 					<span>
 						{__('15-day money-back guarantee', 'moowoodle')}
 					</span>
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className="admin-btn btn-primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'moowoodle')}
-					</ButtonElement>
+					</ButtonInput>
 				</span>
 			}
 		>

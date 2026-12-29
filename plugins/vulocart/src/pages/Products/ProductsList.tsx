@@ -5,7 +5,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle, ButtonElement, InputElement, SelectElement } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle, InputElement, SelectElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
@@ -245,7 +245,7 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 					<span>{__('Status', 'vulocart')}</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
 						{STATUS_OPTIONS.map((option) => (
-							<ButtonElement
+							<ButtonInput unstyled
 								key={option.value}
 								type="button"
 								role="radio"
@@ -254,7 +254,7 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 								onClick={() => setStatus(option.value)}
 							>
 								{option.label}
-							</ButtonElement>
+							</ButtonInput>
 						))}
 					</div>
 				</div>
@@ -437,7 +437,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 					<span>{__('Status', 'vulocart')}</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
 						{[{ label: __('No change', 'vulocart'), value: '' }, ...STATUS_OPTIONS].map((option) => (
-							<ButtonElement
+							<ButtonInput unstyled
 								key={option.value || 'none'}
 								type="button"
 								role="radio"
@@ -446,7 +446,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 								onClick={() => setStatus(option.value)}
 							>
 								{option.label}
-							</ButtonElement>
+							</ButtonInput>
 						))}
 					</div>
 				</div>
@@ -1135,37 +1135,37 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 							.filter((pill) => pill.always || pill.id === activeView || (counts[pill.id] ?? 0) > 0)
 							.map((pill) => (
 								<span key={pill.id} className={`vc-pill${pill.id === activeView ? ' is-active' : ''}`}>
-									<ButtonElement type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
+									<ButtonInput unstyled type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
 										{pill.dot && <i className={`vc-pill-dot is-${pill.dot}`} aria-hidden="true" />}
 										{pill.label}
 										{undefined !== counts[pill.id] && <span className="vc-pill-count">{counts[pill.id]}</span>}
-									</ButtonElement>
+									</ButtonInput>
 									{pill.saved && (
-										<ButtonElement
+										<ButtonInput unstyled
 											type="button"
 											className="vc-pill-remove"
 											aria-label={sprintf(/* translators: %s: view name. */ __('Delete the saved view %s', 'vulocart'), pill.label)}
 											onClick={() => deleteSavedView(pill.label)}
 										>
 											<i className="adminfont-close" aria-hidden="true" />
-										</ButtonElement>
+										</ButtonInput>
 									)}
 								</span>
 							))}
 						{canSaveView && (
-							<ButtonElement type="button" className="vc-pill-save" onClick={() => setIsNamingView(true)}>
+							<ButtonInput unstyled type="button" className="vc-pill-save" onClick={() => setIsNamingView(true)}>
 								+ {__('Save view', 'vulocart')}
-							</ButtonElement>
+							</ButtonInput>
 						)}
 					</div>
 
 					<div className="vc-layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
-						<ButtonElement type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
+						<ButtonInput unstyled type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
 							{__('List', 'vulocart')}
-						</ButtonElement>
-						<ButtonElement type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
+						</ButtonInput>
+						<ButtonInput unstyled type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
 							{__('Grid', 'vulocart')}
-						</ButtonElement>
+						</ButtonInput>
 					</div>
 				</div>
 
@@ -1244,7 +1244,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									</a>
 									<span className="vc-prod-card-actions">
 										{rowActions.map((action) => (
-											<ButtonElement
+											<ButtonInput unstyled
 												key={action.label}
 												type="button"
 												title={action.label}
@@ -1252,7 +1252,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 												onClick={() => action.onClick(row as Record<string, unknown>)}
 											>
 												<i className={`adminfont-${action.icon}`} aria-hidden="true" />
-											</ButtonElement>
+											</ButtonInput>
 										))}
 									</span>
 								</li>

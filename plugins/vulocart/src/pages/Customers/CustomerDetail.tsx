@@ -5,7 +5,7 @@ import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent, ButtonElement, InputElement, TableElement } from '@zyra/components';
+import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent, InputElement, TableElement } from '@zyra/components';
 import { TextInput, TextAreaInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
@@ -433,14 +433,14 @@ export function CustomerDetail( { id }: { id: number } ) {
 									<div key={ address.id } className="vulocart-cust-address">
 										<div className="vulocart-cust-address-head">
 											<strong>{ address.label || __( 'Address', 'vulocart' ) }</strong>
-											<ButtonElement
+											<ButtonInput unstyled
 												type="button"
 												className="vulocart-cust-icon-button"
 												aria-label={ __( 'Delete address', 'vulocart' ) }
 												onClick={ () => setDeleteTarget( { kind: 'address', id: address.id } ) }
 											>
 												<i className="adminfont-delete" aria-hidden="true" />
-											</ButtonElement>
+											</ButtonInput>
 										</div>
 										<div className="vulocart-product-cell-tags">
 											{ !! address.is_default_billing && <span className="admin-badge badge-info">{ __( 'Default billing', 'vulocart' ) }</span> }
@@ -481,14 +481,14 @@ export function CustomerDetail( { id }: { id: number } ) {
 										<p>{ note.note }</p>
 										<div className="vulocart-cust-note-meta">
 											<span>{ formatWpDateTime( note.created_at ) }</span>
-											<ButtonElement
+											<ButtonInput unstyled
 												type="button"
 												className="vulocart-cust-icon-button"
 												aria-label={ __( 'Delete note', 'vulocart' ) }
 												onClick={ () => setDeleteTarget( { kind: 'note', id: note.id } ) }
 											>
 												<i className="adminfont-delete" aria-hidden="true" />
-											</ButtonElement>
+											</ButtonInput>
 										</div>
 									</li>
 								) ) }

@@ -3,7 +3,7 @@ import type { MediaItem } from './ImagePicker';
 import { Swatch } from './Swatch';
 import { activeOptions, combos, effectivePrice, isAvailable, isOnSale, keyOf, money, priceRange, type Combo, type Variant } from './variantsModel';
 import { setState, shapeStyle, useVariantsState } from './variantsStore';
-import { ButtonElement, SelectElement } from '@zyra/components';
+import { ButtonInput, SelectElement } from '@zyra/components';
 
 export interface PreviewContext {
 	images: MediaItem[];
@@ -159,9 +159,9 @@ export function PreviewBody( props: PreviewContext ) {
 			{ images.length > 1 && (
 				<div className="pv-thumbs">
 					{ images.slice( 0, 5 ).map( ( image ) => (
-						<ButtonElement key={ image.id } type="button" className={ image.id === s.pickImage ? 'on' : '' } aria-label={ __( 'Show this image', 'vulocart' ) } onClick={ () => setState( { pickImage: image.id } ) }>
+						<ButtonInput unstyled key={ image.id } type="button" className={ image.id === s.pickImage ? 'on' : '' } aria-label={ __( 'Show this image', 'vulocart' ) } onClick={ () => setState( { pickImage: image.id } ) }>
 							<img src={ image.url } alt="" />
-						</ButtonElement>
+						</ButtonInput>
 					) ) }
 				</div>
 			) }
@@ -201,13 +201,13 @@ export function PreviewBody( props: PreviewContext ) {
 								const available = isAvailable( enabled, o, v, pick );
 
 								return 'button' === o.showAs ? (
-									<ButtonElement key={ v.id } type="button" className={ `pv-btn${ on ? ' on' : '' }${ available ? '' : ' na' }` } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
+									<ButtonInput unstyled key={ v.id } type="button" className={ `pv-btn${ on ? ' on' : '' }${ available ? '' : ' na' }` } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
 										{ v.label }
-									</ButtonElement>
+									</ButtonInput>
 								) : (
-									<ButtonElement key={ v.id } type="button" className={ `pv-sw${ on ? ' on' : '' }${ available ? '' : ' na' }` } title={ v.label } aria-label={ v.label } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
+									<ButtonInput unstyled key={ v.id } type="button" className={ `pv-sw${ on ? ' on' : '' }${ available ? '' : ' na' }` } title={ v.label } aria-label={ v.label } aria-pressed={ on } onClick={ () => choose( o.id, v.id ) }>
 										<Swatch option={ o } value={ v } url={ urlOf( v.imageId ) } size="lg" />
-									</ButtonElement>
+									</ButtonInput>
 								);
 							} ) }
 						</div>
@@ -226,9 +226,9 @@ export function PreviewBody( props: PreviewContext ) {
 				</div>
 			) }
 			{ options.length > 0 && (
-				<ButtonElement type="button" className="btn primary pv-cta" disabled={ ! canBuy } data-variant={ matchCombo ? keyOf( matchCombo ) : '' }>
+				<ButtonInput unstyled type="button" className="btn primary pv-cta" disabled={ ! canBuy } data-variant={ matchCombo ? keyOf( matchCombo ) : '' }>
 					{ cta }
-				</ButtonElement>
+				</ButtonInput>
 			) }
 		</div>
 	);

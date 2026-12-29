@@ -5,7 +5,7 @@ import type { MouseEvent, ReactNode } from 'react';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonInput } from '@zyra/components';
 import { formatWpDate } from '../../services/formatWpDate';
 import { ModuleRequired, type EngineView } from '../../components/EngineScreen/EngineScreen';
 import { proLocked } from '../../components/Popup/ProSample';
@@ -702,7 +702,7 @@ function ProLine() {
 	return (
 		<p className="vcd-pro">
 			{ createInterpolateElement( __( 'Conversion, lifetime value and abandoned carts are in <a>VuloCart Pro</a>.', 'vulocart' ), {
-				a: <ButtonElement type="button" onClick={ () => setOpen( true ) } />,
+				a: <ButtonInput unstyled type="button" onClick={ () => setOpen( true ) } />,
 			} ) }
 			{ open && (
 				<PopupComponent position="lightbox" open onClose={ () => setOpen( false ) } width={ 46 } height="auto">
@@ -995,9 +995,9 @@ const Dashboard = () => {
 					action={
 						<div className="vcd-seg" role="group" aria-label={ __( 'Date range', 'vulocart' ) }>
 							{ RANGES.map( ( option ) => (
-								<ButtonElement key={ option.value } type="button" aria-pressed={ range === option.value } className={ range === option.value ? 'is-on' : '' } onClick={ () => setRange( option.value ) }>
+								<ButtonInput unstyled key={ option.value } type="button" aria-pressed={ range === option.value } className={ range === option.value ? 'is-on' : '' } onClick={ () => setRange( option.value ) }>
 									{ option.label }
-								</ButtonElement>
+								</ButtonInput>
 							) ) }
 						</div>
 					}

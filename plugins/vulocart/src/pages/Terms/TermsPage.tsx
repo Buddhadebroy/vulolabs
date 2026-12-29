@@ -10,7 +10,7 @@ import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	NavigatorHeaderComponent,
-	NoticeManager, ButtonElement,
+	NoticeManager,
 } from '@zyra/components';
 import { TableRow, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -371,9 +371,9 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 									} }
 								/>
 								{ editingId && (
-									<ButtonElement type="button" className="vulocart-term-more" onClick={ closeForm }>
+									<ButtonInput unstyled type="button" className="vulocart-term-more" onClick={ closeForm }>
 										{ __( 'Cancel', 'vulocart' ) }
-									</ButtonElement>
+									</ButtonInput>
 								) }
 							</div>
 						</CardComponent>

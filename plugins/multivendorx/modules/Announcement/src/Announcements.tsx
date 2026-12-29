@@ -19,7 +19,7 @@ import {
 	PopupComponent,
 	NavigatorHeaderComponent,
 	NoticeManager,
-	ConfirmPopupComponent, ButtonElement,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import {
@@ -717,7 +717,7 @@ export const Announcements: React.FC = () => {
 							),
 							actions: (
 								<>
-									<ButtonElement
+									<ButtonInput unstyled
 										type="button"
 										className="zyra-locked-button"
 										onClick={() => {
@@ -729,7 +729,7 @@ export const Announcements: React.FC = () => {
 											'Add an announcement',
 											'dc-woocommerce-multi-vendor'
 										)}
-									</ButtonElement>
+									</ButtonInput>
 								</>
 							),
 							note: __(

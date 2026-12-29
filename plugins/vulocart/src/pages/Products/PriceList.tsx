@@ -4,7 +4,6 @@ import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { billingText, priceName } from '../../services/priceText';
 import { getPriceTypes, newPrice, priceProblem } from './prices';
 import type { EditablePrice, PriceTypeDef } from './prices';
-import { ButtonElement } from '@zyra/components';
 
 interface PriceListProps {
 	prices: EditablePrice[];
@@ -134,18 +133,18 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 		<div className="vulocart-price-add">
 			{ types.length > 1 ? (
 				<>
-					<ButtonElement type="button" className="admin-btn btn-text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
+					<ButtonInput unstyled type="button" className="admin-btn btn-text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ label }
-					</ButtonElement>
+					</ButtonInput>
 					{ addOpen && (
 						<ul className="vulocart-status-menu vulocart-price-menu vulocart-price-add-menu" role="menu">
 							{ types.map( ( type ) => (
 								<li key={ type.value }>
-									<ButtonElement type="button" role="menuitem" onClick={ () => add( type ) }>
+									<ButtonInput unstyled type="button" role="menuitem" onClick={ () => add( type ) }>
 										<span className={ `vulocart-price-tag ${ type.tone }` }>{ type.label }</span>
 										<small>{ type.description }</small>
-									</ButtonElement>
+									</ButtonInput>
 								</li>
 							) ) }
 						</ul>
@@ -306,7 +305,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 							className={ `vulocart-price-row${ isOpen ? ' is-open' : '' }${ price.active ? '' : ' is-off' }${ problem ? ' has-problem' : '' }` }
 						>
 							<div className="vulocart-price-row-head">
-								<ButtonElement
+								<ButtonInput unstyled
 									type="button"
 									className="vulocart-price-row-toggle"
 									aria-expanded={ isOpen }
@@ -321,7 +320,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 										</span>
 										{ billing && <em>{ billing }</em> }
 									</span>
-								</ButtonElement>
+								</ButtonInput>
 
 								<span className="vulocart-price-row-badges">
 									{ price.is_default && <span className="vulocart-price-default">{ __( 'Default', 'vulocart' ) }</span> }
@@ -330,7 +329,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 								</span>
 
 								<div className="vulocart-price-row-actions">
-									<ButtonElement
+									<ButtonInput unstyled
 										type="button"
 										className="vulocart-price-icon"
 										aria-haspopup="menu"
@@ -339,39 +338,39 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 										onClick={ () => setMenuId( menuId === price.id ? null : price.id ) }
 									>
 										<i className="adminfont-more-vertical" aria-hidden="true" />
-									</ButtonElement>
-									<ButtonElement
+									</ButtonInput>
+									<ButtonInput unstyled
 										type="button"
 										className="vulocart-price-icon"
 										aria-label={ isOpen ? __( 'Collapse price', 'vulocart' ) : __( 'Edit price', 'vulocart' ) }
 										onClick={ () => setOpenId( isOpen ? null : price.id ) }
 									>
 										<i className={ `adminfont-keyboard-arrow-down${ isOpen ? ' is-flipped' : '' }` } aria-hidden="true" />
-									</ButtonElement>
+									</ButtonInput>
 
 									{ menuId === price.id && (
 										<ul className="vulocart-status-menu vulocart-price-menu" role="menu">
 											{ ! price.is_default && (
 												<li>
-													<ButtonElement type="button" role="menuitem" onClick={ () => makeDefault( price.id ) }>
+													<ButtonInput unstyled type="button" role="menuitem" onClick={ () => makeDefault( price.id ) }>
 														{ __( 'Make default', 'vulocart' ) }
-													</ButtonElement>
+													</ButtonInput>
 												</li>
 											) }
 											<li>
-												<ButtonElement type="button" role="menuitem" onClick={ () => duplicate( price.id ) }>
+												<ButtonInput unstyled type="button" role="menuitem" onClick={ () => duplicate( price.id ) }>
 													{ __( 'Duplicate', 'vulocart' ) }
-												</ButtonElement>
+												</ButtonInput>
 											</li>
 											<li>
-												<ButtonElement type="button" role="menuitem" onClick={ () => toggleActive( price.id ) }>
+												<ButtonInput unstyled type="button" role="menuitem" onClick={ () => toggleActive( price.id ) }>
 													{ price.active ? __( 'Deactivate', 'vulocart' ) : __( 'Activate', 'vulocart' ) }
-												</ButtonElement>
+												</ButtonInput>
 											</li>
 											<li>
-												<ButtonElement type="button" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }>
+												<ButtonInput unstyled type="button" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }>
 													{ __( 'Delete', 'vulocart' ) }
-												</ButtonElement>
+												</ButtonInput>
 											</li>
 										</ul>
 									) }

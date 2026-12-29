@@ -7,7 +7,7 @@ import {
 	ModuleGuardComponent,
 	NoticeComponent,
 	FormGroupWrapperComponent,
-	FormGroupComponent, ButtonElement
+	FormGroupComponent,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -381,14 +381,14 @@ const InspectorSection = ({
 									)}
 
 									{result.problems.length > 0 && (
-										<ButtonElement
+										<ButtonInput unstyled
 											type="button"
 											className="schema-view-pages-link schema-inspector-view-problems"
 											onClick={() => scrollToId('schema-knowledge-issues')}
 										>
 											{__('View problems', 'vulopilot')}
 											<i className="adminfont-arrow-right" />
-										</ButtonElement>
+										</ButtonInput>
 									)}
 								</FormGroupComponent>
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent, ButtonElement } from '@zyra/components';
+import { CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
 
 interface DashboardWidgetProps {
 	title: React.ReactNode;
@@ -45,10 +45,10 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
 		action={
 			isCustomizing ? (
 				<div className="vp-widget-tools">
-					<ButtonElement type="button" className="vp-widget-tool" onClick={onHide}>
+					<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={onHide}>
 						<i className="adminfont-eye-blocked" aria-hidden="true" />
 						{__('Hide', 'vulopilot')}
-					</ButtonElement>
+					</ButtonInput>
 					{/* DashboardGrid.tsx sorts by `handle=".widget-drag-handle"`. */}
 					<span className="vp-widget-tool is-handle widget-drag-handle" title={__('Drag to reorder', 'vulopilot')}>
 						<i className="adminfont-move" aria-hidden="true" />

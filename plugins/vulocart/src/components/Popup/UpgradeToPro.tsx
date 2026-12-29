@@ -1,6 +1,6 @@
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent, ProPopupComponent, type ProFeature, ButtonElement } from '@zyra/components';
+import { PopupComponent, ProPopupComponent, type ProFeature, ButtonInput } from '@zyra/components';
 
 interface UpgradeToProProps {
 	className?: string;
@@ -20,10 +20,10 @@ export function UpgradeToPro( { className = 'admin-btn btn-primary', label = __(
 
 	return (
 		<>
-			<ButtonElement type="button" className={ className } onClick={ () => setOpen( true ) }>
+			<ButtonInput unstyled type="button" className={ className } onClick={ () => setOpen( true ) }>
 				{ icon && <i className={ `adminfont-${ icon }` } aria-hidden="true" /> }
 				{ label }
-			</ButtonElement>
+			</ButtonInput>
 			{ open && (
 				<PopupComponent position="lightbox" open onClose={ () => setOpen( false ) } width={ 46 } height="auto">
 					<ProPopupComponent feature={ feature } />

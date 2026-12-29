@@ -5,7 +5,8 @@ import {
 	NavigatorHeaderComponent,
 	PopupComponent,
 	TabsComponent,
-	ProPopupComponent, ButtonElement,
+	ProPopupComponent,
+	ButtonInput,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
@@ -84,14 +85,14 @@ const AdminDashboard = () => {
 			{__('View subscribers', 'woocommerce-product-stock-alert')}
 		</a>
 	) : (
-		<ButtonElement
+		<ButtonInput unstyled
 			type="button"
 			className="admin-btn nf-upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true"></i>
 			{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
-		</ButtonElement>
+		</ButtonInput>
 	);
 
 	return (

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, InformationItemComponent, NavigatorHeaderComponent, PopupComponent, ButtonElement, InputElement } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, InformationItemComponent, NavigatorHeaderComponent, PopupComponent, InputElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, CategoryCount, QueryProps } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -167,13 +167,13 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 				<div className="vulocart-qe-field">
 					<span>{ __( 'Units in stock', 'vulocart' ) }</span>
 					<div className="vulocart-inv-stepper">
-						<ButtonElement type="button" aria-label={ __( 'Decrease', 'vulocart' ) } onClick={ () => step( -1 ) } disabled={ '' === quantity || Number( quantity ) <= 0 }>
+						<ButtonInput unstyled type="button" aria-label={ __( 'Decrease', 'vulocart' ) } onClick={ () => step( -1 ) } disabled={ '' === quantity || Number( quantity ) <= 0 }>
 							−
-						</ButtonElement>
+						</ButtonInput>
 						<InputElement aria-label={ __( 'Quantity', 'vulocart' ) } type="number" min={ 0 } value={ quantity } placeholder="0" onChange={ ( event ) => setQuantity( event.target.value ) } />
-						<ButtonElement type="button" aria-label={ __( 'Increase', 'vulocart' ) } onClick={ () => step( 1 ) }>
+						<ButtonInput unstyled type="button" aria-label={ __( 'Increase', 'vulocart' ) } onClick={ () => step( 1 ) }>
 							+
-						</ButtonElement>
+						</ButtonInput>
 					</div>
 				</div>
 
@@ -181,7 +181,7 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 					<span>{ __( 'Availability', 'vulocart' ) }</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={ __( 'Availability', 'vulocart' ) }>
 						{ STOCK_STATUS_OPTIONS.map( ( option ) => (
-							<ButtonElement
+							<ButtonInput unstyled
 								key={ option.value }
 								type="button"
 								role="radio"
@@ -190,7 +190,7 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 								onClick={ () => setStatus( option.value ) }
 							>
 								{ option.label }
-							</ButtonElement>
+							</ButtonInput>
 						) ) }
 					</div>
 				</div>

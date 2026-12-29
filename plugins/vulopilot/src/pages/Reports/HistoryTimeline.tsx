@@ -3,7 +3,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 
 import type { Tone } from '../../components/ui';
 import { HistoryRow, dayLabel, rowStatusBadge, rowTime, rowTitle } from '../../services/historyTypes';
-import { ButtonElement, IconComponent } from '@zyra/components';
+import { ButtonInput, IconComponent } from '@zyra/components';
 
 interface HistoryTimelineProps {
 	rows: HistoryRow[];
@@ -145,7 +145,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 		const isSelected = String(selectedRow?.id) === String(row.id);
 
 		return (
-			<ButtonElement
+			<ButtonInput unstyled
 				type="button"
 				id={`vulopilot-history-row-${row.id}`}
 				className={`vp-hist-row${isSelected ? ' is-selected' : ''}`}
@@ -163,7 +163,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 					<span className={`vp-hist-result${row.scan.total ? ' is-found' : ''}`}>{checkResult(row).text}</span>
 				)}
 				<i className="adminfont-arrow-right vp-hist-go" aria-hidden="true" />
-			</ButtonElement>
+			</ButtonInput>
 		);
 	};
 
@@ -175,7 +175,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 
 		return (
 			<div className={`vp-hist-run${isOpen ? ' is-open' : ''}${holdsSelected ? ' has-selected' : ''}`}>
-				<ButtonElement type="button" className="vp-hist-row is-run" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
+				<ButtonInput unstyled type="button" className="vp-hist-row is-run" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
 					<span className="vp-hist-time">{rowTime(run.at)}</span>
 					<IconComponent variant="tile" name="scan" tone="blue" tileSize="sm" />
 					<span className="vp-hist-main">
@@ -219,7 +219,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 						{isOpen ? __('Hide checks', 'vulopilot') : __('All checks', 'vulopilot')}
 						<i className="vp-hist-caret adminfont-keyboard-arrow-down" aria-hidden="true" />
 					</span>
-				</ButtonElement>
+				</ButtonInput>
 
 				{isOpen && (
 					<ul className="vp-hist-checks">
@@ -238,7 +238,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 
 								return (
 									<li key={check.id}>
-										<ButtonElement
+										<ButtonInput unstyled
 											type="button"
 											id={`vulopilot-history-row-${check.id}`}
 											className={isSelected ? 'is-selected' : ''}
@@ -248,19 +248,19 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 											<i className={`adminfont-${result.found ? 'error' : 'check'}`} aria-hidden="true" />
 											<span>{rowTitle(check)}</span>
 											<em className={result.found ? 'is-found' : ''}>{result.text}</em>
-										</ButtonElement>
+										</ButtonInput>
 									</li>
 								);
 							})}
 						{run.checks.length > withIssues.length && !showClear.includes(run.key) && (
 							<li className="vp-hist-checks-more">
-								<ButtonElement type="button" onClick={() => setShowClear((current) => [...current, run.key])}>
+								<ButtonInput unstyled type="button" onClick={() => setShowClear((current) => [...current, run.key])}>
 									{sprintf(
 										/* translators: %d: number of checks that found nothing. */
 										_n('Show %d clear check', 'Show %d clear checks', run.checks.length - withIssues.length, 'vulopilot'),
 										run.checks.length - withIssues.length
 									)}
-								</ButtonElement>
+								</ButtonInput>
 							</li>
 						)}
 					</ul>
@@ -283,9 +283,9 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			))}
 
 			{rows.length < total && (
-				<ButtonElement type="button" className="vp-hist-more" onClick={onLoadMore} disabled={isLoadingMore}>
+				<ButtonInput unstyled type="button" className="vp-hist-more" onClick={onLoadMore} disabled={isLoadingMore}>
 					{isLoadingMore ? __('Loading…', 'vulopilot') : __('Show older', 'vulopilot')}
-				</ButtonElement>
+				</ButtonInput>
 			)}
 		</div>
 	);

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
-import { CardComponent, SkeletonComponent, ButtonElement } from '@zyra/components';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
 import { EmptyState, Segmented } from '../../components/ui';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import {
@@ -346,7 +346,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 
 					return (
 						<li key={key}>
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								className={`vp-issue-row is-${group.severity}${isActive ? ' is-active' : ''}`}
 								aria-pressed={isActive}
@@ -372,7 +372,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								</span>
 								<span className="vp-issue-count">{formatAffected(group.count, group.object_type)}</span>
 								<i className="adminfont-arrow-right vp-issue-go" aria-hidden="true" />
-							</ButtonElement>
+							</ButtonInput>
 						</li>
 					);
 				})}
@@ -394,7 +394,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 					<header className="vp-issue-toolbar">
 						<div className="vp-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
 							{tabs.map((tab) => (
-								<ButtonElement
+								<ButtonInput unstyled
 									key={tab.id}
 									type="button"
 									className={tab.id === currentTabId ? 'is-active' : ''}
@@ -403,7 +403,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								>
 									{tab.label}
 									<b>{tab.count}</b>
-								</ButtonElement>
+								</ButtonInput>
 							))}
 						</div>
 						<Segmented
@@ -435,14 +435,14 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								)}
 							</span>
 							<span className="vp-pager-nav">
-								<ButtonElement
+								<ButtonInput unstyled
 									type="button"
 									disabled={paged <= 1 || loading}
 									onClick={() => setPaged((page) => page - 1)}
 									aria-label={__('Previous page', 'vulopilot')}
 								>
 									<i className="adminfont-arrow-left" aria-hidden="true" />
-								</ButtonElement>
+								</ButtonInput>
 								<span>
 									{sprintf(
 										/* translators: 1: current page, 2: number of pages. */
@@ -451,14 +451,14 @@ const IssuesList: React.FC<IssuesListProps> = ({
 										pages
 									)}
 								</span>
-								<ButtonElement
+								<ButtonInput unstyled
 									type="button"
 									disabled={paged >= pages || loading}
 									onClick={() => setPaged((page) => page + 1)}
 									aria-label={__('Next page', 'vulopilot')}
 								>
 									<i className="adminfont-arrow-right" aria-hidden="true" />
-								</ButtonElement>
+								</ButtonInput>
 							</span>
 						</footer>
 					)}

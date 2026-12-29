@@ -2,7 +2,10 @@ import React from 'react';
 import {
 	ContainerComponent,
 	ColumnComponent,
-	NavigatorHeaderComponent, ButtonElement, InputElement, TextareaElement,
+	NavigatorHeaderComponent,
+	ButtonInput,
+	InputElement,
+	TextareaElement,
 } from '@zyra/components';
 import ListGate from '../Popup/ListGate';
 import './inbox.scss';
@@ -129,13 +132,13 @@ const SampleInbox = () => (
 				</span>
 				<div className="cx-inbox-filter-row">
 					<div className="cx-inbox-tabs">
-						<ButtonElement type="button" tabIndex={-1} className="is-active">
+						<ButtonInput unstyled type="button" tabIndex={-1} className="is-active">
 							{__('All', 'woocommerce-catalog-enquiry')}
-						</ButtonElement>
-						<ButtonElement type="button" tabIndex={-1}>
+						</ButtonInput>
+						<ButtonInput unstyled type="button" tabIndex={-1}>
 							{__('Unread', 'woocommerce-catalog-enquiry')}
 							<span className="cx-inbox-tab-badge">2</span>
-						</ButtonElement>
+						</ButtonInput>
 					</div>
 				</div>
 			</div>

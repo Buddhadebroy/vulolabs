@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { ButtonElement, InputElement } from '@zyra/components';
+import { InputElement } from '@zyra/components';
 
 export interface TermOption {
 	value: string;
@@ -130,13 +130,13 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					{ selected.map( ( option ) => (
 						<span className="vulocart-term-chip" key={ option.value }>
 							{ plain( option.label ) }
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								aria-label={ sprintf( /* translators: %s: term name. */ __( 'Remove %s', 'vulocart' ), plain( option.label ) ) }
 								onClick={ () => onChange( value.filter( ( slug ) => slug !== option.value ) ) }
 							>
 								<i className="adminfont-close" aria-hidden="true" />
-							</ButtonElement>
+							</ButtonInput>
 						</span>
 					) ) }
 				</div>
@@ -176,18 +176,18 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>
 						{ matches.map( ( option ) => (
 							<li key={ option.value }>
-								<ButtonElement type="button" onClick={ () => choose( option.value ) }>
+								<ButtonInput unstyled type="button" onClick={ () => choose( option.value ) }>
 									{ plain( option.label ) }
-								</ButtonElement>
+								</ButtonInput>
 							</li>
 						) ) }
 
 						{ onCreate && typed && ! exact && (
 							<li className="is-create">
-								<ButtonElement type="button" disabled={ isCreating } onClick={ create }>
+								<ButtonInput unstyled type="button" disabled={ isCreating } onClick={ create }>
 									<i className="adminfont-plus" aria-hidden="true" />
 									{ isCreating ? __( 'Adding…', 'vulocart' ) : sprintf( /* translators: %s: typed name. */ __( 'Create “%s”', 'vulocart' ), typed ) }
-								</ButtonElement>
+								</ButtonInput>
 							</li>
 						) }
 

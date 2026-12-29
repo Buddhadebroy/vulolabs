@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, ButtonElement, InputElement, TableElement } from '@zyra/components';
+import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, InputElement, TableElement } from '@zyra/components';
 import { TextInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatMoney } from '../../blocks/shared/money';
@@ -286,14 +286,14 @@ export function OrderAdd() {
 								<ul className="vulocart-order-add-results">
 									{ matches.map( ( product ) => (
 										<li key={ product.id }>
-											<ButtonElement type="button" onClick={ () => addLine( product ) }>
+											<ButtonInput unstyled type="button" onClick={ () => addLine( product ) }>
 												<span>
 													<strong>{ product.title }</strong>
 													{ product.sku && <small>{ product.sku }</small> }
 												</span>
 												<em>{ null !== product.price ? formatMoney( Number( product.price ), product.currency ) : '—' }</em>
 												<i className="adminfont-plus" aria-hidden="true" />
-											</ButtonElement>
+											</ButtonInput>
 										</li>
 									) ) }
 								</ul>
@@ -324,22 +324,22 @@ export function OrderAdd() {
 											<td>{ formatMoney( line.unit_price ?? 0, line.currency ) }</td>
 											<td>
 												<div className="vulocart-order-add-stepper">
-													<ButtonElement type="button" aria-label={ __( 'Decrease quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity - 1 ) }>
+													<ButtonInput unstyled type="button" aria-label={ __( 'Decrease quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity - 1 ) }>
 														−
-													</ButtonElement>
+													</ButtonInput>
 													<span>{ line.quantity }</span>
-													<ButtonElement type="button" aria-label={ __( 'Increase quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity + 1 ) }>
+													<ButtonInput unstyled type="button" aria-label={ __( 'Increase quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity + 1 ) }>
 														+
-													</ButtonElement>
+													</ButtonInput>
 												</div>
 											</td>
 											<td>
 												{ formatMoney( ( line.unit_price ?? 0 ) * line.quantity, line.currency ) }
 											</td>
 											<td>
-												<ButtonElement type="button" className="vulocart-order-add-remove" aria-label={ __( 'Remove item', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, 0 ) }>
+												<ButtonInput unstyled type="button" className="vulocart-order-add-remove" aria-label={ __( 'Remove item', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, 0 ) }>
 													×
-												</ButtonElement>
+												</ButtonInput>
 											</td>
 										</tr>
 									) ) }
@@ -370,9 +370,9 @@ export function OrderAdd() {
 									<p className="vulocart-order-customer-name">{ linkedCustomer.name || linkedCustomer.email }</p>
 									<span className="vulocart-order-customer-email">{ linkedCustomer.email }</span>
 								</div>
-								<ButtonElement type="button" className="vulocart-order-add-remove" aria-label={ __( 'Use a different customer', 'vulocart' ) } onClick={ clearCustomer }>
+								<ButtonInput unstyled type="button" className="vulocart-order-add-remove" aria-label={ __( 'Use a different customer', 'vulocart' ) } onClick={ clearCustomer }>
 									×
-								</ButtonElement>
+								</ButtonInput>
 							</div>
 						) : (
 							<>
@@ -396,12 +396,12 @@ export function OrderAdd() {
 											{ customerResults.length > 0 ? (
 												customerResults.map( ( customer ) => (
 													<li key={ customer.id }>
-														<ButtonElement type="button" onClick={ () => chooseCustomer( customer ) }>
+														<ButtonInput unstyled type="button" onClick={ () => chooseCustomer( customer ) }>
 															<span>
 																<strong>{ customer.name || customer.email }</strong>
 																{ customer.name && <small>{ customer.email }</small> }
 															</span>
-														</ButtonElement>
+														</ButtonInput>
 													</li>
 												) )
 											) : (
@@ -431,9 +431,9 @@ export function OrderAdd() {
 							{ tags.map( ( tag ) => (
 								<span key={ tag } className="vulocart-order-tag">
 									{ tag }
-									<ButtonElement type="button" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => setTags( tags.filter( ( t ) => t !== tag ) ) }>
+									<ButtonInput unstyled type="button" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => setTags( tags.filter( ( t ) => t !== tag ) ) }>
 										×
-									</ButtonElement>
+									</ButtonInput>
 								</span>
 							) ) }
 						</div>

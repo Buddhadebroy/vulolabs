@@ -31,7 +31,7 @@ import { getState, patchVariant, restructure, selectDefault, setState, shapeStyl
 import './product-variants.scss';
 import { client } from '../../../src/services/client';
 import { toWeightUnit, type WeightUnit } from '../../../src/services/weight';
-import { ButtonElement, InputElement, TableElement } from '@zyra/components';
+import { InputElement, TableElement } from '@zyra/components';
 
 export interface EditorContext {
 	id: number | null;
@@ -629,15 +629,15 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				<span>{ __( 'Show as', 'vulocart' ) }</span>
 				<div className="seg" role="group" aria-label={ __( 'Show as', 'vulocart' ) }>
 					{ ( Object.keys( TYPE_LABEL ) as ShowAs[] ).map( ( type ) => (
-						<ButtonElement key={ type } type="button" className={ option.showAs === type ? 'on' : '' } aria-pressed={ option.showAs === type } onClick={ () => setShowAs( option, type ) }>
+						<ButtonInput unstyled key={ type } type="button" className={ option.showAs === type ? 'on' : '' } aria-pressed={ option.showAs === type } onClick={ () => setShowAs( option, type ) }>
 							{ SHORT_TYPE[ type ] }
-						</ButtonElement>
+						</ButtonInput>
 					) ) }
 				</div>
 				{ ( 'color' === option.showAs || 'image' === option.showAs ) && (
 					<div className="seg" role="group" aria-label={ __( 'Swatch shape', 'vulocart' ) }>
 						{ ( [ 'round', 'square' ] as const ).map( ( shape ) => (
-							<ButtonElement
+							<ButtonInput unstyled
 								key={ shape }
 								type="button"
 								className={ s.swatchShape === shape ? 'on' : '' }
@@ -648,7 +648,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 								} }
 							>
 								{ 'round' === shape ? __( '● Round', 'vulocart' ) : __( '■ Square', 'vulocart' ) }
-							</ButtonElement>
+							</ButtonInput>
 						) ) }
 					</div>
 				) }
@@ -693,7 +693,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							/>
 						) }
 						{ 'image' === option.showAs && (
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								className={ `vimgbtn${ urlOf( value.imageId ) ? ' has' : '' }` }
 								title={ __( 'Swatch image', 'vulocart' ) }
@@ -709,7 +709,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 								}
 							>
 								+
-							</ButtonElement>
+							</ButtonInput>
 						) }
 						<InputElement
 							className="vlabel"
@@ -717,7 +717,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							value={ value.label }
 							onChange={ ( event ) => updateOption( option.id, ( o ) => ( { ...o, values: o.values.map( ( v ) => ( v.id === value.id ? { ...v, label: event.target.value } : v ) ) } ), false ) }
 						/>
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className="x"
 							title={ __( 'Remove value', 'vulocart' ) }
@@ -728,7 +728,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							} }
 						>
 							×
-						</ButtonElement>
+						</ButtonInput>
 					</div>
 				) ) }
 			</div>
@@ -772,9 +772,9 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						<InputElement type="checkbox" aria-label={ sprintf( /* translators: %s: variant. */ __( 'Select %s', 'vulocart' ), label ) } checked={ isSelected } onChange={ ( event ) => toggleSelected( [ key ], event.target.checked ) } />
 					</td>
 					<td>
-						<ButtonElement type="button" className={ `vthumb${ photo ? ' has' : '' }` } title={ photo ? __( 'Change photo', 'vulocart' ) : __( 'Add photo', 'vulocart' ) } onClick={ () => variantPhoto( combo ) }>
+						<ButtonInput unstyled type="button" className={ `vthumb${ photo ? ' has' : '' }` } title={ photo ? __( 'Change photo', 'vulocart' ) : __( 'Add photo', 'vulocart' ) } onClick={ () => variantPhoto( combo ) }>
 							{ photo ? <img src={ photo } alt="" /> : '+' }
-						</ButtonElement>
+						</ButtonInput>
 					</td>
 					<td className="vname">
 						<span className="sws">
@@ -844,7 +844,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						</label>
 					</td>
 					<td>
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className={ `chev${ isOpen ? ' open' : '' }` }
 							title={ __( 'Sale price, SKU & more', 'vulocart' ) }
@@ -852,7 +852,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							onClick={ () => setState( { open: isOpen ? s.open.filter( ( k ) => k !== key ) : [ ...s.open, key ] } ) }
 						>
 							▾
-						</ButtonElement>
+						</ButtonInput>
 					</td>
 				</tr>
 				{ isOpen && (
@@ -1032,7 +1032,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 													/>
 												</td>
 												<td colSpan={ 2 }>
-													<ButtonElement
+													<ButtonInput unstyled
 														type="button"
 														className="gtog"
 														aria-expanded={ isOpen }
@@ -1052,7 +1052,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 														) : (
 															range && <span className="muted"> · { range }</span>
 														) }
-													</ButtonElement>
+													</ButtonInput>
 												</td>
 												<td colSpan={ 4 }>
 													<div className="gprice">
@@ -1127,9 +1127,9 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							{ __( 'Quick add:', 'vulocart' ) }
 						</span>
 						{ presets.map( ( preset ) => (
-							<ButtonElement key={ preset.name } type="button" className="chipbtn" onClick={ () => addOption( preset ) }>
+							<ButtonInput unstyled key={ preset.name } type="button" className="chipbtn" onClick={ () => addOption( preset ) }>
 								{ preset.label }
-							</ButtonElement>
+							</ButtonInput>
 						) ) }
 					</div>
 				</div>

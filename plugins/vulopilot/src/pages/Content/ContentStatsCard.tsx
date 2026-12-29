@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { CardComponent, ButtonElement, BadgeComponent } from '@zyra/components';
+import { CardComponent, ButtonInput, BadgeComponent } from '@zyra/components';
 import { Segmented } from '../../components/ui';
 
 interface StatMetric {
@@ -94,7 +94,7 @@ const ContentStatsCard = () => {
 				</div>
 			</dl>
 
-			<ButtonElement
+			<ButtonInput unstyled
 				type="button"
 				className={`vp-cstats-issues${issues ? ' is-open' : ''}`}
 				disabled={!issues}
@@ -113,7 +113,7 @@ const ContentStatsCard = () => {
 						: __('No content issues open', 'vulopilot')}
 				</span>
 				{Boolean(issues) && <i className="adminfont-arrow-down" aria-hidden="true" />}
-			</ButtonElement>
+			</ButtonInput>
 		</CardComponent>
 	);
 };

@@ -7,7 +7,7 @@ import { getApiLink } from '@zyra/core';
 import { showToast } from '../../services/rest-errors';
 import { TYPE_PROFILES, lockedSubtypeModule, type TypeProfile } from './typeProfiles';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
-import { PopupComponent, ProPopupComponent, ButtonElement, InputElement } from '@zyra/components';
+import { PopupComponent, ProPopupComponent, InputElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import './type-chooser.scss';
 
@@ -217,7 +217,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 		return (
 			<li key={ key }>
 				{ isPro ? (
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className="vc-type-tile"
 						aria-label={ sprintf( /* translators: 1: product type, 2: what it is. */ __( '%1$s is in VuloCart Pro. %2$s', 'vulocart' ), profile.label, profile.hint ) }
@@ -227,7 +227,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 						<span className="vc-type-tip" role="tooltip">
 							<b>{ sprintf( /* translators: %s: product type. */ __( '%s is in Pro.', 'vulocart' ), profile.label ) }</b> { profile.hint } <em>{ __( 'See plans →', 'vulocart' ) }</em>
 						</span>
-					</ButtonElement>
+					</ButtonInput>
 				) : (
 					<div className="vc-type-tile is-static" title={ profile.hint }>
 						{ body }
@@ -254,7 +254,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 				<ul className={ `vc-type-big${ available.length > 2 ? ' is-many' : '' }` }>
 					{ available.map( ( { key, kind: startKind, profile } ) => (
 						<li key={ key }>
-							<ButtonElement type="button" className="vc-type-card" onClick={ () => onChoose( profile.value, startKind ) }>
+							<ButtonInput unstyled type="button" className="vc-type-card" onClick={ () => onChoose( profile.value, startKind ) }>
 								<span className="vc-type-card-icon" aria-hidden="true">
 									<i className={ `adminfont-${ profile.icon }` } />
 								</span>
@@ -269,7 +269,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 								<span className="vc-type-card-go" aria-hidden="true">
 									<i className="adminfont-arrow-right" />
 								</span>
-							</ButtonElement>
+							</ButtonInput>
 						</li>
 					) ) }
 				</ul>

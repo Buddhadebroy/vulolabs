@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement, IconComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, IconComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { VuloCloudInlineNotice, VuloCloudPopup } from '../../components/VuloCloud';
 import ContentToolPopup from './ContentToolPopup';
@@ -124,9 +124,9 @@ const ToolTile = ({ icon, tone, title, onClick }: { icon: string; tone: Tone; ti
 	);
 
 	return onClick ? (
-		<ButtonElement type="button" className="vp-wtool" onClick={onClick}>
+		<ButtonInput unstyled type="button" className="vp-wtool" onClick={onClick}>
 			{inner}
-		</ButtonElement>
+		</ButtonInput>
 	) : (
 		<div className="vp-wtool">{inner}</div>
 	);
@@ -169,14 +169,14 @@ export const QuickStartCard = () => {
 			<ul className="vp-quick">
 				{FREE_TOOLS.map((tool) => (
 					<li key={tool.id}>
-						<ButtonElement type="button" onClick={() => open(tool)}>
+						<ButtonInput unstyled type="button" onClick={() => open(tool)}>
 							<IconComponent variant="tile" name={tool.icon} tone={TONE[tool.color] ?? 'neutral'} tileSize="sm" />
 							<span className="vp-quick-text">
 								<strong>{tool.title}</strong>
 								<span>{tool.desc}</span>
 							</span>
 							<i className="adminfont-arrow-right" aria-hidden="true" />
-						</ButtonElement>
+						</ButtonInput>
 					</li>
 				))}
 			</ul>

@@ -15,7 +15,7 @@ import axios from 'axios';
 import TaxFields from './TaxFields';
 import { getApiLink } from '@zyra/core';
 import { showErrorToast, showToast, errorMessageOf } from '../../services/rest-errors';
-import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, SaveStatusComponent, SettingToggle, ButtonElement, InputElement, SelectElement } from '@zyra/components';
+import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, SaveStatusComponent, SettingToggle, InputElement, SelectElement } from '@zyra/components';
 import { TextInput, TextAreaInput, SelectInput, ButtonInput, MultiCheckboxInput, FileInput } from '@zyra/inputs';
 import { EmbedCodeSection } from './EmbedCodeSection';
 import { CollapsibleCard } from './CollapsibleCard';
@@ -1457,7 +1457,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					{ /* The product's type and kind as one chip beside the title; its popover holds both pickers. While adding,
 					      it also leads back to the "What are you selling?" step. */ }
 					<div className="vulocart-type-chip-anchor" ref={ typeRef }>
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className={ `vulocart-type-chip${ showTypeMenu ? ' is-open' : '' }` }
 							aria-haspopup="dialog"
@@ -1478,7 +1478,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 								) }
 							</span>
 							<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-						</ButtonElement>
+						</ButtonInput>
 						{ showTypeMenu && (
 							<section className="vulocart-type-popover" role="dialog" aria-label={ __( 'Product type', 'vulocart' ) }>
 								<HeaderPicker
@@ -1499,7 +1499,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 								) }
 								<p>{ subtype.hint }</p>
 								{ ! isEditMode && (
-									<ButtonElement
+									<ButtonInput unstyled
 										type="button"
 										className="vulocart-type-popover-link"
 										onClick={ () => {
@@ -1508,7 +1508,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 										} }
 									>
 										{ __( 'Back to "What are you selling?"', 'vulocart' ) }
-									</ButtonElement>
+									</ButtonInput>
 								) }
 							</section>
 						) }
@@ -1517,7 +1517,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 
 				<div className="vulocart-topbar-actions">
 					<div className="vulocart-topbar-status" ref={ statusRef }>
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className={ `vulocart-status-trigger vulocart-status-tag is-${ formData.status }` }
 							aria-haspopup="menu"
@@ -1528,12 +1528,12 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							<i aria-hidden="true" />
 							{ PRODUCT_STATUS_OPTIONS.find( ( option ) => option.value === formData.status )?.label ?? formData.status }
 							<span className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-						</ButtonElement>
+						</ButtonInput>
 						{ showStatusMenu && (
 							<ul className="vulocart-status-menu" role="menu">
 								{ PRODUCT_STATUS_OPTIONS.map( ( option ) => (
 									<li key={ option.value }>
-										<ButtonElement
+										<ButtonInput unstyled
 										type="button"
 										role="menuitemradio"
 										aria-checked={ option.value === formData.status }
@@ -1548,7 +1548,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 											{ option.label }
 										</span>
 										{ option.value === formData.status && <i className="adminfont-check" aria-hidden="true" /> }
-										</ButtonElement>
+										</ButtonInput>
 									</li>
 								) ) }
 							</ul>
@@ -1573,7 +1573,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 						/>
 					) }
 					<div className="vulocart-progress-anchor" ref={ progressRef }>
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className={ `vulocart-progress-pill${ showProgress ? ' is-open' : '' }${ doneCount === recommendedChecklist.length ? ' is-complete' : '' }` }
 						aria-expanded={ showProgress }
@@ -1585,7 +1585,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							{ __( 'Setup progress', 'vulocart' ) } · { doneCount }/{ recommendedChecklist.length }
 						</span>
 						<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-					</ButtonElement>
+					</ButtonInput>
 					{ showProgress && (
 						<section id="vulocart-setup-progress" className="vulocart-progress-popover" role="dialog" aria-label={ __( 'Setup progress', 'vulocart' ) }>
 							<header>
@@ -1602,9 +1602,9 @@ export function ProductEdit( { id }: ProductEditProps ) {
 										{ doneCount }/{ recommendedChecklist.length } { __( 'steps complete', 'vulocart' ) }
 									</span>
 								</div>
-								<ButtonElement type="button" className="vulocart-progress-close" aria-label={ __( 'Close', 'vulocart' ) } onClick={ () => setShowProgress( false ) }>
+								<ButtonInput unstyled type="button" className="vulocart-progress-close" aria-label={ __( 'Close', 'vulocart' ) } onClick={ () => setShowProgress( false ) }>
 									<i className="adminfont-close" aria-hidden="true" />
-								</ButtonElement>
+								</ButtonInput>
 							</header>
 							<ul className="vulocart-recommended-checklist">
 								{ recommendedChecklist.map( ( item ) => (
@@ -1644,7 +1644,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 				{ renderAi( 'menu' ) }
 				{ moreActions.length > 0 && (
 					<div className="vulocart-more" ref={ moreRef }>
-						<ButtonElement
+						<ButtonInput unstyled
 							type="button"
 							className="vulocart-more-button"
 							aria-haspopup="menu"
@@ -1653,12 +1653,12 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							onClick={ () => setShowMoreMenu( ! showMoreMenu ) }
 						>
 							<i className="adminfont-more-vertical" aria-hidden="true" />
-						</ButtonElement>
+						</ButtonInput>
 						{ showMoreMenu && (
 							<ul className="vulocart-status-menu vulocart-more-menu" role="menu">
 								{ moreActions.map( ( action ) => (
 									<li key={ action.key }>
-										<ButtonElement
+										<ButtonInput unstyled
 											type="button"
 											role="menuitem"
 											onClick={ () => {
@@ -1668,7 +1668,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 										>
 											{ action.icon && <i className={ `adminfont-${ action.icon }` } aria-hidden="true" /> }
 											<span>{ action.label }</span>
-										</ButtonElement>
+										</ButtonInput>
 									</li>
 								) ) }
 							</ul>
@@ -1713,7 +1713,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 						title={
 							<span className="vulocart-title-with-star">
 								{ __( 'Product Details', 'vulocart' ) }
-								<ButtonElement
+								<ButtonInput unstyled
 									type="button"
 									className={ `vulocart-star${ formData.featured ? ' is-on' : '' }` }
 									aria-pressed={ formData.featured }
@@ -1723,7 +1723,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 								>
 									<i className="adminfont-star" aria-hidden="true" />
 									<span>{ formData.featured ? __( 'Featured', 'vulocart' ) : __( 'Feature this', 'vulocart' ) }</span>
-								</ButtonElement>
+								</ButtonInput>
 							</span>
 						}
 					>
@@ -2184,7 +2184,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 									<span>{ __( 'Preview', 'vulocart' ) }</span>
 									<div className="vulocart-preview-tabs" role="tablist" aria-label={ __( 'Preview as', 'vulocart' ) }>
 										{ modes.map( ( mode ) => (
-											<ButtonElement
+											<ButtonInput unstyled
 												key={ mode.value }
 												type="button"
 												role="tab"
@@ -2193,7 +2193,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 												onClick={ () => setPreviewMode( mode.value ) }
 											>
 												{ mode.label }
-											</ButtonElement>
+											</ButtonInput>
 										) ) }
 									</div>
 								</header>
@@ -2225,11 +2225,11 @@ export function ProductEdit( { id }: ProductEditProps ) {
 											) : shown ? (
 												<img src={ shown.url } alt="" />
 											) : (
-												<ButtonElement type="button" className="vulocart-preview-placeholder" onClick={ () => previewFileRef.current?.click() }>
+												<ButtonInput unstyled type="button" className="vulocart-preview-placeholder" onClick={ () => previewFileRef.current?.click() }>
 													<i className="adminfont-image" aria-hidden="true" />
 													<span>{ __( 'Drop photos here or click to add', 'vulocart' ) }</span>
 													<small>{ __( 'The first one is the cover', 'vulocart' ) }</small>
-												</ButtonElement>
+												</ButtonInput>
 											) }
 											<div className="vulocart-preview-badges">
 												{ formData.featured && (
@@ -2252,20 +2252,20 @@ export function ProductEdit( { id }: ProductEditProps ) {
 											<ul className="vulocart-preview-thumbs">
 												{ images.map( ( item, index ) => (
 													<li key={ `${ item.id }-${ item.url }` }>
-														<ButtonElement
+														<ButtonInput unstyled
 															type="button"
 															className={ item === shown ? 'is-on' : '' }
 															aria-label={ sprintf( /* translators: %d: photo number. */ __( 'Show photo %d', 'vulocart' ), index + 1 ) }
 															onClick={ () => setPreviewImage( index ) }
 														>
 															<img src={ item.url } alt="" />
-														</ButtonElement>
+														</ButtonInput>
 													</li>
 												) ) }
 												<li>
-													<ButtonElement type="button" className="is-add" aria-label={ __( 'Add photos', 'vulocart' ) } title={ __( 'Add photos', 'vulocart' ) } onClick={ () => previewFileRef.current?.click() }>
+													<ButtonInput unstyled type="button" className="is-add" aria-label={ __( 'Add photos', 'vulocart' ) } title={ __( 'Add photos', 'vulocart' ) } onClick={ () => previewFileRef.current?.click() }>
 														<i className="adminfont-plus" aria-hidden="true" />
-													</ButtonElement>
+													</ButtonInput>
 												</li>
 											</ul>
 										) }
@@ -2364,14 +2364,14 @@ export function ProductEdit( { id }: ProductEditProps ) {
 													) }
 													<div className="vulocart-image-actions">
 														{ 0 !== index && (
-															<ButtonElement type="button" title={ __( 'Make this the featured image', 'vulocart' ) } onClick={ () => setImages( [ item, ...images.filter( ( _, at ) => at !== index ) ] ) }>
+															<ButtonInput unstyled type="button" title={ __( 'Make this the featured image', 'vulocart' ) } onClick={ () => setImages( [ item, ...images.filter( ( _, at ) => at !== index ) ] ) }>
 																<i className="adminfont-star" aria-hidden="true" />
 																{ __( 'Feature', 'vulocart' ) }
-															</ButtonElement>
+															</ButtonInput>
 														) }
-														<ButtonElement type="button" className="is-remove" aria-label={ __( 'Remove image', 'vulocart' ) } onClick={ () => setImages( images.filter( ( _, at ) => at !== index ) ) }>
+														<ButtonInput unstyled type="button" className="is-remove" aria-label={ __( 'Remove image', 'vulocart' ) } onClick={ () => setImages( images.filter( ( _, at ) => at !== index ) ) }>
 															<i className="adminfont-close" aria-hidden="true" />
-														</ButtonElement>
+														</ButtonInput>
 													</div>
 												</li>
 											) ) }

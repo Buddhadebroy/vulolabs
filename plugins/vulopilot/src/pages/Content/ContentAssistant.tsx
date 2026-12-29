@@ -4,7 +4,7 @@ import type { KeyboardEvent } from 'react';
 import axios from 'axios';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent, CardComponent, ButtonElement, TextareaElement, IconComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent, ButtonInput, TextareaElement, IconComponent } from '@zyra/components';
 import { SelectInput } from '@zyra/inputs';
 import { VuloCloudPopup } from '../../components/VuloCloud';
 import { ChatMessage, CopilotTurnBubble } from '../../components/ChatComposerCard';
@@ -235,10 +235,10 @@ const ContentAssistant = () => {
 			desc={__('Drafts posts, product copy, FAQs and meta titles in your site’s voice.', 'vulopilot')}
 			action={
 				(turns.length > 0 || isSending) && (
-					<ButtonElement type="button" className="vp-widget-tool" onClick={startOver}>
+					<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={startOver}>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
-					</ButtonElement>
+					</ButtonInput>
 				)
 			}
 		>
@@ -256,10 +256,10 @@ const ContentAssistant = () => {
 						<p>{__('Pick a starting point, or describe what you need.', 'vulopilot')}</p>
 						<div className="vp-prompts">
 							{PROMPT_CHIPS.map((chip) => (
-								<ButtonElement key={chip.id} type="button" onClick={() => pickChip(chip)}>
+								<ButtonInput unstyled key={chip.id} type="button" onClick={() => pickChip(chip)}>
 									<i className={`adminfont-${chip.icon}`} aria-hidden="true" />
 									<span>{chip.title}</span>
-								</ButtonElement>
+								</ButtonInput>
 							))}
 						</div>
 					</div>
@@ -307,9 +307,9 @@ const ContentAssistant = () => {
 							placeholder={isLoadingPages ? __('Loading pages…', 'vulopilot') : __('Search for a page…', 'vulopilot')}
 							disabled={isSending || isLoadingPages}
 						/>
-						<ButtonElement type="button" className="vp-chat-cancel" onClick={startOver}>
+						<ButtonInput unstyled type="button" className="vp-chat-cancel" onClick={startOver}>
 							{__('Cancel', 'vulopilot')}
-						</ButtonElement>
+						</ButtonInput>
 					</div>
 				) : (
 					<div className={`vp-composer-box${isSending ? ' is-locked' : ''}`}>
@@ -329,7 +329,7 @@ const ContentAssistant = () => {
 								{__('History', 'vulopilot')}
 							</a>
 							<span className="vp-composer-hint">{__('Enter to send · Shift+Enter for a new line', 'vulopilot')}</span>
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								className="vp-composer-send"
 								disabled={isSending || '' === message.trim()}
@@ -337,7 +337,7 @@ const ContentAssistant = () => {
 								aria-label={__('Send', 'vulopilot')}
 							>
 								<i className="adminfont-send" aria-hidden="true" />
-							</ButtonElement>
+							</ButtonInput>
 						</div>
 					</div>
 				)}

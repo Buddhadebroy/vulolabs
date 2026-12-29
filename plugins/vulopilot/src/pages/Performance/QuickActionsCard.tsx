@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { PopupComponent, CardComponent, ConfirmPopupComponent, ButtonElement, IconComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ConfirmPopupComponent, ButtonInput, IconComponent } from '@zyra/components';
 
 import type { Tone } from '../../components/ui';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -231,7 +231,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 	const others = ALL_FIXES.filter((fix) => !recommended.some((item) => item.fix.id === fix.id));
 
 	const button = (fix: Fix, result?: Result) => (
-		<ButtonElement
+		<ButtonInput unstyled
 			type="button"
 			className={`vp-fix-btn${fix.confirm ? ' is-careful' : ''}`}
 			disabled={Boolean(runningId)}
@@ -247,7 +247,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 			) : (
 				fix.button
 			)}
-		</ButtonElement>
+		</ButtonInput>
 	);
 
 	/** One fix as a row: icon, name with its tags, what it does (or just did), why it is recommended, its button. */

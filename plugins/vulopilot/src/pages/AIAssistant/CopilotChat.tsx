@@ -5,7 +5,11 @@ import {
 	NoticeManager,
 	TooltipComponent,
 	SettingToggle,
-	CardComponent, ButtonElement, InputElement, TextareaElement, IconComponent,
+	CardComponent,
+	ButtonInput,
+	InputElement,
+	TextareaElement,
+	IconComponent,
 } from '@zyra/components';
 import { FileInput } from '@zyra/inputs';
 import AiCopilotGuard from '../../components/AiCopilotGuard';
@@ -191,7 +195,7 @@ const CopilotChat = ({
 				choices = (
 					<div className="vp-chat-choices">
 						{findings.map((group) => (
-							<ButtonElement
+							<ButtonInput unstyled
 								key={group.scanner_id}
 								type="button"
 								onClick={() => guided.answerFinding(group)}
@@ -201,7 +205,7 @@ const CopilotChat = ({
 									aria-hidden="true"
 								/>
 								{group.label}
-							</ButtonElement>
+							</ButtonInput>
 						))}
 					</div>
 				);
@@ -227,13 +231,13 @@ const CopilotChat = ({
 					{options.length > 0 && (
 						<div className="vp-chat-choices">
 							{options.map((option) => (
-								<ButtonElement
+								<ButtonInput unstyled
 									key={option.value}
 									type="button"
 									onClick={() => guided.answerStep(option)}
 								>
 									{option.label}
-								</ButtonElement>
+								</ButtonInput>
 							))}
 						</div>
 					)}
@@ -264,12 +268,12 @@ const CopilotChat = ({
 								)}
 								aria-label={__('Your answer', 'vulopilot')}
 							/>
-							<ButtonElement
+							<ButtonInput unstyled
 								type="submit"
 								disabled={'' === otherAnswer.trim()}
 							>
 								{__('Answer', 'vulopilot')}
-							</ButtonElement>
+							</ButtonInput>
 						</form>
 					)}
 				</>
@@ -289,13 +293,13 @@ const CopilotChat = ({
 				))}
 				<div className="vp-chat-guided-actions">
 					{choices}
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className="vp-chat-cancel"
 						onClick={guided.cancelFlow}
 					>
 						{__('Cancel', 'vulopilot')}
-					</ButtonElement>
+					</ButtonInput>
 				</div>
 			</div>
 		);
@@ -313,14 +317,14 @@ const CopilotChat = ({
 			)}
 			action={
 				(turns.length > 0 || isSending) && (
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className="vp-widget-tool"
 						onClick={chat.startNewConversation}
 					>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
-					</ButtonElement>
+					</ButtonInput>
 				)
 			}
 		>
@@ -344,7 +348,7 @@ const CopilotChat = ({
 							</p>
 							<div className="vp-prompts">
 								{prompts.map((prompt) => (
-									<ButtonElement
+									<ButtonInput unstyled
 										key={prompt.id}
 										type="button"
 										onClick={() => onSelectPrompt(prompt)}
@@ -354,7 +358,7 @@ const CopilotChat = ({
 											aria-hidden="true"
 										/>
 										<span>{prompt.title}</span>
-									</ButtonElement>
+									</ButtonInput>
 								))}
 							</div>
 						</div>
@@ -410,7 +414,7 @@ const CopilotChat = ({
 										aria-hidden="true"
 									/>
 									<span>{attachment.name}</span>
-									<ButtonElement
+									<ButtonInput unstyled
 										type="button"
 										aria-label={__(
 											'Remove attachment',
@@ -430,7 +434,7 @@ const CopilotChat = ({
 											className="adminfont-close"
 											aria-hidden="true"
 										/>
-									</ButtonElement>
+									</ButtonInput>
 								</li>
 							))}
 						</ul>
@@ -485,7 +489,7 @@ const CopilotChat = ({
 							aria-label={__('Message VuloPilot', 'vulopilot')}
 						/>
 						<div className="vp-composer-bar">
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								className={`vp-composer-tool${isAttachOpen ? ' is-active' : ''}`}
 								aria-pressed={isAttachOpen}
@@ -499,7 +503,7 @@ const CopilotChat = ({
 								{attachments.length > 0 && (
 									<b>{attachments.length}</b>
 								)}
-							</ButtonElement>
+							</ButtonInput>
 							<span className="vp-composer-auto">
 								<SettingToggle
 									label={false}
@@ -533,7 +537,7 @@ const CopilotChat = ({
 									'vulopilot'
 								)}
 							</span>
-							<ButtonElement
+							<ButtonInput unstyled
 								type="button"
 								className="vp-composer-send"
 								disabled={!canSend}
@@ -544,7 +548,7 @@ const CopilotChat = ({
 									className="adminfont-send"
 									aria-hidden="true"
 								/>
-							</ButtonElement>
+							</ButtonInput>
 						</div>
 					</div>
 				</footer>

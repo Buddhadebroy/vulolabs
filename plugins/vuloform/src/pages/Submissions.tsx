@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import { DummyDataComponent,
+import {
+	DummyDataComponent,
 	BadgeComponent,
 	ColumnComponent,
 	ContainerComponent,
@@ -11,7 +12,7 @@ import { DummyDataComponent,
 	NoticeComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
-	CardComponent, ButtonElement,
+	CardComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -431,7 +432,7 @@ const Submissions = () => {
 				const isNew = 'unread' === row.status;
 
 				return (
-					<ButtonElement
+					<ButtonInput unstyled
 						type="button"
 						className={`vuloform-sub${isNew ? ' is-new' : ''}`}
 						onClick={() => openDetail(row.id)}
@@ -470,7 +471,7 @@ const Submissions = () => {
 								#{row.id}
 							</span>
 						</span>
-					</ButtonElement>
+					</ButtonInput>
 				);
 			},
 		},
@@ -860,7 +861,7 @@ const Submissions = () => {
 										<span className="vuloform-answer-value">
 											{field.files.length > 0 &&
 												field.files.map((file) => (
-													<ButtonElement
+													<ButtonInput unstyled
 														type="button"
 														key={file.index}
 														className="vuloform-answer-file"
@@ -883,7 +884,7 @@ const Submissions = () => {
 														<small>
 															{file.size}
 														</small>
-													</ButtonElement>
+													</ButtonInput>
 												))}
 											{0 === field.files.length &&
 												answer(field.type, field.text)}

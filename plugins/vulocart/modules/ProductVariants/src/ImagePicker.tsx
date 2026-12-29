@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import { ButtonInput } from '@zyra/inputs';
-import { ButtonElement, InputElement } from '@zyra/components';
+import { InputElement } from '@zyra/components';
 
 export interface MediaItem {
 	id: number;
@@ -65,14 +65,14 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 			<div className="mbox" role="dialog" aria-modal="true" aria-label={ title } tabIndex={ -1 } ref={ box }>
 				<div className="mhead">
 					<b>{ title }</b>
-					<ButtonElement type="button" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }>
+					<ButtonInput unstyled type="button" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }>
 						×
-					</ButtonElement>
+					</ButtonInput>
 				</div>
 				<div className="mbody">
 					<div className="pick-grid">
 						{ images.map( ( image ) => (
-							<ButtonElement
+							<ButtonInput unstyled
 								key={ image.id }
 								type="button"
 								className={ `pick${ image.id === chosen ? ' on' : '' }` }
@@ -81,7 +81,7 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 								onDoubleClick={ () => onPick( image.id, !! extra && all ) }
 							>
 								<img src={ image.url } alt="" />
-							</ButtonElement>
+							</ButtonInput>
 						) ) }
 						<label className="pick up">
 							{ uploading ? __( 'Uploading…', 'vulocart' ) : __( '+ Upload', 'vulocart' ) }
@@ -97,9 +97,9 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<ButtonElement type="button" className="admin-btn btn-secondary is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
+						<ButtonInput unstyled type="button" className="admin-btn btn-secondary is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
 							{ __( 'Remove image', 'vulocart' ) }
-						</ButtonElement>
+						</ButtonInput>
 					) }
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: onClose } } />
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Use image', 'vulocart' ), className: 'is-small', onClick: () => onPick( chosen, !! extra && all ), disabled: null === chosen } } />

@@ -9,7 +9,7 @@ import { EngineScreen, ModuleRequired, type EngineView } from '../../components/
 import MODULES_CATALOG, { isModuleCatalogEntry, moduleCardId } from '../../components/Modules';
 import './ai-engine.scss';
 import { AI_SAMPLES } from './AiSamples';
-import { ButtonElement } from '@zyra/components';
+import { ButtonInput } from '@zyra/components';
 
 interface AiEngineProps {
 	/** An old tab link (`catalog`|`checkout`|`support`|`search`): the page scrolls to that tool. */
@@ -87,14 +87,14 @@ function SampleSlot( { tool }: { tool: AiTool } ) {
 			</div>
 			<div className="vulocart-ai-sample-cta">
 				<span className="vulocart-ai-sample-tag">{ __( 'Sample data', 'vulocart' ) }</span>
-				<ButtonElement type="button" className="admin-btn btn-primary" disabled={ busy } onClick={ activate }>
+				<ButtonInput unstyled type="button" className="admin-btn btn-primary" disabled={ busy } onClick={ activate }>
 					<i className="adminfont-ai" aria-hidden="true" />{ ' ' }
 					{ busy
 						? __( 'Turning on…', 'vulocart' )
 						: moduleName
 						? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName )
 						: __( 'Turn on', 'vulocart' ) }
-				</ButtonElement>
+				</ButtonInput>
 				{ failed && <span className="vulocart-ai-sample-error">{ __( 'Could not turn this on. Try again from Settings → Modules.', 'vulocart' ) }</span> }
 			</div>
 		</section>

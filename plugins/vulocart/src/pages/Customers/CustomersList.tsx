@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { onKeyActivate, getApiLink } from '@zyra/core';
-import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent, ButtonElement, InputElement } from '@zyra/components';
+import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent, InputElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -182,7 +182,7 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 						{ existingId && <a href={ `admin.php?page=customers&action=view&id=${ existingId }` }>{ __( 'Open their profile', 'vulocart' ) }</a> }
 					</p>
 				) }
-				<ButtonElement type="submit" hidden />
+				<ButtonInput unstyled type="submit" hidden />
 			</form>
 		</PopupComponent>
 	);
@@ -468,16 +468,16 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 						<>
 					{ savedViews.map( ( view ) => (
 						<span key={ view.name } className={ `vulocart-saved-view-chip${ activeSaved === view.name ? ' is-active' : '' }` }>
-							<ButtonElement type="button" onClick={ () => chooseView( view.params.view, view ) }>
+							<ButtonInput unstyled type="button" onClick={ () => chooseView( view.params.view, view ) }>
 								{ view.name }
-							</ButtonElement>
+							</ButtonInput>
 							<i role="button" tabIndex={0} onKeyDown={onKeyActivate} className="adminfont-close-delete" aria-label={ __( 'Delete saved view', 'vulocart' ) } onClick={ () => deleteSavedView( view.name ) } />
 						</span>
 					) ) }
 					{ hasCriteria && ! activeSaved && (
-						<ButtonElement type="button" className="vulocart-save-view-button" onClick={ () => setIsNamingView( true ) }>
+						<ButtonInput unstyled type="button" className="vulocart-save-view-button" onClick={ () => setIsNamingView( true ) }>
 							+ { __( 'Save current filters as a view', 'vulocart' ) }
-						</ButtonElement>
+						</ButtonInput>
 					) }
 					{ null !== searchOverride && searchOverride && (
 						<span className="vulocart-saved-views-label">{ sprintf( /* translators: %s: search text. */ __( 'Searching "%s"', 'vulocart' ), searchOverride ) }</span>
