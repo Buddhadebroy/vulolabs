@@ -9,7 +9,7 @@ import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupCom
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
-import { useUndoableDelete } from '../../components/TableCard/UndoToast';
+import { useUndoableDelete } from '../../components/TableCard/useUndoableDelete';
 import { showErrorToast } from '../../services/rest-errors';
 import { downloadCSV } from '../../services/utils';
 import { formatMoney } from '../../blocks/shared/money';
@@ -818,7 +818,6 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 	const {
 		hidden: deletedIds,
 		schedule: deleteLater,
-		toast: undoToast,
 	} = useUndoableDelete({
 		commit: (ids, keepalive) =>
 			fetch(getApiLink(vulocartLocalizer, 'products/bulk-delete'), {
@@ -1273,8 +1272,6 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 					</p>
 				)}
 			</ColumnComponent>
-
-			{undoToast}
 
 			{isNamingView && <SavedViewName description={ __( 'Keeps the current status, type, category and search.', 'vulocart' ) } onClose={() => setIsNamingView(false)} onSave={saveCurrentView} />}
 

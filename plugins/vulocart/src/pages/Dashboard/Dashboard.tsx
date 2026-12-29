@@ -851,10 +851,10 @@ const Dashboard = () => {
 						</CardComponent>
 					) : (
 						<div className="vcd-grid is-lifted">
-							<CardComponent />
+							<CardComponent isLoading />
 							<div className="vcd-side">
-								<CardComponent />
-								<CardComponent />
+								<CardComponent isLoading />
+								<CardComponent isLoading />
 							</div>
 						</div>
 					) }
@@ -1025,7 +1025,7 @@ const Dashboard = () => {
 					<CardComponent
 						ariaLabel={ __( 'Best sellers', 'vulocart' ) }
 						title={ __( 'Best sellers', 'vulocart' ) }
-						action={ <span className="vcd-muted vcd-head-note">{ rangeTitle }</span> }
+						action={ <span className="vcd-muted">{ rangeTitle }</span> }
 					>
 						<ol className="vcd-best">
 							{ summary.top_products.slice( 0, 6 ).map( ( product, index ) => {

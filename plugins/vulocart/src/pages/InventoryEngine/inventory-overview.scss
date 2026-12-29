@@ -329,30 +329,6 @@
 	}
 }
 
-.vulocart-inv-card {
-	min-width: 0;
-}
-
-// A card header: the count beside the title, and the link on the right.
-.vulocart-inv-card > .card-header {
-	align-items: flex-start;
-
-	.right > a {
-		display: inline-flex;
-		flex: none;
-		align-items: center;
-		gap: 0.25rem;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		text-decoration: none;
-		color: var(--inv-accent);
-
-		i {
-			font-size: 0.625rem;
-		}
-	}
-}
-
 .vulocart-inv-count {
 	display: inline-grid;
 	place-items: center;
@@ -608,17 +584,6 @@
 		&.is-bad {
 			background: #dc2626;
 		}
-	}
-}
-
-.card-content.card-content.vulocart-inv-warn.vulocart-inv-warn {
-	border-color: #f6dfb0;
-	background: #fffbf2;
-
-	> .card-body {
-		align-items: flex-start;
-		gap: 0.5rem;
-		padding-top: 0;
 	}
 }
 

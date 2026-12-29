@@ -155,10 +155,6 @@
 
 .dashboard-widget {
     height: 100%;
-
-    &.is-customizing {
-        border: 0.125rem dashed $theme-color;
-    }
 }
 
 .overall-score-summary {

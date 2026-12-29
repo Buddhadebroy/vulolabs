@@ -332,34 +332,6 @@
 
 // Compact card chrome for the order screen (same look as the product page, tighter).
 .vulocart-product-edit-page.vulocart-product-edit-page.vulocart-order-edit-page {
-	.card-content {
-		.card-header {
-			padding: 0.75rem 1.125rem 0.125rem;
-
-			.left {
-				gap: 0.5rem;
-
-				i {
-					width: 1.75rem;
-					height: 1.75rem;
-					font-size: 0.9375rem;
-				}
-			}
-
-			.title,
-			.typography-title {
-				font-size: 0.9375rem;
-			}
-
-			.desc {
-				font-size: 0.75rem;
-			}
-		}
-
-		.card-body {
-			padding: 0.5rem 1.125rem 0.875rem;
-		}
-	}
 
 	.vulocart-product-edit-grid {
 		grid-template-columns: minmax(0, 1fr) 19rem;

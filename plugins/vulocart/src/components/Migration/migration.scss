@@ -1,23 +1,10 @@
 // The "Bring your WooCommerce store into VuloCart" card on the Dashboard (MigrationCard.tsx). It sits inside `.vcd`
-// and uses the Dashboard's colours and buttons (dashboard.scss); a soft lavender tint marks it as an opportunity,
-// green once everything is migrated.
-
-// Outranks zyra's white admin card.
-.card-content.card-content.vcm.vcm {
-	background: #faf8ff;
-	border-color: #e6dcf5;
-
-	&.is-done {
-		background: #f4fbf7;
-		border-color: #d3ecdf;
-	}
-}
+// and uses the Dashboard's colours and buttons (dashboard.scss); its icon turns green once everything is migrated.
 
 .vcm-in {
 	display: flex;
 	align-items: flex-start;
 	gap: 1rem;
-	padding: 1.25rem;
 
 	@media (max-width: 782px) {
 		flex-wrap: wrap;

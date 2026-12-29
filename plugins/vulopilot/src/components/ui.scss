@@ -6,28 +6,6 @@
 
 // ---- VuloPilot only ----
 
-// ---- A card whose rows run edge to edge (chat, issue list, history): zyra's CardComponent leaves the padding to
-// the header and to each row ----
-.card-content.is-flush {
-	gap: 0;
-	padding: 0;
-
-	> .card-header {
-		padding: 1.25rem 1.5rem 0.25rem;
-	}
-
-	> .card-body {
-		gap: 0;
-		padding: 0;
-	}
-}
-
-// CardComponent's small grey text for a header's right side is not for the dashboard's Hide and drag buttons.
-.card-content .card-header .right span.vp-widget-tool {
-	font-size: 0.8125rem;
-	color: var(--text-color-2);
-}
-
 // ---- A rail list of one-click actions: icon tile, name and one line, an arrow (Content quick start, Performance
 // quick fixes) ----
 .vp-quick {

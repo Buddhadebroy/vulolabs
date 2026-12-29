@@ -268,29 +268,6 @@ $engine-muted: #6b7280;
 	}
 }
 
-// Unhandled REST failures (src/services/rest-errors.ts).
-.vulocart-toast {
-	position: fixed;
-	right: 1.5rem;
-	bottom: 1.5rem;
-	z-index: 100000;
-	max-width: 24rem;
-	padding: 0.75rem 1rem;
-	border-radius: $border-radius-sm;
-	background: #1f2937;
-	color: #fff;
-	font-size: 0.875rem;
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-
-	&.is-error {
-		background: #b91c1c;
-	}
-
-	&.is-success {
-		background: #15803d;
-	}
-}
-
 // react-select (zyra SelectInput) renders its own search <input>; keep the generic field rules off it.
 // zyra field labels: small and tight, as on the product edit page (zyra renders them at the page's 16px).
 .vulocart-engine-page .form-group:where(:not(.admin-table-wrapper *)),

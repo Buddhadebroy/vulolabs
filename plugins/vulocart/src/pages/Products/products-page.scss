@@ -442,44 +442,12 @@
 		margin: 0.125rem 0;
 	}
 
-	// Cards: rounder, softer, with room to breathe.
+	// The standard card; only clip what sticks out and centre the header's icon.
 	.card-content {
-		border: 1px solid #e3e6ef;
-		border-radius: $border-radius-medium;
-		background: #fff;
-		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 		overflow: hidden;
 
-		.card-header {
-			padding: 0.75rem 1.25rem;
-			min-height: 0;
-			border-bottom: 1px solid #eef0f6;
-
-			.left {
-				gap: 0.625rem;
-				align-items: center;
-
-				i {
-					display: grid;
-					place-items: center;
-					width: 2rem;
-					height: 2rem;
-					border-radius: $border-radius-md;
-					background: color-mix(in srgb, var(--color-primary, #5007aa) 10%, transparent);
-					color: var(--color-primary, #5007aa);
-					font-size: 1.125rem;
-				}
-			}
-		}
-
-		.card-body {
-			padding: 1.25rem;
-		}
-
-		.typography-title,
-		.title {
-			font-size: 1rem;
-			font-weight: 600;
+		.card-header .left {
+			align-items: center;
 		}
 	}
 }
@@ -490,8 +458,7 @@
 	}
 }
 
-// Sections plugged in by modules (embed code, Catalog AI, stock, templates, passports, pricing, ...)
-// render plain markup; give each one the same card treatment as the built-in sections.
+// Sections plugged in by modules (embed code, passports, ...): zyra cards, stacked.
 .vulocart-edit-extra-sections {
 	display: flex;
 	flex-direction: column;
@@ -499,11 +466,6 @@
 
 	> * {
 		margin: 0;
-		padding: 1.25rem;
-		border: 1px solid #e3e6ef;
-		border-radius: $border-radius-medium;
-		background: #fff;
-		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
 		box-sizing: border-box;
 		max-width: none;
 	}
@@ -863,55 +825,6 @@
 		gap: 1.25rem;
 	}
 
-	// ---- Cards ----
-	.card-content {
-		border: 1px solid var(--vc-border);
-		border-radius: var(--vc-radius);
-		box-shadow: 0 1px 2px rgba(31, 27, 62, 0.04), 0 8px 24px -12px rgba(31, 27, 62, 0.08);
-		transition: box-shadow 0.2s;
-
-		&:focus-within {
-			box-shadow: 0 1px 2px rgba(31, 27, 62, 0.04), 0 12px 28px -12px rgba(80, 7, 170, 0.18);
-		}
-
-		.card-header {
-			padding: 1.125rem 1.5rem 0.25rem;
-			border-bottom: 0;
-			background: transparent;
-
-			.left {
-				gap: 0.75rem;
-
-				i {
-					width: 2.25rem;
-					height: 2.25rem;
-					border-radius: $border-radius-sm;
-					background: linear-gradient(135deg, color-mix(in srgb, var(--vc-primary) 16%, #fff), color-mix(in srgb, var(--vc-primary) 6%, #fff));
-					color: var(--vc-primary);
-					font-size: 1.125rem;
-				}
-			}
-
-			.title,
-			.typography-title {
-				font-size: 1rem;
-				font-weight: 700;
-				letter-spacing: -0.01em;
-				color: var(--vc-ink);
-			}
-
-			.desc {
-				margin-top: 0.125rem;
-				font-size: 0.8125rem;
-				color: var(--vc-muted);
-			}
-		}
-
-		.card-body {
-			padding: 1rem 1.5rem 1.5rem;
-		}
-	}
-
 	// ---- Fields: one height, one focus ring ----
 	// White like zyra's own fields beside them (a grey fill made plain inputs look disabled next to those).
 	input[type='text'],
@@ -992,16 +905,9 @@
 		color: #8b91a3;
 	}
 
-	// ---- Module-provided sections get the same card chrome ----
+	// ---- Module-provided sections ----
 	.vulocart-edit-extra-sections {
 		gap: 1.25rem;
-
-		> * {
-			padding: 1.25rem 1.5rem 1.5rem;
-			border-color: var(--vc-border);
-			border-radius: var(--vc-radius);
-			box-shadow: 0 1px 2px rgba(31, 27, 62, 0.04), 0 8px 24px -12px rgba(31, 27, 62, 0.08);
-		}
 
 		h2,
 		h3,
@@ -1121,50 +1027,15 @@
 
 // Doubled class: zyra's own rules are more specific than a single class, so this block has to outrank them.
 .vulocart-product-edit-page.vulocart-product-edit-page {
-	// ---- Card header: icon tile, title, one quiet line, hairline underneath ----
-	.card-content {
-		// Edge-to-edge header and body: the card's own inner padding would inset the header's hairline.
-		padding: 0;
-
-		.card-header {
-			margin: 0;
-			padding: 1rem 1.25rem;
-			border-bottom: 1px solid #eef0f6;
-
-			.left {
-				align-items: center;
-				gap: 0.75rem;
-				min-width: 0;
-
-				> i {
-					flex: none;
-					width: 2.25rem;
-					height: 2.25rem;
-					border-radius: $border-radius-sm;
-				}
-			}
-
-			.details-wrapper {
-				min-width: 0;
-
-				.typography-title {
-					font-size: 0.9375rem;
-					font-weight: 600;
-					line-height: 1.3;
-					color: var(--vc-ink);
-				}
-
-				.des {
-					margin-top: 0.125rem;
-					font-size: 0.8125rem;
-					line-height: 1.35;
-					color: var(--vc-muted);
-				}
-			}
+	// ---- Card header: a long title wraps instead of pushing the header wide ----
+	.card-content .card-header {
+		.left {
+			align-items: center;
+			min-width: 0;
 		}
 
-		.card-body {
-			padding: 1.25rem;
+		.details-wrapper {
+			min-width: 0;
 		}
 	}
 
@@ -1298,41 +1169,14 @@
 
 	// ---- Cards from Pro modules (Catalog AI, Templates, Supplier, ...) use `.title`, not `.typography-title` ----
 	.card-content .card-header .left {
-		.title {
-			font-size: 0.9375rem;
-			font-weight: 600;
-			line-height: 1.3;
-			color: var(--vc-ink);
-		}
 
 		// No icon tile: stack title over description instead of side by side.
 		&:not(:has(> i)):has(> .des) {
 			flex-direction: column;
 			align-items: flex-start;
-			gap: 0.125rem;
-		}
-
-		> .des {
-			font-size: 0.8125rem;
-			color: var(--vc-muted);
 		}
 	}
 
-	// Module sections that are plain markup (Passports) get the same header band as the zyra cards.
-	.vulocart-edit-extra-sections > :not(.card-content) {
-		padding: 0 1.25rem 1.25rem;
-		overflow: hidden;
-
-		> h2:first-child {
-			margin: 0 -1.25rem 1rem;
-			padding: 1rem 1.25rem;
-			border-bottom: 1px solid #eef0f6;
-			font-size: 0.9375rem;
-			font-weight: 600;
-			line-height: 1.3;
-			color: var(--vc-ink);
-		}
-	}
 }
 
 // --- Wow pass: live storefront preview + unsaved-changes cue ---
@@ -2840,7 +2684,6 @@
 		// Card headers: the title block first, its controls on their own line underneath.
 		.card-header {
 			flex-wrap: wrap;
-			gap: 0.75rem;
 
 			> .left {
 				flex: 1 1 100%;
@@ -3036,29 +2879,7 @@
 
 // One quiet card style for the whole form: hairline border, soft corners, no heavy shadow, roomy header.
 .vulocart-product-edit-page .vulocart-product-edit-col {
-	gap: 1.25rem;
-
-	.card-content {
-		border: 1px solid #e6e8f0;
-		border-radius: 0.875rem;
-		background: #fff;
-		box-shadow: none;
-	}
-
-	.card-header {
-		margin-bottom: 0.75rem;
-
-		.typography-title {
-			font-size: 1rem;
-			font-weight: 600;
-		}
-
-		.des {
-			margin-top: 0.125rem;
-			color: #6b7280;
-			font-size: 0.8125rem;
-		}
-	}
+	gap: 1.25rem
 }
 
 // Images: one grid, the featured one marked.
@@ -3550,43 +3371,6 @@
 		font-size: 0.875rem;
 	}
 
-	// ---- Cards: one hairline surface; the header icon is a small plain glyph, not a tinted tile ----
-	.card-content {
-		border-color: var(--pe-border);
-		border-radius: 0.625rem;
-		box-shadow: none;
-
-		.card-header {
-			padding: 1.125rem 1.5rem;
-			border-bottom-color: var(--pe-border);
-
-			.left i {
-				width: auto;
-				height: auto;
-				border-radius: 0;
-				background: transparent;
-				color: var(--pe-muted);
-				font-size: 1.125rem;
-			}
-
-			.typography-title {
-				font-size: 1rem;
-				font-weight: 650;
-				color: var(--pe-ink);
-			}
-
-			.des,
-			.typography-desc {
-				font-size: 0.8125rem;
-				color: var(--pe-muted);
-			}
-		}
-
-		.card-body {
-			padding: 1.25rem 1.5rem 1.5rem;
-		}
-	}
-
 	// ---- Fields: a semibold label in ink, the same everywhere ----
 	.form-group .settings-form-label .typography-title,
 	.form-group-wrapper .form-group .settings-form-label .typography-title {
@@ -3733,19 +3517,10 @@
 		cursor: pointer;
 		user-select: none;
 
-		&:hover .right i {
-			color: var(--pe-ink);
-		}
-
 		&:focus-visible {
 			outline: 2px solid var(--vc-primary, #5007aa);
 			outline-offset: -2px;
-			border-radius: 0.625rem;
 		}
-	}
-
-	.vulocart-collapsible:not(.is-open) > .card-content > .card-header {
-		border-bottom: 0;
 	}
 
 	// zyra shows "›" on an open card; turned up, it reads as "collapse" next to the closed card's "⌄".

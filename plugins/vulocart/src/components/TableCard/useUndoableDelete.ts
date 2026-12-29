@@ -1,13 +1,14 @@
-import { createPortal, useEffect, useRef, useState } from '@wordpress/element';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { useDockedPosition } from './useDockedPosition';
+import { hideToast, showToast } from '@zyra/components';
 import { typing } from './typing';
 
 type RowId = number;
 
 /** How long the merchant has to press Undo before the delete is sent. */
 const UNDO_MS = 8000;
+
+const UNDO_TOAST = 'vulocart-undo-delete';
 
 type Options = {
 	/**
@@ -21,24 +22,12 @@ type Options = {
 	message: ( count: number ) => string;
 };
 
-/** The toast's box, docked under the list's table like the bulk bar it replaces. */
-function DockedToast( { children }: { children: ReactNode } ) {
-	const ref = useRef< HTMLDivElement >( null );
-	const position = useDockedPosition( () => document.querySelector< HTMLElement >( '.vc-table-card > .admin-table-wrapper' ), ref );
-
-	return (
-		<div ref={ ref } className="vc-undo-toast" role="status" style={ position }>
-			{ children }
-		</div>
-	);
-}
-
 /**
  * Delete with Undo instead of "Are you sure?": the rows leave the list at once and a toast offers Undo for a few
  * seconds; only then is the delete sent. Leaving the page, or starting another delete, sends a waiting one at once.
  *
  * `hidden` holds the ids to leave out of the rows on screen (the server still has them until the delete is sent).
- * `schedule( ids )` starts a delete; `toast` is the element to render.
+ * `schedule( ids )` starts a delete and shows the toast.
  */
 export function useUndoableDelete( { commit, message }: Options ) {
 	const [ hidden, setHidden ] = useState< RowId[] >( [] );
@@ -58,19 +47,9 @@ export function useUndoableDelete( { commit, message }: Options ) {
 		window.clearTimeout( current.timer );
 		batch.current = null;
 		setWaiting( [] );
+		hideToast( UNDO_TOAST );
 
 		commitRef.current( current.ids, keepalive ).catch( () => setHidden( ( ids ) => ids.filter( ( id ) => ! current.ids.includes( id ) ) ) );
-	};
-
-	const schedule = ( ids: RowId[] ) => {
-		if ( ! ids.length ) {
-			return;
-		}
-
-		flush();
-		batch.current = { ids, timer: window.setTimeout( () => flush(), UNDO_MS ) };
-		setWaiting( ids );
-		setHidden( ( current ) => [ ...current, ...ids ] );
 	};
 
 	const undo = () => {
@@ -83,7 +62,30 @@ export function useUndoableDelete( { commit, message }: Options ) {
 		window.clearTimeout( current.timer );
 		batch.current = null;
 		setWaiting( [] );
+		hideToast( UNDO_TOAST );
 		setHidden( ( ids ) => ids.filter( ( id ) => ! current.ids.includes( id ) ) );
+	};
+
+	const schedule = ( ids: RowId[] ) => {
+		if ( ! ids.length ) {
+			return;
+		}
+
+		flush();
+		batch.current = { ids, timer: window.setTimeout( () => flush(), UNDO_MS ) };
+		setWaiting( ids );
+		setHidden( ( current ) => [ ...current, ...ids ] );
+		showToast( {
+			id: UNDO_TOAST,
+			type: 'info',
+			message: message( ids.length ),
+			duration: UNDO_MS,
+			actionLabel: __( 'Undo', 'vulocart' ),
+			onAction: undo,
+			closable: true,
+			closeLabel: __( 'Dismiss', 'vulocart' ),
+			onDismiss: () => flush(),
+		} );
 	};
 
 	// Leaving the page (or this screen) never loses a delete the merchant asked for.
@@ -116,21 +118,5 @@ export function useUndoableDelete( { commit, message }: Options ) {
 		return () => document.removeEventListener( 'keydown', onKey );
 	}, [ waiting ] );
 
-	const toast = waiting.length
-		? createPortal(
-				<DockedToast key={ waiting.join( ',' ) }>
-					<span className="vc-undo-text">{ message( waiting.length ) }</span>
-					<button type="button" className="vc-undo-button" onClick={ undo }>
-						{ __( 'Undo', 'vulocart' ) }
-					</button>
-					<button type="button" className="vc-undo-close" aria-label={ __( 'Dismiss', 'vulocart' ) } onClick={ () => flush() }>
-						<i className="adminfont-close" aria-hidden="true" />
-					</button>
-					<span className="vc-undo-timer" style={ { animationDuration: `${ UNDO_MS }ms` } } aria-hidden="true" />
-				</DockedToast>,
-				document.body
-		  )
-		: null;
-
-	return { hidden, schedule, toast };
+	return { hidden, schedule };
 }

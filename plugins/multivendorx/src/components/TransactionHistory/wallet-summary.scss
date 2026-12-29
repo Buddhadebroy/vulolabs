@@ -1,28 +1,15 @@
 @use '../config.scss' as *;
 
-// Transaction history → Wallet summary (WalletSummary.tsx). One card in two bands:
+// Transaction history → Wallet summary (WalletSummary.tsx). Inside one standard card:
 // - the hero: a wallet tile, what can be paid out now with a line saying what that means, and the payout action;
 // - a row of four figures (clearing, reserve, payout minimum, last payout), hairline-divided, each with a small icon.
 // Four figures across from 1100px, two by two below that, one column on phones.
-#admin-main-wrapper.admin-main-wrapper .card-content.mvx-wallet {
-	gap: 0;
-	padding: 0;
-	overflow: hidden;
-
-	// zyra's card body adds 10px on top and 16px between children; the two bands meet edge to edge instead.
-	> .card-body {
-		gap: 0;
-		padding: 0;
-	}
-}
-
 .mvx-wallet-hero {
 	display: flex;
 	align-items: center;
 	gap: 1.25rem;
-	padding: 1.5rem;
+	padding-bottom: 1.25rem;
 	border-bottom: 1px solid $border-color;
-	background: linear-gradient(120deg, #f7f2fe 0%, #fff 60%);
 }
 
 .mvx-wallet-hero-icon {
@@ -93,7 +80,11 @@
 	flex-direction: column;
 	gap: 0.25rem;
 	min-width: 0;
-	padding: 1.125rem 1.5rem 1.25rem;
+	padding: 0 1rem;
+
+	&:first-child {
+		padding-left: 0;
+	}
 
 	& + & {
 		border-left: 1px solid $border-color;
@@ -150,9 +141,8 @@
 	align-items: center;
 	gap: 0.5rem;
 	margin: 0;
-	padding: 0.75rem 1.5rem;
+	padding-top: 0.75rem;
 	border-top: 1px solid $border-color;
-	background: #fafafd;
 	color: $sub-text-color;
 	font-size: 0.8125rem;
 }
@@ -164,10 +154,12 @@
 
 	.mvx-wallet-stat {
 		&:nth-child(odd) {
+			padding-left: 0;
 			border-left: 0;
 		}
 
 		&:nth-child(n + 3) {
+			padding-top: 1rem;
 			border-top: 1px solid $border-color;
 		}
 	}
@@ -189,6 +181,7 @@
 
 	.mvx-wallet-stat {
 		& + & {
+			padding: 1rem 0 0;
 			border-top: 1px solid $border-color;
 			border-left: 0;
 		}

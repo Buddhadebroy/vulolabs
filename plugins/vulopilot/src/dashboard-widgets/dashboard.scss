@@ -573,24 +573,15 @@
 	}
 }
 
-.vp-steps {
-	overflow: hidden;
-}
-
-.card-content.is-flush.vp-steps > .card-header {
-	padding-bottom: 1rem;
-
-	.zyra-seg {
-		max-width: 100%;
-		overflow-x: auto;
-	}
+.vp-steps .zyra-seg {
+	max-width: 100%;
+	overflow-x: auto;
 }
 
 .vp-steps-body {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
-	padding: 0 1.5rem 1.5rem;
 }
 
 .vp-step-list {
@@ -607,7 +598,7 @@
 	align-items: center;
 	gap: 0.875rem;
 	margin: 0;
-	padding: 0.875rem 1.5rem;
+	padding: 0.875rem 0 0.875rem 0.875rem;
 	border-top: 1px solid var(--border-color-soft);
 	box-shadow: inset 3px 0 0 var(--sev);
 	transition: background 0.15s;
@@ -787,9 +778,8 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 0.75rem 1.5rem;
+	padding: 0.75rem 0 0;
 	border-top: 1px solid var(--border-color-soft);
-	background: #fafafd;
 	font-size: 0.8125rem;
 	color: var(--sub-text-color);
 

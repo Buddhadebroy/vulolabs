@@ -640,16 +640,8 @@ $mvx-info-bg: #eff6ff;
 
 // ---- Welcome (DashboardTab.tsx): the mascot beside what MultiVendorX is and where to start ----
 // ---- Welcome: the dashboard's page header ----
-// Not a card: it sits on the page background like the title area of every other MultiVendorX screen (design-system
-// .title-section: a large bold title, one quiet line). The mascot leads at the left, the date sits over the title, and
-// the actions sit at the right like a page header's buttons. The cards start below the tab row.
-#admin-main-wrapper.admin-main-wrapper .mvx-dash-welcome.card-content {
-	margin: 0;
-	padding: 0.5rem 0 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
+// The mascot leads at the left, the date sits over the title, and the actions sit at the right.
+#admin-main-wrapper.admin-main-wrapper .mvx-dash-welcome {
 
 	.mvx-dash-welcome-body {
 		display: flex;
@@ -699,13 +691,10 @@ $mvx-info-bg: #eff6ff;
 		gap: 0.75rem 1rem;
 	}
 
-	// Smaller than in a card: a header carries a mascot, it isn't built around one. The image has a white backdrop,
-	// which `multiply` drops into the grey page.
 	.mvx-dash-welcome-mascot {
 		flex: none;
 		width: auto;
 		height: 5rem;
-		mix-blend-mode: multiply;
 	}
 
 	// A running marketplace: the same header, tighter, so the figures start higher on a page visited every day.
