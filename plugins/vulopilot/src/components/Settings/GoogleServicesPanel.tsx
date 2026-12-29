@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent } from '@zyra/components';
 import { ButtonInput, SelectInput } from '@zyra/inputs';
 import ShowProPopup from '../Popup/Popup';
 import { useSetting } from '../../contexts/SettingContext';
@@ -579,7 +579,7 @@ const GoogleServicesPanel = () => {
 		return (
 			<div className="gsc-panel">
 				{ ! status.has_broker ? (
-					<div className="gsc-connect-card is-unavailable">
+					<CardComponent className="gsc-connect-card is-unavailable">
 						<span className="gsc-connect-icon">
 							<i className="adminfont-error" />
 						</span>
@@ -592,9 +592,9 @@ const GoogleServicesPanel = () => {
 								) }
 							</p>
 						</div>
-					</div>
+					</CardComponent>
 				) : (
-					<div className="gsc-connect-card">
+					<CardComponent className="gsc-connect-card">
 						<div className="gsc-connect-head">
 							<span className="gsc-connect-icon">
 								<i className="adminfont-google" />
@@ -630,7 +630,7 @@ const GoogleServicesPanel = () => {
 						</ul>
 
 						{ connectError && <FieldError variant="block">{ connectError }</FieldError> }
-					</div>
+					</CardComponent>
 				) }
 			</div>
 		);

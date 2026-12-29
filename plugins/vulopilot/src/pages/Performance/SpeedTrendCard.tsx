@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { ChartComponent } from '@zyra/components';
-import { Card, Delta, EmptyState, Segmented, Skeleton, scoreTone } from '../../components/ui';
+import { ChartComponent, CardComponent } from '@zyra/components';
+import { Delta, EmptyState, Segmented, Skeleton, scoreTone } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 
@@ -145,10 +145,10 @@ const SpeedTrendCard = () => {
 	}
 
 	return (
-		<Card
+		<CardComponent
 			id="performance-core-web-vitals-card"
 			className="vp-speed-trend"
-			icon="analytics"
+			titleIcon="analytics"
 			title={__('Speed over time', 'vulopilot')}
 			desc={sprintf(
 				/* translators: %d: number of days. */
@@ -167,7 +167,7 @@ const SpeedTrendCard = () => {
 					</div>
 				))}
 			</dl>
-		</Card>
+		</CardComponent>
 	);
 };
 

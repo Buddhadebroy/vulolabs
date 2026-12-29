@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { ChartComponent } from '@zyra/components';
-import { Card, Delta, EmptyState, Segmented, Skeleton, scoreTone } from '../../components/ui';
+import { ChartComponent, CardComponent } from '@zyra/components';
+import { Delta, EmptyState, Segmented, Skeleton, scoreTone } from '../../components/ui';
 import ProSample from '../../components/ProSample/ProSample';
 import { useApiList } from '../../services/useApiList';
 import { useFilterSlot } from '../../services/useFilterSlot';
@@ -107,10 +107,10 @@ const SecurityTrendCard = () => {
 	}
 
 	return (
-		<Card
+		<CardComponent
 			id="security-trend-card"
 			className="vp-sec-trend"
-			icon="analytics"
+			titleIcon="analytics"
 			title={__('Security score', 'vulopilot')}
 			desc={sprintf(
 				/* translators: %d: number of days. */
@@ -121,7 +121,7 @@ const SecurityTrendCard = () => {
 		>
 			{body}
 			{PeriodSummary ? <PeriodSummary days={days} /> : <PeriodSummarySample />}
-		</Card>
+		</CardComponent>
 	);
 };
 

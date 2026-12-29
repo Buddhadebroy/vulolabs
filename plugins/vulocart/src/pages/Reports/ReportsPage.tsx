@@ -334,44 +334,47 @@ function AllFigures( { report }: { report: Report } ) {
 	const { currency } = report;
 
 	return (
-		<details className="vcr-card vcr-all">
-			<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
-			<div className="vcr-scroll">
-				<table className="vcr-table">
-					<thead>
-						<tr>
-							<th>{ __( 'Period', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Items', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Product sales', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Discounts', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Shipping', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Tax', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Refunds', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Net', 'vulocart' ) }</th>
-						</tr>
-					</thead>
-					<tbody>
-						{ [ ...report.series ].reverse().map( ( row ) => (
-							<tr key={ row.date } className={ row.orders ? '' : 'is-quiet' }>
-								<td>{ periodLabel( row.date, report.interval ) }</td>
-								<td className="is-num">{ row.orders }</td>
-								<td className="is-num">{ row.items }</td>
-								<td className="is-num">{ money( row.gross, currency ) }</td>
-								<td className="is-num">{ money( row.discounts, currency ) }</td>
-								<td className="is-num">{ money( row.shipping, currency ) }</td>
-								<td className="is-num">{ money( row.tax, currency ) }</td>
-								<td className="is-num">{ money( row.refunds, currency ) }</td>
-								<td className="is-num"><strong>{ money( row.net, currency ) }</strong></td>
+		<CardComponent className="vcr-flush vcr-all">
+			{ /* A <details>, not the card's own toggle icon: it opens from the keyboard too. */ }
+			<details>
+				<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
+				<div className="vcr-scroll">
+					<table className="vcr-table">
+						<thead>
+							<tr>
+								<th>{ __( 'Period', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Items', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Product sales', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Discounts', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Shipping', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Tax', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Refunds', 'vulocart' ) }</th>
+								<th className="is-num">{ __( 'Net', 'vulocart' ) }</th>
 							</tr>
-						) ) }
-					</tbody>
-				</table>
-			</div>
-			<p className="vcr-foot">
-				{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }
-			</p>
-		</details>
+						</thead>
+						<tbody>
+							{ [ ...report.series ].reverse().map( ( row ) => (
+								<tr key={ row.date } className={ row.orders ? '' : 'is-quiet' }>
+									<td>{ periodLabel( row.date, report.interval ) }</td>
+									<td className="is-num">{ row.orders }</td>
+									<td className="is-num">{ row.items }</td>
+									<td className="is-num">{ money( row.gross, currency ) }</td>
+									<td className="is-num">{ money( row.discounts, currency ) }</td>
+									<td className="is-num">{ money( row.shipping, currency ) }</td>
+									<td className="is-num">{ money( row.tax, currency ) }</td>
+									<td className="is-num">{ money( row.refunds, currency ) }</td>
+									<td className="is-num"><strong>{ money( row.net, currency ) }</strong></td>
+								</tr>
+							) ) }
+						</tbody>
+					</table>
+				</div>
+				<p className="vcr-foot">
+					{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }
+				</p>
+			</details>
+		</CardComponent>
 	);
 }
 
@@ -538,7 +541,11 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 
 				<div className={ `vcr${ loading ? ' is-loading' : '' }` } aria-busy={ loading }>
 					{ viewSwitch }
-					{ error && <div className="vcr-card vcr-error" role="alert">{ error }</div> }
+					{ error && (
+						<CardComponent className="vcr-error">
+							<div role="alert">{ error }</div>
+						</CardComponent>
+					) }
 
 					{ report && ! sold && <NoSales report={ report } onRange={ ( from, to ) => show( { from, to } ) } /> }
 

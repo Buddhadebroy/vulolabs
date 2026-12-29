@@ -258,7 +258,7 @@
 	text-decoration: none;
 	transition: border-color 0.15s, box-shadow 0.15s;
 
-	> span:not(.vm-icon) {
+	> span:not(.zyra-icon) {
 		display: flex;
 		flex: 1;
 		flex-direction: column;
@@ -396,13 +396,13 @@
 		display: none;
 	}
 
-	button.vm-chip-link {
+	button.zyra-chip-link {
 		font-family: inherit;
 		line-height: 1.5;
 		cursor: pointer;
 	}
 
-	.vm-chip-link.is-accent {
+	.zyra-chip-link.is-accent {
 		border-color: $theme-color;
 		background: $theme-color;
 		color: #fff;
@@ -557,12 +557,6 @@
 
 // The column is too narrow for label-beside-control rows: each field stacks, label over control.
 .vm-tools-test {
-	.vm-card-body {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
 	.vm-set-field {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.375rem;
@@ -665,7 +659,7 @@
 }
 
 // A chip in a summary is a real button: no browser chrome.
-.vm-check summary .vm-chip-link {
+.vm-check summary .zyra-chip-link {
 	font-family: inherit;
 	line-height: 1.5;
 	cursor: pointer;

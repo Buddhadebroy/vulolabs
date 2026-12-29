@@ -6,10 +6,11 @@ import {
 	PopupComponent,
 	type SaveStatus,
 	SettingToggle,
+	CardComponent,
 } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import ConnectionForm from './ConnectionForm';
-import { Card, EmptyState, IconTile, Pill, Skeleton } from '../components/ui';
+import { EmptyState, IconTile, Pill, Skeleton } from '../components/ui';
 import type { Status } from '../components/ui';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -181,20 +182,20 @@ const ChannelSettings = ({
 
 	if (error) {
 		return (
-			<Card>
+			<CardComponent>
 				<EmptyState
 					icon="error"
 					tone="red"
 					title={__('Could not load these settings', 'vulomail')}
 					text={error}
 				/>
-			</Card>
+			</CardComponent>
 		);
 	}
 
 	if (!settings || !connections) {
 		return (
-			<div className="vm-page vm-set" aria-busy="true">
+			<div className="zyra-page vm-set" aria-busy="true">
 				<Skeleton size="hero" />
 				<Skeleton size="block" />
 				<Skeleton size="block" />
@@ -577,7 +578,7 @@ const ChannelSettings = ({
 					{incomplete && (
 						<button
 							type="button"
-							className="vm-chip-link is-accent"
+							className="zyra-chip-link is-accent"
 							onClick={() => setEditing({ connection: item })}
 						>
 							{__('Finish setup', 'vulomail')}
@@ -586,7 +587,7 @@ const ChannelSettings = ({
 					{usable && !isPrimary && (
 						<button
 							type="button"
-							className={`vm-chip-link${primaryWorks ? '' : ' is-accent'}`}
+							className={`zyra-chip-link${primaryWorks ? '' : ' is-accent'}`}
 							onClick={() => makePrimary(item)}
 						>
 							{__('Make primary', 'vulomail')}
@@ -595,7 +596,7 @@ const ChannelSettings = ({
 					{usable && !isPrimary && !isBackup && primaryWorks && (
 						<button
 							type="button"
-							className="vm-chip-link"
+							className="zyra-chip-link"
 							onClick={() => useAsBackup(item)}
 						>
 							{__('Use as backup', 'vulomail')}
@@ -604,7 +605,7 @@ const ChannelSettings = ({
 					{isBackup && (
 						<button
 							type="button"
-							className="vm-chip-link"
+							className="zyra-chip-link"
 							onClick={() => {
 								save({ [backupKey]: '' });
 								notify(
@@ -690,7 +691,7 @@ const ChannelSettings = ({
 	};
 
 	return (
-		<div className="vm-page vm-set">
+		<div className="zyra-page vm-set">
 			{/* 1. Is it working? Status and the route on top, the main action beside them, the switch underneath. */}
 			<section
 				className={`vm-set-hero is-${tone}`}
@@ -803,9 +804,9 @@ const ChannelSettings = ({
 			</section>
 
 			{/* 2. The connections, listed in the order a message tries them, each with its role and how to change it. */}
-			<Card
+			<CardComponent
 				id={`vm-set-connections-${channel}`}
-				icon="link"
+				titleIcon="link"
 				title={
 					isEmail
 						? __('Connections', 'vulomail')
@@ -929,7 +930,7 @@ const ChannelSettings = ({
 								<div className="vm-set-conn-roles">
 									<button
 										type="button"
-										className="vm-chip-link is-accent"
+										className="zyra-chip-link is-accent"
 										onClick={() => setEditing({})}
 									>
 										{isEmail
@@ -1007,13 +1008,13 @@ const ChannelSettings = ({
 						{spares.map(renderConnection)}
 					</ol>
 				)}
-			</Card>
+			</CardComponent>
 
 			{/* 3. The channel's own details. */}
 			{isEmail ? (
-				<Card
+				<CardComponent
 					id="vm-set-sender"
-					icon="profile"
+					titleIcon="profile"
 					title={__('Sender', 'vulomail')}
 					desc={__(
 						'Who your email appears to come from.',
@@ -1095,12 +1096,12 @@ const ChannelSettings = ({
 							)}
 						</label>
 					</FieldRow>
-				</Card>
+				</CardComponent>
 			) : (
 				<>
-					<Card
+					<CardComponent
 						id="vm-set-phones"
-						icon="profile"
+						titleIcon="profile"
 						title={__('Phone numbers', 'vulomail')}
 						desc={__(
 							'How numbers are read, and where alerts for you are sent.',
@@ -1166,7 +1167,7 @@ const ChannelSettings = ({
 								}
 							/>
 						</FieldRow>
-					</Card>
+					</CardComponent>
 					<a className="vm-set-link-card" href={tabUrl('sms-alerts')}>
 						<IconTile icon="notification" tone="violet" />
 						<span>

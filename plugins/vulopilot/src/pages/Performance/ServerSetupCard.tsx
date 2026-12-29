@@ -1,5 +1,6 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { Card, IconTile, Skeleton } from '../../components/ui';
+import { CardComponent } from '@zyra/components';
+import { IconTile, Skeleton } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
 
@@ -14,9 +15,9 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 	const attention = data?.summary.need_attention ?? 0;
 
 	return (
-		<Card
+		<CardComponent
 			className="vp-server-setup"
-			icon="setting"
+			titleIcon="setting"
 			title={__('Server setup', 'vulopilot')}
 			desc={
 				data
@@ -57,7 +58,7 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 					))}
 				</ul>
 			)}
-		</Card>
+		</CardComponent>
 	);
 };
 

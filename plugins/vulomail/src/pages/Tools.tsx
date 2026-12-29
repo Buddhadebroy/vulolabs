@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { NoticeComponent } from '@zyra/components';
+import { NoticeComponent, CardComponent } from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
 import { errorNoticeHtml } from '../services/errorHelp';
@@ -15,7 +15,6 @@ import type {
 	TestResult,
 } from '../services/types';
 import {
-	Card,
 	EmptyState,
 	IconTile,
 	Pill,
@@ -127,7 +126,7 @@ const CheckRow = ({ check }: { check: Check }) => (
 			{check.action && (
 				<button
 					type="button"
-					className="vm-chip-link"
+					className="zyra-chip-link"
 					onClick={(event) => {
 						event.preventDefault();
 						follow(check.action);
@@ -232,10 +231,10 @@ const TestPanel = ({
 		: [];
 
 	return (
-		<Card
+		<CardComponent
 			id="tools-test-card"
 			className={`vm-tools-test${isHighlighted ? ' vulomail-highlight' : ''}`}
-			icon="send"
+			titleIcon="send"
 			title={__('Send a test', 'vulomail')}
 			desc={__(
 				'The quickest way to know it works: send one and check it arrives.',
@@ -386,7 +385,7 @@ const TestPanel = ({
 					}
 				/>
 			)}
-		</Card>
+		</CardComponent>
 	);
 };
 
@@ -596,14 +595,14 @@ const Tools = () => {
 	);
 
 	return (
-		<div className="vm-page vm-set vm-tools">
+		<div className="zyra-page vm-set vm-tools">
 			{header}
 
 			{/* The checks, with the test sender beside them: it stays in view while you work down the list. */}
-			<div className="vm-row is-side">
-				<Card
+			<div className="zyra-row is-side">
+				<CardComponent
 					id="tools-diagnostics-card"
-					icon="security"
+					titleIcon="security"
 					title={__('Checks', 'vulomail')}
 					desc={__(
 						'What was looked at on this site, most urgent first. Running them never changes a setting.',
@@ -687,7 +686,7 @@ const Tools = () => {
 							)}
 						</div>
 					)}
-				</Card>
+				</CardComponent>
 
 				<div className="vm-tools-side">
 					{connections ? (

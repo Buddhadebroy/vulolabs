@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
@@ -10,7 +10,6 @@ import { errorHelp } from '../services/errorHelp';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
 import type { Failure } from '../services/errorHelp';
 import {
-	Card,
 	EmptyState,
 	IconTile,
 	Kpi,
@@ -191,11 +190,11 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 const ActionRow = ({ icon, tone, title, text, cta }: { icon: string; tone: Tone; title: ReactNode; text: string; cta: { label: string; href: string } }) => (
 	<li>
 		<IconTile icon={icon} tone={tone} />
-		<a className="vm-list-main" href={cta.href}>
+		<a className="zyra-list-main" href={cta.href}>
 			<strong>{title}</strong>
 			<span>{text}</span>
 		</a>
-		<a className="vm-chip-link" href={cta.href}>
+		<a className="zyra-chip-link" href={cta.href}>
 			{cta.label}
 		</a>
 	</li>
@@ -237,7 +236,7 @@ const ChannelRow = ({ channel, state, icon }: { channel: 'email' | 'sms'; state:
 	return (
 		<li>
 			<IconTile icon={icon} tone={'email' === channel ? 'green' : 'blue'} />
-			<a className="vm-list-main" href={settingsUrl(channel)}>
+			<a className="zyra-list-main" href={settingsUrl(channel)}>
 				<strong>{'email' === channel ? __('Email', 'vulomail') : __('SMS', 'vulomail')}</strong>
 				<span>{text}</span>
 			</a>
@@ -470,9 +469,9 @@ const Dashboard = () => {
 				{header}
 				<ContainerComponent general>
 					<ColumnComponent>
-						<Card>
+						<CardComponent>
 							<EmptyState icon="error" tone="red" title={__('Could not load the dashboard', 'vulomail')} text={error} />
-						</Card>
+						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
 			</>
@@ -510,7 +509,7 @@ const Dashboard = () => {
 			{header}
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className={`vm-page${isLoading && overview ? ' is-loading' : ''}`}>
+					<div className={`zyra-page${isLoading && overview ? ' is-loading' : ''}`}>
 						{/* 1. Get set up. */}
 						{overview && setupLeft > 0 && (
 							<section className="vm-setup">
@@ -539,8 +538,8 @@ const Dashboard = () => {
 						)}
 
 						{/* 2. What needs doing, and what would help most. */}
-						<div className="vm-row">
-							<Card title={__('Needs you', 'vulomail')} icon="notification" desc={__('Most urgent first. Clear these so your provider keeps accepting messages.', 'vulomail')}>
+						<div className="zyra-row">
+							<CardComponent title={__('Needs you', 'vulomail')} titleIcon="notification" desc={__('Most urgent first. Clear these so your provider keeps accepting messages.', 'vulomail')}>
 								{!overview && <Skeleton size="block" />}
 								{overview && 0 === needs.length && (
 									<EmptyState
@@ -556,23 +555,23 @@ const Dashboard = () => {
 									/>
 								)}
 								{needs.length > 0 && (
-									<ul className="vm-list">
+									<ul className="zyra-list">
 										{needs.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
-							<Card title={__('Get more from VuloMail', 'vulomail')} icon="analytics" desc={__('What would make the biggest difference next.', 'vulomail')}>
+							</CardComponent>
+							<CardComponent title={__('Get more from VuloMail', 'vulomail')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vulomail')}>
 								{!overview && <Skeleton size="block" />}
 								{ideas.length > 0 && (
-									<ul className="vm-list">
+									<ul className="zyra-list">
 										{ideas.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 
 						{/* 3. How delivery is going. */}
@@ -623,10 +622,10 @@ const Dashboard = () => {
 							)}
 						</KpiGrid>
 
-						<div className="vm-row is-wide-left">
-							<Card
+						<div className="zyra-row is-wide-left">
+							<CardComponent
 								title={'email' === metric ? __('Emails sent', 'vulomail') : __('Text messages sent', 'vulomail')}
-								icon="analytics"
+								titleIcon="analytics"
 								desc={
 									bestDay
 										? sprintf(
@@ -651,18 +650,23 @@ const Dashboard = () => {
 								}
 							>
 								{series.length > 0 ? <TrendChart series={series} metric={metric} /> : <Skeleton size="chart" />}
-							</Card>
+							</CardComponent>
 
-							<Card title={__('Sending through', 'vulomail')} icon="link" link={{ label: __('Settings', 'vulomail'), href: settingsUrl('email') }}>
+							<CardComponent title={__('Sending through', 'vulomail')} titleIcon="link" action={
+								<a className="zyra-card-link" href={settingsUrl('email')}>
+									{__('Settings', 'vulomail')}
+									<i className="adminfont-arrow-right" aria-hidden="true" />
+								</a>
+							}>
 								{email && sms ? (
-									<ul className="vm-list">
+									<ul className="zyra-list">
 										<ChannelRow channel="email" state={email} icon="mail" />
 										<ChannelRow channel="sms" state={sms} icon="send" />
 									</ul>
 								) : (
 									<Skeleton size="block" />
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 					</div>
 				</ColumnComponent>

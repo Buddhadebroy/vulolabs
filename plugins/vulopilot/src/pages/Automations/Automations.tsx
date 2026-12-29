@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import ShowProPopup from '../../components/Popup/Popup';
 import { SectionHead } from '../../components/ui';
@@ -38,25 +38,23 @@ const Automations = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vp-page vp-automations">
+					<div className="zyra-page vp-automations">
 						<SectionHead title={__('Included with VuloPilot', 'vulopilot')} />
 						<BuiltinAutomations />
 
 						<AutomationsProPreview onLearnMore={openPro} />
 
-						<section className="vp-card vp-auto-learn">
-							<div className="vp-card-body">
-								<i className="adminfont-document" aria-hidden="true" />
-								<span>
-									<strong>{__('New to automations?', 'vulopilot')}</strong>
-									{__('How schedules work, what the report contains, and how to change who receives it.', 'vulopilot')}
-								</span>
-								<a className="vp-card-link" href={DOCS_URL} target="_blank" rel="noopener noreferrer">
-									{__('Read the guide', 'vulopilot')}
-									<i className="adminfont-external" aria-hidden="true" />
-								</a>
-							</div>
-						</section>
+						<CardComponent className="vp-auto-learn">
+							<i className="adminfont-document" aria-hidden="true" />
+							<span>
+								<strong>{__('New to automations?', 'vulopilot')}</strong>
+								{__('How schedules work, what the report contains, and how to change who receives it.', 'vulopilot')}
+							</span>
+							<a className="zyra-card-link" href={DOCS_URL} target="_blank" rel="noopener noreferrer">
+								{__('Read the guide', 'vulopilot')}
+								<i className="adminfont-external" aria-hidden="true" />
+							</a>
+						</CardComponent>
 					</div>
 				</ColumnComponent>
 			</ContainerComponent>

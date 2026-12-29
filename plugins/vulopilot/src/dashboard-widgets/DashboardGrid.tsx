@@ -196,7 +196,7 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 							<button
 								key={widget.id}
 								type="button"
-								className="vp-chip-link"
+								className="zyra-chip-link"
 								onClick={() => handleRestore(widget.id)}
 							>
 								<i className="adminfont-plus" aria-hidden="true" />

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
+import { CardComponent } from '@zyra/components';
 import { Delta, Segmented } from '../../components/ui';
 
 interface StatMetric {
@@ -63,21 +64,19 @@ const ContentStatsCard = () => {
 	}, []);
 
 	return (
-		<section className="vp-card vp-rail-card vp-cstats-card" aria-label={__('Your content', 'vulopilot')}>
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('Your content', 'vulopilot')}</h3>
-					<p>
-						{sprintf(
-							/* translators: %s: number of days. */
-							__('Made with VuloPilot, last %s days', 'vulopilot'),
-							period
-						)}
-					</p>
-				</div>
+		<CardComponent
+			className="vp-rail-card vp-cstats-card"
+			ariaLabel={__('Your content', 'vulopilot')}
+			title={__('Your content', 'vulopilot')}
+			desc={sprintf(
+				/* translators: %s: number of days. */
+				__('Made with VuloPilot, last %s days', 'vulopilot'),
+				period
+			)}
+			action={
 				<Segmented size="sm" label={__('Period', 'vulopilot')} value={period} onChange={setPeriod} options={PERIODS} />
-			</header>
-
+			}
+		>
 			<dl className="vp-cstats">
 				<div>
 					<dt>{__('Pieces created', 'vulopilot')}</dt>
@@ -115,7 +114,7 @@ const ContentStatsCard = () => {
 				</span>
 				{Boolean(issues) && <i className="adminfont-arrow-down" aria-hidden="true" />}
 			</button>
-		</section>
+		</CardComponent>
 	);
 };
 

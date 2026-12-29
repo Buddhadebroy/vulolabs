@@ -1,6 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { Card, Skeleton } from '../components/ui';
+import { CardComponent } from '@zyra/components';
+import { Skeleton } from '../components/ui';
 
 interface DashboardWidgetProps {
 	title: React.ReactNode;
@@ -16,12 +17,12 @@ interface DashboardWidgetProps {
 	/** Anchor id, so other screens can link straight to this card. */
 	id?: string;
 	className?: string;
-	/** Kept for the old zyra-card API; the new cards carry no coloured border. */
+	/** Accepted for older Pro widgets; the cards carry no coloured border. */
 	borderColor?: string;
 }
 
 /**
- * The one shell every dashboard widget renders inside: the VuloCart/VuloForm/VuloMail card (components/ui.tsx).
+ * The one shell every dashboard widget renders inside: zyra's CardComponent.
  * While customizing, the header action makes way for "Hide" and the drag handle DashboardGrid sorts by.
  */
 const DashboardWidget: React.FC<DashboardWidgetProps> = ({
@@ -36,10 +37,10 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
 	id,
 	className = '',
 }) => (
-	<Card
+	<CardComponent
 		id={id}
 		className={`dashboard-widget${isCustomizing ? ' is-customizing' : ''} ${className}`.trim()}
-		icon={icon}
+		titleIcon={icon}
 		title={title}
 		desc={desc}
 		action={
@@ -61,7 +62,7 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
 		}
 	>
 		{isLoading ? <Skeleton size="block" /> : children}
-	</Card>
+	</CardComponent>
 );
 
 export default DashboardWidget;

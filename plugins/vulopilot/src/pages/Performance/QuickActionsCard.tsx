@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent } from '@zyra/components';
 import ShowProPopup from '../../components/Popup/Popup';
 import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
@@ -290,28 +290,21 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 	};
 
 	return (
-		<section className="vp-card vp-fixes" id="performance-quick-actions-card">
-			<header className="vp-card-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-speed" />
-					</span>
-					<div>
-						<h3>{__('What to do next', 'vulopilot')}</h3>
-						<p>
-							{__('Every one-click speed fix, the ones your site needs first.', 'vulopilot')}
-						</p>
-					</div>
-				</div>
-			</header>
-
-			<div className="vp-card-body vp-fixes-body">
+		<CardComponent
+			id="performance-quick-actions-card"
+			className="vp-fixes"
+			title={__('What to do next', 'vulopilot')}
+			titleIcon="speed"
+			desc={__('Every one-click speed fix, the ones your site needs first.', 'vulopilot')}
+		>
+			<div className="vp-fixes-body">
 				{recommended.length > 0 ? (
 					<section className="vp-fixes-group is-recommended">
 						<div className="vp-fixes-group-head">
 							<h4>{__('Recommended for your site', 'vulopilot')}</h4>
 							<p>{__('Your last scan found an issue each of these fixes solves.', 'vulopilot')}</p>
-						</div>
+						
+			</div>
 						<ul className="vp-actions">{recommended.map(({ fix, reason }) => tile(fix, reason))}</ul>
 					</section>
 				) : (
@@ -352,7 +345,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 					/>
 				)}
 			</PopupComponent>
-		</section>
+		</CardComponent>
 	);
 };
 

@@ -2,7 +2,7 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
-import { FilterComponent, NoticeManager } from '@zyra/components';
+import { FilterComponent, NoticeManager, CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
@@ -348,7 +348,7 @@ export default function TaxRatesPanel() {
 	if ( ! vulocartLocalizer.active_modules.includes( 'taxes' ) ) {
 		return (
 			<div className="vulocart-taxrates">
-				<div className="vulocart-taxrates-card">
+				<CardComponent className="vulocart-taxrates-card">
 					<p className="vulocart-taxrates-empty">
 						<strong>{ __( 'The Taxes module is off.', 'vulocart' ) }</strong>
 						<br />
@@ -359,7 +359,7 @@ export default function TaxRatesPanel() {
 							{ __( 'Enable Now', 'vulocart' ) }
 						</a>
 					</p>
-				</div>
+				</CardComponent>
 			</div>
 		);
 	}

@@ -141,7 +141,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 			onHide={onHide}
 			isCustomizing={isCustomizing}
 			headerAction={
-				<a className="vp-card-link" href={BUSINESS_SETTINGS}>
+				<a className="zyra-card-link" href={BUSINESS_SETTINGS}>
 					{__('Edit business details', 'vulopilot')}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
 				</a>
@@ -200,7 +200,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 					<header>
 						<h4>{__('How AI engines read your site', 'vulopilot')}</h4>
 						{geo && (
-							<a className="vp-card-link" href={GEO_PAGE}>
+							<a className="zyra-card-link" href={GEO_PAGE}>
 								{sprintf(/* translators: %d: GEO score out of 100. */ __('GEO score %d/100', 'vulopilot'), geo.geo_score)}
 								<i className="adminfont-arrow-right" aria-hidden="true" />
 							</a>

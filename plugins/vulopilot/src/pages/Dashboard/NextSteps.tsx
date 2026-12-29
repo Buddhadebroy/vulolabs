@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { NoticeManager } from '@zyra/components';
+import { NoticeManager, CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { EmptyState, Segmented, Skeleton } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
@@ -111,25 +111,23 @@ const NextSteps: React.FC<{
 	const countOf = (label: string, count: number) => (count > 0 ? `${label} ${count}` : label);
 
 	return (
-		<section className="vp-card vp-steps" id={id}>
-			<header className="vp-steps-head">
-				<div>
-					<h3>{__('Next steps', 'vulopilot')}</h3>
-					<p>
-						{openTotal > 0
-							? sprintf(
-									/* translators: %d: number of open issues. */
-									_n(
-										'Most urgent first. %d open issue across your site.',
-										'Most urgent first. %d open issues across your site.',
-										openTotal,
-										'vulopilot'
-									),
-									openTotal
-							  )
-							: __('Most urgent first.', 'vulopilot')}
-					</p>
-				</div>
+		<CardComponent
+			id={id}
+			className="vp-steps is-flush"
+			title={__('Next steps', 'vulopilot')}
+			desc={openTotal > 0
+				? sprintf(
+						/* translators: %d: number of open issues. */
+						_n(
+							'Most urgent first. %d open issue across your site.',
+							'Most urgent first. %d open issues across your site.',
+							openTotal,
+							'vulopilot'
+						),
+						openTotal
+				  )
+				: __('Most urgent first.', 'vulopilot')}
+			action={
 				<Segmented
 					label={__('Show', 'vulopilot')}
 					size="sm"
@@ -145,8 +143,8 @@ const NextSteps: React.FC<{
 						{ value: 'approvals', label: countOf(__('Approvals', 'vulopilot'), approvals.data.length) },
 					]}
 				/>
-			</header>
-
+			}
+		>
 			{isLoading && (
 				<div className="vp-steps-body">
 					<Skeleton />
@@ -262,13 +260,13 @@ const NextSteps: React.FC<{
 								hiddenCount
 							)}
 					</span>
-					<a className="vp-card-link" href="?page=vulopilot#&tab=reports">
+					<a className="zyra-card-link" href="?page=vulopilot#&tab=reports">
 						{__('See every issue', 'vulopilot')}
 						<i className="adminfont-arrow-right" aria-hidden="true" />
 					</a>
 				</footer>
 			)}
-		</section>
+		</CardComponent>
 	);
 };
 

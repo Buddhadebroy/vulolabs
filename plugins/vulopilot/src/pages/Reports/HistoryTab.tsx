@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, CardComponent } from '@zyra/components';
 import { EmptyState, Segmented, Skeleton } from '../../components/ui';
 import HistoryEmptySample from './HistoryEmptySample';
 import HistoryDetailPanel from './HistoryDetailPanel';
@@ -315,25 +315,18 @@ const HistoryTab = () => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent grid={8}>
-				<section className="vp-card vp-history">
-					<header className="vp-card-head">
-						<div className="vp-card-title">
-							<span className="vp-card-icon" aria-hidden="true">
-								<i className="adminfont-recent" />
-							</span>
-							<div>
-								<h3>{__('Activity', 'vulopilot')}</h3>
-								<p>{__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}</p>
-							</div>
-						</div>
-						<div className="vp-card-actions">
-							<button type="button" className="vp-widget-tool" onClick={handleExport} disabled={0 === rows.length}>
-								<i className="adminfont-download" aria-hidden="true" />
-								{__('Export CSV', 'vulopilot')}
-							</button>
-						</div>
-					</header>
-
+				<CardComponent
+					className="vp-history is-flush"
+					title={__('Activity', 'vulopilot')}
+					titleIcon="recent"
+					desc={__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}
+					action={
+						<button type="button" className="vp-widget-tool" onClick={handleExport} disabled={0 === rows.length}>
+							<i className="adminfont-download" aria-hidden="true" />
+							{__('Export CSV', 'vulopilot')}
+						</button>
+					}
+				>
 					<div className="vp-history-toolbar">
 						<div className="vp-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
 							{FILTER_TABS.map((tab) => (
@@ -401,7 +394,7 @@ const HistoryTab = () => {
 							/>
 						)}
 					</div>
-				</section>
+				</CardComponent>
 			</ColumnComponent>
 
 			<ColumnComponent grid={4}>

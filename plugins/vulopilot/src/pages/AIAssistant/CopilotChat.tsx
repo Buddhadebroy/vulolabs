@@ -5,6 +5,7 @@ import {
 	NoticeManager,
 	TooltipComponent,
 	SettingToggle,
+	CardComponent,
 } from '@zyra/components';
 import { FileInput } from '@zyra/inputs';
 import AiCopilotGuard from '../../components/AiCopilotGuard';
@@ -301,26 +302,17 @@ const CopilotChat = ({
 	}
 
 	return (
-		<section
-			className="vp-card vp-chat"
-			aria-label={__('Chat with VuloPilot', 'vulopilot')}
-		>
-			<header className="vp-chat-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-ai" />
-					</span>
-					<div>
-						<h3>{__('Chat with VuloPilot', 'vulopilot')}</h3>
-						<p>
-							{__(
-								'Answers come from your live site data - scans, traffic, security and store health.',
-								'vulopilot'
-							)}
-						</p>
-					</div>
-				</div>
-				{(turns.length > 0 || isSending) && (
+		<CardComponent
+			className="vp-chat is-flush"
+			ariaLabel={__('Chat with VuloPilot', 'vulopilot')}
+			title={__('Chat with VuloPilot', 'vulopilot')}
+			titleIcon="ai"
+			desc={__(
+				'Answers come from your live site data - scans, traffic, security and store health.',
+				'vulopilot'
+			)}
+			action={
+				(turns.length > 0 || isSending) && (
 					<button
 						type="button"
 						className="vp-widget-tool"
@@ -329,9 +321,9 @@ const CopilotChat = ({
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
 					</button>
-				)}
-			</header>
-
+				)
+			}
+		>
 			<AiCopilotGuard>
 				<div
 					className="vp-chat-stream"
@@ -557,7 +549,7 @@ const CopilotChat = ({
 					</div>
 				</footer>
 			</AiCopilotGuard>
-		</section>
+		</CardComponent>
 	);
 };
 

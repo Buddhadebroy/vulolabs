@@ -9,6 +9,7 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	NavigatorHeaderComponent,
+	CardComponent,
 } from '@zyra/components';
 
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
@@ -275,21 +276,19 @@ const Dashboard = () => {
 
 				<ContainerComponent general>
 					<ColumnComponent>
-						<section className="vp-card">
-							<div className="vp-card-body">
-								<EmptyState
-									icon="error"
-									tone="red"
-									title={__('Could not load the dashboard', 'vulopilot')}
-									text={error}
-									action={
-										<ButtonInput
-											buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'purple', onClick: () => loadDashboard() }}
-										/>
-									}
-								/>
-							</div>
-						</section>
+						<CardComponent>
+							<EmptyState
+								icon="error"
+								tone="red"
+								title={__('Could not load the dashboard', 'vulopilot')}
+								text={error}
+								action={
+									<ButtonInput
+										buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'purple', onClick: () => loadDashboard() }}
+									/>
+								}
+							/>
+						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
 			</>
@@ -302,7 +301,7 @@ const Dashboard = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vp-page vp-dashboard">
+					<div className="zyra-page vp-dashboard">
 						{/* 1. How the site is doing, and the one thing to do about it. */}
 						<HealthHero summary={summary} isLoading={isLoading} primary={primary} />
 

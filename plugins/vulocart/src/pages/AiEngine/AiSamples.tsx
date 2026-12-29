@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
+import { CardComponent } from '@zyra/components';
 
 /**
  * Sample versions of the AI Copilot cards, shown while the module behind a card is not there. Each one uses the same
@@ -10,19 +11,9 @@ import { __, sprintf } from '@wordpress/i18n';
 
 function SampleCard( { icon, title, desc, actions, className = '', children }: { icon: string; title: string; desc: string; actions?: ReactNode; className?: string; children: ReactNode } ) {
 	return (
-		<div className={ `vulocart-ai-card ${ className }` }>
-			<div className="vulocart-ai-card-head">
-				<span className="vulocart-ai-card-icon">
-					<i className={ `adminfont-${ icon }` } aria-hidden="true" />
-				</span>
-				<div className="vulocart-ai-card-heading">
-					<strong>{ title }</strong>
-					<span>{ desc }</span>
-				</div>
-				{ actions && <div className="vulocart-ai-card-actions">{ actions }</div> }
-			</div>
-			<div className="vulocart-ai-card-body">{ children }</div>
-		</div>
+		<CardComponent className={ `vulocart-ai-card ${ className }` } titleIcon={ icon } title={ title } desc={ desc } action={ actions }>
+			{ children }
+		</CardComponent>
 	);
 }
 

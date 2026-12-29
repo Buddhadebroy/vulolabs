@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import type { ComponentType, FC } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent } from '@zyra/components';
 import ShowProPopup from '../../components/Popup/Popup';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import { formatAffected } from '../../components/Issues/issuesTypes';
-import { Card, IconTile } from '../../components/ui';
+import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import type { IssuesFilter } from './types';
 
@@ -61,9 +61,9 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 	}
 
 	return (
-		<Card
+		<CardComponent
 			className="vp-suggest-card"
-			icon="ai"
+			titleIcon="ai"
 			title={__('Suggested by VuloPilot', 'vulopilot')}
 			desc={__('The highest-impact fix in each area, ready for the AI to work on with VuloPilot Pro.', 'vulopilot')}
 		>
@@ -106,7 +106,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 			>
 				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="copilot-chat" /> : <ShowProPopup />}
 			</PopupComponent>
-		</Card>
+		</CardComponent>
 	);
 };
 

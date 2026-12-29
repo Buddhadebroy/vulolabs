@@ -331,36 +331,13 @@
 
 .vulocart-inv-card {
 	min-width: 0;
-	padding: 1.125rem 1.25rem;
-	border: 1px solid var(--inv-line);
-	border-radius: $border-radius-medium;
-	background: #fff;
-	box-shadow: 0 1px 2px rgba(28, 27, 51, 0.03);
 }
 
-.vulocart-inv-card-head {
-	display: flex;
+// A card header: the count beside the title, and the link on the right.
+.vulocart-inv-card > .card-header {
 	align-items: flex-start;
-	justify-content: space-between;
-	gap: 0.75rem;
-	margin-bottom: 0.875rem;
 
-	h3 {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-size: 0.9375rem;
-		font-weight: 600;
-		color: var(--inv-ink);
-	}
-
-	p {
-		margin-top: 0.125rem;
-		font-size: 0.75rem;
-		color: var(--inv-muted);
-	}
-
-	> a {
+	.right > a {
 		display: inline-flex;
 		flex: none;
 		align-items: center;
@@ -372,10 +349,6 @@
 
 		i {
 			font-size: 0.625rem;
-		}
-
-		&:hover {
-			text-decoration: underline;
 		}
 	}
 }
@@ -638,40 +611,15 @@
 	}
 }
 
-.vulocart-inv-warn {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.5rem;
+.card-content.card-content.vulocart-inv-warn.vulocart-inv-warn {
 	border-color: #f6dfb0;
 	background: #fffbf2;
 
-	h3 {
-		display: flex;
-		align-items: center;
+	> .card-body {
+		align-items: flex-start;
 		gap: 0.5rem;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: var(--inv-ink);
-
-		i {
-			font-size: 0.875rem;
-			color: #d97706;
-		}
+		padding-top: 0;
 	}
-
-	p {
-		font-size: 0.8125rem;
-		line-height: 1.5;
-		color: var(--inv-text);
-	}
-}
-
-.vulocart-inv-side-title {
-	margin-bottom: 0.5rem !important;
-	font-size: 0.875rem;
-	font-weight: 600;
-	color: var(--inv-ink);
 }
 
 .vulocart-inv-links {

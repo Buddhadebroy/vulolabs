@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import { CardComponent } from '@zyra/components';
 
 export const CUSTOM_AUTOMATIONS = {
 	title: __('Custom automations', 'vulopilot'),
@@ -48,7 +49,7 @@ const EXAMPLES = [
  * tells you about Pro.
  */
 const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => (
-	<section className="vp-card vp-auto-pro">
+	<CardComponent className="vp-auto-pro">
 		<div className="vp-auto-pro-intro">
 			<span className="vp-auto-pro-tag">
 				<i className="adminfont-pro-tag" aria-hidden="true" />
@@ -80,7 +81,7 @@ const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => 
 			<ul>
 				{EXAMPLES.map((example) => (
 					<li key={example.name}>
-						<span className={`vp-icon is-sm ${example.tone}`} aria-hidden="true">
+						<span className={`zyra-icon is-sm ${example.tone}`} aria-hidden="true">
 							<i className={`adminfont-${example.icon}`} />
 						</span>
 						<div>
@@ -98,7 +99,7 @@ const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => 
 				))}
 			</ul>
 		</div>
-	</section>
+	</CardComponent>
 );
 
 export default AutomationsProPreview;

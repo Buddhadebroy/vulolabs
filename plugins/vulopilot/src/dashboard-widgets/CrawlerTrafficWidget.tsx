@@ -71,7 +71,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 			onHide={onHide}
 			isCustomizing={isCustomizing}
 			headerAction={
-				<a className="vp-card-link" href={REPORT}>
+				<a className="zyra-card-link" href={REPORT}>
 					{__('Full report', 'vulopilot')}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
 				</a>
@@ -82,11 +82,11 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 				<span>{_n('visit from AI crawlers', 'visits from AI crawlers', visits, 'vulopilot')}</span>
 			</div>
 
-			<ul className="vp-list">
+			<ul className="zyra-list">
 				{rows.map((bot) => (
 					<li key={bot.bot_name}>
 						<IconTile icon="ai" tone={bot.last_seen_at ? 'violet' : 'neutral'} size="sm" />
-						<div className="vp-list-main">
+						<div className="zyra-list-main">
 							<strong>{bot.bot_name}</strong>
 						</div>
 						{bot.last_seen_at ? (

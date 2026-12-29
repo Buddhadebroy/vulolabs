@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
+import { CardComponent } from '@zyra/components';
 import { EmptyState, Segmented, Skeleton } from '../../components/ui';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import {
@@ -381,7 +382,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 
 	return (
 		<section className="vp-issues" id={id} aria-label={title}>
-			<div className="vp-section-head">
+			<div className="zyra-section-head">
 				<div>
 					<h2>{title}</h2>
 					<p>{description}</p>
@@ -389,7 +390,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 			</div>
 
 			<div className={`vp-issues-layout${showDetail ? '' : ' is-single'}`}>
-				<section className="vp-card vp-issue-browser">
+				<CardComponent className="vp-issue-browser is-flush">
 					<header className="vp-issue-toolbar">
 						<div className="vp-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
 							{tabs.map((tab) => (
@@ -461,7 +462,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 							</span>
 						</footer>
 					)}
-				</section>
+				</CardComponent>
 
 				{showDetail && (
 					<aside id={detailId} className="vp-issues-detail">

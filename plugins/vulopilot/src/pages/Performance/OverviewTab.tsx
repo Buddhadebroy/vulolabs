@@ -145,7 +145,7 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent>
-				<div className="vp-page vp-performance">
+				<div className="zyra-page vp-performance">
 					<AreaHero
 						label={__('Speed', 'vulopilot')}
 						score={score}
@@ -175,7 +175,7 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 					/>
 
 					{/* 2. How the server is set up and whether speed is improving, beside what to do about it. */}
-					<div className="vp-row vp-perf-split">
+					<div className="zyra-row vp-perf-split">
 						<div className="vp-rail">
 							<ServerSetupCard data={efficiency} isLoading={isLoadingEfficiency} />
 							<SpeedTrendCard />

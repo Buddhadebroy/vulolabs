@@ -103,43 +103,17 @@
 
 // ---- A built-in automation ----
 .vp-auto {
-	gap: 0;
 	overflow: hidden;
 	transition: border-color 0.15s;
 
-	&.is-off {
+	// Outranks zyra's white admin card.
+	&.card-content.is-flush.is-off {
 		background: #fcfcfe;
 	}
-}
 
-.vp-auto-head {
-	display: flex;
-	align-items: flex-start;
-	gap: 0.875rem;
-	padding: 1.25rem 1.5rem 1rem;
-}
-
-.vp-auto-title {
-	flex: 1;
-	min-width: 0;
-
-	h3 {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.4;
-		color: var(--text-color);
-	}
-
-	p {
-		margin: 0.25rem 0 0;
-		font-size: 0.8125rem;
-		line-height: 1.5;
-		color: var(--sub-text-color);
+	// Cards in a row are equally tall, so their footers line up at the bottom.
+	> .card-body {
+		flex: 1;
 	}
 }
 
@@ -210,7 +184,7 @@
 	gap: 0.625rem 0.75rem;
 	padding: 1rem 1.5rem;
 
-	.vp-seg {
+	.zyra-seg {
 		max-width: 100%;
 		overflow-x: auto;
 	}
@@ -308,14 +282,20 @@
 }
 
 // ---- What VuloPilot Pro adds: a description and three examples, nothing that pretends to run ----
-.vp-card.vp-auto-pro {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+.admin-main-wrapper.admin-main-wrapper .card-content.vp-auto-pro {
+	padding: 0;
 	overflow: hidden;
 	background: linear-gradient(135deg, #faf7ff 0%, #fff 55%);
 
-	@media (width <= 900px) {
-		grid-template-columns: minmax(0, 1fr);
+	> .card-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 0;
+		padding: 0;
+
+		@media (width <= 900px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 }
 
@@ -493,7 +473,11 @@
 }
 
 // ---- The guide, one slim strip ----
-.vp-auto-learn .vp-card-body {
+.card-content.vp-auto-learn {
+	padding: 0;
+}
+
+.card-content.vp-auto-learn > .card-body {
 	flex-flow: row wrap;
 	align-items: center;
 	gap: 0.875rem;
@@ -526,7 +510,7 @@
 		color: var(--text-color);
 	}
 
-	.vp-card-link {
+	.zyra-card-link {
 		padding-top: 0;
 	}
 }

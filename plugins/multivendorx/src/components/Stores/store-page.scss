@@ -638,11 +638,6 @@
 	}
 
 	.mvx-aside-card {
-		padding: 1.125rem 1.25rem;
-		border: 1px solid $border-color-soft;
-		border-radius: 0.875rem;
-		background: $background-white;
-
 		ul {
 			margin: 0;
 			padding: 0;
@@ -654,20 +649,8 @@
 		}
 	}
 
-	.mvx-aside-title {
-		margin: 0;
-		color: $text-color;
-		font-size: 0.875rem;
-		font-weight: 600;
-		line-height: 1.4;
-	}
-
 	// The tab's sections: a slim rail; the one being read is marked in brand purple.
 	.mvx-aside-sections {
-		.mvx-aside-title {
-			margin-bottom: 0.625rem;
-		}
-
 		ul {
 			border-left: 2px solid $border-color-soft;
 		}
@@ -708,13 +691,6 @@
 	}
 
 	// The setup checklist.
-	.mvx-aside-setup-head {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.5rem;
-	}
-
 	.mvx-aside-count {
 		color: $sub-text-color;
 		font-size: 0.75rem;

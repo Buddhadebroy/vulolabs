@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { Card, IconTile } from '../../components/ui';
+import { CardComponent } from '@zyra/components';
+import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 
 interface ManualCheck {
@@ -41,16 +42,18 @@ const MANUAL_CHECKS: ManualCheck[] = [
 
 /** The checks no scanner can make for you, each with a quick way to try it. */
 const AccessibilityManualTestingPanel = () => (
-	<Card
+	<CardComponent
 		id="accessibility-manual-testing-card"
 		className="vp-a11y-manual"
 		title={__('Checks that need a person', 'vulopilot')}
-		icon="person"
+		titleIcon="person"
 		desc={__('Scans catch technical problems. These three take a few minutes by hand.', 'vulopilot')}
-		link={{
-			label: __('WCAG quick reference', 'vulopilot'),
-			href: 'https://www.w3.org/WAI/WCAG21/quickref/',
-		}}
+		action={
+			<a className="zyra-card-link" href={'https://www.w3.org/WAI/WCAG21/quickref/'}>
+				{__('WCAG quick reference', 'vulopilot')}
+				<i className="adminfont-arrow-right" aria-hidden="true" />
+			</a>
+		}
 	>
 		<ol className="vp-a11y-manual-list">
 			{MANUAL_CHECKS.map((check) => (
@@ -66,7 +69,7 @@ const AccessibilityManualTestingPanel = () => (
 				</li>
 			))}
 		</ol>
-	</Card>
+	</CardComponent>
 );
 
 export default AccessibilityManualTestingPanel;

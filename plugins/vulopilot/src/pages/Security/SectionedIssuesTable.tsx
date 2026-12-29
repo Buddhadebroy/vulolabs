@@ -8,7 +8,8 @@ import {
 	ContainerComponent,
 	ModuleGuardComponent,
 	SectionComponent,
-	TabsComponent
+	TabsComponent,
+	CardComponent,
 } from '@zyra/components';
 import { TableCard } from '@zyra/table';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -16,7 +17,7 @@ import { CATEGORY_LABELS, formatAffected, groupKey, issueIconFor } from '../../c
 import IssuesSummaryCards, { Priority } from '../../components/Issues/IssuesSummaryCards';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import ProLockedCard from '../../components/ProLockedCard';
-import { Card, EmptyState } from '../../components/ui';
+import { EmptyState } from '../../components/ui';
 import type { FindingsSection } from './SectionedFindingsTab';
 import './ProtectMySite.scss';
 import { columns, tableRows } from '../../services/tableColumns';
@@ -499,9 +500,9 @@ const SectionedIssuesTable = ({
 		return (
 			<ContainerComponent id={id}>
 				<ColumnComponent>
-					<Card
+					<CardComponent
 						title={__('Issues', 'vulopilot')}
-						icon="error"
+						titleIcon="error"
 						desc={__('Findings from your most recent scans, grouped by check.', 'vulopilot')}
 					>
 						<EmptyState
@@ -514,7 +515,7 @@ const SectionedIssuesTable = ({
 								'vulopilot'
 							)}
 						/>
-					</Card>
+					</CardComponent>
 				</ColumnComponent>
 			</ContainerComponent>
 		);

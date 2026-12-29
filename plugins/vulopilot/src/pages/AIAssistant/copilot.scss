@@ -36,28 +36,9 @@
 	overflow: hidden;
 }
 
-.vp-chat-head {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 1rem;
-	padding: 1.25rem 1.5rem 1rem;
+.card-content.is-flush.vp-chat > .card-header {
+	padding-bottom: 1rem;
 	border-bottom: 1px solid var(--border-color-soft);
-
-	h3 {
-		margin: 0;
-		font-size: 1rem;
-		font-weight: 700;
-		line-height: 1.4;
-		color: var(--text-color);
-	}
-
-	p {
-		margin: 0.125rem 0 0;
-		font-size: 0.8125rem;
-		line-height: 1.5;
-		color: var(--sub-text-color);
-	}
 
 	.vp-widget-tool {
 		flex: none;
@@ -65,7 +46,7 @@
 }
 
 // The guard's "AI Copilot is turned off" state, inside the card.
-.vp-chat > .module-guard {
+.vp-chat > .card-body > .module-guard {
 	margin: 1.5rem;
 }
 
@@ -662,7 +643,7 @@
 
 // ---- Rail cards ----
 .vp-copilot .vp-rail {
-	.vp-list-main:is(button) {
+	.zyra-list-main:is(button) {
 		margin: 0;
 		padding: 0;
 		border: 0;
@@ -693,7 +674,7 @@
 }
 
 // "Start from an issue": a severity dot, the issue, and an Ask button.
-.vp-list.vp-starters > li {
+.zyra-list.vp-starters > li {
 	--sev: #{$text-color-faint};
 
 	flex-wrap: nowrap;
@@ -710,7 +691,7 @@
 		--sev: #3b82f6;
 	}
 
-	> .vp-list-main {
+	> .zyra-list-main {
 		flex-basis: auto;
 	}
 }
@@ -763,10 +744,10 @@
 }
 
 // "Recent chats": the open conversation is marked; the eye previews.
-.vp-list.vp-chats > li {
+.zyra-list.vp-chats > li {
 	flex-wrap: nowrap;
 
-	> .vp-list-main {
+	> .zyra-list-main {
 		flex-basis: auto;
 	}
 
@@ -774,7 +755,7 @@
 		color: $theme-color;
 	}
 
-	&.is-active .vp-list-main span {
+	&.is-active .zyra-list-main span {
 		font-weight: 600;
 		color: $color-success;
 	}
@@ -805,11 +786,11 @@
 	}
 }
 
-.vp-list.vp-scope > li {
+.zyra-list.vp-scope > li {
 	align-items: flex-start;
 	flex-wrap: nowrap;
 
-	> .vp-list-main {
+	> .zyra-list-main {
 		flex-basis: auto;
 
 		strong {
@@ -928,7 +909,7 @@
 	gap: 1rem;
 	scroll-margin-top: 3.5rem;
 
-	.vp-section-head p {
+	.zyra-section-head p {
 		margin: 0.125rem 0 0;
 		font-size: 0.8125rem;
 		color: var(--sub-text-color);
@@ -964,7 +945,7 @@
 	padding: 1rem 1.5rem;
 	border-bottom: 1px solid var(--border-color-soft);
 
-	.vp-seg {
+	.zyra-seg {
 		max-width: 100%;
 		overflow-x: auto;
 	}

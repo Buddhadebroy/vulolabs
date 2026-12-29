@@ -25,7 +25,7 @@
 	gap: 1.25rem;
 	min-width: 0;
 
-	&.is-customizing .vp-card {
+	&.is-customizing .card-content.card-content {
 		border-style: dashed;
 		border-color: #d4c6f3;
 	}
@@ -34,25 +34,17 @@
 		opacity: 0.4;
 	}
 
-	> .vp-card:last-child,
 	> .card-content:last-child {
 		flex: 1;
 	}
 
 	// The body fills a stretched card, so a footer line (a tip, a note) can sit at its bottom.
-	> .vp-card > .vp-card-body {
+	> .card-content > .card-body {
 		flex: 1;
 	}
 }
 
-// Zyra cards Pro widgets draw get the same edges as ours.
-.vp-dashboard .vp-dash-cell > .card-content {
-	border-color: var(--border-color);
-	border-radius: $border-radius-lg;
-	box-shadow: $shadow-small;
-}
-
-.vp-dashboard .vp-card {
+.vp-dashboard .card-content {
 	scroll-margin-top: 3rem;
 }
 
@@ -124,7 +116,7 @@
 		color: var(--sub-text-color);
 	}
 
-	.vp-chip-link {
+	.zyra-chip-link {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
@@ -207,7 +199,7 @@
 }
 
 // "72/100" in a KPI tile.
-.vp-kpi-value small {
+.zyra-kpi-value small {
 	margin-left: 0.125rem;
 	font-size: 0.8125rem;
 	font-weight: 500;
@@ -230,12 +222,12 @@
 		color: var(--text-color);
 	}
 
-	span:not(.vp-pill) {
+	span:not(.zyra-pill) {
 		font-size: 0.8125rem;
 		color: var(--sub-text-color);
 	}
 
-	.vp-pill {
+	.zyra-pill {
 		align-self: center;
 	}
 }
@@ -373,7 +365,7 @@
 	}
 }
 
-.vp-ring {
+.zyra-ring {
 	--ring: #{$theme-color};
 
 	position: relative;
@@ -408,11 +400,11 @@
 		stroke-width: 10;
 	}
 
-	.vp-ring-track {
+	.zyra-ring-track {
 		stroke: #eeeff5;
 	}
 
-	.vp-ring-arc {
+	.zyra-ring-arc {
 		stroke: var(--ring);
 		stroke-linecap: round;
 		transition: stroke-dashoffset 0.8s ease;
@@ -423,7 +415,7 @@
 	}
 }
 
-.vp-ring-label {
+.zyra-ring-label {
 	position: absolute;
 	inset: 0;
 	display: flex;
@@ -585,28 +577,10 @@
 	overflow: hidden;
 }
 
-.vp-steps-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 0.75rem 1rem;
-	padding: 1.25rem 1.5rem 1rem;
+.card-content.is-flush.vp-steps > .card-header {
+	padding-bottom: 1rem;
 
-	h3 {
-		margin: 0;
-		font-size: 1rem;
-		font-weight: 700;
-		color: var(--text-color);
-	}
-
-	p {
-		margin: 0.125rem 0 0;
-		font-size: 0.8125rem;
-		color: var(--sub-text-color);
-	}
-
-	.vp-seg {
+	.zyra-seg {
 		max-width: 100%;
 		overflow-x: auto;
 	}
@@ -819,7 +793,7 @@
 	font-size: 0.8125rem;
 	color: var(--sub-text-color);
 
-	.vp-card-link {
+	.zyra-card-link {
 		padding-top: 0;
 	}
 }
@@ -830,36 +804,6 @@
 	flex-direction: column;
 	gap: 1.25rem;
 	min-width: 0;
-}
-
-.vp-rail-card {
-	gap: 0.875rem;
-	padding: 1.25rem;
-}
-
-.vp-rail-head {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: 0.75rem;
-
-	h3 {
-		margin: 0;
-		font-size: 0.9375rem;
-		font-weight: 700;
-		color: var(--text-color);
-	}
-
-	p {
-		margin: 0.125rem 0 0;
-		font-size: 0.8125rem;
-		line-height: 1.45;
-		color: var(--sub-text-color);
-	}
-
-	.vp-card-link {
-		padding-top: 0.125rem;
-	}
 }
 
 .vp-rail-note {
@@ -876,14 +820,14 @@
 	}
 }
 
-.vp-list.vp-autopilot > li {
+.zyra-list.vp-autopilot > li {
 	flex-wrap: nowrap;
 
-	> .vp-list-main {
+	> .zyra-list-main {
 		flex-basis: auto;
 	}
 
-	&.is-off .vp-list-main strong {
+	&.is-off .zyra-list-main strong {
 		color: var(--sub-text-color);
 	}
 }
@@ -1078,7 +1022,7 @@
 		gap: 0.25rem;
 	}
 
-	span:not(.vp-delta) {
+	span:not(.zyra-delta) {
 		font-size: 0.75rem;
 		font-weight: 500;
 		color: var(--text-color-2);
@@ -1561,7 +1505,7 @@
 		color: var(--text-color);
 	}
 
-	.vp-card-link {
+	.zyra-card-link {
 		padding-top: 0;
 	}
 }
@@ -1912,24 +1856,6 @@
 		&.is-approval {
 			background: linear-gradient(90deg, var(--vp-soft-violet), #fff 40%);
 		}
-	}
-
-	// Side cards and widget headers: their icon tiles pick up a pastel instead of grey.
-	.vp-rail-card:nth-child(1) .vp-card-icon,
-	.vp-autopilot .vp-card-icon {
-		background: var(--vp-soft-green);
-		color: #12a26b;
-	}
-
-	.vp-feed .vp-card-icon,
-	.vp-rail-card:nth-child(2) .vp-card-icon {
-		background: var(--vp-soft-blue);
-		color: #3b82f6;
-	}
-
-	.vp-profile .vp-card-icon {
-		background: var(--vp-soft-violet);
-		color: #7c5cff;
 	}
 
 	.vp-feed-dot {

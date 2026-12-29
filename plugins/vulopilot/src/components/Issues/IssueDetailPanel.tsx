@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { PopupComponent, ClipboardComponent } from '@zyra/components';
+import { PopupComponent, ClipboardComponent, CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import ShowProPopup from '../../components/Popup/Popup';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -221,16 +221,14 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	if (!group) {
 		return (
-			<section className="vp-card vp-issue-detail">
-				<div className="vp-card-body">
-					<EmptyState
-						icon="issue"
-						tone="neutral"
-						title={__('Pick an issue', 'vulopilot')}
-						text={__('Choose one from the list to see what it means and how to fix it.', 'vulopilot')}
-					/>
-				</div>
-			</section>
+			<CardComponent className="vp-issue-detail">
+				<EmptyState
+					icon="issue"
+					tone="neutral"
+					title={__('Pick an issue', 'vulopilot')}
+					text={__('Choose one from the list to see what it means and how to fix it.', 'vulopilot')}
+				/>
+			</CardComponent>
 		);
 	}
 
@@ -621,10 +619,13 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	return (
 		<>
-			<section className={`vp-card vp-issue-detail is-${group.severity}`} aria-label={__('Issue details', 'vulopilot')}>
+			<CardComponent
+				className={`vp-issue-detail is-flush is-${group.severity}`}
+				ariaLabel={__('Issue details', 'vulopilot')}
+			>
 				<header className="vp-issue-detail-head">
 					<span className="vp-issue-detail-eyebrow">
-						{group.fixed && <span className="vp-pill">{__('Fixed', 'vulopilot')}</span>}
+						{group.fixed && <span className="zyra-pill">{__('Fixed', 'vulopilot')}</span>}
 						<em>{SEVERITY_LABEL[group.severity]}</em>
 						<span aria-hidden="true">·</span>
 						{CATEGORY_LABELS[group.category] ?? group.category}
@@ -779,7 +780,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 						</div>
 					</footer>
 				)}
-			</section>
+			</CardComponent>
 
 			<PopupComponent open={!!proPopup} onClose={() => setProPopup(null)} width={31.25} height="auto" position="lightbox">
 				{'one-click-fix' === proPopup ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}

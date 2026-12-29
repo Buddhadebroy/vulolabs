@@ -58,31 +58,6 @@ $primary: var(--color-primary, #5007aa);
 
 .vulocart-taxrates-card {
 	margin-top: 1.25rem;
-	border: 1px solid #e3e6ef;
-	border-radius: $border-radius-md;
-	background: #fff;
-
-	> header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 1.125rem 1.25rem;
-		border-bottom: 1px solid #e3e6ef;
-
-		h3 {
-			margin: 0 0 0.125rem;
-			font-size: 1.0625rem;
-		}
-
-		p {
-			margin: 0;
-			max-width: 44rem;
-			color: #6b7280;
-			font-size: 0.8125rem;
-		}
-	}
 }
 
 .vulocart-taxrates-actions {

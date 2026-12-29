@@ -10,6 +10,7 @@ import {
 	NoticeComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
+	CardComponent,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableCard } from '../components/TableCard/TableCard';
@@ -18,7 +19,7 @@ import { errorMessage, notify } from '../services/notify';
 import { displayDate, providerLabel, settingsUrl } from '../services/types';
 import { errorNoticeHtml } from '../services/errorHelp';
 import type { Attempt } from '../services/types';
-import { Card, EmptyState } from '../components/ui';
+import { EmptyState } from '../components/ui';
 
 interface LogRow {
 	id: number;
@@ -412,14 +413,14 @@ const Logs = () => {
 			<ContainerComponent general>
 				<div id="logs-delivery-log-card" className="vm-log-list">
 					{error ? (
-						<Card>
+						<CardComponent>
 							<EmptyState
 								icon="error"
 								tone="red"
 								title={__('Could not load the log', 'vulomail')}
 								text={error}
 							/>
-						</Card>
+						</CardComponent>
 					) : (
 						<TableCard
 							search={{

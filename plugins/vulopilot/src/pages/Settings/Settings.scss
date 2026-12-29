@@ -307,21 +307,23 @@
 }
 
 // Not connected yet.
-.gsc-connect-card {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
-	padding: 1.5rem;
-	border: $border-light-small;
-	border-radius: var(--gsc-radius);
+.admin-main-wrapper.admin-main-wrapper .card-content.gsc-connect-card {
 	background: linear-gradient(135deg, $theme-background-color 0%, $background-white 60%);
 
+	> .card-body {
+		gap: 1.25rem;
+		padding-top: 0;
+	}
+
 	&.is-unavailable {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 1rem;
 		background: var(--gsc-warn-bg);
 		border-color: color-mix(in srgb, var(--gsc-warn) 25%, transparent);
+
+		> .card-body {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 1rem;
+		}
 
 		.gsc-connect-icon {
 			color: var(--gsc-warn);

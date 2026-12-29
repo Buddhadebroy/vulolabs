@@ -1,6 +1,7 @@
 /* global vulopilotAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
+import { CardComponent } from '@zyra/components';
 import { Skeleton } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -19,18 +20,17 @@ const ActivityFeed: React.FC = () => {
 		`${vulopilotAppLocalizer.admin_url}#&tab=reports&subtab=history${id === undefined ? '' : `&vulopilot_history_id=${id}`}`;
 
 	return (
-		<section className="vp-card vp-rail-card">
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('What changed', 'vulopilot')}</h3>
-					<p>{__('Scans, fixes and AI actions, newest first.', 'vulopilot')}</p>
-				</div>
-				<a className="vp-card-link" href={historyUrl()}>
+		<CardComponent
+			className="vp-rail-card"
+			title={__('What changed', 'vulopilot')}
+			desc={__('Scans, fixes and AI actions, newest first.', 'vulopilot')}
+			action={
+				<a className="zyra-card-link" href={historyUrl()}>
 					{__('History', 'vulopilot')}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
 				</a>
-			</header>
-
+			}
+		>
 			{isLoading && <Skeleton />}
 			{!isLoading && 0 === data.length && (
 				<p className="vp-rail-note">{__('Nothing yet. Scans, fixes and AI actions show up here as they happen.', 'vulopilot')}</p>
@@ -58,7 +58,7 @@ const ActivityFeed: React.FC = () => {
 					})}
 				</ol>
 			)}
-		</section>
+		</CardComponent>
 	);
 };
 

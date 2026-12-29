@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { NoticeManager, SettingToggle } from '@zyra/components';
+import { CardComponent, NoticeManager, SettingToggle } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { IconTile, Pill, Segmented } from '../../components/ui';
+import { Pill, Segmented } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import {
 	formatWpDate,
@@ -307,34 +307,28 @@ const BuiltinAutomationCard = ({
 	}
 
 	return (
-		<section
-			className={`vp-card vp-auto${isOn ? '' : ' is-off'}`}
+		<CardComponent
 			id={`builtin-automation-${kind}`}
-		>
-			<header className="vp-auto-head">
-				<IconTile
-					icon={look.icon}
-					tone={isOn ? look.tone : 'neutral'}
-				/>
-				<div className="vp-auto-title">
-					<h3>
-						{look.title}
-						<Pill status={isOn ? 'good' : 'off'}>
-							{isOn
-								? __('On', 'vulopilot')
-								: __('Off', 'vulopilot')}
-						</Pill>
-					</h3>
-					<p>{look.desc}</p>
-				</div>
+			className={`vp-auto is-flush${isOn ? '' : ' is-off'}`}
+			title={
+				<>
+					{look.title}
+					<Pill status={isOn ? 'good' : 'off'}>
+						{isOn ? __('On', 'vulopilot') : __('Off', 'vulopilot')}
+					</Pill>
+				</>
+			}
+			titleIcon={look.icon}
+			desc={look.desc}
+			action={
 				<SettingToggle
 					label={false}
 					checked={isOn}
 					onChange={toggle}
 					ariaLabel={look.title}
 				/>
-			</header>
-
+			}
+		>
 			<ol
 				className="vp-auto-recipe"
 				aria-label={__('How it works', 'vulopilot')}
@@ -411,7 +405,7 @@ const BuiltinAutomationCard = ({
 					}}
 				/>
 			</footer>
-		</section>
+		</CardComponent>
 	);
 };
 

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import ContentToolPopup from './ContentToolPopup';
 import ProSample from '../../components/ProSample/ProSample';
@@ -161,13 +161,12 @@ export const QuickStartCard = () => {
 	const { activeTool, setActiveTool, open, connectPopup } = useToolOpener();
 
 	return (
-		<section className="vp-card vp-rail-card" id="content-tools-grid">
-			<header className="vp-rail-head">
-				<div>
-					<h3>{__('Quick start', 'vulopilot')}</h3>
-					<p>{__('Free AI tools that work on your site.', 'vulopilot')}</p>
-				</div>
-			</header>
+		<CardComponent
+			id="content-tools-grid"
+			className="vp-rail-card"
+			title={__('Quick start', 'vulopilot')}
+			desc={__('Free AI tools that work on your site.', 'vulopilot')}
+		>
 			<ul className="vp-quick">
 				{FREE_TOOLS.map((tool) => (
 					<li key={tool.id}>
@@ -184,7 +183,7 @@ export const QuickStartCard = () => {
 			</ul>
 			<ContentToolPopup tool={activeTool} onClose={() => setActiveTool(null)} />
 			{connectPopup}
-		</section>
+		</CardComponent>
 	);
 };
 
@@ -256,19 +255,13 @@ export const MoreToolsCard = () => {
 	}
 
 	return (
-		<section className="vp-card vp-more-tools">
-			<header className="vp-card-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-tools" />
-					</span>
-					<div>
-						<h3>{__('More AI tools', 'vulopilot')}</h3>
-						<p>{__('Create pages and product copy, and improve what is already published.', 'vulopilot')}</p>
-					</div>
-				</div>
-			</header>
-			<div className="vp-card-body">{body}</div>
+		<CardComponent
+			className="vp-more-tools"
+			title={__('More AI tools', 'vulopilot')}
+			titleIcon="tools"
+			desc={__('Create pages and product copy, and improve what is already published.', 'vulopilot')}
+		>
+			{body}
 
 			{activeTool && proSlot && (
 				<proSlot.Popup
@@ -282,6 +275,6 @@ export const MoreToolsCard = () => {
 			<PopupComponent open={isModuleOffOpen} onClose={() => setIsModuleOffOpen(false)} width={31.25} height="auto" position="lightbox">
 				<ShowProPopup moduleName="content-optimization" />
 			</PopupComponent>
-		</section>
+		</CardComponent>
 	);
 };

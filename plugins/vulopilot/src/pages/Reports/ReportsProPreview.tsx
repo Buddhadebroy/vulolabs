@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent } from '@zyra/components';
 import ShowProPopup from '../../components/Popup/Popup';
-import { Card, IconTile } from '../../components/ui';
+import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import './ReportsProPreview.scss';
 
@@ -150,9 +150,9 @@ const ReportsProPreview = () => {
 				<SampleReport />
 			</section>
 
-			<Card
+			<CardComponent
 				title={__('Three reports, one click each', 'vulopilot')}
-				icon="document"
+				titleIcon="document"
 				desc={__('Pick one, choose the period, then download it or put it on a schedule.', 'vulopilot')}
 			>
 				<div className="vp-rp-types">
@@ -175,7 +175,7 @@ const ReportsProPreview = () => {
 						</button>
 					))}
 				</div>
-			</Card>
+			</CardComponent>
 
 			<PopupComponent
 				open={isProPopupOpen}

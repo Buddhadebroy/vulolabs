@@ -157,7 +157,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 					<strong>{title}</strong>
 					{detail && <span>{detail}</span>}
 				</span>
-				{status && <span className={`vp-pill is-${STATUS_TONE[status.className] ?? 'off'}`}>{status.text}</span>}
+				{status && <span className={`zyra-pill is-${STATUS_TONE[status.className] ?? 'off'}`}>{status.text}</span>}
 				{row.scan && (
 					<span className={`vp-hist-result${row.scan.total ? ' is-found' : ''}`}>{checkResult(row).text}</span>
 				)}

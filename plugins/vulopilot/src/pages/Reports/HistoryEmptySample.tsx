@@ -107,7 +107,7 @@ const HistoryEmptySample = ({ filter }: { filter: HistoryFilter }) => {
 							<strong>{row.title}</strong>
 							<span>{row.detail}</span>
 						</span>
-						{row.pill && <span className={`vp-pill is-${row.pillTone ?? 'good'}`}>{row.pill}</span>}
+						{row.pill && <span className={`zyra-pill is-${row.pillTone ?? 'good'}`}>{row.pill}</span>}
 					</li>
 				))}
 			</ul>

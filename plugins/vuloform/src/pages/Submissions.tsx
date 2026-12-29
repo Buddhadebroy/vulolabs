@@ -11,10 +11,11 @@ import {
 	NoticeComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
+	CardComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '../components/TableCard/TableCard';
-import { Card, EmptyState, Pill, SamplePreview } from '../components/ui';
+import { EmptyState, Pill, SamplePreview } from '../components/ui';
 import { goToTab } from '../services/types';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -588,9 +589,9 @@ const Submissions = () => {
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vf-page">
+					<div className="zyra-page">
 						{error && (
-							<Card>
+							<CardComponent>
 								<EmptyState
 									icon="error"
 									tone="red"
@@ -600,7 +601,7 @@ const Submissions = () => {
 									)}
 									text={error}
 								/>
-							</Card>
+							</CardComponent>
 						)}
 						{!error && forms && isEmpty && (
 							<SamplePreview

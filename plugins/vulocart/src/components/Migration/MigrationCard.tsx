@@ -4,6 +4,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
+import { CardComponent } from '@zyra/components';
 import './migration.scss';
 
 interface Step {
@@ -140,15 +141,15 @@ export function MigrationCard() {
 
 	if ( deactivated && ! source ) {
 		return (
-			<section className="vcd-card vcm is-done" aria-live="polite">
-				<div className="vcm-in">
+			<CardComponent className="vcd-card vcm is-done">
+				<div className="vcm-in" aria-live="polite">
 					<i className="adminfont-check vcm-icon" aria-hidden="true" />
 					<div>
 						<h2>{ sprintf( /* translators: %s: plugin name. */ __( '%s is deactivated', 'vulocart' ), deactivated ) }</h2>
 						<p className="vcm-text">{ __( 'Your store now runs on VuloCart.', 'vulocart' ) }</p>
 					</div>
 				</div>
-			</section>
+			</CardComponent>
 		);
 	}
 
@@ -162,7 +163,7 @@ export function MigrationCard() {
 	const percent = running && running.total ? Math.round( ( running.done / running.total ) * 100 ) : 0;
 
 	return (
-		<section className={ `vcd-card vcm${ isComplete ? ' is-done' : '' }` } aria-labelledby="vcm-title">
+		<CardComponent className={ `vcd-card vcm${ isComplete ? ' is-done' : '' }` }>
 			<div className="vcm-in">
 				<i className={ `${ isComplete ? 'adminfont-check' : 'adminfont-migration' } vcm-icon` } aria-hidden="true" />
 				<div className="vcm-main">
@@ -241,7 +242,7 @@ export function MigrationCard() {
 					) }
 				</div>
 			</div>
-		</section>
+		</CardComponent>
 	);
 }
 

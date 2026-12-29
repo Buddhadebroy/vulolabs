@@ -183,7 +183,7 @@ const AIAssistant = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vp-page vp-copilot">
+					<div className="zyra-page vp-copilot">
 						{/* 1. The conversation, beside the ways into one. */}
 						<div className="vp-command">
 							<div className="vp-copilot-main" ref={chatRef}>

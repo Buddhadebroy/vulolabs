@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { Card, IconTile } from '../../components/ui';
+import { CardComponent } from '@zyra/components';
+import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 
 const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
@@ -25,16 +26,18 @@ const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
 
 /** Why the checks above are worth fixing, in three lines. */
 const WhyAccessibilityMattersCard = () => (
-	<Card
+	<CardComponent
 		id="why-accessibility-matters-card"
 		className="vp-a11y-why"
 		title={__('Why it matters', 'vulopilot')}
-		icon="question"
+		titleIcon="question"
 		desc={__('More than a checkbox - it is good for every visitor.', 'vulopilot')}
-		link={{
-			label: __('Learn more', 'vulopilot'),
-			href: 'https://www.w3.org/WAI/fundamentals/accessibility-intro/',
-		}}
+		action={
+			<a className="zyra-card-link" href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">
+				{__('Learn more', 'vulopilot')}
+				<i className="adminfont-arrow-right" aria-hidden="true" />
+			</a>
+		}
 	>
 		<ul className="vp-a11y-why-list">
 			{REASONS.map((reason) => (
@@ -47,7 +50,7 @@ const WhyAccessibilityMattersCard = () => (
 				</li>
 			))}
 		</ul>
-	</Card>
+	</CardComponent>
 );
 
 export default WhyAccessibilityMattersCard;

@@ -9,11 +9,11 @@ import {
 	NavigatorHeaderComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
+	CardComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '../components/TableCard/TableCard';
 import {
-	Card,
 	EmptyState,
 	IconTile,
 	Pill,
@@ -580,9 +580,9 @@ const Forms = () => {
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="vf-page">
+					<div className="zyra-page">
 						{error && (
-							<Card>
+							<CardComponent>
 								<EmptyState
 									icon="error"
 									tone="red"
@@ -592,7 +592,7 @@ const Forms = () => {
 									)}
 									text={error}
 								/>
-							</Card>
+							</CardComponent>
 						)}
 
 						{/* Forms another plugin still holds: an opportunity, so it reads as one. */}

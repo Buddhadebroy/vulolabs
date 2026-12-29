@@ -4,7 +4,7 @@ import type { KeyboardEvent } from 'react';
 import axios from 'axios';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent } from '@zyra/components';
 import { SelectInput } from '@zyra/inputs';
 import { ChatMessage, CopilotTurnBubble } from '../../components/ChatComposerCard';
 import ShowProPopup from '../../components/Popup/Popup';
@@ -227,25 +227,21 @@ const ContentAssistant = () => {
 	};
 
 	return (
-		<section className="vp-card vp-chat vp-writer" aria-label={__('Writing assistant', 'vulopilot')}>
-			<header className="vp-chat-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-edit" />
-					</span>
-					<div>
-						<h3>{__('Writing assistant', 'vulopilot')}</h3>
-						<p>{__('Drafts posts, product copy, FAQs and meta titles in your site’s voice.', 'vulopilot')}</p>
-					</div>
-				</div>
-				{(turns.length > 0 || isSending) && (
+		<CardComponent
+			className="vp-chat vp-writer is-flush"
+			ariaLabel={__('Writing assistant', 'vulopilot')}
+			title={__('Writing assistant', 'vulopilot')}
+			titleIcon="edit"
+			desc={__('Drafts posts, product copy, FAQs and meta titles in your site’s voice.', 'vulopilot')}
+			action={
+				(turns.length > 0 || isSending) && (
 					<button type="button" className="vp-widget-tool" onClick={startOver}>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
 					</button>
-				)}
-			</header>
-
+				)
+			}
+		>
 			<div className="vp-chat-stream" ref={streamRef} aria-live="polite">
 				{isEmpty ? (
 					<div className="vp-chat-welcome">
@@ -349,7 +345,7 @@ const ContentAssistant = () => {
 			<PopupComponent open={isConnectOpen} onClose={() => setIsConnectOpen(false)} width={22} height="auto" position="lightbox">
 				<ShowProPopup vulocloud />
 			</PopupComponent>
-		</section>
+		</CardComponent>
 	);
 };
 

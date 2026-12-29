@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
+import { CardComponent } from '@zyra/components';
 import { EmptyState, Skeleton } from '../../components/ui';
 import { buildEditLink } from './seoIssuesShared';
 import { PAGE_ANALYSIS_CHECK_QUERY_PARAM } from '../../services/seoIssueEditorTarget';
@@ -256,26 +257,21 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 	}
 
 	return (
-		<section className="vp-card vp-pa" aria-busy={isLoading} aria-label={__('Page analysis', 'vulopilot')}>
-			<header className="vp-card-head">
-				<div className="vp-card-title">
-					<span className="vp-card-icon" aria-hidden="true">
-						<i className="adminfont-search" />
-					</span>
-					<div>
-						<h3>{__('Page analysis', 'vulopilot')}</h3>
-						<p>
-							{page
-								? sprintf(
-										/* translators: 1: date, 2: time. */
-										__('Checked live · %1$s, %2$s', 'vulopilot'),
-										formatWpDate(page.analyzed_at),
-										formatWpTime(page.analyzed_at)
-								  )
-								: __('Checking this page’s SEO and AI-search signals…', 'vulopilot')}
-						</p>
-					</div>
-				</div>
+		<CardComponent
+			className="vp-pa is-flush"
+			ariaLabel={__('Page analysis', 'vulopilot')}
+			ariaBusy={isLoading}
+			title={__('Page analysis', 'vulopilot')}
+			titleIcon="search"
+			desc={page
+				? sprintf(
+						/* translators: 1: date, 2: time. */
+						__('Checked live · %1$s, %2$s', 'vulopilot'),
+						formatWpDate(page.analyzed_at),
+						formatWpTime(page.analyzed_at)
+				  )
+				: __('Checking this page’s SEO and AI-search signals…', 'vulopilot')}
+			action={
 				<button
 					type="button"
 					className="vp-pa-recheck"
@@ -286,9 +282,9 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 				>
 					<i className={`adminfont-refresh${isLoading ? ' vp-spin' : ''}`} aria-hidden="true" />
 				</button>
-			</header>
-
-			<div className="vp-card-body vp-pa-body">{body}</div>
+			}
+		>
+			<div className="vp-pa-body">{body}</div>
 
 			{page && (
 				<footer className="vp-pa-foot">
@@ -326,7 +322,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 					</div>
 				</footer>
 			)}
-		</section>
+		</CardComponent>
 	);
 };
 

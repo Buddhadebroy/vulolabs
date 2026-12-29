@@ -186,7 +186,7 @@
 // AI Copilot's (AIAssistant/copilot.scss); cards, rail and samples are ui.scss / dashboard.scss / ProSample. ----
 
 // The chat fills the row's height, so it lines up with the rail beside it.
-.vp-row.vp-content-top {
+.zyra-row.vp-content-top {
 	align-items: stretch;
 }
 
@@ -218,7 +218,7 @@
 }
 
 // ---- Rail: your content ----
-.vp-cstats-card .vp-rail-head .vp-seg {
+.vp-cstats-card .card-header .zyra-seg {
 	flex: none;
 }
 
@@ -292,10 +292,6 @@
 }
 
 // ---- More AI tools: small tiles, five to a row ----
-.vp-more-tools .vp-card-body {
-	padding-top: 0.25rem;
-}
-
 .vp-wtools {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));

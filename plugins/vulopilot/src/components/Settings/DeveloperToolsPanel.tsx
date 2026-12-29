@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { NoticeManager } from '@zyra/components';
+import { NoticeManager, CardComponent } from '@zyra/components';
 import { ButtonInput, MultiCheckboxInput, ToggleInput } from '@zyra/inputs';
 import { useSetting } from '../../contexts/SettingContext';
 import './DeveloperToolsPanel.scss';
@@ -118,12 +118,11 @@ const DeveloperToolsPanel = () => {
 
 	return (
 		<div className="vp-tools">
-			<section className="vp-tools-card">
-				<header className="vp-tools-head">
-					<h3>{__('Maintenance', 'vulopilot')}</h3>
-					<p>{__('Diagnostics and housekeeping for troubleshooting VuloPilot.', 'vulopilot')}</p>
-				</header>
-
+			<CardComponent
+				className="vp-tools-card"
+				title={__('Maintenance', 'vulopilot')}
+				desc={__('Diagnostics and housekeeping for troubleshooting VuloPilot.', 'vulopilot')}
+			>
 				<ToolRow
 					icon="analytics"
 					title={__('Anonymous usage data', 'vulopilot')}
@@ -168,17 +167,14 @@ const DeveloperToolsPanel = () => {
 						}}
 					/>
 				</ToolRow>
-			</section>
+			</CardComponent>
 
-			<section className="vp-tools-card is-danger">
-				<header className="vp-tools-head">
-					<h3>
-						<i className="adminfont-info" aria-hidden="true" />
-						{__('Danger zone', 'vulopilot')}
-					</h3>
-					<p>{__('These actions change or remove your saved data. Take a backup first.', 'vulopilot')}</p>
-				</header>
-
+			<CardComponent
+				className="vp-tools-card is-danger"
+				titleIcon="info"
+				title={__('Danger zone', 'vulopilot')}
+				desc={__('These actions change or remove your saved data. Take a backup first.', 'vulopilot')}
+			>
 				<ToolRow
 					icon="refresh"
 					title={__('Reset settings', 'vulopilot')}
@@ -228,7 +224,7 @@ const DeveloperToolsPanel = () => {
 						onChange={(value) => handleSettingChange('keep_data_uninstall', value as string)}
 					/>
 				</ToolRow>
-			</section>
+			</CardComponent>
 		</div>
 	);
 };

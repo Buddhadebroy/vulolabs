@@ -75,7 +75,7 @@
 	top: 2.5rem;
 	overflow: hidden;
 
-	.vp-card-head {
+	> .card-header {
 		align-items: flex-start;
 	}
 }
@@ -106,7 +106,10 @@
 }
 
 .vp-pa-body {
+	display: flex;
+	flex-direction: column;
 	gap: 1.25rem;
+	padding: 0.875rem 1.5rem 1.375rem;
 }
 
 // ---- Summary: passed of total, a bar split by status, the counts ----

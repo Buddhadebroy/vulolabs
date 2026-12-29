@@ -2,13 +2,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
 import {
-	Card,
 	EmptyState,
 	IconTile,
 	Kpi,
@@ -171,11 +170,11 @@ const TrendChart = ({ series }: { series: Point[] }) => {
 const ActionRow = ({ icon, tone, title, text, cta }: Omit<Action, 'id'>) => (
 	<li>
 		<IconTile icon={icon} tone={tone} />
-		<a className="vf-list-main" href={cta.href}>
+		<a className="zyra-list-main" href={cta.href}>
 			<strong>{title}</strong>
 			<span>{text}</span>
 		</a>
-		<a className="vf-chip-link" href={cta.href}>
+		<a className="zyra-chip-link" href={cta.href}>
 			{cta.label}
 		</a>
 	</li>
@@ -411,9 +410,9 @@ const Dashboard = () => {
 				{header}
 				<ContainerComponent general>
 					<ColumnComponent>
-						<Card>
+						<CardComponent>
 							<EmptyState icon="error" tone="red" title={__('Could not load the dashboard', 'vuloform')} text={error} />
-						</Card>
+						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
 			</>
@@ -438,7 +437,7 @@ const Dashboard = () => {
 			{header}
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className={`vf-page${isLoading && overview ? ' is-loading' : ''}`}>
+					<div className={`zyra-page${isLoading && overview ? ' is-loading' : ''}`}>
 						{/* 1. Get set up. */}
 						{overview && setupLeft > 0 && (
 							<section className="vf-setup">
@@ -467,8 +466,8 @@ const Dashboard = () => {
 						)}
 
 						{/* 2. What needs doing, and what would help most. */}
-						<div className="vf-row">
-							<Card title={__('Needs you', 'vuloform')} icon="notification" desc={__('Most urgent first. Clear these and nobody is left waiting.', 'vuloform')}>
+						<div className="zyra-row">
+							<CardComponent title={__('Needs you', 'vuloform')} titleIcon="notification" desc={__('Most urgent first. Clear these and nobody is left waiting.', 'vuloform')}>
 								{!overview && <Skeleton size="block" />}
 								{overview && 0 === needs.length && (
 									<EmptyState
@@ -484,23 +483,23 @@ const Dashboard = () => {
 									/>
 								)}
 								{needs.length > 0 && (
-									<ul className="vf-list">
+									<ul className="zyra-list">
 										{needs.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
-							<Card title={__('Get more from VuloForm', 'vuloform')} icon="analytics" desc={__('What would make the biggest difference next.', 'vuloform')}>
+							</CardComponent>
+							<CardComponent title={__('Get more from VuloForm', 'vuloform')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vuloform')}>
 								{!overview && <Skeleton size="block" />}
 								{ideas.length > 0 && (
-									<ul className="vf-list">
+									<ul className="zyra-list">
 										{ideas.map(({ id, ...item }) => (
 											<ActionRow key={id} {...item} />
 										))}
 									</ul>
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 
 						{/* 3. How the forms are doing. */}
@@ -553,10 +552,10 @@ const Dashboard = () => {
 							)}
 						</KpiGrid>
 
-						<div className="vf-row is-wide-left">
-							<Card
+						<div className="zyra-row is-wide-left">
+							<CardComponent
 								title={__('Submissions', 'vuloform')}
-								icon="analytics"
+								titleIcon="analytics"
 								desc={
 									bestDay
 										? sprintf(
@@ -569,9 +568,14 @@ const Dashboard = () => {
 								}
 							>
 								{series.length > 0 ? <TrendChart series={series} /> : <Skeleton size="chart" />}
-							</Card>
+							</CardComponent>
 
-							<Card title={__('Top forms', 'vuloform')} icon="form" link={{ label: __('All forms', 'vuloform'), href: tabUrl('forms') }}>
+							<CardComponent title={__('Top forms', 'vuloform')} titleIcon="form" action={
+								<a className="zyra-card-link" href={tabUrl('forms')}>
+									{__('All forms', 'vuloform')}
+									<i className="adminfont-arrow-right" aria-hidden="true" />
+								</a>
+							}>
 								{!overview && <Skeleton size="block" />}
 								{overview && 0 === overview.top_forms.length && (
 									<EmptyState
@@ -582,11 +586,11 @@ const Dashboard = () => {
 									/>
 								)}
 								{overview && overview.top_forms.length > 0 && (
-									<ul className="vf-list">
+									<ul className="zyra-list">
 										{overview.top_forms.map((form) => (
 											<li key={form.id}>
 												<IconTile icon="form" tone="violet" size="sm" />
-												<a className="vf-list-main" href={tabUrl(`submissions&form=${form.id}`)}>
+												<a className="zyra-list-main" href={tabUrl(`submissions&form=${form.id}`)}>
 													<strong>{form.title}</strong>
 													<span>
 														{sprintf(
@@ -600,7 +604,7 @@ const Dashboard = () => {
 										))}
 									</ul>
 								)}
-							</Card>
+							</CardComponent>
 						</div>
 					</div>
 				</ColumnComponent>

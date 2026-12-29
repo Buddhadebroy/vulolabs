@@ -1,10 +1,10 @@
 /* global vulopilotAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent } from '@zyra/components';
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
 import ProSample from '../../components/ProSample/ProSample';
-import { Card, EmptyState } from '../../components/ui';
+import { EmptyState } from '../../components/ui';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import './Accessibility.scss';
 import SectionedIssuesTable from '../Security/SectionedIssuesTable';
@@ -39,7 +39,7 @@ const AccessibilityHistorySample = () => {
 	// Pro is active but this module is off: point to the switch, nothing to sell.
 	if (vulopilotAppLocalizer.is_data_populated) {
 		return (
-			<Card title={__('Score history', 'vulopilot')} icon="analytics">
+			<CardComponent title={__('Score history', 'vulopilot')} titleIcon="analytics">
 				<EmptyState
 					icon="module"
 					title={__('Turn on Accessibility Checks', 'vulopilot')}
@@ -50,15 +50,15 @@ const AccessibilityHistorySample = () => {
 						</a>
 					}
 				/>
-			</Card>
+			</CardComponent>
 		);
 	}
 
 	return (
-		<Card
+		<CardComponent
 			className="vp-a11y-history"
 			title={__('Score history', 'vulopilot')}
-			icon="analytics"
+			titleIcon="analytics"
 			desc={__('See whether your fixes are moving the score.', 'vulopilot')}
 		>
 			<ProSample
@@ -99,7 +99,7 @@ const AccessibilityHistorySample = () => {
 					</div>
 				</div>
 			</ProSample>
-		</Card>
+		</CardComponent>
 	);
 };
 

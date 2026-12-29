@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { getApiLink } from '@zyra/core';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
+import { CardComponent } from '@zyra/components';
 interface ConnectedProfiles {
 	[key: string]: {
 		id?: string;
@@ -269,7 +270,7 @@ const Verification = () => {
 			)}
 
 			<div className="card-wrapper">
-				<div className="card-content">
+				<CardComponent>
 					<div className="card-title">
 						{__('Identity Documents', 'dc-woocommerce-multi-vendor')}
 					</div>
@@ -315,7 +316,7 @@ const Verification = () => {
 					</div>
 
 					{renderSocialVerification()}
-				</div>
+				</CardComponent>
 			</div>
 		</>
 	);
