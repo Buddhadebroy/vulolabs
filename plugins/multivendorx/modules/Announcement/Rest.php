@@ -180,24 +180,22 @@ class Rest extends \WP_REST_Controller {
 				return get_transient( Utill::MULTIVENDORX_TRANSIENT_KEYS['announcement_transient'] . $store_id );
 			}
 
-            // Non-admins only count what they can read.
-            foreach ( $is_admin ? array( 'any', 'publish', 'pending', 'draft' ) : array( 'any', 'publish' ) as $status ) {
-                $args['post_status'] = $is_admin ? $status : 'publish';
+            // Non-admins can only read published posts, so that is all they count.
+            $statuses = $is_admin ? array( 'any', 'publish', 'pending', 'draft' ) : array( 'publish' );
 
-                $query = new \WP_Query( $args );
-                $count = (int) $query->found_posts;
+            foreach ( $statuses as $status ) {
+                $args['post_status'] = $status;
 
-                if ( 'any' === $status ) {
+                $count = (int) ( new \WP_Query( $args ) )->found_posts;
+
+                if ( 'any' !== $status ) {
+                    $response->header( 'X-WP-Status-' . ucfirst( $status ), $count );
+                }
+
+                // The total is every status for an admin, and the published count for anyone else.
+                if ( 'any' === $status || ! $is_admin ) {
                     $response->header( 'X-WP-Total', $count );
-                    $response->header(
-                        'X-WP-TotalPages',
-                        (int) ceil( $count / $limit )
-                    );
-                } else {
-                    $response->header(
-                        'X-WP-Status-' . ucfirst( $status ),
-                        $count
-                    );
+                    $response->header( 'X-WP-TotalPages', (int) ceil( $count / $limit ) );
                 }
             }
 
