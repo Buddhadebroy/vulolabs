@@ -513,7 +513,7 @@ class Utill {
         global $wpdb;
         $table_name = $wpdb->prefix . self::TABLES['activity_logs'];
 
-        $wpdb->insert(
+        $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- plugin's own table.
             $table_name,
             array(
                 'store_id' => $store_id,
@@ -539,7 +539,7 @@ class Utill {
         global $wpdb;
         $table_name = $wpdb->prefix . self::TABLES['activity_logs'];
 
-        return $wpdb->get_results(
+        return $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin's own table, read on demand.
             $wpdb->prepare(
                 'SELECT * FROM %i WHERE store_id = %d ORDER BY id DESC LIMIT %d',
                 $table_name,

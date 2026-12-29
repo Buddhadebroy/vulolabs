@@ -45,7 +45,7 @@ class Frontend {
 				'limit'      => 1,
 				'paginate'   => true,
 				'return'     => 'ids',
-				'meta_query' => array(
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- only store orders carry this meta.
 					array(
 						'key'     => 'multivendorx_store_id',
 						'compare' => 'EXISTS',

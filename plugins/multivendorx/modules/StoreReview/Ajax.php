@@ -133,10 +133,10 @@ class Ajax {
                     <div class="comment-text">
                         <div class="star-rating" role="img" aria-label="
 						<?php
-							/* translators: %s is the rating value out of 5. */
 							printf(
+								/* translators: %s is the rating value out of 5. */
 								esc_attr__( 'Rated %s out of 5', 'dc-woocommerce-multi-vendor' ),
-								esc_html( $rating_rounded )
+								esc_attr( $rating_rounded )
 							);
 						?>
                         ">

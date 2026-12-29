@@ -113,7 +113,7 @@ class Frontend {
                     'post_status'    => 'any',
                     'fields'         => 'ids',
                     'posts_per_page' => -1,
-                    'meta_query'     => array(
+                    'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- products belong to a store through this meta.
                         array(
                             'key'     => 'multivendorx_store_id',
                             'value'   => $store_id,
@@ -327,13 +327,14 @@ class Frontend {
 			array(
 				'status'     => 'publish',
 				'limit'      => -1,
-				'exclude'    => array( $product_id ),
 				'return'     => 'ids',
 				'meta_key'   => Utill::POST_META_SETTINGS['store_id'], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value' => $store->get_id(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 				'orderby'    => 'rand',
 			)
 		);
+
+		$products = array_values( array_diff( $products, array( $product_id ) ) );
 
 		return $products ? $products : $query;
 	}

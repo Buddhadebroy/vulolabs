@@ -192,7 +192,7 @@ class FrontendScripts {
             );
 
 		$register_scripts = apply_filters(
-            'admin_multivendorx_register_scripts',
+            'multivendorx_admin_register_scripts',
             array(
                 'multivendorx-vendor-script'      => array(
                 	'src'  => self::get_asset_path() . 'js/vendors.js',
@@ -208,6 +208,9 @@ class FrontendScripts {
 				),
             )
         );
+		if ( has_filter( 'admin_multivendorx_register_scripts' ) ) {
+			$register_scripts = apply_filters( 'admin_multivendorx_register_scripts', $register_scripts ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- legacy name for add-ons released before 5.1.5.
+		}
 		foreach ( $register_scripts as $name => $props ) {
 			self::register_script( $name, $props['src'], $props['deps'], $props['version'] ?? $version );
 		}
@@ -216,12 +219,12 @@ class FrontendScripts {
     /**
 	 * Register admin styles using filters.
 	 *
-	 * Allows style registration through `admin_multivendorx_register_styles` filter.
+	 * Allows style registration through `multivendorx_admin_register_styles` filter.
 	 */
     public static function register_admin_styles() {
 		$version         = MultiVendorX()->version;
 		$register_styles = apply_filters(
-            'admin_multivendorx_register_styles',
+            'multivendorx_admin_register_styles',
             array(
 				'multivendorx-index-style' => array(
 					'src' => self::get_asset_path() . 'styles/index.css',
