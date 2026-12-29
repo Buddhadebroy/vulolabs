@@ -2,8 +2,8 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { SettingToggle, CardComponent } from '@zyra/components';
-import { IconTile, Skeleton } from '../../components/ui';
+import { SettingToggle, CardComponent, SkeletonComponent } from '@zyra/components';
+import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 
@@ -89,7 +89,7 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 			}
 			link={{ label: __('Manage', 'vulopilot'), href: '?page=vulopilot#&tab=automations' }}
 		>
-			{isLoading && <Skeleton />}
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && error && (
 				<p className="vp-rail-note is-bad">{error}</p>
 			)}

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
@@ -14,7 +14,6 @@ import {
 	KpiGrid,
 	SectionHead,
 	Segmented,
-	Skeleton,
 	greeting,
 	percentChange,
 } from '../components/ui';
@@ -468,7 +467,7 @@ const Dashboard = () => {
 						{/* 2. What needs doing, and what would help most. */}
 						<div className="zyra-row">
 							<CardComponent title={__('Needs you', 'vuloform')} titleIcon="notification" desc={__('Most urgent first. Clear these and nobody is left waiting.', 'vuloform')}>
-								{!overview && <Skeleton size="block" />}
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === needs.length && (
 									<EmptyState
 										compact
@@ -491,7 +490,7 @@ const Dashboard = () => {
 								)}
 							</CardComponent>
 							<CardComponent title={__('Get more from VuloForm', 'vuloform')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vuloform')}>
-								{!overview && <Skeleton size="block" />}
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{ideas.length > 0 && (
 									<ul className="zyra-list">
 										{ideas.map(({ id, ...item }) => (
@@ -548,7 +547,7 @@ const Dashboard = () => {
 									/>
 								</>
 							) : (
-								[0, 1, 2, 3].map((index) => <Skeleton key={index} size="block" />)
+								[0, 1, 2, 3].map((index) => <SkeletonComponent key={index} variant="rectangular" height={7} />)
 							)}
 						</KpiGrid>
 
@@ -567,11 +566,11 @@ const Dashboard = () => {
 										: __('Submissions per day. Spam shows as a red line.', 'vuloform')
 								}
 							>
-								{series.length > 0 ? <TrendChart series={series} /> : <Skeleton size="chart" />}
+								{series.length > 0 ? <TrendChart series={series} /> : <SkeletonComponent variant="rectangular" height={12} />}
 							</CardComponent>
 
 							<CardComponent title={__('Top forms', 'vuloform')} titleIcon="form" link={{ label: __('All forms', 'vuloform'), href: tabUrl('forms') }}>
-								{!overview && <Skeleton size="block" />}
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === overview.top_forms.length && (
 									<EmptyState
 										compact

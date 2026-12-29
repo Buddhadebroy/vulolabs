@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent, CardComponent } from '@zyra/components';
-import { EmptyState, Segmented, Skeleton } from '../../components/ui';
+import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent } from '@zyra/components';
+import { EmptyState, Segmented } from '../../components/ui';
 import HistoryEmptySample from './HistoryEmptySample';
 import HistoryDetailPanel from './HistoryDetailPanel';
 import HistoryTimeline from './HistoryTimeline';
@@ -369,9 +369,9 @@ const HistoryTab = () => {
 						)}
 						{isLoading && 0 === rows.length && !error && (
 							<>
-								<Skeleton />
-								<Skeleton />
-								<Skeleton />
+								<SkeletonComponent variant="rectangular" height={3} />
+								<SkeletonComponent variant="rectangular" height={3} />
+								<SkeletonComponent variant="rectangular" height={3} />
 							</>
 						)}
 						{isEmpty && isFiltered && (

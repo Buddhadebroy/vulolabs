@@ -1,7 +1,6 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
-import { Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { formatAffected } from '../../components/Issues/issuesTypes';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -41,7 +40,7 @@ const IssueStartersCard: React.FC<{
 			title={__('Start from an issue', 'vulopilot')}
 			desc={__('Most urgent first. Ask the AI how to fix one.', 'vulopilot')}
 		>
-			{isLoading && <Skeleton />}
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
 				<p className="vp-rail-note">{__('No open issues. Run a scan any time to check again.', 'vulopilot')}</p>
 			)}

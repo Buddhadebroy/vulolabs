@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
@@ -17,7 +17,6 @@ import {
 	Pill,
 	SectionHead,
 	Segmented,
-	Skeleton,
 	greeting,
 	percentChange,
 } from '../components/ui';
@@ -540,7 +539,7 @@ const Dashboard = () => {
 						{/* 2. What needs doing, and what would help most. */}
 						<div className="zyra-row">
 							<CardComponent title={__('Needs you', 'vulomail')} titleIcon="notification" desc={__('Most urgent first. Clear these so your provider keeps accepting messages.', 'vulomail')}>
-								{!overview && <Skeleton size="block" />}
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === needs.length && (
 									<EmptyState
 										compact
@@ -563,7 +562,7 @@ const Dashboard = () => {
 								)}
 							</CardComponent>
 							<CardComponent title={__('Get more from VuloMail', 'vulomail')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vulomail')}>
-								{!overview && <Skeleton size="block" />}
+								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{ideas.length > 0 && (
 									<ul className="zyra-list">
 										{ideas.map(({ id, ...item }) => (
@@ -618,7 +617,7 @@ const Dashboard = () => {
 									/>
 								</>
 							) : (
-								[0, 1, 2, 3].map((index) => <Skeleton key={index} size="block" />)
+								[0, 1, 2, 3].map((index) => <SkeletonComponent key={index} variant="rectangular" height={7} />)
 							)}
 						</KpiGrid>
 
@@ -649,7 +648,7 @@ const Dashboard = () => {
 									/>
 								}
 							>
-								{series.length > 0 ? <TrendChart series={series} metric={metric} /> : <Skeleton size="chart" />}
+								{series.length > 0 ? <TrendChart series={series} metric={metric} /> : <SkeletonComponent variant="rectangular" height={12} />}
 							</CardComponent>
 
 							<CardComponent title={__('Sending through', 'vulomail')} titleIcon="link" link={{ label: __('Settings', 'vulomail'), href: settingsUrl('email') }}>
@@ -659,7 +658,7 @@ const Dashboard = () => {
 										<ChannelRow channel="sms" state={sms} icon="send" />
 									</ul>
 								) : (
-									<Skeleton size="block" />
+									<SkeletonComponent variant="rectangular" height={7} />
 								)}
 							</CardComponent>
 						</div>

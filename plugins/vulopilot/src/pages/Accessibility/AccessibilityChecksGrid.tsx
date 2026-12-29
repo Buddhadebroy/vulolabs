@@ -1,5 +1,6 @@
 import { __, sprintf, _n } from '@wordpress/i18n';
-import { IconTile, Pill, Skeleton } from '../../components/ui';
+import { SkeletonComponent } from '@zyra/components';
+import { IconTile, Pill } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { ACCESSIBILITY_CHECKS } from './accessibilityChecks';
 
@@ -60,7 +61,7 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 			{isLoading ? (
 				<div className="vp-a11y-checks-loading">
 					{CHECKS.map((check) => (
-						<Skeleton key={check.key} />
+						<SkeletonComponent key={check.key} variant="rectangular" height={3} />
 					))}
 				</div>
 			) : (

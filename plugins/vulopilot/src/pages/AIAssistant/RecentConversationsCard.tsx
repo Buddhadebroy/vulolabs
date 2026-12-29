@@ -1,9 +1,8 @@
 /* global vulopilotAppLocalizer */
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent, CardComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, SkeletonComponent } from '@zyra/components';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { Skeleton } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { ChatMarkdown } from '../../components/ChatMarkdown';
 import { ChatMessage } from '../../components/ChatComposerCard';
@@ -98,7 +97,7 @@ const RecentConversationsCard: React.FC<{
 			desc={__('Pick up where you left off.', 'vulopilot')}
 			link={{ label: __('History', 'vulopilot'), href: '?page=vulopilot#&tab=reports&subtab=history' }}
 		>
-			{isLoading && <Skeleton />}
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && error && <p className="vp-rail-note is-bad">{error}</p>}
 			{!isLoading && !error && 0 === data.length && (
 				<p className="vp-rail-note">{__('Your conversations show up here, so you can come back to them.', 'vulopilot')}</p>

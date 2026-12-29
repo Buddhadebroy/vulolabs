@@ -1,6 +1,6 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
-import { IconTile, Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
+import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
 
@@ -31,7 +31,7 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 			}
 		>
 			{isLoading && !data ? (
-				<Skeleton size="block" />
+				<SkeletonComponent variant="rectangular" height={7} />
 			) : (
 				<ul className="vp-setup-checks">
 					{checks.map((check) => (

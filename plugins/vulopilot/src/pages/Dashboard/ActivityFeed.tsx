@@ -1,8 +1,7 @@
 /* global vulopilotAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
-import { Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 import type { HistoryRow } from '../../services/historyTypes';
@@ -25,7 +24,7 @@ const ActivityFeed: React.FC = () => {
 			desc={__('Scans, fixes and AI actions, newest first.', 'vulopilot')}
 			link={{ label: __('History', 'vulopilot'), href: historyUrl() }}
 		>
-			{isLoading && <Skeleton />}
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
 				<p className="vp-rail-note">{__('Nothing yet. Scans, fixes and AI actions show up here as they happen.', 'vulopilot')}</p>
 			)}

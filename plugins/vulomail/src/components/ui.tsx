@@ -15,7 +15,6 @@ export const {
 	KpiGrid,
 	Pill,
 	EmptyState,
-	Skeleton,
 	greeting,
 } = createUiKit(() => ({
 	morning: __('Good morning', 'vulomail'),

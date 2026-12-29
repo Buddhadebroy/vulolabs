@@ -2,7 +2,11 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { NoticeComponent, CardComponent } from '@zyra/components';
+import {
+	NoticeComponent,
+	CardComponent,
+	SkeletonComponent,
+} from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
 import { errorNoticeHtml } from '../services/errorHelp';
@@ -14,13 +18,7 @@ import type {
 	ConnectionsPayload,
 	TestResult,
 } from '../services/types';
-import {
-	EmptyState,
-	IconTile,
-	Pill,
-	Segmented,
-	Skeleton,
-} from '../components/ui';
+import { EmptyState, IconTile, Pill, Segmented } from '../components/ui';
 import type { Status, Tone } from '../components/ui';
 
 interface Check {
@@ -620,9 +618,18 @@ const Tools = () => {
 					)}
 					{!checks && !error && (
 						<>
-							<Skeleton />
-							<Skeleton />
-							<Skeleton />
+							<SkeletonComponent
+								variant="rectangular"
+								height={3}
+							/>
+							<SkeletonComponent
+								variant="rectangular"
+								height={3}
+							/>
+							<SkeletonComponent
+								variant="rectangular"
+								height={3}
+							/>
 						</>
 					)}
 					{checks && (
@@ -697,7 +704,7 @@ const Tools = () => {
 							initialChannel={initialChannel}
 						/>
 					) : (
-						<Skeleton size="tall" />
+						<SkeletonComponent variant="rectangular" height={22} />
 					)}
 				</div>
 			</div>

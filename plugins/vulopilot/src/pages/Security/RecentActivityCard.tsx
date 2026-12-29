@@ -1,7 +1,6 @@
 /* global vulopilotAppLocalizer */
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
-import { Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { dayLabel, rowTime, rowTitle, toHistoryRow } from '../../services/historyTypes';
 
@@ -55,7 +54,7 @@ const RecentActivityCard = () => {
 			desc={__('Security checks and alerts, newest first.', 'vulopilot')}
 			link={{ label: __('History', 'vulopilot'), href: historyUrl() }}
 		>
-			{isLoading && <Skeleton />}
+			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
 				<p className="vp-rail-note">{__('Nothing yet. Security checks and alerts show up here as they happen.', 'vulopilot')}</p>
 			)}

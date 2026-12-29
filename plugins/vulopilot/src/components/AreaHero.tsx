@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { StatusRowListComponent } from '@zyra/components';
-import { ScoreRing, Skeleton, scoreTone } from './ui';
+import { StatusRowListComponent, SkeletonComponent } from '@zyra/components';
+import { ScoreRing, scoreTone } from './ui';
 import type { FindingGroup } from './Issues/issuesTypes';
 import type { IssueArea } from '../pages/AIAssistant/IssuesList';
 import { getRating } from '../pages/Dashboard/scoring';
@@ -85,8 +85,8 @@ const AreaHero = ({
 	if (isLoading) {
 		return (
 			<section className="vp-hero is-loading" aria-busy="true">
-				<Skeleton size="hero" />
-				<Skeleton size="block" />
+				<SkeletonComponent variant="rectangular" height={5.5} />
+				<SkeletonComponent variant="rectangular" height={7} />
 			</section>
 		);
 	}

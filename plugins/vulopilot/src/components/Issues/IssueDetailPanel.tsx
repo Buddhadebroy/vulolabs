@@ -3,14 +3,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { PopupComponent, ClipboardComponent, CardComponent } from '@zyra/components';
+import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import ShowProPopup from '../../components/Popup/Popup';
 import { formatWpDate } from '../../services/formatWpDate';
 import { CATEGORY_LABELS, formatAffected, getObjectTypeNoun, FindingGroup } from './issuesTypes';
 import { FixOutcome } from '../../services/showFixOutcome';
 import { useFixNotice } from '../../services/useFixNotice';
-import { EmptyState, Skeleton } from '../ui';
+import { EmptyState } from '../ui';
 import './IssueDetailPanel.scss';
 
 interface BatchFixOutcome extends Omit<FixOutcome, 'noFixAvailable'> {
@@ -559,7 +559,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 				<span>{group.count}</span>
 			</h4>
 
-			{isLoadingAffected && <Skeleton />}
+			{isLoadingAffected && <SkeletonComponent variant="rectangular" height={3} />}
 
 			{!isLoadingAffected && affectedItems && 0 === affectedItems.length && (
 				<p className="vp-issue-note">{__('No individual findings could be loaded for this group right now.', 'vulopilot')}</p>

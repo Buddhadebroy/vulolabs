@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { Skeleton } from '../../components/ui';
+import { SkeletonComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { ACCESSIBILITY_SCANNER_IDS } from './accessibilityChecks';
 import AccessibilityChecksGrid from './AccessibilityChecksGrid';
@@ -112,7 +112,7 @@ const AccessibilityHeroCard = ({ onReviewIssues }: AccessibilityHeroCardProps) =
 						)}
 					</>
 				) : (
-					<Skeleton size="hero" />
+					<SkeletonComponent variant="rectangular" height={5.5} />
 				)}
 			</div>
 			<AccessibilityChecksGrid onReview={onReviewIssues} />

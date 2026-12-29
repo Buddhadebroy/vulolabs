@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { ChartComponent, CardComponent } from '@zyra/components';
-import { Delta, EmptyState, Segmented, Skeleton, scoreTone } from '../../components/ui';
+import { ChartComponent, CardComponent, SkeletonComponent } from '@zyra/components';
+import { Delta, EmptyState, Segmented, scoreTone } from '../../components/ui';
 import ProSample from '../../components/ProSample/ProSample';
 import { useApiList } from '../../services/useApiList';
 import { useFilterSlot } from '../../services/useFilterSlot';
@@ -65,7 +65,7 @@ const SecurityTrendCard = () => {
 	let body;
 
 	if (isLoading && 0 === snapshots.length) {
-		body = <Skeleton size="chart" />;
+		body = <SkeletonComponent variant="rectangular" height={12} />;
 	} else if (0 === snapshots.length) {
 		body = (
 			<EmptyState

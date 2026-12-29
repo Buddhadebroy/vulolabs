@@ -1,9 +1,9 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { StatusRowListComponent } from '@zyra/components';
+import { StatusRowListComponent, SkeletonComponent } from '@zyra/components';
 import type { StatusRowTone } from '@zyra/components';
-import { ScoreRing, Skeleton, scoreTone } from '../../components/ui';
+import { ScoreRing, scoreTone } from '../../components/ui';
 import { getAreaScores, getRating, getRatingSummary } from './scoring';
 import type { DashboardSummary } from '../../dashboard-widgets/types';
 
@@ -29,8 +29,8 @@ const HealthHero: React.FC<{
 	if (isLoading) {
 		return (
 			<section className="vp-hero is-loading" aria-busy="true">
-				<Skeleton size="hero" />
-				<Skeleton size="block" />
+				<SkeletonComponent variant="rectangular" height={5.5} />
+				<SkeletonComponent variant="rectangular" height={7} />
 			</section>
 		);
 	}

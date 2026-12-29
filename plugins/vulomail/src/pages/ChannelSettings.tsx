@@ -7,10 +7,11 @@ import {
 	type SaveStatus,
 	SettingToggle,
 	CardComponent,
+	SkeletonComponent,
 } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import ConnectionForm from './ConnectionForm';
-import { EmptyState, IconTile, Pill, Skeleton } from '../components/ui';
+import { EmptyState, IconTile, Pill } from '../components/ui';
 import type { Status } from '../components/ui';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -196,9 +197,9 @@ const ChannelSettings = ({
 	if (!settings || !connections) {
 		return (
 			<div className="zyra-page vm-set" aria-busy="true">
-				<Skeleton size="hero" />
-				<Skeleton size="block" />
-				<Skeleton size="block" />
+				<SkeletonComponent variant="rectangular" height={5.5} />
+				<SkeletonComponent variant="rectangular" height={7} />
+				<SkeletonComponent variant="rectangular" height={7} />
 			</div>
 		);
 	}

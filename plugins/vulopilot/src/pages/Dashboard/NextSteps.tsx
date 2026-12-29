@@ -2,9 +2,9 @@
 import React, { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { NoticeManager, CardComponent } from '@zyra/components';
+import { NoticeManager, CardComponent, SkeletonComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { EmptyState, Segmented, Skeleton } from '../../components/ui';
+import { EmptyState, Segmented } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 import { getCategoryTabHash } from '../../services/getCategoryTabLink';
@@ -147,9 +147,9 @@ const NextSteps: React.FC<{
 		>
 			{isLoading && (
 				<div className="vp-steps-body">
-					<Skeleton />
-					<Skeleton />
-					<Skeleton />
+					<SkeletonComponent variant="rectangular" height={3} />
+					<SkeletonComponent variant="rectangular" height={3} />
+					<SkeletonComponent variant="rectangular" height={3} />
 				</div>
 			)}
 

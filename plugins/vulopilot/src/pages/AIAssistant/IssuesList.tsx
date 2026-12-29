@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
-import { CardComponent } from '@zyra/components';
-import { EmptyState, Segmented, Skeleton } from '../../components/ui';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
+import { EmptyState, Segmented } from '../../components/ui';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import {
 	CATEGORY_LABELS,
@@ -301,10 +301,10 @@ const IssuesList: React.FC<IssuesListProps> = ({
 	} else if (loading && 0 === rows.length) {
 		body = (
 			<div className="vp-steps-body">
-				<Skeleton />
-				<Skeleton />
-				<Skeleton />
-				<Skeleton />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
+				<SkeletonComponent variant="rectangular" height={3} />
 			</div>
 		);
 	} else if (0 === rows.length) {

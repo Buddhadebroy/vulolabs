@@ -1,7 +1,6 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
-import { Skeleton } from '../components/ui';
+import { CardComponent, SkeletonComponent } from '@zyra/components';
 
 interface DashboardWidgetProps {
 	title: React.ReactNode;
@@ -61,7 +60,7 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
 			)
 		}
 	>
-		{isLoading ? <Skeleton size="block" /> : children}
+		{isLoading ? <SkeletonComponent variant="rectangular" height={7} /> : children}
 	</CardComponent>
 );
 
