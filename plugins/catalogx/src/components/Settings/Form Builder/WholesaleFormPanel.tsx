@@ -1,10 +1,9 @@
 /* global catalogxAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, FormGroupComponent, FormGroupWrapperComponent, NoticeComponent } from '@zyra/components';
+import { CardComponent, FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, ProPopupComponent } from '@zyra/components';
 import { TextInput } from '@zyra/inputs';
 import { FormPreview, useVuloFormPreview } from 'zyra';
-import ShowProPopup from '../../Popup/Popup';
 import { vuloFormPreviewLabels } from '../../../services/vuloFormPreviewLabels';
 
 /** Settings → Wholesale: default name/email fields shown when VuloForm isn't active. */
@@ -109,7 +108,7 @@ const WholesaleFormPanel: React.FC = () => {
 
 	if (!catalogxAppLocalizer.is_data_populated || !wholesale) {
 		return (
-			<ShowProPopup
+			<ProPopupComponent
 				feature={{
 					title: __('Wholesale form builder', 'woocommerce-catalog-enquiry'),
 					description: __(

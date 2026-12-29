@@ -1,10 +1,9 @@
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput, SelectInput } from '@zyra/inputs';
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { DAY_OPTIONS } from './reportsOverview';
-import ShowProPopup from '../../components/Popup/Popup';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import { REPORTS_FEATURE } from './ReportsProPreview';
 
@@ -48,7 +47,7 @@ const ReportsOverviewActions = ({
 					height="auto"
 					position="lightbox"
 				>
-					<ShowProPopup feature={REPORTS_FEATURE} />
+					<ProPopupComponent feature={REPORTS_FEATURE} />
 				</PopupComponent>
 			</>
 		);

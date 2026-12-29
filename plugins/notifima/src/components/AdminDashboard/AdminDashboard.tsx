@@ -5,11 +5,11 @@ import {
 	NavigatorHeaderComponent,
 	PopupComponent,
 	TabsComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import ShowProPopup from '../Popup/Popup';
 import FreeVsProTab from './FreeVsProTab';
 import DashboardTab from './DashboardTab';
 
@@ -140,7 +140,7 @@ const AdminDashboard = () => {
 					width={46}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 		</>

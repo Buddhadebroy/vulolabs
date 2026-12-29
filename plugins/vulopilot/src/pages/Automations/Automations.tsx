@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, CardComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, CardComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../../components/Popup/Popup';
 import { SectionHead } from '../../components/ui';
 import { DOCS_URL } from '../../services/links';
 import BuiltinAutomations from './BuiltinAutomations';
@@ -55,7 +54,7 @@ const Automations = () => {
 			</ContainerComponent>
 
 			<PopupComponent open={isProPopupOpen} onClose={() => setIsProPopupOpen(false)} width={46} height="auto" position="lightbox">
-				<ShowProPopup feature={CUSTOM_AUTOMATIONS} />
+				<ProPopupComponent feature={CUSTOM_AUTOMATIONS} />
 			</PopupComponent>
 		</>
 	);

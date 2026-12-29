@@ -2,11 +2,11 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent, CardComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
+import { VuloCloudInlineNotice, VuloCloudPopup } from '../../components/VuloCloud';
 import ContentToolPopup from './ContentToolPopup';
 import ProSample from '../../components/ProSample/ProSample';
-import ShowProPopup, { VuloCloudInlineNotice } from '../../components/Popup/Popup';
 import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import { useFilterSlot, useIsRouteRegistered } from '../../services/useFilterSlot';
@@ -149,7 +149,7 @@ const useToolOpener = () => {
 
 	const connectPopup = (
 		<PopupComponent open={isConnectOpen} onClose={() => setIsConnectOpen(false)} width={22} height="auto" position="lightbox">
-			<ShowProPopup vulocloud />
+			<VuloCloudPopup />
 		</PopupComponent>
 	);
 
@@ -271,7 +271,7 @@ export const MoreToolsCard = () => {
 			)}
 			{connectPopup}
 			<PopupComponent open={isModuleOffOpen} onClose={() => setIsModuleOffOpen(false)} width={31.25} height="auto" position="lightbox">
-				<ShowProPopup moduleName="content-optimization" />
+				<ProPopupComponent moduleName="content-optimization" />
 			</PopupComponent>
 		</CardComponent>
 	);

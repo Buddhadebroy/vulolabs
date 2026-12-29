@@ -1,9 +1,8 @@
 /* global vulopilotAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, PopupComponent } from '@zyra/components';
+import { CardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import DummyDataNotice from '../../components/DummyDataNotice';
-import ShowProPopup from '../../components/Popup/Popup';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import './SeoVisibility.scss';
@@ -68,9 +67,9 @@ const VisibilityBySourceCard = () => {
 				position="lightbox"
 			>
 				{vulopilotAppLocalizer.is_data_populated ? (
-					<ShowProPopup moduleName="geo-analysis" />
+					<ProPopupComponent moduleName="geo-analysis" />
 				) : (
-					<ShowProPopup />
+					<ProPopupComponent />
 				)}
 			</PopupComponent>
 		</>

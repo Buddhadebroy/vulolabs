@@ -1,8 +1,8 @@
 /* global catalogxAppLocalizer */
 import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import { ProPopupComponent } from '@zyra/components';
 import { EmailPreview, useVuloMailTemplatePreview } from 'zyra';
-import ShowProPopup from '../../Popup/Popup';
 
 /** Sample values so the admin preview reads like a real wholesale email instead of raw `{tag}` placeholders. */
 const demoTags = {
@@ -45,7 +45,7 @@ const WholesaleEmailPanel: React.FC = () => {
 
 	if (!catalogxAppLocalizer.is_data_populated || !wholesale) {
 		return (
-			<ShowProPopup
+			<ProPopupComponent
 				feature={{
 					title: __('Wholesale email customizer', 'woocommerce-catalog-enquiry'),
 					description: __(

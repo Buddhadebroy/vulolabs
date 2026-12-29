@@ -1,14 +1,19 @@
 /* global notifimaAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, PopupComponent, LinkRowListComponent,
+import {
+	CardComponent,
+	NoticeManager,
+	PopupComponent,
+	LinkRowListComponent,
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
+import { PRO_FEATURES } from '../../services/pro';
 import axios from 'axios';
 import catalogx from '../../assets/images/catalogx.png';
 import multivendorx from '../../assets/images/multivendorx.png';
-import ShowProPopup, { PRO_FEATURES } from '../Popup/Popup';
 import Insights from './Insights';
 import {
 	ACCOUNT_URL,
@@ -232,10 +237,10 @@ const DashboardTab: React.FC<object> = () => {
 			<FeatureHighlightListComponent
 				className="nf-dash-pro-features"
 				items={PRO_FEATURES.slice(0, 6).map((feature) => ({
-					id: feature.name,
+					id: feature.title,
 					icon: feature.icon,
-					name: feature.name,
-					desc: feature.desc,
+					name: feature.title,
+					desc: feature.description,
 				}))}
 			/>
 			{proPopupOpen && (
@@ -246,7 +251,7 @@ const DashboardTab: React.FC<object> = () => {
 					width={46}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 		</CardComponent>

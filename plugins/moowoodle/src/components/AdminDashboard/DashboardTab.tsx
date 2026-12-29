@@ -7,12 +7,12 @@ import {
 	LinkRowListComponent,
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import catalogx from '../../assets/images/catalogx.png';
 import notifima from '../../assets/images/notifima.png';
-import ShowProPopup from '../Popup/Popup';
 import Insights from './Insights';
 import { ACCOUNT_URL, CONTACT_URL, DOCS_URL, UTM } from '../../services/links';
 
@@ -303,7 +303,7 @@ const DashboardTab: React.FC<object> = () => {
 					width={46}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 		</CardComponent>

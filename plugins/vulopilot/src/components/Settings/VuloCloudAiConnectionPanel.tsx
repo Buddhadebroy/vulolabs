@@ -7,9 +7,9 @@ import {
 	NoticeManager,
 	PopupComponent,
 	CardComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../Popup/Popup';
 
 interface VuloCloudStatus {
 	connected: boolean;
@@ -202,17 +202,17 @@ const VuloCloudAiConnectionPanel = () => {
 				width={31.25}
 				height="auto"
 			>
-				<ShowProPopup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Disconnect VuloCloud', 'vulopilot')}
-					confirmMessage={__(
+					message={__(
 						'Disconnect this site from VuloCloud? AI features that rely on your Organization’s key will stop working until you connect again.',
 						'vulopilot'
 					)}
-					confirmYesText={__('Disconnect', 'vulopilot')}
-					confirmNoText={__('Cancel', 'vulopilot')}
+					confirmText={__('Disconnect', 'vulopilot')}
+					cancelText={__('Cancel', 'vulopilot')}
 					onConfirm={handleConfirmDisconnectVulocloud}
 					onCancel={() => setShowVulocloudDisconnectConfirm(false)}
+					confirmIcon="link"
 				/>
 			</PopupComponent>
 		</>

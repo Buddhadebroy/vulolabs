@@ -9,8 +9,7 @@ import {
 	SectionComponent,
 	SettingRowComponent
 } from '@zyra/inputs';
-import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager, PopupComponent, SettingToggle } from '@zyra/components';
-import ShowProPopup from '../../Popup/Popup';
+import { FormGroupComponent, FormGroupWrapperComponent, NoticeComponent, NoticeManager, PopupComponent, SettingToggle, ProPopupComponent } from '@zyra/components';
 import { useSetting } from '../../../contexts/SettingContext';
 
 const STATUS_LABELS = { active: __('Active', 'vulopilot'), inactive: __('Inactive', 'vulopilot') };
@@ -501,7 +500,7 @@ const SecurityPanel = () => {
 				height="auto"
 				position="lightbox"
 			>
-				<ShowProPopup moduleName="website-security" />
+				<ProPopupComponent moduleName="website-security" />
 			</PopupComponent>
 		</>
 	);

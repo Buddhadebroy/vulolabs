@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import {
-    ColumnComponent,
-    ContainerComponent,
-    InformationItemComponent,
-    NavigatorHeaderComponent,
+	ColumnComponent,
+	ContainerComponent,
+	InformationItemComponent,
+	NavigatorHeaderComponent,
+	ProPopupDialog,
+	type ProFeature,
 } from '@zyra/components';
 import { TableCard } from '@zyra/table';
-import { type ProFeature, ProPopupDialog } from '../Popup/Popup';
 import ListGate from '../Popup/ListGate';
 import useNoRecordsYet from '../Popup/useNoRecordsYet';
 import { __ } from '@wordpress/i18n';
@@ -165,7 +166,7 @@ const QuoteRequests = () => {
     return (
         <>
             {openPopup && (
-                <ProPopupDialog onClose={() => setopenPopup(false)} feature={FEATURE} moduleName="quote" />
+                <ProPopupDialog onClose={() => setopenPopup(false)} feature={FEATURE} moduleName={catalogxAppLocalizer.is_data_populated ? 'quote' : undefined} />
             )}
             <NavigatorHeaderComponent
                 headerIcon="quote"

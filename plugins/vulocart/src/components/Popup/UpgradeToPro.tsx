@@ -1,7 +1,6 @@
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
-import Popup, { type ProFeature } from './Popup';
+import { PopupComponent, ProPopupComponent, type ProFeature } from '@zyra/components';
 
 interface UpgradeToProProps {
 	className?: string;
@@ -14,7 +13,7 @@ interface UpgradeToProProps {
 /**
  * Every "Upgrade to Pro" in the admin: opens the Pro popup (what Pro adds, with the buy button) in place, instead of
  * sending the store owner off to the shop before they have seen what they would get. The same popup zyra opens for a
- * locked setting (Popup.tsx's default branch).
+ * locked setting (ProPopupComponent's upgrade variant).
  */
 export function UpgradeToPro( { className = 'admin-btn btn-purple-bg', label = __( 'Upgrade to Pro', 'vulocart' ), icon, feature }: UpgradeToProProps ) {
 	const [ open, setOpen ] = useState( false );
@@ -27,7 +26,7 @@ export function UpgradeToPro( { className = 'admin-btn btn-purple-bg', label = _
 			</button>
 			{ open && (
 				<PopupComponent position="lightbox" open onClose={ () => setOpen( false ) } width={ 46 } height="auto">
-					<Popup feature={ feature } />
+					<ProPopupComponent feature={ feature } />
 				</PopupComponent>
 			) }
 		</>

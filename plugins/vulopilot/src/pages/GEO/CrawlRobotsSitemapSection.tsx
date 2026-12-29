@@ -14,11 +14,11 @@ import {
 	PopupComponent,
 	SectionComponent,
 	TypographyComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
 import { useFindingsTable } from '../../services/useFindingsTable';
-import ShowProPopup from '../../components/Popup/Popup';
 import './SeoVisibility.scss';
 
 const nonceHeaders = { headers: { 'X-WP-Nonce': vulopilotAppLocalizer.nonce } };
@@ -778,7 +778,7 @@ const CrawlRobotsSitemapSection = () => {
 			</ContainerComponent>
 
 			<PopupComponent open={isProPopupOpen} onClose={closeProPopup} width={31.25} height="auto" position="lightbox">
-				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.is_data_populated ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 			<PopupComponent
 				open={isRobotsTxtProPopupOpen}
@@ -787,7 +787,7 @@ const CrawlRobotsSitemapSection = () => {
 				height="auto"
 
 			>
-				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.is_data_populated ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 			<PopupComponent
 				open={isSitemapProPopupOpen}
@@ -796,7 +796,7 @@ const CrawlRobotsSitemapSection = () => {
 				height="auto"
 
 			>
-				{vulopilotAppLocalizer.is_data_populated ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{vulopilotAppLocalizer.is_data_populated ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 
 			{blockedPagesViewPopup}

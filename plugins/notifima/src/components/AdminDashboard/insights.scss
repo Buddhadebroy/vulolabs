@@ -17,8 +17,7 @@ $nf-info-bg: #eff6ff;
 	--nf-good-soft: #{$nf-good-bg};
 }
 
-.admin-main-wrapper .nf-insights,
-.admin-main-wrapper .nf-insights-stack {
+.admin-main-wrapper .nf-insights {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
@@ -55,131 +54,6 @@ $nf-info-bg: #eff6ff;
 		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 		box-shadow: none;
-	}
-}
-
-.admin-main-wrapper .nf-insights-empty {
-	color: $sub-text-color;
-	font-size: 0.875rem;
-	line-height: 1.5;
-}
-
-// ---- Setup ----
-// One vertical list: done steps are a checked line, the step to do now is the only one with text and a button, later
-// steps wait in grey. It replaces a separate "not connected" banner: the first step is the connection.
-.admin-main-wrapper .nf-insights-steps {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	> li {
-		position: relative;
-		display: flex;
-		gap: 0.875rem;
-		padding: 0 0 1.25rem;
-
-		&:last-child {
-			padding-bottom: 0;
-		}
-
-		// The rail between markers.
-		&:not(:last-child)::before {
-			content: "";
-			position: absolute;
-			top: 1.75rem;
-			bottom: 0.25rem;
-			left: 0.8125rem;
-			width: 1px;
-			background: $border-color;
-		}
-	}
-}
-
-.admin-main-wrapper .nf-insights-step-marker {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	width: 1.625rem;
-	height: 1.625rem;
-	border: 1px solid $border-color;
-	border-radius: 50%;
-	background: $background-white;
-	color: $sub-text-color;
-	font-size: 0.75rem;
-	font-weight: 600;
-}
-
-.admin-main-wrapper .nf-insights-step-body {
-	flex: 1;
-	min-width: 0;
-	padding-top: 0.1875rem;
-
-	strong {
-		display: block;
-		color: $text-color;
-		font-size: 0.875rem;
-		font-weight: 600;
-		line-height: 1.4;
-	}
-
-	p {
-		max-width: 36rem;
-		margin-top: 0.25rem;
-		color: $sub-text-color;
-		font-size: 0.8125rem;
-		line-height: 1.55;
-	}
-}
-
-.admin-main-wrapper .nf-insights-steps > li.is-current .nf-insights-step-marker {
-	border-color: $theme-color;
-	color: $theme-color;
-}
-
-.admin-main-wrapper .nf-insights-steps > li.is-done .nf-insights-step-marker {
-	border-color: transparent;
-	background: $nf-good-bg;
-	color: $nf-good;
-}
-
-.admin-main-wrapper .nf-insights-steps > li:is(.is-todo, .is-done) .nf-insights-step-body strong {
-	color: $sub-text-color;
-	font-weight: 500;
-}
-
-.admin-main-wrapper .nf-insights-step-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 1rem;
-	margin-top: 0.75rem;
-}
-
-.admin-main-wrapper .nf-insights-progress {
-	overflow: hidden;
-	width: 8rem;
-	height: 0.25rem;
-	border-radius: 999px;
-	background: $border-color-soft;
-
-	span {
-		display: block;
-		height: 100%;
-		border-radius: 999px;
-		background: $theme-color;
-	}
-}
-
-.admin-main-wrapper .nf-insights-clear {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: $sub-text-color;
-	font-size: 0.875rem;
-
-	i {
-		color: $nf-good;
 	}
 }
 
@@ -237,35 +111,6 @@ $nf-info-bg: #eff6ff;
 	}
 }
 
-.admin-main-wrapper .nf-insights-meter {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-	font-variant-numeric: tabular-nums;
-}
-
-.admin-main-wrapper .nf-insights-meter-bar {
-	flex: 1;
-
-	// On a phone the number alone is enough; the bar crowds the product name.
-	@media (width <= 600px) {
-		display: none;
-	}
-
-	max-width: 8rem;
-	height: 0.375rem;
-	border-radius: 999px;
-	background: $border-color-soft;
-	overflow: hidden;
-
-	span {
-		display: block;
-		height: 100%;
-		border-radius: inherit;
-		background: $theme-color;
-	}
-}
-
 // "All products →" in a card's header.
 .admin-main-wrapper .nf-insights-more {
 	display: inline-flex;
@@ -318,127 +163,7 @@ $nf-info-bg: #eff6ff;
 	}
 }
 
-.admin-main-wrapper .nf-insights-dot {
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: 50%;
-
-	&.is-good {
-		background: $nf-good;
-	}
-
-	&.is-off {
-		background: #9ca3af;
-	}
-}
-
 // ---- Latest subscribers ----
-.admin-main-wrapper .nf-insights-recent li {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	padding: 0.625rem 0;
-
-	+ li {
-		border-top: 1px solid $border-color-soft;
-	}
-}
-
-.admin-main-wrapper .nf-insights-avatar {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 50%;
-	background: #f4eefb;
-	color: $theme-color;
-	font-size: 0.8125rem;
-	font-weight: 700;
-}
-
-.admin-main-wrapper .nf-insights-recent-text {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	min-width: 0;
-
-	strong,
-	span {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	strong {
-		color: $text-color;
-		font-size: 0.875rem;
-		font-weight: 600;
-	}
-
-	span {
-		color: $sub-text-color;
-		font-size: 0.8125rem;
-	}
-}
-
-.admin-main-wrapper .nf-insights-recent-meta {
-	display: flex;
-	flex: none;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 0.125rem;
-
-	time {
-		color: #8a8fa0;
-		font-size: 0.75rem;
-	}
-}
-
-.admin-main-wrapper .nf-insights-status-tag {
-	padding: 0.0625rem 0.5rem;
-	border-radius: 999px;
-	font-size: 0.6875rem;
-	font-weight: 600;
-
-	&.is-subscribed {
-		background: $nf-good-bg;
-		color: $nf-good;
-	}
-
-	&.is-notification_sent {
-		background: #eff6ff;
-		color: #1d4ed8;
-	}
-
-	&.is-notification_failed {
-		background: $nf-critical-bg;
-		color: $nf-critical;
-	}
-
-	&.is-unsubscribed {
-		background: #f3f4f6;
-		color: #4b5563;
-	}
-
-	// Stock state in the most-wanted table: red while shoppers are still waiting on it.
-	&.is-instock {
-		background: $nf-good-bg;
-		color: $nf-good;
-	}
-
-	&.is-outofstock {
-		background: $nf-critical-bg;
-		color: $nf-critical;
-	}
-
-	&.is-onbackorder,
-	&.is-unknown {
-		background: #f3f4f6;
-		color: #4b5563;
-	}
-}
 
 .admin-main-wrapper .nf-insights-failed {
 	display: flex;
@@ -586,14 +311,6 @@ $nf-info-bg: #eff6ff;
 	}
 }
 
-.admin-main-wrapper .nf-insights-connected {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	color: $text-color;
-	font-weight: 500;
-}
-
 // New figures on their way: keep the old ones, dimmed.
 .admin-main-wrapper .nf-insights-refreshing {
 	opacity: 0.55;
@@ -609,18 +326,6 @@ $nf-info-bg: #eff6ff;
 	white-space: nowrap;
 }
 
-// "Show all 6" under the attention list.
-.admin-main-wrapper .nf-insights-toggle {
-	margin: 0.75rem 0 0;
-	padding: 0;
-	border: 0;
-	background: none;
-	font: inherit;
-	font-size: 0.8125rem;
-	font-weight: 500;
-	cursor: pointer;
-}
-
 // The setup row: "Get Notifima ready" 60%, the team's plugins 40%. Between zyra's 12 columns (7/5 is 58/42), so
 // set here; on a phone zyra's own full-width rule (!important) still stacks them.
 .admin-main-wrapper .nf-insights-grid > .nf-col-60 {
@@ -631,4 +336,9 @@ $nf-info-bg: #eff6ff;
 .admin-main-wrapper .nf-insights-grid > .nf-col-40 {
 	flex: 0 0 calc(40% - 0.5rem);
 	max-width: calc(40% - 0.5rem);
+}
+
+// The site name keeps its own capitals.
+.admin-main-wrapper .nf-insights-toolbar .admin-badge {
+	text-transform: none;
 }

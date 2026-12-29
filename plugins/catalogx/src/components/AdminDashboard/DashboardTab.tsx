@@ -1,14 +1,17 @@
 /* global catalogxAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { CardComponent, NoticeManager, LinkRowListComponent,
+import {
+	CardComponent,
+	NoticeManager,
+	LinkRowListComponent,
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
+	ProPopupDialog,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import multivendorxIcon from '../../assets/images/multivendorx-icon.png';
 import notifimaIcon from '../../assets/images/notifima-icon.png';
-import { ProPopupDialog } from '../Popup/Popup';
 import Insights from './Insights';
 import {
 	ACCOUNT_URL,

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent, CardComponent } from '@zyra/components';
-import ShowProPopup from '../../components/Popup/Popup';
+import { PopupComponent, CardComponent, ProPopupComponent } from '@zyra/components';
 import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import './ReportsProPreview.scss';
@@ -184,7 +183,7 @@ const ReportsProPreview = () => {
 				height="auto"
 				position="lightbox"
 			>
-				<ShowProPopup feature={REPORTS_FEATURE} />
+				<ProPopupComponent feature={REPORTS_FEATURE} />
 			</PopupComponent>
 		</div>
 	);

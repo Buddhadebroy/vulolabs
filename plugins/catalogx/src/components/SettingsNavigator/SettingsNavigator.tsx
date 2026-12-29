@@ -14,9 +14,9 @@ import {
 	NavigatorComponent,
 	useCollapsibleMenu,
 	type SaveStatus,
+	ProPopupComponent,
 } from '@zyra/components';
 import { getTemplateData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 import PluginModules from '../Modules/Modules';
 
 type NavigatorType = 'settings';
@@ -216,7 +216,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 			setting={setting}
 			updateSetting={updateSetting}
 			modules={modules}
-			Popup={ShowProPopup}
+			Popup={ProPopupComponent}
 			// A tab opts in to the card-per-section layout with `groupBySections: true`.
 			groupBySections={settingModal?.groupBySections}
 			onSaveStatusChange={onSaveStatusChange}

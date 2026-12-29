@@ -2,9 +2,8 @@
 import type { ReactNode } from 'react';
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, ProPopupComponent, type ProFeature } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import Popup, { type ProFeature } from './Popup';
 import './pro-sample.scss';
 
 interface ProSampleProps {
@@ -59,7 +58,7 @@ export function ProSample( { children, feature, text, cta }: ProSampleProps ) {
 
 			{ open && (
 				<PopupComponent position="lightbox" open onClose={ () => setOpen( false ) } width={ 46 } height="auto">
-					<Popup feature={ feature } />
+					<ProPopupComponent feature={ feature } />
 				</PopupComponent>
 			) }
 		</div>

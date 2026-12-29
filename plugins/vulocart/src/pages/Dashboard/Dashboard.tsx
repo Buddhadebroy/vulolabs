@@ -5,11 +5,10 @@ import type { MouseEvent, ReactNode } from 'react';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { PopupComponent, CardComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent } from '@zyra/components';
 import { formatWpDate } from '../../services/formatWpDate';
 import { ModuleRequired, type EngineView } from '../../components/EngineScreen/EngineScreen';
 import { proLocked } from '../../components/Popup/ProSample';
-import Popup from '../../components/Popup/Popup';
 import { MigrationCard } from '../../components/Migration/MigrationCard';
 import './dashboard.scss';
 import { change as delta } from '../Reports/report';
@@ -707,7 +706,7 @@ function ProLine() {
 			} ) }
 			{ open && (
 				<PopupComponent position="lightbox" open onClose={ () => setOpen( false ) } width={ 46 } height="auto">
-					<Popup feature={ { title: ANALYTICS_VIEW.title, description: ANALYTICS_VIEW.description, icon: ANALYTICS_VIEW.icon } } />
+					<ProPopupComponent feature={ { title: ANALYTICS_VIEW.title, description: ANALYTICS_VIEW.description, icon: ANALYTICS_VIEW.icon } } />
 				</PopupComponent>
 			) }
 		</p>

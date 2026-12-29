@@ -2,8 +2,7 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { PopupComponent, CardComponent } from '@zyra/components';
-import ShowProPopup from '../../components/Popup/Popup';
+import { PopupComponent, CardComponent, ConfirmPopupComponent } from '@zyra/components';
 import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -329,19 +328,19 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 
 			<PopupComponent open={Boolean(confirming)} onClose={() => setConfirming(null)} width={28} height="auto" position="lightbox">
 				{confirming && (
-					<ShowProPopup
-						confirmMode
+					<ConfirmPopupComponent
 						title={confirming.title}
-						confirmMessage={
+						message={
 							<>
 								{confirming.confirm}{' '}
 								<a href="#&tab=site-health&subtab=backups">{__('Make a backup first', 'vulopilot')}</a>
 							</>
 						}
-						confirmYesText={confirming.button}
-						confirmNoText={__('Cancel', 'vulopilot')}
+						confirmText={confirming.button}
+						cancelText={__('Cancel', 'vulopilot')}
 						onConfirm={() => run(confirming)}
 						onCancel={() => setConfirming(null)}
+						confirmIcon="check"
 					/>
 				)}
 			</PopupComponent>

@@ -1,12 +1,12 @@
 /* global catalogxAppLocalizer */
 import { __ } from '@wordpress/i18n';
-import { ProPitchComponent } from '@zyra/components';
-import ShowProPopup, { LICENSES, PRO_FEATURES } from '../Popup/Popup';
+import { ProPitchComponent, ProPopupComponent } from '@zyra/components';
+import { LICENSES, PRO_FEATURES } from '../../services/pro';
 import { ACCOUNT_URL } from '../../services/links';
 
 /**
  * Settings → License without CatalogX Pro: zyra's ProPitchComponent with this plugin's texts. Features and plans come
- * from the Pro popup (Popup.tsx), so the two never disagree on what Pro costs or includes.
+ * from services/pro.ts, as the Pro popup does, so the two never disagree on what Pro costs or includes.
  */
 const ProPitch = () => (
 	<ProPitchComponent
@@ -24,8 +24,8 @@ const ProPitch = () => (
 			'woocommerce-catalog-enquiry'
 		)}
 		features={PRO_FEATURES.map((f) => ({
-			title: f.name,
-			description: f.desc,
+			title: f.title,
+			description: f.description,
 			icon: f.icon,
 		}))}
 		plans={LICENSES.map((plan) => ({
@@ -75,7 +75,7 @@ const ProPitch = () => (
 				),
 			},
 		]}
-		popupContent={<ShowProPopup />}
+		popupContent={<ProPopupComponent />}
 		labels={{
 			upgrade: __('Upgrade to Pro', 'woocommerce-catalog-enquiry'),
 			compare: __('Compare Free vs Pro', 'woocommerce-catalog-enquiry'),

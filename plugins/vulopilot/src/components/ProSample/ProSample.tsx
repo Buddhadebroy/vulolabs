@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, PopupComponent } from '@zyra/components';
+import { CardComponent, PopupComponent, ProPopupComponent, type ProFeature } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../Popup/Popup';
-import type { ProFeature } from '../Popup/Popup';
 
 interface ProSampleProps {
 	/** What the section shows with Pro: made-up content in the real section's shape. */
@@ -37,7 +35,7 @@ const ProSample = ({ children, feature, text, cta }: ProSampleProps) => {
 
 			{isOpen && (
 				<PopupComponent position="lightbox" open onClose={() => setIsOpen(false)} width={46} height="auto">
-					<ShowProPopup feature={feature} />
+					<ProPopupComponent feature={feature} />
 				</PopupComponent>
 			)}
 		</>

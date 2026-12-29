@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { CardComponent, ColumnComponent, ListComponent, ModuleGuardComponent, PopupComponent } from '@zyra/components';
+import { CardComponent, ColumnComponent, ListComponent, ModuleGuardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import type { EntitiesResponse } from './KnowledgeGraphSection';
 import { ENTITY_SETTINGS_URL } from './KnowledgeGraphSection';
@@ -10,7 +10,6 @@ import BusinessNameDetailsPanel from './BusinessNameDetailsPanel';
 import ProductDetailsPanel from './ProductDetailsPanel';
 import { useFilterSlot } from '../../../services/useFilterSlot';
 import { KnowledgeGraphDiagram } from './KnowledgeGraphDiagramCard';
-import ShowProPopup from '../../../components/Popup/Popup';
 import { ScoreRing } from '../../../components/ScoreBreakdown/ScoreBreakdown';
 
 const isBrandModuleActive = () =>
@@ -539,7 +538,7 @@ const BusinessProfileCard = () => {
 					height="auto"
 					position="lightbox"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			</ColumnComponent>
 		</>

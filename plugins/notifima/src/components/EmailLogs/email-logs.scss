@@ -1,7 +1,7 @@
 @use '../config.scss' as *;
 // "Email Logs" landing page (EmailLogs.tsx) - a VuloMail install pitch, styled on the same
 // hero / feature-grid / closing-CTA pattern as Notifima's own Free vs Pro tab
-// (AdminDashboard/free-vs-pro.scss), since this page lives outside #admin-main-wrapper and
+// (zyra's FeatureComparisonComponent), since this page lives outside #admin-main-wrapper and
 // can't rely on that stylesheet's design tokens, the same purple palette is hardcoded here.
 #notifima-email-logs {
 	display: flex;

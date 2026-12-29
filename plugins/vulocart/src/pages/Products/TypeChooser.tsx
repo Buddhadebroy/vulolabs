@@ -7,8 +7,7 @@ import { getApiLink } from '@zyra/core';
 import { showToast } from '../../services/rest-errors';
 import { TYPE_PROFILES, lockedSubtypeModule, type TypeProfile } from './typeProfiles';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
-import Popup from '../../components/Popup/Popup';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import './type-chooser.scss';
 
@@ -333,7 +332,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 
 			{ proType && (
 				<PopupComponent position="lightbox" open onClose={ () => setProType( null ) } width={ 46 } height="auto">
-					<Popup feature={ { title: proType.label, description: proType.hint, icon: proType.icon } } />
+					<ProPopupComponent feature={ { title: proType.label, description: proType.hint, icon: proType.icon } } />
 				</PopupComponent>
 			) }
 		</div>

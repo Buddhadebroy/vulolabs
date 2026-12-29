@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
-import ShowProPopup from '../Popup/Popup';
 import LockedPreview from '../Popup/LockedPreview';
 import { sampleCourses } from './CourseUtil';
 import { applyFilters } from '@wordpress/hooks';
@@ -14,6 +13,7 @@ import {
 	ContainerComponent,
 	ColumnComponent,
 	NavigatorHeaderComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { TableCard, QueryProps } from '@zyra/table';
 
@@ -270,7 +270,7 @@ const Course: React.FC = () => {
 					width={31.25}
 					height="auto"
 				>
-					<ShowProPopup />
+					<ProPopupComponent />
 				</PopupComponent>
 			)}
 			<NavigatorHeaderComponent

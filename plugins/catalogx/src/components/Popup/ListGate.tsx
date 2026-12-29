@@ -1,9 +1,8 @@
 /* global catalogxAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { ListGateComponent } from '@zyra/components';
+import { ListGateComponent, ProFeature } from '@zyra/components';
 import LockedPreview from './LockedPreview';
-import type { ProFeature } from './Popup';
 
 interface ListGateProps {
 	/** The page (title, description, icon); the Pro card names it and the Pro popup lists it first. */

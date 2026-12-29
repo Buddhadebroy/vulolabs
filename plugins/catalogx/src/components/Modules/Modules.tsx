@@ -4,9 +4,9 @@ import {
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	ModuleGridComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { getModuleData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 import './modules.scss';
 
 /**
@@ -32,7 +32,7 @@ const PluginModules: React.FC = () => (
 				modulesArray={getModuleData()}
 				apiLink="modules"
 				pluginName="catalogx"
-				proPopupContent={ShowProPopup}
+				proPopupContent={ProPopupComponent}
 				freeBadgeText={__('Included', 'woocommerce-catalog-enquiry')}
 				proBadgeText={__('With Pro', 'woocommerce-catalog-enquiry')}
 				labels={{

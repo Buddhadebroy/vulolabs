@@ -2,9 +2,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent, CardComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent, ConfirmPopupComponent } from '@zyra/components';
 import { ButtonInput, SelectInput } from '@zyra/inputs';
-import ShowProPopup from '../Popup/Popup';
 import { useSetting } from '../../contexts/SettingContext';
 import { formatWpDate } from '../../services/formatWpDate';
 import FieldError from '../FieldError/FieldError';
@@ -302,7 +301,7 @@ const GoogleServicesPanel = () => {
 		return () => observer.disconnect();
 	}, [] );
 	/**
-	 * Shown via the `confirmMode` popup below instead of `window.confirm()`. `'all'` confirms the
+	 * Shown via the confirmation popup below instead of `window.confirm()`. `'all'` confirms the
 	 * shared account disconnect; any other value confirms unlinking just that one service.
 	 */
 	const [ confirmDisconnectTarget, setConfirmDisconnectTarget ] = useState<null | 'all' | keyof TestResults>( null );
@@ -415,12 +414,12 @@ const GoogleServicesPanel = () => {
 		).then( ( response ) => setGa4Streams( response ?? [] ) );
 	}, [ selectedPropertyId ] );
 
-	/** Opens the `confirmMode` popup for the shared account disconnect. */
+	/** Opens the confirmation popup for the shared account disconnect. */
 	const disconnectAndResetPickers = () => {
 		setConfirmDisconnectTarget( 'all' );
 	};
 
-	/** Opens the `confirmMode` popup for unlinking just one service. */
+	/** Opens the confirmation popup for unlinking just one service. */
 	const disconnectServiceConfirm = ( service: keyof TestResults ) => {
 		setConfirmDisconnectTarget( service );
 	};
@@ -1034,28 +1033,27 @@ const GoogleServicesPanel = () => {
 				height="auto"
 			>
 				{ 'all' === confirmDisconnectTarget ? (
-					<ShowProPopup
-						confirmMode
+					<ConfirmPopupComponent
 						title={ __( 'Disconnect Google Account', 'vulopilot' ) }
-						confirmMessage={ __(
+						message={ __(
 							'Disconnect your Google account? Search Console, Analytics, AdSense, and Tag Manager share one connection, so all four are disconnected and their saved settings and synced data are deleted.',
 							'vulopilot'
 						) }
-						confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
-						confirmNoText={ __( 'Cancel', 'vulopilot' ) }
+						confirmText={ __( 'Disconnect', 'vulopilot' ) }
+						cancelText={ __( 'Cancel', 'vulopilot' ) }
 						onConfirm={ confirmDisconnect }
 						onCancel={ () => setConfirmDisconnectTarget( null ) }
+						confirmIcon="link"
 					/>
 				) : (
 					confirmDisconnectTarget && (
-						<ShowProPopup
-							confirmMode
+						<ConfirmPopupComponent
 							title={ sprintf(
 								/* translators: %s: the one service being unlinked, e.g. "Tag Manager". */
 								__( 'Disconnect %s', 'vulopilot' ),
 								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
 							) }
-							confirmMessage={ sprintf(
+							message={ sprintf(
 								/* translators: %1$s: the one service being unlinked, e.g. "Tag Manager". */
 								__(
 									'Unlink %1$s? Its saved settings and synced data are deleted. Your Google account stays connected for the other services, and you can reconnect %1$s at any time.',
@@ -1063,10 +1061,11 @@ const GoogleServicesPanel = () => {
 								),
 								TEST_RESULT_LABEL[ confirmDisconnectTarget ]
 							) }
-							confirmYesText={ __( 'Disconnect', 'vulopilot' ) }
-							confirmNoText={ __( 'Cancel', 'vulopilot' ) }
+							confirmText={ __( 'Disconnect', 'vulopilot' ) }
+							cancelText={ __( 'Cancel', 'vulopilot' ) }
 							onConfirm={ () => confirmDisconnectService( confirmDisconnectTarget ) }
 							onCancel={ () => setConfirmDisconnectTarget( null ) }
+							confirmIcon="link"
 						/>
 					)
 				) }

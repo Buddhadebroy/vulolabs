@@ -6,8 +6,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { NoticeManager, PopupComponent, CardComponent } from '@zyra/components';
 import { SelectInput } from '@zyra/inputs';
+import { VuloCloudPopup } from '../../components/VuloCloud';
 import { ChatMessage, CopilotTurnBubble } from '../../components/ChatComposerCard';
-import ShowProPopup from '../../components/Popup/Popup';
 import { IconTile } from '../../components/ui';
 import { useAiCredits } from '../../services/useAiCredits';
 
@@ -343,7 +343,7 @@ const ContentAssistant = () => {
 				)}
 			</footer>
 			<PopupComponent open={isConnectOpen} onClose={() => setIsConnectOpen(false)} width={22} height="auto" position="lightbox">
-				<ShowProPopup vulocloud />
+				<VuloCloudPopup />
 			</PopupComponent>
 		</CardComponent>
 	);

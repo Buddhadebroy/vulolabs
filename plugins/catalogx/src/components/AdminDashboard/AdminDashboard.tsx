@@ -7,7 +7,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ProPopupDialog } from '../Popup/Popup';
+import { ProPopupDialog } from '@zyra/components';
 import FreeVsProTab from './FreeVsProTab';
 import DashboardTab from './DashboardTab';
 

@@ -10,9 +10,8 @@ import {
 	useModules,
 	useSetting,
 } from '@zyra/core';
-import { NavigatorComponent, type SaveStatus } from '@zyra/components';
+import { NavigatorComponent, type SaveStatus, ProPopupComponent } from '@zyra/components';
 import { getTemplateData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 
 type NavigatorType = 'settings' | 'synchronization';
 
@@ -203,7 +202,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 			setting={setting}
 			updateSetting={updateSetting}
 			modules={modules}
-			Popup={ShowProPopup}
+			Popup={ProPopupComponent}
 			// A tab opts in to the card-per-section layout with `groupBySections: true`.
 			groupBySections={settingModal?.groupBySections}
 			onSaveStatusChange={onSaveStatusChange}

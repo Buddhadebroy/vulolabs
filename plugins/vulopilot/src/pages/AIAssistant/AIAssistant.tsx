@@ -13,7 +13,7 @@ import {
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { getApiLink, scrollToId, sendApiResponse } from '@zyra/core';
-import ShowProPopup from '../../components/Popup/Popup';
+import { VuloCloudPopup } from '../../components/VuloCloud';
 import { Pill } from '../../components/ui';
 import { useAiCredits } from '../../services/useAiCredits';
 import { useCopilotChat } from '../../services/useCopilotChat';
@@ -236,7 +236,7 @@ const AIAssistant = () => {
 				height="auto"
 				position="lightbox"
 			>
-				<ShowProPopup vulocloud />
+				<VuloCloudPopup />
 			</PopupComponent>
 		</>
 	);

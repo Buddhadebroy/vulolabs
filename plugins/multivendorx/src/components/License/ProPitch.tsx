@@ -1,13 +1,13 @@
 /* global multivendorxAppLocalizer */
-import { __, _n, sprintf } from '@wordpress/i18n';
-import { ProPitchComponent } from '@zyra/components';
-import ShowProPopup, { LICENSES } from '../Popup/Popup';
+import { __ } from '@wordpress/i18n';
+import { ProPitchComponent, ProPopupComponent } from '@zyra/components';
+import { LICENSES } from '../../services/pro';
 import { PRO_FEATURES } from '../../services/proFeatures';
 import { ACCOUNT_URL } from '../../services/links';
 
 /**
  * Settings → License without MultiVendorX Pro: zyra's ProPitchComponent with this plugin's texts. Features and plans come
- * from the Pro popup (Popup.tsx), so the two never disagree on what Pro costs or includes.
+ * from services/pro.ts, as the Pro popup does, so the two never disagree on what Pro costs or includes.
  */
 const ProPitch = () => (
 	<ProPitchComponent
@@ -26,20 +26,11 @@ const ProPitch = () => (
 		)}
 		features={PRO_FEATURES.map((f) => ({
 			title: f.title,
-			description: f.desc,
+			description: f.description,
 			icon: f.icon,
 		}))}
 		plans={LICENSES.map((plan) => ({
-			label: sprintf(
-				/* translators: %s: number of sites. */
-				_n(
-					'%s site',
-					'%s sites',
-					Number(plan.site),
-					'dc-woocommerce-multi-vendor'
-				),
-				plan.site
-			),
+			label: plan.label,
 			price: plan.price,
 			link: plan.link,
 		}))}
@@ -88,7 +79,7 @@ const ProPitch = () => (
 				),
 			},
 		]}
-		popupContent={<ShowProPopup />}
+		popupContent={<ProPopupComponent />}
 		labels={{
 			upgrade: __('Upgrade to Pro', 'dc-woocommerce-multi-vendor'),
 			compare: __('Compare Free vs Pro', 'dc-woocommerce-multi-vendor'),

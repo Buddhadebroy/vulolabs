@@ -17,8 +17,7 @@ $mvx-info-bg: #eff6ff;
 	--mvx-good-soft: #{$mvx-good-bg};
 }
 
-#admin-main-wrapper.admin-main-wrapper .mvx-insights,
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-stack {
+#admin-main-wrapper.admin-main-wrapper .mvx-insights {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
@@ -55,131 +54,6 @@ $mvx-info-bg: #eff6ff;
 		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 		box-shadow: none;
-	}
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-empty {
-	color: $sub-text-color;
-	font-size: 0.875rem;
-	line-height: 1.5;
-}
-
-// ---- Setup ----
-// One vertical list: done steps are a checked line, the step to do now is the only one with text and a button, later
-// steps wait in grey. It replaces a separate "not connected" banner: the first step is the connection.
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-steps {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	> li {
-		position: relative;
-		display: flex;
-		gap: 0.875rem;
-		padding: 0 0 1.25rem;
-
-		&:last-child {
-			padding-bottom: 0;
-		}
-
-		// The rail between markers.
-		&:not(:last-child)::before {
-			content: "";
-			position: absolute;
-			top: 1.75rem;
-			bottom: 0.25rem;
-			left: 0.8125rem;
-			width: 1px;
-			background: $border-color;
-		}
-	}
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-step-marker {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	width: 1.625rem;
-	height: 1.625rem;
-	border: 1px solid $border-color;
-	border-radius: 50%;
-	background: $background-white;
-	color: $sub-text-color;
-	font-size: 0.75rem;
-	font-weight: 600;
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-step-body {
-	flex: 1;
-	min-width: 0;
-	padding-top: 0.1875rem;
-
-	strong {
-		display: block;
-		color: $text-color;
-		font-size: 0.875rem;
-		font-weight: 600;
-		line-height: 1.4;
-	}
-
-	p {
-		max-width: 36rem;
-		margin-top: 0.25rem;
-		color: $sub-text-color;
-		font-size: 0.8125rem;
-		line-height: 1.55;
-	}
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-steps > li.is-current .mvx-insights-step-marker {
-	border-color: $theme-color;
-	color: $theme-color;
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-steps > li.is-done .mvx-insights-step-marker {
-	border-color: transparent;
-	background: $mvx-good-bg;
-	color: $mvx-good;
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-steps > li:is(.is-todo, .is-done) .mvx-insights-step-body strong {
-	color: $sub-text-color;
-	font-weight: 500;
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-step-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 1rem;
-	margin-top: 0.75rem;
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-progress {
-	overflow: hidden;
-	width: 8rem;
-	height: 0.25rem;
-	border-radius: 999px;
-	background: $border-color-soft;
-
-	span {
-		display: block;
-		height: 100%;
-		border-radius: 999px;
-		background: $theme-color;
-	}
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-clear {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: $sub-text-color;
-	font-size: 0.875rem;
-
-	i {
-		color: $mvx-good;
 	}
 }
 
@@ -237,35 +111,6 @@ $mvx-info-bg: #eff6ff;
 	}
 }
 
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-meter {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-	font-variant-numeric: tabular-nums;
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-meter-bar {
-	flex: 1;
-
-	// On a phone the number alone is enough; the bar crowds the course name.
-	@media (width <= 600px) {
-		display: none;
-	}
-
-	max-width: 8rem;
-	height: 0.375rem;
-	border-radius: 999px;
-	background: $border-color-soft;
-	overflow: hidden;
-
-	span {
-		display: block;
-		height: 100%;
-		border-radius: inherit;
-		background: $theme-color;
-	}
-}
-
 // "All courses →" in a card's header.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-more {
 	display: inline-flex;
@@ -318,115 +163,7 @@ $mvx-info-bg: #eff6ff;
 	}
 }
 
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-dot {
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: 50%;
-
-	&.is-good {
-		background: $mvx-good;
-	}
-
-	&.is-off {
-		background: #9ca3af;
-	}
-}
-
 // ---- Latest enrollments ----
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-recent li {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	padding: 0.625rem 0;
-
-	+ li {
-		border-top: 1px solid $border-color-soft;
-	}
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-avatar {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 50%;
-	background: #f4eefb;
-	color: $theme-color;
-	font-size: 0.8125rem;
-	font-weight: 700;
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-recent-text {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	min-width: 0;
-
-	strong,
-	span {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	strong {
-		color: $text-color;
-		font-size: 0.875rem;
-		font-weight: 600;
-	}
-
-	span {
-		color: $sub-text-color;
-		font-size: 0.8125rem;
-	}
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-recent-meta {
-	display: flex;
-	flex: none;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 0.125rem;
-
-	time {
-		color: #8a8fa0;
-		font-size: 0.75rem;
-	}
-}
-
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-status-tag {
-	padding: 0.0625rem 0.5rem;
-	border-radius: 999px;
-	font-size: 0.6875rem;
-	font-weight: 600;
-
-	// Each store status (classes/RestAPI/Controllers/AdminDashboard.php sends the status as the class). The tag
-	// always carries its label too, so colour is never the only signal.
-	&.is-active {
-		background: $mvx-good-bg;
-		color: $mvx-good;
-	}
-
-	&.is-pending,
-	&.is-under_review {
-		background: $mvx-warning-bg;
-		color: $mvx-warning;
-	}
-
-	&.is-rejected,
-	&.is-permanently_rejected,
-	&.is-suspended {
-		background: $mvx-critical-bg;
-		color: $mvx-critical;
-	}
-
-	&.is-deactivated {
-		background: #f3f4f6;
-		color: #4b5563;
-	}
-}
 
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-failed {
 	display: flex;
@@ -579,14 +316,6 @@ $mvx-info-bg: #eff6ff;
 	}
 }
 
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-connected {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	color: $text-color;
-	font-weight: 500;
-}
-
 // New figures on their way: keep the old ones, dimmed.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-refreshing {
 	opacity: 0.55;
@@ -602,18 +331,6 @@ $mvx-info-bg: #eff6ff;
 	white-space: nowrap;
 }
 
-// "Show all 6" under the attention list.
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-toggle {
-	margin: 0.75rem 0 0;
-	padding: 0;
-	border: 0;
-	background: none;
-	font: inherit;
-	font-size: 0.8125rem;
-	font-weight: 500;
-	cursor: pointer;
-}
-
 // The setup row: "Get MultiVendorX ready" 60%, the team's plugins 40%. Between zyra's 12 columns (7/5 is 58/42), so
 // set here; on a phone zyra's own full-width rule (!important) still stacks them.
 #admin-main-wrapper.admin-main-wrapper .mvx-insights-grid > .mvx-col-60 {
@@ -626,19 +343,6 @@ $mvx-info-bg: #eff6ff;
 	max-width: calc(40% - 0.5rem);
 }
 
-// A store's name in "Newest stores" opens the store; it reads as the name, not as a blue link.
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-recent-text a {
-	color: inherit;
-	text-decoration: none;
-
-	&:hover,
-	&:focus-visible {
-		color: $theme-color;
-		text-decoration: underline;
-	}
-}
-
-// ---- Welcome (DashboardTab.tsx): the mascot beside what MultiVendorX is and where to start ----
 // ---- Welcome: the dashboard's page header ----
 // The mascot leads at the left, the date sits over the title, and the actions sit at the right.
 #admin-main-wrapper.admin-main-wrapper .mvx-dash-welcome {
@@ -800,35 +504,14 @@ $mvx-info-bg: #eff6ff;
 	min-height: 1.5rem;
 }
 
-// ---- Nothing waiting: one quiet line instead of a card ----
-#admin-main-wrapper.admin-main-wrapper .mvx-insights-allclear {
-	display: flex;
-	align-items: center;
-	gap: 0.625rem;
-	margin: 0;
-	padding: 0.75rem 1rem;
-	border: 1px solid $border-color;
-	border-radius: 0.625rem;
-	background: $background-white;
-	color: $sub-text-color;
-	font-size: 0.875rem;
-	line-height: 1.5;
+// A store's name in the newest stores list links to it, without looking like a link until pointed at.
+#admin-main-wrapper.admin-main-wrapper .mvx-insights .activity-rows a {
+	color: inherit;
+	text-decoration: none;
 
-	i {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		flex: none;
-		width: 1.5rem;
-		height: 1.5rem;
-		border-radius: 50%;
-		background: rgb(22 163 74 / 10%);
-		color: $mvx-good;
-		font-size: 0.875rem;
-	}
-
-	strong {
-		color: $text-color;
-		font-weight: 600;
+	&:hover,
+	&:focus-visible {
+		color: $theme-color;
+		text-decoration: underline;
 	}
 }

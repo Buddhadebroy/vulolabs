@@ -10,13 +10,13 @@ import {
 	NoticeManager,
 	PopupComponent,
 	TypographyComponent,
-	ContainerComponent
+	ContainerComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
-import ShowProPopup from '../../components/Popup/Popup';
 import './ProtectMySite.scss';
 import { columns } from '../../services/tableColumns';
 import type { QueryProps } from '@zyra/table';
@@ -191,7 +191,7 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 	const [restoreTarget, setRestoreTarget] = useState<BackupRow | null>(null);
 	const [confirmText, setConfirmText] = useState('');
 	const [isRestoring, setIsRestoring] = useState(false);
-	/** Row pending deletion, shown via the `confirmMode` popup below instead of `window.confirm()`. */
+	/** Row pending deletion, shown via the confirmation popup below instead of `window.confirm()`. */
 	const [deleteTarget, setDeleteTarget] = useState<BackupRow | null>(null);
 
 	// Real "All triggers"/"All statuses"/"All destinations" filters + search.
@@ -297,7 +297,7 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 		window.open(`${baseUrl}${separator}_wpnonce=${vulopilotAppLocalizer.nonce}`, '_blank');
 	};
 
-	/** Opens the `confirmMode` popup. */
+	/** Opens the confirmation popup. */
 	const handleDelete = (row: BackupRow) => {
 		setDeleteTarget(row);
 	};
@@ -683,12 +683,11 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 				width={31.25}
 				height="auto"
 			>
-				<ShowProPopup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Delete Backup', 'vulopilot')}
-					confirmMessage={__('Delete this backup? This cannot be undone.', 'vulopilot')}
-					confirmYesText={__('Delete', 'vulopilot')}
-					confirmNoText={__('Cancel', 'vulopilot')}
+					message={__('Delete this backup? This cannot be undone.', 'vulopilot')}
+					confirmText={__('Delete', 'vulopilot')}
+					cancelText={__('Cancel', 'vulopilot')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => setDeleteTarget(null)}
 				/>

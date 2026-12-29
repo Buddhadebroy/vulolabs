@@ -3,9 +3,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent } from '@zyra/components';
+import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../../components/Popup/Popup';
 import { formatWpDate } from '../../services/formatWpDate';
 import { CATEGORY_LABELS, formatAffected, getObjectTypeNoun, FindingGroup } from './issuesTypes';
 import { FixOutcome } from '../../services/showFixOutcome';
@@ -783,7 +782,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 			</CardComponent>
 
 			<PopupComponent open={!!proPopup} onClose={() => setProPopup(null)} width={31.25} height="auto" position="lightbox">
-				{'one-click-fix' === proPopup ? <ShowProPopup moduleName="one-click-fix" /> : <ShowProPopup />}
+				{'one-click-fix' === proPopup ? <ProPopupComponent moduleName="one-click-fix" /> : <ProPopupComponent />}
 			</PopupComponent>
 		</>
 	);

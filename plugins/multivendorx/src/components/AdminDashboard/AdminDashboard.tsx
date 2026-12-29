@@ -8,13 +8,13 @@ import {
 	ContainerComponent,
 	TabsComponent,
 	SegmentedControlComponent,
+	ProPopupDialog,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useCallback, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import mascot from '../../assets/images/multivendorx-mascot-scale.png';
 import { DOCS_URL } from '../../services/links';
-import { ProPopupDialog } from '../Popup/Popup';
 import FreeVsProTab from './FreeVsProTab';
 import DashboardTab from './DashboardTab';
 import type { MarketplaceStage } from './Insights';

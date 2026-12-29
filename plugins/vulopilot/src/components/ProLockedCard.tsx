@@ -1,9 +1,8 @@
 /* global vulopilotAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent } from '@zyra/components';
+import { PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from './Popup/Popup';
 
 interface ProLockedCardProps {
 	moduleName?: string;
@@ -30,9 +29,9 @@ const ProLockedCard = ({ moduleName, buttonText }: ProLockedCardProps) => {
 				position="lightbox"
 			>
 				{vulopilotAppLocalizer.is_data_populated && moduleName ? (
-					<ShowProPopup moduleName={moduleName} />
+					<ProPopupComponent moduleName={moduleName} />
 				) : (
-					<ShowProPopup />
+					<ProPopupComponent />
 				)}
 			</PopupComponent>
 		</>

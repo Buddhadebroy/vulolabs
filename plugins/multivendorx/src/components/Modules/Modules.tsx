@@ -4,9 +4,9 @@ import {
 	ContainerComponent,
 	NavigatorHeaderComponent,
 	ModuleGridComponent,
+	ProPopupComponent,
 } from '@zyra/components';
 import { getModuleData } from '../../services/templateService';
-import ShowProPopup from '../Popup/Popup';
 import './modules.scss';
 
 /** ModuleGridComponent's texts, shared by Settings → Modules and the dashboard's Modules card. */
@@ -62,7 +62,7 @@ const PluginModules: React.FC = () => (
 				modulesArray={getModuleData()}
 				apiLink="modules"
 				pluginName="multivendorx"
-				proPopupContent={ShowProPopup}
+				proPopupContent={ProPopupComponent}
 				freeBadgeText={__('Included', 'dc-woocommerce-multi-vendor')}
 				proBadgeText={__('With Pro', 'dc-woocommerce-multi-vendor')}
 				labels={MODULE_GRID_LABELS}

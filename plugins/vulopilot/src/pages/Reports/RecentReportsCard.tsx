@@ -2,11 +2,10 @@ import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __ } from '@wordpress/i18n';
 import { scrollToId } from '@zyra/core';
-import { CardComponent, PopupComponent } from '@zyra/components';
+import { CardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import DummyDataNotice from '../../components/DummyDataNotice';
-import ShowProPopup from '../../components/Popup/Popup';
 import ReportsDummyRows from './ReportsDummyRows';
 import { useFilterSlot } from '../../services/useFilterSlot';
 
@@ -55,7 +54,7 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 						height="auto"
 						position="lightbox"
 					>
-						<ShowProPopup />
+						<ProPopupComponent />
 					</PopupComponent>
 				</>
 			)}

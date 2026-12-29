@@ -1,9 +1,9 @@
 /* global vulopilotAppLocalizer */
 import { useState, type ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { ModuleGuardComponent, PopupComponent } from '@zyra/components';
+import { ModuleGuardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import ShowProPopup from '../components/Popup/Popup';
+import { VuloCloudPopup } from '../components/VuloCloud';
 import DummyDataNotice from '../components/DummyDataNotice';
 import { BlurredProContent } from '../components/UpgradeToProOverlay';
 import MODULES_CATALOG, { isModuleCatalogEntry } from '../components/Modules';
@@ -94,7 +94,7 @@ export const useContentGate = (
 						height="auto"
 						position="lightbox"
 					>
-						{isVuloCloud ? <ShowProPopup vulocloud /> : <ShowProPopup />}
+						{isVuloCloud ? <VuloCloudPopup /> : <ProPopupComponent />}
 					</PopupComponent>
 				</div>
 			);

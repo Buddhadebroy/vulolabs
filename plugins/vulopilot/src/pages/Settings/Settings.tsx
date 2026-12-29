@@ -17,6 +17,7 @@ import {
 	SectionComponent,
 	hideToast,
 	showToast,
+	ProPopupComponent,
 } from '@zyra/components';
 import { SettingProvider, useSetting } from '../../contexts/SettingContext';
 import getTemplateData from '../../services/templateService';
@@ -24,7 +25,6 @@ import ModulesPanel from '../../components/Settings/ModulesPanel';
 import DeveloperToolsPanel from '../../components/Settings/DeveloperToolsPanel';
 import MigrationPanel from '../../components/Settings/MigrationPanel';
 import IndexNowPanel from '../../components/Settings/SEO/IndexNowPanel';
-import ShowProPopup from '../../components/Popup/Popup';
 import { CLOUD_STORAGE_LOCKED_METHODS } from '../../components/Settings/Backups';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import type { ComponentProps, ComponentType } from 'react';
@@ -208,7 +208,7 @@ const Settings = () => {
 								settings={settingModal}
 								setting={setting as RendererProps['setting']}
 								updateSetting={guardedUpdateSetting}
-								Popup={ShowProPopup}
+								Popup={ProPopupComponent}
 								// Per-tab opt-in into InputRenderer's card-grouped layout.
 								groupBySections={settingModal.groupBySections}
 								onSaveStatusChange={setSaveStatus}
@@ -274,7 +274,7 @@ const Settings = () => {
 								height="auto"
 								position="lightbox"
 							>
-								<ShowProPopup />
+								<ProPopupComponent />
 							</PopupComponent>
 						)}
 						{/* AI Crawler Alerts' own "Send Test Alert" button * (CrawlerAlertTestPanel.tsx) is NOT appended here *. */}

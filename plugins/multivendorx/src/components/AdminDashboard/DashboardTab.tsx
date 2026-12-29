@@ -7,12 +7,13 @@ import {
 	LinkRowListComponent,
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
+	ProPopupDialog,
+	ProPopupComponent,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import catalogxIcon from '../../assets/images/catalogx.png';
 import notifimaIcon from '../../assets/images/brand-icon.png';
-import ShowProPopup, { ProPopupDialog } from '../Popup/Popup';
 import { MODULE_GRID_LABELS } from '../Modules/Modules';
 import { getModuleData } from '../../services/templateService';
 import Insights, { MarketplaceStage } from './Insights';
@@ -304,7 +305,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 					id: feature.title,
 					icon: feature.icon,
 					name: feature.title,
-					desc: feature.desc,
+					desc: feature.description,
 				}))}
 			/>
 			{proPopupOpen && (
@@ -398,7 +399,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				modulesArray={getModuleData()}
 				apiLink="modules"
 				pluginName="multivendorx"
-				proPopupContent={ShowProPopup}
+				proPopupContent={ProPopupComponent}
 				labels={MODULE_GRID_LABELS}
 				variant="mini-module"
 			/>

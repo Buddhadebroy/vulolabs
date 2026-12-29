@@ -1,8 +1,7 @@
 /* global notifimaAppLocalizer */
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { LockedPreviewComponent } from '@zyra/components';
-import ShowProPopup, { type ProFeature } from './Popup';
+import { LockedPreviewComponent, ProPopupComponent, type ProFeature } from '@zyra/components';
 
 interface LockedPreviewProps {
 	/** The page drawn with sample rows: the same zyra table the real page uses. */
@@ -31,7 +30,7 @@ export function LockedPreview( {
 			actions={ actions }
 			note={ note }
 			pricingUrl={ notifimaAppLocalizer.pro_url }
-			popupContent={ <ShowProPopup feature={ feature } /> }
+			popupContent={ <ProPopupComponent feature={ feature } /> }
 			labels={ {
 				pro: __( 'Pro', 'woocommerce-product-stock-alert' ),
 				lockedTitle: ( title ) =>

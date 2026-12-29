@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __ } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, PopupComponent } from '@zyra/components';
-import ShowProPopup from '../../components/Popup/Popup';
+import { BadgeComponent, CardComponent, PopupComponent, ProPopupComponent } from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import DummyDataNotice from '../../components/DummyDataNotice';
 import { useFilterSlot } from '../../services/useFilterSlot';
@@ -83,7 +82,7 @@ const ScheduledReportsTable = ({ refreshSignal }: ScheduledReportsTableProps) =>
 						width={31.25}
 						height="auto"
 					>
-						<ShowProPopup />
+						<ProPopupComponent />
 					</PopupComponent>
 				</>
 			)}

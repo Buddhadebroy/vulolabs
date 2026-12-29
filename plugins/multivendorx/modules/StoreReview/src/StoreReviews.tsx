@@ -7,10 +7,10 @@ import {
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
+	ConfirmPopupComponent,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput, TextAreaInput } from '@zyra/inputs';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
-import Popup from '../../../src/components/Popup/Popup';
 import {
 	formatDate,
 	formatLocalDate,
@@ -349,10 +349,9 @@ const StoreReviews: React.FC = () => {
 				onClose={() => setConfirmOpen(false)}
 				width={31.25}
 			>
-				<Popup
-					confirmMode
+				<ConfirmPopupComponent
 					title={__('Delete Review', 'dc-woocommerce-multi-vendor')}
-					confirmMessage={
+					message={
 						selectedRv
 							? __(
 									'Are you sure you want to delete review?',
@@ -360,8 +359,8 @@ const StoreReviews: React.FC = () => {
 								)
 							: ''
 					}
-					confirmYesText={__('Delete', 'dc-woocommerce-multi-vendor')}
-					confirmNoText={__('Cancel', 'dc-woocommerce-multi-vendor')}
+					confirmText={__('Delete', 'dc-woocommerce-multi-vendor')}
+					cancelText={__('Cancel', 'dc-woocommerce-multi-vendor')}
 					onConfirm={handleConfirmDelete}
 					onCancel={() => {
 						setConfirmOpen(false);

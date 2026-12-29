@@ -9,8 +9,8 @@ import {
 	TextAreaInput,
 	TextInput,
 } from '@zyra/inputs';
+import { VuloCloudInlineNotice } from '../../components/VuloCloud';
 import { ContentTool, ToolField } from './ContentToolsGrid';
-import { VuloCloudInlineNotice } from '../../components/Popup/Popup';
 import { useAiCredits } from '../../services/useAiCredits';
 
 interface WpRestPost {
