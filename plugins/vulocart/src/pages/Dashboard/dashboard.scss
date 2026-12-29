@@ -1,4 +1,4 @@
-@use '../../app/config.scss' as *;
+@use '../../styles/config.scss' as *;
 // VuloCart → Dashboard (Dashboard.tsx). A lavender band with the greeting and today's takings; the cards lift over
 // its bottom edge. Colour lives in surfaces (the band, the overdue tint, avatars, product tiles, sparklines), not in
 // buttons: one filled button in the band, one on the first To do row, every other action shows on hover.

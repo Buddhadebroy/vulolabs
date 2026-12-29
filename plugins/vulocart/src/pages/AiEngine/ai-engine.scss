@@ -1,4 +1,4 @@
-@use '../../app/config.scss' as *;
+@use '../../styles/config.scss' as *;
 // AI Copilot page (AiEngine.tsx). The cards themselves come from vulocart-pro modules; they use these classes so the
 // page reads as one design. Scoped under `.vulocart-engine-page` so they win over the frame's generic form styles.
 

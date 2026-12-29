@@ -1,4 +1,4 @@
-@use '../../app/config.scss' as *;
+@use '../../styles/config.scss' as *;
 
 // Product Types: one card per type, with an on/off switch. Kept plain - cards and header come from zyra.
 .vulocart-type-grid {
@@ -117,7 +117,7 @@
 		}
 	}
 
-	// Top right of the card, before the switch. Its look is the shared Pro tag (app/design-system.scss).
+	// Top right of the card, before the switch. Its look is the shared Pro tag (styles/design-system.scss).
 	.vulocart-type-pro {
 		display: inline-flex;
 		flex: none;

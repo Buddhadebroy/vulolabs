@@ -1,4 +1,4 @@
-@use '../../app/config.scss' as *;
+@use '../../styles/config.scss' as *;
 .vulocart-customer-orders-table {
 	width: 100%;
 	border-collapse: collapse;
@@ -123,6 +123,15 @@
 	p {
 		margin: 0;
 		font-size: 0.8125rem;
+	}
+
+	// "From order #…" links to the order.
+	a.admin-badge {
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
 	}
 }
 

@@ -1,4 +1,4 @@
-@use '../../app/config.scss' as *;
+@use '../../styles/config.scss' as *;
 // The Configure popup on Settings → Payments: one gateway's credentials, with room around them.
 .vulocart-pay-form {
 	display: grid;
