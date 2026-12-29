@@ -22,18 +22,18 @@
 		border-radius: 0.313rem;
 
 		&.tone-red {
-			--recommended-bg: #{rgba(#dc2626, 0.08)};
-			--recommended-fg: #dc2626;
+			--recommended-bg: #{color-mix(in srgb, var(--color-error) 8%, transparent)};
+			--recommended-fg: var(--color-error);
 		}
 
 		&.tone-green {
-			--recommended-bg: #{rgba(#65a30d, 0.08)};
-			--recommended-fg: #65a30d;
+			--recommended-bg: #{color-mix(in srgb, var(--color-success) 8%, transparent)};
+			--recommended-fg: var(--color-success);
 		}
 
 		&.tone-teal {
-			--recommended-bg: #{rgba(#0d9488, 0.08)};
-			--recommended-fg: #0d9488;
+			--recommended-bg: #{color-mix(in srgb, var(--color-teal) 8%, transparent)};
+			--recommended-fg: var(--color-teal);
 		}
 	}
 
@@ -207,7 +207,7 @@
 	align-items: center;
 	margin-left: 0.75rem;
 	font-weight: 600;
-	color: #dc2626;
+	color: var(--color-error);
 	cursor: pointer;
 
 	&:hover {
@@ -215,7 +215,7 @@
 	}
 
 	&.disabled {
-		color: #6b7280;
+		color: var(--sub-text-color);
 		cursor: default;
 		pointer-events: none;
 	}

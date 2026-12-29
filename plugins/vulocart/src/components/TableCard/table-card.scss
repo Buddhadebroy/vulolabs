@@ -2,15 +2,15 @@
 // a toolbar (search, filter pills, the Columns menu), the rows, and the pager. zyra draws all of it except the filter
 // pills (FilterRow) and the bulk bar (BulkBar); the layout below rearranges zyra's markup with flex order.
 
-$ink: #16151d;
-$muted: #75747f;
-$faint: #8e8d98;
-$line: #ebebef;
-$hair: #f0f0f3;
-$accent: #5007aa;
-$accent-dark: #440691;
-$quiet: #f1f1f4;
-$lavender: #f0ebfe;
+$ink: var(--text-color);
+$muted: var(--sub-text-color);
+$faint: var(--text-color-faint);
+$line: var(--border-color);
+$hair: var(--background-color);
+$accent: var(--color-primary);
+$accent-dark: var(--color-primary-hover);
+$quiet: var(--background-color);
+$lavender: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 
 // The extra wrapper is only there to find zyra's table from React; it takes no part in layout.
 .vc-table-card {
@@ -45,7 +45,7 @@ $lavender: #f0ebfe;
 		z-index: -1;
 		border: 1px solid $line;
 		border-radius: 0.875rem;
-		background: #fff;
+		background: var(--background-white);
 		content: "";
 	}
 
@@ -91,13 +91,13 @@ $lavender: #f0ebfe;
 		margin: 0.75rem 0 0.75rem 1rem;
 		border-color: $line;
 		border-radius: 0.5625rem;
-		background: #fff;
+		background: var(--background-white);
 		transition: width 0.2s ease, border-color 0.15s, box-shadow 0.15s;
 
 		&:focus-within {
 			width: 21rem;
 			border-color: $accent;
-			box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 		}
 
 		// The "/" shortcut, as a key cap at the end of the field.
@@ -105,7 +105,7 @@ $lavender: #f0ebfe;
 			align-self: center;
 			margin-inline-end: 0.625rem;
 			padding: 0 0.3125rem;
-			border: 1px solid #dcdce3;
+			border: 1px solid var(--border-color);
 			border-radius: 0.25rem;
 			font-size: 0.6875rem;
 			font-weight: 600;
@@ -178,7 +178,7 @@ $lavender: #f0ebfe;
 .admin-main-wrapper.admin-main-wrapper .vc-table-card .admin-table-wrapper .table-wrapper .admin-table {
 	.admin-table-header .header-row {
 		border-bottom: 1px solid $hair;
-		background: #fafafb;
+		background: var(--background-muted);
 	}
 
 	.admin-table-header .header-col {
@@ -201,12 +201,12 @@ $lavender: #f0ebfe;
 		border-bottom-color: $hair;
 
 		&:hover {
-			background: #fafafb;
+			background: var(--background-muted);
 		}
 
 		// A ticked row reads as picked.
 		&:has(> .admin-column.select > input:checked) {
-			background: #f8f5ff;
+			background: var(--background-muted);
 		}
 	}
 
@@ -321,7 +321,7 @@ $lavender: #f0ebfe;
 			}
 
 			&.pagination-button-disabled {
-				color: #c9c8d2;
+				color: var(--text-color-faint);
 				cursor: default;
 
 				&:hover {
@@ -360,7 +360,7 @@ $lavender: #f0ebfe;
 
 			&.btn-purple-bg {
 				background: $accent;
-				color: #fff;
+				color: var(--color-on-accent);
 			}
 		}
 	}
@@ -377,7 +377,7 @@ $lavender: #f0ebfe;
 		height: 2.25rem;
 		border: 1px solid $line;
 		border-radius: 0.5625rem;
-		background: #fff;
+		background: var(--background-white);
 		color: $ink;
 	}
 
@@ -413,18 +413,18 @@ $lavender: #f0ebfe;
 		min-width: 0;
 		height: 2.25rem;
 		margin: 0;
-		border: 1px dashed #d4d4db;
+		border: 1px dashed var(--border-color-strong);
 		border-radius: 999px;
-		background: #fff;
+		background: var(--background-white);
 		transition: border-color 0.15s, background 0.15s;
 
 		&:hover {
-			border-color: #b9b8c3;
+			border-color: var(--border-color-strong);
 		}
 
 		&.is-set {
 			padding-inline-start: 0.875rem;
-			border: 1px solid #ddd0fb;
+			border: 1px solid color-mix(in srgb, var(--color-primary) 15%, var(--background-white));
 			background: $lavender;
 		}
 	}
@@ -458,7 +458,7 @@ $lavender: #f0ebfe;
 		}
 
 		&:hover {
-			background: rgba(80, 7, 170, 0.1);
+			background: color-mix(in srgb, var(--color-primary) 10%, transparent);
 		}
 	}
 
@@ -513,7 +513,7 @@ $lavender: #f0ebfe;
 
 	.select-prefix__multi-value {
 		border-radius: 999px;
-		background: #fff;
+		background: var(--background-white);
 	}
 
 	.select-prefix__indicator-separator,
@@ -589,7 +589,7 @@ $lavender: #f0ebfe;
 		cursor: pointer;
 
 		&:hover {
-			background: rgba(80, 7, 170, 0.08);
+			background: color-mix(in srgb, var(--color-primary) 8%, transparent);
 		}
 
 		&:focus-visible {
@@ -616,10 +616,10 @@ $lavender: #f0ebfe;
 	padding: 0.375rem 0.375rem 0.375rem 1rem;
 	border-radius: 0.75rem;
 	background: $ink;
-	box-shadow: 0 0.75rem 2rem rgba(22, 21, 29, 0.28), 0 0.125rem 0.375rem rgba(22, 21, 29, 0.16);
+	box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--color-shadow) 28%, transparent), 0 0.125rem 0.375rem color-mix(in srgb, var(--color-shadow) 16%, transparent);
 	font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	font-size: 0.875rem;
-	color: #fff;
+	color: var(--color-on-accent);
 	transform: translateX(-50%);
 	animation: vc-bulk-in 0.18s ease-out;
 
@@ -634,16 +634,16 @@ $lavender: #f0ebfe;
 		background: transparent;
 		font: inherit;
 		font-weight: 600;
-		color: #fff;
+		color: var(--color-on-accent);
 		white-space: nowrap;
 		cursor: pointer;
 
 		&:hover {
-			background: rgba(255, 255, 255, 0.12);
+			background: color-mix(in srgb, var(--color-on-accent) 12%, transparent);
 		}
 
 		&:focus-visible {
-			outline: 2px solid #c9b6ff;
+			outline: 2px solid color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
 			outline-offset: 1px;
 		}
 
@@ -653,7 +653,7 @@ $lavender: #f0ebfe;
 	}
 
 	.is-danger {
-		color: #ff8f8f;
+		color: color-mix(in srgb, var(--color-error) 55%, var(--background-white));
 	}
 }
 
@@ -664,21 +664,21 @@ $lavender: #f0ebfe;
 }
 
 .vc-bulk-bar .vc-bulk-link {
-	color: #c9b6ff;
+	color: color-mix(in srgb, var(--color-primary) 55%, var(--background-white));
 }
 
 .vc-bulk-divider {
 	width: 1px;
 	height: 1.25rem;
 	margin: 0 0.25rem;
-	background: rgba(255, 255, 255, 0.18);
+	background: color-mix(in srgb, var(--color-on-accent) 18%, transparent);
 }
 
 .vc-bulk-bar .vc-bulk-close {
 	width: 2.125rem;
 	padding: 0;
 	justify-content: center;
-	color: rgba(255, 255, 255, 0.7);
+	color: color-mix(in srgb, var(--color-on-accent) 70%, transparent);
 
 	i {
 		font-size: 0.625rem;
@@ -698,8 +698,8 @@ $lavender: #f0ebfe;
 		list-style: none;
 		border: 1px solid $line;
 		border-radius: 0.625rem;
-		background: #fff;
-		box-shadow: 0 8px 24px rgba(22, 21, 29, 0.14);
+		background: var(--background-white);
+		box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 14%, transparent);
 	}
 
 	li {
@@ -802,17 +802,17 @@ $lavender: #f0ebfe;
 	gap: 0.375rem;
 	height: 2.25rem;
 	padding: 0 0.875rem;
-	border: 1px solid #d9d9e3;
+	border: 1px solid var(--border-color-strong);
 	border-radius: 9px;
-	background: #fff;
+	background: var(--background-white);
 	font: 600 0.875rem/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	color: $ink;
 	text-decoration: none;
 	cursor: pointer;
 
 	&:hover {
-		border-color: #c9c8d3;
-		background: #fafafb;
+		border-color: var(--border-color-strong);
+		background: var(--background-muted);
 		color: $ink;
 	}
 
@@ -824,12 +824,12 @@ $lavender: #f0ebfe;
 	&.is-primary {
 		border-color: $accent;
 		background: $accent;
-		color: #fff;
+		color: var(--color-on-accent);
 
 		&:hover {
 			border-color: $accent-dark;
 			background: $accent-dark;
-			color: #fff;
+			color: var(--color-on-accent);
 		}
 	}
 

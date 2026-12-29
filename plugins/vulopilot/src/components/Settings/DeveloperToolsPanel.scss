@@ -74,15 +74,15 @@
 	// ---- Danger zone: red icon tiles and a red outlined reset button. ----
 	.is-danger {
 		.vp-tool-icon {
-			background: #fdecec;
-			color: #b42318;
+			background: var(--color-error-soft);
+			color: var(--color-error);
 		}
 	}
 
 	.vp-danger-btn .admin-btn {
-		border: 1px solid #f0b8b8;
+		border: 1px solid color-mix(in srgb, var(--color-error) 35%, var(--background-white));
 		background: $background-white;
-		color: #b42318;
+		color: var(--color-error);
 		font-weight: 500;
 
 		i {
@@ -90,16 +90,16 @@
 		}
 
 		&:hover:not(:disabled) {
-			border-color: #b42318;
-			background: #fef3f2;
+			border-color: var(--color-error);
+			background: var(--color-error-soft);
 		}
 	}
 
 	// Asked to confirm: the button turns solid red until it is clicked again or the question times out.
 	.vp-danger-btn.is-confirming .admin-btn,
 	.vp-danger-btn.is-confirming .admin-btn:hover:not(:disabled) {
-		border-color: #b42318;
-		background: #b42318;
-		color: #fff;
+		border-color: var(--color-error);
+		background: var(--color-error);
+		color: var(--color-on-accent);
 	}
 }

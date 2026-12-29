@@ -11,7 +11,7 @@
 	padding: 1rem 1.25rem;
 	border: 1px solid var(--border-color);
 	border-radius: $border-radius-lg;
-	background: #fff;
+	background: var(--background-white);
 	box-shadow: $shadow-small;
 
 	> div {

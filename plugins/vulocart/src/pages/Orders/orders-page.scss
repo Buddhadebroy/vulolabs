@@ -12,9 +12,9 @@
 }
 
 .vulocart-saved-notice {
-	background-color: #ecfdf5;
-	border: 1px solid #10b981;
-	color: #065f46;
+	background-color: var(--color-success-soft);
+	border: 1px solid var(--color-success);
+	color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 	border-radius: 6px;
 	padding: 10px 14px;
 	margin-bottom: 16px;
@@ -24,7 +24,7 @@
 .vulocart-field-hint {
 	margin: 4px 0 0;
 	font-size: 12px;
-	color: #6b7280;
+	color: var(--sub-text-color);
 }
 
 // --- Order edit page (WooCommerce-style order-detail layout) ---
@@ -40,40 +40,40 @@
 	font-weight: 600;
 	padding: 3px 10px;
 	border-radius: 999px;
-	background-color: #f3f4f6;
-	color: #374151;
+	background-color: var(--background-color);
+	color: var(--text-color-2);
 
 	&--processing,
 	&--paid {
-		background-color: #dbeafe;
-		color: #1e40af;
+		background-color: var(--color-info-soft);
+		color: var(--color-info);
 	}
 
 	&--shipped {
-		background-color: #ede9fe;
-		color: #5b21b6;
+		background-color: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
+		color: var(--color-primary);
 	}
 
 	&--completed {
-		background-color: #dcfce7;
-		color: #166534;
+		background-color: var(--color-success-soft);
+		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 	}
 
 	&--cancelled,
 	&--failed {
-		background-color: #fee2e2;
-		color: #991b1b;
+		background-color: var(--color-error-soft);
+		color: var(--color-error);
 	}
 
 	&--pending,
 	&--draft {
-		background-color: #fef3c7;
-		color: #92400e;
+		background-color: var(--color-warning-soft);
+		color: var(--color-orange);
 	}
 
 	&--refunded {
-		background-color: #e0e7ff;
-		color: #3730a3;
+		background-color: var(--color-info-soft);
+		color: var(--color-primary);
 	}
 }
 
@@ -84,16 +84,16 @@
 
 	th {
 		text-align: left;
-		background-color: #f9fafb;
-		color: #6b7280;
+		background-color: var(--background-muted);
+		color: var(--sub-text-color);
 		font-weight: 600;
 		padding: 8px 10px;
-		border-bottom: 1px solid #e5e7eb;
+		border-bottom: 1px solid var(--border-color);
 	}
 
 	td {
 		padding: 10px;
-		border-bottom: 1px solid #f3f4f6;
+		border-bottom: 1px solid var(--border-color-soft);
 	}
 
 	tr:last-child td {
@@ -104,7 +104,7 @@
 .vulocart-order-summary-rows {
 	margin-top: 16px;
 	padding-top: 12px;
-	border-top: 1px solid #e5e7eb;
+	border-top: 1px solid var(--border-color);
 }
 
 .vulocart-order-summary-row {
@@ -116,7 +116,7 @@
 	&--total {
 		margin-top: 4px;
 		padding-top: 8px;
-		border-top: 1px solid #e5e7eb;
+		border-top: 1px solid var(--border-color);
 		font-size: 14px;
 	}
 }
@@ -130,12 +130,12 @@
 .vulocart-order-customer-email {
 	margin: 2px 0 0;
 	font-size: 13px;
-	color: #6b7280;
+	color: var(--sub-text-color);
 }
 
 .vulocart-order-address {
 	font-size: 13px;
-	color: #374151;
+	color: var(--text-color-2);
 
 	p {
 		margin: 0 0 2px;
@@ -154,30 +154,30 @@
 // Order statuses beyond the product page's draft/published/archived tag colours.
 .vulocart-status-tag {
 	&.is-info {
-		color: #1d5fbf;
+		color: var(--color-info);
 	}
 
 	&.is-danger {
-		color: #c02626;
+		color: var(--color-error);
 	}
 }
 
 // zyra greys every text in a card header; a status there keeps its colour.
 .card-header .right .vc-order-card-status .vulocart-status-tag {
 	&.is-published {
-		color: #12804a;
+		color: var(--color-success);
 	}
 
 	&.is-draft {
-		color: #b45309;
+		color: var(--color-warning);
 	}
 
 	&.is-info {
-		color: #1d5fbf;
+		color: var(--color-info);
 	}
 
 	&.is-danger {
-		color: #c02626;
+		color: var(--color-error);
 	}
 }
 
@@ -207,7 +207,7 @@
 		bottom: 0.5rem;
 		left: 0.3125rem;
 		width: 2px;
-		background: #eceef5;
+		background: var(--background-color);
 		content: '';
 	}
 
@@ -225,22 +225,22 @@
 			width: 0.75rem;
 			height: 0.75rem;
 			margin-top: 0.25rem;
-			border: 2px solid #fff;
+			border: 2px solid var(--background-white);
 			border-radius: 50%;
-			background: #9ca3af;
-			box-shadow: 0 0 0 1px #d9dce8;
+			background: var(--text-color-faint);
+			box-shadow: 0 0 0 1px var(--color-shadow);
 		}
 
 		&.is-payment > i {
-			background: #10b981;
+			background: var(--color-success);
 		}
 
 		&.is-shipment > i {
-			background: #3b82f6;
+			background: var(--color-info);
 		}
 
 		&.is-placed > i {
-			background: var(--color-primary, #5007aa);
+			background: var(--color-primary);
 		}
 
 		> div {
@@ -256,20 +256,20 @@
 					margin-left: 0.5rem;
 					font-style: normal;
 					font-weight: 500;
-					color: #6b7280;
+					color: var(--sub-text-color);
 				}
 			}
 
 			span {
 				font-size: 0.75rem;
-				color: #6b7280;
+				color: var(--sub-text-color);
 			}
 		}
 
 		time {
 			flex: none;
 			font-size: 0.75rem;
-			color: #9ca3af;
+			color: var(--text-color-faint);
 		}
 	}
 }
@@ -287,10 +287,10 @@
 	gap: 0.375rem;
 	padding: 0.125rem 0.25rem 0.125rem 0.625rem;
 	border-radius: 999px;
-	background: #f3ecff;
+	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: #5007aa;
+	color: var(--color-primary);
 
 	button {
 		padding: 0 0.25rem;
@@ -315,7 +315,7 @@
 	font-size: 0.75rem;
 	font-weight: 600;
 	text-decoration: none;
-	color: var(--color-primary, #5007aa);
+	color: var(--color-primary);
 
 	i {
 		font-size: 0.625rem;
@@ -326,7 +326,7 @@
 	}
 
 	&.is-plain {
-		color: #9ca3af;
+		color: var(--text-color-faint);
 	}
 }
 
@@ -365,7 +365,7 @@
 		font-size: 0.8125rem;
 
 		> span:first-child {
-			color: #6b7280;
+			color: var(--sub-text-color);
 		}
 	}
 
@@ -386,7 +386,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.4375rem 0;
-		border-bottom: 1px solid #f0f1f6;
+		border-bottom: 1px solid var(--border-color-soft);
 		font-size: 0.8125rem;
 
 		&:last-child {
@@ -394,7 +394,7 @@
 		}
 
 		i {
-			color: #9ca3af;
+			color: var(--text-color-faint);
 		}
 
 		span {
@@ -409,7 +409,7 @@
 	margin-top: 0.75rem;
 	padding: 0.625rem 0.75rem;
 	border-radius: 0.375rem;
-	background: #fffbeb;
+	background: var(--color-warning-soft);
 	font-size: 0.75rem;
 
 	p {
@@ -429,7 +429,7 @@
 		position: absolute;
 		left: 0.625rem;
 		font-size: 0.875rem;
-		color: #9ca3af;
+		color: var(--text-color-faint);
 		pointer-events: none;
 	}
 
@@ -443,16 +443,16 @@
 	margin: 0.375rem 0 0;
 	padding: 0.25rem;
 	list-style: none;
-	border: 1px solid #e6e8f0;
+	border: 1px solid var(--border-color);
 	border-radius: $border-radius-md;
-	background: #fff;
+	background: var(--background-white);
 
 	&.is-floating {
 		position: absolute;
 		right: 0;
 		left: 0;
 		z-index: 20;
-		box-shadow: 0 12px 32px rgba(31, 27, 62, 0.14);
+		box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);
 	}
 
 	li.vulocart-field-hint {
@@ -475,7 +475,7 @@
 		cursor: pointer;
 
 		&:hover {
-			background: #f7f8fc;
+			background: var(--background-muted);
 		}
 
 		span {
@@ -487,17 +487,17 @@
 
 		small {
 			font-size: 0.6875rem;
-			color: #9ca3af;
+			color: var(--text-color-faint);
 		}
 
 		em {
 			font-style: normal;
 			font-weight: 600;
-			color: #4b5563;
+			color: var(--text-color-2);
 		}
 
 		i {
-			color: var(--color-primary, #5007aa);
+			color: var(--color-primary);
 		}
 	}
 }
@@ -513,7 +513,7 @@
 	letter-spacing: 0.06em;
 	text-align: center;
 	text-transform: uppercase;
-	color: #9ca3af;
+	color: var(--text-color-faint);
 }
 
 .vulocart-order-add-table {
@@ -523,13 +523,13 @@
 .vulocart-order-add-sku {
 	display: block;
 	font-size: 0.6875rem;
-	color: #9ca3af;
+	color: var(--text-color-faint);
 }
 
 .vulocart-order-add-stepper {
 	display: inline-flex;
 	align-items: center;
-	border: 1px solid #e3e6ef;
+	border: 1px solid var(--border-color);
 	border-radius: $border-radius-sm;
 
 	button {
@@ -552,11 +552,11 @@
 	background: transparent;
 	font-size: 1.125rem;
 	line-height: 1;
-	color: #9ca3af;
+	color: var(--text-color-faint);
 	cursor: pointer;
 
 	&:hover {
-		color: #b91c1c;
+		color: var(--color-error);
 	}
 }
 
@@ -569,7 +569,7 @@
 	padding-left: 1.125rem;
 	font-size: 0.75rem;
 	line-height: 1.5;
-	color: #6b7280;
+	color: var(--sub-text-color);
 }
 
 // Items fill the whole left column: the card, its table and its totals all stretch to the edge.
@@ -649,11 +649,11 @@
 	gap: 0.5rem;
 	margin: 0 0 0.875rem;
 	padding: 0.5rem 0.75rem;
-	border: 1px solid #fcd9a0;
+	border: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
 	border-radius: $border-radius-md;
-	background: #fff8eb;
+	background: var(--color-warning-soft);
 	font-size: 0.8125rem;
-	color: #92400e;
+	color: var(--color-orange);
 
 	a {
 		margin-left: auto;
@@ -677,12 +677,12 @@
 // ---- Order edit screen (OrderEdit.tsx): Items & fulfilment, Payment, Timeline | Customer, Tags, Documents ----
 // Same tokens as the product editor: 14px text, 36px controls, uppercase 11px labels, purple accent, soft panels.
 .vulocart-order-edit-page {
-	--vo-ink: #16151d;
-	--vo-text: #2c2b36;
-	--vo-muted: #6b6f80;
-	--vo-faint: #8a8fa0;
-	--vo-line: #eceef4;
-	--vo-panel: #fafafd;
+	--vo-ink: var(--text-color);
+	--vo-text: var(--text-color);
+	--vo-muted: var(--sub-text-color);
+	--vo-faint: var(--text-color-faint);
+	--vo-line: var(--border-color-soft);
+	--vo-panel: var(--background-muted);
 	--vo-accent: #{$theme-color};
 
 	.vc-order-meta {
@@ -704,7 +704,7 @@
 			width: 0.25rem;
 			height: 0.25rem;
 			border-radius: 50%;
-			background: #c4c7d4;
+			background: var(--border-color-strong);
 		}
 	}
 
@@ -739,9 +739,9 @@
 		justify-content: center;
 		width: 2.75rem;
 		height: 2.75rem;
-		border: 1px solid #ebe6f8;
+		border: 1px solid color-mix(in srgb, var(--color-primary) 9%, var(--background-white));
 		border-radius: 0.625rem;
-		background: #f6f3fd;
+		background: var(--background-color);
 		color: var(--vo-accent);
 		font-size: 1.125rem;
 	}
@@ -823,7 +823,7 @@
 		code {
 			padding: 0.125rem 0.375rem;
 			border-radius: 0.25rem;
-			background: #fff;
+			background: var(--background-white);
 			font-size: 0.75rem;
 		}
 	}
@@ -862,7 +862,7 @@
 		&.is-settlement {
 			margin-top: 0.75rem;
 			padding-top: 0.75rem;
-			border-top: 1px dashed #dfe2ec;
+			border-top: 1px dashed var(--border-color);
 		}
 	}
 
@@ -898,7 +898,7 @@
 		}
 
 		&.is-due > span:last-child {
-			color: #b45309;
+			color: var(--color-warning);
 		}
 	}
 
@@ -909,7 +909,7 @@
 		margin: 1rem 0 0;
 		padding: 0.625rem 0.75rem;
 		border-radius: $border-radius-md;
-		background: #f6f7fb;
+		background: var(--background-color);
 		color: var(--vo-muted);
 		font-size: 0.8125rem;
 	}
@@ -963,9 +963,9 @@
 	.vc-order-refund {
 		margin-top: 1.25rem;
 		padding: 1rem;
-		border: 1px solid #fde2e2;
+		border: 1px solid var(--color-error-soft);
 		border-radius: 0.625rem;
-		background: #fffafa;
+		background: var(--background-muted);
 
 		label {
 			display: block;
@@ -1007,13 +1007,13 @@
 		height: 2.25rem;
 		margin-top: 0.5rem;
 		padding: 0 0.75rem;
-		border: 1px solid #dcdfea;
+		border: 1px solid var(--border-color);
 		border-radius: $border-radius-md;
 		font-size: 0.875rem;
 
 		&:focus {
 			border-color: var(--vo-accent);
-			box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 			outline: 0;
 		}
 	}
@@ -1043,7 +1043,7 @@
 		select {
 			height: 2rem;
 			padding: 0 0.625rem;
-			border: 1px solid #dcdfea;
+			border: 1px solid var(--border-color);
 			border-radius: $border-radius-sm;
 			font-size: 0.8125rem;
 		}
@@ -1126,7 +1126,7 @@
 
 			em {
 				margin-left: 0.125rem;
-				color: #dc2626;
+				color: var(--color-error);
 				font-style: normal;
 			}
 		}
@@ -1137,19 +1137,19 @@
 			height: 2.25rem;
 			margin: 0;
 			padding: 0 0.75rem;
-			border: 1px solid #dcdfea;
+			border: 1px solid var(--border-color);
 			border-radius: $border-radius-md;
-			background: #fff;
+			background: var(--background-white);
 			color: var(--vo-ink);
 			font-size: 0.875rem;
 
 			&::placeholder {
-				color: #a5a9b8;
+				color: var(--text-color-faint);
 			}
 
 			&:focus {
 				border-color: var(--vo-accent);
-				box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+				box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 				outline: 0;
 			}
 		}
@@ -1163,7 +1163,7 @@
 
 		.select-prefix__control {
 			min-height: 2.25rem;
-			border-color: #dcdfea;
+			border-color: var(--border-color);
 			border-radius: $border-radius-md;
 			box-shadow: none;
 			font-size: 0.875rem;
@@ -1171,7 +1171,7 @@
 
 		.select-prefix__control--is-focused {
 			border-color: var(--vo-accent);
-			box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.12);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 		}
 
 		.select-prefix__indicator-separator {
@@ -1185,14 +1185,14 @@
 		&.is-invalid {
 			input,
 			.select-prefix__control {
-				border-color: #dc2626;
+				border-color: var(--color-error);
 			}
 		}
 	}
 
 	.vc-addr-error {
 		margin: 0;
-		color: #dc2626;
+		color: var(--color-error);
 		font-size: 0.8125rem;
 	}
 
@@ -1216,7 +1216,7 @@
 
 	.vulocart-status-since {
 		font-size: 0.6875rem;
-		color: #6b6f80;
+		color: var(--sub-text-color);
 		white-space: nowrap;
 	}
 }
@@ -1279,14 +1279,14 @@
 		height: 1.125rem;
 		padding: 0 0.4375rem;
 		border-radius: 999px;
-		background: #f1f2f6;
+		background: var(--background-color);
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: #4b4a57;
+		color: var(--text-color-2);
 
 		&.is-registered {
-			background: #e7f6ee;
-			color: #12804a;
+			background: var(--color-success-soft);
+			color: var(--color-success);
 		}
 	}
 
@@ -1421,7 +1421,7 @@
 			background 0.15s ease;
 
 		&:hover {
-			background: #f1f2f6;
+			background: var(--background-color);
 			color: var(--vo-ink);
 		}
 
@@ -1477,7 +1477,7 @@
 
 		i {
 			font-size: 0.75rem;
-			color: #12804a;
+			color: var(--color-success);
 		}
 	}
 

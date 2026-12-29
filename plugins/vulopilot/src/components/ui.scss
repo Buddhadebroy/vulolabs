@@ -108,16 +108,16 @@
 // The tint sits on the row, not the cells (zyra's rows are flex boxes, its cells are not equal height); the
 // selectors match zyra's own table rules, which would otherwise win.
 .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table .admin-table-body .admin-row.is-selected {
-	background: #f6f2ff;
+	background: color-mix(in srgb, var(--color-primary) 4%, var(--background-white));
 	box-shadow: inset 3px 0 0 $theme-color;
 }
 
 body .admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table .admin-row.is-selected .admin-column.action .table-action .table-action-buttons .admin-btn {
 	border-color: $theme-color;
 	background: $theme-color;
-	color: #fff;
+	color: var(--color-on-accent);
 
 	i {
-		color: #fff;
+		color: var(--color-on-accent);
 	}
 }

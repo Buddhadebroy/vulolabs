@@ -172,7 +172,7 @@
         }
 
         &.red .title {
-            color: #f7a79a;
+            color: color-mix(in srgb, var(--color-error) 55%, var(--background-white));
         }
     }
 

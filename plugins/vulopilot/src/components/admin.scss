@@ -54,18 +54,18 @@
 
 // ---- "Nothing added yet" inside a repeater (e.g. Competitors): a quiet dashed placeholder, not a blue alert ----
 .admin-main-wrapper.admin-main-wrapper .repeater-field-wrapper > .ui-notice.display-inline-notice {
-	border: 1px dashed #d9dbe5;
+	border: 1px dashed var(--border-color);
 	border-radius: 0.625rem;
-	background: #fafafd;
+	background: var(--background-muted);
 	box-shadow: none;
-	color: #6b7086;
+	color: var(--sub-text-color);
 
 	i {
-		color: #a9aec0;
+		color: var(--text-color-faint);
 	}
 
 	.notice-desc,
 	.notice-text {
-		color: #6b7086;
+		color: var(--sub-text-color);
 	}
 }

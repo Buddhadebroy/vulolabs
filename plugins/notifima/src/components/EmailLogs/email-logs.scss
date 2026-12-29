@@ -58,7 +58,7 @@
 	gap: 0.375rem;
 	padding: 0.1875rem 0.625rem;
 	border-radius: 999px;
-	background: linear-gradient(135deg, #5007aa, #8b3fd9);
+	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
 	color: #fff;
 	font-size: 0.6875rem;
 	font-weight: 700;
@@ -83,7 +83,7 @@
 
 .nf-el-hero-text > p {
 	max-width: 38rem;
-	color: #4b4a57;
+	color: var(--text-color-2);
 	font-size: 0.9375rem;
 	line-height: 1.6;
 }
@@ -105,7 +105,7 @@
 	padding: 0 1.75rem;
 	border: 0;
 	border-radius: $border-radius-md;
-	background: linear-gradient(135deg, #5007aa, #8b3fd9);
+	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
 	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 45%);
 	color: #fff;
 	font-size: 1rem;
@@ -126,10 +126,10 @@
 	&.is-light {
 		background: #fff;
 		box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(20 0 50 / 45%);
-		color: #5007aa;
+		color: var(--color-primary);
 
 		.dashicons {
-			color: #5007aa;
+			color: var(--color-primary);
 		}
 
 		&:hover,
@@ -163,7 +163,7 @@
 	border-radius: 50%;
 	background: #fff;
 	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 30%);
-	color: #5007aa;
+	color: var(--color-primary);
 	font-size: 2.75rem;
 }
 
@@ -197,7 +197,7 @@
 	height: 2.5rem;
 	border-radius: 0.625rem;
 	background: #f4eefb;
-	color: #5007aa;
+	color: var(--color-primary);
 	font-size: 1.25rem;
 }
 
@@ -230,7 +230,7 @@
 	box-sizing: border-box;
 	padding: 1.75rem 2rem;
 	border-radius: 0.875rem;
-	background: linear-gradient(135deg, #3f0588 0%, #5007aa 45%, #7b2ff0 100%);
+	background: linear-gradient(135deg, #3f0588 0%, var(--color-primary) 45%, #7b2ff0 100%);
 	color: #fff;
 
 	> div {
@@ -269,11 +269,11 @@
 }
 
 .nf-el-pill.is-active {
-	background: linear-gradient(135deg, #5007aa, #8b3fd9);
+	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
 }
 
 .nf-el-btn.is-active {
-	background: linear-gradient(135deg, #5007aa, #8b3fd9);
+	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
 	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 45%);
 
 	&:hover,
@@ -284,5 +284,5 @@
 
 .nf-el-hero-badge.is-active {
 	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 30%);
-	color: #5007aa;
+	color: var(--color-primary);
 }

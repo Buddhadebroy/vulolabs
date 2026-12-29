@@ -3,15 +3,15 @@
 // VAT, Bundles) are drawn with the same `vcr-*` classes.
 
 .vcr {
-	--vcr-ink: #16151d;
-	--vcr-muted: #75747f;
-	--vcr-line: #ebebef;
-	--vcr-hair: #f0f0f3;
-	--vcr-accent: #5007aa;
-	--vcr-warn: #b45309;
-	--vcr-before: #d3d1dc;
-	--vcr-good: #12804a;
-	--vcr-bad: #c62f2f;
+	--vcr-ink: var(--text-color);
+	--vcr-muted: var(--sub-text-color);
+	--vcr-line: var(--border-color);
+	--vcr-hair: var(--background-color);
+	--vcr-accent: var(--color-primary);
+	--vcr-warn: var(--color-warning);
+	--vcr-before: var(--border-color-strong);
+	--vcr-good: var(--color-success);
+	--vcr-bad: var(--color-error);
 
 	display: flex;
 	flex-direction: column;
@@ -112,7 +112,7 @@
 
 	.vcr-dates-range {
 		font-weight: 400;
-		color: #75747f;
+		color: var(--sub-text-color);
 	}
 }
 
@@ -123,12 +123,12 @@
 	z-index: 40;
 	width: 20rem;
 	max-width: calc(100vw - 2.5rem);
-	border: 1px solid #ebebef;
+	border: 1px solid var(--border-color);
 	border-radius: 0.75rem;
-	background: #fff;
-	box-shadow: 0 12px 32px rgba(22, 21, 29, 0.14);
+	background: var(--background-white);
+	box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);
 	font-size: 0.875rem;
-	color: #16151d;
+	color: var(--text-color);
 
 	ul {
 		margin: 0;
@@ -155,18 +155,18 @@
 		cursor: pointer;
 
 		&:hover {
-			background: #f6f5f9;
+			background: var(--background-color);
 		}
 
 		&:focus-visible {
-			outline: 2px solid #5007aa;
+			outline: 2px solid var(--color-primary);
 			outline-offset: -2px;
 		}
 
 		&[aria-pressed="true"] {
-			background: #f3eefb;
+			background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 			font-weight: 600;
-			color: #5007aa;
+			color: var(--color-primary);
 		}
 	}
 
@@ -175,21 +175,21 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.75rem;
 		padding: 0.875rem 1rem 1rem;
-		border-top: 1px solid #f0f0f3;
+		border-top: 1px solid var(--border-color-soft);
 	}
 
 	label span {
 		display: block;
 		margin-bottom: 0.25rem;
 		font-size: 0.8125rem;
-		color: #75747f;
+		color: var(--sub-text-color);
 	}
 
 	input[type="date"] {
 		width: 100%;
 		min-height: 2.25rem;
 		margin: 0;
-		border-color: #ebebef;
+		border-color: var(--border-color);
 		border-radius: 0.5rem;
 	}
 
@@ -232,7 +232,7 @@
 		max-width: 44rem;
 		margin: 0.25rem 0 0;
 		font-size: 0.9375rem;
-		color: #4b4a57;
+		color: var(--text-color-2);
 	}
 
 	+ .vcr-kpis {
@@ -399,7 +399,7 @@
 	border-bottom: 1px solid var(--vcr-hair);
 
 	&:nth-child(3) {
-		border-color: #d9d9e0;
+		border-color: var(--border-color-strong);
 	}
 
 	span {
@@ -454,7 +454,7 @@
 	}
 
 	&.is-hover {
-		background: #f6f5f9;
+		background: var(--background-color);
 	}
 
 	@media (max-width: 600px) {
@@ -482,8 +482,8 @@
 	padding: 0.5rem 0.75rem;
 	border: 1px solid var(--vcr-line);
 	border-radius: 0.5rem;
-	background: #fff;
-	box-shadow: 0 4px 16px rgba(22, 21, 29, 0.08);
+	background: var(--background-white);
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--color-shadow) 8%, transparent);
 	font-size: 0.8125rem;
 	pointer-events: none;
 	transform: translateX(-50%);
@@ -589,7 +589,7 @@
 	height: 0.5rem;
 	overflow: hidden;
 	border-radius: 999px;
-	background: #ece5f7;
+	background: color-mix(in srgb, var(--color-primary) 10%, var(--background-white));
 
 	i {
 		display: block;

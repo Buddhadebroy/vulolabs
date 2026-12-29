@@ -18,6 +18,17 @@
 	],
 
 	"rules": {
+		"color-no-hex": [true, { "message": "Use a colour variable from Zyra (global.scss) or the plugin config.scss", "severity": "warning" }],
+		"selector-max-specificity": ["0,3,0", { "severity": "warning" }],
+		"selector-max-compound-selectors": [3, { "severity": "warning" }],
+		"selector-max-id": [0, { "severity": "warning" }],
+		"declaration-no-important": [true, { "severity": "warning" }]
+	},
 
-	}
+	"overrides": [
+		{
+			"files": ["**/config.scss", "**/_variables.scss", "**/global.scss", "**/dashboardConfig.scss"],
+			"rules": { "color-no-hex": null }
+		}
+	]
 }

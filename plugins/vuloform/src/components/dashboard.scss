@@ -12,7 +12,7 @@
 	padding: 1rem 1.5rem;
 	border: 1px solid var(--border-color);
 	border-radius: $border-radius-lg;
-	background: #faf7ff;
+	background: var(--background-muted);
 
 	> div {
 		display: flex;
@@ -50,7 +50,7 @@
 			padding: 0.4375rem 0.875rem;
 			border: 1px solid var(--border-color);
 			border-radius: 999px;
-			background: #fff;
+			background: var(--background-white);
 			font-size: 0.8125rem;
 			font-weight: 500;
 			color: var(--text-color-2);
@@ -69,8 +69,8 @@
 		}
 
 		&.is-done a {
-			border-color: #bde8cd;
-			background: #f0fbf4;
+			border-color: color-mix(in srgb, var(--color-success) 35%, var(--background-white));
+			background: var(--background-color);
 			color: $color-success;
 
 			i {
@@ -102,7 +102,7 @@
 .vf-chart-plot {
 	position: relative;
 	border-bottom: 1px solid var(--border-color);
-	background: repeating-linear-gradient(to bottom, #f1f2f7 0, #f1f2f7 1px, transparent 1px, transparent 50%);
+	background: repeating-linear-gradient(to bottom, var(--background-color) 0, var(--background-color) 1px, transparent 1px, transparent 50%);
 
 	svg {
 		display: block;
@@ -119,7 +119,7 @@
 		vector-effect: non-scaling-stroke;
 
 		&.is-failed {
-			stroke: #e05252;
+			stroke: var(--color-error);
 			stroke-width: 1.5;
 			stroke-dasharray: 4 3;
 		}
@@ -132,7 +132,7 @@
 	bottom: 0;
 
 	&.is-hover {
-		background: linear-gradient(to right, transparent calc(50% - 0.5px), rgb(80 7 170 / 25%) calc(50% - 0.5px), rgb(80 7 170 / 25%) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+		background: linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in srgb, var(--color-primary) 25%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--color-primary) 25%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px));
 	}
 
 	i {
@@ -140,10 +140,10 @@
 		left: 50%;
 		width: 0.625rem;
 		height: 0.625rem;
-		border: 2px solid #fff;
+		border: 2px solid var(--background-white);
 		border-radius: 50%;
 		background: $theme-color;
-		box-shadow: 0 1px 4px rgb(80 7 170 / 45%);
+		box-shadow: 0 1px 4px color-mix(in srgb, var(--color-shadow) 45%, transparent);
 		transform: translate(-50%, -50%);
 	}
 }
@@ -156,8 +156,8 @@
 	flex-direction: column;
 	padding: 0.375rem 0.625rem;
 	border-radius: $border-radius-md;
-	background: var(--text-color);
-	color: #fff;
+	background: var(--color-shadow);
+	color: var(--color-on-accent);
 	font-size: 0.75rem;
 	white-space: nowrap;
 	pointer-events: none;

@@ -1,9 +1,9 @@
 @use '../../components/config' as *;
 
-$vulopilot-rating-good: #16a34a;
-$vulopilot-rating-needs-improvement: #e67a2e;
-$vulopilot-rating-poor: #dc2626;
-$vulopilot-rating-very-poor: #991b1b;
+$vulopilot-rating-good: var(--color-success);
+$vulopilot-rating-needs-improvement: var(--color-orange);
+$vulopilot-rating-poor: var(--color-error);
+$vulopilot-rating-very-poor: var(--color-error);
 
 @mixin vulopilot-rating-colors {
 	&.good {
@@ -359,13 +359,13 @@ $vulopilot-rating-very-poor: #991b1b;
 	}
 
 	&:hover {
-		background: #fafafd;
+		background: var(--background-muted);
 	}
 
 	&.is-recommended {
 		border-radius: $border-radius-medium;
 		border-bottom: 0;
-		background: #f8f5ff;
+		background: var(--background-muted);
 
 		+ .is-recommended {
 			margin-top: 0.375rem;
@@ -512,7 +512,7 @@ $vulopilot-rating-very-poor: #991b1b;
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: #fff;
+	color: var(--color-on-accent);
 	cursor: pointer;
 
 	&:disabled {
@@ -522,22 +522,22 @@ $vulopilot-rating-very-poor: #991b1b;
 
 	.is-done & {
 		border: 1px solid var(--border-color);
-		background: #fff;
+		background: var(--background-white);
 		color: var(--text-color-2);
 	}
 
 	&:hover:not(:disabled) {
-		background: #3f0588;
+		background: color-mix(in srgb, var(--color-primary) 75%, var(--color-shadow));
 	}
 
 	&.is-careful {
 		border: 1px solid var(--border-color);
-		background: #fff;
+		background: var(--background-white);
 		color: var(--text-color-2);
 
 		&:hover:not(:disabled) {
 			border-color: $color-warning;
-			background: #fff;
+			background: var(--background-white);
 			color: $color-warning;
 		}
 	}

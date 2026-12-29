@@ -1,13 +1,13 @@
 // Products list (ProductsList.tsx): one row of pills with counts, the List/Grid switch, product cells with a
 // photo, and the grid of cards. The table itself is components/TableCard's card.
 
-$ink: #16151d;
-$muted: #75747f;
-$faint: #8e8d98;
-$line: #ebebef;
-$hair: #f0f0f3;
-$accent: #5007aa;
-$quiet: #f1f1f4;
+$ink: var(--text-color);
+$muted: var(--sub-text-color);
+$faint: var(--text-color-faint);
+$line: var(--border-color);
+$hair: var(--background-color);
+$accent: var(--color-primary);
+$quiet: var(--background-color);
 
 .admin-main-wrapper.admin-main-wrapper {
 	// ---- Pills: statuses and views, each with its count ----
@@ -31,11 +31,11 @@ $quiet: #f1f1f4;
 		align-items: center;
 		border: 1px solid $line;
 		border-radius: 999px;
-		background: #fff;
+		background: var(--background-white);
 		transition: border-color 0.15s, background 0.15s;
 
 		&:hover {
-			border-color: #d4d4db;
+			border-color: var(--border-color-strong);
 		}
 
 		> button:first-child {
@@ -59,11 +59,11 @@ $quiet: #f1f1f4;
 			background: $ink;
 
 			> button {
-				color: #fff;
+				color: var(--color-on-accent);
 			}
 
 			.vc-pill-count {
-				color: rgba(255, 255, 255, 0.7);
+				color: color-mix(in srgb, var(--color-on-accent) 70%, transparent);
 			}
 		}
 
@@ -85,11 +85,11 @@ $quiet: #f1f1f4;
 		border-radius: 50%;
 
 		&.is-bad {
-			background: #c62f2f;
+			background: var(--color-error);
 		}
 
 		&.is-warn {
-			background: #b45309;
+			background: var(--color-warning);
 		}
 	}
 
@@ -117,18 +117,18 @@ $quiet: #f1f1f4;
 	}
 
 	.vc-pill.is-active .vc-pill-remove {
-		color: rgba(255, 255, 255, 0.7);
+		color: color-mix(in srgb, var(--color-on-accent) 70%, transparent);
 
 		&:hover {
-			background: rgba(255, 255, 255, 0.15);
-			color: #fff;
+			background: color-mix(in srgb, var(--color-on-accent) 15%, transparent);
+			color: var(--color-on-accent);
 		}
 	}
 
 	.vc-pill-save {
 		height: 2.125rem;
 		padding: 0 0.875rem;
-		border: 1px dashed #cdbff3;
+		border: 1px dashed color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
 		border-radius: 999px;
 		background: transparent;
 		font: inherit;
@@ -138,7 +138,7 @@ $quiet: #f1f1f4;
 		cursor: pointer;
 
 		&:hover {
-			background: #f6f2ff;
+			background: color-mix(in srgb, var(--color-primary) 4%, var(--background-white));
 		}
 	}
 
@@ -149,7 +149,7 @@ $quiet: #f1f1f4;
 		gap: 2px;
 		padding: 3px;
 		border-radius: 999px;
-		background: #ececf0;
+		background: var(--background-color);
 
 		button {
 			height: 1.75rem;
@@ -165,7 +165,7 @@ $quiet: #f1f1f4;
 
 			&.is-on {
 				background: $ink;
-				color: #fff;
+				color: var(--color-on-accent);
 			}
 		}
 	}
@@ -195,7 +195,7 @@ $quiet: #f1f1f4;
 		border-radius: 0.5625rem;
 		font-size: 1rem;
 		font-weight: 600;
-		color: rgba(22, 21, 29, 0.35);
+		color: color-mix(in srgb, var(--color-shadow) 35%, transparent);
 
 		img {
 			width: 100%;
@@ -230,7 +230,7 @@ $quiet: #f1f1f4;
 
 	.vc-prod-star {
 		margin-inline-start: 0.375rem;
-		color: #c2680a;
+		color: var(--color-orange);
 	}
 
 	.vc-prod-sub {
@@ -255,11 +255,11 @@ $quiet: #f1f1f4;
 		}
 
 		&.is-published {
-			color: #12804a;
+			color: var(--color-success);
 		}
 
 		&.is-draft {
-			color: #b45309;
+			color: var(--color-warning);
 
 			&::before {
 				box-sizing: border-box;
@@ -288,13 +288,13 @@ $quiet: #f1f1f4;
 		}
 
 		&.is-low {
-			background: #fdf0d5;
-			color: #a15c00;
+			background: var(--color-warning-soft);
+			color: var(--color-warning);
 		}
 
 		&.is-out {
-			background: #fdeaea;
-			color: #c62f2f;
+			background: var(--color-error-soft);
+			color: var(--color-error);
 		}
 
 		&.is-muted {
@@ -333,12 +333,12 @@ $quiet: #f1f1f4;
 		overflow: hidden;
 		border: 1px solid $line;
 		border-radius: 0.875rem;
-		background: #fff;
+		background: var(--background-white);
 		transition: border-color 0.15s, box-shadow 0.15s;
 
 		&:hover {
-			border-color: #cdbff3;
-			box-shadow: 0 8px 24px rgba(22, 21, 29, 0.06);
+			border-color: color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
+			box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 6%, transparent);
 		}
 
 		.vc-status.is-badge {
@@ -347,14 +347,14 @@ $quiet: #f1f1f4;
 			left: 0.625rem;
 			padding: 0.125rem 0.5rem;
 			border-radius: 999px;
-			background: rgba(255, 255, 255, 0.92);
+			background: color-mix(in srgb, var(--color-on-accent) 92%, transparent);
 			font-size: 0.6875rem;
 		}
 
 		&.is-add {
 			display: grid;
 			border-style: dashed;
-			background: #fafafc;
+			background: var(--background-muted);
 
 			a {
 				display: flex;
@@ -374,7 +374,7 @@ $quiet: #f1f1f4;
 					width: 2.75rem;
 					height: 2.75rem;
 					border-radius: 50%;
-					background: #efe9fe;
+					background: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
 					font-size: 1.25rem;
 				}
 			}
@@ -393,10 +393,10 @@ $quiet: #f1f1f4;
 		right: 0.625rem;
 		padding: 0.125rem 0.5rem;
 		border-radius: 999px;
-		background: #fdf0d5;
+		background: var(--color-warning-soft);
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: #a15c00;
+		color: var(--color-warning);
 	}
 
 	.vc-prod-card-body {
@@ -435,8 +435,8 @@ $quiet: #f1f1f4;
 		padding: 0.25rem;
 		border: 1px solid $line;
 		border-radius: 0.625rem;
-		background: #fff;
-		box-shadow: 0 6px 18px rgba(22, 21, 29, 0.12);
+		background: var(--background-white);
+		box-shadow: 0 6px 18px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 		opacity: 0;
 		transform: translateX(-50%);
 		transition: opacity 0.15s;
@@ -450,7 +450,7 @@ $quiet: #f1f1f4;
 			border: 0;
 			border-radius: 0.4375rem;
 			background: transparent;
-			color: #5c5b66;
+			color: var(--text-color-2);
 			cursor: pointer;
 
 			&:hover {
@@ -492,14 +492,14 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	height: 2.375rem;
 	margin: 0 0 1rem;
 	padding: 0 0.75rem;
-	border: 1px solid #ebebef;
+	border: 1px solid var(--border-color);
 	border-radius: 9px;
-	background: #fff;
-	color: #8e8d98;
+	background: var(--background-white);
+	color: var(--sub-text-color);
 
 	&:focus-within {
-		border-color: #5007aa;
-		box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.1);
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 	}
 
 	input {
@@ -512,7 +512,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		background: none;
 		box-shadow: none;
 		font-size: 0.8125rem;
-		color: #16151d;
+		color: var(--text-color);
 
 		&:focus {
 			outline: none;

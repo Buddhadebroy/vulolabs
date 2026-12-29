@@ -6,13 +6,13 @@
 }
 
 .admin-badge.badge-action-fix-ai {
-	color: #e67a2e;
-	background: color-mix(in srgb, #e67a2e 14%, transparent);
+	color: var(--color-orange);
+	background: color-mix(in srgb, var(--color-orange) 14%, transparent);
 }
 
 .admin-badge.badge-action-ignore {
-	color: #dc2626;
-	background: color-mix(in srgb, #dc2626 14%, transparent);
+	color: var(--color-error);
+	background: color-mix(in srgb, var(--color-error) 14%, transparent);
 }
 
 .chat-thinking-spinner {
@@ -51,7 +51,7 @@
 	margin-top: 0.875rem;
 	padding: 0.625rem 0.75rem;
 	border-radius: $border-radius-md;
-	background: #f3effc;
+	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 	color: $theme-color;
 	font-size: 0.8125rem;
 	font-weight: 500;
@@ -64,11 +64,11 @@
 	gap: 0.375rem;
 
 	i.adminfont-check {
-		color: #16a34a;
+		color: var(--color-success);
 	}
 
 	i.adminfont-error {
-		color: #dc2626;
+		color: var(--color-error);
 	}
 }
 
@@ -93,15 +93,15 @@
 }
 
 .geo-page-visibility-bar.is-good .geo-page-visibility-fill {
-	background: #16a34a;
+	background: var(--color-success);
 }
 
 .geo-page-visibility-bar.is-attention .geo-page-visibility-fill {
-	background: #e67a2e;
+	background: var(--color-orange);
 }
 
 .geo-page-visibility-bar.is-poor .geo-page-visibility-fill {
-	background: #dc2626;
+	background: var(--color-error);
 }
 
 .geo-page-visibility-value {
@@ -153,11 +153,11 @@
 	font-weight: 700;
 
 	&.is-good {
-		color: #16a34a;
+		color: var(--color-success);
 	}
 
 	&.is-attention {
-		color: #b45309;
+		color: var(--color-warning);
 	}
 
 	&.is-muted {
@@ -207,11 +207,11 @@
 	font-weight: 600;
 
 	&.is-up {
-		color: #16a34a;
+		color: var(--color-success);
 	}
 
 	&.is-down {
-		color: #dc2626;
+		color: var(--color-error);
 	}
 
 	&.is-neutral {
@@ -288,7 +288,7 @@
 .visibility-source-dummy-bar {
 	flex: 1;
 	height: 0.5rem;
-	background: #f0f1f6;
+	background: var(--background-color);
 	border-radius: 0.25rem;
 	overflow: hidden;
 
@@ -445,15 +445,15 @@
 }
 
 .schema-inspector-check-icon--good {
-	color: #16a34a;
+	color: var(--color-success);
 }
 
 .schema-inspector-check-icon--warn {
-	color: #e67a2e;
+	color: var(--color-orange);
 }
 
 .schema-inspector-check-icon--bad {
-	color: #dc2626;
+	color: var(--color-error);
 }
 
 .schema-inspector-view-problems {
@@ -506,7 +506,7 @@
 	margin: 0.25rem 0 0;
 	padding: 0.625rem 0.875rem;
 	border-left: 3px solid var(--border-color);
-	background: var(--theme-background-color, #f9fafb);
+	background: var(--theme-background-color, var(--background-muted));
 	font-size: 0.8125rem;
 	font-style: italic;
 	color: var(--sub-text-color);
@@ -665,7 +665,7 @@
 	align-items: center;
 	justify-content: center;
 	border-radius: 50%;
-	background: #f3effc;
+	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 	color: $theme-color;
 	font-size: 1rem;
 	flex-shrink: 0;
@@ -732,8 +732,8 @@
 	font-size: 1rem;
 
 	&.is-good {
-		background: #f4fdf7;
-		color: #16a34a;
+		background: var(--background-color);
+		color: var(--color-success);
 	}
 
 	&.is-muted {
@@ -742,23 +742,23 @@
 	}
 
 	&.color-green {
-		background: #f4fdf7;
-		color: #16a34a;
+		background: var(--background-color);
+		color: var(--color-success);
 	}
 
 	&.color-blue {
-		background: #f4faff;
-		color: #0284c7;
+		background: var(--background-muted);
+		color: var(--color-info);
 	}
 
 	&.color-indigo {
-		background: #f6f7ff;
-		color: #6366c8;
+		background: var(--background-muted);
+		color: var(--color-primary);
 	}
 
 	&.color-purple {
-		background: #f9f7ff;
-		color: #7c5cc4;
+		background: var(--background-muted);
+		color: var(--color-primary);
 	}
 }
 
@@ -804,13 +804,13 @@
 }
 
 .business-name-panel-tip {
-	background: #f3effc;
+	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 	color: $theme-color;
 }
 
 .business-name-panel-recommendation {
-	background: #f4fdf7;
-	color: #16a34a;
+	background: var(--background-color);
+	color: var(--color-success);
 }
 
 .kg-diagram-wrap {
@@ -901,8 +901,8 @@
 	gap: 0.125rem;
 
 	&.is-missing {
-		background: #fef3c7;
-		border: 1.5px dashed #b45309;
+		background: var(--color-warning-soft);
+		border: 1.5px dashed var(--color-warning);
 	}
 
 	&.is-na {
@@ -923,7 +923,7 @@
 .kg-diagram-node-missing-text {
 	font-size: 0.625rem;
 	font-weight: 600;
-	color: #b45309;
+	color: var(--color-warning);
 }
 
 .kg-diagram-node-na-text {
@@ -991,8 +991,8 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: 50%;
-	background: color-mix(in srgb, #d97706 14%, transparent);
-	color: #d97706;
+	background: color-mix(in srgb, var(--color-warning) 14%, transparent);
+	color: var(--color-warning);
 
 	i {
 		font-size: 1rem;
@@ -1081,9 +1081,6 @@
 	}
 
 	.vp-brand-score {
-		--vp-part: #7c5cff;
-		--vp-part-soft: #f4f1fe;
-
 		display: flex;
 		align-items: center;
 		gap: 1rem;
@@ -1092,16 +1089,21 @@
 		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: $background-white;
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
+		box-shadow: $shadow-small;
 
-		&:nth-child(2) {
-			--vp-part: #3b82f6;
-			--vp-part-soft: #eff5ff;
+		&:nth-child(1) .vp-brand-score-icon {
+			background: $theme-background-color;
+			color: $theme-color;
 		}
 
-		&:nth-child(3) {
-			--vp-part: #e5658b;
-			--vp-part-soft: #fff1f3;
+		&:nth-child(2) .vp-brand-score-icon {
+			background: $color-info-soft;
+			color: $color-info;
+		}
+
+		&:nth-child(3) .vp-brand-score-icon {
+			background: color-mix(in srgb, $accent-color 10%, $background-white);
+			color: $accent-color;
 		}
 	}
 
@@ -1131,8 +1133,6 @@
 		width: 2.25rem;
 		height: 2.25rem;
 		border-radius: $border-radius-md;
-		background: var(--vp-part-soft);
-		color: var(--vp-part);
 	}
 
 	.vp-brand-score-skel {
@@ -1140,7 +1140,7 @@
 		width: 6rem;
 		height: 6rem;
 		border-radius: 50%;
-		background: #f3f4f8;
+		background: var(--background-color);
 	}
 }
 
@@ -1174,7 +1174,7 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: 50%;
-	background: color-mix(in srgb, $theme-color 10%, #fff);
+	background: color-mix(in srgb, $theme-color 10%, var(--background-white));
 	font-size: 0.8125rem;
 	font-weight: 700;
 	color: $theme-color;
@@ -1199,7 +1199,7 @@
 	gap: 1rem;
 	padding: 1.25rem;
 	border-radius: 0.625rem;
-	background: linear-gradient(180deg, #faf9ff, #fff);
+	background: linear-gradient(180deg, var(--background-muted), var(--background-white));
 	text-align: center;
 
 	> p {
@@ -1228,13 +1228,13 @@
 	margin-top: 0.5rem;
 	overflow: hidden;
 	border-radius: 1rem;
-	background: #eef0f6;
+	background: var(--border-color-soft);
 
 	i {
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: linear-gradient(90deg, #7c5cff, $theme-color);
+		background: linear-gradient(90deg, var(--color-primary), $theme-color);
 	}
 }
 
@@ -1247,13 +1247,13 @@
 	background: $theme-color;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: #fff;
+	color: var(--color-on-accent);
 	text-decoration: none;
 
 	&:hover,
 	&:focus {
-		background: color-mix(in srgb, $theme-color 86%, #000);
-		color: #fff;
+		background: color-mix(in srgb, $theme-color 86%, var(--color-shadow));
+		color: var(--color-on-accent);
 	}
 }
 
@@ -1279,11 +1279,11 @@
 		padding: 0.75rem 0.875rem;
 		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
-		background: #fff;
+		background: var(--background-white);
 
 		&.is-missing {
-			border-color: #fbe2c4;
-			background: #fffaf3;
+			border-color: var(--color-warning-soft);
+			background: var(--color-warning-soft);
 		}
 	}
 }
@@ -1296,17 +1296,17 @@
 	width: 2.25rem;
 	height: 2.25rem;
 	border-radius: $border-radius-md;
-	background: #edfbf3;
-	color: #12a26b;
+	background: var(--color-success-soft);
+	color: var(--color-success);
 
 	.is-missing & {
-		background: #fff1e0;
-		color: #c4670a;
+		background: var(--color-warning-soft);
+		color: var(--color-orange);
 	}
 
 	.is-na & {
-		background: #f4f5f9;
-		color: #8a8fa3;
+		background: var(--background-color);
+		color: var(--sub-text-color);
 	}
 }
 
@@ -1332,7 +1332,7 @@
 
 	em {
 		font-style: normal;
-		color: #a0a4b5;
+		color: var(--text-color-faint);
 	}
 }
 
@@ -1344,18 +1344,18 @@
 	font-weight: 600;
 
 	&.is-found {
-		background: #ecfdf3;
-		color: #067647;
+		background: var(--color-success-soft);
+		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 	}
 
 	&.is-missing {
-		background: #fff1e0;
-		color: #b54708;
+		background: var(--color-warning-soft);
+		color: var(--color-orange);
 	}
 
 	&.is-na {
-		background: #f4f5f9;
-		color: #8a8fa3;
+		background: var(--background-color);
+		color: var(--sub-text-color);
 	}
 }
 

@@ -41,7 +41,7 @@
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scrollbar-width: none;
-		mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent 100%);
+		mask-image: linear-gradient(to right, var(--color-shadow) calc(100% - 2rem), transparent 100%);
 
 		&::-webkit-scrollbar {
 			display: none;
@@ -57,16 +57,16 @@
 // The phone fade follows the scroll position: no left fade at the start, no right fade at the end.
 @keyframes mvx-tab-row-fade {
 	0% {
-		mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2rem), transparent 100%);
+		mask-image: linear-gradient(to right, var(--color-shadow) 0, var(--color-shadow) calc(100% - 2rem), transparent 100%);
 	}
 
 	1%,
 	99% {
-		mask-image: linear-gradient(to right, transparent 0, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
+		mask-image: linear-gradient(to right, transparent 0, var(--color-shadow) 2rem, var(--color-shadow) calc(100% - 2rem), transparent 100%);
 	}
 
 	100% {
-		mask-image: linear-gradient(to right, transparent 0, #000 2rem, #000 100%);
+		mask-image: linear-gradient(to right, transparent 0, var(--color-shadow) 2rem, var(--color-shadow) 100%);
 	}
 }
 

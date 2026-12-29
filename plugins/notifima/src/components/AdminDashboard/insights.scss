@@ -2,18 +2,18 @@
 
 // Dashboard insights (Insights.tsx), on Notifima's zyra theme variables (config.scss). Status colours are kept
 // for state only (good / warning / critical / info) and always sit beside an icon and a text label.
-$nf-good: #15803d;
-$nf-good-bg: #ecfdf3;
-$nf-warning: #b45309;
-$nf-warning-bg: #fffbeb;
-$nf-critical: #b91c1c;
-$nf-critical-bg: #fef2f2;
-$nf-info: #1d4ed8;
-$nf-info-bg: #eff6ff;
+$nf-good: color-mix(in srgb, var(--color-success) 75%, var(--color-shadow));
+$nf-good-bg: var(--color-success-soft);
+$nf-warning: var(--color-warning);
+$nf-warning-bg: var(--color-warning-soft);
+$nf-critical: var(--color-error);
+$nf-critical-bg: var(--color-error-soft);
+$nf-info: var(--color-info);
+$nf-info-bg: var(--color-info-soft);
 
 // Soft tints for the checklist's icon circles (ActivityListComponent takes any CSS colour).
 .admin-main-wrapper .nf-dash {
-	--nf-primary-soft: #f1ebfb;
+	--nf-primary-soft: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
 	--nf-good-soft: #{$nf-good-bg};
 }
 
@@ -260,27 +260,27 @@ $nf-info-bg: #eff6ff;
 	padding: 0 1.25rem;
 	border: 0;
 	border-radius: $border-radius-md;
-	background: linear-gradient(135deg, #5007aa 0%, #7b2ff0 100%);
-	box-shadow: 0 0.5rem 1.25rem -0.5rem rgb(80 7 170 / 55%);
-	color: #fff;
+	background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary) 100%);
+	box-shadow: 0 0.5rem 1.25rem -0.5rem color-mix(in srgb, var(--color-shadow) 55%, transparent);
+	color: var(--color-on-accent);
 	font-size: 0.875rem;
 	font-weight: 600;
 	cursor: pointer;
 	transition: box-shadow 0.15s ease, transform 0.15s ease, filter 0.15s ease;
 
 	i {
-		color: #fff;
+		color: var(--color-on-accent);
 		font-size: 1rem;
 	}
 
 	&:hover {
-		box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(80 7 170 / 65%);
+		box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, var(--color-shadow) 65%, transparent);
 		filter: brightness(1.08);
 		transform: translateY(-1px);
 	}
 
 	&:focus-visible {
-		outline: 2px solid #5007aa;
+		outline: 2px solid var(--color-primary);
 		outline-offset: 2px;
 	}
 

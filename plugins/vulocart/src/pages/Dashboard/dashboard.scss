@@ -5,19 +5,19 @@
 // The vulocart-pro Analytics module renders its insights card with the `vi-*` classes at the bottom of this file.
 
 .vcd {
-	--vcd-ink: #16151d;
-	--vcd-muted: #75747f;
-	--vcd-faint: #8e8d98;
-	--vcd-ghost: #a3a2ad;
-	--vcd-line: #ebebef;
-	--vcd-hair: #f0f0f3;
-	--vcd-accent: #5007aa;
-	--vcd-accent-dark: #440691;
-	--vcd-quiet: #f1f1f4;
-	--vcd-good: #12804a;
-	--vcd-warn: #b45309;
-	--vcd-bad: #c62f2f;
-	--vcd-info: #1d6fd6;
+	--vcd-ink: var(--text-color);
+	--vcd-muted: var(--sub-text-color);
+	--vcd-faint: var(--text-color-faint);
+	--vcd-ghost: var(--text-color-faint);
+	--vcd-line: var(--border-color);
+	--vcd-hair: var(--background-color);
+	--vcd-accent: var(--color-primary);
+	--vcd-accent-dark: var(--color-primary-hover);
+	--vcd-quiet: var(--background-color);
+	--vcd-good: var(--color-success);
+	--vcd-warn: var(--color-warning);
+	--vcd-bad: var(--color-error);
+	--vcd-info: var(--color-info);
 
 	color: var(--vcd-ink);
 	font-size: 0.9375rem;
@@ -70,7 +70,7 @@
 	position: relative;
 	overflow: hidden;
 	padding: 2.25rem 1.25rem 6rem;
-	background: #f0ebfe;
+	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 
 	h1 {
 		margin: 0.25rem 0 0;
@@ -100,12 +100,12 @@
 
 	circle {
 		fill: none;
-		stroke: #e1d6fd;
+		stroke: color-mix(in srgb, var(--color-primary) 13%, var(--background-white));
 		stroke-width: 1.5;
 	}
 
 	.is-fill {
-		fill: #e9e1fe;
+		fill: color-mix(in srgb, var(--color-primary) 9%, var(--background-white));
 		stroke: none;
 	}
 }
@@ -120,7 +120,7 @@
 	max-width: 40rem;
 	margin: 0.375rem 0 1rem;
 	font-size: 0.9375rem;
-	color: #5c5b66;
+	color: var(--text-color-2);
 
 	b {
 		font-weight: 600;
@@ -134,8 +134,8 @@
 	max-width: 100%;
 	padding: 1.25rem;
 	border-radius: 0.875rem;
-	background: #fff;
-	box-shadow: 0 12px 32px rgba(80, 7, 170, 0.1);
+	background: var(--background-white);
+	box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 }
 
 .vcd-today-head {
@@ -200,7 +200,7 @@
 	width: 0.375rem;
 	height: 0.375rem;
 	border-radius: 50%;
-	background: #c9c8d2;
+	background: var(--border-color-strong);
 
 	&.is-good {
 		background: var(--vcd-good);
@@ -296,7 +296,7 @@
 	}
 
 	.is-later & i {
-		background: #c9c8d2;
+		background: var(--border-color-strong);
 	}
 }
 
@@ -320,15 +320,15 @@
 	}
 
 	&:hover {
-		background: #fafafb;
+		background: var(--background-muted);
 		color: var(--vcd-ink);
 	}
 
 	&.is-late {
-		background: #fff7f7;
+		background: var(--background-muted);
 
 		&:hover {
-			background: #fff0f0;
+			background: var(--color-error-soft);
 		}
 
 		.vcd-item-icon {
@@ -341,7 +341,7 @@
 		}
 
 		& + .is-late::before {
-			border-color: #fbe3e3;
+			border-color: var(--color-error-soft);
 		}
 	}
 
@@ -414,7 +414,7 @@
 	display: flex;
 	flex: none;
 	font-size: 0.75rem;
-	color: #c9c8d2;
+	color: var(--text-color-faint);
 }
 
 .vcd-clear {
@@ -432,7 +432,7 @@
 		height: 2.5rem;
 		margin-bottom: 0.5rem;
 		border-radius: 50%;
-		background: #e3f4ea;
+		background: var(--color-success-soft);
 		color: var(--vcd-good);
 		font-size: 1.125rem;
 	}
@@ -443,7 +443,7 @@
 	}
 
 	&.is-error i {
-		background: #fdecec;
+		background: var(--color-error-soft);
 		color: var(--vcd-bad);
 	}
 }
@@ -472,7 +472,7 @@
 		color: var(--vcd-ink);
 
 		&:hover {
-			background: #fafafb;
+			background: var(--background-muted);
 			color: var(--vcd-ink);
 		}
 	}
@@ -570,7 +570,7 @@
 		color: var(--vcd-ink);
 
 		&:hover {
-			background: #fafafb;
+			background: var(--background-muted);
 			color: var(--vcd-ink);
 		}
 	}
@@ -648,7 +648,7 @@
 
 	span:last-child {
 		flex: 1;
-		background: #e6e6eb;
+		background: var(--border-color);
 	}
 }
 
@@ -664,7 +664,7 @@
 		height: 0.375rem;
 		margin-right: 0.375rem;
 		border-radius: 50%;
-		background: #d4d4db;
+		background: var(--border-color-strong);
 		vertical-align: 1px;
 
 		&.is-accent {
@@ -702,7 +702,7 @@
 	margin-left: auto;
 	padding: 3px;
 	border-radius: 0.625rem;
-	background: #ededf0;
+	background: var(--background-color);
 
 	button {
 		padding: 0.375rem 0.75rem;
@@ -716,9 +716,9 @@
 		cursor: pointer;
 
 		&.is-on {
-			background: #fff;
+			background: var(--background-white);
 			color: var(--vcd-ink);
-			box-shadow: 0 1px 2px rgba(22, 21, 29, 0.08);
+			box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 8%, transparent);
 		}
 	}
 }
@@ -786,7 +786,7 @@
 	}
 
 	.is-flat {
-		stroke: #d9d9e0;
+		stroke: var(--text-color-faint);
 		stroke-width: 1.5;
 		stroke-dasharray: 3 3;
 	}
@@ -812,12 +812,12 @@
 	}
 
 	.vcd-base {
-		stroke: #e3e3e8;
+		stroke: var(--text-color-faint);
 	}
 
 	.vcd-before {
 		fill: none;
-		stroke: #c9c8d2;
+		stroke: var(--text-color-faint);
 		stroke-width: 1.5;
 		stroke-dasharray: 4 4;
 	}
@@ -829,11 +829,11 @@
 	}
 
 	.vcd-cursor {
-		stroke: #d9d9e0;
+		stroke: var(--text-color-faint);
 	}
 
 	.vcd-dot {
-		fill: #fff;
+		fill: var(--color-on-accent);
 		stroke: var(--vcd-accent);
 		stroke-width: 2;
 	}
@@ -852,8 +852,8 @@
 	padding: 0.5rem 0.625rem;
 	border: 1px solid var(--vcd-line);
 	border-radius: 0.625rem;
-	background: #fff;
-	box-shadow: 0 8px 24px rgba(22, 21, 29, 0.1);
+	background: var(--background-white);
+	box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 	font-size: 0.75rem;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.5;
@@ -876,7 +876,7 @@
 	align-items: center;
 	padding: 0.625rem 1.125rem;
 	border-radius: 0.625rem;
-	background: rgba(255, 255, 255, 0.92);
+	background: color-mix(in srgb, var(--color-on-accent) 92%, transparent);
 	text-align: center;
 	transform: translate(-50%, -50%);
 
@@ -926,7 +926,7 @@
 .vulocart-dash-skeleton {
 	height: 5rem;
 	border-radius: $border-radius-md;
-	background: linear-gradient(90deg, #f3f4f8 25%, #eceef4 37%, #f3f4f8 63%);
+	background: linear-gradient(90deg, var(--background-color) 25%, var(--background-color) 37%, var(--background-color) 63%);
 	background-size: 400% 100%;
 	animation: vulocart-dash-shimmer 1.4s ease infinite;
 
@@ -947,17 +947,17 @@
 
 // ---- Store insights (`vi-*`, rendered by vulocart-pro's Analytics module): groups of coloured tiles, then three cards ----
 .vi {
-	--vi-border: #eceef4;
-	--vi-ink: #1c1b33;
-	--vi-muted: #8a8fa3;
+	--vi-border: var(--border-color-soft);
+	--vi-ink: var(--text-color);
+	--vi-muted: var(--sub-text-color);
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 	padding: 1.5rem;
 	border: 1px solid var(--vi-border);
 	border-radius: $border-radius-medium;
-	background: #fff;
-	box-shadow: 0 1px 2px rgba(28, 27, 51, 0.03);
+	background: var(--background-white);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 3%, transparent);
 }
 
 .vi-head {
@@ -981,9 +981,9 @@
 			width: 1.75rem;
 			height: 1.75rem;
 			border-radius: $border-radius-md;
-			background: #f3ecff;
+			background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 			font-size: 0.9375rem;
-			color: #5007aa;
+			color: var(--color-primary);
 		}
 	}
 
@@ -999,27 +999,27 @@
 	gap: 0.75rem;
 	padding: 0.875rem 1rem;
 	border-radius: 0.625rem;
-	background: linear-gradient(135deg, #f3ecff, #fff 80%);
-	border: 1px solid #e3d6f7;
+	background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 6%, var(--background-white)), var(--background-white) 80%);
+	border: 1px solid color-mix(in srgb, var(--color-primary) 14%, var(--background-white));
 
 	> i {
 		flex: none;
-		color: #5007aa;
+		color: var(--color-primary);
 	}
 
 	p {
 		margin: 0;
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: #3c4257;
+		color: var(--text-color-2);
 	}
 
 	&.is-error {
-		border-color: #f6cccc;
-		background: #fef5f5;
+		border-color: var(--color-error-soft);
+		background: var(--background-muted);
 
 		> i {
-			color: #b42323;
+			color: var(--color-error);
 		}
 	}
 }
@@ -1039,8 +1039,8 @@
 }
 
 .vi-tile {
-	--tone: #2563eb;
-	--tone-bg: #e5edff;
+	--tone: var(--color-info);
+	--tone-bg: var(--color-info-soft);
 	display: grid;
 	grid-template-columns: auto 1fr;
 	grid-template-areas:
@@ -1052,7 +1052,7 @@
 	padding: 0.75rem 0.875rem;
 	border: 1px solid var(--vi-border);
 	border-radius: 0.625rem;
-	background: #fff;
+	background: var(--background-white);
 	transition: border-color 0.2s, box-shadow 0.2s;
 
 	&:hover {
@@ -1070,18 +1070,18 @@
 	}
 
 	&.is-violet {
-		--tone: #7c3aed;
-		--tone-bg: #f1e9ff;
+		--tone: var(--color-primary);
+		--tone-bg: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 	}
 
 	&.is-bad {
-		--tone: #dc2626;
-		--tone-bg: #fdecec;
-		border-color: #f6cccc;
-		background: #fffafa;
+		--tone: var(--color-error);
+		--tone-bg: var(--color-error-soft);
+		border-color: var(--color-error-soft);
+		background: var(--background-muted);
 
 		strong {
-			color: #b42323;
+			color: var(--color-error);
 		}
 	}
 }
@@ -1102,7 +1102,7 @@
 	grid-area: label;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: #4b5068;
+	color: var(--text-color-2);
 }
 
 .vi-tile-hint {
@@ -1145,7 +1145,7 @@
 	justify-content: space-between;
 	margin-bottom: 0.375rem;
 	font-size: 0.8125rem;
-	color: #4b5068;
+	color: var(--text-color-2);
 
 	strong {
 		font-size: 1rem;
@@ -1158,7 +1158,7 @@
 	height: 0.5rem;
 	overflow: hidden;
 	border-radius: 999px;
-	background: #eceef6;
+	background: var(--background-color);
 
 	&.is-thin {
 		height: 0.3125rem;
@@ -1168,28 +1168,28 @@
 		display: block;
 		height: 100%;
 		border-radius: 999px;
-		background: linear-gradient(90deg, #93c5fd, #2563eb);
+		background: linear-gradient(90deg, color-mix(in srgb, var(--color-info) 35%, var(--background-white)), var(--color-info));
 
 		&.is-good {
-			background: linear-gradient(90deg, #86efac, #16a34a);
+			background: linear-gradient(90deg, color-mix(in srgb, var(--color-success) 35%, var(--background-white)), var(--color-success));
 		}
 
 		&.is-warn {
-			background: linear-gradient(90deg, #fcd34d, #d97706);
+			background: linear-gradient(90deg, var(--color-warning), var(--color-warning));
 		}
 
 		&.is-bad {
-			background: linear-gradient(90deg, #fca5a5, #dc2626);
+			background: linear-gradient(90deg, color-mix(in srgb, var(--color-error) 35%, var(--background-white)), var(--color-error));
 		}
 	}
 }
 
 .vi-funnel li:nth-child(2) .vi-funnel-bar i {
-	background: linear-gradient(90deg, #c4b5fd, #7c3aed);
+	background: linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 35%, var(--background-white)), var(--color-primary));
 }
 
 .vi-funnel li:nth-child(3) .vi-funnel-bar i {
-	background: linear-gradient(90deg, #86efac, #16a34a);
+	background: linear-gradient(90deg, color-mix(in srgb, var(--color-success) 35%, var(--background-white)), var(--color-success));
 }
 
 .vi-funnel-drop {
@@ -1199,11 +1199,11 @@
 	font-weight: 600;
 
 	&.is-good {
-		color: #12803d;
+		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 	}
 
 	&.is-bad {
-		color: #b42323;
+		color: var(--color-error);
 	}
 }
 
@@ -1224,18 +1224,18 @@
 		white-space: nowrap;
 
 		&.is-bad {
-			color: #b42323;
+			color: var(--color-error);
 		}
 
 		&.is-warn {
-			color: #b45309;
+			color: var(--color-warning);
 		}
 	}
 }
 
 .vi-people-name {
 	overflow: hidden;
-	color: #3c4257;
+	color: var(--text-color-2);
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -1257,8 +1257,8 @@
 }
 
 .vi-callout.is-good {
-	background: #f0fbf4;
-	color: #166534;
+	background: var(--background-color);
+	color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 }
 
 .vi-empty {
@@ -1272,11 +1272,11 @@
 	&.is-good {
 		padding: 0.625rem 0.75rem;
 		border-radius: $border-radius-md;
-		background: #f0fbf4;
-		color: #166534;
+		background: var(--background-color);
+		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 
 		i {
-			color: #16a34a;
+			color: var(--color-success);
 		}
 	}
 }
@@ -1292,13 +1292,13 @@
 	font-weight: 500;
 
 	&.is-warn {
-		background: #fff7e6;
-		color: #92400e;
+		background: var(--color-warning-soft);
+		color: var(--color-orange);
 	}
 
 	&.is-bad {
-		background: #fdecec;
-		color: #b42323;
+		background: var(--color-error-soft);
+		color: var(--color-error);
 	}
 }
 
@@ -1311,9 +1311,9 @@
 	min-height: 0;
 	margin: 0;
 	padding: 1rem 1.5rem;
-	border: 1px solid #ebebef;
+	border: 1px solid var(--border-color);
 	border-radius: $border-radius-medium;
-	background: #fff;
+	background: var(--background-white);
 	text-align: left;
 
 	> i {

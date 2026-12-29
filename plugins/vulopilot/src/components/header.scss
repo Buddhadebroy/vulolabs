@@ -8,8 +8,8 @@
 	min-height: 3.5rem;
 	box-sizing: border-box;
 	padding: 0.5rem 1.25rem;
-	border-bottom: 1px solid #eceef4;
-	background: #fff;
+	border-bottom: 1px solid var(--border-color-soft);
+	background: var(--background-white);
 	box-shadow: none;
 
 	.left-section {
@@ -30,16 +30,16 @@
 	// ---- Search: scope and query in one rounded field ----
 	.search-field {
 		height: 2.375rem;
-		border-color: #e3e6ef;
+		border-color: var(--border-color);
 		border-radius: 0.625rem;
-		background: #f7f7fa;
+		background: var(--background-color);
 
 		&:hover {
-			border-color: #d4d8e4;
+			border-color: var(--border-color-strong);
 		}
 
 		&:focus-within {
-			background: #fff;
+			background: var(--background-white);
 		}
 
 		/* stylelint-disable selector-class-pattern -- react-select's own class names (zyra's scope picker). */
@@ -54,12 +54,12 @@
 			}
 
 			.select-prefix__single-value {
-				color: #3c4257;
+				color: var(--text-color-2);
 			}
 
 			.select-prefix__dropdown-indicator {
 				padding: 0 0.5rem 0 0.25rem;
-				color: #a9aec0;
+				color: var(--text-color-faint);
 
 				svg {
 					width: 0.875rem;
@@ -76,7 +76,7 @@
 		}
 
 		.basic-input::placeholder {
-			color: #a9aec0;
+			color: var(--text-color-faint);
 		}
 	}
 
@@ -92,17 +92,17 @@
 		width: 2.375rem;
 		height: 2.375rem;
 		padding: 0;
-		border: 1px solid #e3e6ef;
+		border: 1px solid var(--border-color);
 		border-radius: 50%;
-		background: #fff;
+		background: var(--background-white);
 		font-size: 1.125rem;
-		color: #3c4257;
+		color: var(--text-color-2);
 		cursor: pointer;
 		transition: border-color 0.15s, color 0.15s, background 0.15s;
 
 		&:hover {
 			border-color: $theme-color;
-			background: #faf7ff;
+			background: var(--background-muted);
 			color: $theme-color;
 		}
 	}
@@ -110,11 +110,11 @@
 
 // ---- AI credits chip (AiCredits/AiCreditsIndicator.tsx) ----
 .vp-credits {
-	--chip-text: #3c4257;
-	--chip-bg: #fff;
-	--chip-border: #e3e6ef;
-	--bolt: #fff;
-	--bolt-bg: #f59e0b;
+	--chip-text: var(--text-color-2);
+	--chip-bg: var(--background-white);
+	--chip-border: var(--border-color);
+	--bolt: var(--background-white);
+	--bolt-bg: var(--color-warning);
 
 	display: inline-flex;
 	align-items: center;
@@ -133,8 +133,8 @@
 	transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 
 	&:hover {
-		border-color: #c9b6f2;
-		box-shadow: 0 4px 12px -6px rgb(80 7 170 / 25%);
+		border-color: color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
+		box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--color-shadow) 25%, transparent);
 	}
 
 	&:focus-visible {
@@ -149,33 +149,33 @@
 
 	> i {
 		font-size: 0.75rem;
-		color: #a9aec0;
+		color: var(--text-color-faint);
 	}
 
 	// Before connecting: a warm offer.
 	&.is-claim,
 	&.is-busy {
-		--chip-text: #9a3412;
-		--chip-bg: linear-gradient(90deg, #fff7ed, #fffbf5);
-		--chip-border: #fed7aa;
+		--chip-text: var(--color-orange);
+		--chip-bg: linear-gradient(90deg, var(--color-warning-soft), var(--background-muted));
+		--chip-border: color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
 
 		background: var(--chip-bg);
 
 		&:hover {
-			border-color: #fdba74;
-			box-shadow: 0 4px 12px -6px rgb(234 88 12 / 35%);
+			border-color: color-mix(in srgb, var(--color-orange) 35%, var(--background-white));
+			box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--color-shadow) 35%, transparent);
 		}
 	}
 
 	&.is-low {
-		--chip-text: #92400e;
-		--chip-border: #fcd9a4;
+		--chip-text: var(--color-orange);
+		--chip-border: color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
 	}
 
 	&.is-empty {
-		--chip-text: #b42323;
-		--chip-border: #f6c9c9;
-		--bolt-bg: #e5484d;
+		--chip-text: var(--color-error);
+		--chip-border: var(--color-error-soft);
+		--bolt-bg: var(--color-error);
 	}
 }
 

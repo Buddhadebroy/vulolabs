@@ -93,8 +93,8 @@
 		}
 
 		&:hover {
-			background: rgb(80 7 170 / 4%);
-			color: #16151d;
+			background: color-mix(in srgb, var(--color-primary) 4%, transparent);
+			color: var(--text-color);
 		}
 
 		&:focus-visible {

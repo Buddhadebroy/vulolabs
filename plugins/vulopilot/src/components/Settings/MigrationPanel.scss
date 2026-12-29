@@ -7,7 +7,7 @@
 	border: 1px solid $border-color;
 	border-radius: 0.625rem;
 	background: $background-white;
-	box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
 
 	.vp-migrate-head {
 		display: grid;
@@ -93,7 +93,7 @@
 		padding: 0.625rem 0.875rem;
 		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
-		background: #fafafc;
+		background: var(--background-muted);
 
 		& + .vp-migrate-source {
 			margin-top: 0.5rem;
@@ -108,7 +108,7 @@
 
 	.vp-migrate-source-count {
 		font-size: 0.8125rem;
-		color: #067647;
+		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 	}
 }
 
@@ -133,7 +133,7 @@
 
 .vulopilot-migration-popup-empty {
 	flex: 1;
-	color: #6b7280;
+	color: var(--sub-text-color);
 	font-size: 0.875rem;
 }
 
@@ -164,7 +164,7 @@
 			width: 0;
 			height: 0.125rem;
 			content: '';
-			background-color: #7c3aed;
+			background-color: var(--color-primary);
 		}
 
 		&.running::after {
@@ -174,20 +174,20 @@
 
 		&.completed::after {
 			width: 100%;
-			background-color: #16a34a;
+			background-color: var(--color-success);
 		}
 
 		&.failed::after {
 			width: 100%;
-			background-color: #dc2626;
+			background-color: var(--color-error);
 		}
 
 		&.completed {
-			color: #16a34a;
+			color: var(--color-success);
 		}
 
 		&.failed {
-			color: #dc2626;
+			color: var(--color-error);
 		}
 
 		.status-wrapper {
@@ -195,17 +195,17 @@
 			align-items: center;
 			gap: 0.5rem;
 			font-weight: 400;
-			color: #6b7280;
+			color: var(--sub-text-color);
 
 			i {
 				font-size: 1.125rem;
 
 				&.completed-icon {
-					color: #16a34a;
+					color: var(--color-success);
 				}
 
 				&.failed-icon {
-					color: #dc2626;
+					color: var(--color-error);
 				}
 			}
 		}
@@ -228,7 +228,7 @@
 	display: inline-block;
 	width: 1rem;
 	aspect-ratio: 1;
-	--c: no-repeat radial-gradient(farthest-side, #7c3aed 92%, #0000);
+	--c: no-repeat radial-gradient(farthest-side, var(--color-primary) 92%, transparent);
 	background:
 		var(--c) 50% 0,
 		var(--c) 50% 100%,
@@ -243,8 +243,8 @@
 		position: absolute;
 		inset: 0;
 		margin: 0.09375rem;
-		background: repeating-conic-gradient(#0000 0 35deg, #7c3aed 0 90deg);
-		mask: radial-gradient(farthest-side, #0000 calc(100% - 0.09375rem), #000 0);
+		background: repeating-conic-gradient(transparent 0 35deg, var(--color-primary) 0 90deg);
+		mask: radial-gradient(farthest-side, transparent calc(100% - 0.09375rem), var(--color-shadow) 0);
 		border-radius: 50%;
 	}
 }

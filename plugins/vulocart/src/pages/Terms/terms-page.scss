@@ -21,17 +21,17 @@
 	.vulocart-field-hint {
 		margin: 0.25rem 0 0;
 		font-size: 0.75rem;
-		color: #6b7280;
+		color: var(--sub-text-color);
 	}
 
 	.vulocart-field-error {
 		margin: 0.25rem 0 0;
 		font-size: 0.8125rem;
-		color: #b42318;
+		color: var(--color-error);
 	}
 
 	.basic-input.has-error {
-		border-color: #d92d20;
+		border-color: var(--color-error);
 	}
 
 	.vulocart-terms-form-actions {
@@ -46,11 +46,11 @@
 		border: 0;
 		background: transparent;
 		font-size: 0.8125rem;
-		color: #6b7280;
+		color: var(--sub-text-color);
 		cursor: pointer;
 
 		&:hover {
-			color: #111827;
+			color: var(--text-color);
 			text-decoration: underline;
 		}
 	}

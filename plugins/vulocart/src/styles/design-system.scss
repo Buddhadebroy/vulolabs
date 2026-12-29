@@ -5,20 +5,20 @@
 
 .admin-main-wrapper.admin-main-wrapper {
 	// The dashboard's palette: near-black ink, warm greys, hairline borders, one purple accent.
-	--vc-primary: var(--color-primary, #5007aa);
-	--vc-ink: #16151d;
-	--vc-text: #3d3c47;
-	--vc-muted: #75747f;
-	--vc-border: #ebebef;
-	--vc-border-soft: #f0f0f3;
-	--vc-surface: #fff;
-	--vc-surface-hover: #fbfbfc;
+	--vc-primary: var(--color-primary);
+	--vc-ink: var(--text-color);
+	--vc-text: var(--text-color-2);
+	--vc-muted: var(--sub-text-color);
+	--vc-border: var(--border-color);
+	--vc-border-soft: var(--background-color);
+	--vc-surface: var(--background-white);
+	--vc-surface-hover: var(--background-muted);
 	--vc-radius: 0.5rem;
 	--vc-radius-card: 14px;
 
 	// The dashboard's lavender behind every screen's header, fading into the page. The dashboard's rings stay on the
 	// dashboard: behind lists and forms they only showed as stray circles cut off by the cards.
-	background: linear-gradient(180deg, #f0ebfe 0, #f2eefd 9rem, rgba(246, 246, 249, 0) 22rem) no-repeat;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 6%, var(--background-white)) 0, color-mix(in srgb, var(--color-primary) 6%, var(--background-white)) 9rem, transparent 22rem) no-repeat;
 
 	// ---- Edit screens (product, order, customer, workflow): one root padding, one card chrome, one rhythm ----
 	// Pages carry their own tweaks (the order screen's "tighter" cards and padding); this layer outranks them
@@ -60,7 +60,7 @@
 		margin: 0;
 		padding: 0.75rem;
 		border-radius: $border-radius-md;
-		background: #f4f5fa;
+		background: var(--background-color);
 		font-size: 0.75rem;
 	}
 
@@ -71,9 +71,9 @@
 		gap: 0.5rem 1rem;
 		align-items: center;
 		padding: 1.25rem;
-		border: 1px solid color-mix(in srgb, $theme-color 28%, #fff);
+		border: 1px solid color-mix(in srgb, $theme-color 28%, var(--background-white));
 		border-radius: $border-radius-md;
-		background: linear-gradient(135deg, color-mix(in srgb, $theme-color 8%, #fff) 0%, #fff 70%);
+		background: linear-gradient(135deg, color-mix(in srgb, $theme-color 8%, var(--background-white)) 0%, var(--background-white) 70%);
 		box-shadow: 0 2px 8px color-mix(in srgb, $theme-color 10%, transparent);
 
 		.vc-callout-icon {
@@ -85,7 +85,7 @@
 			padding-left: 0.125rem;
 			border-radius: 50%;
 			background: $theme-color;
-			color: #fff;
+			color: var(--color-on-accent);
 			font-size: 0.875rem;
 		}
 
@@ -138,18 +138,18 @@
 		letter-spacing: inherit;
 
 		&::placeholder {
-			color: #9ca3af;
+			color: var(--text-color-faint);
 			font-weight: 500;
 		}
 
 		&:hover {
-			border-color: #dcdfea;
-			background: #fff;
+			border-color: var(--border-color);
+			background: var(--background-white);
 		}
 
 		&:focus {
 			border-color: $theme-color;
-			background: #fff;
+			background: var(--background-white);
 			box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
 			outline: 0;
 		}
@@ -226,12 +226,12 @@
 				margin-right: 0.375rem;
 				border-radius: 50%;
 				font-size: 0.5625rem;
-				color: #9ca3af;
+				color: var(--text-color-faint);
 				cursor: pointer;
 
 				&:hover {
-					background: #fee2e2;
-					color: #dc2626;
+					background: var(--color-error-soft);
+					color: var(--color-error);
 				}
 			}
 
@@ -248,11 +248,11 @@
 
 				button {
 					font-weight: 600;
-					color: #fff;
+					color: var(--color-on-accent);
 				}
 
 				i {
-					color: rgba(255, 255, 255, 0.7);
+					color: color-mix(in srgb, var(--color-on-accent) 70%, transparent);
 				}
 			}
 		}
@@ -262,7 +262,7 @@
 			align-items: center;
 			height: 1.875rem;
 			padding: 0 0.875rem;
-			border: 1px dashed #c4c9db;
+			border: 1px dashed var(--border-color-strong);
 			border-radius: 999px;
 			background: transparent;
 			font-size: 0.8125rem;
@@ -273,7 +273,7 @@
 
 			&:hover {
 				border-color: $theme-color;
-				background: color-mix(in srgb, $theme-color 6%, #fff);
+				background: color-mix(in srgb, $theme-color 6%, var(--background-white));
 				color: $theme-color;
 			}
 		}
@@ -342,12 +342,12 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 
 	.vc-status.is-good,
 	.admin-badge:is(.badge-active, .zyra-green):not(.popup-icon) {
-		color: #12804a;
+		color: var(--color-success);
 	}
 
 	.vc-status.is-wait,
 	.admin-badge.badge-pending:not(.popup-icon) {
-		color: #b45309;
+		color: var(--color-warning);
 
 		&::before {
 			border: 1.5px solid currentColor;
@@ -357,12 +357,12 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 
 	.vc-status.is-bad,
 	.admin-badge.badge-danger:not(.popup-icon) {
-		color: #c02626;
+		color: var(--color-error);
 	}
 
 	.vc-status.is-off,
 	.admin-badge:is(.badge-inactive, .zyra-yellow):not(.popup-icon) {
-		color: #75747f;
+		color: var(--sub-text-color);
 	}
 
 	// zyra colours its own badge names with `!important`.
@@ -372,11 +372,11 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 
 	.admin-badge.zyra-green:not(.popup-icon) {
-		color: #12804a !important;
+		color: var(--color-success) !important;
 	}
 
 	.admin-badge.zyra-yellow:not(.popup-icon) {
-		color: #75747f !important;
+		color: var(--sub-text-color) !important;
 	}
 
 	// zyra makes the badge of its InformationItemComponent a block, which would drop the dot.
@@ -387,7 +387,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	// The name of a row: ink, and purple only under the pointer.
 	:is(a, button).vc-record-title:not(:hover, :focus-visible),
 	.vc-record-title a:not(:hover, :focus-visible) {
-		color: #16151d;
+		color: var(--text-color);
 	}
 
 	// A plain tag (a type, a count): quiet grey.
@@ -396,22 +396,22 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		padding: 0.0625rem 0.4375rem;
 		border: 0;
 		border-radius: 0.375rem;
-		background: #f1f1f4;
+		background: var(--background-color);
 		font-size: 0.75rem;
 		font-weight: 500;
 		line-height: 1.5;
 		letter-spacing: 0;
 		text-transform: none;
-		color: #55545f;
+		color: var(--text-color-2);
 	}
 
 	// Units or money that came in and went out.
 	.vc-plus {
-		color: #12804a;
+		color: var(--color-success);
 	}
 
 	.vc-minus {
-		color: #c02626;
+		color: var(--color-error);
 	}
 }
 
@@ -498,7 +498,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 				font-family: inherit;
 				font-size: 0.8125rem;
 				font-style: normal;
-				color: #b4b3bf;
+				color: var(--text-color-faint);
 			}
 		}
 
@@ -536,7 +536,7 @@ body .admin-main-wrapper.admin-main-wrapper {
 	.admin-table-wrapper {
 		border-color: var(--vc-border);
 		border-radius: var(--vc-radius-card);
-		box-shadow: 0 1px 2px rgba(22, 21, 29, 0.03);
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 3%, transparent);
 	}
 
 	.admin-btn {
@@ -544,7 +544,7 @@ body .admin-main-wrapper.admin-main-wrapper {
 	}
 
 	.admin-btn.btn-purple {
-		border-color: #e2e2e7;
+		border-color: var(--border-color);
 		color: var(--vc-text);
 	}
 
@@ -587,13 +587,13 @@ body .admin-main-wrapper.admin-main-wrapper {
 // Avatars: the dashboard's pastel initials instead of zyra's solid purple disc. Every avatar is lavender; in list rows
 // they cycle through the dashboard's five pastels so neighbouring rows are told apart without a loud colour.
 .admin-main-wrapper.admin-main-wrapper .zyra-avatar {
-	background: #efe9fe;
-	color: #5007aa;
+	background: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
+	color: var(--color-primary);
 	font-weight: 600;
 	box-shadow: none;
 }
 
-$vc-avatar-pastels: (#efe9fe #5007aa) (#e3f4ea #12804a) (#fdf0dc #b45309) (#e5eefc #1d6fd6) (#fde8ee #b4235a);
+$vc-avatar-pastels: (color-mix(in srgb, var(--color-primary) 7%, var(--background-white)) var(--color-primary)) (var(--color-success-soft) var(--color-success)) (var(--color-warning-soft) var(--color-warning)) (var(--color-info-soft) var(--color-info)) (var(--color-pink-soft) var(--color-pink));
 
 @for $i from 1 through 5 {
 	.admin-main-wrapper.admin-main-wrapper .admin-table-body .admin-row:nth-child(5n + #{$i}) .zyra-avatar {
@@ -608,9 +608,9 @@ $vc-avatar-pastels: (#efe9fe #5007aa) (#e3f4ea #12804a) (#fdf0dc #b45309) (#e5ee
 .admin-main-wrapper.admin-main-wrapper .settings-wrapper.vulocart-settings.vulocart-settings[data-template] {
 	.settings-section-group {
 		padding: 1.375rem 1.5rem 0.25rem;
-		border-color: #ebebef;
+		border-color: var(--border-color);
 		border-radius: 14px;
-		box-shadow: 0 1px 2px rgba(22, 21, 29, 0.03);
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 3%, transparent);
 	}
 
 	.settings-left-section .divider-section {
@@ -625,7 +625,7 @@ $vc-avatar-pastels: (#efe9fe #5007aa) (#e3f4ea #12804a) (#fdf0dc #b45309) (#e5ee
 		height: 2.375rem;
 		margin: 0;
 		border-radius: 0.75rem;
-		background: #f0ebfe;
+		background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 		font-size: 1.0625rem;
 		color: var(--vc-primary);
 	}
@@ -645,16 +645,16 @@ $vc-avatar-pastels: (#efe9fe #5007aa) (#e3f4ea #12804a) (#fdf0dc #b45309) (#e5ee
 // Settings → Advanced → Logs: the console stays dark once it holds log lines (they read best as a terminal), but
 // "empty", "loading" and "could not load" are messages, not output: light, like every other empty state.
 #wpbody .vulocart-settings .log-console:has(> .log-state) {
-	border: 1px solid var(--vc-border-soft, #f0f0f3);
-	background: #fafafb;
+	border: 1px solid var(--vc-border-soft, var(--border-color-soft));
+	background: var(--background-muted);
 
 	.log-state-title {
 		font-weight: 600;
-		color: var(--vc-ink, #16151d);
+		color: var(--vc-ink, var(--text-color));
 	}
 
 	.log-state-text {
-		color: var(--vc-muted, #75747f);
+		color: var(--vc-muted, var(--sub-text-color));
 	}
 }
 
@@ -666,12 +666,12 @@ $vc-avatar-pastels: (#efe9fe #5007aa) (#e3f4ea #12804a) (#fdf0dc #b45309) (#e5ee
 // The log sits in a settings card like every other tab's section, not on a square white sheet.
 .admin-main-wrapper.admin-main-wrapper .vulocart-settings .form-group.row.log-section {
 	padding: 1.25rem 1.5rem;
-	border: 1px solid #ebebef;
+	border: 1px solid var(--border-color);
 	border-radius: 14px;
-	box-shadow: 0 1px 2px rgba(22, 21, 29, 0.03);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 3%, transparent);
 
 	.log-panel {
-		border-color: #ebebef;
+		border-color: var(--border-color);
 		border-radius: 12px;
 	}
 

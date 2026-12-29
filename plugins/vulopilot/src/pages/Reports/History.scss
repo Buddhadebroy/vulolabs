@@ -24,7 +24,7 @@
 	padding: 0 0.75rem;
 	border: 1px solid var(--border-color);
 	border-radius: $border-radius-md;
-	background: #fff;
+	background: var(--background-white);
 
 	i {
 		font-size: 0.8125rem;
@@ -97,7 +97,7 @@
 	padding: 0.75rem 0.875rem;
 	border: 1px solid var(--border-color-soft);
 	border-radius: 0.625rem;
-	background: #fff;
+	background: var(--background-white);
 	font: inherit;
 	text-align: left;
 	color: inherit;
@@ -115,7 +115,7 @@
 
 	&.is-selected {
 		border-color: $theme-color;
-		background: #f6f2ff;
+		background: color-mix(in srgb, var(--color-primary) 4%, var(--background-white));
 		box-shadow: inset 3px 0 0 $theme-color;
 	}
 }
@@ -220,7 +220,7 @@
 .vp-hist-run {
 	&.is-open > .vp-hist-row,
 	&.has-selected > .vp-hist-row {
-		border-color: #d9ccf6;
+		border-color: color-mix(in srgb, var(--color-primary) 18%, var(--background-white));
 	}
 
 	&.is-open > .vp-hist-row {
@@ -235,10 +235,10 @@
 	gap: 0.25rem 0.75rem;
 	margin: 0;
 	padding: 0.625rem 0.875rem 0.75rem 4.375rem;
-	border: 1px solid #d9ccf6;
+	border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--background-white));
 	border-top: 0;
 	border-radius: 0 0 0.625rem 0.625rem;
-	background: #fcfbff;
+	background: var(--background-muted);
 	list-style: none;
 
 	@media (width <= 900px) {
@@ -288,7 +288,7 @@
 
 		&:hover,
 		&.is-selected {
-			background: #f1ecff;
+			background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 			color: var(--text-color);
 		}
 	}
@@ -304,7 +304,7 @@
 	padding: 0.5rem 1.25rem;
 	border: 1px solid var(--border-color);
 	border-radius: 999px;
-	background: #fff;
+	background: var(--background-white);
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;

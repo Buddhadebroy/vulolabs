@@ -75,7 +75,7 @@
 		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: $background-white;
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
 
 		> .divider-section {
 			padding-bottom: 0.875rem;
@@ -141,7 +141,7 @@
 		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: $background-white;
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
 	}
 
 	// A tab with no header at all, its settings rows first (Instant Indexing): the rows get a card of their own too.
@@ -153,7 +153,7 @@
 		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: $background-white;
-		box-shadow: 0 1px 2px rgb(22 21 29 / 4%);
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
 	}
 
 	// Feature rows (Developer Tools, Integrations, Security's Protection...): their titles at the card-title size,

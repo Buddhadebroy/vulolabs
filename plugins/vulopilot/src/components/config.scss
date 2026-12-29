@@ -4,6 +4,8 @@
 
 @forward '@multivendorx/zyra/scss/variables';
 
+$color-secondary: var(--color-secondary);
+
 :root:root {
     --color-primary: #002991;
     --background-primary: #00299117;

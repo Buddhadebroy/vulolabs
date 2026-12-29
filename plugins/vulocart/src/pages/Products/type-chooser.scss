@@ -1,14 +1,14 @@
 // "What are you selling?" - the first step of Add product. Same look as the dashboard: a soft lavender band behind
 // one white hairline card, quiet type, a single accent.
 .vulocart-product-edit-page.vc-chooser-page {
-	--vc-c-ink: #16151d;
-	--vc-c-muted: #75747f;
-	--vc-c-soft: #a3a2ad;
-	--vc-c-line: #ebebef;
-	--vc-c-hair: #f0f0f3;
-	--vc-c-accent: #5007aa;
-	--vc-c-quiet: #f1f1f4;
-	--vc-c-lav: #f0ebfe;
+	--vc-c-ink: var(--text-color);
+	--vc-c-muted: var(--sub-text-color);
+	--vc-c-soft: var(--text-color-faint);
+	--vc-c-line: var(--border-color);
+	--vc-c-hair: var(--background-color);
+	--vc-c-accent: var(--color-primary);
+	--vc-c-quiet: var(--background-color);
+	--vc-c-lav: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
 
 	position: relative;
 	padding: 2.5rem 1.5rem 3rem !important;
@@ -23,8 +23,8 @@
 		z-index: -1;
 		border-radius: 1rem;
 		background:
-			radial-gradient(40rem 12rem at 85% -10%, rgba(80, 7, 170, 0.09), transparent 70%),
-			linear-gradient(180deg, #f6f3fe, rgba(246, 243, 254, 0));
+			radial-gradient(40rem 12rem at 85% -10%, color-mix(in srgb, var(--color-primary) 9%, transparent), transparent 70%),
+			linear-gradient(180deg, var(--background-color), transparent);
 	}
 }
 
@@ -32,10 +32,10 @@
 	max-width: 50rem;
 	margin: 0 auto;
 	padding: 1.75rem 1.75rem 0;
-	background: #fff;
+	background: var(--background-white);
 	border: 1px solid var(--vc-c-line);
 	border-radius: 14px;
-	box-shadow: 0 1px 2px rgba(22, 21, 29, 0.04), 0 12px 32px -16px rgba(22, 21, 29, 0.12);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent), 0 12px 32px -16px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 	color: var(--vc-c-ink);
 }
 
@@ -104,7 +104,7 @@
 	padding: 1.125rem;
 	border: 1px solid var(--vc-c-line);
 	border-radius: 12px;
-	background: #fff;
+	background: var(--background-white);
 	text-align: left;
 	cursor: pointer;
 	font: inherit;
@@ -113,13 +113,13 @@
 
 	&:hover,
 	&:focus-visible {
-		border-color: #c9b6f4;
-		box-shadow: 0 0 0 3px rgba(80, 7, 170, 0.08), 0 8px 20px -12px rgba(80, 7, 170, 0.35);
+		border-color: color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 8%, transparent), 0 8px 20px -12px color-mix(in srgb, var(--color-shadow) 35%, transparent);
 		outline: none;
 
 		.vc-type-card-go {
 			background: var(--vc-c-accent);
-			color: #fff;
+			color: var(--color-on-accent);
 			transform: translateX(2px);
 		}
 	}
@@ -214,7 +214,7 @@
 	padding: 0.0625rem 0.4375rem;
 	border-radius: 5px;
 	background: var(--vc-c-ink);
-	color: #fff;
+	color: var(--color-on-accent);
 	font-size: 0.625rem;
 	letter-spacing: 0.06em;
 }
@@ -267,7 +267,7 @@
 	padding: 0.75rem;
 	border: 1px solid var(--vc-c-hair);
 	border-radius: 10px;
-	background: #fcfcfd;
+	background: var(--background-muted);
 	text-align: left;
 	font: inherit;
 	color: inherit;
@@ -278,7 +278,7 @@
 		&:hover,
 		&:focus-visible {
 			border-color: var(--vc-c-line);
-			background: #fff;
+			background: var(--background-white);
 			outline: none;
 
 			.vc-type-tip {
@@ -302,7 +302,7 @@
 	}
 
 	.vc-type-tile-why {
-		color: #b45309;
+		color: var(--color-warning);
 	}
 }
 
@@ -335,7 +335,7 @@
 	padding: 0.3125rem 0.625rem;
 	border: 1px solid var(--vc-c-line);
 	border-radius: 9px;
-	background: #fff;
+	background: var(--background-white);
 	color: var(--vc-c-ink);
 	font: inherit;
 	font-size: 0.75rem;
@@ -362,7 +362,7 @@
 	padding: 0.625rem 0.75rem;
 	border-radius: 9px;
 	background: var(--vc-c-ink);
-	color: rgba(255, 255, 255, 0.78);
+	color: color-mix(in srgb, var(--color-on-accent) 78%, transparent);
 	font-size: 0.75rem;
 	line-height: 1.45;
 	text-align: left;
@@ -372,7 +372,7 @@
 	transition: opacity 0.12s, transform 0.12s;
 
 	b {
-		color: #fff;
+		color: var(--color-on-accent);
 		font-weight: 600;
 	}
 
@@ -380,7 +380,7 @@
 		display: block;
 		margin-top: 0.25rem;
 		font-style: normal;
-		color: #cdb8ff;
+		color: color-mix(in srgb, var(--color-primary) 55%, var(--background-white));
 	}
 }
 
@@ -391,7 +391,7 @@
 	padding: 0.875rem 1.75rem;
 	border-top: 1px solid var(--vc-c-hair);
 	border-radius: 0 0 14px 14px;
-	background: #fcfcfd;
+	background: var(--background-muted);
 
 	label {
 		display: inline-flex;

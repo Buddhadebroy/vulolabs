@@ -27,7 +27,7 @@
 }
 
 .store-health-banner-count {
-	color: #dc2626;
+	color: var(--color-error);
 	font-weight: 600;
 	margin-bottom: 0.25rem;
 }
@@ -49,12 +49,12 @@
 	padding: 0.25rem 0;
 
 	.value-warning {
-		color: #b45309;
+		color: var(--color-warning);
 		font-weight: 600;
 	}
 
 	.value-good {
-		color: #16a34a;
+		color: var(--color-success);
 		font-weight: 600;
 		display: inline-flex;
 		align-items: center;
@@ -63,7 +63,7 @@
 }
 
 .woocommerce-category-highlight {
-	color: #dc2626;
+	color: var(--color-error);
 	font-weight: 700;
 	margin-top: 0.5rem;
 }
@@ -74,52 +74,52 @@
 .products-to-look-at {
 	.admin-badge {
 		&.red {
-			color: #dc2626;
-			background: color-mix(in srgb, #dc2626 14%, transparent);
+			color: var(--color-error);
+			background: color-mix(in srgb, var(--color-error) 14%, transparent);
 		}
 
 		&.orange {
-			color: #b45309;
-			background: color-mix(in srgb, #b45309 14%, transparent);
+			color: var(--color-warning);
+			background: color-mix(in srgb, var(--color-warning) 14%, transparent);
 		}
 
 		&.green {
-			color: #16a34a;
-			background: color-mix(in srgb, #16a34a 14%, transparent);
+			color: var(--color-success);
+			background: color-mix(in srgb, var(--color-success) 14%, transparent);
 		}
 
 		&.blue {
-			color: #2563eb;
-			background: color-mix(in srgb, #2563eb 14%, transparent);
+			color: var(--color-info);
+			background: color-mix(in srgb, var(--color-info) 14%, transparent);
 		}
 
 		&.purple {
-			color: #7c3aed;
-			background: color-mix(in srgb, #7c3aed 14%, transparent);
+			color: var(--color-primary);
+			background: color-mix(in srgb, var(--color-primary) 14%, transparent);
 		}
 
 		&.indigo {
-			color: #4f46e5;
-			background: color-mix(in srgb, #4f46e5 14%, transparent);
+			color: var(--color-primary);
+			background: color-mix(in srgb, var(--color-primary) 14%, transparent);
 		}
 	}
 }
 
 .store-intelligence-summary-card .item-list {
 	.item.is-orange .item-icon {
-		color: #ea580c;
+		color: var(--color-orange);
 	}
 
 	.item.is-green .item-icon {
-		color: #16a34a;
+		color: var(--color-success);
 	}
 
 	.item.is-red .item-icon {
-		color: #dc2626;
+		color: var(--color-error);
 	}
 
 	.item.is-blue .item-icon {
-		color: #2563eb;
+		color: var(--color-info);
 	}
 }
 
@@ -146,7 +146,7 @@
 	}
 
 	.item.is-dark .item-icon {
-		background: #111827;
+		background: var(--color-shadow);
 		color: $color-white;
 	}
 }

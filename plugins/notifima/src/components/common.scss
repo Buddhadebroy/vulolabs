@@ -15,8 +15,8 @@
 }
 
 .badge-notification_sent {
-    color: #0284C7;
-    background: #F4FAFF;
+    color: var(--color-info);
+    background: var(--background-muted);
 
 }
 
@@ -49,7 +49,7 @@
 
     .nf-cell-label {
         min-width: 4.75rem;
-        color: #6b7280;
+        color: var(--sub-text-color);
         font-size: 0.75rem;
         font-weight: 500;
     }

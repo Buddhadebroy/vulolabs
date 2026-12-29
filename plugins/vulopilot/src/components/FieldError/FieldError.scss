@@ -18,8 +18,8 @@
 	}
 
 	&.is-invalid .input-wrapper {
-		border-color: #d92d20;
-		box-shadow: 0 0 0 3px rgb(217 45 32 / 10%);
+		border-color: var(--color-error);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 	}
 }
 
@@ -32,7 +32,7 @@
 	font-weight: 400;
 	line-height: 1.45;
 	text-align: left;
-	color: #b42318;
+	color: var(--color-error);
 
 	i {
 		flex: none;
@@ -43,8 +43,8 @@
 	// A whole card's error: a soft box rather than a bare line.
 	&.is-block {
 		padding: 0.625rem 0.875rem;
-		border: 1px solid #fecdca;
+		border: 1px solid var(--color-error-soft);
 		border-radius: 0.5rem;
-		background: #fef3f2;
+		background: var(--color-error-soft);
 	}
 }

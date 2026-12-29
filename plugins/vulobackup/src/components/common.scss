@@ -155,11 +155,11 @@
 	}
 
 	.is-warning {
-		color: #8a5a00;
+		color: color-mix(in srgb, var(--color-warning) 75%, var(--color-black));
 	}
 
 	.is-error {
-		color: #b32d2e;
+		color: var(--color-error);
 	}
 
 	time {
@@ -465,10 +465,10 @@
 .vulobackup-note {
 	margin: 0;
 	padding: 0.75rem 1rem;
-	border: 0.063rem solid #f0c36d;
+	border: 0.063rem solid var(--color-warning);
 	border-radius: 0.5rem;
-	background: #fff8e6;
-	color: #5c3b00;
+	background: var(--color-warning-soft);
+	color: color-mix(in srgb, var(--color-warning) 75%, var(--color-black));
 
 	a {
 		font-weight: 600;
@@ -490,7 +490,7 @@
 	cursor: pointer;
 
 	&.is-danger {
-		color: #d63638;
+		color: var(--color-error);
 	}
 
 	&:hover,

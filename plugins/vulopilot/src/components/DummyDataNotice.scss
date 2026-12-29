@@ -7,7 +7,7 @@
 	margin-top: 1rem;
 	padding: 0.625rem 0.875rem;
 	border-radius: $border-radius-small;
-	background: rgba(245, 158, 11, 0.08);
+	background: color-mix(in srgb, var(--color-warning) 8%, transparent);
 	color: $sub-text-color;
 	font-size: 0.8125rem;
 
@@ -22,5 +22,5 @@
 	flex-shrink: 0;
 	align-self: stretch;
 	width: 0.063rem;
-	background: rgba($sub-text-color, 0.3);
+	background: color-mix(in srgb, $sub-text-color 30%, transparent);
 }

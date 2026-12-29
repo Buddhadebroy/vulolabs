@@ -2,18 +2,18 @@
 
 // Dashboard insights (Insights.tsx), on MultiVendorX's zyra theme variables (config.scss). Status colours are kept
 // for state only (good / warning / critical / info) and always sit beside an icon and a text label.
-$mvx-good: #15803d;
-$mvx-good-bg: #ecfdf3;
-$mvx-warning: #b45309;
-$mvx-warning-bg: #fffbeb;
-$mvx-critical: #b91c1c;
-$mvx-critical-bg: #fef2f2;
-$mvx-info: #1d4ed8;
-$mvx-info-bg: #eff6ff;
+$mvx-good: color-mix(in srgb, var(--color-success) 75%, var(--color-shadow));
+$mvx-good-bg: var(--color-success-soft);
+$mvx-warning: var(--color-warning);
+$mvx-warning-bg: var(--color-warning-soft);
+$mvx-critical: var(--color-error);
+$mvx-critical-bg: var(--color-error-soft);
+$mvx-info: var(--color-info);
+$mvx-info-bg: var(--color-info-soft);
 
 // Soft tints for the checklist's icon circles (ActivityListComponent takes any CSS colour).
 #admin-main-wrapper.admin-main-wrapper .mvx-dash {
-	--mvx-primary-soft: #f1ebfb;
+	--mvx-primary-soft: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
 	--mvx-good-soft: #{$mvx-good-bg};
 }
 
@@ -265,27 +265,27 @@ $mvx-info-bg: #eff6ff;
 	padding: 0 1.25rem;
 	border: 0;
 	border-radius: $border-radius-md;
-	background: linear-gradient(135deg, #5007aa 0%, #7b2ff0 100%);
-	box-shadow: 0 0.5rem 1.25rem -0.5rem rgb(80 7 170 / 55%);
-	color: #fff;
+	background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary) 100%);
+	box-shadow: 0 0.5rem 1.25rem -0.5rem color-mix(in srgb, var(--color-shadow) 55%, transparent);
+	color: var(--color-on-accent);
 	font-size: 0.875rem;
 	font-weight: 600;
 	cursor: pointer;
 	transition: box-shadow 0.15s ease, transform 0.15s ease, filter 0.15s ease;
 
 	i {
-		color: #fff;
+		color: var(--color-on-accent);
 		font-size: 1rem;
 	}
 
 	&:hover {
-		box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(80 7 170 / 65%);
+		box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, var(--color-shadow) 65%, transparent);
 		filter: brightness(1.08);
 		transform: translateY(-1px);
 	}
 
 	&:focus-visible {
-		outline: 2px solid #5007aa;
+		outline: 2px solid var(--color-primary);
 		outline-offset: 2px;
 	}
 
@@ -435,18 +435,18 @@ $mvx-info-bg: #eff6ff;
 	min-height: 0;
 	padding: 0.5625rem 0.875rem;
 	line-height: 1.3;
-	border: 1px solid rgb(80 7 170 / 35%);
+	border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
 	background: $background-white;
 	box-shadow: none;
-	color: #5007aa;
+	color: var(--color-primary);
 
 	i {
-		color: #5007aa;
+		color: var(--color-primary);
 	}
 
 	&:hover {
-		border-color: #5007aa;
-		background: rgb(80 7 170 / 5%);
+		border-color: var(--color-primary);
+		background: color-mix(in srgb, var(--color-primary) 5%, transparent);
 		box-shadow: none;
 		filter: none;
 	}

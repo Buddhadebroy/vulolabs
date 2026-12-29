@@ -15,7 +15,7 @@
 	overflow: hidden;
 	border: 1px solid var(--border-color);
 	border-radius: $border-radius-lg;
-	background: #fff;
+	background: var(--background-white);
 	box-shadow: $shadow-small;
 }
 
@@ -117,7 +117,7 @@
 	padding: 0.25rem 0.625rem;
 	border: 1px solid var(--border-color);
 	border-radius: 999px;
-	background: #fff;
+	background: var(--background-white);
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: var(--text-color);
@@ -159,7 +159,7 @@
 	gap: 1.5rem;
 	padding: 0.875rem 1.5rem;
 	border-top: 1px solid var(--border-color-soft);
-	background: #fafafc;
+	background: var(--background-muted);
 
 	> div {
 		display: flex;
@@ -252,7 +252,7 @@
 	padding: 1rem 1.5rem;
 	border: 1px solid var(--border-color);
 	border-radius: $border-radius-lg;
-	background: #fff;
+	background: var(--background-white);
 	box-shadow: $shadow-small;
 	color: inherit;
 	text-decoration: none;
@@ -284,7 +284,7 @@
 
 	&:hover,
 	&:focus-visible {
-		border-color: #d9dbe5;
+		border-color: var(--border-color);
 		box-shadow: $shadow-hover;
 
 		> i {
@@ -299,7 +299,7 @@
 	margin: 0;
 	font-size: 0.8125rem;
 	line-height: 1.5;
-	color: #dc2626;
+	color: var(--color-error);
 }
 
 // ---- Connections, in the order a message tries them ----
@@ -379,7 +379,7 @@
 	height: 1.75rem;
 	border: 1px solid var(--border-color);
 	border-radius: 50%;
-	background: #fff;
+	background: var(--background-white);
 	font-size: 0.75rem;
 	font-weight: 700;
 	color: $theme-color;
@@ -405,13 +405,13 @@
 	.zyra-chip-link.is-accent {
 		border-color: $theme-color;
 		background: $theme-color;
-		color: #fff;
+		color: var(--color-on-accent);
 
 		&:hover,
 		&:focus-visible {
-			border-color: #3f0587;
-			background: #3f0587;
-			color: #fff;
+			border-color: color-mix(in srgb, var(--color-primary) 75%, var(--color-shadow));
+			background: color-mix(in srgb, var(--color-primary) 75%, var(--color-shadow));
+			color: var(--color-on-accent);
 		}
 	}
 }
@@ -433,38 +433,38 @@
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: #1f1b3e;
+		color: var(--text-color);
 		overflow-wrap: anywhere;
 	}
 }
 
 .vm-set-conn-sub {
 	font-size: 0.8125rem;
-	color: #6b7280;
+	color: var(--sub-text-color);
 	overflow-wrap: anywhere;
 
 	&.is-bad {
 		font-weight: 500;
-		color: #c42b2b;
+		color: var(--color-error);
 	}
 }
 
 .vm-set-tag {
 	padding: 0.0625rem 0.5rem;
 	border-radius: 999px;
-	background: #f0f0f4;
+	background: var(--background-color);
 	font-size: 0.6875rem;
 	font-weight: 600;
-	color: #4b4a57;
+	color: var(--text-color-2);
 
 	&.is-primary {
-		background: #ecf7f0;
-		color: #15803d;
+		background: var(--background-color);
+		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
 	}
 
 	&.is-warn {
 		background: $color-warning-soft;
-		color: #8a3d06;
+		color: color-mix(in srgb, var(--color-orange) 75%, var(--color-black));
 	}
 }
 
@@ -486,14 +486,14 @@
 	border-radius: $border-radius-md;
 	background: transparent;
 	font-size: 1.0625rem;
-	color: #6b6f80;
+	color: var(--sub-text-color);
 	text-decoration: none;
 	cursor: pointer;
 	transition: background-color 0.12s ease, color 0.12s ease;
 
 	&:hover,
 	&:focus-visible {
-		background: #f1effd;
+		background: color-mix(in srgb, var(--color-primary) 5%, var(--background-white));
 		color: $theme-color;
 	}
 
@@ -503,8 +503,8 @@
 	}
 
 	&.is-danger:hover {
-		background: #fef2f2;
-		color: #dc2626;
+		background: var(--color-error-soft);
+		color: var(--color-error);
 	}
 
 	&.is-disabled {
@@ -540,7 +540,7 @@
 
 .vm-tools-stamp {
 	font-size: 0.8125rem;
-	color: #6b7280;
+	color: var(--sub-text-color);
 }
 
 // ---- Send a test: a column beside the checks, kept in view while scrolling ----
@@ -586,7 +586,7 @@
 }
 
 .vm-check {
-	border-top: 1px solid var(--border-color-soft, #f2f3f8);
+	border-top: 1px solid var(--border-color-soft);
 
 	&:first-child {
 		border-top: 0;
@@ -645,7 +645,7 @@
 	strong {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--text-color, #1c1b33);
+		color: var(--text-color);
 		transition: color 0.15s;
 	}
 }
@@ -653,7 +653,7 @@
 .vm-check-line {
 	overflow: hidden;
 	font-size: 0.8125rem;
-	color: var(--sub-text-color, #6b7086);
+	color: var(--sub-text-color);
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -674,8 +674,8 @@
 	width: 0.4375rem;
 	height: 0.4375rem;
 	margin: 0 0.25rem;
-	border-right: 1.5px solid #9ca3af;
-	border-bottom: 1.5px solid #9ca3af;
+	border-right: 1.5px solid var(--border-color-strong);
+	border-bottom: 1.5px solid var(--border-color-strong);
 	transform: rotate(-45deg);
 	transition: transform 0.15s;
 }
@@ -690,7 +690,7 @@
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.55;
-		color: var(--text-color-2, #3c4257);
+		color: var(--text-color-2);
 		overflow-wrap: anywhere;
 	}
 }
@@ -701,7 +701,7 @@
 	gap: 0.625rem;
 	padding: 0.75rem 0.875rem;
 	border-radius: $border-radius-md;
-	background: var(--background-muted, #f7f7fa);
+	background: var(--background-muted);
 
 	i {
 		flex: none;
@@ -713,12 +713,12 @@
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
-		color: var(--text-color-2, #3c4257);
+		color: var(--text-color-2);
 	}
 
 	strong {
 		display: block;
-		color: var(--text-color, #1c1b33);
+		color: var(--text-color);
 	}
 }
 
@@ -736,7 +736,7 @@
 		gap: 0.5rem;
 		margin: 0;
 		font-size: 0.8125rem;
-		color: var(--sub-text-color, #6b7086);
+		color: var(--sub-text-color);
 
 		i {
 			margin-top: 0.1875rem;
@@ -747,7 +747,7 @@
 		strong {
 			display: block;
 			font-weight: 600;
-			color: var(--text-color, #1c1b33);
+			color: var(--text-color);
 		}
 	}
 }

@@ -3,22 +3,22 @@
 // other VuloCart screens; the tokens live on `.vx` too. `--shape` is set inline from the product's swatch shape.
 
 .vx {
-	--accent: #5b2bd5;
-	--accent-d: #4a1fb8;
-	--accent-soft: #f1ecfd;
-	--accent-line: #d9ccf8;
-	--text: #1e1e2a;
-	--muted: #6b6b80;
-	--faint: #9a9aad;
-	--border: #e4e4ea;
-	--bg: #f6f6f9;
-	--card: #fff;
-	--warn: #d97706;
-	--warn-soft: #fff6e6;
-	--err: #dc2626;
-	--err-soft: #fdeeee;
-	--ok: #16a34a;
-	--ok-soft: #eaf7ef;
+	--accent: var(--color-primary);
+	--accent-d: var(--color-primary);
+	--accent-soft: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+	--accent-line: color-mix(in srgb, var(--color-primary) 17%, var(--background-white));
+	--text: var(--text-color);
+	--muted: var(--sub-text-color);
+	--faint: var(--text-color-faint);
+	--border: var(--border-color);
+	--bg: var(--background-color);
+	--card: var(--background-white);
+	--warn: var(--color-warning);
+	--warn-soft: var(--color-warning-soft);
+	--err: var(--color-error);
+	--err-soft: var(--color-error-soft);
+	--ok: var(--color-success);
+	--ok-soft: var(--color-success-soft);
 	--r: 10px;
 
 	color: var(--text);
@@ -59,18 +59,18 @@
 		padding: 8px 14px;
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		background: #fff;
+		background: var(--background-white);
 		font-weight: 500;
 		white-space: nowrap;
 
 		&:hover {
-			border-color: #cfcfda;
+			border-color: var(--border-color-strong);
 		}
 
 		&.primary {
 			border-color: var(--accent-d);
 			background: var(--accent-d);
-			color: #fff;
+			color: var(--color-on-accent);
 
 			&:hover {
 				background: var(--accent);
@@ -88,8 +88,8 @@
 		}
 
 		&.danger {
-			border-color: #f3c9c9;
-			background: #fff;
+			border-color: var(--color-error-soft);
+			background: var(--background-white);
 			color: var(--err);
 		}
 
@@ -138,7 +138,7 @@
 			padding: 8px 10px;
 			border: 1px solid var(--border);
 			border-radius: 7px;
-			background: #fff;
+			background: var(--background-white);
 			outline: 0;
 		}
 	}
@@ -148,7 +148,7 @@
 	td input:focus,
 	.money-in:focus-within {
 		border-color: var(--accent);
-		box-shadow: 0 0 0 3px rgba(91, 43, 213, 0.12);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 	}
 
 	.err,
@@ -171,7 +171,7 @@
 		b {
 			padding: 8px 10px;
 			border-left: 1px solid var(--border);
-			background: #f4f4f7;
+			background: var(--background-color);
 			color: var(--muted);
 			font-weight: 400;
 		}
@@ -215,8 +215,8 @@
 		font-weight: 500;
 
 		&.def {
-			background: #fff7d6;
-			color: #946200;
+			background: var(--color-warning-soft);
+			color: color-mix(in srgb, var(--color-warning) 75%, var(--color-black));
 		}
 	}
 
@@ -232,7 +232,7 @@
 		align-items: center;
 		padding: 3px 10px 3px 4px;
 		border-radius: 999px;
-		background: #f2f2f6;
+		background: var(--background-color);
 		font-size: 12px;
 
 		&.plain {
@@ -242,7 +242,7 @@
 
 	.opt.editing {
 		border-color: var(--accent-line);
-		background: #fcfbff;
+		background: var(--background-muted);
 	}
 
 	.showas {
@@ -278,7 +278,7 @@
 			width: 24px;
 			height: 24px;
 			border-radius: 50%;
-			background: #f0f0f4;
+			background: var(--background-color);
 			font-size: 12px;
 			font-weight: 700;
 		}
@@ -299,14 +299,14 @@
 
 			span {
 				background: var(--accent);
-				color: #fff;
+				color: var(--color-on-accent);
 			}
 		}
 
 		&.done {
 			span {
 				background: var(--ok);
-				color: #fff;
+				color: var(--color-on-accent);
 			}
 
 			b {
@@ -317,7 +317,7 @@
 
 	tr.grp td {
 		border-bottom: 1px solid var(--border);
-		background: #f7f5fd;
+		background: var(--background-muted);
 	}
 
 	.gtog {
@@ -349,7 +349,7 @@
 		margin-right: 4px;
 		padding: 0 7px;
 		border-radius: 999px;
-		background: #f0f0f4;
+		background: var(--background-color);
 		color: var(--muted);
 		font-size: 10.5px;
 
@@ -379,7 +379,7 @@
 		padding: 5px 8px;
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		background: #fff;
+		background: var(--background-white);
 
 		&.drag {
 			opacity: 0.4;
@@ -452,7 +452,7 @@
 		border: 1px dashed var(--accent-line);
 		border-radius: 8px;
 		outline: 0;
-		background: #fff;
+		background: var(--background-white);
 
 		&:focus {
 			border-style: solid;
@@ -478,7 +478,7 @@
 		padding: 3px 10px;
 		border: 1px solid var(--border);
 		border-radius: 999px;
-		background: #fff;
+		background: var(--background-white);
 		font-size: 12px;
 
 		&:hover {
@@ -496,7 +496,7 @@
 		border-radius: var(--shape);
 		background-position: center;
 		background-size: cover;
-		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-shadow) 12%, transparent);
 		vertical-align: middle;
 
 		&.xs {
@@ -511,7 +511,7 @@
 	}
 
 	.sw-img.empty {
-		background: repeating-linear-gradient(45deg, #eee 0 4px, #fafafa 4px 8px);
+		background: repeating-linear-gradient(45deg, var(--background-color) 0 4px, var(--background-muted) 4px 8px);
 	}
 
 	.sws {
@@ -559,7 +559,7 @@
 		overflow: hidden;
 		border: 1px solid var(--border);
 		border-radius: 7px;
-		background: #fff;
+		background: var(--background-white);
 
 		span {
 			padding-left: 9px;
@@ -593,7 +593,7 @@
 		th {
 			padding: 9px 8px;
 			border-bottom: 1px solid var(--border);
-			background: #fafafc;
+			background: var(--background-muted);
 			color: var(--muted);
 			font-size: 10.5px;
 			font-weight: 600;
@@ -604,7 +604,7 @@
 
 		td {
 			padding: 7px 8px;
-			border-bottom: 1px solid #f0f0f4;
+			border-bottom: 1px solid var(--border-color-soft);
 			vertical-align: middle;
 		}
 
@@ -622,7 +622,7 @@
 		}
 
 		tr.sel > td {
-			background: #faf8ff;
+			background: var(--background-muted);
 		}
 
 		tr.off > td {
@@ -688,7 +688,7 @@
 			position: absolute;
 			inset: 0;
 			border-radius: 99px;
-			background: #d4d4dd;
+			background: var(--border-color-strong);
 			transition: 0.15s;
 
 			&::after {
@@ -699,7 +699,7 @@
 				width: 14px;
 				height: 14px;
 				border-radius: 50%;
-				background: #fff;
+				background: var(--background-white);
 				transition: 0.15s;
 			}
 		}
@@ -737,7 +737,7 @@
 	}
 
 	tr.more td {
-		background: #fbfbfd;
+		background: var(--background-muted);
 	}
 
 	.more-grid {
@@ -775,7 +775,7 @@
 		button {
 			padding: 4px 9px;
 			border: 0;
-			background: #fff;
+			background: var(--background-white);
 			color: var(--muted);
 			font-size: 11.5px;
 
@@ -796,7 +796,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 16px;
-		background: rgba(18, 12, 40, 0.45);
+		background: color-mix(in srgb, var(--color-shadow) 45%, transparent);
 	}
 
 	.mbox {
@@ -804,8 +804,8 @@
 		width: min(560px, 100%);
 		max-height: 86vh;
 		border-radius: 12px;
-		background: #fff;
-		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+		background: var(--background-white);
+		box-shadow: 0 24px 60px color-mix(in srgb, var(--color-shadow) 25%, transparent);
 		outline: 0;
 	}
 
@@ -846,7 +846,7 @@
 		padding: 0;
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		background: #fafafc;
+		background: var(--background-muted);
 
 		img {
 			width: 100%;
@@ -891,11 +891,11 @@
 			padding: 0;
 			border: 1px solid var(--border);
 			border-radius: 6px;
-			background: #fff;
+			background: var(--background-white);
 
 			&.on {
 				border-color: var(--accent);
-				box-shadow: 0 0 0 2px rgba(91, 43, 213, 0.18);
+				box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
 			}
 		}
 
@@ -966,13 +966,13 @@
 		padding: 5px 12px;
 		border: 1px solid var(--border);
 		border-radius: 7px;
-		background: #fff;
+		background: var(--background-white);
 		font-size: 12px;
 
 		&.on {
 			border-color: var(--text);
 			background: var(--text);
-			color: #fff;
+			color: var(--color-on-accent);
 		}
 	}
 
@@ -986,7 +986,7 @@
 			right: 3px;
 			left: 3px;
 			height: 1.5px;
-			background: #888;
+			background: var(--text-color-faint);
 			transform: rotate(-35deg);
 		}
 	}
@@ -997,7 +997,7 @@
 		padding: 7px 9px;
 		border: 1px solid var(--border);
 		border-radius: 7px;
-		background: #fff;
+		background: var(--background-white);
 	}
 
 	.pv-stock {
@@ -1042,10 +1042,10 @@
 
 @keyframes vx-flash {
 	0% {
-		box-shadow: 0 0 0 0 rgba(91, 43, 213, 0.5);
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-shadow) 50%, transparent);
 	}
 
 	100% {
-		box-shadow: 0 0 0 14px rgba(91, 43, 213, 0);
+		box-shadow: 0 0 0 14px transparent;
 	}
 }

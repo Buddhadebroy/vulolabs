@@ -2,18 +2,18 @@
 
 // Dashboard insights (Insights.tsx), on MooWoodle's zyra theme variables (config.scss). Status colours are kept
 // for state only (good / warning / critical / info) and always sit beside an icon and a text label.
-$mw-good: #15803d;
-$mw-good-bg: #ecfdf3;
-$mw-warning: #b45309;
-$mw-warning-bg: #fffbeb;
-$mw-critical: #b91c1c;
-$mw-critical-bg: #fef2f2;
-$mw-info: #1d4ed8;
-$mw-info-bg: #eff6ff;
+$mw-good: color-mix(in srgb, var(--color-success) 75%, var(--color-shadow));
+$mw-good-bg: var(--color-success-soft);
+$mw-warning: var(--color-warning);
+$mw-warning-bg: var(--color-warning-soft);
+$mw-critical: var(--color-error);
+$mw-critical-bg: var(--color-error-soft);
+$mw-info: var(--color-info);
+$mw-info-bg: var(--color-info-soft);
 
 // Soft tints for the checklist's icon circles (ActivityListComponent takes any CSS colour).
 .admin-main-wrapper .mw-dash {
-	--mw-primary-soft: #f1ebfb;
+	--mw-primary-soft: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
 	--mw-good-soft: #{$mw-good-bg};
 }
 
@@ -260,27 +260,27 @@ $mw-info-bg: #eff6ff;
 	padding: 0 1.25rem;
 	border: 0;
 	border-radius: $border-radius-md;
-	background: linear-gradient(135deg, #5007aa 0%, #7b2ff0 100%);
-	box-shadow: 0 0.5rem 1.25rem -0.5rem rgb(80 7 170 / 55%);
-	color: #fff;
+	background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary) 100%);
+	box-shadow: 0 0.5rem 1.25rem -0.5rem color-mix(in srgb, var(--color-shadow) 55%, transparent);
+	color: var(--color-on-accent);
 	font-size: 0.875rem;
 	font-weight: 600;
 	cursor: pointer;
 	transition: box-shadow 0.15s ease, transform 0.15s ease, filter 0.15s ease;
 
 	i {
-		color: #fff;
+		color: var(--color-on-accent);
 		font-size: 1rem;
 	}
 
 	&:hover {
-		box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(80 7 170 / 65%);
+		box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, var(--color-shadow) 65%, transparent);
 		filter: brightness(1.08);
 		transform: translateY(-1px);
 	}
 
 	&:focus-visible {
-		outline: 2px solid #5007aa;
+		outline: 2px solid var(--color-primary);
 		outline-offset: 2px;
 	}
 

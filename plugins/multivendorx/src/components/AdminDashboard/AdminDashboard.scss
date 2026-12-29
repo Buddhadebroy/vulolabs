@@ -10,7 +10,7 @@
         font-size: 1.75rem;
         line-height: 2.313rem;
         font-weight: 600;
-        color: #000000d1;
+        color: color-mix(in srgb, var(--color-shadow) 82%, transparent);
     }
 
     .description {
@@ -49,7 +49,7 @@
 
     .text {
         font-size: 1.25rem;
-        color: #000;
+        color: var(--text-color);
     }
 
     .des {
@@ -101,7 +101,7 @@
             padding: 0.625rem;
             font-size: 1.8rem;
             color: $theme-color;
-            background: #5007aa26;
+            background: color-mix(in srgb, var(--color-primary) 15%, transparent);
             border-radius: $border-radius-small;
         }
     }
@@ -137,7 +137,7 @@
 
             .item-title {
                 font-size: 1rem;
-                color: #000;
+                color: var(--text-color);
             }
 
             .sub-text {
@@ -187,7 +187,7 @@
 
         li {
             width: 48%;
-            color: #000;
+            color: var(--text-color);
             line-height: 1rem;
             margin-bottom: 0.625rem;
 
@@ -229,7 +229,7 @@
                 font-size: 1rem;
 
                 .close-icon {
-                    color: #f06b4f;
+                    color: var(--color-error);
                 }
 
                 .check-icon {
@@ -240,7 +240,7 @@
 
         tbody {
             tr:nth-child(even) {
-                background: #f8f9fa;
+                background: var(--background-muted);
                 ;
             }
         }
@@ -268,7 +268,7 @@
     .banner-img,
     .banner-slider {
         width: 100%;
-        background: #5756560d;
+        background: color-mix(in srgb, var(--text-color-2) 5%, transparent);
         display: flex;
         justify-content: center;
         height: 12rem;
@@ -289,7 +289,7 @@
             justify-content: center;
             align-items: center;
             font-size: 8rem;
-            color: #0000007d;
+            color: color-mix(in srgb, var(--color-shadow) 49%, transparent);
         }
 
         &::after {
@@ -303,7 +303,7 @@
             align-items: center;
             height: 100%;
             font-size: 3rem;
-            color: #afaeae;
+            color: var(--text-color-faint);
         }
     }
 
@@ -320,7 +320,7 @@
 
                 &::before {
                     padding: 0.313rem;
-                    background: #fff;
+                    background: var(--background-white);
                     border-radius: 50%;
                 }
             }
@@ -373,8 +373,8 @@
 
         .profile {
             .multivendorx-profile-img {
-                background: #fff;
-                box-shadow: 0 0.125rem 0.5rem 0 rgb(66 62 78 / 12%);
+                background: var(--background-white);
+                box-shadow: 0 0.125rem 0.5rem 0 color-mix(in srgb, var(--color-shadow) 12%, transparent);
                 display: flex;
                 justify-content: center;
                 align-items: center;

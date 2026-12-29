@@ -16,7 +16,7 @@
 	.settings-form-label .typography-title,
 	label {
 		margin: 0;
-		color: #374151;
+		color: var(--text-color-2);
 		font-size: 0.8125rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -24,7 +24,7 @@
 
 	.settings-metabox-description {
 		margin: 0.125rem 0 0;
-		color: #6b7280;
+		color: var(--sub-text-color);
 		font-size: 0.75rem;
 		line-height: 1.5;
 	}
@@ -45,19 +45,19 @@
 	justify-content: space-between;
 	gap: 1.5rem;
 	padding: 0.875rem 1rem;
-	border: 1px solid #e3e6ef;
+	border: 1px solid var(--border-color);
 	border-radius: $border-radius-md;
-	background: #f9fafc;
+	background: var(--background-muted);
 
 	.vulocart-pay-form-label {
-		color: #374151;
+		color: var(--text-color-2);
 		font-size: 0.8125rem;
 		font-weight: 600;
 	}
 
 	.settings-metabox-description {
 		margin-top: 0.125rem;
-		color: #6b7280;
+		color: var(--sub-text-color);
 		font-size: 0.75rem;
 	}
 }

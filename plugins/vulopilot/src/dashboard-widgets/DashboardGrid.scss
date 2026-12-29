@@ -21,7 +21,7 @@
 		justify-content: center;
 		border-radius: 50%;
 		background: $background-white;
-		box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 10%);
+		box-shadow: 0 0.125rem 0.5rem color-mix(in srgb, var(--color-shadow) 10%, transparent);
 	}
 
 	.run-audit-visual-icon--search {
@@ -66,10 +66,10 @@
 }
 
 $score-card-colors: (
-	'visibility': #2563eb,
-	'health': #16a34a,
-	'commerce': #f97316,
-	'performance': #7c3aed,
+	'visibility': var(--color-info),
+	'health': var(--color-success),
+	'commerce': var(--color-orange),
+	'performance': var(--color-primary),
 );
 
 @each $name, $color in $score-card-colors {

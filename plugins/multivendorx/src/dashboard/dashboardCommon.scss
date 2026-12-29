@@ -5,7 +5,7 @@ body {
 }
 
 a:focus {
-    color: #181819;
+    color: var(--color-black);
 }
 
 // #wpadminbar {
@@ -45,7 +45,7 @@ a:focus {
 
     .name {
         font-size: 1.063rem;
-        color: #000;
+        color: var(--text-color);
     }
 }
 
@@ -113,7 +113,7 @@ a:focus {
             height: 100%;
             top: 0;
             left: 0;
-            background: #4b4b4b5e;
+            background: color-mix(in srgb, var(--text-color-2) 37%, transparent);
             z-index: 999;
         }
     }
