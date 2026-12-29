@@ -380,12 +380,3 @@
 		height: 100%;
 	}
 }
-
-// The Pro strip under the sample, in this narrow column: the line takes a row of its own when it has to.
-.admin-main-wrapper.admin-main-wrapper .vp-a11y-history .vp-sample-bar {
-	flex-wrap: wrap;
-
-	p {
-		flex: 1 1 9rem;
-	}
-}

@@ -141,7 +141,7 @@ export function MigrationCard() {
 
 	if ( deactivated && ! source ) {
 		return (
-			<CardComponent className="vcd-card vcm is-done">
+			<CardComponent className="vcm is-done">
 				<div className="vcm-in" aria-live="polite">
 					<i className="adminfont-check vcm-icon" aria-hidden="true" />
 					<div>
@@ -163,7 +163,7 @@ export function MigrationCard() {
 	const percent = running && running.total ? Math.round( ( running.done / running.total ) * 100 ) : 0;
 
 	return (
-		<CardComponent className={ `vcd-card vcm${ isComplete ? ' is-done' : '' }` }>
+		<CardComponent className={`vcm${ isComplete ? ' is-done' : '' }`}>
 			<div className="vcm-in">
 				<i className={ `${ isComplete ? 'adminfont-check' : 'adminfont-migration' } vcm-icon` } aria-hidden="true" />
 				<div className="vcm-main">

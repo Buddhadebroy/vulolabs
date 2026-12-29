@@ -62,7 +62,6 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 
 	return (
 		<CardComponent
-			className="vp-suggest-card"
 			titleIcon="ai"
 			title={__('Suggested by VuloPilot', 'vulopilot')}
 			desc={__('The highest-impact fix in each area, ready for the AI to work on with VuloPilot Pro.', 'vulopilot')}

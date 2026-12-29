@@ -640,7 +640,6 @@ function TodoCard( { items, waiting, overdue }: { items: Todo[]; waiting: number
 
 	return (
 		<CardComponent
-			className="vcd-card vcd-todo"
 			ariaLabel={ __( 'To do', 'vulocart' ) }
 			title={ __( 'To do', 'vulocart' ) }
 			action={ waiting > 0 && <span className="vcd-muted">{ note }</span> }
@@ -843,7 +842,7 @@ const Dashboard = () => {
 				{ band }
 				<div className="vcd-body">
 					{ failed ? (
-						<CardComponent className="vcd-card">
+						<CardComponent>
 							<div className="vcd-clear is-error">
 								<i className="adminfont-error" aria-hidden="true" />
 								<strong>{ __( 'The dashboard could not be loaded', 'vulocart' ) }</strong>
@@ -852,10 +851,10 @@ const Dashboard = () => {
 						</CardComponent>
 					) : (
 						<div className="vcd-grid is-lifted">
-							<CardComponent className="vcd-card vcd-todo vcd-skeleton" />
+							<CardComponent />
 							<div className="vcd-side">
-								<CardComponent className="vcd-card vcd-skeleton" />
-								<CardComponent className="vcd-card vcd-skeleton is-short" />
+								<CardComponent />
+								<CardComponent />
 							</div>
 						</div>
 					) }
@@ -917,14 +916,9 @@ const Dashboard = () => {
 
 					<div className="vcd-side">
 						<CardComponent
-							className="vcd-card"
 							ariaLabel={ __( 'Latest orders', 'vulocart' ) }
 							title={ __( 'Latest orders', 'vulocart' ) }
-							action={
-								<a className="vcd-head-link" href="admin.php?page=orders">
-									{ __( 'View all', 'vulocart' ) }
-								</a>
-							}
+							link={{ label: __( 'View all', 'vulocart' ), href: 'admin.php?page=orders' }}
 						>
 							{ ! summary.recent_orders.length && <p className="vcd-none">{ __( 'Orders show here as they come in.', 'vulocart' ) }</p> }
 							<ul className="vcd-rows">
@@ -955,7 +949,6 @@ const Dashboard = () => {
 
 						{ buyers > 0 && (
 							<CardComponent
-								className="vcd-card vcd-customers"
 								ariaLabel={ __( 'Customers', 'vulocart' ) }
 								title={ __( 'Customers', 'vulocart' ) }
 							>
@@ -998,7 +991,6 @@ const Dashboard = () => {
 				<MigrationCard />
 
 				<CardComponent
-					className="vcd-card vcd-perf"
 					ariaLabel={ rangeTitle }
 					title={ rangeTitle }
 					action={
@@ -1031,7 +1023,6 @@ const Dashboard = () => {
 
 				{ summary.top_products.length > 0 && (
 					<CardComponent
-						className="vcd-card"
 						ariaLabel={ __( 'Best sellers', 'vulocart' ) }
 						title={ __( 'Best sellers', 'vulocart' ) }
 						action={ <span className="vcd-muted vcd-head-note">{ rangeTitle }</span> }

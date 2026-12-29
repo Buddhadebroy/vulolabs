@@ -6,10 +6,10 @@ import {
 	FormGroupWrapperComponent,
 	NoticeManager,
 	PopupComponent,
+	CardComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import ShowProPopup from '../Popup/Popup';
-import CardHeader from '../CardHeader';
 
 interface VuloCloudStatus {
 	connected: boolean;
@@ -131,9 +131,24 @@ const VuloCloudAiConnectionPanel = () => {
 				{isLoading ? (
 					<div className="desc">{__('Loading…', 'vulopilot')}</div>
 				) : (
-					<CardHeader
-						icon="ai orange"
-						title={__('VuloCloud AI', 'vulopilot')}
+					<CardComponent
+						titleIcon="ai orange"
+						title={
+							<>
+								{__('VuloCloud AI', 'vulopilot')}
+								<span
+									className={`admin-badge ${
+										!vulocloudStatus.connected ? 'red' : vulocloudStatus.configured ? 'green' : 'orange'
+									}`}
+								>
+									{!vulocloudStatus.connected
+										? __('Not Connected', 'vulopilot')
+										: vulocloudStatus.configured
+											? __('Connected', 'vulopilot')
+											: __('Awaiting AI key', 'vulopilot')}
+								</span>
+							</>
+						}
 						desc={
 							!vulocloudStatus.connected
 								? __(
@@ -149,19 +164,6 @@ const VuloCloudAiConnectionPanel = () => {
 											'Connected to VuloCloud, but your Organization hasn’t configured an AI key yet. Ask your Organization to add one.',
 											'vulopilot'
 										)
-						}
-						badge={
-							<span
-								className={`admin-badge ${
-									!vulocloudStatus.connected ? 'red' : vulocloudStatus.configured ? 'green' : 'orange'
-								}`}
-							>
-								{!vulocloudStatus.connected
-									? __('Not Connected', 'vulopilot')
-									: vulocloudStatus.configured
-										? __('Connected', 'vulopilot')
-										: __('Awaiting AI key', 'vulopilot')}
-							</span>
 						}
 						action={
 							!vulocloudStatus.connected ? (

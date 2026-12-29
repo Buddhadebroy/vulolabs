@@ -303,10 +303,7 @@ const StoreTabLayout = ({
 			</div>
 			<aside className="mvx-store-aside">
 				{sections.length > 1 && (
-					<CardComponent
-						className="mvx-aside-card mvx-aside-sections"
-						title={__('On this tab', 'dc-woocommerce-multi-vendor')}
-					>
+					<CardComponent className="mvx-aside-card mvx-aside-sections" title={__('On this tab', 'dc-woocommerce-multi-vendor')}>
 						<nav aria-label={__('Sections on this tab', 'dc-woocommerce-multi-vendor')}>
 							<ul>
 								{sections.map((section, index) => (

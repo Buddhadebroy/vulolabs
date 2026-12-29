@@ -308,8 +308,8 @@ const BuiltinAutomationCard = ({
 
 	return (
 		<CardComponent
+			className={`vp-auto${isOn ? '' : ' is-off'}`}
 			id={`builtin-automation-${kind}`}
-			className={`vp-auto is-flush${isOn ? '' : ' is-off'}`}
 			title={
 				<>
 					{look.title}

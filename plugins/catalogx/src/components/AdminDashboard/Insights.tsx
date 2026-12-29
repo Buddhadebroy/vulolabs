@@ -597,7 +597,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				doneSteps,
 				steps.length
 			)}
-			className="cx-insights-setup"
 			action={
 				<div
 					className="cx-insights-progress"
@@ -1073,15 +1072,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									? __('CatalogX Pro is active', 'woocommerce-catalog-enquiry')
 									: __('CatalogX Free', 'woocommerce-catalog-enquiry')
 							}
-							action={
-								<a className="cx-insights-more" href={TAB.modules}>
-									{__('Modules', 'woocommerce-catalog-enquiry')}
-									<i
-										className="adminfont-arrow-right"
-										aria-hidden="true"
-									/>
-								</a>
-							}
+							link={{ label: __('Modules', 'woocommerce-catalog-enquiry'), href: TAB.modules }}
 						>
 							<dl className="cx-insights-pulse">
 								{featureRows.map(([label, on]) => (

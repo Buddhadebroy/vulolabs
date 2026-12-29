@@ -56,7 +56,6 @@ const AccessibilityHistorySample = () => {
 
 	return (
 		<CardComponent
-			className="vp-a11y-history"
 			title={__('Score history', 'vulopilot')}
 			titleIcon="analytics"
 			desc={__('See whether your fixes are moving the score.', 'vulopilot')}

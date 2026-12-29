@@ -185,9 +185,7 @@ const AdminDashboard = () => {
 	// actions at the right.
 	// Once the marketplace runs it is compact, so the figures sit higher.
 	const welcome = (
-		<CardComponent
-			className={`mvx-dash-welcome${isRunning ? ' is-compact' : ''}`}
-		>
+		<CardComponent className={`mvx-dash-welcome${isRunning ? ' is-compact' : ''}`}>
 			<div className="mvx-dash-welcome-body">
 				<img className="mvx-dash-welcome-mascot" src={mascot} alt="" />
 				<div className="mvx-dash-welcome-text">

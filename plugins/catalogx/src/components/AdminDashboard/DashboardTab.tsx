@@ -279,7 +279,6 @@ const DashboardTab: React.FC<object> = () => {
 				'Quotations, wholesale selling, pricing rules and an enquiry inbox, in the admin you already use.',
 				'woocommerce-catalog-enquiry'
 			)}
-			className="cx-dash-pro"
 			action={
 				<span className="cx-dash-pro-cta">
 					<span>

@@ -672,7 +672,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				doneSteps,
 				steps.length
 			)}
-			className="mw-insights-setup"
 			action={
 				<div
 					className="mw-insights-progress"
@@ -1130,18 +1129,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								),
 								periodDays
 							)}
-							action={
-								<a
-									className="mw-insights-more"
-									href={TAB.courses}
-								>
-									{__('All courses', 'moowoodle')}
-									<i
-										className="adminfont-arrow-right"
-										aria-hidden="true"
-									/>
-								</a>
-							}
+							link={{ label: __('All courses', 'moowoodle'), href: TAB.courses }}
 						>
 							{data.top_courses.length > 0 ? (
 								<table className="mw-insights-table">

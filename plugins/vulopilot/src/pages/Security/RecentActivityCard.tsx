@@ -51,15 +51,9 @@ const RecentActivityCard = () => {
 	return (
 		<CardComponent
 			id="security-recent-activity-card"
-			className="vp-rail-card"
 			title={__('Recent activity', 'vulopilot')}
 			desc={__('Security checks and alerts, newest first.', 'vulopilot')}
-			action={
-				<a className="zyra-card-link" href={historyUrl()}>
-					{__('History', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			link={{ label: __('History', 'vulopilot'), href: historyUrl() }}
 		>
 			{isLoading && <Skeleton />}
 			{!isLoading && 0 === data.length && (

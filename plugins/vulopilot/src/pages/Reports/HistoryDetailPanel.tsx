@@ -237,7 +237,6 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 
 	return (
 		<CardComponent
-			className="issue-detail-panel history-detail-panel"
 			title={rowTitle(row)}
 			titleIcon="clock"
 			desc={formatWpDate(row.created_at)}

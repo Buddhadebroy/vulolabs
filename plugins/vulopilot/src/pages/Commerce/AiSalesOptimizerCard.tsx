@@ -26,7 +26,6 @@ const AiSalesOptimizerCard = ({
 			)}
 			<CardComponent
 				id="ai-sales-optimizer-card"
-				className="ai-sales-optimizer-card"
 				titleIcon="ai"
 				title={__('AI Sales Optimizer', 'vulopilot')}
 				desc={__('Real cross-sell, upsell, and bundle opportunities across your store.', 'vulopilot')}

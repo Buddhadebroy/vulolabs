@@ -652,12 +652,7 @@ const Dashboard = () => {
 								{series.length > 0 ? <TrendChart series={series} metric={metric} /> : <Skeleton size="chart" />}
 							</CardComponent>
 
-							<CardComponent title={__('Sending through', 'vulomail')} titleIcon="link" action={
-								<a className="zyra-card-link" href={settingsUrl('email')}>
-									{__('Settings', 'vulomail')}
-									<i className="adminfont-arrow-right" aria-hidden="true" />
-								</a>
-							}>
+							<CardComponent title={__('Sending through', 'vulomail')} titleIcon="link" link={{ label: __('Settings', 'vulomail'), href: settingsUrl('email') }}>
 								{email && sms ? (
 									<ul className="zyra-list">
 										<ChannelRow channel="email" state={email} icon="mail" />

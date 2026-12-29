@@ -163,7 +163,6 @@ export const QuickStartCard = () => {
 	return (
 		<CardComponent
 			id="content-tools-grid"
-			className="vp-rail-card"
 			title={__('Quick start', 'vulopilot')}
 			desc={__('Free AI tools that work on your site.', 'vulopilot')}
 		>
@@ -256,7 +255,6 @@ export const MoreToolsCard = () => {
 
 	return (
 		<CardComponent
-			className="vp-more-tools"
 			title={__('More AI tools', 'vulopilot')}
 			titleIcon="tools"
 			desc={__('Create pages and product copy, and improve what is already published.', 'vulopilot')}

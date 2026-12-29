@@ -119,7 +119,6 @@ const DeveloperToolsPanel = () => {
 	return (
 		<div className="vp-tools">
 			<CardComponent
-				className="vp-tools-card"
 				title={__('Maintenance', 'vulopilot')}
 				desc={__('Diagnostics and housekeeping for troubleshooting VuloPilot.', 'vulopilot')}
 			>
@@ -170,7 +169,6 @@ const DeveloperToolsPanel = () => {
 			</CardComponent>
 
 			<CardComponent
-				className="vp-tools-card is-danger"
 				titleIcon="info"
 				title={__('Danger zone', 'vulopilot')}
 				desc={__('These actions change or remove your saved data. Take a backup first.', 'vulopilot')}

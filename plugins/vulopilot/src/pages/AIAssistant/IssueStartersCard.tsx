@@ -38,7 +38,6 @@ const IssueStartersCard: React.FC<{
 
 	return (
 		<CardComponent
-			className="vp-rail-card"
 			title={__('Start from an issue', 'vulopilot')}
 			desc={__('Most urgent first. Ask the AI how to fix one.', 'vulopilot')}
 		>

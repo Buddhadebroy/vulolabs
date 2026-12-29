@@ -21,15 +21,9 @@ const ActivityFeed: React.FC = () => {
 
 	return (
 		<CardComponent
-			className="vp-rail-card"
 			title={__('What changed', 'vulopilot')}
 			desc={__('Scans, fixes and AI actions, newest first.', 'vulopilot')}
-			action={
-				<a className="zyra-card-link" href={historyUrl()}>
-					{__('History', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			link={{ label: __('History', 'vulopilot'), href: historyUrl() }}
 		>
 			{isLoading && <Skeleton />}
 			{!isLoading && 0 === data.length && (

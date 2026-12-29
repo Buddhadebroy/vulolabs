@@ -164,7 +164,6 @@ export function InventoryOverview() {
 				{ /* 2a. Nothing tracked yet: the main task is turning tracking on, product by product. */ }
 				{ startTracking && (
 					<CardComponent
-						className="vulocart-inv-card vulocart-inv-queue"
 						title={
 							<>
 								{ __( 'Start tracking stock', 'vulocart' ) }
@@ -172,12 +171,11 @@ export function InventoryOverview() {
 							</>
 						}
 						desc={ __( 'Turn tracking on and the count below starts to matter: sales take from it, and you are told when it runs low.', 'vulocart' ) }
-						action={
-							<a href="#stock" onClick={ goTo( 'stock' ) }>
-								{ __( 'All stock levels', 'vulocart' ) }
-								<i className="adminfont-arrow-right" aria-hidden="true" />
-							</a>
-						}
+						link={{
+							label: __( 'All stock levels', 'vulocart' ),
+							href: '#stock',
+							onClick: goTo( 'stock' ),
+						}}
 					>
 						<ul className="vulocart-inv-queue-list">
 							{ untracked.slice( 0, QUEUE_LIMIT ).map( ( item ) => (
@@ -208,7 +206,6 @@ export function InventoryOverview() {
 				{ /* 2b. The restock queue. */ }
 				{ ! startTracking && (
 				<CardComponent
-					className="vulocart-inv-card vulocart-inv-queue"
 					title={
 						<>
 							{ __( 'Restock queue', 'vulocart' ) }
@@ -216,12 +213,11 @@ export function InventoryOverview() {
 						</>
 					}
 					desc={ __( 'Sold out first, then the fewest units left.', 'vulocart' ) }
-					action={
-						<a href="#stock" onClick={ goTo( 'stock' ) }>
-							{ __( 'All stock levels', 'vulocart' ) }
-							<i className="adminfont-arrow-right" aria-hidden="true" />
-						</a>
-					}
+					link={{
+						label: __( 'All stock levels', 'vulocart' ),
+						href: '#stock',
+						onClick: goTo( 'stock' ),
+					}}
 				>
 					{ isLoading && <div className="vulocart-inv-skeleton" /> }
 
@@ -273,7 +269,6 @@ export function InventoryOverview() {
 				{ /* 3. Where stock stands, and the side tasks. */ }
 				<aside className="vulocart-inv-side">
 					<CardComponent
-						className="vulocart-inv-card"
 						title={ __( 'Stock health', 'vulocart' ) }
 						desc={
 							isLoading
@@ -308,7 +303,6 @@ export function InventoryOverview() {
 
 					{ ! startTracking && untracked.length > 0 && (
 						<CardComponent
-							className="vulocart-inv-card vulocart-inv-warn"
 							titleIcon="info"
 							title={ sprintf( /* translators: %d: number of products. */ _n( '%d product is not tracking stock', '%d products are not tracking stock', untracked.length, 'vulocart' ), untracked.length ) }
 							desc={ __( 'They keep selling with no count. Track them to get low-stock warnings and stop overselling.', 'vulocart' ) }
@@ -327,7 +321,7 @@ export function InventoryOverview() {
 						</CardComponent>
 					) }
 
-					<CardComponent className="vulocart-inv-card" title={ __( 'Shortcuts', 'vulocart' ) }>
+					<CardComponent title={ __( 'Shortcuts', 'vulocart' ) }>
 						<ul className="vulocart-inv-links">
 							<li>
 								<a href="#stock" onClick={ goTo( 'stock' ) }>

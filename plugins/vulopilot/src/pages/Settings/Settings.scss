@@ -127,11 +127,6 @@
 	margin-top: 1rem;
 }
 
-.ai-provider-card-body {
-
-	box-sizing: border-box;
-}
-
 .ai-provider-field {
 	display: flex;
 	flex-direction: column;
@@ -306,40 +301,6 @@
 	}
 }
 
-// Not connected yet.
-.admin-main-wrapper.admin-main-wrapper .card-content.gsc-connect-card {
-	background: linear-gradient(135deg, $theme-background-color 0%, $background-white 60%);
-
-	> .card-body {
-		gap: 1.25rem;
-		padding-top: 0;
-	}
-
-	&.is-unavailable {
-		background: var(--gsc-warn-bg);
-		border-color: color-mix(in srgb, var(--gsc-warn) 25%, transparent);
-
-		> .card-body {
-			flex-direction: row;
-			align-items: flex-start;
-			gap: 1rem;
-		}
-
-		.gsc-connect-icon {
-			color: var(--gsc-warn);
-			background: color-mix(in srgb, var(--gsc-warn) 12%, transparent);
-		}
-	}
-}
-
-.gsc-connect-head {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 1rem;
-}
-
-.gsc-connect-icon,
 .gsc-account-icon,
 .gsc-card-icon {
 	display: inline-flex;
@@ -350,40 +311,13 @@
 	background: $theme-background-color;
 }
 
-.gsc-connect-icon {
-	width: 3rem;
-	height: 3rem;
-	border-radius: 0.75rem;
-	font-size: 1.5rem;
-}
-
-.gsc-connect-body {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-	min-width: 0;
-}
-
-.gsc-connect-title {
-	font-size: 1.0625rem;
-	font-weight: 600;
-	color: $text-color;
-}
-
-.gsc-connect-desc {
-	font-size: 0.875rem;
-	line-height: 1.5;
-	color: $sub-text-color;
-}
-
 .gsc-benefit-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 	gap: 0.625rem 1.5rem;
 	margin: 0;
-	padding: 1rem 0 0;
+	padding: 0;
 	list-style: none;
-	border-top: $border-light-small;
 
 	li {
 		display: flex;
@@ -873,13 +807,11 @@
 
 // Narrow screens: stack every row instead of squeezing columns.
 @media (max-width: 960px) {
-	.gsc-connect-head,
 	.gsc-account-bar,
 	.gsc-card-row {
 		grid-template-columns: auto minmax(0, 1fr);
 	}
 
-	.gsc-connect-cta,
 	.gsc-account-actions,
 	.gsc-card-actions {
 		grid-column: 1 / -1;
@@ -1012,59 +944,5 @@
 @keyframes vp-save-spin {
 	to {
 		transform: rotate(360deg);
-	}
-}
-
-// Every setting row built from CardHeader (Integrations and friends): the label column has one width and every
-// control starts on one line and fills one column - inputs, input + button, a lone button - so the rows line up.
-.vulopilot-settings .common-card {
-	--vp-control-width: 26rem;
-
-	display: flex;
-	align-items: center;
-	gap: 0 0.5rem;
-
-	> .common-card-header,
-	&.compact > .common-card-header {
-		flex: none;
-		width: calc(100% - var(--vp-control-width) - 2rem);
-		margin-right: 1.5rem;
-	}
-
-	> :not(.common-card-header),
-	&.compact > :not(.common-card-header) {
-		flex: 1 1 0;
-		width: auto;
-		min-width: 0;
-		max-width: none;
-		margin-left: 0;
-	}
-
-	// A button beside an input keeps its size; a lone button sits at the end of the control column.
-	> .common-card-action,
-	&.compact > .common-card-action {
-		flex: none;
-		width: auto;
-		margin-left: auto;
-	}
-
-	.vp-field {
-		max-width: none;
-		margin-left: 0;
-	}
-
-	@media (width <= 960px) {
-		flex-wrap: wrap;
-		gap: 0.75rem 0.5rem;
-
-		> .common-card-header,
-		&.compact > .common-card-header {
-			width: 100%;
-			margin-right: 0;
-		}
-
-		> :not(.common-card-header) {
-			flex-basis: 12rem;
-		}
 	}
 }

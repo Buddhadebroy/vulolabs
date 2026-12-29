@@ -6,7 +6,6 @@ import { IconTile } from '../../components/ui';
 /** What the Copilot will and will not change - the trust contract, in view rather than behind a tooltip. */
 const CopilotScopeCard: React.FC = () => (
 	<CardComponent
-		className="vp-rail-card"
 		title={__('What Copilot does', 'vulopilot')}
 		desc={__('Nothing changes on your site without your say.', 'vulopilot')}
 	>

@@ -42,7 +42,6 @@ const ScheduledReportsTable = ({ refreshSignal }: ScheduledReportsTableProps) =>
 	return (
 		<CardComponent
 			id="reports-schedules"
-			className="reports-schedules-card"
 			title={__('Scheduled Reports', 'vulopilot')}
 			titleIcon="calendar"
 			desc={__(

@@ -303,7 +303,7 @@ const CopilotChat = ({
 
 	return (
 		<CardComponent
-			className="vp-chat is-flush"
+			className="vp-chat"
 			ariaLabel={__('Chat with VuloPilot', 'vulopilot')}
 			title={__('Chat with VuloPilot', 'vulopilot')}
 			titleIcon="ai"

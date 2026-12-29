@@ -579,47 +579,33 @@ const GoogleServicesPanel = () => {
 		return (
 			<div className="gsc-panel">
 				{ ! status.has_broker ? (
-					<CardComponent className="gsc-connect-card is-unavailable">
-						<span className="gsc-connect-icon">
-							<i className="adminfont-error" />
-						</span>
-						<div className="gsc-connect-body">
-							<div className="gsc-connect-title">{ __( 'Google Connect isn’t available yet', 'vulopilot' ) }</div>
-							<p className="gsc-connect-desc">
-								{ __(
-									'This build doesn’t have a Google Cloud OAuth Client configured yet - that’s a one-time setup VuloLabs does, not something you configure. Flag if you’re seeing this on a real release.',
-									'vulopilot'
-								) }
-							</p>
-						</div>
-					</CardComponent>
+					<CardComponent
+						titleIcon="error"
+						title={ __( 'Google Connect isn’t available yet', 'vulopilot' ) }
+						desc={ __(
+							'This build doesn’t have a Google Cloud OAuth Client configured yet - that’s a one-time setup VuloLabs does, not something you configure. Flag if you’re seeing this on a real release.',
+							'vulopilot'
+						) }
+					/>
 				) : (
-					<CardComponent className="gsc-connect-card">
-						<div className="gsc-connect-head">
-							<span className="gsc-connect-icon">
-								<i className="adminfont-google" />
-							</span>
-							<div className="gsc-connect-body">
-								<div className="gsc-connect-title">{ __( 'Connect your Google account', 'vulopilot' ) }</div>
-								<p className="gsc-connect-desc">
-									{ __(
-										'One sign-in covers Search Console, Analytics, AdSense and Tag Manager. Everything is processed and stored on your own site, and tokens are encrypted at rest.',
-										'vulopilot'
-									) }
-								</p>
-							</div>
-							<div className="gsc-connect-cta">
-								<ButtonInput
-									buttons={ {
-										text: isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Connect Google Services', 'vulopilot' ),
-										icon: 'google',
-										onClick: handleConnect,
-										disabled: isConnecting,
-									} }
-								/>
-							</div>
-						</div>
-
+					<CardComponent
+						titleIcon="google"
+						title={ __( 'Connect your Google account', 'vulopilot' ) }
+						desc={ __(
+							'One sign-in covers Search Console, Analytics, AdSense and Tag Manager. Everything is processed and stored on your own site, and tokens are encrypted at rest.',
+							'vulopilot'
+						) }
+						action={
+							<ButtonInput
+								buttons={ {
+									text: isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Connect Google Services', 'vulopilot' ),
+									icon: 'google',
+									onClick: handleConnect,
+									disabled: isConnecting,
+								} }
+							/>
+						}
+					>
 						<ul className="gsc-benefit-grid">
 							{ BENEFITS.map( ( benefit ) => (
 								<li key={ benefit }>

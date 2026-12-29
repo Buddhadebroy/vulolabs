@@ -27,17 +27,15 @@ const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
 /** Why the checks above are worth fixing, in three lines. */
 const WhyAccessibilityMattersCard = () => (
 	<CardComponent
-		id="why-accessibility-matters-card"
 		className="vp-a11y-why"
+		id="why-accessibility-matters-card"
 		title={__('Why it matters', 'vulopilot')}
 		titleIcon="question"
 		desc={__('More than a checkbox - it is good for every visitor.', 'vulopilot')}
-		action={
-			<a className="zyra-card-link" href="https://www.w3.org/WAI/fundamentals/accessibility-intro/">
-				{__('Learn more', 'vulopilot')}
-				<i className="adminfont-arrow-right" aria-hidden="true" />
-			</a>
-		}
+		link={{
+			label: __('Learn more', 'vulopilot'),
+			href: 'https://www.w3.org/WAI/fundamentals/accessibility-intro/',
+		}}
 	>
 		<ul className="vp-a11y-why-list">
 			{REASONS.map((reason) => (

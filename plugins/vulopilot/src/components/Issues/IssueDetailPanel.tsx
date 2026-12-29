@@ -620,7 +620,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 	return (
 		<>
 			<CardComponent
-				className={`vp-issue-detail is-flush is-${group.severity}`}
+				className={`vp-issue-detail is-${group.severity}`}
 				ariaLabel={__('Issue details', 'vulopilot')}
 			>
 				<header className="vp-issue-detail-head">

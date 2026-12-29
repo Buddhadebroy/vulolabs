@@ -94,15 +94,9 @@ const RecentConversationsCard: React.FC<{
 
 	return (
 		<CardComponent
-			className="vp-rail-card"
 			title={__('Recent chats', 'vulopilot')}
 			desc={__('Pick up where you left off.', 'vulopilot')}
-			action={
-				<a className="zyra-card-link" href="?page=vulopilot#&tab=reports&subtab=history">
-					{__('History', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			link={{ label: __('History', 'vulopilot'), href: '?page=vulopilot#&tab=reports&subtab=history' }}
 		>
 			{isLoading && <Skeleton />}
 			{!isLoading && error && <p className="vp-rail-note is-bad">{error}</p>}

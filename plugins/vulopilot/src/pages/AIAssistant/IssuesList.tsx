@@ -390,7 +390,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 			</div>
 
 			<div className={`vp-issues-layout${showDetail ? '' : ' is-single'}`}>
-				<CardComponent className="vp-issue-browser is-flush">
+				<CardComponent className="vp-issue-browser">
 					<header className="vp-issue-toolbar">
 						<div className="vp-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
 							{tabs.map((tab) => (

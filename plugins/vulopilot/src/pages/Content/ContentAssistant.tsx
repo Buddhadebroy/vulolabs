@@ -228,7 +228,7 @@ const ContentAssistant = () => {
 
 	return (
 		<CardComponent
-			className="vp-chat vp-writer is-flush"
+			className="vp-chat vp-writer"
 			ariaLabel={__('Writing assistant', 'vulopilot')}
 			title={__('Writing assistant', 'vulopilot')}
 			titleIcon="edit"

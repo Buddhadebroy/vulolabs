@@ -16,7 +16,6 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 
 	return (
 		<CardComponent
-			className="vp-server-setup"
 			titleIcon="setting"
 			title={__('Server setup', 'vulopilot')}
 			desc={

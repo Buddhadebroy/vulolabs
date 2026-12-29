@@ -112,8 +112,8 @@ const NextSteps: React.FC<{
 
 	return (
 		<CardComponent
+			className="vp-steps"
 			id={id}
-			className="vp-steps is-flush"
 			title={__('Next steps', 'vulopilot')}
 			desc={openTotal > 0
 				? sprintf(

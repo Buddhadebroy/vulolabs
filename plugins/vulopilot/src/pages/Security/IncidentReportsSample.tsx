@@ -40,7 +40,6 @@ const SAMPLE_INCIDENTS = [
  */
 const IncidentReportsSample = () => (
 	<CardComponent
-		className="vp-sec-incidents"
 		title={__('Incident reports', 'vulopilot')}
 		titleIcon="report"
 		desc={__('Every security event on one timeline: what happened, how serious, what caught it.', 'vulopilot')}

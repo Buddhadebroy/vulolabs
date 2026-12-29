@@ -140,12 +140,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 			isLoading={isLoading}
 			onHide={onHide}
 			isCustomizing={isCustomizing}
-			headerAction={
-				<a className="zyra-card-link" href={BUSINESS_SETTINGS}>
-					{__('Edit business details', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			headerLink={{ label: __('Edit business details', 'vulopilot'), href: BUSINESS_SETTINGS }}
 		>
 			<div className="vp-profile">
 				{/* Who you are */}

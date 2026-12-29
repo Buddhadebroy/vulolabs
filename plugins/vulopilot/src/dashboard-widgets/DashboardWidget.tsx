@@ -16,9 +16,8 @@ interface DashboardWidgetProps {
 	headerAction?: React.ReactNode;
 	/** Anchor id, so other screens can link straight to this card. */
 	id?: string;
-	className?: string;
-	/** Accepted for older Pro widgets; the cards carry no coloured border. */
-	borderColor?: string;
+	/** A "Full report" style link at the right of the header. */
+	headerLink?: { label: string; href: string };
 }
 
 /**
@@ -34,15 +33,16 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
 	children,
 	desc,
 	headerAction,
+	headerLink,
 	id,
-	className = '',
 }) => (
 	<CardComponent
+		className="dashboard-widget"
 		id={id}
-		className={`dashboard-widget${isCustomizing ? ' is-customizing' : ''} ${className}`.trim()}
 		titleIcon={icon}
 		title={title}
 		desc={desc}
+		link={isCustomizing ? undefined : headerLink}
 		action={
 			isCustomizing ? (
 				<div className="vp-widget-tools">

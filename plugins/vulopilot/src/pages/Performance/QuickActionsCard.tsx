@@ -291,8 +291,8 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 
 	return (
 		<CardComponent
-			id="performance-quick-actions-card"
 			className="vp-fixes"
+			id="performance-quick-actions-card"
 			title={__('What to do next', 'vulopilot')}
 			titleIcon="speed"
 			desc={__('Every one-click speed fix, the ones your site needs first.', 'vulopilot')}

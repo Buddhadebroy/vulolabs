@@ -602,7 +602,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				doneSteps,
 				steps.length
 			)}
-			className="nf-insights-setup"
 			action={
 				<div
 					className="nf-insights-progress"

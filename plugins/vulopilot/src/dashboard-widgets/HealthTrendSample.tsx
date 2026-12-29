@@ -37,7 +37,7 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 		isLoading={isLoading}
 		onHide={onHide}
 		isCustomizing={isCustomizing}
-		className="vp-trend-card"
+		
 	>
 		<ProSample
 			feature={{

@@ -324,7 +324,6 @@ const AddProduct = () => {
 									{completedCount}/{totalCount}
 								</div>
 							}
-							className="recommended-card"
 						>
 							<div className="checklist-wrapper">
 								<ul>

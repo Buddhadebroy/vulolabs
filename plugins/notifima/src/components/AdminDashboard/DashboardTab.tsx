@@ -212,7 +212,6 @@ const DashboardTab: React.FC<object> = () => {
 				'Cleaner waitlists, a full subscriber list, Mailchimp and an inventory manager, in the admin you already use.',
 				'woocommerce-product-stock-alert'
 			)}
-			className="nf-dash-pro"
 			action={
 				<span className="nf-dash-pro-cta">
 					<span>

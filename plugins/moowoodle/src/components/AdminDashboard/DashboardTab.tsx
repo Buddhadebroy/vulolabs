@@ -270,7 +270,6 @@ const DashboardTab: React.FC<object> = () => {
 				'Group and classroom sales, single sign-on, gifting and subscriptions, in the admin you already use.',
 				'moowoodle'
 			)}
-			className="mw-dash-pro"
 			action={
 				<span className="mw-dash-pro-cta">
 					<span>

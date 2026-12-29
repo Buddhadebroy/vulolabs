@@ -65,7 +65,7 @@ const ContentStatsCard = () => {
 
 	return (
 		<CardComponent
-			className="vp-rail-card vp-cstats-card"
+			className="vp-cstats-card"
 			ariaLabel={__('Your content', 'vulopilot')}
 			title={__('Your content', 'vulopilot')}
 			desc={sprintf(

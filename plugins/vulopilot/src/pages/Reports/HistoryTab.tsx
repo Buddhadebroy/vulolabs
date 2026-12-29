@@ -316,7 +316,7 @@ const HistoryTab = () => {
 		<ContainerComponent>
 			<ColumnComponent grid={8}>
 				<CardComponent
-					className="vp-history is-flush"
+					className="vp-history"
 					title={__('Activity', 'vulopilot')}
 					titleIcon="recent"
 					desc={__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}

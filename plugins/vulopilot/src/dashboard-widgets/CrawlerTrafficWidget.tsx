@@ -70,12 +70,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 			isLoading={isLoading}
 			onHide={onHide}
 			isCustomizing={isCustomizing}
-			headerAction={
-				<a className="zyra-card-link" href={REPORT}>
-					{__('Full report', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			headerLink={{ label: __('Full report', 'vulopilot'), href: REPORT }}
 		>
 			<div className="vp-crawler-total">
 				<strong>{visits.toLocaleString()}</strong>

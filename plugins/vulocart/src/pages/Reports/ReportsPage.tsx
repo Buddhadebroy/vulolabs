@@ -87,7 +87,7 @@ function Overview( { report, onInterval }: { report: Report; onInterval: ( inter
 	const was = ( value: string ) => ( compared ? sprintf( /* translators: %s: the figure in the period before. */ __( 'was %s', 'vulocart' ), value ) : null );
 
 	return (
-		<CardComponent className="vcr-flush">
+		<CardComponent>
 			<div className="vcr-verdict">
 				<div>
 					<h2 className={ verdict.tone ? `is-${ verdict.tone }` : undefined }>{ verdict.title }</h2>
@@ -131,7 +131,7 @@ function Actions( { report }: { report: Report } ) {
 	const actions = useMemo( () => actionsFor( report ), [ report ] );
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Worth acting on', 'vulocart' ) }>
+		<CardComponent title={ __( 'Worth acting on', 'vulocart' ) }>
 			{ actions.length ? (
 				<ul className="vcr-actions">
 					{ actions.map( ( action ) => (
@@ -176,7 +176,6 @@ function Products( { report }: { report: Report } ) {
 
 	return (
 		<CardComponent
-			className="vcr-flush"
 			title={ __( 'Products', 'vulocart' ) }
 			action={ products.length > PRODUCTS_SHOWN ? (
 				<ButtonInput
@@ -226,7 +225,7 @@ function Customers( { report }: { report: Report } ) {
 	}
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Returning customers', 'vulocart' ) }>
+		<CardComponent title={ __( 'Returning customers', 'vulocart' ) }>
 			<div className="vcr-returning">
 				<strong className="vcr-num">{ `${ share( returning, buyers ) }%` }</strong>
 				<p>
@@ -253,7 +252,7 @@ function NetSales( { report }: { report: Report } ) {
 	];
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'How net sales add up', 'vulocart' ) }>
+		<CardComponent title={ __( 'How net sales add up', 'vulocart' ) }>
 			<dl className="vcr-summary">
 				<div><dt>{ __( 'Product sales', 'vulocart' ) }</dt><dd className="vcr-num">{ money( totals.gross, currency ) }</dd></div>
 				{ lines.filter( ( { amount } ) => amount ).map( ( { label, amount } ) => (
@@ -270,7 +269,7 @@ function Coupons( { report }: { report: Report } ) {
 	const { coupons, currency } = report;
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Coupons', 'vulocart' ) }>
+		<CardComponent title={ __( 'Coupons', 'vulocart' ) }>
 			<div className="vcr-scroll">
 				<table className="vcr-table">
 					<thead>
@@ -302,7 +301,7 @@ function Payments( { report }: { report: Report } ) {
 	const { payment_methods: methods, totals, currency } = report;
 
 	return (
-		<CardComponent className="vcr-flush" title={ __( 'Payment methods', 'vulocart' ) }>
+		<CardComponent title={ __( 'Payment methods', 'vulocart' ) }>
 			<div className="vcr-scroll">
 				<table className="vcr-table">
 					<thead>
@@ -334,7 +333,7 @@ function AllFigures( { report }: { report: Report } ) {
 	const { currency } = report;
 
 	return (
-		<CardComponent className="vcr-flush vcr-all">
+		<CardComponent className="vcr-all">
 			{ /* A <details>, not the card's own toggle icon: it opens from the keyboard too. */ }
 			<details>
 				<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
@@ -385,7 +384,7 @@ function NoSales( { report, onRange }: { report: Report; onRange: ( from: string
 	const days = daysIn( report );
 
 	return (
-		<CardComponent className="vcr-flush">
+		<CardComponent>
 			<div className="vcr-verdict is-empty">
 				<h2>{ sprintf( /* translators: 1: first day, 2: last day. */ __( 'No paid orders from %1$s to %2$s', 'vulocart' ), shortDate( report.from ), shortDate( report.to ) ) }</h2>
 				<p>
@@ -542,7 +541,7 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 				<div className={ `vcr${ loading ? ' is-loading' : '' }` } aria-busy={ loading }>
 					{ viewSwitch }
 					{ error && (
-						<CardComponent className="vcr-error">
+						<CardComponent>
 							<div role="alert">{ error }</div>
 						</CardComponent>
 					) }

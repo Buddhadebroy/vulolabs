@@ -12,11 +12,11 @@ import {
 	ModuleGuardComponent,
 	NoticeManager,
 	PopupComponent,
-	SectionComponent
+	SectionComponent,
+	TypographyComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
-import TypographyComponent from '../../components/TypographyComponent';
 import { useFindingsTable } from '../../services/useFindingsTable';
 import ShowProPopup from '../../components/Popup/Popup';
 import './SeoVisibility.scss';

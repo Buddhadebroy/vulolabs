@@ -147,7 +147,6 @@ const SpeedTrendCard = () => {
 	return (
 		<CardComponent
 			id="performance-core-web-vitals-card"
-			className="vp-speed-trend"
 			titleIcon="analytics"
 			title={__('Speed over time', 'vulopilot')}
 			desc={sprintf(

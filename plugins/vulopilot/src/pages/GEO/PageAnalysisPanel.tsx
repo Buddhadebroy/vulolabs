@@ -258,7 +258,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 
 	return (
 		<CardComponent
-			className="vp-pa is-flush"
+			className="vp-pa"
 			ariaLabel={__('Page analysis', 'vulopilot')}
 			ariaBusy={isLoading}
 			title={__('Page analysis', 'vulopilot')}

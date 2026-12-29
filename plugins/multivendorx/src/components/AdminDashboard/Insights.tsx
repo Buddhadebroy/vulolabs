@@ -688,7 +688,6 @@ const Insights: React.FC<InsightsProps> = ({
 				doneSteps,
 				steps.length
 			)}
-			className="mvx-insights-setup"
 			action={
 				<div
 					className="mvx-insights-progress"
@@ -1112,18 +1111,7 @@ const Insights: React.FC<InsightsProps> = ({
 									: 'MultiVendorX Free',
 								numberFormat.format(activeModules.length)
 							)}
-							action={
-								<a
-									className="mvx-insights-more"
-									href={TAB.modules}
-								>
-									{__('Modules', 'dc-woocommerce-multi-vendor')}
-									<i
-										className="adminfont-arrow-right"
-										aria-hidden="true"
-									/>
-								</a>
-							}
+							link={{ label: __('Modules', 'dc-woocommerce-multi-vendor'), href: TAB.modules }}
 						>
 							{activeModules.length > 0 ? (
 								<dl className="mvx-insights-pulse">

@@ -68,7 +68,6 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 
 	return (
 		<CardComponent
-			className="vp-rail-card"
 			title={__('Autopilot', 'vulopilot')}
 			desc={
 				isLoading
@@ -88,15 +87,7 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 							rows.length
 						)
 			}
-			action={
-				<a
-					className="zyra-card-link"
-					href="?page=vulopilot#&tab=automations"
-				>
-					{__('Manage', 'vulopilot')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			link={{ label: __('Manage', 'vulopilot'), href: '?page=vulopilot#&tab=automations' }}
 		>
 			{isLoading && <Skeleton />}
 			{!isLoading && error && (

@@ -34,7 +34,7 @@ const BlurredDummyContent = ({
 	desc: string;
 	/** `CardComponent`'s own header `action` slot. */
 	action?: ReactNode;
-	/** This dummy's own content class - `blur-wrapper-content` is appended automatically. */
+	/** This dummy's own content class. */
 	contentClassName: string;
 	onClick: () => void;
 	children: ReactNode;

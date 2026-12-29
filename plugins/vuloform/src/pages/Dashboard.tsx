@@ -570,12 +570,7 @@ const Dashboard = () => {
 								{series.length > 0 ? <TrendChart series={series} /> : <Skeleton size="chart" />}
 							</CardComponent>
 
-							<CardComponent title={__('Top forms', 'vuloform')} titleIcon="form" action={
-								<a className="zyra-card-link" href={tabUrl('forms')}>
-									{__('All forms', 'vuloform')}
-									<i className="adminfont-arrow-right" aria-hidden="true" />
-								</a>
-							}>
+							<CardComponent title={__('Top forms', 'vuloform')} titleIcon="form" link={{ label: __('All forms', 'vuloform'), href: tabUrl('forms') }}>
 								{!overview && <Skeleton size="block" />}
 								{overview && 0 === overview.top_forms.length && (
 									<EmptyState

@@ -232,8 +232,9 @@ const TestPanel = ({
 
 	return (
 		<CardComponent
+			className="vm-tools-test"
+			highlight={isHighlighted}
 			id="tools-test-card"
-			className={`vm-tools-test${isHighlighted ? ' vulomail-highlight' : ''}`}
 			titleIcon="send"
 			title={__('Send a test', 'vulomail')}
 			desc={__(

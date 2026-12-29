@@ -402,10 +402,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 				</ColumnComponent>
 				<ColumnComponent grid={4}>
 					{/* The facts an admin checks first, as one list: label left, value right. */}
-					<CardComponent
-						title={__('Store details', 'dc-woocommerce-multi-vendor')}
-						className="mvx-store-details"
-					>
+					<CardComponent title={__('Store details', 'dc-woocommerce-multi-vendor')}>
 						<dl className="mvx-store-facts">
 							<div>
 								<dt>{__('Owner', 'dc-woocommerce-multi-vendor')}</dt>

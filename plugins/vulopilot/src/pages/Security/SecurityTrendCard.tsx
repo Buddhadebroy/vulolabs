@@ -109,7 +109,6 @@ const SecurityTrendCard = () => {
 	return (
 		<CardComponent
 			id="security-trend-card"
-			className="vp-sec-trend"
 			titleIcon="analytics"
 			title={__('Security score', 'vulopilot')}
 			desc={sprintf(

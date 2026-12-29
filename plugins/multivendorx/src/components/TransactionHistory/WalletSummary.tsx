@@ -146,7 +146,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 	];
 
 	return (
-		<CardComponent className="mvx-wallet">
+		<CardComponent>
 			<div className="mvx-wallet-hero">
 				<span className="mvx-wallet-hero-icon" aria-hidden="true">
 					<i className="adminfont-wallet" />

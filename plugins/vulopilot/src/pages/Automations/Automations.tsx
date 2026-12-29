@@ -44,17 +44,12 @@ const Automations = () => {
 
 						<AutomationsProPreview onLearnMore={openPro} />
 
-						<CardComponent className="vp-auto-learn">
-							<i className="adminfont-document" aria-hidden="true" />
-							<span>
-								<strong>{__('New to automations?', 'vulopilot')}</strong>
-								{__('How schedules work, what the report contains, and how to change who receives it.', 'vulopilot')}
-							</span>
-							<a className="zyra-card-link" href={DOCS_URL} target="_blank" rel="noopener noreferrer">
-								{__('Read the guide', 'vulopilot')}
-								<i className="adminfont-external" aria-hidden="true" />
-							</a>
-						</CardComponent>
+						<CardComponent
+							titleIcon="document"
+							title={__('New to automations?', 'vulopilot')}
+							desc={__('How schedules work, what the report contains, and how to change who receives it.', 'vulopilot')}
+							link={{ label: __('Read the guide', 'vulopilot'), href: DOCS_URL, target: '_blank' }}
+						/>
 					</div>
 				</ColumnComponent>
 			</ContainerComponent>

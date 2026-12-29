@@ -284,7 +284,6 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				'Memberships, verified stores, bookings and subscriptions, in the admin you already use.',
 				'dc-woocommerce-multi-vendor'
 			)}
-			className="mvx-dash-pro"
 			action={
 				<span className="mvx-dash-pro-cta">
 					<span>{__('Starting at $299/year', 'dc-woocommerce-multi-vendor')}</span>
@@ -319,7 +318,6 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 	const helpCard = (
 		<CardComponent
 			id="multivendorx-help-support"
-			className="mvx-dash-help"
 			title={__('Help & resources', 'dc-woocommerce-multi-vendor')}
 			desc={__(
 				'Learn MultiVendorX, check the usual causes when something is missing, or ask us.',
@@ -391,15 +389,10 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				'Switch the features your marketplace uses on and off.',
 				'dc-woocommerce-multi-vendor'
 			)}
-			action={
-				<a
-					className="mvx-insights-more"
-					href="#&tab=settings&subtab=modules"
-				>
-					{__('View all', 'dc-woocommerce-multi-vendor')}
-					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</a>
-			}
+			link={{
+				label: __('View all', 'dc-woocommerce-multi-vendor'),
+				href: '#&tab=settings&subtab=modules',
+			}}
 		>
 			<ModuleGridComponent
 				modulesArray={getModuleData()}
