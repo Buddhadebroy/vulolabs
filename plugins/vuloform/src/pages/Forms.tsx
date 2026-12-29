@@ -9,7 +9,7 @@ import {
 	NavigatorHeaderComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
-	CardComponent,
+	CardComponent, ButtonElement, InputElement,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -499,14 +499,14 @@ const Forms = () => {
 			render: (row: FormRow) => (
 				<span className="vf-shortcode">
 					<code>{`[vuloform id="${row.id}"]`}</code>
-					<button
+					<ButtonElement
 						type="button"
 						onClick={() => copyShortcode(row.id)}
 						aria-label={__('Copy shortcode', 'vuloform')}
 						title={__('Copy', 'vuloform')}
 					>
 						<i className="adminfont-copy" aria-hidden="true" />
-					</button>
+					</ButtonElement>
 				</span>
 			),
 		},
@@ -819,7 +819,7 @@ const Forms = () => {
 				<div className="vuloform-popup-body">
 					<div className="vuloform-template-picker">
 						<div className="vuloform-template-categories">
-							<button
+							<ButtonElement
 								type="button"
 								className={
 									'all' === templateCategory
@@ -832,9 +832,9 @@ const Forms = () => {
 								<span>
 									{vuloformAppLocalizer.templates.length}
 								</span>
-							</button>
+							</ButtonElement>
 							{templateCategories.map((category) => (
-								<button
+								<ButtonElement
 									type="button"
 									key={category.id}
 									className={
@@ -848,11 +848,11 @@ const Forms = () => {
 								>
 									{category.label}
 									<span>{category.count}</span>
-								</button>
+								</ButtonElement>
 							))}
 						</div>
 						<div className="vuloform-templates">
-							<button
+							<ButtonElement
 								type="button"
 								className="vuloform-template"
 								disabled={isBusy}
@@ -869,9 +869,9 @@ const Forms = () => {
 										'vuloform'
 									)}
 								</span>
-							</button>
+							</ButtonElement>
 							{visibleTemplates.map((template) => (
-								<button
+								<ButtonElement
 									type="button"
 									className="vuloform-template"
 									key={template.id}
@@ -892,12 +892,12 @@ const Forms = () => {
 										/>
 									)}
 									<span>{template.desc}</span>
-								</button>
+								</ButtonElement>
 							))}
 						</div>
 					</div>
 					<div className="vuloform-form-footer">
-						<input
+						<InputElement
 							ref={fileInput}
 							type="file"
 							accept="application/json,.json"

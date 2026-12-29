@@ -4,7 +4,7 @@ import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent, SelectElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -128,20 +128,20 @@ function OrderStatusPopup( { order, onClose, onSaved }: { order: OrderRow; onClo
 			<div className="vulocart-qe">
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Fulfillment', 'vulocart' ) }</span>
-					<select value={ fulfillment } onChange={ ( event ) => setFulfillment( event.target.value ) }>
+					<SelectElement value={ fulfillment } onChange={ ( event ) => setFulfillment( event.target.value ) }>
 						{ FULFILLMENT_STATUS_OPTIONS.map( ( option ) => (
 							<option key={ option.value } value={ option.value }>{ option.label }</option>
 						) ) }
-					</select>
+					</SelectElement>
 				</label>
 
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Payment', 'vulocart' ) }</span>
-					<select value={ payment } onChange={ ( event ) => setPayment( event.target.value ) }>
+					<SelectElement value={ payment } onChange={ ( event ) => setPayment( event.target.value ) }>
 						{ PAYMENT_STATUS_OPTIONS.map( ( option ) => (
 							<option key={ option.value } value={ option.value }>{ option.label }</option>
 						) ) }
-					</select>
+					</SelectElement>
 				</label>
 
 				{ error && <p className="vulocart-qe-error" role="alert">{ error }</p> }

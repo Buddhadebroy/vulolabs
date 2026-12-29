@@ -7,7 +7,7 @@ import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	NoticeComponent,
-	NoticeManager
+	NoticeManager, TableElement
 } from '@zyra/components';
 import { ButtonInput, MultiCheckboxInput, TextAreaInput } from '@zyra/inputs';
 import { useSetting } from '../../../contexts/SettingContext';
@@ -259,7 +259,7 @@ const IndexNowPanel = () => {
 				{history.length === 0 ? (
 					<div className="desc">{__('No submissions yet.', 'vulopilot')}</div>
 				) : (
-					<table className="vulopilot-indexnow-history">
+					<TableElement className="vulopilot-indexnow-history">
 						<thead>
 							<tr>
 								<th>{__('Time', 'vulopilot')}</th>
@@ -279,7 +279,7 @@ const IndexNowPanel = () => {
 								</tr>
 							))}
 						</tbody>
-					</table>
+					</TableElement>
 				)}
 			</CardComponent>
 		</>

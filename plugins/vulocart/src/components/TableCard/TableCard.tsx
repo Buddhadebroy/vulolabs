@@ -7,6 +7,7 @@ import { RowActions, type RowAction } from './RowActions';
 import { BulkBar } from './BulkBar';
 import './table-card.scss';
 import { typing } from './typing';
+import { ButtonElement } from '@zyra/components';
 
 type ZyraProps = ComponentProps< typeof ZyraTableCard >;
 type Filter = NonNullable< ZyraProps[ 'filters' ] >[ number ];
@@ -89,22 +90,22 @@ function FilterRow( {
 								/>
 							) }
 							{ set && (
-								<button
+								<ButtonElement
 									type="button"
 									className="vc-filter-remove"
 									aria-label={ sprintf( /* translators: %s: filter name. */ __( 'Remove the %s filter', 'vulocart' ), filter.label ) }
 									onClick={ () => onRemove( filter.key ) }
 								>
 									<i className="adminfont-close" aria-hidden="true" />
-								</button>
+								</ButtonElement>
 							) }
 						</div>
 					);
 				} ) }
 				{ active > 1 && (
-					<button type="button" className="vc-filter-clear" onClick={ onClear }>
+					<ButtonElement type="button" className="vc-filter-clear" onClick={ onClear }>
 						{ clearLabel }
-					</button>
+					</ButtonElement>
 				) }
 			</div>
 		</div>
@@ -136,9 +137,9 @@ function EmptyPanel( { icon = 'info', title, description, actions = [] }: EmptyS
 								{ content }
 							</a>
 						) : (
-							<button key={ action.label } type="button" className={ className } onClick={ action.onClick }>
+							<ButtonElement key={ action.label } type="button" className={ className } onClick={ action.onClick }>
 								{ content }
-							</button>
+							</ButtonElement>
 						);
 					} ) }
 				</div>

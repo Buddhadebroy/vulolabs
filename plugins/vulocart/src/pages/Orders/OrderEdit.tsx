@@ -6,7 +6,7 @@ import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent } from '@zyra/components';
+import { AvatarComponent, CardComponent, ButtonElement, InputElement, SelectElement } from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf, showToast } from '../../services/rest-errors';
 import './orders-page.scss';
@@ -233,16 +233,16 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 	return (
 		<span className="vulocart-order-inline">
 			{ options ? (
-				<select autoFocus value={ value } onChange={ ( e ) => setValue( e.target.value ) }>
+				<SelectElement autoFocus value={ value } onChange={ ( e ) => setValue( e.target.value ) }>
 					<option value="">{ __( 'Choose…', 'vulocart' ) }</option>
 					{ options.map( ( option ) => (
 						<option key={ option.value } value={ option.value }>
 							{ option.label }
 						</option>
 					) ) }
-				</select>
+				</SelectElement>
 			) : (
-				<input
+				<InputElement
 					aria-label={ placeholder }
 					autoFocus
 					type={ type }
@@ -315,7 +315,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 				{ text }
 				{ props.required && <em aria-hidden="true">*</em> }
 			</span>
-			<input
+			<InputElement
 				type={ props.type ?? 'text' }
 				value={ address[ key ] }
 				autoComplete={ props.autoComplete }
@@ -338,10 +338,10 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			} }
 		>
 			{ prefill && (
-				<button type="button" className="vc-addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
+				<ButtonElement type="button" className="vc-addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
 					<i className="adminfont-copy" aria-hidden="true" />
 					{ prefillLabel }
-				</button>
+				</ButtonElement>
 			) }
 
 			<div className="vc-addr-grid">
@@ -395,12 +395,12 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			) }
 
 			<div className="vc-addr-actions">
-				<button type="submit" className="admin-btn btn-purple-bg" disabled={ saving }>
+				<ButtonElement type="submit" className="admin-btn btn-purple-bg" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
-				</button>
-				<button type="button" className="admin-btn btn-purple" onClick={ close }>
+				</ButtonElement>
+				<ButtonElement type="button" className="admin-btn btn-purple" onClick={ close }>
 					{ __( 'Cancel', 'vulocart' ) }
-				</button>
+				</ButtonElement>
 			</div>
 		</form>
 	);
@@ -414,7 +414,7 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 	const field = ( key: keyof OrderTracking, text: string, props: { placeholder: string; type?: string; wide?: boolean } ) => (
 		<label className={ `vc-addr-field${ props.wide ? ' is-wide' : '' }` }>
 			<span>{ text }</span>
-			<input type={ props.type ?? 'text' } value={ tracking[ key ] } placeholder={ props.placeholder } onChange={ ( e ) => setTracking( ( current ) => ( { ...current, [ key ]: e.target.value } ) ) } />
+			<InputElement type={ props.type ?? 'text' } value={ tracking[ key ] } placeholder={ props.placeholder } onChange={ ( e ) => setTracking( ( current ) => ( { ...current, [ key ]: e.target.value } ) ) } />
 		</label>
 	);
 
@@ -436,12 +436,12 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 				{ field( 'url', __( 'Tracking link', 'vulocart' ), { placeholder: 'https://', type: 'url', wide: true } ) }
 			</div>
 			<div className="vc-addr-actions">
-				<button type="submit" className="admin-btn btn-purple-bg" disabled={ saving }>
+				<ButtonElement type="submit" className="admin-btn btn-purple-bg" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : submitLabel }
-				</button>
-				<button type="button" className="admin-btn btn-purple" onClick={ onCancel } disabled={ saving }>
+				</ButtonElement>
+				<ButtonElement type="button" className="admin-btn btn-purple" onClick={ onCancel } disabled={ saving }>
 					{ __( 'Cancel', 'vulocart' ) }
-				</button>
+				</ButtonElement>
 			</div>
 		</form>
 	);
@@ -494,7 +494,7 @@ function StatusPicker( { caption, value, options, onSelect, locked }: { caption:
 					{ nameOf( value ) }
 				</span>
 			) : (
-				<button
+				<ButtonElement
 					type="button"
 					className={ `vulocart-status-trigger vulocart-status-tag ${ STATUS_TAG_CLASS[ value ] ?? '' }` }
 					aria-haspopup="menu"
@@ -505,14 +505,14 @@ function StatusPicker( { caption, value, options, onSelect, locked }: { caption:
 					<i aria-hidden="true" />
 					{ nameOf( value ) }
 					<span className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-				</button>
+				</ButtonElement>
 			) }
 			<span className="vulocart-status-since">{ caption }</span>
 			{ open && (
 				<ul className="vulocart-status-menu" role="menu">
 					{ options.map( ( option ) => (
 						<li key={ option.value }>
-							<button
+							<ButtonElement
 								type="button"
 								role="menuitemradio"
 								aria-checked={ option.value === value }
@@ -527,7 +527,7 @@ function StatusPicker( { caption, value, options, onSelect, locked }: { caption:
 									{ nameOf( option.value ) }
 								</span>
 								{ option.value === value && <i className="adminfont-check" aria-hidden="true" /> }
-							</button>
+							</ButtonElement>
 						</li>
 					) ) }
 				</ul>
@@ -1234,9 +1234,9 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<div className="vc-cust-row">
 									<i className="adminfont-mail" aria-hidden="true" />
 									<a href={ `mailto:${ order.customer_email }` } title={ __( 'Send an email', 'vulocart' ) }>{ order.customer_email }</a>
-									<button type="button" className="vc-cust-copy" onClick={ () => copy( order.customer_email as string ) } aria-label={ __( 'Copy email address', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonElement type="button" className="vc-cust-copy" onClick={ () => copy( order.customer_email as string ) } aria-label={ __( 'Copy email address', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
-									</button>
+									</ButtonElement>
 								</div>
 							) : (
 								<InlineAdd label={ __( 'Add email', 'vulocart' ) } type="email" placeholder={ __( 'Email address', 'vulocart' ) } onSave={ ( value ) => saveDetails( { customer_email: value } ) } />
@@ -1245,9 +1245,9 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<div className="vc-cust-row">
 									<i className="adminfont-form-phone" aria-hidden="true" />
 									<a href={ `tel:${ order.customer_phone }` } title={ __( 'Call', 'vulocart' ) }>{ order.customer_phone }</a>
-									<button type="button" className="vc-cust-copy" onClick={ () => copy( order.customer_phone as string ) } aria-label={ __( 'Copy phone number', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonElement type="button" className="vc-cust-copy" onClick={ () => copy( order.customer_phone as string ) } aria-label={ __( 'Copy phone number', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
-									</button>
+									</ButtonElement>
 								</div>
 							) : (
 								<InlineAdd label={ __( 'Add phone', 'vulocart' ) } type="tel" placeholder={ __( 'Phone number', 'vulocart' ) } onSave={ ( value ) => saveDetails( { customer_phone: value } ) } />
@@ -1261,17 +1261,17 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<div className="vc-cust-row">
 									<i className="adminfont-lock" aria-hidden="true" />
 									<code className="vc-cust-token" title={ __( 'Access token', 'vulocart' ) }>{ order.access_token }</code>
-									<button type="button" className="vc-cust-copy" onClick={ () => copy( order.access_token as string ) } aria-label={ __( 'Copy access token', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonElement type="button" className="vc-cust-copy" onClick={ () => copy( order.access_token as string ) } aria-label={ __( 'Copy access token', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
-									</button>
+									</ButtonElement>
 								</div>
 								{ order.account_url && (
 									<div className="vc-cust-row">
 										<i className="adminfont-link" aria-hidden="true" />
 										<a href={ order.account_url } target="_blank" rel="noopener noreferrer">{ __( 'Customer’s order page', 'vulocart' ) }</a>
-										<button type="button" className="vc-cust-copy" onClick={ () => copy( order.account_url as string ) } aria-label={ __( 'Copy link to the order', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+										<ButtonElement type="button" className="vc-cust-copy" onClick={ () => copy( order.account_url as string ) } aria-label={ __( 'Copy link to the order', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 											<i className="adminfont-copy" aria-hidden="true" />
-										</button>
+										</ButtonElement>
 									</div>
 								) }
 								<p className="vc-cust-hint">{ __( 'A guest finds this order with its number and this access token. Both are in their order emails.', 'vulocart' ) }</p>
@@ -1312,14 +1312,14 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								{ order.tags.map( ( tag ) => (
 									<span key={ tag } className="vulocart-order-tag">
 										{ tag }
-										<button type="button" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => saveTags( order.tags.filter( ( t ) => t !== tag ) ) }>
+										<ButtonElement type="button" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => saveTags( order.tags.filter( ( t ) => t !== tag ) ) }>
 											×
-										</button>
+										</ButtonElement>
 									</span>
 								) ) }
 							</div>
 						) }
-						<input
+						<InputElement
 							aria-label={ __( 'Add a tag and press Enter', 'vulocart' ) }
 							type="text"
 							className="vulocart-order-tag-input"

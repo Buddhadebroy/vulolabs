@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { ComponentType, FC } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { PopupComponent, CardComponent, ProPopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import { formatAffected } from '../../components/Issues/issuesTypes';
 import { IconTile } from '../../components/ui';
@@ -71,7 +71,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 					const urgent = isUrgent(rec.severity);
 
 					return (
-						<button
+						<ButtonElement
 							type="button"
 							key={rec.bucket}
 							className={`vp-suggest-tile is-${urgent ? 'red' : meta.tone}`}
@@ -91,7 +91,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 								<i className="adminfont-ai" aria-hidden="true" />
 								{urgent ? __('Investigate with AI', 'vulopilot') : __('Improve with AI', 'vulopilot')}
 							</span>
-						</button>
+						</ButtonElement>
 					);
 				})}
 			</div>

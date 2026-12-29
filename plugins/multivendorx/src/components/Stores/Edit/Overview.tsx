@@ -9,7 +9,7 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	InformationItemComponent,
-	TrendStatComponent,
+	TrendStatComponent, ButtonElement,
 } from '@zyra/components';
 import { getApiLink, useModules } from '@zyra/core';
 import { formatCurrency } from '../../../services/commonFunction';
@@ -187,10 +187,10 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 		onClick: () => void,
 		label: string = __('View all', 'dc-woocommerce-multi-vendor')
 	) => (
-		<button type="button" className="mvx-store-more" onClick={onClick}>
+		<ButtonElement type="button" className="mvx-store-more" onClick={onClick}>
 			{label}
 			<i className="adminfont-arrow-right" aria-hidden="true" />
-		</button>
+		</ButtonElement>
 	);
 
 	const primaryMethodId = getPrimaryPaymentMethodId(

@@ -5,7 +5,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle, ButtonElement, InputElement, SelectElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
@@ -238,14 +238,14 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 			<div className="vulocart-qe">
 				<label className="vulocart-qe-field">
 					<span>{__('Name', 'vulocart')}</span>
-					<input type="text" value={title} onChange={(event) => setTitle(event.target.value)} />
+					<InputElement type="text" value={title} onChange={(event) => setTitle(event.target.value)} />
 				</label>
 
 				<div className="vulocart-qe-field">
 					<span>{__('Status', 'vulocart')}</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
 						{STATUS_OPTIONS.map((option) => (
-							<button
+							<ButtonElement
 								key={option.value}
 								type="button"
 								role="radio"
@@ -254,7 +254,7 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 								onClick={() => setStatus(option.value)}
 							>
 								{option.label}
-							</button>
+							</ButtonElement>
 						))}
 					</div>
 				</div>
@@ -262,30 +262,30 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 				<div className="vulocart-qe-grid">
 					<label className="vulocart-qe-field">
 						<span>{__('SKU', 'vulocart')}</span>
-						<input type="text" value={sku} onChange={(event) => setSku(event.target.value)} />
+						<InputElement type="text" value={sku} onChange={(event) => setSku(event.target.value)} />
 					</label>
 					<label className="vulocart-qe-field">
 						<span>{__('Catalog visibility', 'vulocart')}</span>
-						<select value={visibility} onChange={(event) => setVisibility(event.target.value)}>
+						<SelectElement value={visibility} onChange={(event) => setVisibility(event.target.value)}>
 							<option value="shop_and_search">{__('Shop and search', 'vulocart')}</option>
 							<option value="shop_only">{__('Shop only', 'vulocart')}</option>
 							<option value="search_only">{__('Search only', 'vulocart')}</option>
 							<option value="hidden">{__('Hidden', 'vulocart')}</option>
-						</select>
+						</SelectElement>
 					</label>
 				</div>
 
 				<div className="vulocart-qe-grid">
 					<label className="vulocart-qe-field">
 						<span>{__('Regular price', 'vulocart')}</span>
-						<input type="number" min={0} step="any" value={price} onChange={(event) => setPrice(event.target.value)} />
+						<InputElement type="number" min={0} step="any" value={price} onChange={(event) => setPrice(event.target.value)} />
 					</label>
 					<label className="vulocart-qe-field">
 						<span>
 							{__('Sale price', 'vulocart')}
 							{onSale && <em>{`-${Math.round((1 - Number(salePrice) / Number(price)) * 100)}%`}</em>}
 						</span>
-						<input type="number" min={0} step="any" className={saleTooHigh ? 'has-error' : ''} value={salePrice} onChange={(event) => setSalePrice(event.target.value)} />
+						<InputElement type="number" min={0} step="any" className={saleTooHigh ? 'has-error' : ''} value={salePrice} onChange={(event) => setSalePrice(event.target.value)} />
 						{saleTooHigh && <small className="vulocart-qe-error">{__('Must be lower than the regular price.', 'vulocart')}</small>}
 					</label>
 				</div>
@@ -293,18 +293,18 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 				<div className="vulocart-qe-grid">
 					<label className="vulocart-qe-field">
 						<span>{__('Availability', 'vulocart')}</span>
-						<select value={stockStatus} onChange={(event) => setStockStatus(event.target.value)}>
+						<SelectElement value={stockStatus} onChange={(event) => setStockStatus(event.target.value)}>
 							{STOCK_STATUS_OPTIONS.map((option) => (
 								<option key={option.value} value={option.value}>
 									{option.label}
 								</option>
 							))}
-						</select>
+						</SelectElement>
 					</label>
 					{tracked ? (
 						<label className="vulocart-qe-field">
 							<span>{__('Units in stock', 'vulocart')}</span>
-							<input type="number" min={0} value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} />
+							<InputElement type="number" min={0} value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} />
 						</label>
 					) : (
 						<div className="vulocart-qe-field">
@@ -437,7 +437,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 					<span>{__('Status', 'vulocart')}</span>
 					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
 						{[{ label: __('No change', 'vulocart'), value: '' }, ...STATUS_OPTIONS].map((option) => (
-							<button
+							<ButtonElement
 								key={option.value || 'none'}
 								type="button"
 								role="radio"
@@ -446,7 +446,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 								onClick={() => setStatus(option.value)}
 							>
 								{option.label}
-							</button>
+							</ButtonElement>
 						))}
 					</div>
 				</div>
@@ -454,11 +454,11 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 				<div className="vulocart-qe-grid">
 					<label className="vulocart-qe-field">
 						<span>{__('Regular price', 'vulocart')}</span>
-						<input type="number" min={0} step="any" placeholder={__('No change', 'vulocart')} value={price} onChange={(event) => setPrice(event.target.value)} />
+						<InputElement type="number" min={0} step="any" placeholder={__('No change', 'vulocart')} value={price} onChange={(event) => setPrice(event.target.value)} />
 					</label>
 					<label className="vulocart-qe-field">
 						<span>{__('Sale price', 'vulocart')}</span>
-						<input
+						<InputElement
 							type="number"
 							min={0}
 							step="any"
@@ -474,18 +474,18 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 				<div className="vulocart-qe-grid">
 					<label className="vulocart-qe-field">
 						<span>{__('Availability', 'vulocart')}</span>
-						<select value={stockStatus} onChange={(event) => setStockStatus(event.target.value)}>
+						<SelectElement value={stockStatus} onChange={(event) => setStockStatus(event.target.value)}>
 							<option value="">{__('No change', 'vulocart')}</option>
 							{STOCK_STATUS_OPTIONS.map((option) => (
 								<option key={option.value} value={option.value}>
 									{option.label}
 								</option>
 							))}
-						</select>
+						</SelectElement>
 					</label>
 					<label className="vulocart-qe-field">
 						<span>{__('Units in stock', 'vulocart')}</span>
-						<input type="number" min={0} placeholder={__('No change', 'vulocart')} value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} />
+						<InputElement type="number" min={0} placeholder={__('No change', 'vulocart')} value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} />
 					</label>
 				</div>
 
@@ -1135,37 +1135,37 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 							.filter((pill) => pill.always || pill.id === activeView || (counts[pill.id] ?? 0) > 0)
 							.map((pill) => (
 								<span key={pill.id} className={`vc-pill${pill.id === activeView ? ' is-active' : ''}`}>
-									<button type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
+									<ButtonElement type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
 										{pill.dot && <i className={`vc-pill-dot is-${pill.dot}`} aria-hidden="true" />}
 										{pill.label}
 										{undefined !== counts[pill.id] && <span className="vc-pill-count">{counts[pill.id]}</span>}
-									</button>
+									</ButtonElement>
 									{pill.saved && (
-										<button
+										<ButtonElement
 											type="button"
 											className="vc-pill-remove"
 											aria-label={sprintf(/* translators: %s: view name. */ __('Delete the saved view %s', 'vulocart'), pill.label)}
 											onClick={() => deleteSavedView(pill.label)}
 										>
 											<i className="adminfont-close" aria-hidden="true" />
-										</button>
+										</ButtonElement>
 									)}
 								</span>
 							))}
 						{canSaveView && (
-							<button type="button" className="vc-pill-save" onClick={() => setIsNamingView(true)}>
+							<ButtonElement type="button" className="vc-pill-save" onClick={() => setIsNamingView(true)}>
 								+ {__('Save view', 'vulocart')}
-							</button>
+							</ButtonElement>
 						)}
 					</div>
 
 					<div className="vc-layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
-						<button type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
+						<ButtonElement type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
 							{__('List', 'vulocart')}
-						</button>
-						<button type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
+						</ButtonElement>
+						<ButtonElement type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
 							{__('Grid', 'vulocart')}
-						</button>
+						</ButtonElement>
 					</div>
 				</div>
 
@@ -1216,7 +1216,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 					<>
 						<label className="vc-grid-search">
 							<i className="adminfont-search" aria-hidden="true" />
-							<input
+							<InputElement
 								type="search"
 								value={gridSearch}
 								placeholder={__('Search name or SKU', 'vulocart')}
@@ -1244,7 +1244,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									</a>
 									<span className="vc-prod-card-actions">
 										{rowActions.map((action) => (
-											<button
+											<ButtonElement
 												key={action.label}
 												type="button"
 												title={action.label}
@@ -1252,7 +1252,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 												onClick={() => action.onClick(row as Record<string, unknown>)}
 											>
 												<i className={`adminfont-${action.icon}`} aria-hidden="true" />
-											</button>
+											</ButtonElement>
 										))}
 									</span>
 								</li>

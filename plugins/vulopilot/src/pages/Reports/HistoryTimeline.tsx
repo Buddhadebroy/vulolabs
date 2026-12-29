@@ -3,6 +3,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import { HistoryRow, dayLabel, rowStatusBadge, rowTime, rowTitle } from '../../services/historyTypes';
+import { ButtonElement } from '@zyra/components';
 
 interface HistoryTimelineProps {
 	rows: HistoryRow[];
@@ -144,7 +145,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 		const isSelected = String(selectedRow?.id) === String(row.id);
 
 		return (
-			<button
+			<ButtonElement
 				type="button"
 				id={`vulopilot-history-row-${row.id}`}
 				className={`vp-hist-row${isSelected ? ' is-selected' : ''}`}
@@ -162,7 +163,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 					<span className={`vp-hist-result${row.scan.total ? ' is-found' : ''}`}>{checkResult(row).text}</span>
 				)}
 				<i className="adminfont-arrow-right vp-hist-go" aria-hidden="true" />
-			</button>
+			</ButtonElement>
 		);
 	};
 
@@ -174,7 +175,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 
 		return (
 			<div className={`vp-hist-run${isOpen ? ' is-open' : ''}${holdsSelected ? ' has-selected' : ''}`}>
-				<button type="button" className="vp-hist-row is-run" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
+				<ButtonElement type="button" className="vp-hist-row is-run" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
 					<span className="vp-hist-time">{rowTime(run.at)}</span>
 					<IconTile icon="scan" tone="blue" size="sm" />
 					<span className="vp-hist-main">
@@ -218,7 +219,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 						{isOpen ? __('Hide checks', 'vulopilot') : __('All checks', 'vulopilot')}
 						<i className="vp-hist-caret adminfont-keyboard-arrow-down" aria-hidden="true" />
 					</span>
-				</button>
+				</ButtonElement>
 
 				{isOpen && (
 					<ul className="vp-hist-checks">
@@ -237,7 +238,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 
 								return (
 									<li key={check.id}>
-										<button
+										<ButtonElement
 											type="button"
 											id={`vulopilot-history-row-${check.id}`}
 											className={isSelected ? 'is-selected' : ''}
@@ -247,19 +248,19 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 											<i className={`adminfont-${result.found ? 'error' : 'check'}`} aria-hidden="true" />
 											<span>{rowTitle(check)}</span>
 											<em className={result.found ? 'is-found' : ''}>{result.text}</em>
-										</button>
+										</ButtonElement>
 									</li>
 								);
 							})}
 						{run.checks.length > withIssues.length && !showClear.includes(run.key) && (
 							<li className="vp-hist-checks-more">
-								<button type="button" onClick={() => setShowClear((current) => [...current, run.key])}>
+								<ButtonElement type="button" onClick={() => setShowClear((current) => [...current, run.key])}>
 									{sprintf(
 										/* translators: %d: number of checks that found nothing. */
 										_n('Show %d clear check', 'Show %d clear checks', run.checks.length - withIssues.length, 'vulopilot'),
 										run.checks.length - withIssues.length
 									)}
-								</button>
+								</ButtonElement>
 							</li>
 						)}
 					</ul>
@@ -282,9 +283,9 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			))}
 
 			{rows.length < total && (
-				<button type="button" className="vp-hist-more" onClick={onLoadMore} disabled={isLoadingMore}>
+				<ButtonElement type="button" className="vp-hist-more" onClick={onLoadMore} disabled={isLoadingMore}>
 					{isLoadingMore ? __('Loading…', 'vulopilot') : __('Show older', 'vulopilot')}
-				</button>
+				</ButtonElement>
 			)}
 		</div>
 	);

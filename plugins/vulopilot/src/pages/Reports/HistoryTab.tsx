@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonElement, InputElement } from '@zyra/components';
 import { EmptyState, Segmented } from '../../components/ui';
 import HistoryEmptySample from './HistoryEmptySample';
 import HistoryDetailPanel from './HistoryDetailPanel';
@@ -321,16 +321,16 @@ const HistoryTab = () => {
 					titleIcon="recent"
 					desc={__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}
 					action={
-						<button type="button" className="vp-widget-tool" onClick={handleExport} disabled={0 === rows.length}>
+						<ButtonElement type="button" className="vp-widget-tool" onClick={handleExport} disabled={0 === rows.length}>
 							<i className="adminfont-download" aria-hidden="true" />
 							{__('Export CSV', 'vulopilot')}
-						</button>
+						</ButtonElement>
 					}
 				>
 					<div className="vp-history-toolbar">
 						<div className="vp-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
 							{FILTER_TABS.map((tab) => (
-								<button
+								<ButtonElement
 									key={tab.id}
 									type="button"
 									className={tab.id === activeFilter ? 'is-active' : ''}
@@ -339,13 +339,13 @@ const HistoryTab = () => {
 								>
 									{tab.label}
 									<b>{typeCounts[tab.id] ?? 0}</b>
-								</button>
+								</ButtonElement>
 							))}
 						</div>
 						<div className="vp-history-filters">
 							<label className="vp-history-search">
 								<i className="adminfont-search" aria-hidden="true" />
-								<input
+								<InputElement
 									type="search"
 									value={search}
 									placeholder={__('Search activity…', 'vulopilot')}

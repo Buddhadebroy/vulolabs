@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
+import { CardComponent, ButtonElement, InputElement, TextareaElement } from '@zyra/components';
 
 /**
  * Sample versions of the AI Copilot cards, shown while the module behind a card is not there. Each one uses the same
@@ -27,12 +27,12 @@ function SampleChat() {
 			desc={ __( 'Ask about your products, orders and customers - answers come from your store data.', 'vulocart' ) }
 			actions={
 				<div className="vulocart-ai-mode" role="presentation">
-					<button type="button" className="is-active" tabIndex={ -1 }>
+					<ButtonElement type="button" className="is-active" tabIndex={ -1 }>
 						{ __( 'Your store', 'vulocart' ) }
-					</button>
-					<button type="button" tabIndex={ -1 }>
+					</ButtonElement>
+					<ButtonElement type="button" tabIndex={ -1 }>
 						{ __( 'As a shopper', 'vulocart' ) }
-					</button>
+					</ButtonElement>
 				</div>
 			}
 		>
@@ -47,10 +47,10 @@ function SampleChat() {
 				</div>
 			</div>
 			<div className="vulocart-ai-composer">
-				<textarea className="vulocart-ai-textarea" rows={ 1 } readOnly tabIndex={ -1 } placeholder={ __( 'Ask anything about your store…', 'vulocart' ) } />
-				<button type="button" className="admin-btn btn-purple-bg" tabIndex={ -1 }>
+				<TextareaElement className="vulocart-ai-textarea" rows={ 1 } readOnly tabIndex={ -1 } placeholder={ __( 'Ask anything about your store…', 'vulocart' ) } />
+				<ButtonElement type="button" className="admin-btn btn-purple-bg" tabIndex={ -1 }>
 					<i className="adminfont-send" aria-hidden="true" /> { __( 'Send', 'vulocart' ) }
-				</button>
+				</ButtonElement>
 			</div>
 		</SampleCard>
 	);
@@ -60,10 +60,10 @@ function SampleChat() {
 function SampleCatalog() {
 	return (
 		<SampleCard icon="product" title={ __( 'Create a product with AI', 'vulocart' ) } desc={ __( 'Describe it in a sentence - AI drafts the title, description and price.', 'vulocart' ) }>
-			<textarea className="vulocart-ai-textarea" rows={ 3 } readOnly tabIndex={ -1 } value={ __( 'A 500ml insulated stainless steel water bottle, matte blue, keeps drinks cold for 24 hours', 'vulocart' ) } />
-			<button type="button" className="admin-btn btn-purple-bg" tabIndex={ -1 }>
+			<TextareaElement className="vulocart-ai-textarea" rows={ 3 } readOnly tabIndex={ -1 } value={ __( 'A 500ml insulated stainless steel water bottle, matte blue, keeps drinks cold for 24 hours', 'vulocart' ) } />
+			<ButtonElement type="button" className="admin-btn btn-purple-bg" tabIndex={ -1 }>
 				<i className="adminfont-ai" aria-hidden="true" /> { __( 'Draft product', 'vulocart' ) }
-			</button>
+			</ButtonElement>
 			<div className="vulocart-ai-result is-success">
 				{ __( 'Saved as a draft:', 'vulocart' ) } <a href="#sample" tabIndex={ -1 }>{ __( 'Insulated Steel Water Bottle - 500ml, Matte Blue', 'vulocart' ) }</a>
 			</div>
@@ -86,9 +86,9 @@ function SampleCheckout() {
 			title={ __( 'Checkout protection', 'vulocart' ) }
 			desc={ __( 'Every order is scored for fraud risk as it is placed.', 'vulocart' ) }
 			actions={
-				<button type="button" className="admin-btn btn-text-purple" tabIndex={ -1 }>
+				<ButtonElement type="button" className="admin-btn btn-text-purple" tabIndex={ -1 }>
 					{ __( 'Review all', 'vulocart' ) }
-				</button>
+				</ButtonElement>
 			}
 		>
 			<div className="vulocart-ai-stats">
@@ -136,17 +136,17 @@ function SampleSearch() {
 			title={ __( 'Smart search', 'vulocart' ) }
 			desc={ __( 'Shoppers find products by what they mean, not just the exact words.', 'vulocart' ) }
 			actions={
-				<button type="button" className="admin-btn btn-text-purple" tabIndex={ -1 }>
+				<ButtonElement type="button" className="admin-btn btn-text-purple" tabIndex={ -1 }>
 					<i className="adminfont-refresh" aria-hidden="true" /> { __( 'Update', 'vulocart' ) }
-				</button>
+				</ButtonElement>
 			}
 		>
 			<span className="vulocart-ai-note">{ __( '128 products searchable by meaning.', 'vulocart' ) }</span>
 			<div className="vulocart-ai-row">
-				<input className="vulocart-ai-input" type="search" readOnly tabIndex={ -1 } value={ __( 'something to keep coffee hot on a hike', 'vulocart' ) } />
-				<button type="button" className="admin-btn btn-purple" tabIndex={ -1 }>
+				<InputElement className="vulocart-ai-input" type="search" readOnly tabIndex={ -1 } value={ __( 'something to keep coffee hot on a hike', 'vulocart' ) } />
+				<ButtonElement type="button" className="admin-btn btn-purple" tabIndex={ -1 }>
 					{ __( 'Try', 'vulocart' ) }
-				</button>
+				</ButtonElement>
 			</div>
 			<ul className="vulocart-ai-list">
 				{ results.map( ( [ title, price, match ] ) => (

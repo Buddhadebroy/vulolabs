@@ -1,5 +1,5 @@
 import { __, sprintf, _n } from '@wordpress/i18n';
-import { SkeletonComponent } from '@zyra/components';
+import { SkeletonComponent, ButtonElement } from '@zyra/components';
 import { IconTile, Pill } from '../../components/ui';
 import { useApiList } from '../../services/useApiList';
 import { ACCESSIBILITY_CHECKS } from './accessibilityChecks';
@@ -100,10 +100,10 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 						return (
 							<li key={check.key}>
 								{total > 0 ? (
-									<button type="button" className="vp-a11y-check is-open" onClick={() => onReview(check.key)}>
+									<ButtonElement type="button" className="vp-a11y-check is-open" onClick={() => onReview(check.key)}>
 										{body}
 										<i className="adminfont-pagination-right-arrow vp-a11y-check-go" aria-hidden="true" />
-									</button>
+									</ButtonElement>
 								) : (
 									<div className="vp-a11y-check">{body}</div>
 								)}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
+import { ButtonElement, InputElement } from '@zyra/components';
 
 export interface TermOption {
 	value: string;
@@ -129,13 +130,13 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					{ selected.map( ( option ) => (
 						<span className="vulocart-term-chip" key={ option.value }>
 							{ plain( option.label ) }
-							<button
+							<ButtonElement
 								type="button"
 								aria-label={ sprintf( /* translators: %s: term name. */ __( 'Remove %s', 'vulocart' ), plain( option.label ) ) }
 								onClick={ () => onChange( value.filter( ( slug ) => slug !== option.value ) ) }
 							>
 								<i className="adminfont-close" aria-hidden="true" />
-							</button>
+							</ButtonElement>
 						</span>
 					) ) }
 				</div>
@@ -145,7 +146,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 				<div className="vulocart-term-pop">
 					<div className="vulocart-term-search">
 						<i className="adminfont-search" aria-hidden="true" />
-						<input
+						<InputElement
 							ref={ inputRef }
 							type="text"
 							value={ query }
@@ -175,18 +176,18 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>
 						{ matches.map( ( option ) => (
 							<li key={ option.value }>
-								<button type="button" onClick={ () => choose( option.value ) }>
+								<ButtonElement type="button" onClick={ () => choose( option.value ) }>
 									{ plain( option.label ) }
-								</button>
+								</ButtonElement>
 							</li>
 						) ) }
 
 						{ onCreate && typed && ! exact && (
 							<li className="is-create">
-								<button type="button" disabled={ isCreating } onClick={ create }>
+								<ButtonElement type="button" disabled={ isCreating } onClick={ create }>
 									<i className="adminfont-plus" aria-hidden="true" />
 									{ isCreating ? __( 'Adding…', 'vulocart' ) : sprintf( /* translators: %s: typed name. */ __( 'Create “%s”', 'vulocart' ), typed ) }
-								</button>
+								</ButtonElement>
 							</li>
 						) }
 

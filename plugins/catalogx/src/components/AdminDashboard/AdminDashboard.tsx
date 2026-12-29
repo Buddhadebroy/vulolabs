@@ -2,7 +2,7 @@
 	ColumnComponent,
 	ContainerComponent,
 	NavigatorHeaderComponent,
-	TabsComponent,
+	TabsComponent, ButtonElement,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useState } from 'react';
@@ -82,14 +82,14 @@ const AdminDashboard = () => {
 			{__('View quote requests', 'woocommerce-catalog-enquiry')}
 		</a>
 	) : (
-		<button
+		<ButtonElement
 			type="button"
 			className="admin-btn cx-upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true"></i>
 			{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
-		</button>
+		</ButtonElement>
 	);
 
 	return (

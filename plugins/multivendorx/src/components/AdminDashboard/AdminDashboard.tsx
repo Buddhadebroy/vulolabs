@@ -8,7 +8,7 @@ import {
 	ContainerComponent,
 	TabsComponent,
 	SegmentedControlComponent,
-	ProPopupDialog,
+	ProPopupDialog, ButtonElement,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { useCallback, useState } from 'react';
@@ -226,14 +226,14 @@ const AdminDashboard = () => {
 					)}
 					{/* The Free vs Pro tab has its own upgrade panel right under this. */}
 					{!isPro && 0 === activeIndex && (
-						<button
+						<ButtonElement
 							type="button"
 							className="admin-btn mvx-upgrade-btn is-outline"
 							onClick={() => setProPopupOpen(true)}
 						>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
 							{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
-						</button>
+						</ButtonElement>
 					)}
 					{mainAction}
 				</div>

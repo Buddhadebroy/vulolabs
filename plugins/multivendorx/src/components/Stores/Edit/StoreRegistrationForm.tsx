@@ -11,7 +11,7 @@ import {
 	SkeletonComponent,
 	NoticeManager,
 	ModuleGuardComponent,
-	NoticeComponent,
+	NoticeComponent, InputElement,
 } from '@zyra/components';
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
 import { __ } from '@wordpress/i18n';
@@ -327,7 +327,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 										</FormGroupComponent>
 										<FormGroupComponent>
 											<label className="checkbox-label">
-												<input
+												<InputElement
 													type="checkbox"
 													name="store_permanent_reject"
 													checked={

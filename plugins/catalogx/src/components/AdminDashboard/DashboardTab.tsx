@@ -6,7 +6,7 @@ import {
 	LinkRowListComponent,
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
-	ProPopupDialog,
+	ProPopupDialog, ButtonElement,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
@@ -287,14 +287,14 @@ const DashboardTab: React.FC<object> = () => {
 					<span>
 						{__('15-day money-back guarantee', 'woocommerce-catalog-enquiry')}
 					</span>
-					<button
+					<ButtonElement
 						type="button"
 						className="admin-btn btn-purple-bg"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'woocommerce-catalog-enquiry')}
-					</button>
+					</ButtonElement>
 				</span>
 			}
 		>

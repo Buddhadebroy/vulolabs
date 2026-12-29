@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, ModuleGuardComponent, ListComponent, BadgeComponent } from '@zyra/components';
+import { CardComponent, ModuleGuardComponent, ListComponent, BadgeComponent, ButtonElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { SEO_ISSUE_QUERY_PARAM, FINDING_ID_QUERY_PARAM, getEditorTargetForScanner } from '../../services/seoIssueEditorTarget';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -115,14 +115,14 @@ const GeoAeoPageAnalysisPanel = ({
 			desc={desc}
 			action={
 				<div className="page-analysis-panel-actions">
-					<button
+					<ButtonElement
 						type="button"
 						className="page-analysis-panel-close"
 						onClick={onClose}
 						aria-label={__('Close', 'vulopilot')}
 					>
 						<i className="adminfont-close" />
-					</button>
+					</ButtonElement>
 				</div>
 			}
 			isLoading={isLoading || undefined}

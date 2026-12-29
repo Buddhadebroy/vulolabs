@@ -2,7 +2,7 @@ import React from 'react';
 import {
 	ContainerComponent,
 	ColumnComponent,
-	NavigatorHeaderComponent,
+	NavigatorHeaderComponent, ButtonElement, InputElement, TextareaElement,
 } from '@zyra/components';
 import ListGate from '../Popup/ListGate';
 import './inbox.scss';
@@ -125,17 +125,17 @@ const SampleInbox = () => (
 			<div className="cx-inbox-filters">
 				<span className="cx-inbox-search">
 					<i className="adminfont-search" aria-hidden="true" />
-					<input type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'woocommerce-catalog-enquiry')} />
+					<InputElement type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'woocommerce-catalog-enquiry')} />
 				</span>
 				<div className="cx-inbox-filter-row">
 					<div className="cx-inbox-tabs">
-						<button type="button" tabIndex={-1} className="is-active">
+						<ButtonElement type="button" tabIndex={-1} className="is-active">
 							{__('All', 'woocommerce-catalog-enquiry')}
-						</button>
-						<button type="button" tabIndex={-1}>
+						</ButtonElement>
+						<ButtonElement type="button" tabIndex={-1}>
 							{__('Unread', 'woocommerce-catalog-enquiry')}
 							<span className="cx-inbox-tab-badge">2</span>
-						</button>
+						</ButtonElement>
 					</div>
 				</div>
 			</div>
@@ -222,7 +222,7 @@ const SampleInbox = () => (
 			</div>
 			<div className="cx-inbox-composer">
 				<div className="cx-inbox-compose-box">
-					<textarea readOnly tabIndex={-1} rows={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
+					<TextareaElement readOnly tabIndex={-1} rows={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
 					<div className="cx-inbox-compose-bar">
 						<div className="cx-inbox-compose-tools">
 							<span className="cx-inbox-icon-btn">

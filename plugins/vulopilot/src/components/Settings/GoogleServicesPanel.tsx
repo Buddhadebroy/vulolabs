@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent, CardComponent, ConfirmPopupComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent, ConfirmPopupComponent, ButtonElement, InputElement } from '@zyra/components';
 import { ButtonInput, SelectInput } from '@zyra/inputs';
 import { useSetting } from '../../contexts/SettingContext';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -136,7 +136,7 @@ const GoogleServiceCard = ( {
 					} }
 				/>
 				<div className="gsc-service-menu">
-					<button
+					<ButtonElement
 						type="button"
 						className="gsc-icon-button"
 						onClick={ onToggleMenu }
@@ -144,16 +144,16 @@ const GoogleServiceCard = ( {
 						aria-expanded={ isMenuOpen }
 					>
 						<i className="adminfont-more-vertical" />
-					</button>
+					</ButtonElement>
 					{ isMenuOpen && (
 						<div className="gsc-service-menu-dropdown">
-							<button type="button" onClick={ onTest }>
+							<ButtonElement type="button" onClick={ onTest }>
 								{ __( 'Test connection', 'vulopilot' ) }
-							</button>
+							</ButtonElement>
 							{ isConnected && (
-								<button type="button" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
+								<ButtonElement type="button" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
 									{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
-								</button>
+								</ButtonElement>
 							) }
 						</div>
 					) }
@@ -197,7 +197,7 @@ const GscSwitch = ( {
 } ) => (
 	<label className="gsc-switch-row">
 		<span className={ `gsc-switch${ checked ? ' is-on' : '' }` }>
-			<input type="checkbox" role="switch" checked={ checked } onChange={ onChange } />
+			<InputElement type="checkbox" role="switch" checked={ checked } onChange={ onChange } />
 			<span className="gsc-switch-track">
 				<span className="gsc-switch-thumb" />
 			</span>
@@ -652,15 +652,15 @@ const GoogleServicesPanel = () => {
 					) }
 				</div>
 				<div className="gsc-account-actions">
-					<button type="button" className="gsc-text-button" onClick={ () => handleTestConnections() }>
+					<ButtonElement type="button" className="gsc-text-button" onClick={ () => handleTestConnections() }>
 						<i className="adminfont-refresh" />
 						{ __( 'Test all', 'vulopilot' ) }
-					</button>
-					<button type="button" className="gsc-text-button" onClick={ handleConnect } disabled={ isConnecting }>
+					</ButtonElement>
+					<ButtonElement type="button" className="gsc-text-button" onClick={ handleConnect } disabled={ isConnecting }>
 						<i className="adminfont-google" />
 						{ isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Reconnect', 'vulopilot' ) }
-					</button>
-					<button
+					</ButtonElement>
+					<ButtonElement
 						type="button"
 						className="gsc-text-button is-destructive"
 						onClick={ disconnectAndResetPickers }
@@ -668,7 +668,7 @@ const GoogleServicesPanel = () => {
 					>
 						<i className="adminfont-close" />
 						{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
-					</button>
+					</ButtonElement>
 				</div>
 
 				{ testResults && (

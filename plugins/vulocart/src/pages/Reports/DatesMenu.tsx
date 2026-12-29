@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
 import { addDays, parse, shortDate, ymd } from './report';
+import { ButtonElement, InputElement } from '@zyra/components';
 
 export interface Range {
 	from: string;
@@ -88,7 +89,7 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 
 	return (
 		<div className="vcr-dates" ref={ ref }>
-			<button
+			<ButtonElement
 				ref={ button }
 				type="button"
 				className="admin-btn btn-purple"
@@ -103,14 +104,14 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 				{ current && <span>{ current.label }</span> }
 				<span className={ current ? 'vcr-dates-range' : undefined }>{ rangeText( value ) }</span>
 				<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
-			</button>
+			</ButtonElement>
 
 			{ open && (
 				<div className="vcr-dates-panel" role="dialog" aria-label={ __( 'Dates', 'vulocart' ) }>
 					<ul>
 						{ PRESETS.map( ( preset ) => (
 							<li key={ preset.value }>
-								<button
+								<ButtonElement
 									type="button"
 									aria-pressed={ preset === current }
 									onClick={ () => {
@@ -120,7 +121,7 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 								>
 									<span>{ preset.label }</span>
 									<span className="vcr-dates-range">{ rangeText( rangeOf( preset.value, today ) ) }</span>
-								</button>
+								</ButtonElement>
 							</li>
 						) ) }
 					</ul>
@@ -132,11 +133,11 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 					>
 						<label>
 							<span>{ __( 'From', 'vulocart' ) }</span>
-							<input type="date" required value={ own.from } max={ own.to || today } onChange={ ( event ) => setOwn( { ...own, from: event.target.value } ) } />
+							<InputElement type="date" required value={ own.from } max={ own.to || today } onChange={ ( event ) => setOwn( { ...own, from: event.target.value } ) } />
 						</label>
 						<label>
 							<span>{ __( 'To', 'vulocart' ) }</span>
-							<input type="date" required value={ own.to } min={ own.from } max={ today } onChange={ ( event ) => setOwn( { ...own, to: event.target.value } ) } />
+							<InputElement type="date" required value={ own.to } min={ own.from } max={ today } onChange={ ( event ) => setOwn( { ...own, to: event.target.value } ) } />
 						</label>
 						<ButtonInput
 							wrapperClass="is-inline"

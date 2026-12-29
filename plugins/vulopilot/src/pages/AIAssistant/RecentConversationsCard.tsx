@@ -1,7 +1,7 @@
 /* global vulopilotAppLocalizer */
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent, CardComponent, SkeletonComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, SkeletonComponent, ButtonElement } from '@zyra/components';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { useApiList } from '../../services/useApiList';
 import { ChatMarkdown } from '../../components/ChatMarkdown';
@@ -107,7 +107,7 @@ const RecentConversationsCard: React.FC<{
 				<ul className="zyra-list vp-chats">
 					{data.map((row) => (
 						<li key={row.id} className={activeId === row.id ? 'is-active' : ''}>
-							<button
+							<ButtonElement
 								type="button"
 								className="zyra-list-main"
 								onClick={() => onSelectConversation(row.id)}
@@ -115,8 +115,8 @@ const RecentConversationsCard: React.FC<{
 							>
 								<strong>{row.title}</strong>
 								<span>{activeId === row.id ? __('Open now', 'vulopilot') : timeAgo(row.updated_at)}</span>
-							</button>
-							<button
+							</ButtonElement>
+							<ButtonElement
 								type="button"
 								className="vp-icon-btn"
 								onClick={() => openPreview(row)}
@@ -127,7 +127,7 @@ const RecentConversationsCard: React.FC<{
 								)}
 							>
 								<i className="adminfont-eye" aria-hidden="true" />
-							</button>
+							</ButtonElement>
 						</li>
 					))}
 				</ul>

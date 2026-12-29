@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent, ProPopupComponent } from '@zyra/components';
+import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { formatWpDate } from '../../services/formatWpDate';
 import { CATEGORY_LABELS, formatAffected, getObjectTypeNoun, FindingGroup } from './issuesTypes';
@@ -632,10 +632,10 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<h3>{group.label}</h3>
 					{headerDesc && <p>{headerDesc}</p>}
 					{onAsk && (
-						<button type="button" className="vp-issue-ask" onClick={() => onAsk(group)}>
+						<ButtonElement type="button" className="vp-issue-ask" onClick={() => onAsk(group)}>
 							<i className="adminfont-ai" aria-hidden="true" />
 							{__('Ask Copilot about this', 'vulopilot')}
-						</button>
+						</ButtonElement>
 					)}
 				</header>
 
@@ -744,14 +744,14 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<footer className="vp-issue-detail-actions">
 						{fixNotice}
 						<div className="vp-issue-detail-buttons">
-							<button
+							<ButtonElement
 								type="button"
 								className="vp-text-btn is-danger"
 								disabled={isBusy}
 								onClick={() => handleBulkStatus('ignored', __('All findings in this group ignored.', 'vulopilot'))}
 							>
 								{__('Ignore all', 'vulopilot')}
-							</button>
+							</ButtonElement>
 							<ButtonInput
 								buttons={[
 									{

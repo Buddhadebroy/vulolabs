@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { onKeyActivate, getApiLink } from '@zyra/core';
-import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent, ButtonElement, InputElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -91,11 +91,11 @@ function CustomerQuickEdit( { customer, onClose, onSaved }: { customer: Customer
 			<div className="vulocart-qe">
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Name', 'vulocart' ) }</span>
-					<input type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
+					<InputElement type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
 				</label>
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Phone', 'vulocart' ) }</span>
-					<input type="text" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
+					<InputElement type="text" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
 				</label>
 				{ error && <p className="vulocart-qe-error" role="alert">{ error }</p> }
 			</div>
@@ -166,15 +166,15 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Email', 'vulocart' ) } *</span>
 					{ /* eslint-disable-next-line jsx-a11y/no-autofocus -- the popup opens for this one field. */ }
-					<input type="email" value={ email } autoFocus required onChange={ ( event ) => setEmail( event.target.value ) } />
+					<InputElement type="email" value={ email } autoFocus required onChange={ ( event ) => setEmail( event.target.value ) } />
 				</label>
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Name', 'vulocart' ) }</span>
-					<input type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
+					<InputElement type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
 				</label>
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Phone', 'vulocart' ) }</span>
-					<input type="tel" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
+					<InputElement type="tel" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
 				</label>
 				{ error && (
 					<p className="vulocart-qe-error" role="alert">
@@ -182,7 +182,7 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 						{ existingId && <a href={ `admin.php?page=customers&action=view&id=${ existingId }` }>{ __( 'Open their profile', 'vulocart' ) }</a> }
 					</p>
 				) }
-				<button type="submit" hidden />
+				<ButtonElement type="submit" hidden />
 			</form>
 		</PopupComponent>
 	);
@@ -468,16 +468,16 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 						<>
 					{ savedViews.map( ( view ) => (
 						<span key={ view.name } className={ `vulocart-saved-view-chip${ activeSaved === view.name ? ' is-active' : '' }` }>
-							<button type="button" onClick={ () => chooseView( view.params.view, view ) }>
+							<ButtonElement type="button" onClick={ () => chooseView( view.params.view, view ) }>
 								{ view.name }
-							</button>
+							</ButtonElement>
 							<i role="button" tabIndex={0} onKeyDown={onKeyActivate} className="adminfont-close-delete" aria-label={ __( 'Delete saved view', 'vulocart' ) } onClick={ () => deleteSavedView( view.name ) } />
 						</span>
 					) ) }
 					{ hasCriteria && ! activeSaved && (
-						<button type="button" className="vulocart-save-view-button" onClick={ () => setIsNamingView( true ) }>
+						<ButtonElement type="button" className="vulocart-save-view-button" onClick={ () => setIsNamingView( true ) }>
 							+ { __( 'Save current filters as a view', 'vulocart' ) }
-						</button>
+						</ButtonElement>
 					) }
 					{ null !== searchOverride && searchOverride && (
 						<span className="vulocart-saved-views-label">{ sprintf( /* translators: %s: search text. */ __( 'Searching "%s"', 'vulocart' ), searchOverride ) }</span>

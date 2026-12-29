@@ -7,7 +7,7 @@ import {
 	LinkRowListComponent,
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
-	ProPopupComponent,
+	ProPopupComponent, ButtonElement,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { PRO_FEATURES } from '../../services/pro';
@@ -222,14 +222,14 @@ const DashboardTab: React.FC<object> = () => {
 					<span>
 						{__('15-day money-back guarantee', 'woocommerce-product-stock-alert')}
 					</span>
-					<button
+					<ButtonElement
 						type="button"
 						className="admin-btn btn-purple-bg"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
-					</button>
+					</ButtonElement>
 				</span>
 			}
 		>

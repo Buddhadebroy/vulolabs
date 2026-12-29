@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent, CardComponent, ProPopupComponent } from '@zyra/components';
+import { PopupComponent, CardComponent, ProPopupComponent, ButtonElement } from '@zyra/components';
 import { IconTile } from '../../components/ui';
 import type { Tone } from '../../components/ui';
 import './ReportsProPreview.scss';
@@ -136,10 +136,10 @@ const ReportsProPreview = () => {
 						))}
 					</ul>
 					<div className="vp-rp-actions">
-						<button type="button" className="vp-rp-btn is-primary" onClick={openPro}>
+						<ButtonElement type="button" className="vp-rp-btn is-primary" onClick={openPro}>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
 							{__('Unlock reports', 'vulopilot')}
-						</button>
+						</ButtonElement>
 						<a className="vp-rp-btn" href="?page=vulopilot#&tab=reports&subtab=history">
 							<i className="adminfont-clock" aria-hidden="true" />
 							{__('See your activity history', 'vulopilot')}
@@ -156,7 +156,7 @@ const ReportsProPreview = () => {
 			>
 				<div className="vp-rp-types">
 					{REPORT_TYPES.map((type) => (
-						<button type="button" key={type.title} className="vp-rp-type" onClick={openPro}>
+						<ButtonElement type="button" key={type.title} className="vp-rp-type" onClick={openPro}>
 							<span className="vp-rp-type-head">
 								<IconTile icon={type.icon} tone={type.tone} />
 								<span className="vp-rp-lock">
@@ -171,7 +171,7 @@ const ReportsProPreview = () => {
 									<li key={line}>{line}</li>
 								))}
 							</ul>
-						</button>
+						</ButtonElement>
 					))}
 				</div>
 			</CardComponent>

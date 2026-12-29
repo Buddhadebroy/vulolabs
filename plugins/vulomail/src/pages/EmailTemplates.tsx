@@ -8,7 +8,7 @@ import {
 	NoticeManager,
 	NavigatorHeaderComponent,
 	SkeletonComponent,
-	SettingToggle,
+	SettingToggle, ButtonElement,
 } from '@zyra/components';
 import {
 	EmailTemplateEditorPopup,
@@ -724,7 +724,7 @@ const EmailTemplates = () => {
 										)}
 									</span>
 								</h3>
-								<button
+								<ButtonElement
 									type="button"
 									onClick={() =>
 										setEnabled(items, 0 === onCount)
@@ -733,7 +733,7 @@ const EmailTemplates = () => {
 									{0 === onCount
 										? __('Turn all on', 'vulomail')
 										: __('Turn all off', 'vulomail')}
-								</button>
+								</ButtonElement>
 							</header>
 							<ul>
 								{items.map((row: EmailTemplateRow) => {
@@ -774,13 +774,13 @@ const EmailTemplates = () => {
 											>
 												{audienceLabel[audience]}
 											</span>
-											<button
+											<ButtonElement
 												type="button"
 												className="vulomail-emails-edit"
 												onClick={() => openEditor(row)}
 											>
 												{__('Customise', 'vulomail')}
-											</button>
+											</ButtonElement>
 										</li>
 									);
 								})}

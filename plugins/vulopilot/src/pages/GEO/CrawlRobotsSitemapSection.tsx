@@ -14,7 +14,7 @@ import {
 	PopupComponent,
 	SectionComponent,
 	TypographyComponent,
-	ProPopupComponent,
+	ProPopupComponent, TextareaElement,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
@@ -139,7 +139,7 @@ export const RobotsTxtEditor = ({ value, onChange, placeholder, readOnly = false
 					dangerouslySetInnerHTML={{ __html: highlighted || '&nbsp;' }}
 				/>
 				{!readOnly && (
-					<textarea
+					<TextareaElement
 						className="rt-textarea"
 						value={value}
 						rows={lineCount}

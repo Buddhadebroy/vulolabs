@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import './EventRules.scss';
 import { onKeyActivate, getApiLink } from '@zyra/core';
-import { FormGroupWrapperComponent, FormGroupComponent, PopupComponent, ColumnComponent } from '@zyra/components';
+import { FormGroupWrapperComponent, FormGroupComponent, PopupComponent, ColumnComponent, InputElement } from '@zyra/components';
 import {
 	TextInput,
 	ButtonInput,
@@ -484,7 +484,7 @@ const EventRules: React.FC = () => {
 							}
 							className="toggle-option"
 						>
-							<input
+							<InputElement
 								className="choice-toggle-form-input"
 								type="radio"
 								id={`${mode}-view`}

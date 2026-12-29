@@ -1,7 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { CardComponent } from '@zyra/components';
+import { CardComponent, ButtonElement } from '@zyra/components';
 
 /** The setup checklist's steps. A tab's form reports the ones it saves (see `onProgress`), so ticks follow edits. */
 export type SetupStepKey =
@@ -308,7 +308,7 @@ const StoreTabLayout = ({
 							<ul>
 								{sections.map((section, index) => (
 									<li key={section.title}>
-										<button
+										<ButtonElement
 											type="button"
 											className={
 												index === activeSection
@@ -323,7 +323,7 @@ const StoreTabLayout = ({
 											onClick={() => jumpTo(index)}
 										>
 											{section.title}
-										</button>
+										</ButtonElement>
 									</li>
 								))}
 							</ul>
@@ -375,7 +375,7 @@ const StoreTabLayout = ({
 							const done = isDone(step.key);
 							return (
 								<li key={step.key}>
-									<button
+									<ButtonElement
 										type="button"
 										className={done ? 'is-done' : ''}
 										onClick={() => goToStep(step)}
@@ -400,7 +400,7 @@ const StoreTabLayout = ({
 											className="adminfont-arrow-right mvx-aside-go"
 											aria-hidden="true"
 										/>
-									</button>
+									</ButtonElement>
 								</li>
 							);
 						})}

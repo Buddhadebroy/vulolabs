@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import './views-menu.scss';
+import { ButtonElement, InputElement } from '@zyra/components';
 
 export interface ViewsConfig {
 	/** Whether the Views row is shown at all. */
@@ -89,7 +90,7 @@ export function ViewsMenu( {
 
 	return (
 		<div className="vulocart-views-menu" ref={ ref }>
-			<button
+			<ButtonElement
 				type="button"
 				className="vulocart-views-menu-button"
 				aria-haspopup="menu"
@@ -99,19 +100,19 @@ export function ViewsMenu( {
 				onClick={ () => setOpen( ! open ) }
 			>
 				<i className="adminfont-more-vertical" aria-hidden="true" />
-			</button>
+			</ButtonElement>
 
 			{ open && (
 				<div className="vulocart-views-menu-panel" role="menu">
 					<label className="vulocart-views-menu-row is-main">
-						<input type="checkbox" checked={ config.enabled } onChange={ ( e ) => onChange( { ...config, enabled: e.target.checked } ) } />
+						<InputElement type="checkbox" checked={ config.enabled } onChange={ ( e ) => onChange( { ...config, enabled: e.target.checked } ) } />
 						<span>{ __( 'Show views', 'vulocart' ) }</span>
 					</label>
 
 					<div className="vulocart-views-menu-label">{ __( 'Built-in views', 'vulocart' ) }</div>
 					{ builtIns.map( ( view ) => (
 						<label key={ view.id } className={ `vulocart-views-menu-row${ config.enabled ? '' : ' is-disabled' }` }>
-							<input
+							<InputElement
 								type="checkbox"
 								disabled={ ! config.enabled }
 								checked={ ! config.hidden.includes( view.id ) }
@@ -126,7 +127,7 @@ export function ViewsMenu( {
 						</label>
 					) ) }
 
-					<button
+					<ButtonElement
 						type="button"
 						className="vulocart-views-menu-restore"
 						disabled={ isDefault }
@@ -137,7 +138,7 @@ export function ViewsMenu( {
 					>
 						<i className="adminfont-refresh" aria-hidden="true" />
 						{ __( 'Restore defaults', 'vulocart' ) }
-					</button>
+					</ButtonElement>
 				</div>
 			) }
 		</div>

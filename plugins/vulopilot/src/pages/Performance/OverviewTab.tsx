@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, ButtonElement } from '@zyra/components';
 import AreaHero, { urgentCount } from '../../components/AreaHero';
 import type { HeroArea } from '../../components/AreaHero';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -129,9 +129,9 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 		<>
 			<strong>{urgent}</strong> {__('critical or high', 'vulopilot')}
 		</>,
-		<button type="button" className="vp-link-btn" onClick={onNavigateToSlowPages}>
+		<ButtonElement type="button" className="vp-link-btn" onClick={onNavigateToSlowPages}>
 			{__('Check page by page', 'vulopilot')} →
-		</button>,
+		</ButtonElement>,
 	];
 
 	if (hasPsi) {

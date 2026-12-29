@@ -2,7 +2,7 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
-import { FilterComponent, NoticeManager, CardComponent } from '@zyra/components';
+import { FilterComponent, NoticeManager, CardComponent, ButtonElement, InputElement, SelectElement, TableElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
@@ -199,24 +199,24 @@ function TaxRatesEditor() {
 					__( 'Start from a preset', 'vulocart' ),
 					chosenPreset ? chosenPreset.note : __( 'A ready-made rate set replaces your standard rates. Rates change, so check them with your tax adviser.', 'vulocart' ),
 					<div className="vulocart-taxrates-preset">
-						<select value={ preset } onChange={ ( event ) => setPreset( event.target.value ) } aria-label={ __( 'Start from a preset', 'vulocart' ) }>
+						<SelectElement value={ preset } onChange={ ( event ) => setPreset( event.target.value ) } aria-label={ __( 'Start from a preset', 'vulocart' ) }>
 							<option value="">{ __( 'Choose a rate set…', 'vulocart' ) }</option>
 							{ presets.map( ( item ) => (
 								<option key={ item.id } value={ item.id }>
 									{ item.label }
 								</option>
 							) ) }
-						</select>
+						</SelectElement>
 						{ chosenPreset?.needs_state && (
 							<>
-								<input type="text" placeholder={ __( 'Your state code, e.g. KA', 'vulocart' ) } value={ presetState } onChange={ ( event ) => setPresetState( event.target.value.toUpperCase() ) } aria-label={ __( 'Your state code', 'vulocart' ) } />
-								<select value={ presetSlab } onChange={ ( event ) => setPresetSlab( event.target.value ) } aria-label={ __( 'GST slab', 'vulocart' ) }>
+								<InputElement type="text" placeholder={ __( 'Your state code, e.g. KA', 'vulocart' ) } value={ presetState } onChange={ ( event ) => setPresetState( event.target.value.toUpperCase() ) } aria-label={ __( 'Your state code', 'vulocart' ) } />
+								<SelectElement value={ presetSlab } onChange={ ( event ) => setPresetSlab( event.target.value ) } aria-label={ __( 'GST slab', 'vulocart' ) }>
 									{ GST_SLABS.map( ( slab ) => (
 										<option key={ slab } value={ slab }>
 											{ slab }% GST
 										</option>
 									) ) }
-								</select>
+								</SelectElement>
 							</>
 						) }
 						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply', 'vulocart' ), color: 'purple', onClick: applyPreset, disabled: ! preset } } />
@@ -249,7 +249,7 @@ function TaxRatesEditor() {
 							onChange={ setCurrent }
 						/>
 						<div className="vulocart-taxrates-newclass">
-							<input aria-label={ __( 'New class, e.g. Digital goods', 'vulocart' ) } type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
+							<InputElement aria-label={ __( 'New class, e.g. Digital goods', 'vulocart' ) } type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
 							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Add class', 'vulocart' ), color: 'purple', onClick: addClass, disabled: '' === newClass.trim() } } />
 						</div>
 					</div>
@@ -262,12 +262,12 @@ function TaxRatesEditor() {
 							row(
 								__( 'Flat rate (%)', 'vulocart' ),
 								__( 'Charged on every order until you add a rate; replaced as soon as you do. Leave at 0 to charge no tax.', 'vulocart' ),
-								<input type="number" min="0" max="100" step="0.01" value={ flatRate } onChange={ ( event ) => setFlatRate( event.target.value ) } onBlur={ saveFlatRate } aria-label={ __( 'Flat rate', 'vulocart' ) } />
+								<InputElement type="number" min="0" max="100" step="0.01" value={ flatRate } onChange={ ( event ) => setFlatRate( event.target.value ) } onBlur={ saveFlatRate } aria-label={ __( 'Flat rate', 'vulocart' ) } />
 							) }
 					</>
 				) : (
 					<div className="vulocart-taxrates-scroll">
-						<table>
+						<TableElement>
 							<thead>
 								<tr>
 									<th>{ __( 'Country', 'vulocart' ) }</th>
@@ -284,53 +284,53 @@ function TaxRatesEditor() {
 								{ rates.map( ( row ) => (
 									<tr key={ row.id }>
 										<td>
-											<select value={ row.country } onChange={ ( event ) => edit( row.id, { country: event.target.value, state: '' }, true ) } aria-label={ __( 'Country', 'vulocart' ) }>
+											<SelectElement value={ row.country } onChange={ ( event ) => edit( row.id, { country: event.target.value, state: '' }, true ) } aria-label={ __( 'Country', 'vulocart' ) }>
 												<option value="">{ __( 'Any country', 'vulocart' ) }</option>
 												{ countries.map( ( country ) => (
 													<option key={ country.value } value={ country.value }>
 														{ country.label }
 													</option>
 												) ) }
-											</select>
+											</SelectElement>
 										</td>
 										<td>
 											{ getStates( row.country ) ? (
-												<select value={ row.state } onChange={ ( event ) => edit( row.id, { state: event.target.value }, true ) } aria-label={ __( 'State', 'vulocart' ) }>
+												<SelectElement value={ row.state } onChange={ ( event ) => edit( row.id, { state: event.target.value }, true ) } aria-label={ __( 'State', 'vulocart' ) }>
 													<option value="">{ __( 'Any', 'vulocart' ) }</option>
 													{ ( getStates( row.country ) ?? [] ).map( ( state ) => (
 														<option key={ state.value } value={ state.value }>
 															{ state.label }
 														</option>
 													) ) }
-												</select>
+												</SelectElement>
 											) : (
-												<input type="text" value={ row.state } placeholder="*" onChange={ ( event ) => edit( row.id, { state: event.target.value.toUpperCase() } ) } onBlur={ () => patch( row.id, { state: row.state } ) } aria-label={ __( 'State', 'vulocart' ) } />
+												<InputElement type="text" value={ row.state } placeholder="*" onChange={ ( event ) => edit( row.id, { state: event.target.value.toUpperCase() } ) } onBlur={ () => patch( row.id, { state: row.state } ) } aria-label={ __( 'State', 'vulocart' ) } />
 											) }
 										</td>
 										<td>
-											<input type="text" value={ row.postcode } placeholder="*" onChange={ ( event ) => edit( row.id, { postcode: event.target.value } ) } onBlur={ () => patch( row.id, { postcode: row.postcode } ) } aria-label={ __( 'Postcode', 'vulocart' ) } />
+											<InputElement type="text" value={ row.postcode } placeholder="*" onChange={ ( event ) => edit( row.id, { postcode: event.target.value } ) } onBlur={ () => patch( row.id, { postcode: row.postcode } ) } aria-label={ __( 'Postcode', 'vulocart' ) } />
 										</td>
 										<td>
-											<input type="number" min="0" max="100" step="0.01" value={ row.rate } onChange={ ( event ) => edit( row.id, { rate: Number( event.target.value ) } ) } onBlur={ () => patch( row.id, { rate: row.rate } ) } aria-label={ __( 'Rate', 'vulocart' ) } />
+											<InputElement type="number" min="0" max="100" step="0.01" value={ row.rate } onChange={ ( event ) => edit( row.id, { rate: Number( event.target.value ) } ) } onBlur={ () => patch( row.id, { rate: row.rate } ) } aria-label={ __( 'Rate', 'vulocart' ) } />
 										</td>
 										<td>
-											<input type="text" value={ row.name } onChange={ ( event ) => edit( row.id, { name: event.target.value } ) } onBlur={ () => patch( row.id, { name: row.name } ) } aria-label={ __( 'Name', 'vulocart' ) } />
+											<InputElement type="text" value={ row.name } onChange={ ( event ) => edit( row.id, { name: event.target.value } ) } onBlur={ () => patch( row.id, { name: row.name } ) } aria-label={ __( 'Name', 'vulocart' ) } />
 										</td>
 										<td>
-											<input type="number" min="1" step="1" value={ row.priority } onChange={ ( event ) => edit( row.id, { priority: Number( event.target.value ) } ) } onBlur={ () => patch( row.id, { priority: row.priority } ) } aria-label={ __( 'Priority', 'vulocart' ) } />
+											<InputElement type="number" min="1" step="1" value={ row.priority } onChange={ ( event ) => edit( row.id, { priority: Number( event.target.value ) } ) } onBlur={ () => patch( row.id, { priority: row.priority } ) } aria-label={ __( 'Priority', 'vulocart' ) } />
 										</td>
 										<td>
-											<input type="checkbox" checked={ row.shipping } onChange={ ( event ) => edit( row.id, { shipping: event.target.checked }, true ) } aria-label={ __( 'Applies to shipping', 'vulocart' ) } />
+											<InputElement type="checkbox" checked={ row.shipping } onChange={ ( event ) => edit( row.id, { shipping: event.target.checked }, true ) } aria-label={ __( 'Applies to shipping', 'vulocart' ) } />
 										</td>
 										<td>
-											<button type="button" className="vulocart-taxrates-remove" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
+											<ButtonElement type="button" className="vulocart-taxrates-remove" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
 												<i className="adminfont-delete" />
-											</button>
+											</ButtonElement>
 										</td>
 									</tr>
 								) ) }
 							</tbody>
-						</table>
+						</TableElement>
 					</div>
 				) }
 				</div>

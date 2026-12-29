@@ -8,7 +8,7 @@ import {
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	NoticeManager,
-	MapComponent,
+	MapComponent, InputElement,
 } from '@zyra/components';
 import { getApiLink, CountryCodes, useModules } from '@zyra/core';
 import { useLocation } from 'react-router-dom';
@@ -618,12 +618,12 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 						</div>
 					</FormGroupComponent>
 					{/* Hidden coordinates */}
-					<input
+					<InputElement
 						type="hidden"
 						name="location_lat"
 						value={addressData.location_lat}
 					/>
-					<input
+					<InputElement
 						type="hidden"
 						name="location_lng"
 						value={addressData.location_lng}
@@ -711,12 +711,12 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 					</FormGroupComponent>
 				</FormGroupWrapperComponent>
 				{/* Hidden coordinates */}
-				<input
+				<InputElement
 					type="hidden"
 					name="location_lat"
 					value={addressData.location_lat}
 				/>
-				<input
+				<InputElement
 					type="hidden"
 					name="location_lng"
 					value={addressData.location_lng}

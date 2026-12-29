@@ -1,7 +1,7 @@
 /* global vulopilotAppLocalizer */
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { NoticeComponent, PopupComponent } from '@zyra/components';
+import { NoticeComponent, PopupComponent, ButtonElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { formatCredits, useAiCredits } from '../../services/useAiCredits';
 import { CREDITS_SPENT_EVENT, INSUFFICIENT_CREDITS_EVENT } from './insufficientCredits';
@@ -46,7 +46,7 @@ const AiCreditsIndicator = () => {
 
 	return (
 		<div className="ai-credits-indicator">
-			<button
+			<ButtonElement
 				type="button"
 				className={`vp-credits is-${state}`}
 				disabled={isConnecting}
@@ -61,7 +61,7 @@ const AiCreditsIndicator = () => {
 				</span>
 				<span className="vp-credits-text">{label}</span>
 				{status.connected && <i className="adminfont-keyboard-arrow-down" aria-hidden="true" />}
-			</button>
+			</ButtonElement>
 
 			{status.connected && (
 				<PopupComponent
@@ -193,14 +193,14 @@ const AiCreditsBalancePanel = ({
 				]}
 			/>
 
-			<button
+			<ButtonElement
 				type="button"
 				className="ai-credits-balance-panel-refresh"
 				onClick={onRefresh}
 			>
 				<i className="adminfont-refresh" />
 				{__('Refresh balance', 'vulopilot')}
-			</button>
+			</ButtonElement>
 		</div>
 	);
 };

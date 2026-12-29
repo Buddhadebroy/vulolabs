@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { ComponentType, Dispatch } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, ModuleGuardComponent, NoticeComponent } from '@zyra/components';
+import { CardComponent, ModuleGuardComponent, NoticeComponent, InputElement } from '@zyra/components';
 import { ButtonInput, SelectInput, TextAreaInput, TextInput } from '@zyra/inputs';
 import { Row, Section, Sections, Segmented, Wide } from '../Section';
 import Switch from '../Switch';
@@ -164,7 +164,7 @@ const ContentsPanel = ({ values, set }: PanelProps) => (
 				<div className="vulobackup-checks">
 					{vulobackupAppLocalizer.areas.map((area) => (
 						<label key={area} htmlFor={`vulobackup-setting-area-${area}`}>
-							<input
+							<InputElement
 								type="checkbox"
 								id={`vulobackup-setting-area-${area}`}
 								checked={values.areas.includes(area)}

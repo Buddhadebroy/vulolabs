@@ -1,6 +1,6 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent } from '@zyra/components';
+import { CardComponent, SkeletonComponent, ButtonElement } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { formatAffected } from '../../components/Issues/issuesTypes';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -50,13 +50,13 @@ const IssueStartersCard: React.FC<{
 					{data.map((group) => (
 						<li key={`${group.scanner_id}-${group.category}`} className={`is-${group.severity}`}>
 							<span className="vp-starter-mark" aria-hidden="true" />
-							<button type="button" className="zyra-list-main" onClick={() => onShow(group)}>
+							<ButtonElement type="button" className="zyra-list-main" onClick={() => onShow(group)}>
 								<strong>{group.label}</strong>
 								<span>
 									{SEVERITY[group.severity] ?? SEVERITY.info} · {formatAffected(group.count, group.object_type)}
 								</span>
-							</button>
-							<button
+							</ButtonElement>
+							<ButtonElement
 								type="button"
 								className="vp-ask"
 								disabled={disabled}
@@ -69,21 +69,21 @@ const IssueStartersCard: React.FC<{
 							>
 								<i className="adminfont-ai" aria-hidden="true" />
 								{__('Ask', 'vulopilot')}
-							</button>
+							</ButtonElement>
 						</li>
 					))}
 				</ul>
 			)}
 
 			{total > data.length && (
-				<button type="button" className="zyra-card-link vp-rail-more" onClick={() => onShow()}>
+				<ButtonElement type="button" className="zyra-card-link vp-rail-more" onClick={() => onShow()}>
 					{sprintf(
 						/* translators: %d: number of open issues. */
 						_n('See %d open issue', 'See all %d open issues', total, 'vulopilot'),
 						total
 					)}
 					<i className="adminfont-arrow-right" aria-hidden="true" />
-				</button>
+				</ButtonElement>
 			)}
 		</CardComponent>
 	);

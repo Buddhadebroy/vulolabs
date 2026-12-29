@@ -17,7 +17,7 @@ import {
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
-	TrendStatComponent,
+	TrendStatComponent, TableElement,
 } from '@zyra/components';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
@@ -971,7 +971,7 @@ const Insights: React.FC<InsightsProps> = ({
 						)}
 					>
 						{data.top_stores.length > 0 ? (
-							<table className="mvx-insights-table">
+							<TableElement className="mvx-insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1042,7 +1042,7 @@ const Insights: React.FC<InsightsProps> = ({
 										</tr>
 									))}
 								</tbody>
-							</table>
+							</TableElement>
 						) : (
 							<EmptyStateComponent inline>
 								{__(

@@ -11,7 +11,7 @@ import {
 	PopupComponent,
 	TypographyComponent,
 	ContainerComponent,
-	ConfirmPopupComponent,
+	ConfirmPopupComponent, InputElement,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -641,7 +641,7 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 							RESTORE_CONFIRM_PHRASE
 						)}
 					</p>
-					<input
+					<InputElement
 						aria-label={RESTORE_CONFIRM_PHRASE}
 						type="text"
 						className="backups-restore-confirm-input"

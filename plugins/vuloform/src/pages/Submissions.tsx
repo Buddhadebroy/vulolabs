@@ -11,7 +11,7 @@ import {
 	NoticeComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
-	CardComponent,
+	CardComponent, ButtonElement,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -431,7 +431,7 @@ const Submissions = () => {
 				const isNew = 'unread' === row.status;
 
 				return (
-					<button
+					<ButtonElement
 						type="button"
 						className={`vuloform-sub${isNew ? ' is-new' : ''}`}
 						onClick={() => openDetail(row.id)}
@@ -470,7 +470,7 @@ const Submissions = () => {
 								#{row.id}
 							</span>
 						</span>
-					</button>
+					</ButtonElement>
 				);
 			},
 		},
@@ -855,7 +855,7 @@ const Submissions = () => {
 										<span className="vuloform-answer-value">
 											{field.files.length > 0 &&
 												field.files.map((file) => (
-													<button
+													<ButtonElement
 														type="button"
 														key={file.index}
 														className="vuloform-answer-file"
@@ -878,7 +878,7 @@ const Submissions = () => {
 														<small>
 															{file.size}
 														</small>
-													</button>
+													</ButtonElement>
 												))}
 											{0 === field.files.length &&
 												answer(field.type, field.text)}

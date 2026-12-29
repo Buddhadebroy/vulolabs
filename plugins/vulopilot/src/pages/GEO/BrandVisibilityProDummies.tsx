@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
-import { AnalyticsComponent, BadgeComponent, CardComponent, ListComponent } from '@zyra/components';
+import { AnalyticsComponent, BadgeComponent, CardComponent, ListComponent, TableElement } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import {
 	CartesianGrid,
@@ -280,7 +280,7 @@ export const CompetitorComparisonDummy = ({ onClick }: DummyCardProps) => (
 		onClick={onClick}
 	>
 		<div className="brand-competitor-comparison-dummy-table-wrapper">
-			<table
+			<TableElement
 				className="brand-competitor-comparison-dummy-table"
 				aria-hidden="true"
 			>
@@ -313,7 +313,7 @@ export const CompetitorComparisonDummy = ({ onClick }: DummyCardProps) => (
 						</tr>
 					))}
 				</tbody>
-			</table>
+			</TableElement>
 		</div>
 	</BlurredDummyContent>
 );

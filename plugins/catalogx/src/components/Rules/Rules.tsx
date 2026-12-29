@@ -5,7 +5,7 @@ import {
 	NavigatorHeaderComponent,
 	InformationItemComponent,
 	ProPopupDialog,
-	type ProFeature,
+	type ProFeature, ButtonElement,
 } from '@zyra/components';
 import { TableCard } from '@zyra/table';
 import ListGate from '../Popup/ListGate';
@@ -256,7 +256,7 @@ const Rules = () => {
                                 'woocommerce-catalog-enquiry'
                             ),
                             actions: tableProps?.setAddingNewRule ? (
-                                <button
+                                <ButtonElement
                                     type="button"
                                     className="zyra-locked-button"
                                     onClick={() =>
@@ -264,7 +264,7 @@ const Rules = () => {
                                     }
                                 >
                                     {__('Add the first rule', 'woocommerce-catalog-enquiry')}
-                                </button>
+                                </ButtonElement>
                             ) : null,
                             note: __(
                                 'A preview with sample rules. Yours show here once you add them.',

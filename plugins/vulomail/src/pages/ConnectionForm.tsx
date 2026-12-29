@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
+import { FormGroupComponent, FormGroupWrapperComponent, InputElement } from '@zyra/components';
 import { ButtonInput, MultiCheckboxInput, SelectInput, TextInput, ToggleInput } from '@zyra/inputs';
 import GoogleSignIn from '../components/GoogleSignIn';
 import { apiPost } from '../services/api';
@@ -264,8 +264,8 @@ const ConnectionForm = ({ channel, connection, onSaved, onCancel }: ConnectionFo
 				    input and autofills a saved login into both - these absorb that instead of "Connection
 				    name" and the real secret field below. Invisible and never focusable by a real visitor. */}
 				<div className="vulomail-autofill-trap" aria-hidden="true">
-					<input type="text" name="vulomail-decoy-user" tabIndex={-1} autoComplete="off" />
-					<input type="password" name="vulomail-decoy-pass" tabIndex={-1} autoComplete="new-password" />
+					<InputElement type="text" name="vulomail-decoy-user" tabIndex={-1} autoComplete="off" />
+					<InputElement type="password" name="vulomail-decoy-pass" tabIndex={-1} autoComplete="new-password" />
 				</div>
 				<FormGroupWrapperComponent variant="rows">
 					{!connection &&

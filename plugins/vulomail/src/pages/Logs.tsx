@@ -10,7 +10,7 @@ import {
 	NoticeComponent,
 	PopupComponent,
 	ConfirmPopupComponent,
-	CardComponent,
+	CardComponent, ButtonElement,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -492,7 +492,7 @@ const Logs = () => {
 												/>
 											</span>
 											<div className="vulomail-log-cell">
-												<button
+												<ButtonElement
 													type="button"
 													className="vm-log-title"
 													onClick={() =>
@@ -509,7 +509,7 @@ const Logs = () => {
 																'(no subject)',
 																'vulomail'
 															)}
-												</button>
+												</ButtonElement>
 												<span className="vulomail-log-secondary">
 													{sprintf(
 														/* translators: %s: recipient addresses or numbers. */
@@ -965,7 +965,7 @@ const Logs = () => {
 													>
 														{detail.message_id}
 													</code>
-													<button
+													<ButtonElement
 														type="button"
 														className="vm-log-copy"
 														onClick={copyMessageId}
@@ -982,7 +982,7 @@ const Logs = () => {
 															className="adminfont-copy"
 															aria-hidden="true"
 														/>
-													</button>
+													</ButtonElement>
 												</dd>
 											</>
 										)}

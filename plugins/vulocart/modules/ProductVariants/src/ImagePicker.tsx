@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import { ButtonInput } from '@zyra/inputs';
+import { ButtonElement, InputElement } from '@zyra/components';
 
 export interface MediaItem {
 	id: number;
@@ -64,14 +65,14 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 			<div className="mbox" role="dialog" aria-modal="true" aria-label={ title } tabIndex={ -1 } ref={ box }>
 				<div className="mhead">
 					<b>{ title }</b>
-					<button type="button" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }>
+					<ButtonElement type="button" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }>
 						×
-					</button>
+					</ButtonElement>
 				</div>
 				<div className="mbody">
 					<div className="pick-grid">
 						{ images.map( ( image ) => (
-							<button
+							<ButtonElement
 								key={ image.id }
 								type="button"
 								className={ `pick${ image.id === chosen ? ' on' : '' }` }
@@ -80,25 +81,25 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 								onDoubleClick={ () => onPick( image.id, !! extra && all ) }
 							>
 								<img src={ image.url } alt="" />
-							</button>
+							</ButtonElement>
 						) ) }
 						<label className="pick up">
 							{ uploading ? __( 'Uploading…', 'vulocart' ) : __( '+ Upload', 'vulocart' ) }
-							<input type="file" accept="image/*" multiple hidden onChange={ ( event ) => onFiles( event.target.files ) } />
+							<InputElement type="file" accept="image/*" multiple hidden onChange={ ( event ) => onFiles( event.target.files ) } />
 						</label>
 					</div>
 					{ 0 === images.length && <div className="hint">{ __( 'No images yet – upload one to get started.', 'vulocart' ) }</div> }
 					{ extra && (
 						<label className="chk">
-							<input type="checkbox" checked={ all } onChange={ ( event ) => setAll( event.target.checked ) } /> <span>{ extra }</span>
+							<InputElement type="checkbox" checked={ all } onChange={ ( event ) => setAll( event.target.checked ) } /> <span>{ extra }</span>
 						</label>
 					) }
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<button type="button" className="admin-btn btn-purple is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
+						<ButtonElement type="button" className="admin-btn btn-purple is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
 							{ __( 'Remove image', 'vulocart' ) }
-						</button>
+						</ButtonElement>
 					) }
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'purple', className: 'is-small', onClick: onClose } } />
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Use image', 'vulocart' ), className: 'is-small', onClick: () => onPick( chosen, !! extra && all ), disabled: null === chosen } } />

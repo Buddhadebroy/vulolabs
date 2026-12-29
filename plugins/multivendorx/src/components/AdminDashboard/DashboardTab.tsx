@@ -8,7 +8,7 @@ import {
 	CompanionPluginListComponent,
 	FeatureHighlightListComponent,
 	ProPopupDialog,
-	ProPopupComponent,
+	ProPopupComponent, ButtonElement,
 } from '@zyra/components';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
@@ -288,14 +288,14 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			action={
 				<span className="mvx-dash-pro-cta">
 					<span>{__('Starting at $299/year', 'dc-woocommerce-multi-vendor')}</span>
-					<button
+					<ButtonElement
 						type="button"
 						className="admin-btn btn-purple-bg"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
-					</button>
+					</ButtonElement>
 				</span>
 			}
 		>

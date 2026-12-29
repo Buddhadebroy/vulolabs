@@ -9,7 +9,7 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	NavigatorHeaderComponent,
-	CardComponent,
+	CardComponent, ButtonElement,
 } from '@zyra/components';
 
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
@@ -344,10 +344,10 @@ const Dashboard = () => {
 									]}
 								/>
 							) : (
-								<button type="button" className="vp-widget-tool" onClick={() => setIsCustomizing(true)}>
+								<ButtonElement type="button" className="vp-widget-tool" onClick={() => setIsCustomizing(true)}>
 									<i className="adminfont-edit" aria-hidden="true" />
 									{__('Customize', 'vulopilot')}
-								</button>
+								</ButtonElement>
 							)}
 						</SectionHead>
 

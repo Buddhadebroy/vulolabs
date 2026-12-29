@@ -17,7 +17,7 @@ import {
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
-	TrendStatComponent,
+	TrendStatComponent, TableElement,
 } from '@zyra/components';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
@@ -1035,7 +1035,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					>
 						{data.top_products.length > 0 ? (
-							<table className="cx-insights-table">
+							<TableElement className="cx-insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1107,7 +1107,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 										</tr>
 									))}
 								</tbody>
-							</table>
+							</TableElement>
 						) : (
 							<EmptyStateComponent inline>
 								{__(
