@@ -146,7 +146,7 @@ const Company: React.FC = () => {
 								feature={{
 									title: __('Companies', 'moowoodle'),
 									description: __(
-										'Companies come from your Moodle™ site. Sync them to list every company here, link it to a product and enroll company users in one purchase.',
+										'Companies come from your IOMAD site. Sync them to list every company here, link it to a product and enroll company users in one purchase.',
 										'moowoodle'
 									),
 									icon: 'company',
@@ -167,7 +167,7 @@ const Company: React.FC = () => {
 											className="mw-locked-link"
 											href="#&tab=settings&subtab=connection-access"
 										>
-											{__('Connect Moodle™', 'moowoodle')}
+											{__('Connect IOMAD™', 'moowoodle')}
 										</a>
 									</>
 								}
@@ -186,7 +186,7 @@ const Company: React.FC = () => {
 							feature={{
 								title: __('Companies', 'moowoodle'),
 								description: __(
-									'Sync Moodle™ companies, link them to products and enroll company users in one purchase.',
+									'Sync IOMAD™ companies, link them to products and enroll company users in one purchase.',
 									'moowoodle'
 								),
 								icon: 'company',

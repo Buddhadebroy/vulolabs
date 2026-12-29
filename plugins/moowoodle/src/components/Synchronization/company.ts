@@ -3,7 +3,7 @@ import { __ } from '@wordpress/i18n';
 
 export default {
 	id: 'synchronize-company',
-	priority: 11,
+	priority: 40,
 	headerTitle: __('Companies', 'moowoodle'),
 	headerDescription: __(
 		'Manage how IOMAD companies and departments sync into WooCommerce.',

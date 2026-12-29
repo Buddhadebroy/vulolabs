@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export default {
 	id: 'synchronize-course',
-	priority: 1,
+	priority: 10,
 	headerTitle: __('Courses', 'moowoodle'),
 	headerDescription: __(
 		'Manage how Moodle courses sync into WooCommerce products.',
