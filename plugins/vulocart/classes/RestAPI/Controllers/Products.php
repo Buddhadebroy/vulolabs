@@ -266,6 +266,15 @@ class Products extends \WP_REST_Controller {
             return self::rule_error( $violation );
         }
 
+        /**
+         * `vulocart_product_duplicated` - a product was copied, for modules that keep more of it in tables of their own
+         * (Product Variants copies its options and variants).
+         *
+         * @param \VuloCart\Product\Product $copy   The new draft.
+         * @param \VuloCart\Product\Product $source The product it was copied from.
+         */
+        do_action( 'vulocart_product_duplicated', $copy, $source );
+
         $response = rest_ensure_response(
             array(
                 'id'    => $copy->id,

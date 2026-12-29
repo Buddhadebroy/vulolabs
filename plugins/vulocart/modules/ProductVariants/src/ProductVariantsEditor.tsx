@@ -835,7 +835,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						<label className="switch" title={ __( 'Available to buy', 'vulocart' ) }>
 							<input
 								type="checkbox"
-								aria-label={ sprintf( /* translators: %s: variant. */ __( '%s is on sale', 'vulocart' ), label ) }
+								aria-label={ sprintf( /* translators: %s: variant. */ __( '%s can be bought', 'vulocart' ), label ) }
 								checked={ variant.enabled }
 								onChange={ ( event ) => setEnabled( [ key ], event.target.checked ) }
 							/>
@@ -976,7 +976,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				<div className="bulk">
 					<b>{ sprintf( /* translators: %d: number of variants. */ _n( '%d variant', '%d variants', check.all.length, 'vulocart' ), check.all.length ) }</b>
 					{ check.enabled.length < check.all.length && (
-						<span className="muted">{ sprintf( /* translators: %d: number of variants on sale. */ __( '· %d on sale', 'vulocart' ), check.enabled.length ) }</span>
+						<span className="muted">{ sprintf( /* translators: %d: number of variants that are on. */ __( '· %d available', 'vulocart' ), check.enabled.length ) }</span>
 					) }
 					<span className="sp" />
 					<div className="money-in">
