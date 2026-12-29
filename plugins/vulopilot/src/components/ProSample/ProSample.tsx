@@ -28,7 +28,7 @@ const ProSample = ({ children, feature, text, cta }: ProSampleProps) => {
 			<CardComponent
 				title={text}
 				badges={[{ text: __('Pro', 'vulopilot') }, { text: __('Sample data', 'vulopilot') }]}
-				action={<ButtonInput buttons={{ text: cta, color: 'purple-bg', onClick: () => setIsOpen(true) }} />}
+				action={<ButtonInput buttons={{ text: cta, color: 'primary', onClick: () => setIsOpen(true) }} />}
 			>
 				{children}
 			</CardComponent>

@@ -122,7 +122,7 @@ const SetupWizard = () => {
 					<ButtonInput
 						buttons={{
 							text: __('Go to Dashboard', 'vulopilot'),
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: goToDashboard,
 						}}
 					/>
@@ -148,7 +148,7 @@ const SetupWizard = () => {
 					<ButtonInput
 						buttons={{
 							text: __('Skip for now', 'vulopilot'),
-							color: 'text-purple',
+							color: 'text-primary',
 							disabled: 'importing' === step,
 							onClick: goToDashboard,
 						}}
@@ -159,7 +159,7 @@ const SetupWizard = () => {
 								? __('Importing…', 'vulopilot')
 								: __('Import & Continue', 'vulopilot'),
 							icon: 'cloud-upload',
-							color: 'purple-bg',
+							color: 'primary',
 							disabled: 'importing' === step,
 							onClick: runImport,
 						}}

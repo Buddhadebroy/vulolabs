@@ -188,7 +188,7 @@ const GoogleSignIn = ({
 										buttons={{
 											text: __('Copy', 'vulomail'),
 											icon: 'copy',
-											color: 'purple',
+											color: 'secondary',
 											onClick: copyRedirect,
 										}}
 									/>

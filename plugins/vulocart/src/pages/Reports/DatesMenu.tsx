@@ -92,7 +92,7 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 			<ButtonElement
 				ref={ button }
 				type="button"
-				className="admin-btn btn-purple"
+				className="admin-btn btn-secondary"
 				aria-haspopup="dialog"
 				aria-expanded={ open }
 				onClick={ () => {

@@ -124,7 +124,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 				text={error}
 				action={
 					<ButtonInput
-						buttons={{ text: __('Try again', 'vulopilot'), color: 'purple', onClick: () => setReloadToken((n) => n + 1) }}
+						buttons={{ text: __('Try again', 'vulopilot'), color: 'secondary', onClick: () => setReloadToken((n) => n + 1) }}
 					/>
 				}
 			/>
@@ -292,7 +292,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 						position="full-width"
 						buttons={{
 							icon: 'ai',
-							color: 'purple-bg',
+							color: 'primary',
 							text: firstToFix
 								? sprintf(
 										/* translators: %d: number of checks to fix. */

@@ -305,7 +305,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 			&:hover {
 				background: $quiet;
 			}
-			&.btn-purple-bg {
+			&.btn-primary {
 				background: $accent;
 				color: $color-on-accent;
 			}

@@ -79,7 +79,7 @@ const AdminDashboard = () => {
 	// page's one prominent button, Upgrade to Pro, which opens the Pro popup (features, plans, buy) like every other
 	// upgrade button in MooWoodle.
 	const actions = isPro ? (
-		<a className="admin-btn btn-purple" href="#&tab=courses">
+		<a className="admin-btn btn-secondary" href="#&tab=courses">
 			<i className="adminfont-catalog" aria-hidden="true"></i>
 			{__('View courses', 'moowoodle')}
 		</a>

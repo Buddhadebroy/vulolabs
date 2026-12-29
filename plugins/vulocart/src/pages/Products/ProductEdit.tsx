@@ -1622,7 +1622,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 					</div>
 				{ /* Opens the storefront page: a secondary button, the same size as Update beside it. */ }
 				{ isEditMode && permalink && (
-					<a className="admin-btn btn-purple vulocart-view-button" href={ permalink } target="_blank" rel="noopener noreferrer">
+					<a className="admin-btn btn-secondary vulocart-view-button" href={ permalink } target="_blank" rel="noopener noreferrer">
 						<i className="adminfont-eye" aria-hidden="true" />
 						{ 'published' === formData.status ? __( 'View', 'vulocart' ) : __( 'Preview', 'vulocart' ) }
 					</a>

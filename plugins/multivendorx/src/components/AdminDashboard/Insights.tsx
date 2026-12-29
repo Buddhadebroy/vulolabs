@@ -732,7 +732,7 @@ const Insights: React.FC<InsightsProps> = ({
 					actions: (
 						<>
 							<a
-								className="admin-btn btn-purple-bg"
+								className="admin-btn btn-primary"
 								href={step.link}
 							>
 								{step.cta}

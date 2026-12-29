@@ -168,14 +168,14 @@ const Verification = () => {
 			case 'not_connected':
 				return {
 					text: loading === provider ? 'Connecting...' : 'Connect',
-					class: 'admin-btn btn-purple',
+					class: 'admin-btn btn-secondary',
 					action: () => connectSocialProfile(provider),
 					disabled: loading !== '',
 				};
 			default:
 				return {
 					text: 'Connect',
-					class: 'admin-btn btn-purple',
+					class: 'admin-btn btn-secondary',
 					action: () => connectSocialProfile(provider),
 					disabled: false,
 				};
@@ -297,7 +297,7 @@ const Verification = () => {
 										)}
 									</div>
 									<div className="right">
-										<div className="admin-btn btn-purple">
+										<div className="admin-btn btn-secondary">
 											{__('Verify Now', 'dc-woocommerce-multi-vendor')}
 										</div>
 									</div>

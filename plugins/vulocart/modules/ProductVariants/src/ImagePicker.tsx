@@ -97,11 +97,11 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<ButtonElement type="button" className="admin-btn btn-purple is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
+						<ButtonElement type="button" className="admin-btn btn-secondary is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
 							{ __( 'Remove image', 'vulocart' ) }
 						</ButtonElement>
 					) }
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'purple', className: 'is-small', onClick: onClose } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: onClose } } />
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Use image', 'vulocart' ), className: 'is-small', onClick: () => onPick( chosen, !! extra && all ), disabled: null === chosen } } />
 				</div>
 			</div>

@@ -35,7 +35,7 @@ const ReportsOverviewActions = ({
 						buttons={{
 							text: __('Create report', 'vulopilot'),
 							icon: 'lock',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: () => setIsProPopupOpen(true),
 						}}
 					/>

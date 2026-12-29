@@ -86,7 +86,7 @@ const AiChatCard = <TTurn,>({
 							buttons={{
 								text: __('New Chat', 'vulopilot'),
 								leftIcon: 'plus',
-								color: 'text-purple',
+								color: 'text-primary',
 								onClick: onNewChat,
 							}}
 						/>
@@ -96,7 +96,7 @@ const AiChatCard = <TTurn,>({
 							buttons={{
 								text: __('Chat History', 'vulopilot'),
 								leftIcon: 'clock',
-								color: 'purple',
+								color: 'secondary',
 								onClick: onOpenHistoryPopup,
 							}}
 						/>

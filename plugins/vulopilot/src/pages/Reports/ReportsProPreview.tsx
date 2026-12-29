@@ -18,7 +18,7 @@ export const REPORTS_FEATURE = {
 const REPORT_TYPES: { icon: string; tone: Tone; title: string; desc: string; includes: string[] }[] = [
 	{
 		icon: 'global-community',
-		tone: 'violet',
+		tone: 'primary',
 		title: __('Full website report', 'vulopilot'),
 		desc: __('The whole picture, for owners and clients.', 'vulopilot'),
 		includes: [

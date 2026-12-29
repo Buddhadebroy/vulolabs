@@ -1120,7 +1120,7 @@ const BrokenLinksSection = () => {
 							buttons={{
 								text: __('Cancel', 'vulopilot'),
 								icon: 'close',
-								color: 'red',
+								color: 'danger',
 								onClick: closeRedirectPopup,
 							}}
 						/>

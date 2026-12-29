@@ -370,7 +370,7 @@ const Dashboard = () => {
 			items.push({
 				id: 'backup',
 				icon: 'refresh',
-				tone: 'violet',
+				tone: 'primary',
 				title: __('Add a backup connection', 'vulomail'),
 				text: sprintf(
 					/* translators: %s: primary connection name. */
@@ -447,13 +447,13 @@ const Dashboard = () => {
 						{
 							text: __('View logs', 'vulomail'),
 							icon: 'clock',
-							color: 'purple',
+							color: 'secondary',
 							onClick: () => goToTab('logs'),
 						},
 						{
 							text: __('Send a test', 'vulomail'),
 							icon: 'send',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: () => goToTab('settings&subtab=tools'),
 						},
 					]}

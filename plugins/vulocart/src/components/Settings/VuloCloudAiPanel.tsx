@@ -178,7 +178,7 @@ const VuloCloudAiPanel = () => {
 								{ ! status.connected ? (
 									<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'link', text: isConnecting ? __( 'Connecting…', 'vulocart' ) : __( 'Connect to VuloCloud', 'vulocart' ), onClick: handleConnect, disabled: isConnecting } } />
 								) : (
-									<ButtonInput wrapperClass="is-inline" buttons={ { text: isDisconnecting ? __( 'Disconnecting…', 'vulocart' ) : __( 'Disconnect', 'vulocart' ), color: 'red', onClick: () => setConfirmDisconnect( true ), disabled: isDisconnecting } } />
+									<ButtonInput wrapperClass="is-inline" buttons={ { text: isDisconnecting ? __( 'Disconnecting…', 'vulocart' ) : __( 'Disconnect', 'vulocart' ), color: 'danger', onClick: () => setConfirmDisconnect( true ), disabled: isDisconnecting } } />
 								) }
 							</div>
 						</div>

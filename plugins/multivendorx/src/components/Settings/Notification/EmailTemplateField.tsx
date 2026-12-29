@@ -290,7 +290,7 @@ const EmailTemplateField = ({
 				buttons={{
 					text: __('Customize email template', 'dc-woocommerce-multi-vendor'),
 					icon: 'edit',
-					color: 'purple-bg',
+					color: 'primary',
 					onClick: () => setOpen(true),
 				}}
 			/>

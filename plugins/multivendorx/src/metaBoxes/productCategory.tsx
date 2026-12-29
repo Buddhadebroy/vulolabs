@@ -308,7 +308,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 						{(selectedCat || selectedSub || selectedChild) && (
 							<button
 								onClick={resetSelection}
-								className="admin-btn btn-red"
+								className="admin-btn btn-danger"
 							>
 								{__('Reset', 'dc-woocommerce-multi-vendor')}
 							</button>

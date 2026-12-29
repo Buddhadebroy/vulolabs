@@ -116,7 +116,7 @@ const Enrollment: React.FC = () => {
 					color: (row: EnrollmentRow) => {
 						return row.status === 'enrolled'
 							? __('text-red', 'moowoodle')
-							: __('text-purple', 'moowoodle');
+							: __('text-primary', 'moowoodle');
 					},
 					icon: 'classroom-enrollment',
 				},

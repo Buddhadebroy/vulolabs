@@ -275,7 +275,7 @@ const AddProduct = () => {
 					{
 						label: __('View', 'dc-woocommerce-multi-vendor'),
 						icon: 'eye',
-						color: 'border-purple',
+						color: 'border-primary',
 						onClick: () =>
 							window.open(product?.permalink, '_blank'),
 					},
@@ -626,7 +626,7 @@ const AddProduct = () => {
 									{
 										icon: 'close',
 										text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-										color: 'red',
+										color: 'danger',
 										onClick: () => setAppeal(false),
 									},
 									{

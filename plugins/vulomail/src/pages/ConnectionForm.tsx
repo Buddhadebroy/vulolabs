@@ -336,7 +336,7 @@ const ConnectionForm = ({ channel, connection, onSaved, onCancel }: ConnectionFo
 					buttons={[
 						{
 							text: __('Cancel', 'vulomail'),
-							color: 'purple',
+							color: 'secondary',
 							onClick: onCancel,
 							disabled: isSaving,
 						},

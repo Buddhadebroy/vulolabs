@@ -313,7 +313,7 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 										buttons={{
 											text: __('View', 'vulopilot'),
 											icon: 'eye',
-											color: 'text-purple',
+											color: 'text-primary',
 											onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
 										}}
 									/>
@@ -350,7 +350,7 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 											buttons={{
 												text: __('View', 'vulopilot'),
 												icon: 'eye',
-												color: 'text-purple',
+												color: 'text-primary',
 												onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
 											}}
 										/>
@@ -439,7 +439,7 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 									? __('Undoing…', 'vulopilot')
 									: __('Undo this change', 'vulopilot'),
 								icon: 'undo',
-								color: 'border-purple',
+								color: 'border-primary',
 								onClick: handleRollback,
 								disabled: isRollingBack,
 							}}

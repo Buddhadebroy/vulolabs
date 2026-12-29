@@ -60,14 +60,14 @@ const PendingWithdrawal: React.FC<object> = () => {
 							{
 								icon: 'check',
 								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () =>
 									handleSingleAction('approve', row),
 							},
 							{
 								icon: 'close',
 								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () =>
 									handleSingleAction('reject', row),
 							},

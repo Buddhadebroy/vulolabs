@@ -80,7 +80,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 			<ul className="zyra-list">
 				{rows.map((bot) => (
 					<li key={bot.bot_name}>
-						<IconTile icon="ai" tone={bot.last_seen_at ? 'violet' : 'neutral'} size="sm" />
+						<IconTile icon="ai" tone={bot.last_seen_at ? 'primary' : 'neutral'} size="sm" />
 						<div className="zyra-list-main">
 							<strong>{bot.bot_name}</strong>
 						</div>

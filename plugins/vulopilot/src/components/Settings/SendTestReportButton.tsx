@@ -64,7 +64,7 @@ const SendTestReportButton = () => {
 					wrapperClass="send-test-report-button-input"
 					position="left"
 					buttons={{
-						color: 'text-purple',
+						color: 'text-primary',
 						rightIcon: 'send',
 						text: isSending
 							? __('Sending…', 'vulopilot')

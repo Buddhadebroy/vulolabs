@@ -150,7 +150,7 @@ const MigrationPanel = () => {
 						buttons={{
 							text: __('Start migration', 'vulopilot'),
 							icon: 'import',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: openWizard,
 						}}
 					/>
@@ -227,7 +227,7 @@ const MigrationPanel = () => {
 								? __('Importing…', 'vulopilot')
 								: __('Import', 'vulopilot'),
 							icon: 'cloud-upload',
-							color: 'purple-bg',
+							color: 'primary',
 							disabled: 0 === sources.length || isImporting,
 							onClick: runImport,
 						}}

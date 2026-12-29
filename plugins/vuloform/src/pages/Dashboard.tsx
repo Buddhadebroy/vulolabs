@@ -279,7 +279,7 @@ const Dashboard = () => {
 			items.push({
 				id: 'migrate',
 				icon: 'import',
-				tone: 'violet',
+				tone: 'primary',
 				title: sprintf(
 					/* translators: %s: comma-separated plugin names. */
 					__('Bring your %s forms into VuloForm', 'vuloform'),
@@ -335,7 +335,7 @@ const Dashboard = () => {
 		items.push({
 			id: 'templates',
 			icon: 'form',
-			tone: 'violet',
+			tone: 'primary',
 			title: __('Start from a template', 'vuloform'),
 			text: sprintf(
 				/* translators: %d: number of form templates. */
@@ -388,13 +388,13 @@ const Dashboard = () => {
 						{
 							text: __('Submissions', 'vuloform'),
 							icon: 'mail',
-							color: 'purple',
+							color: 'secondary',
 							onClick: () => goToTab('submissions'),
 						},
 						{
 							text: __('New form', 'vuloform'),
 							icon: 'plus',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: () => goToTab('forms&new=1'),
 						},
 					]}
@@ -583,7 +583,7 @@ const Dashboard = () => {
 									<ul className="zyra-list">
 										{overview.top_forms.map((form) => (
 											<li key={form.id}>
-												<IconTile icon="form" tone="violet" size="sm" />
+												<IconTile icon="form" tone="primary" size="sm" />
 												<a className="zyra-list-main" href={tabUrl(`submissions&form=${form.id}`)}>
 													<strong>{form.title}</strong>
 													<span>

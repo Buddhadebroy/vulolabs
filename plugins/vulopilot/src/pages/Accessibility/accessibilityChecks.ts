@@ -23,7 +23,7 @@ const REAL_ACCESSIBILITY_CHECKS: AccessibilityCheck[] = [
 	{
 		key: 'page-structure',
 		tileIcon: 'editor-list',
-		tone: 'violet',
+		tone: 'primary',
 		clearText: __('Headings and landmarks are in order.', 'vulopilot'),
 		title: __('Page Structure', 'vulopilot'),
 		description: __('Some pages harder to use.', 'vulopilot'),

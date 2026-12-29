@@ -127,10 +127,10 @@ const Storage = () => {
 						<div className="vulobackup-inline">
 							<ButtonInput
 								buttons={[
-									{ text: __('Cancel', 'vulobackup'), color: 'purple', onClick: () => setFolder(null) },
+									{ text: __('Cancel', 'vulobackup'), color: 'secondary', onClick: () => setFolder(null) },
 									{
 										text: __('Use this folder', 'vulobackup'),
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => {
 											set({ backup_dir: folder });
 											setFolder(null);
@@ -267,11 +267,11 @@ const Storage = () => {
 												onClick: () =>
 													act(destination.id, () => apiDelete(`destinations/${destination.id}`), __('Destination removed. Backups already stored there were left in place.', 'vulobackup')),
 											},
-											{ text: __('Change', 'vulobackup'), color: 'purple', icon: 'edit', disabled: '' !== isBusy, onClick: () => edit(destination) },
+											{ text: __('Change', 'vulobackup'), color: 'secondary', icon: 'edit', disabled: '' !== isBusy, onClick: () => edit(destination) },
 											{
 												text: isBusy === destination.id ? __('Testing…', 'vulobackup') : __('Test connection', 'vulobackup'),
 												icon: 'refresh',
-												color: 'purple',
+												color: 'secondary',
 												disabled: '' !== isBusy,
 												onClick: () => act(destination.id, () => apiPost(`destinations/${destination.id}/test`)),
 											},
@@ -320,7 +320,7 @@ const Storage = () => {
 							<div className="vulobackup-inline">
 								<ButtonInput
 									buttons={[
-										{ text: __('Cancel', 'vulobackup'), color: 'purple', disabled: 'save' === isBusy, onClick: () => setDraft(null) },
+										{ text: __('Cancel', 'vulobackup'), color: 'secondary', disabled: 'save' === isBusy, onClick: () => setDraft(null) },
 										{
 											text: 'save' === isBusy ? __('Testing…', 'vulobackup') : __('Test and save', 'vulobackup'),
 											icon: 'check',

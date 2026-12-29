@@ -128,7 +128,7 @@ const PageSpeedStatusPanel = () => {
 					<ButtonInput
 						wrapperClass="psi-test-connection-button"
 						buttons={{
-							color: 'purple-bg',
+							color: 'primary',
 							text: isTesting ? __('Testing…', 'vulopilot') : __('Connect', 'vulopilot'),
 							icon: 'link',
 							disabled: isTesting,

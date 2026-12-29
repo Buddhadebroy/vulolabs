@@ -28,7 +28,7 @@ const Automations = () => {
 						buttons={{
 							text: __('Create automation', 'vulopilot'),
 							icon: 'pro-tag',
-							color: 'purple',
+							color: 'secondary',
 							onClick: openPro,
 						}}
 					/>

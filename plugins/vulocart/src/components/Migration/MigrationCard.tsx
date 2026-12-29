@@ -235,7 +235,7 @@ export function MigrationCard() {
 				<div className="vcm-actions">
 					{ isComplete ? (
 						source.plugin_file && (
-							<ButtonInput wrapperClass="is-inline" buttons={ { text: isDeactivating ? __( 'Deactivating…', 'vulocart' ) : sprintf( /* translators: %s: plugin name. */ __( 'Deactivate %s', 'vulocart' ), source.label ), color: 'purple', onClick: () => deactivate( source ), disabled: isDeactivating } } />
+							<ButtonInput wrapperClass="is-inline" buttons={ { text: isDeactivating ? __( 'Deactivating…', 'vulocart' ) : sprintf( /* translators: %s: plugin name. */ __( 'Deactivate %s', 'vulocart' ), source.label ), color: 'secondary', onClick: () => deactivate( source ), disabled: isDeactivating } } />
 						)
 					) : (
 						<ButtonInput wrapperClass="is-inline" buttons={ { text: running ? __( 'Migrating…', 'vulocart' ) : report?.failed ? __( 'Continue', 'vulocart' ) : __( 'Migrate now', 'vulocart' ), onClick: () => migrate( source ), disabled: !! running } } />

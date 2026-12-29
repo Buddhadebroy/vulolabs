@@ -566,7 +566,7 @@ const Submissions = () => {
 								buttons={{
 									text: __('Export CSV', 'vuloform'),
 									icon: 'export',
-									color: 'purple',
+									color: 'secondary',
 									disabled: 0 === list.total,
 									tooltip:
 										0 === list.total
@@ -645,7 +645,7 @@ const Submissions = () => {
 															'vuloform'
 														),
 														icon: 'plus',
-														color: 'purple-bg',
+														color: 'primary',
 														onClick: () =>
 															goToTab(
 																'forms&new=1'
@@ -657,7 +657,7 @@ const Submissions = () => {
 															'vuloform'
 														),
 														icon: 'form',
-														color: 'purple-bg',
+														color: 'primary',
 														onClick: () =>
 															goToTab('forms'),
 													}
@@ -950,7 +950,7 @@ const Submissions = () => {
 													'vuloform'
 												),
 												icon: 'undo',
-												color: 'purple',
+												color: 'secondary',
 												onClick: () =>
 													setStatus(
 														[detail.id],
@@ -963,7 +963,7 @@ const Submissions = () => {
 													'vuloform'
 												),
 												icon: 'ban-spam-mail',
-												color: 'purple',
+												color: 'secondary',
 												onClick: () =>
 													setStatus(
 														[detail.id],
@@ -979,7 +979,7 @@ const Submissions = () => {
 														'vuloform'
 													),
 													icon: 'unread',
-													color: 'purple',
+													color: 'secondary',
 													onClick: () =>
 														setStatus(
 															[detail.id],

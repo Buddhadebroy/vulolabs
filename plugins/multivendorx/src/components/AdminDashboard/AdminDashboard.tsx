@@ -117,13 +117,13 @@ const AdminDashboard = () => {
 	// One main action for where the admin is: the setup wizard while the marketplace is being set up, the reports
 	// once it runs. Upgrade to Pro is the quieter second action on free sites; the top bar and the menu already pitch it.
 	const mainAction = isRunning ? (
-		<a className="admin-btn btn-purple-bg" href="#&tab=reports">
+		<a className="admin-btn btn-primary" href="#&tab=reports">
 			<i className="adminfont-report" aria-hidden="true" />
 			{__('View reports', 'dc-woocommerce-multi-vendor')}
 		</a>
 	) : (
 		<a
-			className="admin-btn btn-purple-bg"
+			className="admin-btn btn-primary"
 			href={`${multivendorxAppLocalizer.admin_url}admin.php?page=multivendorx-setup`}
 		>
 			<i className="adminfont-import" aria-hidden="true" />

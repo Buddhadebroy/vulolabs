@@ -80,7 +80,7 @@ const AiSalesOptimizerCard = ({
 								buttons={{
 									text: __('Find Sales Opportunities ', 'vulopilot'),
 									icon: 'search',
-									color: 'border-purple',
+									color: 'border-primary',
 									onClick: onFindOpportunities,
 								}}
 							/>

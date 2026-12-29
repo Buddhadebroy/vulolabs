@@ -25,7 +25,7 @@ const MANUAL_CHECKS: ManualCheck[] = [
 	{
 		key: 'screen-reader',
 		icon: 'person',
-		tone: 'violet',
+		tone: 'primary',
 		title: __('Screen-reader experience', 'vulopilot'),
 		question: __('Does the content make sense when read aloud?', 'vulopilot'),
 		howTo: __('Turn on VoiceOver (Mac) or NVDA (Windows) and listen to your home page and a form.', 'vulopilot'),

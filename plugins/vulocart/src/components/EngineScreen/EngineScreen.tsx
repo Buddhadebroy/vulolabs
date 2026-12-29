@@ -184,7 +184,7 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 		<div>
 			<UpgradeToPro feature={ { title: view.title, description: view.description, icon: view.icon } } />
 			{ preview && (
-				<a className="admin-btn btn-text-purple" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
+				<a className="admin-btn btn-text-primary" href={ vulocartLocalizer.shop_url } target="_blank" rel="noreferrer">
 					{ __( 'See pricing', 'vulocart' ) }
 				</a>
 			) }
@@ -192,7 +192,7 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 	) : (
 		<div>
 			<ButtonInput wrapperClass="is-inline" buttons={ { text: busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ), onClick: activate, disabled: busy } } />
-			<a className="admin-btn btn-text-purple" href={ `${ settingsUrl }modules` }>
+			<a className="admin-btn btn-text-primary" href={ `${ settingsUrl }modules` }>
 				{ __( 'Manage modules', 'vulocart' ) }
 			</a>
 		</div>

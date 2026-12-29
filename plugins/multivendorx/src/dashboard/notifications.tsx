@@ -148,7 +148,7 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 				<div className="footer">
 					<a
 						href={url}
-						className="admin-btn btn-purple"
+						className="admin-btn btn-secondary"
 						onClick={(e) => e.stopPropagation()}
 					>
 						<i className="adminfont-eye"></i>

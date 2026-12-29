@@ -294,7 +294,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 					tone="red"
 					title={__('Could not load issues', 'vulopilot')}
 					text={error}
-					action={<ButtonInput buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'purple', onClick: refetch }} />}
+					action={<ButtonInput buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: refetch }} />}
 				/>
 			</div>
 		);
@@ -324,7 +324,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 							<ButtonInput
 								buttons={{
 									text: __('Show all issues', 'vulopilot'),
-									color: 'purple',
+									color: 'secondary',
 									onClick: () => {
 										changeTab('all');
 										changePriority('all');

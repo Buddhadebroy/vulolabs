@@ -572,7 +572,7 @@ const Forms = () => {
 						buttons={{
 							text: __('New form', 'vuloform'),
 							icon: 'plus',
-							color: 'purple-bg',
+							color: 'primary',
 							onClick: () => setIsChoosing(true),
 						}}
 					/>
@@ -598,7 +598,7 @@ const Forms = () => {
 						{/* Forms another plugin still holds: an opportunity, so it reads as one. */}
 						{!error && detectedSources.length > 0 && (
 							<section className="vf-banner">
-								<IconTile icon="import" tone="violet" />
+								<IconTile icon="import" tone="primary" />
 								<div>
 									<strong>
 										{sprintf(
@@ -630,7 +630,7 @@ const Forms = () => {
 											? __('Migrating…', 'vuloform')
 											: __('Migrate now', 'vuloform'),
 										icon: 'import',
-										color: 'purple-bg',
+										color: 'primary',
 										disabled: isMigrating,
 										onClick: migrateDetected,
 									}}
@@ -662,7 +662,7 @@ const Forms = () => {
 										text: isDeactivating
 											? __('Deactivating…', 'vuloform')
 											: __('Deactivate it', 'vuloform'),
-										color: 'purple',
+										color: 'secondary',
 										disabled: isDeactivating,
 										onClick: deactivateMigratedSources,
 									}}
@@ -683,7 +683,7 @@ const Forms = () => {
 										buttons={{
 											text: __('New form', 'vuloform'),
 											icon: 'plus',
-											color: 'purple-bg',
+											color: 'primary',
 											onClick: () => setIsChoosing(true),
 										}}
 									/>
@@ -887,7 +887,7 @@ const Forms = () => {
 									<strong>{template.title}</strong>
 									{template.plugin && (
 										<BadgeComponent
-											color="purple"
+											color="primary"
 											text={template.plugin}
 										/>
 									)}
@@ -910,7 +910,7 @@ const Forms = () => {
 							buttons={{
 								text: __('Import a form (.json)', 'vuloform'),
 								icon: 'import',
-								color: 'purple',
+								color: 'secondary',
 								disabled: isBusy,
 								onClick: () => fileInput.current?.click(),
 							}}

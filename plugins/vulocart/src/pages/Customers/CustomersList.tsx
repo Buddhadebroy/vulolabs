@@ -81,7 +81,7 @@ function CustomerQuickEdit( { customer, onClose, onSaved }: { customer: Customer
 					</a>
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save changes', 'vulocart' ), icon: 'check', onClick: save, disabled: isSaving || ! changed },
 						] }
 					/>
@@ -146,7 +146,7 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 					<span />
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Adding…', 'vulocart' ) : __( 'Add customer', 'vulocart' ), icon: 'plus', onClick: save, disabled: isSaving || ! email.trim() },
 						] }
 					/>
@@ -446,7 +446,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 									{
 										text: __( 'Export', 'vulocart' ),
 										icon: 'download',
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => downloadAllCSV( lastQuery.current ),
 									},
 									{

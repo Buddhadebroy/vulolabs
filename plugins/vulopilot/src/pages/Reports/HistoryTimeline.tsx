@@ -90,7 +90,7 @@ const byDay = (items: Item[]): { label: string; items: Item[] }[] => {
 
 const LOOK: Record<string, { icon: string; tone: Tone }> = {
 	scan: { icon: 'scan', tone: 'blue' },
-	conversation: { icon: 'live-chat', tone: 'violet' },
+	conversation: { icon: 'live-chat', tone: 'primary' },
 	change: { icon: 'edit', tone: 'green' },
 	automation: { icon: 'automation', tone: 'amber' },
 };

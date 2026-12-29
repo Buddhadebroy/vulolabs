@@ -6,7 +6,7 @@ import type { Tone } from '../../components/ui';
 const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
 	{
 		icon: 'person',
-		tone: 'violet',
+		tone: 'primary',
 		title: __('More people can use your site', 'vulopilot'),
 		text: __('Around one in six people lives with a disability.', 'vulopilot'),
 	},

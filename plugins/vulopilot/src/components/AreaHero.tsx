@@ -129,7 +129,7 @@ const AreaHero = ({
 								buttons={{
 									text: reviewLabel,
 									icon: 'arrow-down',
-									color: 'purple-bg',
+									color: 'primary',
 									onClick: () => onReview('all'),
 								}}
 							/>

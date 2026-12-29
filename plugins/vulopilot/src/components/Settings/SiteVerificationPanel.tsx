@@ -204,7 +204,7 @@ const ProviderRow = ({ provider, icon, title, steps, guideLabel, guideUrl }: Pro
 							: isVerified
 								? __('Manage Verification', 'vulopilot')
 								: __('Verify', 'vulopilot'),
-						color: 'text-purple',
+						color: 'text-primary',
 						disabled: isVerifying,
 						onClick: verify,
 					}}

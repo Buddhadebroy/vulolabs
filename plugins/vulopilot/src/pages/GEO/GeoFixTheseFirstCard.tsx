@@ -65,7 +65,7 @@ const GeoFixTheseFirstCard = ({
 					buttons={{
 						text: `${__('View all', 'vulopilot')} ›`,
 						icon: 'eye',
-						color: 'text-purple',
+						color: 'text-primary',
 						onClick: onViewAll,
 					}}
 				/>
@@ -99,7 +99,7 @@ const GeoFixTheseFirstCard = ({
 								buttons={{
 									text: __('View', 'vulopilot'),
 									icon: 'eye',
-									color: 'text-purple',
+									color: 'text-primary',
 									onClick: () => onSelectScanner(group.scanner_id),
 								}}
 							/>

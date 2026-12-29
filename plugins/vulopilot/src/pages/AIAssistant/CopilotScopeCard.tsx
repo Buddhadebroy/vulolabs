@@ -25,7 +25,7 @@ const CopilotScopeCard: React.FC = () => (
 				</div>
 			</li>
 			<li>
-				<IconTile icon="approval" tone="violet" size="sm" />
+				<IconTile icon="approval" tone="primary" size="sm" />
 				<div className="zyra-list-main">
 					<strong>{__('Asks before going live', 'vulopilot')}</strong>
 					<span>{__('Even with Auto-apply on, fixes wait for your approval.', 'vulopilot')}</span>

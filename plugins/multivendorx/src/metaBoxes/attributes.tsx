@@ -201,7 +201,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         {
                                             icon: 'plus',
                                             text: __('Add variants Like size or color', 'dc-woocommerce-multi-vendor'),
-                                            color: 'purple',
+                                            color: 'secondary',
                                             onClick: () => setShowAttributeSelect(true),
                                         },
                                     ]}
@@ -230,7 +230,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                             {
                                                 icon: 'plus',
                                                 text: __('Add New Attribute', 'dc-woocommerce-multi-vendor'),
-                                                color: 'purple',
+                                                color: 'secondary',
                                                 onClick: addAttribute,
                                             },
                                         ]}
@@ -253,7 +253,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         {
                                             icon: 'delete',
                                             text: __('Delete', 'dc-woocommerce-multi-vendor'),
-                                            color: 'red',
+                                            color: 'danger',
                                             onClick: () => deleteAttribute(vIndex),
                                         },
                                         {
@@ -331,7 +331,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                             buttons={{
                                                 icon: 'plus',
                                                 text: __('Add New', 'dc-woocommerce-multi-vendor'),
-                                                color: 'purple',
+                                                color: 'secondary',
                                                 onClick: () => handleAddNewOption(vIndex),
                                             }}
                                         />
@@ -359,7 +359,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         buttons={{
                                             icon: 'edit',
                                             text: __('Edit', 'dc-woocommerce-multi-vendor'),
-                                            color: 'purple',
+                                            color: 'secondary',
                                             onClick: () => saveEditAttribute(vIndex, true),
                                         }}
                                     />

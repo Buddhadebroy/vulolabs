@@ -495,7 +495,7 @@ const ChannelSettings = ({
 		cta = {
 			text: __('Choose primary', 'vulomail'),
 			icon: 'arrow-down',
-			color: 'purple-bg',
+			color: 'primary',
 			onClick: () =>
 				document
 					.getElementById(`vm-set-connections-${channel}`)
@@ -767,7 +767,7 @@ const ChannelSettings = ({
 													'vulomail'
 												),
 												icon: 'send',
-												color: 'purple',
+												color: 'secondary',
 												onClick: () =>
 													goToTab(
 														`settings&subtab=tools&test=${channel}`
@@ -837,7 +837,7 @@ const ChannelSettings = ({
 									? __('Add connection', 'vulomail')
 									: __('Add gateway', 'vulomail'),
 								icon: 'plus',
-								color: 'purple-bg',
+								color: 'primary',
 								onClick: () => setEditing({}),
 							}}
 						/>
@@ -867,7 +867,7 @@ const ChannelSettings = ({
 										? __('Add email connection', 'vulomail')
 										: __('Add SMS gateway', 'vulomail'),
 									icon: 'plus',
-									color: 'purple-bg',
+									color: 'primary',
 									onClick: () => setEditing({}),
 								}}
 							/>
@@ -1170,7 +1170,7 @@ const ChannelSettings = ({
 						</FieldRow>
 					</CardComponent>
 					<a className="vm-set-link-card" href={tabUrl('sms-alerts')}>
-						<IconTile icon="notification" tone="violet" />
+						<IconTile icon="notification" tone="primary" />
 						<span>
 							<strong>{__('SMS alerts', 'vulomail')}</strong>
 							<span>
@@ -1259,7 +1259,7 @@ const ChannelSettings = ({
 						buttons={[
 							{
 								text: __('Keep connection', 'vulomail'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () => setPendingDelete(null),
 							},
 							{

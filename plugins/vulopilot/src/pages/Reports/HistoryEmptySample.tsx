@@ -34,7 +34,7 @@ const SAMPLES: Record<HistoryFilter, Sample> = {
 		rows: [
 			{ time: '09:00', icon: 'scan', tone: 'blue', title: __('Scan · 24 checks', 'vulopilot'), detail: __('6 issues found by 3 checks', 'vulopilot') },
 			{ time: '09:12', icon: 'edit', tone: 'green', title: __('Meta description written', 'vulopilot'), detail: __('Pricing page', 'vulopilot'), pill: __('Applied', 'vulopilot') },
-			{ time: '09:20', icon: 'live-chat', tone: 'violet', title: __('Why did my SEO score drop?', 'vulopilot'), detail: __('Conversation with AI Copilot', 'vulopilot') },
+			{ time: '09:20', icon: 'live-chat', tone: 'primary', title: __('Why did my SEO score drop?', 'vulopilot'), detail: __('Conversation with AI Copilot', 'vulopilot') },
 		],
 	},
 	scan: {
@@ -55,8 +55,8 @@ const SAMPLES: Record<HistoryFilter, Sample> = {
 		action: __('Ask AI Copilot', 'vulopilot'),
 		hash: '#&tab=ai-assistant',
 		rows: [
-			{ time: '10:24', icon: 'live-chat', tone: 'violet', title: __('Why did my SEO score drop this week?', 'vulopilot'), detail: __('3 pages lost their meta descriptions on Tuesday…', 'vulopilot') },
-			{ time: '09:41', icon: 'live-chat', tone: 'violet', title: __('Which plugins slow my site down?', 'vulopilot'), detail: __('Two plugins add 1.2 s to every page…', 'vulopilot') },
+			{ time: '10:24', icon: 'live-chat', tone: 'primary', title: __('Why did my SEO score drop this week?', 'vulopilot'), detail: __('3 pages lost their meta descriptions on Tuesday…', 'vulopilot') },
+			{ time: '09:41', icon: 'live-chat', tone: 'primary', title: __('Which plugins slow my site down?', 'vulopilot'), detail: __('Two plugins add 1.2 s to every page…', 'vulopilot') },
 		],
 	},
 	change: {

@@ -248,7 +248,7 @@ const IndexNowPanel = () => {
 						buttons={{
 							text: __('Response code help', 'vulopilot'),
 							rightIcon: 'question',
-							color: 'text-purple',
+							color: 'text-primary',
 							onClick: () => setShowResponseHelp(!showResponseHelp),
 						}}
 					/>

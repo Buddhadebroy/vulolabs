@@ -31,7 +31,7 @@ export function ContentBlock( { title, hint, action, onAdd, addLabel, children }
 				</div>
 				<div className="vulocart-content-block-actions">
 					{ onAdd && (
-						<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: addLabel || __( 'Add', 'vulocart' ), color: 'text-purple', onClick: onAdd } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: addLabel || __( 'Add', 'vulocart' ), color: 'text-primary', onClick: onAdd } } />
 					) }
 					{ action }
 				</div>

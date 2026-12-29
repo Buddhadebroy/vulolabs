@@ -48,7 +48,7 @@ function SampleChat() {
 			</div>
 			<div className="vulocart-ai-composer">
 				<TextareaElement className="vulocart-ai-textarea" rows={ 1 } readOnly tabIndex={ -1 } placeholder={ __( 'Ask anything about your store…', 'vulocart' ) } />
-				<ButtonElement type="button" className="admin-btn btn-purple-bg" tabIndex={ -1 }>
+				<ButtonElement type="button" className="admin-btn btn-primary" tabIndex={ -1 }>
 					<i className="adminfont-send" aria-hidden="true" /> { __( 'Send', 'vulocart' ) }
 				</ButtonElement>
 			</div>
@@ -61,7 +61,7 @@ function SampleCatalog() {
 	return (
 		<SampleCard icon="product" title={ __( 'Create a product with AI', 'vulocart' ) } desc={ __( 'Describe it in a sentence - AI drafts the title, description and price.', 'vulocart' ) }>
 			<TextareaElement className="vulocart-ai-textarea" rows={ 3 } readOnly tabIndex={ -1 } value={ __( 'A 500ml insulated stainless steel water bottle, matte blue, keeps drinks cold for 24 hours', 'vulocart' ) } />
-			<ButtonElement type="button" className="admin-btn btn-purple-bg" tabIndex={ -1 }>
+			<ButtonElement type="button" className="admin-btn btn-primary" tabIndex={ -1 }>
 				<i className="adminfont-ai" aria-hidden="true" /> { __( 'Draft product', 'vulocart' ) }
 			</ButtonElement>
 			<div className="vulocart-ai-result is-success">
@@ -86,7 +86,7 @@ function SampleCheckout() {
 			title={ __( 'Checkout protection', 'vulocart' ) }
 			desc={ __( 'Every order is scored for fraud risk as it is placed.', 'vulocart' ) }
 			actions={
-				<ButtonElement type="button" className="admin-btn btn-text-purple" tabIndex={ -1 }>
+				<ButtonElement type="button" className="admin-btn btn-text-primary" tabIndex={ -1 }>
 					{ __( 'Review all', 'vulocart' ) }
 				</ButtonElement>
 			}
@@ -136,7 +136,7 @@ function SampleSearch() {
 			title={ __( 'Smart search', 'vulocart' ) }
 			desc={ __( 'Shoppers find products by what they mean, not just the exact words.', 'vulocart' ) }
 			actions={
-				<ButtonElement type="button" className="admin-btn btn-text-purple" tabIndex={ -1 }>
+				<ButtonElement type="button" className="admin-btn btn-text-primary" tabIndex={ -1 }>
 					<i className="adminfont-refresh" aria-hidden="true" /> { __( 'Update', 'vulocart' ) }
 				</ButtonElement>
 			}
@@ -144,7 +144,7 @@ function SampleSearch() {
 			<span className="vulocart-ai-note">{ __( '128 products searchable by meaning.', 'vulocart' ) }</span>
 			<div className="vulocart-ai-row">
 				<InputElement className="vulocart-ai-input" type="search" readOnly tabIndex={ -1 } value={ __( 'something to keep coffee hot on a hike', 'vulocart' ) } />
-				<ButtonElement type="button" className="admin-btn btn-purple" tabIndex={ -1 }>
+				<ButtonElement type="button" className="admin-btn btn-secondary" tabIndex={ -1 }>
 					{ __( 'Try', 'vulocart' ) }
 				</ButtonElement>
 			</div>

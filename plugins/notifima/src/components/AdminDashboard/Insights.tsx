@@ -681,7 +681,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					actions: (
 						<>
 							<a
-								className="admin-btn btn-purple-bg"
+								className="admin-btn btn-primary"
 								href={step.link}
 							>
 								{step.cta}

@@ -420,7 +420,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 									{
 										icon: 'plus',
 										text: __( 'Add address', 'vulocart' ),
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => setShowAddressForm( true ),
 									},
 								] }
@@ -472,7 +472,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 
 					<CardComponent titleIcon="document" title={ __( 'Notes', 'vulocart' ) } desc={ __( 'Internal only - customers never see these.', 'vulocart' ) }>
 						<TextAreaInput name="note" value={ noteText } onChange={ ( value ) => setNoteText( String( value ) ) } />
-						<ButtonInput buttons={ [ { icon: 'plus', text: __( 'Add note', 'vulocart' ), color: 'purple', onClick: addNote } ] } />
+						<ButtonInput buttons={ [ { icon: 'plus', text: __( 'Add note', 'vulocart' ), color: 'secondary', onClick: addNote } ] } />
 
 						{ notes.length > 0 && (
 							<ul className="vulocart-customer-notes">
@@ -509,7 +509,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 					footer={
 						<ButtonInput
 							buttons={ [
-								{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: () => setShowAddressForm( false ) },
+								{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: () => setShowAddressForm( false ) },
 								{ text: __( 'Save address', 'vulocart' ), icon: 'check', onClick: addAddress },
 							] }
 						/>

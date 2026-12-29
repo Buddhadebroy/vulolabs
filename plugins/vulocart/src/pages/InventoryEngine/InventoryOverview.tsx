@@ -191,7 +191,7 @@ export function InventoryOverview() {
 											{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 										</span>
 									</a>
-									<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track stock', 'vulocart' ), color: 'purple', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
+									<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track stock', 'vulocart' ), color: 'secondary', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
 								</li>
 							) ) }
 						</ul>
@@ -251,7 +251,7 @@ export function InventoryOverview() {
 												{ item.sku && <span className="vulocart-inv-sku">{ item.sku }</span> }
 											</span>
 										</a>
-										<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: __( 'Restock', 'vulocart' ), color: 'purple', onClick: () => setRestocking( item ) } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'plus', text: __( 'Restock', 'vulocart' ), color: 'secondary', onClick: () => setRestocking( item ) } } />
 									</li>
 								);
 							} ) }
@@ -311,12 +311,12 @@ export function InventoryOverview() {
 								{ untracked.slice( 0, UNTRACKED_LIMIT ).map( ( item ) => (
 									<li key={ item.id }>
 										<a href={ `admin.php?page=products&action=edit&id=${ item.id }` }>{ item.title }</a>
-										<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ { text: tracking.includes( item.id ) ? __( 'Turning on…', 'vulocart' ) : __( 'Track', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () => track( [ item ] ), disabled: tracking.includes( item.id ) } } />
 									</li>
 								) ) }
 							</ul>
 							{ untracked.length > UNTRACKED_LIMIT && (
-								<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %d: number of products. */ __( 'Track all %d', 'vulocart' ), untracked.length ), color: 'purple', onClick: () => track( untracked ), disabled: tracking.length > 0 } } />
+								<ButtonInput wrapperClass="is-inline" buttons={ { text: sprintf( /* translators: %d: number of products. */ __( 'Track all %d', 'vulocart' ), untracked.length ), color: 'secondary', onClick: () => track( untracked ), disabled: tracking.length > 0 } } />
 							) }
 						</CardComponent>
 					) }

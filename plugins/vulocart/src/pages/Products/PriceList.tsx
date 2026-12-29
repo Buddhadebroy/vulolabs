@@ -134,7 +134,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 		<div className="vulocart-price-add">
 			{ types.length > 1 ? (
 				<>
-					<ButtonElement type="button" className="admin-btn btn-text-purple" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
+					<ButtonElement type="button" className="admin-btn btn-text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ label }
 					</ButtonElement>
@@ -152,7 +152,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 					) }
 				</>
 			) : (
-				<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-purple', onClick: () => add( types[ 0 ] ) } } />
+				<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-primary', onClick: () => add( types[ 0 ] ) } } />
 			) }
 		</div>
 	);

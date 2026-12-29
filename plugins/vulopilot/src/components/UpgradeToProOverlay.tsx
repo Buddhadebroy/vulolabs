@@ -11,7 +11,7 @@ export const BlurredProContent = ({
 	title = __('Available with VuloPilot Pro', 'vulopilot'),
 	desc = __('Unlock the full VuloPilot toolkit', 'vulopilot'),
 	buttonText = __('Unlock with Pro', 'vulopilot'),
-	buttonColor = 'purple-bg',
+	buttonColor = 'primary',
 }: {
 	/** The sample content's own class, for its rows and bars. */
 	contentClassName: string;
@@ -21,7 +21,7 @@ export const BlurredProContent = ({
 	title?: string;
 	desc?: string;
 	buttonText?: string;
-	/** `admin-btn` modifier for the button (e.g. `purple-bg`, `orange-bg`). */
+	/** `admin-btn` modifier for the button (e.g. `primary`, `orange-bg`). */
 	buttonColor?: string;
 }) => (
 	<CardComponent

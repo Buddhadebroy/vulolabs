@@ -341,7 +341,7 @@ const TestPanel = ({
 								? __('Send test email', 'vulomail')
 								: __('Send test SMS', 'vulomail'),
 						icon: 'send',
-						color: 'purple-bg',
+						color: 'primary',
 						disabled: isSending || '' === to[channel].trim(),
 						onClick: send,
 					}}
@@ -583,7 +583,7 @@ const Tools = () => {
 								? __('Check again', 'vulomail')
 								: __('Checking…', 'vulomail'),
 							icon: 'refresh',
-							color: 'purple',
+							color: 'secondary',
 							disabled: !checks && !error,
 							onClick: runDiagnostics,
 						}}

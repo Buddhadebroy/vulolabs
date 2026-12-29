@@ -451,7 +451,7 @@ const CrawlRobotsSitemapSection = () => {
 																'vulopilot'
 															),
 															icon: 'refresh',
-															color: 'border-purple',
+															color: 'border-primary',
 															onClick: handleResetRobotsToDefault,
 														}}
 													/>
@@ -610,7 +610,7 @@ const CrawlRobotsSitemapSection = () => {
 														? __('Regenerating…', 'vulopilot')
 														: __('Regenerate', 'vulopilot'),
 													icon: 'refresh',
-													color: 'border-purple',
+													color: 'border-primary',
 													onClick: handleRegenerateLlmsTxt,
 													disabled: isRegeneratingLlmsTxt,
 												}}
@@ -668,7 +668,7 @@ const CrawlRobotsSitemapSection = () => {
 										? [
 												{
 													text: __('View sitemap index', 'vulopilot'),
-													color: 'text-purple',
+													color: 'text-primary',
 													onClick: () => window.open(sitemap.index_url, '_blank'),
 												},
 											]
@@ -676,7 +676,7 @@ const CrawlRobotsSitemapSection = () => {
 									{
 										text: 'Settings',
 										icon: 'setting',
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => {
 											window.location.hash = '#&tab=settings&subtab=sitemap';
 										},

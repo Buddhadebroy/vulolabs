@@ -120,7 +120,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 			<div className="vulocart-term-head">
 				<h4>{ label }</h4>
 				{ ! isOpen && (
-					<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ), color: 'text-purple', className: 'vulocart-term-add', onClick: () => setIsOpen( true ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: sprintf( single && selected.length > 0 ? /* translators: %s: noun. */ __( 'Change %s', 'vulocart' ) : /* translators: %s: noun. */ __( 'Add %s', 'vulocart' ), noun ), color: 'text-primary', className: 'vulocart-term-add', onClick: () => setIsOpen( true ) } } />
 				) }
 			</div>
 
@@ -170,7 +170,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 								}
 							} }
 						/>
-						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Done', 'vulocart' ), color: 'text-purple', onClick: close } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Done', 'vulocart' ), color: 'text-primary', onClick: close } } />
 					</div>
 
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>

@@ -614,7 +614,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 								{
 									icon: 'wallet',
 									text: __('Disburse', 'dc-woocommerce-multi-vendor'),
-									color: 'purple',
+									color: 'secondary',
 									onClick: handleWithdrawal,
 								},
 							]}

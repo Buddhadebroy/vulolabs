@@ -53,7 +53,7 @@ export function ProSample( { children, feature, text, cta }: ProSampleProps ) {
 					{ __( 'Pro', 'vulocart' ) }
 				</span>
 				<p>{ text }</p>
-				<ButtonInput wrapperClass="is-inline" buttons={ { text: cta, color: 'purple', onClick: () => setOpen( true ) } } />
+				<ButtonInput wrapperClass="is-inline" buttons={ { text: cta, color: 'secondary', onClick: () => setOpen( true ) } } />
 			</div>
 
 			{ open && (

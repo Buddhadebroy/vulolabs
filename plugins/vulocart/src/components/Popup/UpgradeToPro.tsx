@@ -15,7 +15,7 @@ interface UpgradeToProProps {
  * sending the store owner off to the shop before they have seen what they would get. The same popup zyra opens for a
  * locked setting (ProPopupComponent's upgrade variant).
  */
-export function UpgradeToPro( { className = 'admin-btn btn-purple-bg', label = __( 'Upgrade to Pro', 'vulocart' ), icon, feature }: UpgradeToProProps ) {
+export function UpgradeToPro( { className = 'admin-btn btn-primary', label = __( 'Upgrade to Pro', 'vulocart' ), icon, feature }: UpgradeToProProps ) {
 	const [ open, setOpen ] = useState( false );
 
 	return (

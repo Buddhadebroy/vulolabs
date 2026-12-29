@@ -85,7 +85,7 @@ export function RowActions( { row, actions }: { row: Row; actions: RowAction[] }
 								buttons={ {
 									text: resolve( action.label, row ) ?? '',
 									rightIcon: 'string' === typeof icon ? icon : 'pagination-next-arrow',
-									color: resolve( action.color, row ) ?? 'text-purple',
+									color: resolve( action.color, row ) ?? 'text-primary',
 									className: action.className,
 									onClick: () => action.onClick( row ),
 								} }

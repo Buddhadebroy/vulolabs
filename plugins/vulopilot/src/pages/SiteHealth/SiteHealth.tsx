@@ -98,7 +98,7 @@ const SiteHealth = () => {
 								? __('Starting…', 'vulopilot')
 								: __('Create Backup Now', 'vulopilot'),
 							icon: isCreatingBackup ? 'update' : 'cloud-upload',
-							color: 'purple-bg',
+							color: 'primary',
 							disabled: isCreatingBackup,
 							onClick: () => backupsTabRef.current?.createBackup(),
 						}}

@@ -568,7 +568,7 @@ const OrderDetails: React.FC = () => {
 																'Reject',
 																'dc-woocommerce-multi-vendor'
 															),
-															color: 'red',
+															color: 'danger',
 															onClick: () =>
 																setPopupOpen(true),
 														},

@@ -294,7 +294,7 @@ const BusinessProfileCard = () => {
 							buttons={{
 								text: __('Add custom schema', 'vulopilot'),
 								icon: 'plus',
-								color: 'purple',
+								color: 'secondary',
 								onClick: () => setIsCustomSchemaProPopupOpen(true),
 							}}
 						/>
@@ -458,7 +458,7 @@ const BusinessProfileCard = () => {
 														buttons={{
 															text: __('Edit', 'vulopilot'),
 															rightIcon: 'edit',
-															color: 'text-purple',
+															color: 'text-primary',
 															onClick: () =>
 																window.open(editUrl, '_self'),
 														}}
@@ -510,7 +510,7 @@ const BusinessProfileCard = () => {
 														buttons={{
 															text: __('Edit', 'vulopilot'),
 															rightIcon: 'edit',
-															color: 'text-purple',
+															color: 'text-primary',
 															onClick: () => window.open(editUrl, '_self'),
 														}}
 													/>

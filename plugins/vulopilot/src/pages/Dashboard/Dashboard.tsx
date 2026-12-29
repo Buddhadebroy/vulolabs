@@ -284,7 +284,7 @@ const Dashboard = () => {
 								text={error}
 								action={
 									<ButtonInput
-										buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'purple', onClick: () => loadDashboard() }}
+										buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: () => loadDashboard() }}
 									/>
 								}
 							/>
@@ -329,7 +329,7 @@ const Dashboard = () => {
 										{
 											text: __('Reset to default', 'vulopilot'),
 											icon: 'refresh',
-											color: 'purple',
+											color: 'secondary',
 											onClick: () => {
 												setRestoreDefaultSignal((signal) => signal + 1);
 												setIsCustomizing(false);
@@ -338,7 +338,7 @@ const Dashboard = () => {
 										{
 											text: __('Done', 'vulopilot'),
 											icon: 'check',
-											color: 'purple-bg',
+											color: 'primary',
 											onClick: () => setIsCustomizing(false),
 										},
 									]}

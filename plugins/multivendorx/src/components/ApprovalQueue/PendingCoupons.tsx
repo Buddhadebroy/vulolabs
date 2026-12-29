@@ -122,14 +122,14 @@ const PendingCoupons: React.FC<object> = () => {
 							{
 								icon: 'check',
 								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () =>
 									handleSingleAction('publish', row.id),
 							},
 							{
 								icon: 'close',
 								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () =>
 									handleSingleAction('reject', row.id),
 							},
@@ -343,7 +343,7 @@ const PendingCoupons: React.FC<object> = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => {
 										setRejectPopupOpen(false);
 										setRejectReason('');

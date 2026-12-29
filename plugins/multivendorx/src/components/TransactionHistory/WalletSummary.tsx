@@ -168,7 +168,7 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 				</div>
 				<ButtonElement
 					type="button"
-					className="admin-btn btn-purple mvx-wallet-payout"
+					className="admin-btn btn-secondary mvx-wallet-payout"
 					onClick={onPayOut}
 					disabled={isLoading || available <= 0}
 				>

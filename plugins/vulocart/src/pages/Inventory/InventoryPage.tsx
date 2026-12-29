@@ -67,7 +67,7 @@ function StockHistory( { item, onClose }: { item: InventoryItem; onClose: () => 
 			height="auto"
 			position="lightbox"
 			header={ { icon: 'store-inventory', title: __( 'Stock history', 'vulocart' ) } }
-			footer={ <ButtonInput buttons={ [ { text: __( 'Close', 'vulocart' ), color: 'purple', onClick: onClose } ] } /> }
+			footer={ <ButtonInput buttons={ [ { text: __( 'Close', 'vulocart' ), color: 'secondary', onClick: onClose } ] } /> }
 		>
 			<div className="vulocart-inv-history">
 				<div className="vulocart-inv-adjust-product">
@@ -151,7 +151,7 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 					</a>
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save changes', 'vulocart' ), icon: 'check', onClick: save, disabled: isSaving || ! changed },
 						] }
 					/>
@@ -322,7 +322,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 			return undefined;
 		}
 
-		channel.set( <ButtonInput buttons={ [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportAll } ] } /> );
+		channel.set( <ButtonInput buttons={ [ { text: __( 'Export', 'vulocart' ), icon: 'download', color: 'secondary', onClick: exportAll } ] } /> );
 
 		return () => channel.set( null );
 	} );
@@ -454,7 +454,7 @@ export function InventoryPage( { embedded = false }: { embedded?: boolean } ) {
 					headerTitle={ __( 'Inventory', 'vulocart' ) }
 					headerDescription={ __( 'Stock levels for every physical, rental, bundle, and gift card product.', 'vulocart' ) }
 					buttons={ [
-						{ label: __( 'Export', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportAll },
+						{ label: __( 'Export', 'vulocart' ), icon: 'download', color: 'secondary', onClick: exportAll },
 						{
 							label: __( 'All products', 'vulocart' ),
 							icon: 'product',

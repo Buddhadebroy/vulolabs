@@ -731,7 +731,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 									buttons={{
 										text: __('Unlock with Pro', 'vulopilot'),
 										icon: 'pro-tag',
-										color: 'purple-bg',
+										color: 'primary',
 										onClick: () => setProPopup('generic'),
 									}}
 								/>
@@ -757,7 +757,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 									{
 										text: __('Resolve all', 'vulopilot'),
 										icon: 'check',
-										color: hasFix ? 'purple' : 'purple-bg',
+										color: hasFix ? 'secondary' : 'primary',
 										disabled: isBusy,
 										onClick: () =>
 											handleBulkStatus('resolved', __('All findings in this group marked resolved.', 'vulopilot')),
@@ -768,7 +768,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 												{
 													text: __('Fix with AI', 'vulopilot'),
 													icon: 'ai',
-													color: 'purple-bg',
+													color: 'primary',
 													disabled: isBusy,
 													onClick: handleFix,
 												},

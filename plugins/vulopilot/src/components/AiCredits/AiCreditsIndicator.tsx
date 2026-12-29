@@ -176,7 +176,7 @@ const AiCreditsBalancePanel = ({
 							: __('Buy More Credits', 'vulopilot'),
 						leftIcon: 'cart',
 						rightIcon: 'arrow-right',
-						color: 'purple-bg',
+						color: 'primary',
 						onClick: () => {
 							window.open(vulopilotAppLocalizer.shop_url, '_blank', 'noopener,noreferrer');
 						},
@@ -185,7 +185,7 @@ const AiCreditsBalancePanel = ({
 						text: __('Explore VuloPilot Pro', 'vulopilot'),
 						leftIcon: 'pro-tag',
 						rightIcon: 'arrow-right',
-						color: 'border-purple',
+						color: 'border-primary',
 						onClick: () => {
 							window.open(vulopilotAppLocalizer.shop_url, '_blank', 'noopener,noreferrer');
 						},

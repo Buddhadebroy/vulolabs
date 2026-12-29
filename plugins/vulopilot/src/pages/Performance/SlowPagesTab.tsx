@@ -710,7 +710,7 @@ const SlowPagesTab = () => {
 							{
 								label: __('Export', 'vulopilot'),
 								icon: 'export',
-								color: 'border-purple',
+								color: 'border-primary',
 								onClick: handleExport,
 							},
 						]}
@@ -798,7 +798,7 @@ const SlowPagesTab = () => {
 										color: (row) =>
 											(row as unknown as PageSpeedRow).id === detailRow?.id
 												? 'text-green'
-												: 'text-purple',
+												: 'text-primary',
 										icon: (row) =>
 											(row as unknown as PageSpeedRow).id === detailRow?.id
 												? 'eye'

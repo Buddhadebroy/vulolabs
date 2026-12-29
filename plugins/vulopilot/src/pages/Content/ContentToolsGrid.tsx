@@ -93,19 +93,19 @@ const SAMPLE_PRO_TOOLS: { icon: string; tone: Tone; title: string }[] = [
 	{ icon: 'web-page-website', tone: 'blue', title: __('Landing Pages', 'vulopilot') },
 	{ icon: 'cart', tone: 'amber', title: __('Product Descriptions', 'vulopilot') },
 	{ icon: 'question', tone: 'red', title: __('FAQ Generator', 'vulopilot') },
-	{ icon: 'shortcode', tone: 'violet', title: __('Schema Generator', 'vulopilot') },
+	{ icon: 'shortcode', tone: 'primary', title: __('Schema Generator', 'vulopilot') },
 	{ icon: 'image', tone: 'green', title: __('Image Alt Text', 'vulopilot') },
 	{ icon: 'price', tone: 'amber', title: __('Meta Generator', 'vulopilot') },
 	{ icon: 'bar-chart', tone: 'green', title: __('Content Optimizer', 'vulopilot') },
 	{ icon: 'refresh', tone: 'blue', title: __('Content Refresh', 'vulopilot') },
-	{ icon: 'search', tone: 'violet', title: __('Keyword Research', 'vulopilot') },
+	{ icon: 'search', tone: 'primary', title: __('Keyword Research', 'vulopilot') },
 	{ icon: 'calendar', tone: 'blue', title: __('Content Planner', 'vulopilot') },
 ];
 
 const TONE: Record<string, Tone> = {
-	purple: 'violet',
-	indigo: 'violet',
-	pink: 'violet',
+	purple: 'primary',
+	indigo: 'primary',
+	pink: 'primary',
 	green: 'green',
 	teal: 'green',
 	blue: 'blue',
@@ -230,7 +230,7 @@ export const MoreToolsCard = () => {
 						SAMPLE_PRO_TOOLS.length
 					)}
 				</span>
-				<ButtonInput buttons={{ text: __('Turn on', 'vulopilot'), color: 'purple-bg', onClick: () => setIsModuleOffOpen(true) }} />
+				<ButtonInput buttons={{ text: __('Turn on', 'vulopilot'), color: 'primary', onClick: () => setIsModuleOffOpen(true) }} />
 			</div>
 		);
 	} else {

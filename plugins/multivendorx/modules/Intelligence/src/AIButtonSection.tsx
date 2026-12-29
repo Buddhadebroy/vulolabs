@@ -337,7 +337,7 @@ const AIButtonSection: React.FC<AIButtonSectionProps> = ({
 							{
 								icon: 'close',
 								text: 'Clear All',
-								color: 'red',
+								color: 'danger',
 								onClick: handleRegenerate,
 							},
 						]}

@@ -89,7 +89,7 @@ const RecentContentCard = () => {
 							buttons={{
 								text: __('View All', 'vulopilot'),
 								rightIcon: 'arrow-right',
-								color: 'text-purple',
+								color: 'text-primary',
 								onClick: (e: { preventDefault: () => void }) => {
 									e.preventDefault();
 									window.location.href = `${vulopilotAppLocalizer.site_url}/wp-admin/edit.php`;

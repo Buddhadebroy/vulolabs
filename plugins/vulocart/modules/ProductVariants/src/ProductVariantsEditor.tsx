@@ -607,7 +607,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						) }
 					</div>
 				</div>
-				<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Edit', 'vulocart' ), color: 'text-purple', onClick: () => setState( { editing: [ ...s.editing, option.id ] } ) } } />
+				<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Edit', 'vulocart' ), color: 'text-primary', onClick: () => setState( { editing: [ ...s.editing, option.id ] } ) } } />
 			</div>
 		</div>
 	);
@@ -745,7 +745,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				} }
 			/>
 			<div className="opt-foot">
-				<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Delete option', 'vulocart' ), color: 'red', className: 'is-small', onClick: () => deleteOption( option ) } } />
+				<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Delete option', 'vulocart' ), color: 'danger', className: 'is-small', onClick: () => deleteOption( option ) } } />
 				<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Done', 'vulocart' ), className: 'is-small', onClick: () => done( option ) } } />
 			</div>
 		</div>
@@ -958,7 +958,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					<InputElement aria-label={ __( 'Sale price', 'vulocart' ) } placeholder={ `${ __( 'Sale', 'vulocart' ) } ${ symbol }` } inputMode="decimal" value={ bulk.sale } onChange={ ( event ) => setBulk( { ...bulk, sale: decimal( event.target.value ) } ) } />
 					<InputElement aria-label={ __( 'Stock', 'vulocart' ) } placeholder={ __( 'Qty', 'vulocart' ) } inputMode="numeric" value={ bulk.qty } onChange={ ( event ) => setBulk( { ...bulk, qty: digits( event.target.value ) } ) } />
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply', 'vulocart' ), className: 'is-small', onClick: applyBulk } } />
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Set image', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () =>
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Set image', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () =>
 							setPicker( {
 								/* translators: %d: number of variants. */
 								title: sprintf( __( 'Image for %d variants', 'vulocart' ), s.selected.length ),
@@ -968,10 +968,10 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 									dirty();
 								},
 							} ) } } />
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Turn on', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () => setEnabled( s.selected, true ) } } />
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Turn off', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () => setEnabled( s.selected, false ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Turn on', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () => setEnabled( s.selected, true ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Turn off', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () => setEnabled( s.selected, false ) } } />
 					<span className="sp" />
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Clear', 'vulocart' ), color: 'text-purple', onClick: () => setState( { selected: [] } ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Clear', 'vulocart' ), color: 'text-primary', onClick: () => setState( { selected: [] } ) } } />
 				</div>
 			) : (
 				<div className="bulk">
@@ -991,8 +991,8 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							onChange={ ( event ) => setAllPrice( decimal( event.target.value ) ) }
 						/>
 					</div>
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply to all', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () => applyAll( card.current?.querySelector( '#vx-all-price' ) ?? null ) } } />
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( '⚙ Generate SKUs', 'vulocart' ), color: 'purple', className: 'is-small', tooltip: __( 'Fill empty SKUs', 'vulocart' ), onClick: generateSkus } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply to all', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () => applyAll( card.current?.querySelector( '#vx-all-price' ) ?? null ) } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( '⚙ Generate SKUs', 'vulocart' ), color: 'secondary', className: 'is-small', tooltip: __( 'Fill empty SKUs', 'vulocart' ), onClick: generateSkus } } />
 				</div>
 			) }
 			<div className="tbl-wrap">
@@ -1073,7 +1073,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 																} }
 															/>
 														</div>
-														<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Set', 'vulocart' ), color: 'purple', className: 'is-small', onClick: () => applyGroup( value.id, value.label ) } } />
+														<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Set', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () => applyGroup( value.id, value.label ) } } />
 													</div>
 												</td>
 											</tr>
@@ -1121,7 +1121,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				<div className="hint">{ __( 'Up to 3 options per product.', 'vulocart' ) }</div>
 			) : (
 				<div>
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: s.options.length ? __( '+ Add another option', 'vulocart' ) : __( '+ Add an option', 'vulocart' ), color: 'text-purple', onClick: () => addOption() } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ { text: s.options.length ? __( '+ Add another option', 'vulocart' ) : __( '+ Add an option', 'vulocart' ), color: 'text-primary', onClick: () => addOption() } } />
 					<div className="presets">
 						<span className="faint" style={ { fontSize: 12 } }>
 							{ __( 'Quick add:', 'vulocart' ) }

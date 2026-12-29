@@ -38,7 +38,7 @@ const AiVisibilityScansHeader = () => {
 				buttons={{
 					text: isResetting ? __('Restoring…', 'vulopilot') : __('Restore Defaults', 'vulopilot'),
 					icon: 'refresh',
-					color: 'border-purple',
+					color: 'border-primary',
 					disabled: isResetting,
 					onClick: restoreDefaults,
 				}}

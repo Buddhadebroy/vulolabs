@@ -77,7 +77,7 @@ const AdminDashboard = () => {
 	// is the page's one prominent button, Upgrade to Pro, which opens the Pro popup (features, plans, buy) like every
 	// other upgrade button in CatalogX.
 	const actions = isPro ? (
-		<a className="admin-btn btn-purple" href="#&tab=quote-requests">
+		<a className="admin-btn btn-secondary" href="#&tab=quote-requests">
 			<i className="adminfont-quote" aria-hidden="true"></i>
 			{__('View quote requests', 'woocommerce-catalog-enquiry')}
 		</a>

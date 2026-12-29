@@ -136,7 +136,7 @@ const LOOK: Record<
 	},
 	report: {
 		icon: 'mail',
-		tone: 'violet',
+		tone: 'primary',
 		title: __('Visibility report', 'vulopilot'),
 		desc: __(
 			'A short email on how your site is doing, so you never have to check.',
@@ -399,7 +399,7 @@ const BuiltinAutomationCard = ({
 					buttons={{
 						text: buttonText,
 						icon: buttonIcon,
-						color: enableFirst ? 'purple-bg' : 'purple',
+						color: enableFirst ? 'primary' : 'secondary',
 						disabled: isRunning,
 						onClick: enableFirst ? toggle : runNow,
 					}}

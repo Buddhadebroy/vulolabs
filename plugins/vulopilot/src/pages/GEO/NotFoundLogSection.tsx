@@ -291,7 +291,7 @@ const NotFoundLogSection = () => {
 										},
 										{
 											type: 'button',
-											color: 'purple',
+											color: 'secondary',
 											label: (row: Record<string, unknown>) => {
 												const logRow = row as unknown as NotFoundLogRow;
 

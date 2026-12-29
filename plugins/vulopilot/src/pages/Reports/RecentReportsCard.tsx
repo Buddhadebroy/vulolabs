@@ -30,7 +30,7 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 					buttons={{
 						text: __('View All Reports', 'vulopilot'),
 						rightIcon: 'arrow-right',
-						color: 'text-purple',
+						color: 'text-primary',
 						onClick: () => scrollToId('reports-history'),
 					}}
 				/>

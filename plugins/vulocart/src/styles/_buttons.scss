@@ -1,10 +1,10 @@
 @use './config' as *;
 // Every button in the admin is zyra's: `ButtonInput`, or an element with its classes where the component cannot do the
 // job (a link, a form's submit button, a menu toggle). This file is the only place that says how they look:
-// - `btn-purple-bg` (ButtonInput's default colour): solid accent, the one main action of a screen, card or popup.
-// - `btn-purple`: white with a hairline, every other action.
+// - `btn-primary` (ButtonInput's default colour): solid accent, the one main action of a screen, card or popup.
+// - `btn-secondary`: white with a hairline, every other action.
 // - `btn-red`: soft red, for what cannot be undone.
-// - `btn-text-purple` / `btn-text-red`: only words - "+ Add …", "Show all", "Remove".
+// - `btn-text-primary` / `btn-text-red`: only words - "+ Add …", "Show all", "Remove".
 // - `is-small` (our one modifier): inside a row or beside a field.
 // VuloCart Pro's modules use these too: a module's stylesheet may place a button, not restyle it.
 //
@@ -144,21 +144,21 @@
 // table-card.scss) and the dark bar for ticked rows (design-system.scss).
 $elsewhere: '.table-action *, .admin-pagination *, .pagination *, .table-filter.bulk *';
 body:not(#_) .admin-btn:not(#{$elsewhere}) {
-	&:is(.btn-purple, .btn-border-gray) {
+	&:is(.btn-secondary, .btn-border-gray) {
 		@include button;
 	}
-	&.btn-purple-bg {
+	&.btn-primary {
 		@include button;
 		@include button-primary;
 	}
-	&:is(.btn-red, .btn-border-red) {
+	&:is(.btn-danger, .btn-border-red) {
 		@include button;
 		@include button-danger;
 	}
 	&.is-small {
 		@include button-small;
 	}
-	&:is(.btn-text-purple, .btn-text-red) {
+	&:is(.btn-text-primary, .btn-text-red) {
 		@include text-link;
 	}
 	&.btn-text-red,

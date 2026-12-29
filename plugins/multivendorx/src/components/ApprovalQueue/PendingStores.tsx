@@ -278,7 +278,7 @@ const PendingStores: React.FC<object> = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => {
 										setRejectPopupOpen(false);
 										setRejectReason('');
@@ -287,7 +287,7 @@ const PendingStores: React.FC<object> = () => {
 								{
 									icon: 'permanently-rejected',
 									text: __('Reject', 'dc-woocommerce-multi-vendor'),
-									color: 'red-bg',
+									color: 'danger-bg',
 									onClick: () => submitReject(),
 								},
 							]}

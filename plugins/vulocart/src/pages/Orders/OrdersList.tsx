@@ -118,7 +118,7 @@ function OrderStatusPopup( { order, onClose, onSaved }: { order: OrderRow; onClo
 					</a>
 					<ButtonInput
 						buttons={ [
-							{ text: __( 'Cancel', 'vulocart' ), color: 'purple', onClick: onClose },
+							{ text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: onClose },
 							{ text: isSaving ? __( 'Saving…', 'vulocart' ) : __( 'Save changes', 'vulocart' ), icon: 'check', onClick: save, disabled: isSaving || ! changed },
 						] }
 					/>
@@ -450,7 +450,7 @@ export function OrdersList( { filter }: OrdersListProps ) {
 						{
 							label: __( 'Export', 'vulocart' ),
 							icon: 'download',
-							color: 'purple',
+							color: 'secondary',
 							onClick: () => downloadAllCSV( lastQuery.current ),
 						},
 						{

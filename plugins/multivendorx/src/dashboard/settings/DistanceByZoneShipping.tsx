@@ -327,7 +327,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 				<div>
 					<div>No shipping methods</div>
 					<button
-						className="admin-btn btn-purple"
+						className="admin-btn btn-secondary"
 						onClick={() => handleAdd(zone)}
 					>
 						<i className="adminfont-plus"></i>{' '}
@@ -360,7 +360,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 				))}
 
 				<button
-					className="admin-btn btn-purple"
+					className="admin-btn btn-secondary"
 					onClick={() => handleAdd(zone)}
 					style={{ marginTop: '10px' }}
 				>
@@ -423,7 +423,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 										{
 											icon: 'close',
 											text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-											color: 'red',
+											color: 'danger',
 											onClick: () => setAddShipping(false),
 										},
 										{

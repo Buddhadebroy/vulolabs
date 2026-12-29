@@ -431,7 +431,7 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 									? __('Starting…', 'vulopilot')
 									: __('Create Backup Now', 'vulopilot'),
 								icon: isCreating ? 'update' : 'cloud-upload',
-								color: 'purple-bg',
+								color: 'primary',
 								onClick: () => {
 									if (!isCreating) {
 										handleCreate();
@@ -654,7 +654,7 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 							buttons={{
 								text: __('Cancel', 'vulopilot'),
 								icon: 'close',
-								color: 'border-purple',
+								color: 'border-primary',
 								onClick: () => {
 									setRestoreTarget(null);
 									setConfirmText('');

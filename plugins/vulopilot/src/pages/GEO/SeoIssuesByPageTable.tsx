@@ -517,7 +517,7 @@ const SeoIssuesByPageTable = ({
 									color: (row) =>
 										(row as unknown as PageRow).id === activePostId
 											? 'text-green'
-											: 'text-purple',
+											: 'text-primary',
 									icon: (row) =>
 										(row as unknown as PageRow).id === activePostId
 											? 'eye'

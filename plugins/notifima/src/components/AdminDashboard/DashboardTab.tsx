@@ -224,7 +224,7 @@ const DashboardTab: React.FC<object> = () => {
 					</span>
 					<ButtonElement
 						type="button"
-						className="admin-btn btn-purple-bg"
+						className="admin-btn btn-primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />

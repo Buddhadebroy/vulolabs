@@ -233,7 +233,7 @@ const InspectorSection = ({
 											(row as unknown as InspectablePage).url ===
 												selectedUrl
 												? 'text-green'
-												: 'text-purple',
+												: 'text-primary',
 										icon: (row) =>
 											(row as unknown as InspectablePage).url ===
 												selectedUrl
@@ -326,7 +326,7 @@ const InspectorSection = ({
 											'vulopilot'
 										),
 										icon: 'external',
-										color: 'text-purple',
+										color: 'text-primary',
 										onClick: openRichResultsTest,
 									}}
 								/>
@@ -525,14 +525,14 @@ const InspectorSection = ({
 										{
 											text: __('Open page', 'vulopilot'),
 											icon: 'external',
-											color: 'border-purple',
+											color: 'border-primary',
 											onClick: () =>
 												window.open(result.url, '_blank', 'noreferrer'),
 										},
 										{
 											text: __('Validate with Google', 'vulopilot'),
 											icon: 'external',
-											color: 'purple-bg',
+											color: 'primary',
 											onClick: openRichResultsTest,
 										},
 									]}

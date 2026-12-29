@@ -160,7 +160,7 @@ const DeveloperToolsPanel = () => {
 						buttons={{
 							text: isClearing ? __('Clearing…', 'vulopilot') : __('Clear cache', 'vulopilot'),
 							icon: 'refresh',
-							color: 'purple',
+							color: 'secondary',
 							onClick: handleClearCache,
 							disabled: isClearing,
 						}}

@@ -131,7 +131,7 @@ const GoogleServiceCard = ( {
 					buttons={ {
 						text: isExpanded ? __( 'Close', 'vulopilot' ) : manageLabel,
 						icon: isExpanded ? undefined : isConnected ? 'setting' : undefined,
-						color: isConnected || isExpanded ? 'border-purple' : undefined,
+						color: isConnected || isExpanded ? 'border-primary' : undefined,
 						onClick: onManage,
 					} }
 				/>

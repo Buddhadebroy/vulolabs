@@ -358,7 +358,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 														'Reject',
 														'dc-woocommerce-multi-vendor'
 													),
-													color: 'red',
+													color: 'danger',
 													onClick: () =>
 														handleSubmit('rejected'),
 												},
@@ -386,7 +386,7 @@ const StoreRegistration = ({ id }: { id: string | null }) => {
 									/>
 								}
 								fileName="registration-data.pdf"
-								className="admin-btn btn-purple"
+								className="admin-btn btn-secondary"
 							>
 								<>
 									<i className="adminfont-pdf"></i>

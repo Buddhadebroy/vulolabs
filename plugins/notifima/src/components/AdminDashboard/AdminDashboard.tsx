@@ -79,7 +79,7 @@ const AdminDashboard = () => {
 	// the page's one prominent button, Upgrade to Pro, which opens the Pro popup (features, plans, buy) like every
 	// other upgrade button in Notifima.
 	const actions = isPro ? (
-		<a className="admin-btn btn-purple" href="#&tab=subscribers-list">
+		<a className="admin-btn btn-secondary" href="#&tab=subscribers-list">
 			<i className="adminfont-subscriber" aria-hidden="true"></i>
 			{__('View subscribers', 'woocommerce-product-stock-alert')}
 		</a>

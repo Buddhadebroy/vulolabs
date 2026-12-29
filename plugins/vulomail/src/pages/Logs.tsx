@@ -396,13 +396,13 @@ const Logs = () => {
 								{
 									text: __('Delete all', 'vulomail'),
 									icon: 'delete',
-									color: 'red',
+									color: 'danger',
 									onClick: () => setToDelete('all'),
 								},
 								{
 									text: __('Export', 'vulomail'),
 									icon: 'download',
-									color: 'purple',
+									color: 'secondary',
 									onClick: exportMatching,
 								},
 							]}
@@ -544,7 +544,7 @@ const Logs = () => {
 											)}
 											{'yes' === row.clicked && (
 												<BadgeComponent
-													color="purple"
+													color="primary"
 													text={__(
 														'Clicked',
 														'vulomail'
@@ -698,7 +698,7 @@ const Logs = () => {
 								{
 									text: __('Resend', 'vulomail'),
 									icon: 'send',
-									color: 'purple',
+									color: 'secondary',
 									disabled: isBusy || !detail.can_resend,
 									onClick: () => resend(detail.id),
 								},
@@ -721,7 +721,7 @@ const Logs = () => {
 								)}
 								{'yes' === detail.clicked && (
 									<BadgeComponent
-										color="purple"
+										color="primary"
 										text={__('Clicked', 'vulomail')}
 									/>
 								)}

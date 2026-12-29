@@ -864,7 +864,7 @@ const Dashboard = () => {
 
 											<div className="footer">
 												<a
-													className="admin-btn btn-red"
+													className="admin-btn btn-danger"
 													href={
 														multivendorxAppLocalizer.user_logout_url
 													}

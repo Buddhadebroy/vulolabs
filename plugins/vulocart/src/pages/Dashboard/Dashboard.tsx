@@ -681,7 +681,7 @@ function TodoCard( { items, waiting, overdue }: { items: Todo[]; waiting: number
 								</span>
 								{ item.age && <span className="vcd-item-age">{ item.age }</span> }
 								<span className={ `vcd-item-action${ item.id === first ? ' is-kept' : '' }` }>
-									<span className={ `admin-btn is-small ${ item.id === first ? 'btn-purple-bg' : 'btn-purple' }` }>{ item.cta }</span>
+									<span className={ `admin-btn is-small ${ item.id === first ? 'btn-primary' : 'btn-secondary' }` }>{ item.cta }</span>
 								</span>
 								{ item.id !== first && <i className="adminfont-pagination-right-arrow vcd-item-chevron" aria-hidden="true" /> }
 							</a>
@@ -825,7 +825,7 @@ const Dashboard = () => {
 						) }
 					</h1>
 					<p className="vcd-lede">{ lede }</p>
-					<a className="admin-btn btn-purple-bg" href="admin.php?page=products&action=add">
+					<a className="admin-btn btn-primary" href="admin.php?page=products&action=add">
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ __( 'Add product', 'vulocart' ) }
 					</a>

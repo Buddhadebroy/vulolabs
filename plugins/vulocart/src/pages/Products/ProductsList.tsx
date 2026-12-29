@@ -221,7 +221,7 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 						buttons={[
 							{
 								text: __('Cancel', 'vulocart'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: onClose,
 							},
 							{
@@ -418,7 +418,7 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 						buttons={[
 							{
 								text: __('Cancel', 'vulocart'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: onClose,
 							},
 							{
@@ -1098,7 +1098,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									{
 										text: __('Export', 'vulocart'),
 										icon: 'download',
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => downloadAllCSV(lastQuery),
 									},
 									{

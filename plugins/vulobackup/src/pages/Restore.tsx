@@ -262,11 +262,11 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 					<Wide>
 						<ButtonInput
 							buttons={[
-								{ text: __('Back to backups', 'vulobackup'), color: 'purple', onClick: () => go('&tab=backups') },
+								{ text: __('Back to backups', 'vulobackup'), color: 'secondary', onClick: () => go('&tab=backups') },
 								{
 									text: isBusy ? __('Starting…', 'vulobackup') : __('Restore this backup', 'vulobackup'),
 									icon: 'refresh',
-									color: 'red',
+									color: 'danger',
 									disabled: isBusy || blocked || nothing || Boolean(job) || confirm.trim() !== preview.confirmation || (preview.needs_password && '' === password),
 									onClick: start,
 								},
@@ -347,7 +347,7 @@ const Restore = () => {
 													buttons={{
 														text: __('Restore', 'vulobackup'),
 														icon: 'refresh',
-														color: 'purple',
+														color: 'secondary',
 														disabled: Boolean(job),
 														onClick: () => go(`&tab=restore&backup=${backup.id}`),
 													}}

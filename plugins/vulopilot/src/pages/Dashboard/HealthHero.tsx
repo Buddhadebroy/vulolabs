@@ -96,7 +96,7 @@ const HealthHero: React.FC<{
 								buttons={{
 									text: primary.label,
 									icon: primary.icon,
-									color: 'purple-bg',
+									color: 'primary',
 									onClick: primary.onClick,
 								}}
 							/>

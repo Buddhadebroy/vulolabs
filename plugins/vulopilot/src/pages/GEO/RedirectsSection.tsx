@@ -791,7 +791,7 @@ const RedirectsSection = () => {
 							{
 								label: __('Export CSV', 'vulopilot'),
 								icon: 'export',
-								color: 'border-purple',
+								color: 'border-primary',
 								onClick: handleExportCsv,
 							},
 							{

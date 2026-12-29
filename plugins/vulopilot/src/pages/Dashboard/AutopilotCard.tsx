@@ -29,7 +29,7 @@ const BUILTINS: { trigger: string; icon: string; tone: Tone; desc: string }[] =
 		{
 			trigger: 'free_visibility_report',
 			icon: 'mail',
-			tone: 'violet',
+			tone: 'primary',
 			desc: __(
 				'Emails you a summary of visibility, issues and opportunities.',
 				'vulopilot'

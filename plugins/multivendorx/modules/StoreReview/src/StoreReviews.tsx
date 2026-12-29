@@ -451,7 +451,7 @@ const StoreReviews: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => setSelectedReview(null),
 								},
 								{
@@ -467,7 +467,7 @@ const StoreReviews: React.FC = () => {
 						<div className="review-popup-wrapper">
 							<div className="customer-wrapper">
 								<div className="avatar">
-									<span className="purple-bg">
+									<span className="primary">
 										{selectedReview.customer_name
 											.charAt(0)
 											.toUpperCase()}

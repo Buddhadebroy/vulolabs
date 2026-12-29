@@ -254,7 +254,7 @@ const Withdrawl: React.FC = () => {
 								>
 									<button
 										type="button"
-										className="admin-btn btn-purple-bg"
+										className="admin-btn btn-primary"
 										onClick={() =>
 											handleButtonClick(field, formData)
 										}

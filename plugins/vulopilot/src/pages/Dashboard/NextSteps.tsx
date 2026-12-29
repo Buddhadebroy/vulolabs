@@ -195,13 +195,13 @@ const NextSteps: React.FC<{
 									buttons={[
 										{
 											text: __('Reject', 'vulopilot'),
-											color: 'purple',
+											color: 'secondary',
 											disabled: busyId === row.id,
 											onClick: () => decide(row, 'reject'),
 										},
 										{
 											text: __('Approve', 'vulopilot'),
-											color: 'purple-bg',
+											color: 'primary',
 											disabled: busyId === row.id,
 											onClick: () => decide(row, 'approve'),
 										},

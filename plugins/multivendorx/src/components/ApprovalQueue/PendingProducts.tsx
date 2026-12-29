@@ -121,14 +121,14 @@ const PendingProducts: React.FC<object> = () => {
 							{
 								icon: 'check',
 								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'purple',
+								color: 'secondary',
 								onClick: () =>
 									handleSingleAction('publish', row.id),
 							},
 							{
 								icon: 'close',
 								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () =>
 									handleSingleAction('reject', row.id),
 							},
@@ -231,7 +231,7 @@ const PendingProducts: React.FC<object> = () => {
 			{ text: formatDate(row.date_created), color: 'blue' },
 			...(row.categories || []).map((cat) => ({
 				text: cat.name,
-				color: 'purple',
+				color: 'primary',
 			})),
 		],
 	});
@@ -347,7 +347,7 @@ const PendingProducts: React.FC<object> = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => {
 										setRejectPopupOpen(false);
 										setRejectReason('');

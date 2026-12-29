@@ -358,7 +358,7 @@ const EditStore = () => {
 				<span className="mvx-upload-actions">
 					<ButtonElement
 						type="button"
-						className="admin-btn btn-purple"
+						className="admin-btn btn-secondary"
 						onClick={() => runUploader(key)}
 					>
 						{data?.[key]
@@ -856,7 +856,7 @@ const EditStore = () => {
 										{data?.status === 'active' &&
 											data?.slug && (
 												<a
-													className="admin-btn btn-purple"
+													className="admin-btn btn-secondary"
 													href={`${multivendorxAppLocalizer.store_page_url}${data.slug}`}
 													target="_blank"
 													rel="noopener noreferrer"
@@ -964,13 +964,13 @@ const EditStore = () => {
 							{
 								icon: 'close',
 								text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-								color: 'red',
+								color: 'danger',
 								onClick: () => setDeleteModal(false),
 							},
 							{
 								icon: 'delete',
 								text: __('Delete', 'dc-woocommerce-multi-vendor'),
-								color: 'red-bg',
+								color: 'danger-bg',
 								onClick: () => {
 									if (deleteOption) {
 										deleteStoreApiCall(deleteOption);

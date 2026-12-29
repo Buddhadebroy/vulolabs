@@ -128,7 +128,7 @@ export const KnowledgePanelDummy = ({ onClick }: DummyCardProps) => (
 				buttons={{
 					text: __('Optimize Knowledge Panel', 'vulopilot'),
 					rightIcon: 'pagination-right-arrow',
-					color: 'text-purple',
+					color: 'text-primary',
 					onClick,
 				}}
 			/>
@@ -166,7 +166,7 @@ export const KnowledgePanelDummy = ({ onClick }: DummyCardProps) => (
 					</div>
 					<BadgeComponent
 						text={__('Author Schema', 'vulopilot')}
-						color="purple"
+						color="primary"
 						variant="dot"
 					/>
 				</li>
@@ -267,7 +267,7 @@ export const CompetitorComparisonDummy = ({ onClick }: DummyCardProps) => (
 						text: __('Add competitors', 'vulopilot'),
 						onClick,
 						icon: 'plus',
-						color: 'border-purple',
+						color: 'border-primary',
 					},
 					{
 						text: __('Analyze competitors', 'vulopilot'),

@@ -182,7 +182,7 @@ function Products( { report }: { report: Report } ) {
 					wrapperClass="is-inline"
 					buttons={ [ {
 						text: all ? __( 'Show fewer', 'vulocart' ) : sprintf( /* translators: %d: number of products. */ __( 'Show all %d', 'vulocart' ), products.length ),
-						color: 'text-purple',
+						color: 'text-primary',
 						onClick: () => setAll( ! all ),
 					} ] }
 				/>
@@ -533,7 +533,7 @@ function SalesReport( { viewSwitch }: { viewSwitch: ReactNode } ) {
 					headerCustomContent={ report ? (
 						<div className="vcr-head-actions">
 							<DatesMenu value={ range ?? report } today={ report.today } onChange={ show } />
-							{ sold && <ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'purple', onClick: exportCsv } ] } /> }
+							{ sold && <ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Export CSV', 'vulocart' ), icon: 'download', color: 'secondary', onClick: exportCsv } ] } /> }
 						</div>
 					) : undefined }
 				/>

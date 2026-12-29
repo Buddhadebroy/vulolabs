@@ -306,7 +306,7 @@ const CustomerQuestions: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => setSelectedQueries(null),
 								},
 								{

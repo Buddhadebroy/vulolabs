@@ -276,7 +276,7 @@ export function OrderAdd() {
 						{ productsLoaded && 0 === products.length ? (
 							<p className="vulocart-field-hint">
 								{ __( 'Your catalogue is empty.', 'vulocart' ) }{ ' ' }
-								<a className="admin-btn btn-text-purple vulocart-order-missing" href="admin.php?page=products&action=add">
+								<a className="admin-btn btn-text-primary vulocart-order-missing" href="admin.php?page=products&action=add">
 									<i className="adminfont-plus" aria-hidden="true" />
 									{ __( 'Add a product', 'vulocart' ) }
 								</a>

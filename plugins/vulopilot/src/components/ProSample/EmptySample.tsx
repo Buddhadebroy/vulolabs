@@ -27,7 +27,7 @@ const EmptySample = ({ children, title, text, actionLabel, onAction, icon = 'inf
 		title={title}
 		desc={text}
 		badges={[{ text: __('Sample data', 'vulopilot') }]}
-		action={<ButtonInput buttons={{ text: actionLabel, color: 'purple-bg', onClick: onAction }} />}
+		action={<ButtonInput buttons={{ text: actionLabel, color: 'primary', onClick: onAction }} />}
 	>
 		{children}
 	</CardComponent>

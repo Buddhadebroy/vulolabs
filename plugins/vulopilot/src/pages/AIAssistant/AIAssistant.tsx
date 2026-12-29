@@ -168,7 +168,7 @@ const AIAssistant = () => {
 										buttons={{
 											text: __('Connect VuloCloud', 'vulopilot'),
 											icon: 'link',
-											color: 'purple-bg',
+											color: 'primary',
 											onClick: () => {
 												window.location.href = CONNECT_URL;
 											},

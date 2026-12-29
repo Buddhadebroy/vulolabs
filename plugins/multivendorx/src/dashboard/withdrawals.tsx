@@ -451,7 +451,7 @@ const Withdrawals: React.FC = () => {
 									{
 										icon: 'wallet',
 										text: __('Disburse', 'dc-woocommerce-multi-vendor'),
-										color: 'purple',
+										color: 'secondary',
 										onClick: () => handleWithdrawal(),
 									},
 								]}

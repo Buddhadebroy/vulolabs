@@ -332,7 +332,7 @@ const CopilotChat = ({
 				>
 					{isEmpty ? (
 						<div className="vp-chat-welcome">
-							<IconTile icon="ai" tone="violet" size="lg" />
+							<IconTile icon="ai" tone="primary" size="lg" />
 							<h4>
 								{__('How can I help you today?', 'vulopilot')}
 							</h4>

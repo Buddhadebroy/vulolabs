@@ -410,7 +410,7 @@ const SectionedIssuesTable = ({
 													groupKey(row as unknown as FindingGroup) ===
 														groupKey(selectedGroup)
 														? 'text-green'
-														: 'text-purple',
+														: 'text-primary',
 												icon: (row) =>
 													selectedGroup &&
 													groupKey(row as unknown as FindingGroup) ===

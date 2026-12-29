@@ -130,7 +130,7 @@ const StoreReview: React.FC = () => {
 				{ text: formatDate(row.date_created), color: 'blue' },
 				{
 					text: `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}`,
-					color: 'purple',
+					color: 'primary',
 				},
 			],
 		};
@@ -275,7 +275,7 @@ const StoreReview: React.FC = () => {
 								{
 									icon: 'close',
 									text: __('Cancel', 'dc-woocommerce-multi-vendor'),
-									color: 'red',
+									color: 'danger',
 									onClick: () => setSelectedReview(null),
 								},
 								{

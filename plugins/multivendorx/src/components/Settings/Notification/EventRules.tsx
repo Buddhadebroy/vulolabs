@@ -704,7 +704,7 @@ const EventRules: React.FC = () => {
 									return (
 										<div
 											key={channel}
-											className={`admin-badge ${enabled ? 'purple' : ''}`}
+											className={`admin-badge ${enabled ? 'zyra-primary' : ''}`}
 										>
 											<i className={cfg.icon}></i>
 											<span>{cfg.label}</span>
@@ -734,7 +734,7 @@ const EventRules: React.FC = () => {
 									return (
 										<div
 											key={r.id}
-											className={`admin-badge ${r.enabled ? 'purple' : ''}`}
+											className={`admin-badge ${r.enabled ? 'zyra-primary' : ''}`}
 										>
 											<i className={icon}></i>
 											<span>{r.label}</span>
@@ -899,7 +899,7 @@ const EventRules: React.FC = () => {
 											{
 												icon: 'edit',
 												text: 'Manage',
-												color: 'purple',
+												color: 'secondary',
 												onClick: () => {
 													setEditingNotification(
 														notif.id
