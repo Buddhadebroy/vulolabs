@@ -405,17 +405,6 @@
 		align-items: center;
 		margin-top: 6px;
 	}
-	.chipbtn {
-		padding: 3px 0.625rem;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		background: $background-white;
-		font-size: 0.75rem;
-		&:hover {
-			border-color: var(--accent);
-			color: var(--accent);
-		}
-	}
 	// ---------- swatches ----------
 	.sw {
 		display: inline-block;

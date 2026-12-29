@@ -1,7 +1,7 @@
 /* global vulobackupAppLocalizer */
 import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { NoticeComponent, PopupComponent, InputElement } from '@zyra/components';
+import { NoticeComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput, TextInput, ToggleInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -73,7 +73,7 @@ const CreateBackup = ({ open, onClose }: { open: boolean; onClose: () => void })
 						<div className="vulobackup-checks">
 							{vulobackupAppLocalizer.areas.map((area) => (
 								<label key={area} htmlFor={`vulobackup-area-${area}`}>
-									<InputElement
+									<input
 										type="checkbox"
 										id={`vulobackup-area-${area}`}
 										checked={areas.includes(area)}

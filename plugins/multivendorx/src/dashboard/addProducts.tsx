@@ -797,7 +797,7 @@ const AddProduct = () => {
 													</strong>
 												</div>
 
-												<button
+												<ButtonInput unstyled type="button"
 													className="admin-btn btn-small btn-secondary"
 													onClick={() =>
 														handleTranslationClick(
@@ -806,7 +806,7 @@ const AddProduct = () => {
 													}
 												>
 													<i className="adminfont-edit" />
-												</button>
+												</ButtonInput>
 											</div>
 										))}
 								</div>

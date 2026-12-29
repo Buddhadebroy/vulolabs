@@ -135,7 +135,7 @@ const AdminDashboard = () => {
 	// 7, 30 or 90 days: what the tiles, the chart and the top stores cover.
 	const periodSwitch = (
 		<ToggleInput
-			variant="segmented"
+			variant="outline"
 			ariaLabel={__('Reporting period', 'dc-woocommerce-multi-vendor')}
 			value={String(days)}
 			onChange={(next) => setDays(Number(next))}

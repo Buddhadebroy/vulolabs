@@ -31,7 +31,6 @@ import { getState, patchVariant, restructure, selectDefault, setState, shapeStyl
 import './product-variants.scss';
 import { client } from '../../../src/services/client';
 import { toWeightUnit, type WeightUnit } from '../../../src/services/weight';
-import { InputElement, TableElement } from '@zyra/components';
 
 export interface EditorContext {
 	id: number | null;
@@ -616,7 +615,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 		<div className="opt editing" key={ option.id }>
 			<label className="fld">
 				<span>{ __( 'Option name', 'vulocart' ) }</span>
-				<InputElement
+				<input
 					data-oname={ option.id }
 					className={ nameError === option.id || ( s.tried && ! option.name.trim() ) ? 'err' : undefined }
 					value={ option.name }
@@ -684,7 +683,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							⋮⋮
 						</span>
 						{ 'color' === option.showAs && (
-							<InputElement
+							<input
 								type="color"
 								title={ __( 'Swatch colour', 'vulocart' ) }
 								aria-label={ sprintf( /* translators: %s: value. */ __( 'Colour of %s', 'vulocart' ), value.label ) }
@@ -711,7 +710,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 								+
 							</ButtonInput>
 						) }
-						<InputElement
+						<input
 							className="vlabel"
 							aria-label={ __( 'Value', 'vulocart' ) }
 							value={ value.label }
@@ -732,7 +731,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					</div>
 				) ) }
 			</div>
-			<InputElement
+			<input
 				className="vadd"
 				id={ `vadd-${ option.id }` }
 				aria-label={ __( 'Add values', 'vulocart' ) }
@@ -769,7 +768,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 			<Fragment key={ key }>
 				<tr className={ [ variant.enabled ? '' : 'off', isSelected ? 'sel' : '', grouped ? 'in-grp' : '' ].join( ' ' ).trim() || undefined }>
 					<td>
-						<InputElement type="checkbox" aria-label={ sprintf( /* translators: %s: variant. */ __( 'Select %s', 'vulocart' ), label ) } checked={ isSelected } onChange={ ( event ) => toggleSelected( [ key ], event.target.checked ) } />
+						<input type="checkbox" aria-label={ sprintf( /* translators: %s: variant. */ __( 'Select %s', 'vulocart' ), label ) } checked={ isSelected } onChange={ ( event ) => toggleSelected( [ key ], event.target.checked ) } />
 					</td>
 					<td>
 						<ButtonInput unstyled type="button" className={ `vthumb${ photo ? ' has' : '' }` } title={ photo ? __( 'Change photo', 'vulocart' ) : __( 'Add photo', 'vulocart' ) } onClick={ () => variantPhoto( combo ) }>
@@ -807,7 +806,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					<td>
 						<div className={ `money-in${ priceError ? ' err' : '' }` }>
 							<span>{ symbol }</span>
-							<InputElement
+							<input
 								inputMode="decimal"
 								placeholder="0.00"
 								aria-label={ sprintf( /* translators: %s: variant. */ __( 'Price of %s', 'vulocart' ), label ) }
@@ -820,7 +819,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						</div>
 					</td>
 					<td>
-						<InputElement
+						<input
 							className="c"
 							inputMode="numeric"
 							placeholder={ __( 'Unlimited', 'vulocart' ) }
@@ -834,7 +833,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					</td>
 					<td>
 						<label className="switch" title={ __( 'Available to buy', 'vulocart' ) }>
-							<InputElement
+							<input
 								type="checkbox"
 								aria-label={ sprintf( /* translators: %s: variant. */ __( '%s is on sale', 'vulocart' ), label ) }
 								checked={ variant.enabled }
@@ -863,7 +862,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 									<span>{ __( 'Sale price', 'vulocart' ) }</span>
 									<div className="money-in" style={ saleWarn ? { borderColor: 'var(--warn)' } : undefined }>
 										<span>{ symbol }</span>
-										<InputElement
+										<input
 											inputMode="decimal"
 											placeholder="—"
 											value={ variant.salePrice }
@@ -877,7 +876,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 								</label>
 								<label className="fld">
 									<span>{ __( 'SKU', 'vulocart' ) }</span>
-									<InputElement
+									<input
 										value={ variant.sku }
 										onChange={ ( event ) => {
 											patchVariant( key, { sku: event.target.value } );
@@ -890,7 +889,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 										{ __( 'Weight', 'vulocart' ) } <em>{ __( 'if different', 'vulocart' ) }</em>
 									</span>
 									<div className="unit">
-										<InputElement
+										<input
 											inputMode="decimal"
 											placeholder={ latest.current.weight || '0' }
 											value={ variant.weight }
@@ -904,7 +903,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 								</label>
 								<label className="fld">
 									<span>{ __( 'Barcode', 'vulocart' ) }</span>
-									<InputElement
+									<input
 										value={ variant.barcode }
 										onChange={ ( event ) => {
 											patchVariant( key, { barcode: event.target.value } );
@@ -916,7 +915,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 									<span>
 										{ __( 'Note', 'vulocart' ) } <em>{ __( 'shown when chosen', 'vulocart' ) }</em>
 									</span>
-									<InputElement
+									<input
 										placeholder={ __( 'e.g. Ships in 3–5 days', 'vulocart' ) }
 										value={ variant.note }
 										onChange={ ( event ) => {
@@ -926,7 +925,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 									/>
 								</label>
 								<label className="chk" style={ { margin: 0 } }>
-									<InputElement
+									<input
 										type="radio"
 										name="vx-default-variant"
 										checked={ s.defaultKey === key }
@@ -954,9 +953,9 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 			{ s.selected.length ? (
 				<div className="bulk on">
 					<b>{ sprintf( /* translators: %d: number selected. */ __( '%d selected', 'vulocart' ), s.selected.length ) }</b>
-					<InputElement aria-label={ __( 'Price', 'vulocart' ) } placeholder={ `${ __( 'Price', 'vulocart' ) } ${ symbol }` } inputMode="decimal" value={ bulk.price } onChange={ ( event ) => setBulk( { ...bulk, price: decimal( event.target.value ) } ) } />
-					<InputElement aria-label={ __( 'Sale price', 'vulocart' ) } placeholder={ `${ __( 'Sale', 'vulocart' ) } ${ symbol }` } inputMode="decimal" value={ bulk.sale } onChange={ ( event ) => setBulk( { ...bulk, sale: decimal( event.target.value ) } ) } />
-					<InputElement aria-label={ __( 'Stock', 'vulocart' ) } placeholder={ __( 'Qty', 'vulocart' ) } inputMode="numeric" value={ bulk.qty } onChange={ ( event ) => setBulk( { ...bulk, qty: digits( event.target.value ) } ) } />
+					<input aria-label={ __( 'Price', 'vulocart' ) } placeholder={ `${ __( 'Price', 'vulocart' ) } ${ symbol }` } inputMode="decimal" value={ bulk.price } onChange={ ( event ) => setBulk( { ...bulk, price: decimal( event.target.value ) } ) } />
+					<input aria-label={ __( 'Sale price', 'vulocart' ) } placeholder={ `${ __( 'Sale', 'vulocart' ) } ${ symbol }` } inputMode="decimal" value={ bulk.sale } onChange={ ( event ) => setBulk( { ...bulk, sale: decimal( event.target.value ) } ) } />
+					<input aria-label={ __( 'Stock', 'vulocart' ) } placeholder={ __( 'Qty', 'vulocart' ) } inputMode="numeric" value={ bulk.qty } onChange={ ( event ) => setBulk( { ...bulk, qty: digits( event.target.value ) } ) } />
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply', 'vulocart' ), className: 'is-small', onClick: applyBulk } } />
 					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Set image', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () =>
 							setPicker( {
@@ -982,7 +981,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					<span className="sp" />
 					<div className="money-in">
 						<span>{ symbol }</span>
-						<InputElement
+						<input
 							id="vx-all-price"
 							aria-label={ __( 'Same price for all', 'vulocart' ) }
 							placeholder={ __( 'Same price for all', 'vulocart' ) }
@@ -996,11 +995,11 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				</div>
 			) }
 			<div className="tbl-wrap">
-				<TableElement className="vt">
+				<table className="vt">
 					<thead>
 						<tr>
 							<th style={ { width: 30 } }>
-								<InputElement type="checkbox" aria-label={ __( 'Select all variants', 'vulocart' ) } checked={ s.selected.length === allKeys.length } onChange={ ( event ) => setState( { selected: event.target.checked ? allKeys : [] } ) } />
+								<input type="checkbox" aria-label={ __( 'Select all variants', 'vulocart' ) } checked={ s.selected.length === allKeys.length } onChange={ ( event ) => setState( { selected: event.target.checked ? allKeys : [] } ) } />
 							</th>
 							<th style={ { width: 52 } }>{ __( 'Photo', 'vulocart' ) }</th>
 							<th>{ __( 'Variant', 'vulocart' ) }</th>
@@ -1024,7 +1023,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 										<Fragment key={ value.id }>
 											<tr className="grp">
 												<td>
-													<InputElement
+													<input
 														type="checkbox"
 														aria-label={ sprintf( /* translators: %s: value. */ __( 'Select every %s variant', 'vulocart' ), value.label ) }
 														checked={ keys.every( ( key ) => s.selected.includes( key ) ) }
@@ -1058,7 +1057,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 													<div className="gprice">
 														<div className="money-in">
 															<span>{ symbol }</span>
-															<InputElement
+															<input
 																inputMode="decimal"
 																/* translators: %s: value, e.g. Red. */
 																placeholder={ sprintf( __( 'Price for all %s', 'vulocart' ), value.label ) }
@@ -1083,7 +1082,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							  } )
 							: check.all.map( variantRow ) }
 					</tbody>
-				</TableElement>
+				</table>
 			</div>
 			{ s.tried && check.missing > 0 && (
 				<div className="warn-line" style={ { color: 'var(--err)' } }>
@@ -1127,7 +1126,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							{ __( 'Quick add:', 'vulocart' ) }
 						</span>
 						{ presets.map( ( preset ) => (
-							<ButtonInput unstyled key={ preset.name } type="button" className="chipbtn" onClick={ () => addOption( preset ) }>
+							<ButtonInput key={ preset.name } type="button" color="secondary" className="pill" onClick={ () => addOption( preset ) }>
 								{ preset.label }
 							</ButtonInput>
 						) ) }

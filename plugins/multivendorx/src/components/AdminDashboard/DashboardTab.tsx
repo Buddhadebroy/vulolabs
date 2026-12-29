@@ -289,9 +289,9 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			action={
 				<span className="mvx-dash-pro-cta">
 					<span>{__('Starting at $299/year', 'dc-woocommerce-multi-vendor')}</span>
-					<ButtonInput unstyled
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-primary"
+						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />

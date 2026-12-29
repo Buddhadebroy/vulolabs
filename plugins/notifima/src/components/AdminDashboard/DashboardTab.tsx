@@ -223,9 +223,9 @@ const DashboardTab: React.FC<object> = () => {
 					<span>
 						{__('15-day money-back guarantee', 'woocommerce-product-stock-alert')}
 					</span>
-					<ButtonInput unstyled
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-primary"
+						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>
 						<i className="adminfont-pro-tag" aria-hidden="true" />

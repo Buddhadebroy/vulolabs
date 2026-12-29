@@ -4,6 +4,7 @@ import axios from 'axios';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	NoticeManager,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
@@ -156,7 +157,12 @@ const Queries: React.FC = () => {
 				setAnswer('');
 			})
 			.catch(() => {
-				alert('Failed to save answer');
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: 'Failed to save answer',
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 

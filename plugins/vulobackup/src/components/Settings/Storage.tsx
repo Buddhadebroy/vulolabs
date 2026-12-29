@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, ModuleGuardComponent, NoticeComponent, SettingToggle, InputElement } from '@zyra/components';
+import { BadgeComponent, CardComponent, ModuleGuardComponent, NoticeComponent, SettingToggle } from '@zyra/components';
 import { ButtonInput, TextAreaInput, TextInput } from '@zyra/inputs';
 import { Row, Section, Sections, Wide } from '../Section';
 import Switch from '../Switch';
@@ -194,7 +194,7 @@ const Storage = () => {
 						<div className="vulobackup-checks">
 							{listing.providers.map((definition) => (
 								<label key={definition.id} htmlFor={`vulobackup-provider-${definition.id}`}>
-									<InputElement type="radio" name="vulobackup-provider" id={`vulobackup-provider-${definition.id}`} onChange={() => begin(definition)} />
+									<input type="radio" name="vulobackup-provider" id={`vulobackup-provider-${definition.id}`} onChange={() => begin(definition)} />
 									<div>
 										<strong>{definition.label}</strong>
 										<span>

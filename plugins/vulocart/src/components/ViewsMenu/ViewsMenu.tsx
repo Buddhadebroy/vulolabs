@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import './views-menu.scss';
-import { ButtonInput, InputElement } from '@zyra/components';
+import { ButtonInput } from '@zyra/components';
 
 export interface ViewsConfig {
 	/** Whether the Views row is shown at all. */
@@ -105,14 +105,14 @@ export function ViewsMenu( {
 			{ open && (
 				<div className="vulocart-views-menu-panel" role="menu">
 					<label className="vulocart-views-menu-row is-main">
-						<InputElement type="checkbox" checked={ config.enabled } onChange={ ( e ) => onChange( { ...config, enabled: e.target.checked } ) } />
+						<input type="checkbox" checked={ config.enabled } onChange={ ( e ) => onChange( { ...config, enabled: e.target.checked } ) } />
 						<span>{ __( 'Show views', 'vulocart' ) }</span>
 					</label>
 
 					<div className="vulocart-views-menu-label">{ __( 'Built-in views', 'vulocart' ) }</div>
 					{ builtIns.map( ( view ) => (
 						<label key={ view.id } className={ `vulocart-views-menu-row${ config.enabled ? '' : ' is-disabled' }` }>
-							<InputElement
+							<input
 								type="checkbox"
 								disabled={ ! config.enabled }
 								checked={ ! config.hidden.includes( view.id ) }

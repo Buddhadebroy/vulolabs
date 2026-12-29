@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
 import { addDays, parse, shortDate, ymd } from './report';
-import { InputElement } from '@zyra/components';
 
 export interface Range {
 	from: string;
@@ -89,10 +88,10 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 
 	return (
 		<div className="vcr-dates" ref={ ref }>
-			<ButtonInput unstyled
+			<ButtonInput
 				ref={ button }
 				type="button"
-				className="admin-btn btn-secondary"
+				color="secondary"
 				aria-haspopup="dialog"
 				aria-expanded={ open }
 				onClick={ () => {
@@ -133,11 +132,11 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 					>
 						<label>
 							<span>{ __( 'From', 'vulocart' ) }</span>
-							<InputElement type="date" required value={ own.from } max={ own.to || today } onChange={ ( event ) => setOwn( { ...own, from: event.target.value } ) } />
+							<input type="date" required value={ own.from } max={ own.to || today } onChange={ ( event ) => setOwn( { ...own, from: event.target.value } ) } />
 						</label>
 						<label>
 							<span>{ __( 'To', 'vulocart' ) }</span>
-							<InputElement type="date" required value={ own.to } min={ own.from } max={ today } onChange={ ( event ) => setOwn( { ...own, to: event.target.value } ) } />
+							<input type="date" required value={ own.to } min={ own.from } max={ today } onChange={ ( event ) => setOwn( { ...own, to: event.target.value } ) } />
 						</label>
 						<ButtonInput
 							wrapperClass="is-inline"

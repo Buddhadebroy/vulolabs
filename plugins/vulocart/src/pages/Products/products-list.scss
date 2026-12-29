@@ -106,21 +106,6 @@ $quiet: $background-color;
 			color: $color-on-accent;
 		}
 	}
-	.vc-pill-save {
-		height: 2.125rem;
-		padding: 0 0.875rem;
-		border: 1px dashed color-mix(in srgb, $theme-color 35%, $background-white);
-		border-radius: 999px;
-		background: transparent;
-		font: inherit;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: $accent;
-		cursor: pointer;
-		&:hover {
-			background: color-mix(in srgb, $theme-color 4%, $background-white);
-		}
-	}
 	// ---- List / Grid ----
 	.vc-layout-toggle {
 		display: inline-flex;

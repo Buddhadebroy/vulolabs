@@ -395,16 +395,6 @@ $vulopilot-rating-very-poor: $color-error;
 }
 .vp-link-btn {
 	margin: 0;
-	padding: 0;
-	border: 0;
-	background: none;
-	font: inherit;
-	font-weight: 600;
-	color: $theme-color;
-	cursor: pointer;
-	&:hover {
-		text-decoration: underline;
-	}
 }
 .vp-fix-btn {
 	display: inline-flex;

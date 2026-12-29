@@ -496,21 +496,6 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 	}
 	.vc-filter-clear {
 		margin: 0;
-		padding: 0.25rem 0.5rem;
-		border: 0;
-		border-radius: 0.375rem;
-		background: transparent;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: $accent;
-		cursor: pointer;
-		&:hover {
-			background: color-mix(in srgb, $theme-color 8%, transparent);
-		}
-		&:focus-visible {
-			outline: 2px solid $accent;
-			outline-offset: 1px;
-		}
 	}
 }
 // ---- Bulk bar (portalled to <body>, so it carries its own font) ----

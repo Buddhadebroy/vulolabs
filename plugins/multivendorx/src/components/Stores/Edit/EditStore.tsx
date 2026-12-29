@@ -2,7 +2,7 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-import { ToggleInput, ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
+import { TextAreaInput, ToggleInput, ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { getApiLink, useModules } from '@zyra/core';
 import {
 	CardComponent,
@@ -13,7 +13,6 @@ import {
 	ListComponent,
 	NoticeManager,
 	NavigatorComponent,
-	TextareaElement,
 } from '@zyra/components';
 
 import StoreSettings from './StoreSettings';
@@ -357,9 +356,9 @@ const EditStore = () => {
 						: __('None', 'dc-woocommerce-multi-vendor')}
 				</span>
 				<span className="mvx-upload-actions">
-					<ButtonInput unstyled
+					<ButtonInput
 						type="button"
-						className="admin-btn btn-secondary"
+						color="secondary"
 						onClick={() => runUploader(key)}
 					>
 						{data?.[key]
@@ -411,13 +410,12 @@ const EditStore = () => {
 					)}
 					htmlFor="store-description"
 				>
-					<TextareaElement
+					<TextAreaInput
 						id="store-description"
-						className="textarea-input"
-						rows={3}
+						rowNumber={3}
 						value={data?.description || ''}
-						onChange={(event) =>
-							updateProfileText('description', event.target.value)
+						onChange={(value) =>
+							updateProfileText('description', value)
 						}
 					/>
 				</FormGroupComponent>

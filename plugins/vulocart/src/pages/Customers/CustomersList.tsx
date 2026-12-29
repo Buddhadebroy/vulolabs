@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { onKeyActivate, getApiLink } from '@zyra/core';
-import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent, InputElement } from '@zyra/components';
+import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -91,11 +91,11 @@ function CustomerQuickEdit( { customer, onClose, onSaved }: { customer: Customer
 			<div className="vulocart-qe">
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Name', 'vulocart' ) }</span>
-					<InputElement type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
+					<input type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
 				</label>
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Phone', 'vulocart' ) }</span>
-					<InputElement type="text" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
+					<input type="text" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
 				</label>
 				{ error && <p className="vulocart-qe-error" role="alert">{ error }</p> }
 			</div>
@@ -166,15 +166,15 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Email', 'vulocart' ) } *</span>
 					{ /* eslint-disable-next-line jsx-a11y/no-autofocus -- the popup opens for this one field. */ }
-					<InputElement type="email" value={ email } autoFocus required onChange={ ( event ) => setEmail( event.target.value ) } />
+					<input type="email" value={ email } autoFocus required onChange={ ( event ) => setEmail( event.target.value ) } />
 				</label>
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Name', 'vulocart' ) }</span>
-					<InputElement type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
+					<input type="text" value={ name } onChange={ ( event ) => setName( event.target.value ) } />
 				</label>
 				<label className="vulocart-qe-field">
 					<span>{ __( 'Phone', 'vulocart' ) }</span>
-					<InputElement type="tel" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
+					<input type="tel" value={ phone } onChange={ ( event ) => setPhone( event.target.value ) } />
 				</label>
 				{ error && (
 					<p className="vulocart-qe-error" role="alert">
@@ -475,7 +475,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 						</span>
 					) ) }
 					{ hasCriteria && ! activeSaved && (
-						<ButtonInput unstyled type="button" className="vulocart-save-view-button" onClick={ () => setIsNamingView( true ) }>
+						<ButtonInput type="button" color="dashed" className="pill" onClick={ () => setIsNamingView( true ) }>
 							+ { __( 'Save current filters as a view', 'vulocart' ) }
 						</ButtonInput>
 					) }

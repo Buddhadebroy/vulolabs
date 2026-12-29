@@ -3,7 +3,8 @@ import type { MediaItem } from './ImagePicker';
 import { Swatch } from './Swatch';
 import { activeOptions, combos, effectivePrice, isAvailable, isOnSale, keyOf, money, priceRange, type Combo, type Variant } from './variantsModel';
 import { setState, shapeStyle, useVariantsState } from './variantsStore';
-import { ButtonInput, SelectElement } from '@zyra/components';
+import { ButtonInput } from '@zyra/components';
+import { SelectInput } from '@zyra/inputs';
 
 export interface PreviewContext {
 	images: MediaItem[];
@@ -173,19 +174,23 @@ export function PreviewBody( props: PreviewContext ) {
 					return (
 						<div className="pv-opt" key={ o.id }>
 							<div className="pv-ol">{ o.name }</div>
-							<SelectElement className="pv-sel" aria-label={ o.name } value={ chosen?.id ?? '' } onChange={ ( event ) => choose( o.id, event.target.value ) }>
-								<option value="">{ sprintf( /* translators: %s: option name. */ __( 'Choose %s', 'vulocart' ), o.name.toLowerCase() ) }</option>
-								{ o.values.map( ( v ) => {
-									const available = isAvailable( enabled, o, v, pick );
+							<SelectInput
+								type="single-select"
+								value={ String( chosen?.id ?? '' ) }
+								options={ o.values.map( ( v ) => ( {
+									value: String( v.id ),
+									label: `${ v.label }${ isAvailable( enabled, o, v, pick ) ? '' : __( ' – unavailable', 'vulocart' ) }`,
+								} ) ) }
+								onChange={ ( value ) => {
+									// A combination that is not sold cannot be chosen.
+									const found = o.values.find( ( v ) => String( v.id ) === value );
 
-									return (
-										<option key={ v.id } value={ v.id } disabled={ ! available }>
-											{ v.label }
-											{ available ? '' : __( ' – unavailable', 'vulocart' ) }
-										</option>
-									);
-								} ) }
-							</SelectElement>
+									if ( found && isAvailable( enabled, o, found, pick ) ) {
+										choose( o.id, String( value ) );
+									}
+								} }
+								placeholder={ sprintf( /* translators: %s: option name. */ __( 'Choose %s', 'vulocart' ), o.name.toLowerCase() ) }
+							/>
 						</div>
 					);
 				}

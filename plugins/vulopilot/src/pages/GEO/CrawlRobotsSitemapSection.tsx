@@ -14,9 +14,9 @@ import {
 	PopupComponent,
 	SectionComponent,
 	TypographyComponent,
-	ProPopupComponent, TextareaElement,
+	ProPopupComponent,
 } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { TextAreaInput, ButtonInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
 import { useFindingsTable } from '../../services/useFindingsTable';
 import './SeoVisibility.scss';
@@ -139,13 +139,12 @@ export const RobotsTxtEditor = ({ value, onChange, placeholder, readOnly = false
 					dangerouslySetInnerHTML={{ __html: highlighted || '&nbsp;' }}
 				/>
 				{!readOnly && (
-					<TextareaElement
-						className="rt-textarea"
+					<TextAreaInput
+						inputClass="rt-textarea"
 						value={value}
-						rows={lineCount}
-						spellCheck={false}
+						rowNumber={lineCount}
 						placeholder={placeholder}
-						onChange={(e) => onChange?.(e.target.value)}
+						onChange={(next) => onChange?.(next)}
 					/>
 				)}
 			</div>

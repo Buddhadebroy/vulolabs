@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonInput, InputElement } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
 import { EmptyState, Segmented } from '../../components/ui';
 import HistoryEmptySample from './HistoryEmptySample';
 import HistoryDetailPanel from './HistoryDetailPanel';
@@ -345,7 +345,7 @@ const HistoryTab = () => {
 						<div className="vp-history-filters">
 							<label className="vp-history-search">
 								<i className="adminfont-search" aria-hidden="true" />
-								<InputElement
+								<input
 									type="search"
 									value={search}
 									placeholder={__('Search activity…', 'vulopilot')}

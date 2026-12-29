@@ -11,7 +11,6 @@ import {
 	PopupComponent,
 	ConfirmPopupComponent,
 	CardComponent,
-	InputElement,
 	IconComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
@@ -894,7 +893,7 @@ const Forms = () => {
 						</div>
 					</div>
 					<div className="vuloform-form-footer">
-						<InputElement
+						<input
 							ref={fileInput}
 							type="file"
 							accept="application/json,.json"

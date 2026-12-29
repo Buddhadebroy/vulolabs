@@ -8,7 +8,6 @@ import {
 	SettingToggle,
 	CardComponent,
 	SkeletonComponent,
-	InputElement,
 	IconComponent,
 	BadgeComponent,
 } from '@zyra/components';
@@ -1046,7 +1045,7 @@ const ChannelSettings = ({
 							onSave={(next) => save({ from_email: next })}
 						/>
 						<label className="vm-set-check">
-							<InputElement
+							<input
 								type="checkbox"
 								checked={Boolean(settings.force_from_email)}
 								onChange={() =>
@@ -1080,7 +1079,7 @@ const ChannelSettings = ({
 							onSave={(next) => save({ from_name: next })}
 						/>
 						<label className="vm-set-check">
-							<InputElement
+							<input
 								type="checkbox"
 								checked={Boolean(settings.force_from_name)}
 								onChange={() =>

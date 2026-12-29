@@ -5,7 +5,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { formatCurrency, dashNavigate } from '../services/commonFunction';
 import { ModuleGuardComponent, SkeletonComponent, NoticeComponent } from '@zyra/components';
-import { TextInput } from '@zyra/inputs';
+import { ButtonInput, TextInput } from '@zyra/inputs';
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import './sharedListing.scss';
@@ -316,7 +316,7 @@ const SpmvProducts: React.FC = () => {
 
 							<div className="pagination">
 								{Array.from({ length: pageCount }, (_, i) => (
-									<button
+									<ButtonInput unstyled type="button"
 										key={i}
 										className={`number-btn ${
 											pageIndex === i ? 'active' : ''
@@ -324,7 +324,7 @@ const SpmvProducts: React.FC = () => {
 										onClick={() => setPageIndex(i)}
 									>
 										{i + 1}
-									</button>
+									</ButtonInput>
 								))}
 							</div>
 

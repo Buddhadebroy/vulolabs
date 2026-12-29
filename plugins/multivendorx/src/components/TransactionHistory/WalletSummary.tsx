@@ -166,9 +166,9 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 						{isLoading ? <SkeletonComponent width={14} /> : balanceHint}
 					</p>
 				</div>
-				<ButtonInput unstyled
+				<ButtonInput
 					type="button"
-					className="admin-btn btn-secondary mvx-wallet-payout"
+					color="secondary" className="mvx-wallet-payout"
 					onClick={onPayOut}
 					disabled={isLoading || available <= 0}
 				>

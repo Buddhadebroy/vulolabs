@@ -5,6 +5,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import { CardComponent, FormGroupWrapperComponent } from '@zyra/components';
 import { __ } from '@wordpress/i18n';
+import { MultiCheckboxInput, ButtonInput } from '@zyra/inputs';
 
 const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 	const [categories, setCategories] = useState([]);
@@ -245,13 +246,22 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 	const CategoryItem = ({ category, selectedCats, toggleCategory }) => {
 		return (
 			<li className={category.parent === 0 ? 'category' : 'sub-category'}>
-				<input
-					aria-label={category.name}
-					type="checkbox"
-					checked={selectedCats.includes(category.id)}
+				<MultiCheckboxInput
+					options={[
+						{
+							key: `category-${category.id}`,
+							value: String(category.id),
+							label: category.name,
+						},
+					]}
+					value={
+						selectedCats.includes(category.id)
+							? [String(category.id)]
+							: []
+					}
 					onChange={() => toggleCategory(category.id)}
+					modules={[]}
 				/>
-				<span className="category-name">{category.name}</span>
 
 				{category.children?.length > 0 && (
 					<ul>
@@ -306,12 +316,12 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 						<div className="category-breadcrumb">{printPath()}</div>
 
 						{(selectedCat || selectedSub || selectedChild) && (
-							<button
+							<ButtonInput type="button"
 								onClick={resetSelection}
-								className="admin-btn btn-danger"
+								color="danger"
 							>
 								{__('Reset', 'dc-woocommerce-multi-vendor')}
-							</button>
+							</ButtonInput>
 						)}
 					</div>
 

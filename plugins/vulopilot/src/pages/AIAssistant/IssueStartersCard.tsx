@@ -56,9 +56,9 @@ const IssueStartersCard: React.FC<{
 									{SEVERITY[group.severity] ?? SEVERITY.info} · {formatAffected(group.count, group.object_type)}
 								</span>
 							</ButtonInput>
-							<ButtonInput unstyled
+							<ButtonInput
 								type="button"
-								className="vp-ask"
+								color="secondary" className="vp-ask pill"
 								disabled={disabled}
 								onClick={() => onAsk(group)}
 								aria-label={sprintf(

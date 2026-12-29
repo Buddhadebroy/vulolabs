@@ -175,7 +175,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 
 		return (
 			<div className={`vp-hist-run${isOpen ? ' is-open' : ''}${holdsSelected ? ' has-selected' : ''}`}>
-				<ButtonInput unstyled type="button" className="vp-hist-row is-run" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
+				<ButtonInput unstyled type="button" className="vp-hist-row" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
 					<span className="vp-hist-time">{rowTime(run.at)}</span>
 					<IconComponent variant="tile" name="scan" tone="blue" tileSize="sm" />
 					<span className="vp-hist-main">
@@ -283,7 +283,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			))}
 
 			{rows.length < total && (
-				<ButtonInput unstyled type="button" className="vp-hist-more" onClick={onLoadMore} disabled={isLoadingMore}>
+				<ButtonInput type="button" color="secondary" className="vp-hist-more pill" onClick={onLoadMore} disabled={isLoadingMore}>
 					{isLoadingMore ? __('Loading…', 'vulopilot') : __('Show older', 'vulopilot')}
 				</ButtonInput>
 			)}

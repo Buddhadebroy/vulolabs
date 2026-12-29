@@ -103,7 +103,7 @@ function FilterRow( {
 					);
 				} ) }
 				{ active > 1 && (
-					<ButtonInput unstyled type="button" className="vc-filter-clear" onClick={ onClear }>
+					<ButtonInput type="button" color="link" className="vc-filter-clear" onClick={ onClear }>
 						{ clearLabel }
 					</ButtonInput>
 				) }

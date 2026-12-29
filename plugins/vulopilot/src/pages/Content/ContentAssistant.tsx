@@ -4,8 +4,8 @@ import type { KeyboardEvent } from 'react';
 import axios from 'axios';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent, CardComponent, ButtonInput, TextareaElement, IconComponent } from '@zyra/components';
-import { SelectInput } from '@zyra/inputs';
+import { NoticeManager, PopupComponent, CardComponent, ButtonInput, IconComponent } from '@zyra/components';
+import { TextAreaInput, SelectInput } from '@zyra/inputs';
 import { VuloCloudPopup } from '../../components/VuloCloud';
 import { ChatMessage, CopilotTurnBubble } from '../../components/ChatComposerCard';
 
@@ -95,7 +95,6 @@ const ContentAssistant = () => {
 	const [isLoadingPages, setIsLoadingPages] = useState(false);
 	const { status: creditsStatus } = useAiCredits();
 	const streamRef = useRef<HTMLDivElement>(null);
-	const inputRef = useRef<HTMLTextAreaElement>(null);
 
 	const isEmpty = 0 === turns.length && !isSending;
 	const notConnected = Boolean(creditsStatus && !creditsStatus.connected);
@@ -134,7 +133,9 @@ const ContentAssistant = () => {
 	}, [turns.length, isSending]);
 
 	useLayoutEffect(() => {
-		const input = inputRef.current;
+		const input = document.getElementById(
+			'vp-writer-message'
+		) as HTMLTextAreaElement | null;
 
 		if (input) {
 			input.style.height = 'auto';
@@ -313,15 +314,16 @@ const ContentAssistant = () => {
 					</div>
 				) : (
 					<div className={`vp-composer-box${isSending ? ' is-locked' : ''}`}>
-						<TextareaElement
-							ref={inputRef}
-							rows={1}
+						<TextAreaInput
+							id="vp-writer-message"
+							rowNumber={1}
 							value={message}
 							disabled={isSending}
-							onChange={(event) => setMessage(event.target.value)}
+							onChange={(value) => setMessage(value)}
 							onKeyDown={handleKeyDown}
-							placeholder={pendingChip ? __('Type your answer…', 'vulopilot') : __('Describe what you want to write…', 'vulopilot')}
-							aria-label={__('Message the writing assistant', 'vulopilot')}
+							placeholder={
+								pendingChip ? __('Type your answer…', 'vulopilot') : __('Describe what you want to write…', 'vulopilot')
+							}
 						/>
 						<div className="vp-composer-bar">
 							<a className="vp-composer-tool" href="#&tab=reports&subtab=history">

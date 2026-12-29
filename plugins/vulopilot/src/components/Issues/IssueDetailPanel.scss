@@ -289,31 +289,10 @@
 	}
 }
 .vp-issue-ask {
-	display: inline-flex;
 	align-self: flex-start;
-	align-items: center;
-	gap: 0.3125rem;
 	margin-top: 0.5rem;
-	padding: 0.3125rem 0.75rem;
-	border: 1px solid $border-color;
-	border-radius: 999px;
-	background: $background-white;
-	font-size: 0.75rem;
-	font-weight: 600;
-	color: $theme-color;
-	cursor: pointer;
-	transition: border-color 0.15s, background 0.15s;
 	i {
 		font-size: 0.75rem;
-	}
-	&:hover,
-	&:focus-visible {
-		border-color: $theme-color;
-		background: $theme-background-color;
-	}
-	&:focus-visible {
-		outline: 2px solid $theme-color;
-		outline-offset: 1px;
 	}
 }
 // Pro: one titled block per part (the fix, the finding, the affected list).

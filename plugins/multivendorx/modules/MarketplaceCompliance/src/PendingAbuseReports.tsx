@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import { PopupComponent, ConfirmPopupComponent } from '@zyra/components';
+import { NoticeManager, PopupComponent, ConfirmPopupComponent } from '@zyra/components';
 import { TableCard, TableRow, QueryProps } from '@zyra/table';
 import {
 	formatDate,
@@ -59,7 +59,12 @@ const PendingReportAbuse: React.FC<object> = () => {
 				doRefreshTableData({});
 			})
 			.catch(() => {
-				alert(__('Failed to delete report', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to delete report', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			})
 			.finally(() => {
 				setConfirmOpen(false);

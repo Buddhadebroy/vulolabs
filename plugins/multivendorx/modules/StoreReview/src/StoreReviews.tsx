@@ -4,6 +4,7 @@ import axios from 'axios';
 import { __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
+	NoticeManager,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
@@ -128,7 +129,12 @@ const StoreReviews: React.FC = () => {
 				setReplyText('');
 			})
 			.catch(() => {
-				alert(__('Failed to save reply', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to save reply', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 
@@ -145,7 +151,12 @@ const StoreReviews: React.FC = () => {
 				}
 			})
 			.catch(() => {
-				alert(__('Failed to fetch review data', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to fetch review data', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 

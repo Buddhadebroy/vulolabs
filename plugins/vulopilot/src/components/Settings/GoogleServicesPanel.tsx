@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { NoticeManager, PopupComponent, CardComponent, ConfirmPopupComponent, InputElement } from '@zyra/components';
+import { NoticeManager, PopupComponent, CardComponent, ConfirmPopupComponent } from '@zyra/components';
 import { ButtonInput, SelectInput } from '@zyra/inputs';
 import { useSetting } from '../../contexts/SettingContext';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -197,7 +197,7 @@ const GscSwitch = ( {
 } ) => (
 	<label className="gsc-switch-row">
 		<span className={ `gsc-switch${ checked ? ' is-on' : '' }` }>
-			<InputElement type="checkbox" role="switch" checked={ checked } onChange={ onChange } />
+			<input type="checkbox" role="switch" checked={ checked } onChange={ onChange } />
 			<span className="gsc-switch-track">
 				<span className="gsc-switch-thumb" />
 			</span>

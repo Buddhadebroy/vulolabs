@@ -8,7 +8,7 @@ import {
 	ChartComponent,
 	ColumnComponent,
 	ContainerComponent,
-	ModuleGuardComponent, TableElement,
+	ModuleGuardComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -359,7 +359,7 @@ const CrawlerAnalyticsSection = ({
 							/>
 						) : (
 							<>
-								<TableElement className="crawler-table">
+								<table className="crawler-table">
 									<thead>
 										<tr>
 											<th>{__('Crawler', 'vulopilot')}</th>
@@ -387,7 +387,7 @@ const CrawlerAnalyticsSection = ({
 											</tr>
 										))}
 									</tbody>
-								</TableElement>
+								</table>
 								<a
 									className="crawler-view-all-link"
 									href="#recent-crawl-requests"
@@ -425,7 +425,7 @@ const CrawlerAnalyticsSection = ({
 							/>
 						) : (
 							<>
-								<TableElement className="crawler-table">
+								<table className="crawler-table">
 									<thead>
 										<tr>
 											<th>{__('Page', 'vulopilot')}</th>
@@ -449,7 +449,7 @@ const CrawlerAnalyticsSection = ({
 											</tr>
 										))}
 									</tbody>
-								</TableElement>
+								</table>
 								<a
 									className="crawler-view-all-link"
 									href="#recent-crawl-requests"

@@ -129,7 +129,7 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 		<>
 			<strong>{urgent}</strong> {__('critical or high', 'vulopilot')}
 		</>,
-		<ButtonInput unstyled type="button" className="vp-link-btn" onClick={onNavigateToSlowPages}>
+		<ButtonInput type="button" color="link" className="vp-link-btn" onClick={onNavigateToSlowPages}>
 			{__('Check page by page', 'vulopilot')} →
 		</ButtonInput>,
 	];

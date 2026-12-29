@@ -5,7 +5,7 @@ import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent, InputElement, TableElement } from '@zyra/components';
+import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
 import { TextInput, TextAreaInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
@@ -357,7 +357,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 								<p className="vc-table-empty-desc">{ __( 'Their orders show up here, newest first.', 'vulocart' ) }</p>
 							</div>
 						) : (
-							<TableElement className="vulocart-customer-orders-table">
+							<table className="vulocart-customer-orders-table">
 								<thead>
 									<tr>
 										<th>{ __( 'Order', 'vulocart' ) }</th>
@@ -378,7 +378,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 										</tr>
 									) ) }
 								</tbody>
-							</TableElement>
+							</table>
 						) }
 					</CardComponent>
 
@@ -520,7 +520,7 @@ export function CustomerDetail( { id }: { id: number } ) {
 							{ ADDRESS_FIELDS.map( ( field ) => (
 								<label key={ field.key } className={ 'address_1' === field.key ? 'vulocart-qe-field vulocart-cust-wide' : 'vulocart-qe-field' }>
 									<span>{ field.label }</span>
-									<InputElement type="text" value={ addressForm[ field.key ] } onChange={ ( event ) => setAddressForm( { ...addressForm, [ field.key ]: event.target.value } ) } />
+									<input type="text" value={ addressForm[ field.key ] } onChange={ ( event ) => setAddressForm( { ...addressForm, [ field.key ]: event.target.value } ) } />
 								</label>
 							) ) }
 						</div>

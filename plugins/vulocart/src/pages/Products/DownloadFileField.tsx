@@ -8,7 +8,6 @@ import { getApiLink } from '@zyra/core';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import { errorMessageOf, showErrorToast, showToast } from '../../services/rest-errors';
 import { hasMediaLibrary, openMediaLibrary } from '../../services/mediaLibrary';
-import { InputElement } from '@zyra/components';
 
 /**
  * A file stored in the private downloads folder (`vulocart-private://`, classes/Downloads/PrivateFiles.php)
@@ -76,7 +75,7 @@ export function DownloadFileField( { value, onChange }: { value: string; onChang
 					onChange={ ( next ) => onChange( String( next ) ) }
 				/>
 			) }
-			<InputElement
+			<input
 				ref={ input }
 				type="file"
 				hidden

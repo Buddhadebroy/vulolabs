@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, sprintf } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, ColumnComponent, ContainerComponent, ModuleGuardComponent, NavigatorHeaderComponent, NoticeComponent, PopupComponent, InputElement } from '@zyra/components';
+import { BadgeComponent, CardComponent, ColumnComponent, ContainerComponent, ModuleGuardComponent, NavigatorHeaderComponent, NoticeComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
 import { getApiLink } from '@zyra/core';
@@ -346,7 +346,7 @@ const Backups = () => {
 							'vulobackup'
 						)}
 					</p>
-					<InputElement
+					<input
 						ref={fileInput}
 						type="file"
 						accept=".zip,application/zip"

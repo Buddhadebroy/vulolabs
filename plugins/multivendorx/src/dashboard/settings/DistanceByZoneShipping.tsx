@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
 import {
+	NoticeManager,
 	PopupComponent,
 	SectionComponent,
 	FormGroupComponent,
@@ -151,7 +152,12 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 			}
 		} catch (err) {
 			console.error('Error loading shipping method:', err);
-			alert('Error loading shipping method');
+			NoticeManager.add({
+				title: __('Error', 'dc-woocommerce-multi-vendor'),
+				message: 'Error loading shipping method',
+				type: 'error',
+				position: 'float',
+			});
 		}
 	};
 	const handleClosePopup = () => {
@@ -166,16 +172,12 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 			flatRateClassCost: '',
 		});
 	};
+	// The method waiting for its delete to be confirmed.
+	const [pendingDelete, setPendingDelete] = useState<{
+		method: ShippingMethod;
+		zone: Zone;
+	} | null>(null);
 	const handleDelete = async (method: ShippingMethod, zone: Zone) => {
-		if (
-			!confirm(
-				/* translators: %s: Shipping method title. */
-				sprintf(__('Are you sure you want to delete "%s"?', 'dc-woocommerce-multi-vendor'), method.title)
-			)
-		) {
-			return;
-		}
-
 		try {
 			const response = await axios({
 				method: 'DELETE',
@@ -192,12 +194,22 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 				fetchZones();
 			} else {
 				/* translators: %s: Shipping method title. */
-				alert(sprintf(__('Failed to delete "%s".', 'dc-woocommerce-multi-vendor'), method.title));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: sprintf(__('Failed to delete "%s".', 'dc-woocommerce-multi-vendor'), method.title),
+					type: 'error',
+					position: 'float',
+				});
 			}
 		} catch (err) {
 			console.error('Error deleting shipping method:', err);
 			/* translators: %s: Shipping method title. */
-			alert(sprintf(__('Error deleting "%s".', 'dc-woocommerce-multi-vendor'), method.title));
+			NoticeManager.add({
+				title: __('Error', 'dc-woocommerce-multi-vendor'),
+				message: sprintf(__('Error deleting "%s".', 'dc-woocommerce-multi-vendor'), method.title),
+				type: 'error',
+				position: 'float',
+			});
 		}
 	};
 
@@ -292,14 +304,17 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 				' shipping method:',
 				err
 			);
-			alert(
-				__(
+			NoticeManager.add({
+				title: __('Error', 'dc-woocommerce-multi-vendor'),
+				message: __(
 					'Error ' +
 					(isEditing ? 'updating' : 'adding') +
 					' shipping method',
 					'dc-woocommerce-multi-vendor'
-				)
-			);
+				),
+				type: 'error',
+				position: 'float',
+			});
 		}
 	};
 
@@ -326,13 +341,13 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 			return (
 				<div>
 					<div>No shipping methods</div>
-					<button
-						className="admin-btn btn-secondary"
+					<ButtonInput type="button"
+						color="secondary"
 						onClick={() => handleAdd(zone)}
 					>
 						<i className="adminfont-plus"></i>{' '}
 						{__('Add Shipping Method', 'dc-woocommerce-multi-vendor')}
-					</button>
+					</ButtonInput>
 				</div>
 			);
 		}
@@ -353,20 +368,20 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 							role="button"
 							tabIndex={0}
 							onKeyDown={onKeyActivate}
-							onClick={() => handleDelete(method, zone)}
+							onClick={() => setPendingDelete({ method, zone })}
 							className="admin-badge red adminfont-delete"
 						></i>
 					</div>
 				))}
 
-				<button
-					className="admin-btn btn-secondary"
+				<ButtonInput type="button"
+					color="secondary"
 					onClick={() => handleAdd(zone)}
 					style={{ marginTop: '10px' }}
 				>
 					<i className="adminfont-plus"></i>{' '}
 					{__('Add New Method', 'dc-woocommerce-multi-vendor')}
-				</button>
+				</ButtonInput>
 			</div>
 		);
 	};
@@ -677,6 +692,27 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 					)}
 				</div>
 			</div>
+			<PopupComponent
+				variant="confirm"
+				open={null !== pendingDelete}
+				onClose={() => setPendingDelete(null)}
+				confirm={{
+					title: __('Delete shipping method', 'dc-woocommerce-multi-vendor'),
+					message: sprintf(
+						/* translators: %s: Shipping method title. */
+						__('Are you sure you want to delete "%s"?', 'dc-woocommerce-multi-vendor'),
+						pendingDelete?.method.title ?? ''
+					),
+					confirmText: __('Delete', 'dc-woocommerce-multi-vendor'),
+					confirmIcon: 'delete',
+					onConfirm: () => {
+						if (pendingDelete) {
+							handleDelete(pendingDelete.method, pendingDelete.zone);
+						}
+						setPendingDelete(null);
+					},
+				}}
+			/>
 		</>
 	);
 };

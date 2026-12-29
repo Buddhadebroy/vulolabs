@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react';
 import { getApiLink } from '@zyra/core';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
+import { PopupComponent, NoticeManager, CardComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 interface ConnectedProfiles {
 	[key: string]: {
 		id?: string;
@@ -95,28 +96,32 @@ const Verification = () => {
 			if (data.success && data.data.redirect_url) {
 				window.location.href = data.data.redirect_url;
 			} else {
-				alert(
-					'Failed to connect: ' + (data.message || 'Unknown error')
-				);
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: 'Failed to connect: ' + (data.message || 'Unknown error'),
+					type: 'error',
+					position: 'float',
+				});
 			}
 		} catch (error) {
 			console.error('Error connecting social profile:', error);
 			const errorMessage =
 				error.response?.data?.message ||
 				'Failed to connect social profile';
-			alert(errorMessage);
+			NoticeManager.add({
+				title: __('Error', 'dc-woocommerce-multi-vendor'),
+				message: errorMessage,
+				type: 'error',
+				position: 'float',
+			});
 		} finally {
 			setLoading('');
 		}
 	};
 
+	// The provider waiting for the disconnect to be confirmed.
+	const [disconnectProvider, setDisconnectProvider] = useState('');
 	const disconnectSocialProfile = async (provider: string) => {
-		if (
-			!confirm('Are you sure you want to disconnect this social profile?')
-		) {
-			return;
-		}
-
 		try {
 			const response = await axios({
 				method: 'POST',
@@ -135,18 +140,31 @@ const Verification = () => {
 					delete updated[provider];
 					return updated;
 				});
-				alert('Social profile disconnected successfully');
+				NoticeManager.add({
+					title: __('Success', 'dc-woocommerce-multi-vendor'),
+					message: 'Social profile disconnected successfully',
+					type: 'success',
+					position: 'float',
+				});
 			} else {
-				alert(
-					'Failed to disconnect: ' + (data.message || 'Unknown error')
-				);
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: 'Failed to disconnect: ' + (data.message || 'Unknown error'),
+					type: 'error',
+					position: 'float',
+				});
 			}
 		} catch (error) {
 			console.error('Error disconnecting social profile:', error);
 			const errorMessage =
 				error.response?.data?.message ||
 				'Failed to disconnect social profile';
-			alert(errorMessage);
+			NoticeManager.add({
+				title: __('Error', 'dc-woocommerce-multi-vendor'),
+				message: errorMessage,
+				type: 'error',
+				position: 'float',
+			});
 		}
 	};
 
@@ -162,7 +180,7 @@ const Verification = () => {
 				return {
 					text: 'Connected',
 					class: 'admin-btn btn-green',
-					action: () => disconnectSocialProfile(provider),
+					action: () => setDisconnectProvider(provider),
 					disabled: false,
 				};
 			case 'not_connected':
@@ -237,13 +255,13 @@ const Verification = () => {
 							<div className="name">{social.name}</div>
 						</div>
 						<div className="right">
-							<button
+							<ButtonInput unstyled type="button"
 								className={buttonConfig.class}
 								onClick={buttonConfig.action}
 								disabled={buttonConfig.disabled}
 							>
 								{buttonConfig.text}
-							</button>
+							</ButtonInput>
 						</div>
 					</div>
 				);
@@ -260,12 +278,12 @@ const Verification = () => {
 					}`}
 				>
 					{statusMessage.text}
-					<button
+					<ButtonInput unstyled type="button"
 						className="alert-close"
 						onClick={() => setStatusMessage(null)}
 					>
 						×
-					</button>
+					</ButtonInput>
 				</div>
 			)}
 
@@ -318,6 +336,21 @@ const Verification = () => {
 					{renderSocialVerification()}
 				</CardComponent>
 			</div>
+			<PopupComponent
+				variant="confirm"
+				open={'' !== disconnectProvider}
+				onClose={() => setDisconnectProvider('')}
+				confirm={{
+					title: __('Disconnect profile', 'dc-woocommerce-multi-vendor'),
+					message: __('Are you sure you want to disconnect this social profile?', 'dc-woocommerce-multi-vendor'),
+					confirmText: __('Disconnect', 'dc-woocommerce-multi-vendor'),
+					confirmIcon: 'close',
+					onConfirm: () => {
+						disconnectSocialProfile(disconnectProvider);
+						setDisconnectProvider('');
+					},
+				}}
+			/>
 		</>
 	);
 };

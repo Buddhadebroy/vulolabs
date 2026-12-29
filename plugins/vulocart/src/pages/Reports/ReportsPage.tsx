@@ -4,8 +4,8 @@ import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComponent, SelectElement, TableElement } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { SelectInput, ButtonInput } from '@zyra/inputs';
 import { downloadCsv } from '../../components/ResourceList/ListKit';
 import type { ReactNode } from 'react';
 import { DatesMenu, rangeText, type Range } from './DatesMenu';
@@ -114,11 +114,16 @@ function Overview( { report, onInterval }: { report: Report; onInterval: ( inter
 				) }
 				<label>
 					<span>{ __( 'Show by', 'vulocart' ) }</span>
-					<SelectElement value={ report.interval } onChange={ ( event ) => onInterval( event.target.value as Interval ) }>
-						<option value="day">{ __( 'Day', 'vulocart' ) }</option>
-						<option value="week">{ __( 'Week', 'vulocart' ) }</option>
-						<option value="month">{ __( 'Month', 'vulocart' ) }</option>
-					</SelectElement>
+					<SelectInput
+						type="single-select"
+						value={ report.interval }
+						options={ [
+							{ value: 'day', label: __( 'Day', 'vulocart' ) },
+							{ value: 'week', label: __( 'Week', 'vulocart' ) },
+							{ value: 'month', label: __( 'Month', 'vulocart' ) },
+						] }
+						onChange={ ( value ) => onInterval( String( value ) as Interval ) }
+					/>
 				</label>
 			</div>
 			<SalesChart series={ report.series } interval={ report.interval } currency={ currency } compared={ compared } />
@@ -189,7 +194,7 @@ function Products( { report }: { report: Report } ) {
 			) : undefined }
 		>
 			<div className="vcr-scroll">
-				<TableElement className="vcr-table">
+				<table className="vcr-table">
 					<thead>
 						<tr>
 							<th>{ __( 'Product', 'vulocart' ) }</th>
@@ -210,7 +215,7 @@ function Products( { report }: { report: Report } ) {
 							</tr>
 						) ) }
 					</tbody>
-				</TableElement>
+				</table>
 			</div>
 		</CardComponent>
 	);
@@ -271,7 +276,7 @@ function Coupons( { report }: { report: Report } ) {
 	return (
 		<CardComponent title={ __( 'Coupons', 'vulocart' ) }>
 			<div className="vcr-scroll">
-				<TableElement className="vcr-table">
+				<table className="vcr-table">
 					<thead>
 						<tr>
 							<th>{ __( 'Code', 'vulocart' ) }</th>
@@ -290,7 +295,7 @@ function Coupons( { report }: { report: Report } ) {
 							</tr>
 						) ) }
 					</tbody>
-				</TableElement>
+				</table>
 			</div>
 		</CardComponent>
 	);
@@ -303,7 +308,7 @@ function Payments( { report }: { report: Report } ) {
 	return (
 		<CardComponent title={ __( 'Payment methods', 'vulocart' ) }>
 			<div className="vcr-scroll">
-				<TableElement className="vcr-table">
+				<table className="vcr-table">
 					<thead>
 						<tr>
 							<th>{ __( 'Method', 'vulocart' ) }</th>
@@ -322,7 +327,7 @@ function Payments( { report }: { report: Report } ) {
 							</tr>
 						) ) }
 					</tbody>
-				</TableElement>
+				</table>
 			</div>
 		</CardComponent>
 	);
@@ -338,7 +343,7 @@ function AllFigures( { report }: { report: Report } ) {
 			<details>
 				<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
 				<div className="vcr-scroll">
-					<TableElement className="vcr-table">
+					<table className="vcr-table">
 						<thead>
 							<tr>
 								<th>{ __( 'Period', 'vulocart' ) }</th>
@@ -367,7 +372,7 @@ function AllFigures( { report }: { report: Report } ) {
 								</tr>
 							) ) }
 						</tbody>
-					</TableElement>
+					</table>
 				</div>
 				<p className="vcr-foot">
 					{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }

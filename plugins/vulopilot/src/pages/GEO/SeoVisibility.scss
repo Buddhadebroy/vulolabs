@@ -870,26 +870,7 @@
 .brand-competitor-comparison-dummy-table-wrapper {
 	overflow-x: auto;
 	pointer-events: none;
-}
-.brand-competitor-comparison-dummy-table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 0.8125rem;
-	th,
-	td {
-		padding: 0.5rem 0.75rem;
-		border: $border-light-small;
-		text-align: left;
-		white-space: nowrap;
-	}
-	th {
-		color: $sub-text-color;
-		font-weight: 600;
-	}
-}
-.brand-competitor-comparison-dummy-row-self {
-	background: $theme-background-color;
-	font-weight: 600;
+	white-space: nowrap;
 }
 // Crawl & URLs → Overall Crawl Health: the line under each check is its result, in the quiet text colour.
 // Brand Visibility: Brand, Trust and Authority, each a card with its ring on the right.
@@ -1144,15 +1125,4 @@
 .admin-main-wrapper.admin-main-wrapper .vp-profile-check-action {
 	grid-column: 3;
 	justify-self: end;
-	padding: 0;
-	border: 0;
-	background: none;
-	font: inherit;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: $theme-color;
-	cursor: pointer;
-	&:hover {
-		text-decoration: underline;
-	}
 }

@@ -220,25 +220,6 @@
 				}
 			}
 		}
-		.vulocart-save-view-button {
-			display: inline-flex;
-			align-items: center;
-			height: 1.875rem;
-			padding: 0 0.875rem;
-			border: 1px dashed $border-color-strong;
-			border-radius: 999px;
-			background: transparent;
-			font-size: 0.8125rem;
-			font-weight: 500;
-			color: $sub-text-color;
-			cursor: pointer;
-			transition: border-color 0.15s, color 0.15s, background 0.15s;
-			&:hover {
-				border-color: $theme-color;
-				background: color-mix(in srgb, $theme-color 6%, $background-white);
-				color: $theme-color;
-			}
-		}
 	}
 }
 // A list row's main cell (avatar, title, badges, details) gets the room it needs, so its badges stay on one line.

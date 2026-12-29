@@ -7,7 +7,7 @@ import { getApiLink } from '@zyra/core';
 import { showToast } from '../../services/rest-errors';
 import { TYPE_PROFILES, lockedSubtypeModule, type TypeProfile } from './typeProfiles';
 import UpgradeToPro from '../../components/Popup/UpgradeToPro';
-import { PopupComponent, ProPopupComponent, InputElement } from '@zyra/components';
+import { PopupComponent, ProPopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import './type-chooser.scss';
 
@@ -324,7 +324,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 
 				<footer className="vc-chooser-foot">
 					<label>
-						<InputElement type="checkbox" checked={ skipNext } onChange={ ( event ) => rememberChoice( event.target.checked ) } />
+						<input type="checkbox" checked={ skipNext } onChange={ ( event ) => rememberChoice( event.target.checked ) } />
 						{ __( 'Remember my choice and skip this step', 'vulocart' ) }
 					</label>
 				</footer>

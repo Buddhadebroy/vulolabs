@@ -632,7 +632,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<h3>{group.label}</h3>
 					{headerDesc && <p>{headerDesc}</p>}
 					{onAsk && (
-						<ButtonInput unstyled type="button" className="vp-issue-ask" onClick={() => onAsk(group)}>
+						<ButtonInput type="button" color="secondary" className="vp-issue-ask pill" onClick={() => onAsk(group)}>
 							<i className="adminfont-ai" aria-hidden="true" />
 							{__('Ask Copilot about this', 'vulopilot')}
 						</ButtonInput>

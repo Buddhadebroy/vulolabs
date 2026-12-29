@@ -4,13 +4,12 @@ import {
 	ColumnComponent,
 	NavigatorHeaderComponent,
 	ButtonInput,
-	InputElement,
-	TextareaElement,
 } from '@zyra/components';
 import ListGate from '../Popup/ListGate';
 import './inbox.scss';
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
+import { TextAreaInput } from '@zyra/inputs';
 
 /** Sample conversations for the preview: name, product asked about, last message, when, unread replies. */
 const SAMPLE_CONVERSATIONS = [
@@ -128,7 +127,7 @@ const SampleInbox = () => (
 			<div className="cx-inbox-filters">
 				<span className="cx-inbox-search">
 					<i className="adminfont-search" aria-hidden="true" />
-					<InputElement type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'woocommerce-catalog-enquiry')} />
+					<input type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'woocommerce-catalog-enquiry')} />
 				</span>
 				<div className="cx-inbox-filter-row">
 					<div className="cx-inbox-tabs">
@@ -225,7 +224,7 @@ const SampleInbox = () => (
 			</div>
 			<div className="cx-inbox-composer">
 				<div className="cx-inbox-compose-box">
-					<TextareaElement readOnly tabIndex={-1} rows={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
+					<TextAreaInput readOnly rowNumber={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
 					<div className="cx-inbox-compose-bar">
 						<div className="cx-inbox-compose-tools">
 							<span className="cx-inbox-icon-btn">

@@ -591,34 +591,9 @@
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--sev) 15%, transparent);
 }
 .vp-ask {
-	display: inline-flex;
 	flex: none;
-	align-items: center;
-	gap: 0.3125rem;
-	padding: 0.3125rem 0.75rem;
-	border: 1px solid $border-color;
-	border-radius: 999px;
-	background: $background-white;
-	font-size: 0.75rem;
-	font-weight: 600;
-	color: $theme-color;
-	cursor: pointer;
-	transition: border-color 0.15s, background 0.15s;
 	i {
 		font-size: 0.75rem;
-	}
-	&:hover:not(:disabled),
-	&:focus-visible {
-		border-color: $theme-color;
-		background: $theme-background-color;
-	}
-	&:focus-visible {
-		outline: 2px solid $theme-color;
-		outline-offset: 1px;
-	}
-	&:disabled {
-		color: $text-color-faint;
-		cursor: not-allowed;
 	}
 }
 // "Recent chats": the open conversation is marked; the eye previews.
@@ -1047,4 +1022,11 @@
 	@media (width <= 1100px) {
 		position: static;
 	}
+}
+
+// TextAreaInput adds `.textarea-input`; the composer is already the box, so its field stays bare.
+.vp-composer-box.vp-composer-box textarea.textarea-input {
+	border: 0 !important;
+	background: transparent;
+	padding: 0.75rem 1rem 0.25rem;
 }

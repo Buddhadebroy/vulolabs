@@ -3,7 +3,7 @@ import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { FormGroupComponent, FormGroupWrapperComponent, NoticeManager, SetupOverviewComponent, SetupWizardComponent, InputElement } from '@zyra/components';
+import { FormGroupComponent, FormGroupWrapperComponent, NoticeManager, SetupOverviewComponent, SetupWizardComponent } from '@zyra/components';
 import { ButtonInput, MultiCheckboxInput, SelectInput, TextInput } from '@zyra/inputs';
 import PaymentsPanel from '../../components/Settings/PaymentsPanel';
 import { getCountries, getStates } from '../../blocks/shared/geo';
@@ -245,7 +245,7 @@ const SetupWizard = () => {
 					{ pages.map( ( page ) => (
 						<li key={ page.id }>
 							<label>
-								<InputElement
+								<input
 									type="checkbox"
 									checked={ !! page.url || chosen.includes( page.id ) }
 									disabled={ !! page.url || isBusy }

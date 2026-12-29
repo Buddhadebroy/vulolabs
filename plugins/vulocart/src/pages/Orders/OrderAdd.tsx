@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, InputElement, TableElement } from '@zyra/components';
+import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent } from '@zyra/components';
 import { TextInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatMoney } from '../../blocks/shared/money';
@@ -264,7 +264,7 @@ export function OrderAdd() {
 					>
 						<div className="vulocart-order-add-search">
 							<i className="adminfont-search" aria-hidden="true" />
-							<InputElement
+							<input
 								aria-label={ __( 'Search products by name or SKU…', 'vulocart' ) }
 								type="text"
 								value={ productQuery }
@@ -304,7 +304,7 @@ export function OrderAdd() {
 						) }
 
 						{ lines.length > 0 && (
-							<TableElement className="vulocart-order-items-table vulocart-order-add-table">
+							<table className="vulocart-order-items-table vulocart-order-add-table">
 								<thead>
 									<tr>
 										<th>{ __( 'Item', 'vulocart' ) }</th>
@@ -337,14 +337,14 @@ export function OrderAdd() {
 												{ formatMoney( ( line.unit_price ?? 0 ) * line.quantity, line.currency ) }
 											</td>
 											<td>
-												<ButtonInput unstyled type="button" className="vulocart-order-add-remove" aria-label={ __( 'Remove item', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, 0 ) }>
+												<ButtonInput type="button" color="quiet-danger" className="vulocart-order-add-remove icon" aria-label={ __( 'Remove item', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, 0 ) }>
 													×
 												</ButtonInput>
 											</td>
 										</tr>
 									) ) }
 								</tbody>
-							</TableElement>
+							</table>
 						) }
 
 						{ lines.length > 0 && (
@@ -370,7 +370,7 @@ export function OrderAdd() {
 									<p className="vulocart-order-customer-name">{ linkedCustomer.name || linkedCustomer.email }</p>
 									<span className="vulocart-order-customer-email">{ linkedCustomer.email }</span>
 								</div>
-								<ButtonInput unstyled type="button" className="vulocart-order-add-remove" aria-label={ __( 'Use a different customer', 'vulocart' ) } onClick={ clearCustomer }>
+								<ButtonInput type="button" color="quiet-danger" className="vulocart-order-add-remove icon" aria-label={ __( 'Use a different customer', 'vulocart' ) } onClick={ clearCustomer }>
 									×
 								</ButtonInput>
 							</div>
@@ -379,7 +379,7 @@ export function OrderAdd() {
 								<div className="vulocart-order-add-customer" ref={ customerBox }>
 									<div className="vulocart-order-add-search">
 										<i className="adminfont-search" aria-hidden="true" />
-										<InputElement
+										<input
 											aria-label={ __( 'Find an existing customer…', 'vulocart' ) }
 											type="text"
 											value={ customerQuery }
@@ -437,7 +437,7 @@ export function OrderAdd() {
 								</span>
 							) ) }
 						</div>
-						<InputElement
+						<input
 							aria-label={ __( 'Add a tag and press Enter', 'vulocart' ) }
 							type="text"
 							className="vulocart-order-tag-input"

@@ -287,18 +287,6 @@
 		font-weight: 600;
 	}
 }
-.vulocart-save-view-button {
-	border: 1px dashed $border-color-strong;
-	background-color: $background-white;
-	border-radius: 999px;
-	padding: 3px 0.625rem;
-	font-size: 0.75rem;
-	cursor: pointer;
-	color: $text-color-2;
-	&:hover {
-		background-color: $background-muted;
-	}
-}
 .vulocart-embed-code-modes {
 	display: flex;
 	flex-wrap: wrap;
@@ -622,14 +610,6 @@
 }
 .vulocart-progress-close {
 	flex: none;
-	padding: 0.25rem;
-	border: 0;
-	background: transparent;
-	color: $text-color-faint;
-	cursor: pointer;
-	&:hover {
-		color: $text-color-2;
-	}
 }
 @keyframes vulocart-progress-in {
 	from {
@@ -1835,21 +1815,7 @@
 		}
 	}
 	.vulocart-row-remove {
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
 		margin-top: 0.25rem;
-		padding: 0;
-		border: 0;
-		border-radius: $border-radius-sm;
-		background: transparent;
-		color: $text-color-faint;
-		cursor: pointer;
-		&:hover {
-			background: $color-error-soft;
-			color: $color-error;
-		}
 	}
 	.vulocart-content-empty {
 		margin: 0;
@@ -1898,10 +1864,7 @@
 				}
 			}
 			.vulocart-row-remove {
-				width: 1.5rem;
-				height: 1.5rem;
 				margin: 0 0.25rem 0 0;
-				border-radius: 50%;
 			}
 		}
 	}

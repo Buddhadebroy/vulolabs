@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars -- a parameter name in a type, not a variable. */
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { PopupComponent, InputElement } from '@zyra/components';
+import { PopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 
 interface SavedViewNameProps {
@@ -36,7 +36,7 @@ export function SavedViewName( { description, onClose, onSave }: SavedViewNamePr
 			<div className="vulocart-qe">
 				<label className="vulocart-qe-field">
 					<span>{ __( 'View name', 'vulocart' ) }</span>
-					<InputElement
+					<input
 						type="text"
 						autoFocus
 						value={ name }

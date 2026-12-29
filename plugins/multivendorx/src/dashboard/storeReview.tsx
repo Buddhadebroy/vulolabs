@@ -6,6 +6,7 @@ import { getApiLink } from '@zyra/core';
 
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
 import {
+	NoticeManager,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
@@ -72,7 +73,12 @@ const StoreReview: React.FC = () => {
 			setSelectedReview(null);
 			setReplyText('');
 		} catch {
-			alert(__('Failed to save reply', 'dc-woocommerce-multi-vendor'));
+			NoticeManager.add({
+				title: __('Error', 'dc-woocommerce-multi-vendor'),
+				message: __('Failed to save reply', 'dc-woocommerce-multi-vendor'),
+				type: 'error',
+				position: 'float',
+			});
 		} finally {
 			// setSaving(false);
 		}
@@ -91,7 +97,12 @@ const StoreReview: React.FC = () => {
 				}
 			})
 			.catch(() => {
-				alert(__('Failed to fetch review data', 'dc-woocommerce-multi-vendor'));
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: __('Failed to fetch review data', 'dc-woocommerce-multi-vendor'),
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 

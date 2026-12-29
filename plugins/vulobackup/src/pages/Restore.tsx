@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, sprintf } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, ColumnComponent, ContainerComponent, ModuleGuardComponent, NavigatorHeaderComponent, NoticeComponent, InputElement } from '@zyra/components';
+import { BadgeComponent, CardComponent, ColumnComponent, ContainerComponent, ModuleGuardComponent, NavigatorHeaderComponent, NoticeComponent } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import JobBanner from '../components/JobBanner';
 import { Row, Section, Sections, Wide } from '../components/Section';
@@ -153,7 +153,7 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 						<div className="vulobackup-checks">
 							{preview.database && (
 								<label htmlFor="vulobackup-restore-database">
-									<InputElement type="checkbox" id="vulobackup-restore-database" checked={database} disabled={blocked} onChange={(event) => setDatabase(event.target.checked)} />
+									<input type="checkbox" id="vulobackup-restore-database" checked={database} disabled={blocked} onChange={(event) => setDatabase(event.target.checked)} />
 									<div>
 										<strong>{__('Database', 'vulobackup')}</strong>
 										<span>
@@ -169,7 +169,7 @@ const Wizard = ({ backupId }: { backupId: string }) => {
 							)}
 							{preview.areas.map((area) => (
 								<label key={area.id} htmlFor={`vulobackup-restore-${area.id}`}>
-									<InputElement
+									<input
 										type="checkbox"
 										id={`vulobackup-restore-${area.id}`}
 										checked={areas.includes(area.id)}

@@ -16,7 +16,7 @@ import {
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
-	TrendStatComponent, TableElement,
+	TrendStatComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
@@ -868,7 +868,7 @@ const Insights: React.FC<InsightsProps> = ({
 						)}
 						action={
 							<ToggleInput
-								variant="segmented"
+								variant="outline"
 								ariaLabel={__(
 									'Chart',
 									'dc-woocommerce-multi-vendor'
@@ -974,7 +974,7 @@ const Insights: React.FC<InsightsProps> = ({
 						)}
 					>
 						{data.top_stores.length > 0 ? (
-							<TableElement className="mvx-insights-table">
+							<table className="mvx-insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1045,7 +1045,7 @@ const Insights: React.FC<InsightsProps> = ({
 										</tr>
 									))}
 								</tbody>
-							</TableElement>
+							</table>
 						) : (
 							<EmptyStateComponent inline>
 								{__(

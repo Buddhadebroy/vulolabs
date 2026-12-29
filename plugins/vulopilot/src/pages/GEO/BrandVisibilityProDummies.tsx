@@ -5,10 +5,10 @@ import {
 	BadgeComponent,
 	CardComponent,
 	ListComponent,
-	TableElement,
 	DummyDataComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
+import { TableCard } from '@zyra/table';
 import {
 	CartesianGrid,
 	Legend,
@@ -237,23 +237,20 @@ const COMPETITOR_SIGNAL_COLUMNS: string[] = [
 	__('Open Graph tags', 'vulopilot'),
 ];
 
-const DUMMY_COMPETITOR_ROWS: { label: string; score: string; isSelf: boolean; signals: boolean[] }[] = [
+const DUMMY_COMPETITOR_ROWS: { label: string; score: string; signals: boolean[] }[] = [
 	{
 		label: __('Your Site', 'vulopilot'),
 		score: '-',
-		isSelf: true,
 		signals: [true, false, false, true, true],
 	},
 	{
 		label: __('(Example competitor 1)', 'vulopilot'),
 		score: '82/100',
-		isSelf: false,
 		signals: [true, true, false, true, true],
 	},
 	{
 		label: __('(Example competitor 2)', 'vulopilot'),
 		score: '74/100',
-		isSelf: false,
 		signals: [true, false, true, true, false],
 	},
 ];
@@ -285,41 +282,36 @@ export const CompetitorComparisonDummy = ({ onClick }: DummyCardProps) => (
 		contentClassName="brand-competitor-comparison-dummy"
 		onClick={onClick}
 	>
-		<div className="brand-competitor-comparison-dummy-table-wrapper">
-			<TableElement
-				className="brand-competitor-comparison-dummy-table"
-				aria-hidden="true"
-			>
-				<thead>
-					<tr>
-						<th>{__('URL', 'vulopilot')}</th>
-						<th>{__('Score', 'vulopilot')}</th>
-						{COMPETITOR_SIGNAL_COLUMNS.map((label) => (
-							<th key={label}>{label}</th>
-						))}
-					</tr>
-				</thead>
-				<tbody>
-					{DUMMY_COMPETITOR_ROWS.map((row) => (
-						<tr
-							key={row.label}
-							className={
-								row.isSelf
-									? 'brand-competitor-comparison-dummy-row-self'
-									: undefined
-							}
-						>
-							<td>{row.label}</td>
-							<td>{row.score}</td>
-							{row.signals.map((hasSignal, index) => (
-								<td key={COMPETITOR_SIGNAL_COLUMNS[index]}>
-									{hasSignal ? '✓' : '-'}
-								</td>
-							))}
-						</tr>
-					))}
-				</tbody>
-			</TableElement>
+		<div
+			className="brand-competitor-comparison-dummy-table-wrapper"
+			aria-hidden="true"
+		>
+			<TableCard
+				variant="transparent"
+				hideHeader={false}
+				showMenu={false}
+				headers={{
+					label: { label: __('URL', 'vulopilot') },
+					score: { label: __('Score', 'vulopilot') },
+					...Object.fromEntries(
+						COMPETITOR_SIGNAL_COLUMNS.map((label, index) => [
+							`signal_${index}`,
+							{ label },
+						])
+					),
+				}}
+				rows={DUMMY_COMPETITOR_ROWS.map((row) => ({
+					id: row.label,
+					label: row.label,
+					score: row.score,
+					...Object.fromEntries(
+						row.signals.map((hasSignal, index) => [
+							`signal_${index}`,
+							hasSignal ? '✓' : '-',
+						])
+					),
+				}))}
+			/>
 		</div>
 	</BlurredDummyContent>
 );

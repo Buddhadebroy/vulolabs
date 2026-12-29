@@ -136,17 +136,6 @@
 	}
 	.vulocart-type-popover-link {
 		align-self: flex-start;
-		padding: 0;
-		border: 0;
-		background: none;
-		font: inherit;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: var(--v2-accent);
-		cursor: pointer;
-		&:hover {
-			text-decoration: underline;
-		}
 	}
 	// Collapsed sections read as rows with a right chevron that turns down when open.
 	.vulocart-collapsible .card-content > .card-header {

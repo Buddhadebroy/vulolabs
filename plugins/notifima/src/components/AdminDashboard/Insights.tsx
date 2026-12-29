@@ -16,7 +16,7 @@ import {
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
-	TrendStatComponent, TableElement,
+	TrendStatComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
 import './insights.scss';
@@ -725,7 +725,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					</span>
 				</p>
 				<ToggleInput
-					variant="segmented"
+					variant="outline"
 					ariaLabel={__(
 						'Reporting period',
 						'woocommerce-product-stock-alert'
@@ -961,7 +961,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						}
 					>
 						{data.top_products.length > 0 ? (
-							<TableElement className="nf-insights-table">
+							<table className="nf-insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1055,7 +1055,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 										</tr>
 									))}
 								</tbody>
-							</TableElement>
+							</table>
 						) : (
 							<EmptyStateComponent inline>
 								{__(

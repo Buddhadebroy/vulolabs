@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { InputElement } from '@zyra/components';
 
 export interface TermOption {
 	value: string;
@@ -146,7 +145,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 				<div className="vulocart-term-pop">
 					<div className="vulocart-term-search">
 						<i className="adminfont-search" aria-hidden="true" />
-						<InputElement
+						<input
 							ref={ inputRef }
 							type="text"
 							value={ query }

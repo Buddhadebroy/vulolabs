@@ -260,18 +260,6 @@
 .vp-hist-more {
 	align-self: center;
 	margin: 0;
-	padding: 0.5rem 1.25rem;
-	border: 1px solid $border-color;
-	border-radius: 999px;
-	background: $background-white;
-	font: inherit;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	color: $theme-color;
-	cursor: pointer;
-	&:hover:not(:disabled) {
-		border-color: $theme-color;
-	}
 }
 .vp-hist-sample {
 	display: flex;

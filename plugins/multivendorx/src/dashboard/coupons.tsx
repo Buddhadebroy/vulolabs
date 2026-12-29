@@ -13,6 +13,7 @@ import {
 	EmailInput,
 } from '@zyra/inputs';
 import {
+	NoticeManager,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	PopupComponent,
@@ -207,7 +208,12 @@ const AllCoupon: React.FC = () => {
 				setAddCoupon(true);
 			})
 			.catch(() => {
-				alert('Failed to fetch coupon details. Please try again.');
+				NoticeManager.add({
+					title: __('Error', 'dc-woocommerce-multi-vendor'),
+					message: 'Failed to fetch coupon details. Please try again.',
+					type: 'error',
+					position: 'float',
+				});
 			});
 	};
 

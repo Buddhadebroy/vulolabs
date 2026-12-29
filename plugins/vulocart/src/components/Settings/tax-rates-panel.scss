@@ -103,23 +103,6 @@ $primary: $theme-color;
 		text-align: center;
 	}
 }
-.vulocart-taxrates-remove {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 2rem;
-	height: 2rem;
-	padding: 0;
-	border: 0;
-	border-radius: $border-radius-sm;
-	background: transparent;
-	color: $color-error;
-	font-size: 1.125rem;
-	cursor: pointer;
-	&:hover {
-		background: $color-error-soft;
-	}
-}
 // Same inset the declarative fields get inside a settings section's right column, and nothing wider than it.
 .vulocart-taxrates-body {
 	box-sizing: border-box;

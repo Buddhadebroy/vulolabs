@@ -7,11 +7,9 @@ import {
 	SettingToggle,
 	CardComponent,
 	ButtonInput,
-	InputElement,
-	TextareaElement,
 	IconComponent,
 } from '@zyra/components';
-import { FileInput } from '@zyra/inputs';
+import { TextAreaInput, FileInput } from '@zyra/inputs';
 import AiCopilotGuard from '../../components/AiCopilotGuard';
 import {
 	ChatMessage,
@@ -73,7 +71,6 @@ const CopilotChat = ({
 	const [isAttachOpen, setIsAttachOpen] = useState(false);
 	const [otherAnswer, setOtherAnswer] = useState('');
 	const streamRef = useRef<HTMLDivElement>(null);
-	const inputRef = useRef<HTMLTextAreaElement>(null);
 
 	const { turns, isSending, send, isLoadingConversation } = chat;
 	const {
@@ -108,7 +105,9 @@ const CopilotChat = ({
 
 	// Grow the composer with its text.
 	useLayoutEffect(() => {
-		const input = inputRef.current;
+		const input = document.getElementById(
+			'vp-copilot-message'
+		) as HTMLTextAreaElement | null;
 
 		if (input) {
 			input.style.height = 'auto';
@@ -256,7 +255,7 @@ const CopilotChat = ({
 								}
 							}}
 						>
-							<InputElement
+							<input
 								type="text"
 								value={otherAnswer}
 								onChange={(event) =>
@@ -468,25 +467,18 @@ const CopilotChat = ({
 					<div
 						className={`vp-composer-box${isLocked ? ' is-locked' : ''}`}
 					>
-						<TextareaElement
-							ref={inputRef}
-							rows={1}
+						<TextAreaInput
+							id="vp-copilot-message"
+							rowNumber={1}
 							value={message}
 							disabled={isLocked}
-							onChange={(event) => setMessage(event.target.value)}
+							onChange={(value) => setMessage(value)}
 							onKeyDown={handleKeyDown}
 							placeholder={
 								activeFlow
-									? __(
-											'Answer the question above to continue…',
-											'vulopilot'
-										)
-									: __(
-											'Ask VuloPilot anything about your website…',
-											'vulopilot'
-										)
+									? __('Answer the question above to continue…', 'vulopilot')
+									: __('Ask VuloPilot anything about your website…', 'vulopilot')
 							}
-							aria-label={__('Message VuloPilot', 'vulopilot')}
 						/>
 						<div className="vp-composer-bar">
 							<ButtonInput unstyled

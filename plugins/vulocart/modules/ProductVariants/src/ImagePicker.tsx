@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import { ButtonInput } from '@zyra/inputs';
-import { InputElement } from '@zyra/components';
 
 export interface MediaItem {
 	id: number;
@@ -85,19 +84,19 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 						) ) }
 						<label className="pick up">
 							{ uploading ? __( 'Uploading…', 'vulocart' ) : __( '+ Upload', 'vulocart' ) }
-							<InputElement type="file" accept="image/*" multiple hidden onChange={ ( event ) => onFiles( event.target.files ) } />
+							<input type="file" accept="image/*" multiple hidden onChange={ ( event ) => onFiles( event.target.files ) } />
 						</label>
 					</div>
 					{ 0 === images.length && <div className="hint">{ __( 'No images yet – upload one to get started.', 'vulocart' ) }</div> }
 					{ extra && (
 						<label className="chk">
-							<InputElement type="checkbox" checked={ all } onChange={ ( event ) => setAll( event.target.checked ) } /> <span>{ extra }</span>
+							<input type="checkbox" checked={ all } onChange={ ( event ) => setAll( event.target.checked ) } /> <span>{ extra }</span>
 						</label>
 					) }
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<ButtonInput unstyled type="button" className="admin-btn btn-secondary is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
+						<ButtonInput type="button" color="secondary" className="is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
 							{ __( 'Remove image', 'vulocart' ) }
 						</ButtonInput>
 					) }

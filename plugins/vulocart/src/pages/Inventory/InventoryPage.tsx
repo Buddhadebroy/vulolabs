@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, InformationItemComponent, NavigatorHeaderComponent, PopupComponent, InputElement } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, InformationItemComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, CategoryCount, QueryProps } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
@@ -170,7 +170,7 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 						<ButtonInput unstyled type="button" aria-label={ __( 'Decrease', 'vulocart' ) } onClick={ () => step( -1 ) } disabled={ '' === quantity || Number( quantity ) <= 0 }>
 							−
 						</ButtonInput>
-						<InputElement aria-label={ __( 'Quantity', 'vulocart' ) } type="number" min={ 0 } value={ quantity } placeholder="0" onChange={ ( event ) => setQuantity( event.target.value ) } />
+						<input aria-label={ __( 'Quantity', 'vulocart' ) } type="number" min={ 0 } value={ quantity } placeholder="0" onChange={ ( event ) => setQuantity( event.target.value ) } />
 						<ButtonInput unstyled type="button" aria-label={ __( 'Increase', 'vulocart' ) } onClick={ () => step( 1 ) }>
 							+
 						</ButtonInput>

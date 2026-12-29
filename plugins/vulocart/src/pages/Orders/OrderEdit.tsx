@@ -6,7 +6,7 @@ import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, InputElement, SelectElement } from '@zyra/components';
+import { AvatarComponent, CardComponent } from '@zyra/components';
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf, showToast } from '../../services/rest-errors';
 import './orders-page.scss';
@@ -233,16 +233,15 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 	return (
 		<span className="vulocart-order-inline">
 			{ options ? (
-				<SelectElement autoFocus value={ value } onChange={ ( e ) => setValue( e.target.value ) }>
-					<option value="">{ __( 'Choose…', 'vulocart' ) }</option>
-					{ options.map( ( option ) => (
-						<option key={ option.value } value={ option.value }>
-							{ option.label }
-						</option>
-					) ) }
-				</SelectElement>
+				<SelectInput
+					type="single-select"
+					value={ String( value ) }
+					options={ options.map( ( option ) => ( { value: String( option.value ), label: option.label } ) ) }
+					onChange={ ( next ) => setValue( String( next ) ) }
+					placeholder={ __( 'Choose…', 'vulocart' ) }
+				/>
 			) : (
-				<InputElement
+				<input
 					aria-label={ placeholder }
 					autoFocus
 					type={ type }
@@ -315,7 +314,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 				{ text }
 				{ props.required && <em aria-hidden="true">*</em> }
 			</span>
-			<InputElement
+			<input
 				type={ props.type ?? 'text' }
 				value={ address[ key ] }
 				autoComplete={ props.autoComplete }
@@ -338,7 +337,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			} }
 		>
 			{ prefill && (
-				<ButtonInput unstyled type="button" className="vc-addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
+				<ButtonInput type="button" color="link" className="vc-addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
 					<i className="adminfont-copy" aria-hidden="true" />
 					{ prefillLabel }
 				</ButtonInput>
@@ -395,10 +394,10 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			) }
 
 			<div className="vc-addr-actions">
-				<ButtonInput unstyled type="submit" className="admin-btn btn-primary" disabled={ saving }>
+				<ButtonInput type="submit" color="primary" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
 				</ButtonInput>
-				<ButtonInput unstyled type="button" className="admin-btn btn-secondary" onClick={ close }>
+				<ButtonInput type="button" color="secondary" onClick={ close }>
 					{ __( 'Cancel', 'vulocart' ) }
 				</ButtonInput>
 			</div>
@@ -414,7 +413,7 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 	const field = ( key: keyof OrderTracking, text: string, props: { placeholder: string; type?: string; wide?: boolean } ) => (
 		<label className={ `vc-addr-field${ props.wide ? ' is-wide' : '' }` }>
 			<span>{ text }</span>
-			<InputElement type={ props.type ?? 'text' } value={ tracking[ key ] } placeholder={ props.placeholder } onChange={ ( e ) => setTracking( ( current ) => ( { ...current, [ key ]: e.target.value } ) ) } />
+			<input type={ props.type ?? 'text' } value={ tracking[ key ] } placeholder={ props.placeholder } onChange={ ( e ) => setTracking( ( current ) => ( { ...current, [ key ]: e.target.value } ) ) } />
 		</label>
 	);
 
@@ -436,10 +435,10 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 				{ field( 'url', __( 'Tracking link', 'vulocart' ), { placeholder: 'https://', type: 'url', wide: true } ) }
 			</div>
 			<div className="vc-addr-actions">
-				<ButtonInput unstyled type="submit" className="admin-btn btn-primary" disabled={ saving }>
+				<ButtonInput type="submit" color="primary" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : submitLabel }
 				</ButtonInput>
-				<ButtonInput unstyled type="button" className="admin-btn btn-secondary" onClick={ onCancel } disabled={ saving }>
+				<ButtonInput type="button" color="secondary" onClick={ onCancel } disabled={ saving }>
 					{ __( 'Cancel', 'vulocart' ) }
 				</ButtonInput>
 			</div>
@@ -1319,7 +1318,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								) ) }
 							</div>
 						) }
-						<InputElement
+						<input
 							aria-label={ __( 'Add a tag and press Enter', 'vulocart' ) }
 							type="text"
 							className="vulocart-order-tag-input"

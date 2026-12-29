@@ -15,7 +15,7 @@ import axios from 'axios';
 import TaxFields from './TaxFields';
 import { getApiLink } from '@zyra/core';
 import { showErrorToast, showToast, errorMessageOf } from '../../services/rest-errors';
-import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, SaveStatusComponent, SettingToggle, InputElement, SelectElement } from '@zyra/components';
+import { CardComponent, FormGroupWrapperComponent, FormGroupComponent, SaveStatusComponent, SettingToggle } from '@zyra/components';
 import { TextInput, TextAreaInput, SelectInput, ButtonInput, MultiCheckboxInput, FileInput } from '@zyra/inputs';
 import { EmbedCodeSection } from './EmbedCodeSection';
 import { CollapsibleCard } from './CollapsibleCard';
@@ -1499,9 +1499,9 @@ export function ProductEdit( { id }: ProductEditProps ) {
 								) }
 								<p>{ subtype.hint }</p>
 								{ ! isEditMode && (
-									<ButtonInput unstyled
+									<ButtonInput
 										type="button"
-										className="vulocart-type-popover-link"
+										color="link" className="vulocart-type-popover-link"
 										onClick={ () => {
 											setShowTypeMenu( false );
 											bringBackTypeStep();
@@ -1602,7 +1602,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 										{ doneCount }/{ recommendedChecklist.length } { __( 'steps complete', 'vulocart' ) }
 									</span>
 								</div>
-								<ButtonInput unstyled type="button" className="vulocart-progress-close" aria-label={ __( 'Close', 'vulocart' ) } onClick={ () => setShowProgress( false ) }>
+								<ButtonInput type="button" color="quiet-danger" className="vulocart-progress-close icon" aria-label={ __( 'Close', 'vulocart' ) } onClick={ () => setShowProgress( false ) }>
 									<i className="adminfont-close" aria-hidden="true" />
 								</ButtonInput>
 							</header>
@@ -1991,18 +1991,12 @@ export function ProductEdit( { id }: ProductEditProps ) {
 											value={ formData.weight }
 											onChange={ ( value ) => update( { weight: sanitizeNumber( value ) } ) }
 										/>
-										<SelectElement
-											className="vulocart-unit-select"
-											aria-label={ __( 'Weight unit', 'vulocart' ) }
+										<SelectInput
+											type="single-select"
 											value={ formData.weightUnit }
-											onChange={ ( event ) => update( { weightUnit: toWeightUnit( event.target.value ) } ) }
-										>
-											{ WEIGHT_UNITS.map( ( unit ) => (
-												<option key={ unit } value={ unit }>
-													{ unit }
-												</option>
-											) ) }
-										</SelectElement>
+											options={ WEIGHT_UNITS.map( ( unit ) => ( { value: unit, label: unit } ) ) }
+											onChange={ ( value ) => update( { weightUnit: toWeightUnit( String( value ) ) } ) }
+										/>
 									</div>
 								</FormGroupComponent>
 								<FormGroupComponent label={ __( 'Shipping class', 'vulocart' ) } htmlFor="vulocart-product-shipping-class">
@@ -2269,7 +2263,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 												</li>
 											</ul>
 										) }
-										<InputElement
+										<input
 											ref={ previewFileRef }
 											type="file"
 											accept="image/jpeg,image/png,image/gif,image/webp"

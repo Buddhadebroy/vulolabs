@@ -244,3 +244,12 @@
 .settings-input-content:has(.repeater-field-wrapper){
     width: 100% !important;
 }
+
+// TextAreaInput adds `.textarea-input`, which has a border and a fill; this box lies over the highlighted text.
+.rt-textarea.rt-textarea.textarea-input {
+    border: none !important;
+    background: transparent;
+    padding: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
