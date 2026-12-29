@@ -13,7 +13,7 @@ import {
 	CardComponent,
 } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
-import { TableCard } from '../components/TableCard/TableCard';
+import { TableCard } from '@zyra/table';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
 import { displayDate, providerLabel, settingsUrl } from '../services/types';

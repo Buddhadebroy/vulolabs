@@ -14,7 +14,7 @@ import {
 	CardComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { TableCard } from '../components/TableCard/TableCard';
+import { TableCard } from '@zyra/table';
 import { EmptyState, Pill, SamplePreview } from '../components/ui';
 import { goToTab } from '../services/types';
 import { apiDelete, apiGet, apiPost } from '../services/api';

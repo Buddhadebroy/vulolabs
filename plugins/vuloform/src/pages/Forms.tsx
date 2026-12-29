@@ -12,7 +12,7 @@ import {
 	CardComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { TableCard } from '../components/TableCard/TableCard';
+import { TableCard } from '@zyra/table';
 import {
 	EmptyState,
 	IconTile,
