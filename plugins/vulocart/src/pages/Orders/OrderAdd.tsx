@@ -265,6 +265,7 @@ export function OrderAdd() {
 						<div className="vulocart-order-add-search">
 							<i className="adminfont-search" aria-hidden="true" />
 							<input
+								aria-label={ __( 'Search products by name or SKU…', 'vulocart' ) }
 								type="text"
 								value={ productQuery }
 								placeholder={ __( 'Search products by name or SKU…', 'vulocart' ) }
@@ -379,6 +380,7 @@ export function OrderAdd() {
 									<div className="vulocart-order-add-search">
 										<i className="adminfont-search" aria-hidden="true" />
 										<input
+											aria-label={ __( 'Find an existing customer…', 'vulocart' ) }
 											type="text"
 											value={ customerQuery }
 											placeholder={ __( 'Find an existing customer…', 'vulocart' ) }
@@ -436,6 +438,7 @@ export function OrderAdd() {
 							) ) }
 						</div>
 						<input
+							aria-label={ __( 'Add a tag and press Enter', 'vulocart' ) }
 							type="text"
 							className="vulocart-order-tag-input"
 							value={ tagDraft }

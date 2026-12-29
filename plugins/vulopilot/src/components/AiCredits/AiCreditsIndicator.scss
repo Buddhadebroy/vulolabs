@@ -17,33 +17,33 @@
 	margin-top: 0.813rem;
 }
 .ai-credits-balance-panel-icon {
-	width: 64px;
-	height: 64px;
+	width: 4rem;
+	height: 4rem;
 	border-radius: 50%;
 	background: color-mix(in srgb, $theme-color 5%, $background-white);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	margin-bottom: 12px;
+	margin-bottom: 0.75rem;
 
 	i {
-		font-size: 28px;
+		font-size: 1.75rem;
 		color: $theme-color;
 	}
 }
 
 .ai-credits-balance-panel-count {
-	font-size: 40px;
+	font-size: 2.5rem;
 	font-weight: 700;
 	color: $theme-color;
 	line-height: 1;
 }
 
 .ai-credits-balance-panel-label {
-	font-size: 15px;
+	font-size: 0.938rem;
 	font-weight: 600;
 	color: $text-color;
-	margin-bottom: 16px;
+	margin-bottom: 1rem;
 }
 
 .ai-credits-balance-panel-progress {
@@ -66,26 +66,26 @@
 	display: flex;
 	justify-content: space-between;
 	width: 100%;
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: $sub-text-color;
-	margin-bottom: 16px;
+	margin-bottom: 1rem;
 }
 
 .ai-credits-balance-panel-tip {
 	display: flex;
 	align-items: flex-start;
-	gap: 12px;
+	gap: 0.75rem;
 	width: 100%;
-	padding: 14px;
+	padding: 0.875rem;
 	border-radius: 8px;
 	background: color-mix(in srgb, $theme-color 5%, $background-white);
 	text-align: left;
-	margin-bottom: 16px;
+	margin-bottom: 1rem;
 }
 
 .ai-credits-balance-panel-tip-icon {
-	width: 32px;
-	height: 32px;
+	width: 2rem;
+	height: 2rem;
 	flex-shrink: 0;
 	border-radius: 50%;
 	background: color-mix(in srgb, $theme-color 11%, $background-white);
@@ -94,27 +94,27 @@
 	justify-content: center;
 
 	i {
-		font-size: 16px;
+		font-size: 1rem;
 		color: $theme-color;
 	}
 }
 
 .ai-credits-balance-panel-tip-title {
-	font-size: 13px;
+	font-size: 0.812rem;
 	font-weight: 600;
 	color: $text-color;
 	line-height: 1.4;
 }
 
 .ai-credits-balance-panel-tip-desc {
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: $sub-text-color;
 	margin-top: 2px;
 }
 
 .ai-credits-balance-panel-refresh {
-	margin-top: 16px;
-	padding-top: 16px;
+	margin-top: 1rem;
+	padding-top: 1rem;
 	border-top: 1px solid $border-color;
 	width: 100%;
 	display: flex;
@@ -126,12 +126,12 @@
 	border-right: none;
 	border-bottom: none;
 	color: $sub-text-color;
-	font-size: 13px;
+	font-size: 0.812rem;
 	cursor: pointer;
 	text-decoration: underline;
 
 	i {
-		font-size: 13px;
+		font-size: 0.812rem;
 		text-decoration: none;
 	}
 

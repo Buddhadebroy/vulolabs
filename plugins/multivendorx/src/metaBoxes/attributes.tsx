@@ -1,3 +1,4 @@
+import { onKeyActivate } from '@zyra/core';
 import { addFilter, applyFilters } from '@wordpress/hooks';
 import { CardComponent, FormGroupComponent, FormGroupWrapperComponent } from '@zyra/components';
 import {
@@ -294,6 +295,9 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                                 }}
                                             />
                                             <span
+                                                role="button"
+                                                tabIndex={0}
+                                                onKeyDown={onKeyActivate}
                                                 className="admin-badge red adminfont-delete"
                                                 onClick={() => deleteOption(vIndex, oIndex)}
                                             />

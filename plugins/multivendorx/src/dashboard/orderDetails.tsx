@@ -10,7 +10,7 @@ import {
 	TextAreaInput,
 	sendApiResponse,
 } from '@zyra/inputs';
-import { getApiLink, useModules } from '@zyra/core';
+import { onKeyActivate, getApiLink, useModules } from '@zyra/core';
 import {
 	CardComponent,
 	ColumnComponent,
@@ -415,6 +415,9 @@ const OrderDetails: React.FC = () => {
 								{orderData?.number ?? orderId ?? '—'}
 								{!statusSelect && orderData?.status?.trim() && (
 									<div
+										role="button"
+										tabIndex={0}
+										onKeyDown={onKeyActivate}
 										className={`admin-badge badge-${orderData?.status}`}
 										onClick={() => setStatusSelect(true)}
 									>

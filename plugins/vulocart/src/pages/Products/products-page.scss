@@ -4,12 +4,12 @@
 .vulocart-back-link {
 	display: inline-block;
 	margin-bottom: 8px;
-	font-size: 13px;
+	font-size: 0.812rem;
 	text-decoration: none;
 }
 
 .vulocart-edit-page-title {
-	font-size: 22px;
+	font-size: 1.375rem;
 	margin: 0 0 4px;
 }
 
@@ -18,26 +18,26 @@
 	border: 1px solid $color-success;
 	color: color-mix(in srgb, $color-success 75%, $color-black);
 	border-radius: 6px;
-	padding: 10px 14px;
-	margin-bottom: 16px;
-	font-size: 13px;
+	padding: 0.625rem 0.875rem;
+	margin-bottom: 1rem;
+	font-size: 0.812rem;
 }
 
 // --- Add/Edit Product page (WooCommerce/Shopify-style 3-column layout) ---
 
 .vulocart-product-loading {
-	padding: 24px;
+	padding: 1.5rem;
 }
 
 .vulocart-product-edit-page {
-	padding: 16px 20px 40px;
+	padding: 1rem 1.25rem 2.5rem;
 }
 
 .vulocart-product-edit-topbar {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
-	margin-bottom: 16px;
+	margin-bottom: 1rem;
 }
 
 .vulocart-product-edit-grid {
@@ -50,33 +50,33 @@
 .vulocart-product-edit-col {
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	gap: 1rem;
 	min-width: 0;
 }
 
 .vulocart-field-hint {
 	margin: 4px 0 0;
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: $sub-text-color;
 }
 
 .vulocart-subsection-title {
-	font-size: 13px;
+	font-size: 0.812rem;
 	font-weight: 600;
-	margin: 16px 0 2px;
+	margin: 1rem 0 2px;
 }
 
 .vulocart-two-col-fields {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 16px;
+	gap: 1rem;
 }
 
 .vulocart-three-col-fields {
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;
-	gap: 16px;
-	margin-top: 12px;
+	gap: 1rem;
+	margin-top: 0.75rem;
 }
 
 // Left column
@@ -103,12 +103,12 @@
 
 		strong {
 			display: block;
-			font-size: 13px;
+			font-size: 0.812rem;
 		}
 
 		p {
 			margin: 2px 0 0;
-			font-size: 11px;
+			font-size: 0.688rem;
 			color: $text-color-faint;
 		}
 
@@ -303,8 +303,8 @@
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 8px;
-	margin-bottom: 12px;
-	font-size: 12px;
+	margin-bottom: 0.75rem;
+	font-size: 0.75rem;
 }
 
 .vulocart-saved-views-label {
@@ -317,19 +317,19 @@
 	gap: 6px;
 	border: 1px solid $border-color-strong;
 	border-radius: 999px;
-	padding: 3px 6px 3px 10px;
+	padding: 3px 6px 3px 0.625rem;
 
 	button {
 		border: none;
 		background: none;
 		cursor: pointer;
-		font-size: 12px;
+		font-size: 0.75rem;
 		padding: 0;
 	}
 
 	i {
 		cursor: pointer;
-		font-size: 10px;
+		font-size: 0.625rem;
 		color: $text-color-faint;
 
 		&:hover {
@@ -348,8 +348,8 @@
 	border: 1px dashed $border-color-strong;
 	background-color: $background-white;
 	border-radius: 999px;
-	padding: 3px 10px;
-	font-size: 12px;
+	padding: 3px 0.625rem;
+	font-size: 0.75rem;
 	cursor: pointer;
 	color: $text-color-2;
 
@@ -362,14 +362,14 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin: 12px 0;
+	margin: 0.75rem 0;
 
 	button {
 		border: 1px solid $border-color-strong;
 		background: $background-white;
 		border-radius: 999px;
-		padding: 4px 12px;
-		font-size: 12px;
+		padding: 4px 0.75rem;
+		font-size: 0.75rem;
 		cursor: pointer;
 
 		&.is-active {
@@ -381,17 +381,17 @@
 }
 
 .vulocart-embed-code-block {
-	margin-bottom: 16px;
+	margin-bottom: 1rem;
 	border: 1px solid $border-color;
 	border-radius: 6px;
 	overflow: hidden;
 
 	pre {
 		margin: 0;
-		padding: 12px;
+		padding: 0.75rem;
 		background: $color-shadow;
 		color: $color-info-soft;
-		font-size: 12px;
+		font-size: 0.75rem;
 		overflow-x: auto;
 		white-space: pre-wrap;
 		word-break: break-word;
@@ -402,16 +402,16 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 8px 12px;
+	padding: 8px 0.75rem;
 	background: $background-muted;
 	border-bottom: 1px solid $border-color;
-	font-size: 12px;
+	font-size: 0.75rem;
 
 	button {
 		border: 1px solid $border-color-strong;
 		background: $background-white;
 		border-radius: 4px;
-		padding: 2px 10px;
+		padding: 2px 0.625rem;
 		cursor: pointer;
 	}
 }
@@ -767,7 +767,7 @@
 
 	// ---- Top bar: back chip, bold title, quiet subtitle ----
 	.vulocart-product-edit-topbar {
-		top: 32px;
+		top: 2rem;
 		margin: 0 -1rem 1.5rem;
 		padding: 0.875rem 1rem;
 		border-bottom: 1px solid var(--vc-border);
@@ -3212,7 +3212,7 @@
 		.vulocart-preview {
 			position: sticky;
 			z-index: 5;
-			top: 46px;
+			top: 2.875rem;
 		}
 	}
 }

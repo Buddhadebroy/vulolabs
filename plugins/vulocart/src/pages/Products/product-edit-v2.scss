@@ -228,7 +228,7 @@
 			position: sticky;
 			z-index: 4;
 			// Below the admin bar (32px) and the sticky header (about 92px), with a little air.
-			top: calc(32px + var(--vulocart-topbar-height, 5.75rem) + 1rem);
+			top: calc(2rem + var(--vulocart-topbar-height, 5.75rem) + 1rem);
 			// Opaque, in the page colour: the cards below slide under it rather than showing through its gaps.
 			margin: -0.5rem -0.5rem 0;
 			padding: 0.5rem 0.5rem 0.75rem;

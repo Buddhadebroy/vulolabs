@@ -10,7 +10,7 @@ import {
 	NoticeComponent,
 } from '@zyra/components';
 import { TextInput, ButtonInput, ToggleInput } from '@zyra/inputs';
-import { getApiLink, useModules } from '@zyra/core';
+import { onKeyActivate, getApiLink, useModules } from '@zyra/core';
 import { TableCard, TableRow } from '@zyra/table';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters, doAction } from '@wordpress/hooks';
@@ -343,10 +343,16 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 					<div key={method.instance_id} className="shipping-method">
 						<div className="admin-badge yellow">{method.title}</div>
 						<i
+							role="button"
+							tabIndex={0}
+							onKeyDown={onKeyActivate}
 							onClick={() => handleEdit(method, zone)}
 							className="admin-badge blue adminfont-edit"
 						></i>
 						<i
+							role="button"
+							tabIndex={0}
+							onKeyDown={onKeyActivate}
 							onClick={() => handleDelete(method, zone)}
 							className="admin-badge red adminfont-delete"
 						></i>

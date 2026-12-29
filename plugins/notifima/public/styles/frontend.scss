@@ -1,3 +1,4 @@
+@use '@multivendorx/zyra/scss/variables' as z;
 @use '../../src/storefront-config.scss' as *;
 .notifima-popup-overlay {
   margin: 0;
@@ -7,7 +8,7 @@
   background: color-mix(in srgb, $color-shadow 16%, transparent);
   width: 100vw;
   height: 100vh;
-  z-index: 123570;
+  z-index: z.$z-modal;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -25,7 +26,7 @@
 
     .notifima-popup-logo {
       display: block;
-      max-width: 160px;
+      max-width: 10rem;
       height: auto;
       margin: 0 auto 1rem;
     }

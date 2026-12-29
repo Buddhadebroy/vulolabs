@@ -642,6 +642,7 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 						)}
 					</p>
 					<input
+						aria-label={RESTORE_CONFIRM_PHRASE}
 						type="text"
 						className="backups-restore-confirm-input"
 						value={confirmText}

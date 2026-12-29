@@ -1,4 +1,7 @@
-// zyra's `--zyra-*` colours, for pages with a theme of their own (storefront, post editor, emails).
-// Stylesheets `@use` this file instead of importing zyra directly; admin screens use the plugin's config.scss.
+// This plugin's colours outside Zyra's admin screens (storefront, blocks, post editor, popups): the site theme's
+// colour where WordPress has a standard one, else the value after it. Change a colour here, not in the stylesheets.
 
-@forward '@multivendorx/zyra/scss/storefront-colors';
+$color-error: var(--wp--preset--color--vivid-red, #c62f2f);
+$color-info: #1d6fd6;
+$color-on-accent: #fff;
+$color-shadow: #16151d;

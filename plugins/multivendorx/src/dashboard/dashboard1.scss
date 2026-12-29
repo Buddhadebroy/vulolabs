@@ -1,3 +1,4 @@
+@use '@multivendorx/zyra/scss/variables' as z;
 @use '../components/config.scss' as theme;
 @use './dashboardCommon.scss' as *;
 @use '../components/dashboard.scss' as *;
@@ -87,7 +88,7 @@ a {
     left: 0;
     top: 0;
     background: $background-white;
-    z-index: 9999;
+    z-index: z.$z-overlay;
     border-right: $border-light-small;
     transition: all 0.5s ease;
 
@@ -387,7 +388,7 @@ a {
     background: $background-white;
     border-radius: $border-radius-small;
     transition: all 0.3s ease;
-    z-index: 9999;
+    z-index: z.$z-overlay;
 
     .dropdown-header {
         padding: 1rem 1rem 1rem 1.125rem;

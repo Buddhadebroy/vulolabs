@@ -1,3 +1,4 @@
+import { onKeyActivate } from '@zyra/core';
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -186,7 +187,7 @@ const SpmvProducts: React.FC = () => {
 							'Find and add existing marketplace listings to start selling instantly or',
 							'dc-woocommerce-multi-vendor'
 						)}{' '}
-						<span onClick={createAutoDraftProduct}>
+						<span role="button" tabIndex={0} onKeyDown={onKeyActivate} onClick={createAutoDraftProduct}>
 							{__('Create New listing', 'dc-woocommerce-multi-vendor')}
 						</span>
 					</div>
@@ -241,6 +242,9 @@ const SpmvProducts: React.FC = () => {
 										)}
 
 										<div
+											role="button"
+											tabIndex={0}
+											onKeyDown={onKeyActivate}
 											className="admin-btn btn-blue"
 											onClick={() =>
 												duplicateProduct(product)

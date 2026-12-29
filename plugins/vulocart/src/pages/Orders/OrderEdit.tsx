@@ -243,6 +243,7 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 				</select>
 			) : (
 				<input
+					aria-label={ placeholder }
 					autoFocus
 					type={ type }
 					value={ value }
@@ -1319,6 +1320,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							</div>
 						) }
 						<input
+							aria-label={ __( 'Add a tag and press Enter', 'vulocart' ) }
 							type="text"
 							className="vulocart-order-tag-input"
 							value={ tagDraft }

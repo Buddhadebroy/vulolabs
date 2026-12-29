@@ -29,7 +29,7 @@
 
 	"overrides": [
 		{
-			"files": ["**/config.scss", "**/_variables.scss", "**/global.scss", "**/storefront-colors.scss", "**/dashboardConfig.scss"],
+			"files": ["**/config.scss", "**/_variables.scss", "**/global.scss", "**/storefront-config.scss", "**/storefront-colors.scss", "**/dashboardConfig.scss"],
 			"rules": { "color-no-hex": null, "color-named": null, "function-disallowed-list": null }
 		}
 	]

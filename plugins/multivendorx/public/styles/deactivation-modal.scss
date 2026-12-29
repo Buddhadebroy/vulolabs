@@ -1,3 +1,4 @@
+@use '@multivendorx/zyra/scss/variables' as z;
 @use '../../src/storefront-config.scss' as *;
 .modal-wrap {
 	position: fixed;
@@ -5,7 +6,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	z-index: 99999;
+	z-index: z.$z-modal;
 }
 
 .modal-bg {

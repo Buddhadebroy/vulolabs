@@ -1,3 +1,4 @@
+@use '@multivendorx/zyra/scss/variables' as z;
 @use '../../../src/styles/config' as *;
 // Variable products: the Variants card and the live-preview picker, ported 1:1 from the Variable product
 // prototype. Everything is scoped under `.vx` so the prototype's short class names cannot clash with WordPress or
@@ -57,7 +58,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		padding: 8px 14px;
+		padding: 8px 0.875rem;
 		border: 1px solid var(--border);
 		border-radius: 8px;
 		background: $background-white;
@@ -95,9 +96,9 @@
 		}
 
 		&.sm {
-			padding: 5px 10px;
+			padding: 5px 0.625rem;
 			border-radius: 7px;
-			font-size: 12px;
+			font-size: 0.75rem;
 		}
 
 		&[disabled] {
@@ -116,13 +117,13 @@
 
 	.fld {
 		display: block;
-		margin-bottom: 16px;
+		margin-bottom: 1rem;
 
 		> span {
 			display: flex;
 			justify-content: space-between;
 			margin-bottom: 6px;
-			font-size: 12.5px;
+			font-size: 0.781rem;
 			font-weight: 500;
 
 			em {
@@ -136,7 +137,7 @@
 		select,
 		textarea {
 			width: 100%;
-			padding: 8px 10px;
+			padding: 8px 0.625rem;
 			border: 1px solid var(--border);
 			border-radius: 7px;
 			background: $background-white;
@@ -170,7 +171,7 @@
 		}
 
 		b {
-			padding: 8px 10px;
+			padding: 8px 0.625rem;
 			border-left: 1px solid var(--border);
 			background: $background-color;
 			color: var(--muted);
@@ -181,20 +182,20 @@
 	.hint {
 		margin-top: 6px;
 		color: var(--faint);
-		font-size: 11.5px;
+		font-size: 0.719rem;
 	}
 
 	// ---------- options ----------
 	.opt {
-		margin-bottom: 10px;
-		padding: 12px 14px;
+		margin-bottom: 0.625rem;
+		padding: 0.75rem 0.875rem;
 		border: 1px solid var(--border);
 		border-radius: 9px;
 	}
 
 	.opt-head {
 		display: flex;
-		gap: 10px;
+		gap: 0.625rem;
 		align-items: center;
 		justify-content: space-between;
 	}
@@ -212,7 +213,7 @@
 		border-radius: 999px;
 		background: var(--accent-soft);
 		color: var(--accent);
-		font-size: 10.5px;
+		font-size: 0.656rem;
 		font-weight: 500;
 
 		&.def {
@@ -231,13 +232,13 @@
 		display: inline-flex;
 		gap: 6px;
 		align-items: center;
-		padding: 3px 10px 3px 4px;
+		padding: 3px 0.625rem 3px 4px;
 		border-radius: 999px;
 		background: $background-color;
-		font-size: 12px;
+		font-size: 0.75rem;
 
 		&.plain {
-			padding-left: 10px;
+			padding-left: 0.625rem;
 		}
 	}
 
@@ -249,10 +250,10 @@
 	.showas {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 10px;
+		gap: 0.625rem;
 		align-items: center;
-		margin: -4px 0 12px;
-		font-size: 12.5px;
+		margin: -4px 0 0.75rem;
+		font-size: 0.781rem;
 		font-weight: 500;
 	}
 
@@ -260,14 +261,14 @@
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 8px;
-		margin-bottom: 16px;
+		margin-bottom: 1rem;
 	}
 
 	.vstep {
 		display: flex;
-		gap: 10px;
+		gap: 0.625rem;
 		align-items: center;
-		padding: 9px 12px;
+		padding: 9px 0.75rem;
 		border: 1px solid var(--border);
 		border-radius: 9px;
 		color: var(--muted);
@@ -276,21 +277,21 @@
 			display: grid;
 			flex: none;
 			place-items: center;
-			width: 24px;
-			height: 24px;
+			width: 1.5rem;
+			height: 1.5rem;
 			border-radius: 50%;
 			background: $background-color;
-			font-size: 12px;
+			font-size: 0.75rem;
 			font-weight: 700;
 		}
 
 		b {
 			display: block;
-			font-size: 12.5px;
+			font-size: 0.781rem;
 		}
 
 		small {
-			font-size: 11px;
+			font-size: 0.688rem;
 		}
 
 		&.cur {
@@ -328,7 +329,7 @@
 		padding: 2px 0;
 		border: 0;
 		background: none;
-		font-size: 13px;
+		font-size: 0.812rem;
 	}
 
 	.gprice {
@@ -337,12 +338,12 @@
 		justify-content: flex-end;
 
 		.money-in {
-			width: 200px;
+			width: 12.5rem;
 		}
 	}
 
 	tr.in-grp td:nth-child(3) {
-		padding-left: 22px;
+		padding-left: 1.375rem;
 	}
 
 	.mini {
@@ -352,7 +353,7 @@
 		border-radius: 999px;
 		background: $background-color;
 		color: var(--muted);
-		font-size: 10.5px;
+		font-size: 0.656rem;
 
 		&.sale {
 			background: var(--err-soft);
@@ -400,8 +401,8 @@
 		}
 
 		input[type="color"] {
-			width: 28px;
-			height: 28px;
+			width: 1.75rem;
+			height: 1.75rem;
 			padding: 0;
 			border: 0;
 			background: none;
@@ -418,13 +419,13 @@
 
 	.vimgbtn {
 		flex: none;
-		width: 30px;
-		height: 30px;
+		width: 1.875rem;
+		height: 1.875rem;
 		border: 1px dashed var(--accent-line);
 		border-radius: var(--shape);
 		background: var(--accent-soft) center / cover;
 		color: var(--accent);
-		font-size: 14px;
+		font-size: 0.875rem;
 
 		&.has {
 			border-style: solid;
@@ -438,7 +439,7 @@
 		border-radius: 5px;
 		background: none;
 		color: var(--faint);
-		font-size: 18px;
+		font-size: 1.125rem;
 		line-height: 1;
 
 		&:hover {
@@ -449,7 +450,7 @@
 
 	.vadd {
 		width: 100%;
-		padding: 9px 10px;
+		padding: 9px 0.625rem;
 		border: 1px dashed var(--accent-line);
 		border-radius: 8px;
 		outline: 0;
@@ -464,7 +465,7 @@
 	.opt-foot {
 		display: flex;
 		justify-content: space-between;
-		margin-top: 12px;
+		margin-top: 0.75rem;
 	}
 
 	.presets {
@@ -476,11 +477,11 @@
 	}
 
 	.chipbtn {
-		padding: 3px 10px;
+		padding: 3px 0.625rem;
 		border: 1px solid var(--border);
 		border-radius: 999px;
 		background: $background-white;
-		font-size: 12px;
+		font-size: 0.75rem;
 
 		&:hover {
 			border-color: var(--accent);
@@ -492,8 +493,8 @@
 	.sw {
 		display: inline-block;
 		flex: none;
-		width: 20px;
-		height: 20px;
+		width: 1.25rem;
+		height: 1.25rem;
 		border-radius: var(--shape);
 		background-position: center;
 		background-size: cover;
@@ -501,13 +502,13 @@
 		vertical-align: middle;
 
 		&.xs {
-			width: 14px;
-			height: 14px;
+			width: 0.875rem;
+			height: 0.875rem;
 		}
 
 		&.lg {
-			width: 32px;
-			height: 32px;
+			width: 2rem;
+			height: 2rem;
 		}
 	}
 
@@ -528,20 +529,20 @@
 		flex-wrap: wrap;
 		gap: 8px;
 		align-items: center;
-		margin: 16px 0 10px;
+		margin: 1rem 0 0.625rem;
 
 		.sp {
 			flex: 1;
 		}
 
 		&.on {
-			padding: 8px 10px;
+			padding: 8px 0.625rem;
 			border: 1px solid var(--accent-line);
 			border-radius: 8px;
 			background: var(--accent-soft);
 
 			input {
-				width: 84px;
+				width: 5.25rem;
 				padding: 5px 8px;
 				border: 1px solid var(--accent-line);
 				border-radius: 6px;
@@ -550,7 +551,7 @@
 		}
 
 		.money-in {
-			width: 170px;
+			width: 10.625rem;
 		}
 	}
 
@@ -586,7 +587,7 @@
 
 	table.vt {
 		width: 100%;
-		min-width: 640px;
+		min-width: 40rem;
 		border-collapse: collapse;
 	}
 
@@ -596,7 +597,7 @@
 			border-bottom: 1px solid var(--border);
 			background: $background-muted;
 			color: var(--muted);
-			font-size: 10.5px;
+			font-size: 0.656rem;
 			font-weight: 600;
 			letter-spacing: 0.07em;
 			text-align: left;
@@ -615,7 +616,7 @@
 
 		td input.c {
 			width: 100%;
-			min-width: 70px;
+			min-width: 4.375rem;
 			padding: 7px 9px;
 			border: 1px solid var(--border);
 			border-radius: 7px;
@@ -642,7 +643,7 @@
 			.sub {
 				display: block;
 				color: var(--faint);
-				font-size: 11px;
+				font-size: 0.688rem;
 				font-weight: 400;
 			}
 		}
@@ -652,14 +653,14 @@
 		display: grid;
 		place-items: center;
 		overflow: hidden;
-		width: 36px;
-		height: 36px;
+		width: 2.25rem;
+		height: 2.25rem;
 		padding: 0;
 		border: 1px dashed var(--accent-line);
 		border-radius: 7px;
 		background: var(--accent-soft);
 		color: var(--accent);
-		font-size: 16px;
+		font-size: 1rem;
 
 		img {
 			width: 100%;
@@ -676,8 +677,8 @@
 	.switch {
 		position: relative;
 		display: inline-block;
-		width: 32px;
-		height: 18px;
+		width: 2rem;
+		height: 1.125rem;
 
 		input {
 			width: 0;
@@ -697,8 +698,8 @@
 				position: absolute;
 				top: 2px;
 				left: 2px;
-				width: 14px;
-				height: 14px;
+				width: 0.875rem;
+				height: 0.875rem;
 				border-radius: 50%;
 				background: $background-white;
 				transition: 0.15s;
@@ -710,7 +711,7 @@
 		}
 
 		input:checked + i::after {
-			left: 16px;
+			left: 1rem;
 		}
 
 		input:focus-visible + i {
@@ -725,7 +726,7 @@
 		border-radius: 5px;
 		background: none;
 		color: var(--muted);
-		font-size: 13px;
+		font-size: 0.812rem;
 		transition: 0.15s;
 
 		&:hover {
@@ -744,7 +745,7 @@
 	.more-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: 12px;
+		gap: 0.75rem;
 		padding: 6px 4px;
 
 		.fld {
@@ -753,8 +754,8 @@
 	}
 
 	.empty {
-		margin-top: 14px;
-		padding: 26px;
+		margin-top: 0.875rem;
+		padding: 1.625rem;
 		border: 1px dashed var(--border);
 		border-radius: 9px;
 		color: var(--muted);
@@ -764,7 +765,7 @@
 	.warn-line {
 		margin-top: 6px;
 		color: var(--warn);
-		font-size: 11.5px;
+		font-size: 0.719rem;
 	}
 
 	.seg {
@@ -778,7 +779,7 @@
 			border: 0;
 			background: $background-white;
 			color: var(--muted);
-			font-size: 11.5px;
+			font-size: 0.719rem;
 
 			&.on {
 				background: var(--accent-soft);
@@ -791,18 +792,18 @@
 	// ---------- image picker ----------
 	.vx-modal {
 		position: fixed;
-		z-index: 100100;
+		z-index: z.$z-modal;
 		inset: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 16px;
+		padding: 1rem;
 		background: color-mix(in srgb, $color-shadow 45%, transparent);
 	}
 
 	.mbox {
 		overflow: auto;
-		width: min(560px, 100%);
+		width: min(35rem, 100%);
 		max-height: 86vh;
 		border-radius: 12px;
 		background: $background-white;
@@ -814,30 +815,30 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 14px 18px;
+		padding: 0.875rem 1.125rem;
 		border-bottom: 1px solid var(--border);
 
 		b {
-			font-size: 15px;
+			font-size: 0.938rem;
 		}
 	}
 
 	.mbody {
-		padding: 18px;
+		padding: 1.125rem;
 	}
 
 	.mfoot {
 		display: flex;
 		gap: 8px;
 		justify-content: flex-end;
-		padding: 12px 18px;
+		padding: 0.75rem 1.125rem;
 		border-top: 1px solid var(--border);
 	}
 
 	.pick-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		gap: 10px;
+		gap: 0.625rem;
 	}
 
 	.pick {
@@ -875,20 +876,20 @@
 		display: flex;
 		gap: 8px;
 		align-items: center;
-		margin-top: 14px;
-		font-size: 12.5px;
+		margin-top: 0.875rem;
+		font-size: 0.781rem;
 	}
 
 	// ---------- preview variant picker ----------
 	.pv-thumbs {
 		display: flex;
 		gap: 6px;
-		margin-bottom: 10px;
+		margin-bottom: 0.625rem;
 
 		button {
 			overflow: hidden;
-			width: 42px;
-			height: 42px;
+			width: 2.625rem;
+			height: 2.625rem;
 			padding: 0;
 			border: 1px solid var(--border);
 			border-radius: 6px;
@@ -911,31 +912,31 @@
 		display: flex;
 		gap: 8px;
 		align-items: baseline;
-		margin-bottom: 10px;
-		font-size: 16px;
+		margin-bottom: 0.625rem;
+		font-size: 1rem;
 		font-weight: 700;
 
 		s {
 			color: var(--faint);
-			font-size: 13px;
+			font-size: 0.812rem;
 			font-weight: 400;
 		}
 
 		.none {
 			color: var(--faint);
-			font-size: 13px;
+			font-size: 0.812rem;
 			font-weight: 400;
 		}
 	}
 
 	.pv-opt {
-		margin-bottom: 11px;
+		margin-bottom: 0.688rem;
 	}
 
 	.pv-ol {
 		margin-bottom: 6px;
 		color: var(--muted);
-		font-size: 12px;
+		font-size: 0.75rem;
 
 		b {
 			color: var(--text);
@@ -963,12 +964,12 @@
 
 	.pv-btn {
 		position: relative;
-		min-width: 38px;
-		padding: 5px 12px;
+		min-width: 2.375rem;
+		padding: 5px 0.75rem;
 		border: 1px solid var(--border);
 		border-radius: 7px;
 		background: $background-white;
-		font-size: 12px;
+		font-size: 0.75rem;
 
 		&.on {
 			border-color: var(--text);
@@ -1002,8 +1003,8 @@
 	}
 
 	.pv-stock {
-		margin: 2px 0 10px;
-		font-size: 12px;
+		margin: 2px 0 0.625rem;
+		font-size: 0.75rem;
 
 		&.ok {
 			color: var(--ok);

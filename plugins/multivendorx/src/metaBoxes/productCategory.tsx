@@ -1,3 +1,4 @@
+import { onKeyActivate } from '@zyra/core';
 /* global multivendorxAppLocalizer */
 import { applyFilters, addFilter } from '@wordpress/hooks';
 import React, { useEffect, useState, useRef } from 'react';
@@ -68,7 +69,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 		return (
 			<>
 				{cat && (
-					<span onClick={() => handlePathClick('category')}>
+					<span role="button" tabIndex={0} onKeyDown={onKeyActivate} onClick={() => handlePathClick('category')}>
 						{cat.name}
 					</span>
 				)}
@@ -76,7 +77,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 				{sub && (
 					<>
 						{' / '}
-						<span onClick={() => handlePathClick('sub')}>
+						<span role="button" tabIndex={0} onKeyDown={onKeyActivate} onClick={() => handlePathClick('sub')}>
 							{sub.name}
 						</span>
 					</>
@@ -245,6 +246,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 		return (
 			<li className={category.parent === 0 ? 'category' : 'sub-category'}>
 				<input
+					aria-label={category.name}
 					type="checkbox"
 					checked={selectedCats.includes(category.id)}
 					onChange={() => toggleCategory(category.id)}
@@ -322,6 +324,9 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 								{treeData.map((cat) => (
 									<React.Fragment key={cat.id}>
 										<li
+											role="button"
+											tabIndex={0}
+											onKeyDown={onKeyActivate}
 											className={`category ${
 												selectedCat === cat.id
 													? 'radio-select-active'
@@ -348,6 +353,9 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 															key={sub.id}
 														>
 															<li
+																role="button"
+																tabIndex={0}
+																onKeyDown={onKeyActivate}
 																className={`sub-category ${
 																	selectedSub ===
 																	sub.id
@@ -384,6 +392,9 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 																				child
 																			) => (
 																				<li
+																					role="button"
+																					tabIndex={0}
+																					onKeyDown={onKeyActivate}
 																					key={
 																						child.id
 																					}

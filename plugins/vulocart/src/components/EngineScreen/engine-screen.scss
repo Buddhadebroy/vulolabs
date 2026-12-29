@@ -8,7 +8,7 @@ $engine-muted: $sub-text-color;
 .vulocart-engine-page {
 	padding: 1rem 0 2.5rem;
 	color: $text-color;
-	font-size: 14px;
+	font-size: 0.875rem;
 
 	// Free's own pages (vulocart-ai-settings, ...) and every Pro module wrap their
 	// content in one div; the heading becomes the card title, not a page <h1>.

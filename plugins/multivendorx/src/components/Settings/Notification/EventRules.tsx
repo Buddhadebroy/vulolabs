@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useEffect, useMemo, useState } from 'react';
 import './EventRules.scss';
-import { getApiLink } from '@zyra/core';
+import { onKeyActivate, getApiLink } from '@zyra/core';
 import { FormGroupWrapperComponent, FormGroupComponent, PopupComponent, ColumnComponent } from '@zyra/components';
 import {
 	TextInput,
@@ -657,6 +657,9 @@ const EventRules: React.FC = () => {
 								<div className="tag-list">
 									{systemTags.map((tag, idx) => (
 										<span
+											role="button"
+											tabIndex={0}
+											onKeyDown={onKeyActivate}
 											key={idx}
 											className="tag-item"
 											onClick={() => insertAtCursor(tag)}
@@ -706,6 +709,9 @@ const EventRules: React.FC = () => {
 											<i className={cfg.icon}></i>
 											<span>{cfg.label}</span>
 											<i
+												role="button"
+												tabIndex={0}
+												onKeyDown={onKeyActivate}
 												onClick={() =>
 													toggleChannel(
 														editingNotification,
@@ -733,6 +739,9 @@ const EventRules: React.FC = () => {
 											<i className={icon}></i>
 											<span>{r.label}</span>
 											<i
+												role="button"
+												tabIndex={0}
+												onKeyDown={onKeyActivate}
 												onClick={() =>
 													toggleRecipient(
 														editingNotification,

@@ -13,15 +13,15 @@
 // Scoped to `body.admin-bar`, the class WordPress itself adds only when the admin bar is shown, so
 // this doesn't shift the popup for logged-out/toolbar-hidden contexts where there's nothing to clear.
 body.admin-bar .popup.popup-drawer .popup-content[data-position^="slide-"] {
-    top: 32px !important; // #wpadminbar's own desktop height
-    height: calc(100vh - 32px) !important;
-    max-height: calc(100vh - 32px) !important;
+    top: 2rem !important; // #wpadminbar's own desktop height
+    height: calc(100vh - 2rem) !important;
+    max-height: calc(100vh - 2rem) !important;
 
     // #wpadminbar grows to 46px below WP core's own 782px admin-bar breakpoint.
     @media screen and (max-width: 782px) {
-        top: 46px !important;
-        height: calc(100vh - 46px) !important;
-        max-height: calc(100vh - 46px) !important;
+        top: 2.875rem !important;
+        height: calc(100vh - 2.875rem) !important;
+        max-height: calc(100vh - 2.875rem) !important;
     }
 }
 

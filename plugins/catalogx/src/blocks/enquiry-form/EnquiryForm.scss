@@ -1,3 +1,4 @@
+@use '@multivendorx/zyra/scss/variables' as z;
 @use '../../storefront-config.scss' as *;
 // popup styele
 .catalogx-modal {
@@ -26,7 +27,7 @@
         background: color-mix(in srgb, $color-shadow 50%, transparent);
         width: 100vw;
         height: 100vh;
-        z-index: 123570;
+        z-index: z.$z-modal;
         display: flex;
         align-items: center;
         justify-content: center;

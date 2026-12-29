@@ -249,7 +249,7 @@ function TaxRatesEditor() {
 							onChange={ setCurrent }
 						/>
 						<div className="vulocart-taxrates-newclass">
-							<input type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
+							<input aria-label={ __( 'New class, e.g. Digital goods', 'vulocart' ) } type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
 							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Add class', 'vulocart' ), color: 'purple', onClick: addClass, disabled: '' === newClass.trim() } } />
 						</div>
 					</div>

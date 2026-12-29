@@ -1,6 +1,6 @@
 /* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { getApiLink } from '@zyra/core';
+import { onKeyActivate, getApiLink } from '@zyra/core';
 import { SkeletonComponent } from '@zyra/components';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
@@ -92,6 +92,9 @@ const Notifications: React.FC<NotificationsProps> = ({ type }) => {
 		return notifications.map((item, idx) => (
 			<li key={idx}>
 				<div
+					role="button"
+					tabIndex={0}
+					onKeyDown={onKeyActivate}
 					className="item"
 					onClick={() => handleNotificationClick(item.id)}
 				>
