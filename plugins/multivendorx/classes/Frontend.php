@@ -502,7 +502,7 @@ class Frontend {
 
             if ( ! headers_sent() ) {
                 $secure       = ( 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME ) );
-                $cookie_value = filter_input( INPUT_COOKIE, $cookie_id );
+                $cookie_value = sanitize_text_field( (string) filter_input( INPUT_COOKIE, $cookie_id, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 
                 if ( ! $cookie_value ) {
                     $cookie_value = uniqid( 'multivendorx_cookie', true );
@@ -542,7 +542,7 @@ class Frontend {
         }
 
         $user_id     = MultiVendorX()->current_user_id;
-        $user_cookie = filter_input( INPUT_COOKIE, '_multivendorx_user_cookie_' . $user_id );
+        $user_cookie = sanitize_text_field( (string) filter_input( INPUT_COOKIE, '_multivendorx_user_cookie_' . $user_id, FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 
         $geolocation_enabled = in_array(
             'enable_visitor_geolocation',

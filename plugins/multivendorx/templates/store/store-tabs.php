@@ -28,7 +28,7 @@ $current_tab      = 'products'; // Default.
 $sidebar_position = MultiVendorX()->setting->get_setting( 'store_sidebar', array() );
 
 $current_tab = 'products';
-$tab         = sanitize_key( filter_input( INPUT_GET, 'tab' ) ?? '' );
+$tab         = sanitize_key( (string) filter_input( INPUT_GET, 'tab', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
 // Plain permalink.
 if ( $tab ) {
     $current_tab = $tab;

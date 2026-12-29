@@ -335,8 +335,8 @@ class StripeConnect {
      * Handle Stripe OAuth callback
      */
     public function handle_oauth_callback() {
-        $code  = sanitize_text_field( filter_input( INPUT_GET, 'code', FILTER_DEFAULT ) );
-        $state = sanitize_text_field( filter_input( INPUT_GET, 'state', FILTER_DEFAULT ) );
+        $code  = sanitize_text_field( (string) filter_input( INPUT_GET, 'code', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
+        $state = sanitize_text_field( (string) filter_input( INPUT_GET, 'state', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) );
         if ( ! $code || ! $state ) {
             wp_redirect( $this->get_redirect_url( 'error', 'stripe_oauth' ) );
             exit;
