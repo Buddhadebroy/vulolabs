@@ -68,6 +68,11 @@ class Util {
 		$conditions = array();
 		$values     = array();
 
+		if ( isset( $args['id'] ) ) {
+			$conditions[] = 'ID = %d';
+			$values[]     = absint( $args['id'] );
+		}
+
 		if ( ! empty( $args['store_ids'] ) ) {
 			$ids          = array_map( 'intval', (array) $args['store_ids'] );
 			$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );

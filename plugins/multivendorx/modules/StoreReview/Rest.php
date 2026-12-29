@@ -482,8 +482,9 @@ class Rest extends \WP_REST_Controller {
             }
 
             // Fetch review info (replace this with your correct util function).
-            $review = reset( Util::query_reviews( array( 'id' => $id ) ) );
-            if ( ! $review ) {
+            $reviews = Util::query_reviews( array( 'review_id' => $id ) );
+            $review  = reset( $reviews );
+            if ( ! $review || (int) $review['review_id'] !== $id ) {
                 return new \WP_Error(
                     'not_found',
                     __( 'Review not found', 'dc-woocommerce-multi-vendor' ),
@@ -536,19 +537,21 @@ class Rest extends \WP_REST_Controller {
             // 💾 Save to DB (replace with your helper function).
             $updated = Util::update_review( $id, $data_to_update );
 
-            $store = new Store( $review->store_id );
-            $user  = get_user_by( 'id', $review->customer_id );
-            do_action(
-                'multivendorx_notify_review_reply',
-                'review_reply',
-                array(
-                    'customer_email' => $user->user_email,
-					'customer_phone' => get_user_meta( $review->customer_id, 'billing_phone', true ),
-                    'store_name'     => $store->exists() ? $store->get( Utill::STORE_SETTINGS_KEYS['name'] ) : '',
-                    'customer_name'  => $user->display_name,
-                    'category'       => 'activity',
-                )
-            );
+            $store = new Store( $review['store_id'] );
+            $user  = get_user_by( 'id', $review['customer_id'] );
+            if ( $user ) {
+                do_action(
+                    'multivendorx_notify_review_reply',
+                    'review_reply',
+                    array(
+                        'customer_email' => $user->user_email,
+                        'customer_phone' => get_user_meta( $user->ID, 'billing_phone', true ),
+                        'store_name'     => $store->exists() ? $store->get( Utill::STORE_SETTINGS_KEYS['name'] ) : '',
+                        'customer_name'  => $user->display_name,
+                        'category'       => 'activity',
+                    )
+                );
+            }
 
             if ( ! $updated ) {
                 return rest_ensure_response( array( 'success' => false ) );
