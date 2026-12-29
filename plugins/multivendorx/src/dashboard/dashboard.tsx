@@ -616,7 +616,7 @@ const Dashboard: React.FC = () => {
 									barCategoryGap="20%"
 								>
 									<CartesianGrid
-										stroke="#f0f0f0"
+										stroke="var(--color-on-accent)"
 										vertical={false}
 									/>
 									<XAxis
@@ -627,7 +627,7 @@ const Dashboard: React.FC = () => {
 									<YAxis axisLine={false} tickLine={false} />
 									<Tooltip
 										contentStyle={{
-											background: '#fff',
+											background: 'var(--background-white)',
 											border: 'none',
 											borderRadius: '0.188rem',
 											boxShadow:
@@ -864,7 +864,7 @@ const Dashboard: React.FC = () => {
 											formatCurrency(value)
 										}
 										contentStyle={{
-											backgroundColor: '#fff',
+											backgroundColor: 'var(--color-on-accent)',
 											borderRadius: '0.5rem',
 											border: '0.063rem solid #ddd',
 										}}

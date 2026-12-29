@@ -516,7 +516,7 @@ const PRODUCT_STATUSES = ['published', 'draft', 'archived'];
 const LAYOUT_KEY = 'vulocart_products_layout';
 
 /** Soft tile colours for products without a photo: one per product, from its id. */
-const TILES = ['#e7f3ec', '#efe6dc', '#fdf1e3', '#e6edfb', '#efece4', '#eeeff3', '#f5e8ef', '#f6f0dc'];
+const TILES = ['var(--color-success-soft)', 'var(--color-orange-soft)', 'var(--color-warning-soft)', 'var(--color-info-soft)', 'var(--border-color)', 'var(--background-color)', 'var(--color-pink-soft)', 'var(--color-warning-soft)'];
 
 type Pill = {
 	id: string;

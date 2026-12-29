@@ -82,8 +82,8 @@ const AccessibilityHistorySample = () => {
 					<svg viewBox="0 0 300 100" preserveAspectRatio="none" className="vp-a11y-trend-chart">
 						<defs>
 							<linearGradient id="vp-a11y-trend-fill" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="0" stopColor="#079455" stopOpacity="0.18" />
-								<stop offset="1" stopColor="#079455" stopOpacity="0" />
+								<stop offset="0" stopColor="var(--color-success)" stopOpacity="0.18" />
+								<stop offset="1" stopColor="var(--color-success)" stopOpacity="0" />
 							</linearGradient>
 						</defs>
 						{[25, 50, 75].map((y) => (

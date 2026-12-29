@@ -557,7 +557,7 @@ const SlowPagesTab = () => {
 									{
 										label: __('Remaining', 'vulopilot'),
 										value: 100 - (displayScore ?? 0),
-										color: '#e5e7eb',
+										color: 'var(--text-color-faint)',
 									},
 								]}
 							/>

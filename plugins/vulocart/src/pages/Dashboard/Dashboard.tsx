@@ -86,11 +86,11 @@ const OFFLINE_METHODS = [ 'manual', 'bank-transfer', 'cash-on-delivery' ];
 
 /** Soft backgrounds for initials and product tiles: colour in surfaces, never in buttons. */
 const PASTELS = [
-	[ '#efe9fe', '#5007aa' ],
-	[ '#e3f4ea', '#12804a' ],
-	[ '#fdf0dc', '#b45309' ],
-	[ '#e5eefc', '#1d6fd6' ],
-	[ '#fde8ee', '#b4235a' ],
+	[ 'color-mix(in srgb, var(--color-primary) 7%, var(--background-white))', 'var(--color-primary)' ],
+	[ 'var(--color-success-soft)', 'var(--color-success)' ],
+	[ 'var(--color-warning-soft)', 'var(--color-warning)' ],
+	[ 'var(--color-info-soft)', 'var(--color-info)' ],
+	[ 'var(--color-pink-soft)', 'var(--color-pink)' ],
 ];
 
 /** Reads the chosen reporting range (in days) from localStorage, defaulting to 30. */
@@ -298,8 +298,8 @@ function Trend( { series, previous, currency, range, lastOrderAt }: { series: Po
 			>
 				<defs>
 					<linearGradient id="vcd-area" x1="0" x2="0" y1="0" y2="1">
-						<stop offset="0" stopColor="#5007aa" stopOpacity="0.12" />
-						<stop offset="1" stopColor="#5007aa" stopOpacity="0" />
+						<stop offset="0" stopColor="var(--color-primary)" stopOpacity="0.12" />
+						<stop offset="1" stopColor="var(--color-primary)" stopOpacity="0" />
 					</linearGradient>
 				</defs>
 				{ [ 1, 2, 3 ].map( ( step ) => (

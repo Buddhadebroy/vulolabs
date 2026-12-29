@@ -9,11 +9,11 @@ import './SeoVisibility.scss';
 
 /** Inert example rows, clearly not real numbers. */
 const DUMMY_SOURCES = [
-	{ label: __('Organic search', 'vulopilot'), sessions: 5491, percent: 44, color: '#3157d5' },
-	{ label: __('Direct', 'vulopilot'), sessions: 2870, percent: 23, color: '#7c52d0' },
-	{ label: __('Referral', 'vulopilot'), sessions: 1622, percent: 13, color: '#2bb08f' },
-	{ label: __('Organic social', 'vulopilot'), sessions: 1123, percent: 9, color: '#e3a53f' },
-	{ label: __('AI referrals', 'vulopilot'), sessions: 374, percent: 3, color: '#43a0d0' },
+	{ label: __('Organic search', 'vulopilot'), sessions: 5491, percent: 44, color: 'var(--color-info)' },
+	{ label: __('Direct', 'vulopilot'), sessions: 2870, percent: 23, color: 'var(--color-primary)' },
+	{ label: __('Referral', 'vulopilot'), sessions: 1622, percent: 13, color: 'var(--color-teal)' },
+	{ label: __('Organic social', 'vulopilot'), sessions: 1123, percent: 9, color: 'var(--color-warning)' },
+	{ label: __('AI referrals', 'vulopilot'), sessions: 374, percent: 3, color: 'var(--color-info)' },
 ];
 
 /** Google Analytics sessions by channel. */

@@ -167,7 +167,7 @@ const IndexNowPanel = () => {
 										)
 							}
 							// Zyra palette green, as this codebase's other `.is-good` rules mirror it.
-							borderColor={apiKey ? '#16a34a' : undefined}
+							borderColor={apiKey ? 'var(--color-success)' : undefined}
 							action={
 								<span className={`admin-badge ${apiKey ? 'green' : 'blue'}`}>
 									{apiKey ? __('Active', 'vulopilot') : __('Inactive', 'vulopilot')}

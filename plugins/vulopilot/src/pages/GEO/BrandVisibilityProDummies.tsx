@@ -78,28 +78,28 @@ export const AuthorityTrendsDummy = ({ onClick }: DummyCardProps) => (
 					type="monotone"
 					dataKey="authority"
 					name={__('Authority', 'vulopilot')}
-					stroke="#F59E0B"
+					stroke="var(--color-warning)"
 					dot={false}
 				/>
 				<Line
 					type="monotone"
 					dataKey="brand"
 					name={__('Brand', 'vulopilot')}
-					stroke="#4B227A"
+					stroke="var(--color-primary)"
 					dot={false}
 				/>
 				<Line
 					type="monotone"
 					dataKey="entity"
 					name={__('Entity', 'vulopilot')}
-					stroke="#EF4444"
+					stroke="var(--color-error)"
 					dot={false}
 				/>
 				<Line
 					type="monotone"
 					dataKey="trust"
 					name={__('Trust', 'vulopilot')}
-					stroke="#00EED0"
+					stroke="var(--color-secondary)"
 					dot={false}
 				/>
 			</LineChart>

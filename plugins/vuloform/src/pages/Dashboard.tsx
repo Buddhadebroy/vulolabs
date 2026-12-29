@@ -117,8 +117,8 @@ const TrendChart = ({ series }: { series: Point[] }) => {
 				<svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true">
 					<defs>
 						<linearGradient id="vf-area" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0%" stopColor="#5007aa" stopOpacity="0.16" />
-							<stop offset="100%" stopColor="#5007aa" stopOpacity="0" />
+							<stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.16" />
+							<stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0" />
 						</linearGradient>
 					</defs>
 					<path d={`${receivedPath} L ${x(count - 1)} 190 L ${x(0)} 190 Z`} fill="url(#vf-area)" />
