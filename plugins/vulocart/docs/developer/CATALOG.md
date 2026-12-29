@@ -38,7 +38,7 @@ The editor decides which cards a type needs from `src/pages/Products/typeProfile
 `Controllers\ProductTypes` decides whether a product can be bought right now:
 
 - Free sells `physical` and `digital` (`FREE_TYPES`). Every other type needs the vulocart-pro module in `PRO_REQUIRED` (a subscription needs `recurring-billing`, a booking `bookings`, and so on).
-- Some subtypes need a module too (`SUBTYPE_MODULES`): Variable needs `product-variants`, Pre-order and Made to order `pre-orders`, Software & keys `licensing`.
+- Some subtypes need a module too (`SUBTYPE_MODULES`): Variable needs `product-variants`, Pre-order and Made to order `pro` (VuloCart Pro, licensed: pre-orders are not a module), Software & keys `licensing`.
 - `purchase_block_reason( $product )` returns the reason a product cannot be bought, or null. The cart asks it when a line is added and checks every line again before payment and before the order is written, so a store never sells something nothing will deliver.
 - Creating a product of a locked type or subtype is refused (403). Existing ones stay as they are and can be edited, but not bought. Nothing is deleted.
 - `is_coming_soon( $type )` is true when Pro is licensed but no installed plugin has the module.

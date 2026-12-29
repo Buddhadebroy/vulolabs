@@ -51,7 +51,18 @@
 
 		return window.vulocartRequest( path, init ).then( function ( response ) {
 			if ( ! response.ok ) {
-				throw new Error( 'HTTP ' + response.status );
+				return response
+					.json()
+					.catch( function () {
+						return {};
+					} )
+					.then( function ( body ) {
+						var error = new Error( 'HTTP ' + response.status );
+
+						// A refusal the shopper can act on ("Only 3 of that option are left."); server errors stay generic.
+						error.shopperMessage = response.status < 500 && body && 'string' === typeof body.message ? body.message : '';
+						throw error;
+					} );
 			}
 
 			return response.json();
@@ -268,7 +279,7 @@
 	function initCart( root ) {
 		applyThemeTokens( root );
 		var data = config();
-		var state = { cart: null, shipping: null, error: false, busy: false, focus: '' };
+		var state = { cart: null, shipping: null, error: false, busy: false, focus: '', notice: '' };
 				var live = h( 'div', { className: 'screen-reader-text', role: 'status', 'aria-live': 'polite' } );
 
 		root.appendChild( live );
@@ -319,11 +330,13 @@
 				.then( function ( cart ) {
 					state.cart = cart;
 					state.error = false;
+					state.notice = '';
 					emit();
 					announce( message );
 				} )
-				.catch( function () {
-					announce( __( 'Could not update your cart. Please try again.', 'vulocart' ) );
+				.catch( function ( error ) {
+					state.notice = ( error && error.shopperMessage ) || __( 'Could not update your cart. Please try again.', 'vulocart' );
+					announce( state.notice );
 					return load();
 				} )
 				.then( function () {
@@ -465,6 +478,7 @@
 						'section',
 						{ className: 'vulocart-cart__items', 'aria-label': __( 'Cart items', 'vulocart' ) },
 						h( 'p', { className: 'vulocart-cart__count', text: sprintf( _n( '%d item', '%d items', count, 'vulocart' ), count ) } ),
+						state.notice ? h( 'p', { className: 'vulocart-notice vulocart-cart__notice', text: state.notice } ) : null,
 						h( 'ul', { className: 'vulocart-cart__list' }, cart.items.map( itemRow ) )
 					),
 					summary()
