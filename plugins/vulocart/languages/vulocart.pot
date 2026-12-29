@@ -309,7 +309,7 @@ msgstr ""
 msgid "Embeddings are not available through VuloCloud AI yet."
 msgstr ""
 
-#: classes/AI/ConnectBrokerCallbackHandler.php:37
+#: classes/AI/VuloCloudConnection.php:46
 msgid "You do not have permission to do this."
 msgstr ""
 

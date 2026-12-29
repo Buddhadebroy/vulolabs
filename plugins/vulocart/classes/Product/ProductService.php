@@ -151,6 +151,10 @@ class ProductService {
         if ( ! $had ) {
             $module = (string) \VuloCart\RestAPI\Controllers\ProductTypes::subtype_module( $type, $subtype );
 
+            if ( 'pro' === $module ) {
+                throw new ProductRuleViolation( esc_html__( 'This kind of product needs VuloCart Pro.', 'vulocart' ) );
+            }
+
             throw new ProductRuleViolation(
                 esc_html(
                     sprintf(

@@ -13,7 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Variable products on the storefront: product cards read "From $17" and open the product page (no one-tap add,
- * since an option must be chosen), and the product page gets one dropdown per option inside the purchase block.
+ * since an option must be chosen), and the product page gets the option picker inside the purchase block: swatches,
+ * buttons or a dropdown per option, as the product's "Show as" says.
  * The picker fills the hidden `variant_id` field the add-to-cart script sends as `item_data`; `Checkout` checks it.
  *
  * @class       Frontend class
@@ -107,7 +108,8 @@ class Frontend {
     }
 
     /**
-     * Puts the option dropdowns inside the purchase block of a Variable product.
+     * Puts the option picker inside the purchase block of a Variable product: colour or image swatches, buttons or a
+     * dropdown per option, as the product's "Show as" says, starting on its default variant.
      *
      * @param string    $content Rendered block.
      * @param array     $parsed  Parsed block.
@@ -127,9 +129,22 @@ class Frontend {
             return $content;
         }
 
-        $options  = $this->util->get_options( (int) $product->id );
+        $config   = $this->util->get_config( (int) $product->id );
+        $options  = Util::active_options( $config['options'] );
         $currency = $product->currency ? $product->currency : ProductView::default_currency();
         $variants = array();
+        $default  = null;
+
+        // A value's own picture (an image swatch) stands in for variants without a photo of their own.
+        $value_images = array();
+
+        foreach ( $options as $option ) {
+            foreach ( 'image' === $option['show_as'] ? $option['values'] : array() as $value ) {
+                if ( ! empty( $value['image_id'] ) ) {
+                    $value_images[ $option['name'] ][ $value['label'] ] = (int) $value['image_id'];
+                }
+            }
+        }
 
         foreach ( $this->util->list_for_product( (int) $product->id ) as $row ) {
             // A variant that is off is hidden from the store; one without a price cannot be sold.
@@ -137,28 +152,47 @@ class Frontend {
                 continue;
             }
 
-            $left = Util::for_sale( $row )['stock_quantity'];
+            $left   = Util::for_sale( $row )['stock_quantity'];
+            $values = (array) json_decode( (string) $row['attribute_values'], true );
+            $image  = (int) $row['image_id'];
+
+            foreach ( $image ? array() : $values as $name => $label ) {
+                $image = $image ? $image : ( $value_images[ $name ][ $label ] ?? 0 );
+            }
+
+            $choice = array(
+                'id'        => (int) $row['id'],
+                'values'    => $values,
+                'price'     => ProductView::money( ProductView::shown_price( (float) Util::price_for( $row, $product ), $product ), $currency ),
+                'available' => Util::is_sellable( $row ),
+                'left'      => null === $left ? null : (int) $left,
+            );
+
+            if ( Util::effective_price( $row ) < (float) $row['price'] ) {
+                $choice['regular'] = ProductView::money( ProductView::shown_price( (float) Util::price_for( array( 'sale_price' => null ) + $row, $product ), $product ), $currency );
+            }
+
+            if ( '' !== trim( (string) $row['note'] ) ) {
+                $choice['note'] = (string) $row['note'];
+            }
+
+            if ( $image && wp_get_attachment_image_url( $image, 'large' ) ) {
+                $choice['image'] = (string) wp_get_attachment_image_url( $image, 'large' );
+            }
 
             /**
              * `vulocart_variant_choice` - what the picker knows of a variant. Add `note`, a sentence shown when it is chosen,
              * or `cta`, the text of the add button while it is.
              *
-             * @param array<string, mixed>             $choice  `id`, `values`, `price`, `available`, `left`.
+             * @param array<string, mixed>             $choice  `id`, `values`, `price`, `available`, `left`, and `regular`, `note`, `image` when it has them.
              * @param array<string, mixed>             $row     Variant row.
              * @param \VuloCart\Product\Product $product Its product.
              */
-            $variants[] = apply_filters(
-                'vulocart_variant_choice',
-                array(
-                    'id'        => (int) $row['id'],
-                    'values'    => (array) json_decode( (string) $row['attribute_values'], true ),
-                    'price'     => ProductView::money( ProductView::shown_price( (float) Util::price_for( $row, $product ), $product ), $currency ),
-                    'available' => Util::is_sellable( $row ),
-                    'left'      => null === $left ? null : (int) $left,
-                ),
-                $row,
-                $product
-            );
+            $variants[] = apply_filters( 'vulocart_variant_choice', $choice, $row, $product );
+
+            if ( (string) $row['variant_key'] === (string) $config['default_variant'] && $choice['available'] ) {
+                $default = $values;
+            }
         }
 
         if ( ! $options || ! $variants ) {
@@ -174,23 +208,50 @@ class Frontend {
             /* translators: %d: units left. */
             'left'    => __( 'Only %d left', 'vulocart' ),
             'none'    => __( 'This combination is not available.', 'vulocart' ),
+            'regular' => __( 'Regular price', 'vulocart' ),
         );
 
         ob_start();
         ?>
-		<div class="vulocart-variant-picker" data-vulocart-variants="<?php echo esc_attr( (string) wp_json_encode( $variants ) ); ?>" data-labels="<?php echo esc_attr( (string) wp_json_encode( $labels ) ); ?>">
+		<div class="vulocart-variant-picker is-<?php echo esc_attr( 'square' === $config['swatch_shape'] ? 'square' : 'round' ); ?>" data-vulocart-variants="<?php echo esc_attr( (string) wp_json_encode( $variants ) ); ?>" data-labels="<?php echo esc_attr( (string) wp_json_encode( $labels ) ); ?>"<?php echo $default ? ' data-default="' . esc_attr( (string) wp_json_encode( $default ) ) . '"' : ''; ?>>
 			<?php foreach ( $options as $index => $option ) : ?>
-				<label class="vulocart-variant-picker__field">
-					<span><?php echo esc_html( $option['name'] ); ?></span>
-					<select data-variant-option="<?php echo esc_attr( $option['name'] ); ?>">
-						<?php if ( count( $option['values'] ) > 1 ) : ?>
-							<option value=""><?php echo esc_html( $labels['choose'] ); ?></option>
-						<?php endif; ?>
-						<?php foreach ( $option['values'] as $value ) : ?>
-							<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $value ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</label>
+				<?php if ( 'dropdown' === $option['show_as'] ) : ?>
+					<label class="vulocart-variant-picker__field">
+						<span><?php echo esc_html( $option['name'] ); ?></span>
+						<select data-variant-option="<?php echo esc_attr( $option['name'] ); ?>">
+							<?php if ( count( $option['values'] ) > 1 ) : ?>
+								<option value=""><?php echo esc_html( $labels['choose'] ); ?></option>
+							<?php endif; ?>
+							<?php foreach ( $option['values'] as $value ) : ?>
+								<option value="<?php echo esc_attr( $value['label'] ); ?>"><?php echo esc_html( $value['label'] ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</label>
+				<?php else : ?>
+					<fieldset class="vulocart-variant-picker__field is-<?php echo esc_attr( $option['show_as'] ); ?>" data-variant-option="<?php echo esc_attr( $option['name'] ); ?>">
+						<legend><?php echo esc_html( $option['name'] ); ?><span class="vulocart-variant-picker__chosen"></span></legend>
+						<div class="vulocart-variant-picker__values">
+							<?php foreach ( $option['values'] as $value ) : ?>
+								<?php
+								$picture = 'image' === $option['show_as'] && ! empty( $value['image_id'] ) ? wp_get_attachment_image_url( (int) $value['image_id'], 'thumbnail' ) : '';
+								$swatch  = 'color' === $option['show_as'] && ! empty( $value['color'] ) ? sanitize_hex_color( (string) $value['color'] ) : '';
+								?>
+								<label class="vulocart-variant-picker__value<?php echo $swatch || $picture ? ' is-swatch' : ''; ?>" title="<?php echo esc_attr( $value['label'] ); ?>">
+									<input type="radio" name="<?php echo esc_attr( 'vulocart-variant-' . (int) $product->id . '-' . $index ); ?>" value="<?php echo esc_attr( $value['label'] ); ?>"<?php checked( 1 === count( $option['values'] ) ); ?> />
+									<?php if ( $swatch ) : ?>
+										<span class="vulocart-variant-picker__swatch" style="background-color: <?php echo esc_attr( $swatch ); ?>"></span>
+										<span class="vulocart-variant-picker__label"><?php echo esc_html( $value['label'] ); ?></span>
+									<?php elseif ( $picture ) : ?>
+										<img class="vulocart-variant-picker__swatch" src="<?php echo esc_url( $picture ); ?>" alt="" loading="lazy" decoding="async" />
+										<span class="vulocart-variant-picker__label"><?php echo esc_html( $value['label'] ); ?></span>
+									<?php else : ?>
+										<span><?php echo esc_html( $value['label'] ); ?></span>
+									<?php endif; ?>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					</fieldset>
+				<?php endif; ?>
 			<?php endforeach; ?>
 			<p class="vulocart-variant-picker__status" aria-live="polite"></p>
 			<p class="vulocart-notice vulocart-variant-picker__note" aria-live="polite" hidden></p>
