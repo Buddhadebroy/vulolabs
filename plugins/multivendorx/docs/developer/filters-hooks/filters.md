@@ -39,7 +39,7 @@ Filters inside vendored/third-party files, and calls that just re-fire a WC/WP/t
 |---|---|---|---|
 | `multivendorx_submenus` | `classes/Admin.php:80` | The admin submenu tab array before registration | See [../admin/dashboard.md](../admin/dashboard.md) |
 | `multivendorx_module_sources` | `classes/Modules.php:89` | The array of `{path, namespace}` module-source registrations | **The** filter every Pro plugin uses to register its `modules/` dir — see `.claude/rules/module-architecture.md` |
-| `multivendorx_dashboard_other_endpoints` | `classes/RestAPI/Controllers/Dashboard.php` | The "other" (non-base) dashboard endpoint registry | Renamed from `dashboard_other_endpoints` in 5.1.5; the old name still runs, silently, for add-ons that use it. See [../frontend/store-dashboard.md](../frontend/store-dashboard.md) |
+| `multivendorx_dashboard_other_endpoints` | `classes/RestAPI/Controllers/Dashboard.php` | The "other" (non-base) dashboard endpoint registry | Renamed from `dashboard_other_endpoints` in 5.1.5; the old name still fires, with a deprecation notice. See [../frontend/store-dashboard.md](../frontend/store-dashboard.md) |
 | `multivendorx_dashboard_menu` | `classes/RestAPI/Controllers/Dashboard.php:261` | The final assembled dashboard menu/endpoint list, post-processing step | Can be bypassed entirely by a saved "Menu Manager" setting — see [../frontend/store-dashboard.md](../frontend/store-dashboard.md) |
 
 ## Scripts & Localization
@@ -51,7 +51,7 @@ Filters inside vendored/third-party files, and calls that just re-fire a WC/WP/t
 | `multivendorx_initialize_blocks` | `classes/Block.php:89` | The discovered Gutenberg block list before registration | |
 | `multivendorx_register_scripts` | `classes/FrontendScripts.php:98` | The frontend script-registration array (handle → src/deps) | |
 | `multivendorx_register_styles` | `classes/FrontendScripts.php:128` | The frontend style-registration array | |
-| `multivendorx_admin_register_scripts` | `classes/FrontendScripts.php` | Admin-side script registration | Renamed from `admin_multivendorx_register_scripts` in 5.1.5; the old name still runs, silently, for add-ons that use it |
+| `multivendorx_admin_register_scripts` | `classes/FrontendScripts.php` | Admin-side script registration | Renamed from `admin_multivendorx_register_scripts` in 5.1.5; the old name still fires, with a deprecation notice |
 | `multivendorx_admin_register_styles` | `classes/FrontendScripts.php` | Admin-side style registration | Renamed from `admin_multivendorx_register_styles` in 5.1.5; the old name still fires, with a deprecation notice |
 | `multivendorx_admin_localize_scripts` | `classes/FrontendScripts.php:397` | The full `wp_localize_script` data payload for admin scripts (`appLocalizer` shape) | |
 | `multivendorx_dashboard_localize_scripts` | `classes/FrontendScripts.php:454` | The full localized data object for the vendor store-dashboard bundle | |

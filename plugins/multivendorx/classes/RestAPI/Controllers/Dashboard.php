@@ -93,10 +93,6 @@ class Dashboard extends \WP_REST_Controller {
             )
         );
 
-        if ( has_filter( 'dashboard_other_endpoints' ) ) {
-            $other_endpoints = apply_filters( 'dashboard_other_endpoints', $other_endpoints ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- legacy name for add-ons released before 5.1.5.
-        }
-
         if ( ! $menu_only ) {
             $endpoints = array_merge( $endpoints, $other_endpoints );
         }

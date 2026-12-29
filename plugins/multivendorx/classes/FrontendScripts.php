@@ -208,9 +208,6 @@ class FrontendScripts {
 				),
             )
         );
-		if ( has_filter( 'admin_multivendorx_register_scripts' ) ) {
-			$register_scripts = apply_filters( 'admin_multivendorx_register_scripts', $register_scripts ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- legacy name for add-ons released before 5.1.5.
-		}
 		foreach ( $register_scripts as $name => $props ) {
 			self::register_script( $name, $props['src'], $props['deps'], $props['version'] ?? $version );
 		}
