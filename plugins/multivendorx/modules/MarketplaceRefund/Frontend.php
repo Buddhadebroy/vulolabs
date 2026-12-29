@@ -331,9 +331,7 @@ class Frontend {
             )
         );
 
-        $nonce_value = sanitize_text_field( wp_unslash( (string) ( $refund_request_input['cust-request-refund-nonce'] ?? '' ) ) );
-
-        if ( ! wp_verify_nonce( $nonce_value, 'customer_request_refund' ) ) {
+        if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( (string) ( $refund_request_input['cust-request-refund-nonce'] ?? '' ) ) ), 'customer_request_refund' ) ) {
             return;
         }
 

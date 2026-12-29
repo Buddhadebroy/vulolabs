@@ -584,7 +584,8 @@ class CommissionManager {
             }
 
             // Global.
-            $commission_per_item = reset( MultiVendorX()->setting->get_setting( 'commission_per_item', array() ) );
+            $commission_per_item = (array) MultiVendorX()->setting->get_setting( 'commission_per_item', array() );
+            $commission_per_item = reset( $commission_per_item );
 
             if ( ! empty( $commission_per_item ) ) {
                 return array(
