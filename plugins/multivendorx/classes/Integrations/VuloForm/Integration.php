@@ -70,7 +70,7 @@ class Integration extends VuloFormIntegration {
 
         // The container caches the user at bootstrap, before REST authentication settles it.
         MultiVendorX()->current_user    = wp_get_current_user();
-        MultiVendorX()->current_user_id = get_current_user_id();
+        MultiVendorX()->current_user_id = $user_id;
 
         $request = new \WP_REST_Request( 'POST', '/' . MultiVendorX()->rest_namespace . '/stores' );
         $request->set_header( 'X-WP-Nonce', wp_create_nonce( 'wp_rest' ) );
