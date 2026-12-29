@@ -1,3 +1,4 @@
+@use '../../../src/styles/config' as *;
 // Variable products: the Variants card and the live-preview picker, ported 1:1 from the Variable product
 // prototype. Everything is scoped under `.vx` so the prototype's short class names cannot clash with WordPress or
 // other VuloCart screens; the tokens live on `.vx` too. `--shape` is set inline from the product's swatch shape.
@@ -59,18 +60,18 @@
 		padding: 8px 14px;
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		background: var(--background-white);
+		background: $background-white;
 		font-weight: 500;
 		white-space: nowrap;
 
 		&:hover {
-			border-color: var(--border-color-strong);
+			border-color: $border-color-strong;
 		}
 
 		&.primary {
 			border-color: var(--accent-d);
 			background: var(--accent-d);
-			color: var(--color-on-accent);
+			color: $color-on-accent;
 
 			&:hover {
 				background: var(--accent);
@@ -88,8 +89,8 @@
 		}
 
 		&.danger {
-			border-color: var(--color-error-soft);
-			background: var(--background-white);
+			border-color: $color-error-soft;
+			background: $background-white;
 			color: var(--err);
 		}
 
@@ -138,7 +139,7 @@
 			padding: 8px 10px;
 			border: 1px solid var(--border);
 			border-radius: 7px;
-			background: var(--background-white);
+			background: $background-white;
 			outline: 0;
 		}
 	}
@@ -148,7 +149,7 @@
 	td input:focus,
 	.money-in:focus-within {
 		border-color: var(--accent);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 	}
 
 	.err,
@@ -171,7 +172,7 @@
 		b {
 			padding: 8px 10px;
 			border-left: 1px solid var(--border);
-			background: var(--background-color);
+			background: $background-color;
 			color: var(--muted);
 			font-weight: 400;
 		}
@@ -215,8 +216,8 @@
 		font-weight: 500;
 
 		&.def {
-			background: var(--color-warning-soft);
-			color: color-mix(in srgb, var(--color-warning) 75%, var(--color-black));
+			background: $color-warning-soft;
+			color: color-mix(in srgb, $color-warning 75%, $color-black);
 		}
 	}
 
@@ -232,7 +233,7 @@
 		align-items: center;
 		padding: 3px 10px 3px 4px;
 		border-radius: 999px;
-		background: var(--background-color);
+		background: $background-color;
 		font-size: 12px;
 
 		&.plain {
@@ -242,7 +243,7 @@
 
 	.opt.editing {
 		border-color: var(--accent-line);
-		background: var(--background-muted);
+		background: $background-muted;
 	}
 
 	.showas {
@@ -278,7 +279,7 @@
 			width: 24px;
 			height: 24px;
 			border-radius: 50%;
-			background: var(--background-color);
+			background: $background-color;
 			font-size: 12px;
 			font-weight: 700;
 		}
@@ -299,14 +300,14 @@
 
 			span {
 				background: var(--accent);
-				color: var(--color-on-accent);
+				color: $color-on-accent;
 			}
 		}
 
 		&.done {
 			span {
 				background: var(--ok);
-				color: var(--color-on-accent);
+				color: $color-on-accent;
 			}
 
 			b {
@@ -317,7 +318,7 @@
 
 	tr.grp td {
 		border-bottom: 1px solid var(--border);
-		background: var(--background-muted);
+		background: $background-muted;
 	}
 
 	.gtog {
@@ -349,7 +350,7 @@
 		margin-right: 4px;
 		padding: 0 7px;
 		border-radius: 999px;
-		background: var(--background-color);
+		background: $background-color;
 		color: var(--muted);
 		font-size: 10.5px;
 
@@ -379,7 +380,7 @@
 		padding: 5px 8px;
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		background: var(--background-white);
+		background: $background-white;
 
 		&.drag {
 			opacity: 0.4;
@@ -452,7 +453,7 @@
 		border: 1px dashed var(--accent-line);
 		border-radius: 8px;
 		outline: 0;
-		background: var(--background-white);
+		background: $background-white;
 
 		&:focus {
 			border-style: solid;
@@ -478,7 +479,7 @@
 		padding: 3px 10px;
 		border: 1px solid var(--border);
 		border-radius: 999px;
-		background: var(--background-white);
+		background: $background-white;
 		font-size: 12px;
 
 		&:hover {
@@ -496,7 +497,7 @@
 		border-radius: var(--shape);
 		background-position: center;
 		background-size: cover;
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, $color-shadow 12%, transparent);
 		vertical-align: middle;
 
 		&.xs {
@@ -511,7 +512,7 @@
 	}
 
 	.sw-img.empty {
-		background: repeating-linear-gradient(45deg, var(--background-color) 0 4px, var(--background-muted) 4px 8px);
+		background: repeating-linear-gradient(45deg, $background-color 0 4px, $background-muted 4px 8px);
 	}
 
 	.sws {
@@ -559,7 +560,7 @@
 		overflow: hidden;
 		border: 1px solid var(--border);
 		border-radius: 7px;
-		background: var(--background-white);
+		background: $background-white;
 
 		span {
 			padding-left: 9px;
@@ -593,7 +594,7 @@
 		th {
 			padding: 9px 8px;
 			border-bottom: 1px solid var(--border);
-			background: var(--background-muted);
+			background: $background-muted;
 			color: var(--muted);
 			font-size: 10.5px;
 			font-weight: 600;
@@ -604,7 +605,7 @@
 
 		td {
 			padding: 7px 8px;
-			border-bottom: 1px solid var(--border-color-soft);
+			border-bottom: 1px solid $border-color-soft;
 			vertical-align: middle;
 		}
 
@@ -622,7 +623,7 @@
 		}
 
 		tr.sel > td {
-			background: var(--background-muted);
+			background: $background-muted;
 		}
 
 		tr.off > td {
@@ -688,7 +689,7 @@
 			position: absolute;
 			inset: 0;
 			border-radius: 99px;
-			background: var(--border-color-strong);
+			background: $border-color-strong;
 			transition: 0.15s;
 
 			&::after {
@@ -699,7 +700,7 @@
 				width: 14px;
 				height: 14px;
 				border-radius: 50%;
-				background: var(--background-white);
+				background: $background-white;
 				transition: 0.15s;
 			}
 		}
@@ -737,7 +738,7 @@
 	}
 
 	tr.more td {
-		background: var(--background-muted);
+		background: $background-muted;
 	}
 
 	.more-grid {
@@ -775,7 +776,7 @@
 		button {
 			padding: 4px 9px;
 			border: 0;
-			background: var(--background-white);
+			background: $background-white;
 			color: var(--muted);
 			font-size: 11.5px;
 
@@ -796,7 +797,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 16px;
-		background: color-mix(in srgb, var(--color-shadow) 45%, transparent);
+		background: color-mix(in srgb, $color-shadow 45%, transparent);
 	}
 
 	.mbox {
@@ -804,8 +805,8 @@
 		width: min(560px, 100%);
 		max-height: 86vh;
 		border-radius: 12px;
-		background: var(--background-white);
-		box-shadow: 0 24px 60px color-mix(in srgb, var(--color-shadow) 25%, transparent);
+		background: $background-white;
+		box-shadow: 0 24px 60px color-mix(in srgb, $color-shadow 25%, transparent);
 		outline: 0;
 	}
 
@@ -846,7 +847,7 @@
 		padding: 0;
 		border: 1px solid var(--border);
 		border-radius: 8px;
-		background: var(--background-muted);
+		background: $background-muted;
 
 		img {
 			width: 100%;
@@ -891,11 +892,11 @@
 			padding: 0;
 			border: 1px solid var(--border);
 			border-radius: 6px;
-			background: var(--background-white);
+			background: $background-white;
 
 			&.on {
 				border-color: var(--accent);
-				box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-shadow) 18%, transparent);
+				box-shadow: 0 0 0 2px color-mix(in srgb, $color-shadow 18%, transparent);
 			}
 		}
 
@@ -966,13 +967,13 @@
 		padding: 5px 12px;
 		border: 1px solid var(--border);
 		border-radius: 7px;
-		background: var(--background-white);
+		background: $background-white;
 		font-size: 12px;
 
 		&.on {
 			border-color: var(--text);
 			background: var(--text);
-			color: var(--color-on-accent);
+			color: $color-on-accent;
 		}
 	}
 
@@ -986,7 +987,7 @@
 			right: 3px;
 			left: 3px;
 			height: 1.5px;
-			background: var(--text-color-faint);
+			background: $text-color-faint;
 			transform: rotate(-35deg);
 		}
 	}
@@ -997,7 +998,7 @@
 		padding: 7px 9px;
 		border: 1px solid var(--border);
 		border-radius: 7px;
-		background: var(--background-white);
+		background: $background-white;
 	}
 
 	.pv-stock {
@@ -1042,7 +1043,7 @@
 
 @keyframes vx-flash {
 	0% {
-		box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-shadow) 50%, transparent);
+		box-shadow: 0 0 0 0 color-mix(in srgb, $color-shadow 50%, transparent);
 	}
 
 	100% {

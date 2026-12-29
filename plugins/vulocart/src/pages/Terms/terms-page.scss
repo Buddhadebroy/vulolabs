@@ -1,3 +1,4 @@
+@use '../../styles/config' as *;
 // Terms screens (Categories, Collections, Brands, Tags): add/edit form on one half, the list on the other. Plain on
 // purpose: cards, inputs and table come from zyra; this only lays them out.
 .vulocart-terms-layout {
@@ -21,17 +22,17 @@
 	.vulocart-field-hint {
 		margin: 0.25rem 0 0;
 		font-size: 0.75rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	.vulocart-field-error {
 		margin: 0.25rem 0 0;
 		font-size: 0.8125rem;
-		color: var(--color-error);
+		color: $color-error;
 	}
 
 	.basic-input.has-error {
-		border-color: var(--color-error);
+		border-color: $color-error;
 	}
 
 	.vulocart-terms-form-actions {
@@ -46,11 +47,11 @@
 		border: 0;
 		background: transparent;
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 		cursor: pointer;
 
 		&:hover {
-			color: var(--text-color);
+			color: $text-color;
 			text-decoration: underline;
 		}
 	}

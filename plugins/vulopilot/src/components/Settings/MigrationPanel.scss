@@ -7,7 +7,7 @@
 	border: 1px solid $border-color;
 	border-radius: 0.625rem;
 	background: $background-white;
-	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
+	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 
 	.vp-migrate-head {
 		display: grid;
@@ -93,7 +93,7 @@
 		padding: 0.625rem 0.875rem;
 		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
-		background: var(--background-muted);
+		background: $background-muted;
 
 		& + .vp-migrate-source {
 			margin-top: 0.5rem;
@@ -108,7 +108,7 @@
 
 	.vp-migrate-source-count {
 		font-size: 0.8125rem;
-		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
 }
 
@@ -133,7 +133,7 @@
 
 .vulopilot-migration-popup-empty {
 	flex: 1;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 	font-size: 0.875rem;
 }
 
@@ -164,7 +164,7 @@
 			width: 0;
 			height: 0.125rem;
 			content: '';
-			background-color: var(--color-primary);
+			background-color: $theme-color;
 		}
 
 		&.running::after {
@@ -174,20 +174,20 @@
 
 		&.completed::after {
 			width: 100%;
-			background-color: var(--color-success);
+			background-color: $color-success;
 		}
 
 		&.failed::after {
 			width: 100%;
-			background-color: var(--color-error);
+			background-color: $color-error;
 		}
 
 		&.completed {
-			color: var(--color-success);
+			color: $color-success;
 		}
 
 		&.failed {
-			color: var(--color-error);
+			color: $color-error;
 		}
 
 		.status-wrapper {
@@ -195,17 +195,17 @@
 			align-items: center;
 			gap: 0.5rem;
 			font-weight: 400;
-			color: var(--sub-text-color);
+			color: $sub-text-color;
 
 			i {
 				font-size: 1.125rem;
 
 				&.completed-icon {
-					color: var(--color-success);
+					color: $color-success;
 				}
 
 				&.failed-icon {
-					color: var(--color-error);
+					color: $color-error;
 				}
 			}
 		}
@@ -243,8 +243,8 @@
 		position: absolute;
 		inset: 0;
 		margin: 0.09375rem;
-		background: repeating-conic-gradient(transparent 0 35deg, var(--color-primary) 0 90deg);
-		mask: radial-gradient(farthest-side, transparent calc(100% - 0.09375rem), var(--color-shadow) 0);
+		background: repeating-conic-gradient(transparent 0 35deg, $theme-color 0 90deg);
+		mask: radial-gradient(farthest-side, transparent calc(100% - 0.09375rem), $color-shadow 0);
 		border-radius: 50%;
 	}
 }

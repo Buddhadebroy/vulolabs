@@ -1,3 +1,4 @@
+@use '../../src/storefront-config.scss' as *;
 #adminmenu .wp-submenu li > a {
 	display: flex;
 	align-items: center;
@@ -36,6 +37,6 @@
 
 #adminmenu .wp-submenu .vulopilot-menu-divider-before {
 	margin-top: 8px;
-	border-top: 1px solid rgba(240, 246, 252, 0.15);
+	border-top: 1px solid color-mix(in srgb, $color-on-accent 15%, transparent);
 	padding-top: 8px;
 }

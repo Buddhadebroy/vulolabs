@@ -48,18 +48,18 @@
             gap: 0.25rem;
             padding: 0.25rem 0.5rem;
             border-radius: $border-radius-md;
-            border: 1px solid color-mix(in srgb, var(--color-on-accent) 10%, transparent);
+            border: 1px solid color-mix(in srgb, $color-on-accent 10%, transparent);
             font-size: 0.75rem;
             opacity: 0.5;
             transition: all 0.3s;
-            background-color: color-mix(in srgb, var(--color-on-accent) 5%, transparent);
+            background-color: color-mix(in srgb, $color-on-accent 5%, transparent);
 
 
             .toggle-recipient {
                 width: 1rem;
                 height: 0.5rem;
                 border-radius: 1rem;
-                background-color: color-mix(in srgb, var(--color-on-accent) 20%, transparent);
+                background-color: color-mix(in srgb, $color-on-accent 20%, transparent);
                 position: relative;
                 border: none;
                 cursor: pointer;
@@ -85,7 +85,7 @@
                 background: none;
                 border: none;
                 cursor: pointer;
-                color: color-mix(in srgb, var(--color-error) 55%, var(--background-white));
+                color: color-mix(in srgb, $color-error 55%, $background-white);
             }
         }
 
@@ -96,8 +96,8 @@
             input {
                 padding: 0.25rem 0.5rem;
                 border-radius: $border-radius-md;
-                border: 1px solid color-mix(in srgb, var(--color-on-accent) 20%, transparent);
-                background-color: color-mix(in srgb, var(--color-on-accent) 5%, transparent);
+                border: 1px solid color-mix(in srgb, $color-on-accent 20%, transparent);
+                background-color: color-mix(in srgb, $color-on-accent 5%, transparent);
                 outline: none;
             }
         }
@@ -105,14 +105,14 @@
         .add-recipient-button {
             padding: 0.25rem 0.5rem;
             border-radius: $border-radius-md;
-            border: 1px dashed color-mix(in srgb, var(--color-on-accent) 20%, transparent);
+            border: 1px dashed color-mix(in srgb, $color-on-accent 20%, transparent);
             background: none;
             cursor: pointer;
             font-size: 0.75rem;
 
             &:hover {
-                border-color: var(--color-primary);
-                color: var(--color-primary);
+                border-color: $theme-color;
+                color: $theme-color;
             }
         }
     }

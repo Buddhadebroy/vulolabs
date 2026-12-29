@@ -10,7 +10,7 @@
         font-size: 1.75rem;
         line-height: 2.313rem;
         font-weight: 600;
-        color: color-mix(in srgb, var(--color-shadow) 82%, transparent);
+        color: color-mix(in srgb, $color-shadow 82%, transparent);
     }
 
     .description {
@@ -49,7 +49,7 @@
 
     .text {
         font-size: 1.25rem;
-        color: var(--text-color);
+        color: $text-color;
     }
 
     .des {
@@ -101,7 +101,7 @@
             padding: 0.625rem;
             font-size: 1.8rem;
             color: $theme-color;
-            background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+            background: color-mix(in srgb, $theme-color 15%, transparent);
             border-radius: $border-radius-small;
         }
     }
@@ -137,7 +137,7 @@
 
             .item-title {
                 font-size: 1rem;
-                color: var(--text-color);
+                color: $text-color;
             }
 
             .sub-text {
@@ -187,7 +187,7 @@
 
         li {
             width: 48%;
-            color: var(--text-color);
+            color: $text-color;
             line-height: 1rem;
             margin-bottom: 0.625rem;
 
@@ -229,7 +229,7 @@
                 font-size: 1rem;
 
                 .close-icon {
-                    color: var(--color-error);
+                    color: $color-error;
                 }
 
                 .check-icon {
@@ -240,7 +240,7 @@
 
         tbody {
             tr:nth-child(even) {
-                background: var(--background-muted);
+                background: $background-muted;
                 ;
             }
         }
@@ -268,7 +268,7 @@
     .banner-img,
     .banner-slider {
         width: 100%;
-        background: color-mix(in srgb, var(--text-color-2) 5%, transparent);
+        background: color-mix(in srgb, $text-color-2 5%, transparent);
         display: flex;
         justify-content: center;
         height: 12rem;
@@ -289,7 +289,7 @@
             justify-content: center;
             align-items: center;
             font-size: 8rem;
-            color: color-mix(in srgb, var(--color-shadow) 49%, transparent);
+            color: color-mix(in srgb, $color-shadow 49%, transparent);
         }
 
         &::after {
@@ -303,7 +303,7 @@
             align-items: center;
             height: 100%;
             font-size: 3rem;
-            color: var(--text-color-faint);
+            color: $text-color-faint;
         }
     }
 
@@ -320,7 +320,7 @@
 
                 &::before {
                     padding: 0.313rem;
-                    background: var(--background-white);
+                    background: $background-white;
                     border-radius: 50%;
                 }
             }
@@ -373,8 +373,8 @@
 
         .profile {
             .multivendorx-profile-img {
-                background: var(--background-white);
-                box-shadow: 0 0.125rem 0.5rem 0 color-mix(in srgb, var(--color-shadow) 12%, transparent);
+                background: $background-white;
+                box-shadow: 0 0.125rem 0.5rem 0 color-mix(in srgb, $color-shadow 12%, transparent);
                 display: flex;
                 justify-content: center;
                 align-items: center;

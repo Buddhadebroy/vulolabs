@@ -1,15 +1,16 @@
+@use '../../src/storefront-config.scss' as *;
 .required {
-	color: red;
+	color: $color-error;
 }
 
 .no-subscriber {
 	font-size: 1.5rem;
-	color: green;
+	color: color-mix(in srgb, $color-success 75%, $color-black);
 }
 
 .no-subscriber-zero {
 	font-size:1.5rem;
-	color: red;
+	color: $color-error;
 }
 
 .interested-person {
@@ -25,23 +26,23 @@
 	text-align: center;
 	font-size: 1.75rem;
 	margin: 1.26rem;
-	color: green;
+	color: color-mix(in srgb, $color-success 75%, $color-black);
 }
 
 .variation-no-subscriber-zero {
 	text-align: center;
 	font-size: 1.75rem;
 	margin: 1.25rem;
-	color: red;
+	color: $color-error;
 }
 
 .stock_column {
-	color: green;
+	color: color-mix(in srgb, $color-success 75%, $color-black);
 	font-size: 1rem;
 }
 
 .stock-column-zero {
-	color: red;
+	color: $color-error;
 	font-size: 1rem;
 }
 
@@ -50,7 +51,7 @@
 }
 
 .product-subscribtion-column {
-	color: #181817;
+	color: $text-color;
 	font-weight: 600;
 	font-size: 1rem;
 }

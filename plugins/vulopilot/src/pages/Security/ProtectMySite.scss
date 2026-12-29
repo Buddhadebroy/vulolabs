@@ -95,6 +95,6 @@
 	}
 
 	40% {
-		box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+		box-shadow: 0 0 0 4px color-mix(in srgb, $color-shadow 35%, transparent);
 	}
 }

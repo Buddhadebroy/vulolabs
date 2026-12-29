@@ -1,3 +1,4 @@
+@use '../config' as *;
 // FieldError.tsx: one look for every inline error in the settings.
 
 // An input and its error, stacked; the input takes the full width of the field.
@@ -18,8 +19,8 @@
 	}
 
 	&.is-invalid .input-wrapper {
-		border-color: var(--color-error);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+		border-color: $color-error;
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 10%, transparent);
 	}
 }
 
@@ -32,7 +33,7 @@
 	font-weight: 400;
 	line-height: 1.45;
 	text-align: left;
-	color: var(--color-error);
+	color: $color-error;
 
 	i {
 		flex: none;
@@ -43,8 +44,8 @@
 	// A whole card's error: a soft box rather than a bare line.
 	&.is-block {
 		padding: 0.625rem 0.875rem;
-		border: 1px solid var(--color-error-soft);
+		border: 1px solid $color-error-soft;
 		border-radius: 0.5rem;
-		background: var(--color-error-soft);
+		background: $color-error-soft;
 	}
 }

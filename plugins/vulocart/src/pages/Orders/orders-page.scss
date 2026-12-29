@@ -12,9 +12,9 @@
 }
 
 .vulocart-saved-notice {
-	background-color: var(--color-success-soft);
-	border: 1px solid var(--color-success);
-	color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+	background-color: $color-success-soft;
+	border: 1px solid $color-success;
+	color: color-mix(in srgb, $color-success 75%, $color-black);
 	border-radius: 6px;
 	padding: 10px 14px;
 	margin-bottom: 16px;
@@ -24,7 +24,7 @@
 .vulocart-field-hint {
 	margin: 4px 0 0;
 	font-size: 12px;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 // --- Order edit page (WooCommerce-style order-detail layout) ---
@@ -40,40 +40,40 @@
 	font-weight: 600;
 	padding: 3px 10px;
 	border-radius: 999px;
-	background-color: var(--background-color);
-	color: var(--text-color-2);
+	background-color: $background-color;
+	color: $text-color-2;
 
 	&--processing,
 	&--paid {
-		background-color: var(--color-info-soft);
-		color: var(--color-info);
+		background-color: $color-info-soft;
+		color: $color-info;
 	}
 
 	&--shipped {
-		background-color: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
-		color: var(--color-primary);
+		background-color: color-mix(in srgb, $theme-color 7%, $background-white);
+		color: $theme-color;
 	}
 
 	&--completed {
-		background-color: var(--color-success-soft);
-		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+		background-color: $color-success-soft;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
 
 	&--cancelled,
 	&--failed {
-		background-color: var(--color-error-soft);
-		color: var(--color-error);
+		background-color: $color-error-soft;
+		color: $color-error;
 	}
 
 	&--pending,
 	&--draft {
-		background-color: var(--color-warning-soft);
-		color: var(--color-orange);
+		background-color: $color-warning-soft;
+		color: $color-orange;
 	}
 
 	&--refunded {
-		background-color: var(--color-info-soft);
-		color: var(--color-primary);
+		background-color: $color-info-soft;
+		color: $theme-color;
 	}
 }
 
@@ -84,16 +84,16 @@
 
 	th {
 		text-align: left;
-		background-color: var(--background-muted);
-		color: var(--sub-text-color);
+		background-color: $background-muted;
+		color: $sub-text-color;
 		font-weight: 600;
 		padding: 8px 10px;
-		border-bottom: 1px solid var(--border-color);
+		border-bottom: 1px solid $border-color;
 	}
 
 	td {
 		padding: 10px;
-		border-bottom: 1px solid var(--border-color-soft);
+		border-bottom: 1px solid $border-color-soft;
 	}
 
 	tr:last-child td {
@@ -104,7 +104,7 @@
 .vulocart-order-summary-rows {
 	margin-top: 16px;
 	padding-top: 12px;
-	border-top: 1px solid var(--border-color);
+	border-top: 1px solid $border-color;
 }
 
 .vulocart-order-summary-row {
@@ -116,7 +116,7 @@
 	&--total {
 		margin-top: 4px;
 		padding-top: 8px;
-		border-top: 1px solid var(--border-color);
+		border-top: 1px solid $border-color;
 		font-size: 14px;
 	}
 }
@@ -130,12 +130,12 @@
 .vulocart-order-customer-email {
 	margin: 2px 0 0;
 	font-size: 13px;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 .vulocart-order-address {
 	font-size: 13px;
-	color: var(--text-color-2);
+	color: $text-color-2;
 
 	p {
 		margin: 0 0 2px;
@@ -154,30 +154,30 @@
 // Order statuses beyond the product page's draft/published/archived tag colours.
 .vulocart-status-tag {
 	&.is-info {
-		color: var(--color-info);
+		color: $color-info;
 	}
 
 	&.is-danger {
-		color: var(--color-error);
+		color: $color-error;
 	}
 }
 
 // zyra greys every text in a card header; a status there keeps its colour.
 .card-header .right .vc-order-card-status .vulocart-status-tag {
 	&.is-published {
-		color: var(--color-success);
+		color: $color-success;
 	}
 
 	&.is-draft {
-		color: var(--color-warning);
+		color: $color-warning;
 	}
 
 	&.is-info {
-		color: var(--color-info);
+		color: $color-info;
 	}
 
 	&.is-danger {
-		color: var(--color-error);
+		color: $color-error;
 	}
 }
 
@@ -207,7 +207,7 @@
 		bottom: 0.5rem;
 		left: 0.3125rem;
 		width: 2px;
-		background: var(--background-color);
+		background: $background-color;
 		content: '';
 	}
 
@@ -225,22 +225,22 @@
 			width: 0.75rem;
 			height: 0.75rem;
 			margin-top: 0.25rem;
-			border: 2px solid var(--background-white);
+			border: 2px solid $background-white;
 			border-radius: 50%;
-			background: var(--text-color-faint);
-			box-shadow: 0 0 0 1px var(--color-shadow);
+			background: $text-color-faint;
+			box-shadow: 0 0 0 1px $color-shadow;
 		}
 
 		&.is-payment > i {
-			background: var(--color-success);
+			background: $color-success;
 		}
 
 		&.is-shipment > i {
-			background: var(--color-info);
+			background: $color-info;
 		}
 
 		&.is-placed > i {
-			background: var(--color-primary);
+			background: $theme-color;
 		}
 
 		> div {
@@ -256,20 +256,20 @@
 					margin-left: 0.5rem;
 					font-style: normal;
 					font-weight: 500;
-					color: var(--sub-text-color);
+					color: $sub-text-color;
 				}
 			}
 
 			span {
 				font-size: 0.75rem;
-				color: var(--sub-text-color);
+				color: $sub-text-color;
 			}
 		}
 
 		time {
 			flex: none;
 			font-size: 0.75rem;
-			color: var(--text-color-faint);
+			color: $text-color-faint;
 		}
 	}
 }
@@ -287,10 +287,10 @@
 	gap: 0.375rem;
 	padding: 0.125rem 0.25rem 0.125rem 0.625rem;
 	border-radius: 999px;
-	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: var(--color-primary);
+	color: $theme-color;
 
 	button {
 		padding: 0 0.25rem;
@@ -315,7 +315,7 @@
 	font-size: 0.75rem;
 	font-weight: 600;
 	text-decoration: none;
-	color: var(--color-primary);
+	color: $theme-color;
 
 	i {
 		font-size: 0.625rem;
@@ -326,7 +326,7 @@
 	}
 
 	&.is-plain {
-		color: var(--text-color-faint);
+		color: $text-color-faint;
 	}
 }
 
@@ -365,7 +365,7 @@
 		font-size: 0.8125rem;
 
 		> span:first-child {
-			color: var(--sub-text-color);
+			color: $sub-text-color;
 		}
 	}
 
@@ -386,7 +386,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.4375rem 0;
-		border-bottom: 1px solid var(--border-color-soft);
+		border-bottom: 1px solid $border-color-soft;
 		font-size: 0.8125rem;
 
 		&:last-child {
@@ -394,7 +394,7 @@
 		}
 
 		i {
-			color: var(--text-color-faint);
+			color: $text-color-faint;
 		}
 
 		span {
@@ -409,7 +409,7 @@
 	margin-top: 0.75rem;
 	padding: 0.625rem 0.75rem;
 	border-radius: 0.375rem;
-	background: var(--color-warning-soft);
+	background: $color-warning-soft;
 	font-size: 0.75rem;
 
 	p {
@@ -429,7 +429,7 @@
 		position: absolute;
 		left: 0.625rem;
 		font-size: 0.875rem;
-		color: var(--text-color-faint);
+		color: $text-color-faint;
 		pointer-events: none;
 	}
 
@@ -443,16 +443,16 @@
 	margin: 0.375rem 0 0;
 	padding: 0.25rem;
 	list-style: none;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: $border-radius-md;
-	background: var(--background-white);
+	background: $background-white;
 
 	&.is-floating {
 		position: absolute;
 		right: 0;
 		left: 0;
 		z-index: 20;
-		box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);
+		box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 14%, transparent);
 	}
 
 	li.vulocart-field-hint {
@@ -475,7 +475,7 @@
 		cursor: pointer;
 
 		&:hover {
-			background: var(--background-muted);
+			background: $background-muted;
 		}
 
 		span {
@@ -487,17 +487,17 @@
 
 		small {
 			font-size: 0.6875rem;
-			color: var(--text-color-faint);
+			color: $text-color-faint;
 		}
 
 		em {
 			font-style: normal;
 			font-weight: 600;
-			color: var(--text-color-2);
+			color: $text-color-2;
 		}
 
 		i {
-			color: var(--color-primary);
+			color: $theme-color;
 		}
 	}
 }
@@ -513,7 +513,7 @@
 	letter-spacing: 0.06em;
 	text-align: center;
 	text-transform: uppercase;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 }
 
 .vulocart-order-add-table {
@@ -523,13 +523,13 @@
 .vulocart-order-add-sku {
 	display: block;
 	font-size: 0.6875rem;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 }
 
 .vulocart-order-add-stepper {
 	display: inline-flex;
 	align-items: center;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: $border-radius-sm;
 
 	button {
@@ -552,11 +552,11 @@
 	background: transparent;
 	font-size: 1.125rem;
 	line-height: 1;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 	cursor: pointer;
 
 	&:hover {
-		color: var(--color-error);
+		color: $color-error;
 	}
 }
 
@@ -569,7 +569,7 @@
 	padding-left: 1.125rem;
 	font-size: 0.75rem;
 	line-height: 1.5;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 // Items fill the whole left column: the card, its table and its totals all stretch to the edge.
@@ -649,11 +649,11 @@
 	gap: 0.5rem;
 	margin: 0 0 0.875rem;
 	padding: 0.5rem 0.75rem;
-	border: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
+	border: 1px solid color-mix(in srgb, $color-warning 35%, $background-white);
 	border-radius: $border-radius-md;
-	background: var(--color-warning-soft);
+	background: $color-warning-soft;
 	font-size: 0.8125rem;
-	color: var(--color-orange);
+	color: $color-orange;
 
 	a {
 		margin-left: auto;
@@ -704,7 +704,7 @@
 			width: 0.25rem;
 			height: 0.25rem;
 			border-radius: 50%;
-			background: var(--border-color-strong);
+			background: $border-color-strong;
 		}
 	}
 
@@ -739,9 +739,9 @@
 		justify-content: center;
 		width: 2.75rem;
 		height: 2.75rem;
-		border: 1px solid color-mix(in srgb, var(--color-primary) 9%, var(--background-white));
+		border: 1px solid color-mix(in srgb, $theme-color 9%, $background-white);
 		border-radius: 0.625rem;
-		background: var(--background-color);
+		background: $background-color;
 		color: var(--vo-accent);
 		font-size: 1.125rem;
 	}
@@ -823,7 +823,7 @@
 		code {
 			padding: 0.125rem 0.375rem;
 			border-radius: 0.25rem;
-			background: var(--background-white);
+			background: $background-white;
 			font-size: 0.75rem;
 		}
 	}
@@ -862,7 +862,7 @@
 		&.is-settlement {
 			margin-top: 0.75rem;
 			padding-top: 0.75rem;
-			border-top: 1px dashed var(--border-color);
+			border-top: 1px dashed $border-color;
 		}
 	}
 
@@ -898,7 +898,7 @@
 		}
 
 		&.is-due > span:last-child {
-			color: var(--color-warning);
+			color: $color-warning;
 		}
 	}
 
@@ -909,7 +909,7 @@
 		margin: 1rem 0 0;
 		padding: 0.625rem 0.75rem;
 		border-radius: $border-radius-md;
-		background: var(--background-color);
+		background: $background-color;
 		color: var(--vo-muted);
 		font-size: 0.8125rem;
 	}
@@ -963,9 +963,9 @@
 	.vc-order-refund {
 		margin-top: 1.25rem;
 		padding: 1rem;
-		border: 1px solid var(--color-error-soft);
+		border: 1px solid $color-error-soft;
 		border-radius: 0.625rem;
-		background: var(--background-muted);
+		background: $background-muted;
 
 		label {
 			display: block;
@@ -1007,13 +1007,13 @@
 		height: 2.25rem;
 		margin-top: 0.5rem;
 		padding: 0 0.75rem;
-		border: 1px solid var(--border-color);
+		border: 1px solid $border-color;
 		border-radius: $border-radius-md;
 		font-size: 0.875rem;
 
 		&:focus {
 			border-color: var(--vo-accent);
-			box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 			outline: 0;
 		}
 	}
@@ -1043,7 +1043,7 @@
 		select {
 			height: 2rem;
 			padding: 0 0.625rem;
-			border: 1px solid var(--border-color);
+			border: 1px solid $border-color;
 			border-radius: $border-radius-sm;
 			font-size: 0.8125rem;
 		}
@@ -1126,7 +1126,7 @@
 
 			em {
 				margin-left: 0.125rem;
-				color: var(--color-error);
+				color: $color-error;
 				font-style: normal;
 			}
 		}
@@ -1137,19 +1137,19 @@
 			height: 2.25rem;
 			margin: 0;
 			padding: 0 0.75rem;
-			border: 1px solid var(--border-color);
+			border: 1px solid $border-color;
 			border-radius: $border-radius-md;
-			background: var(--background-white);
+			background: $background-white;
 			color: var(--vo-ink);
 			font-size: 0.875rem;
 
 			&::placeholder {
-				color: var(--text-color-faint);
+				color: $text-color-faint;
 			}
 
 			&:focus {
 				border-color: var(--vo-accent);
-				box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+				box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 				outline: 0;
 			}
 		}
@@ -1163,7 +1163,7 @@
 
 		.select-prefix__control {
 			min-height: 2.25rem;
-			border-color: var(--border-color);
+			border-color: $border-color;
 			border-radius: $border-radius-md;
 			box-shadow: none;
 			font-size: 0.875rem;
@@ -1171,7 +1171,7 @@
 
 		.select-prefix__control--is-focused {
 			border-color: var(--vo-accent);
-			box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 		}
 
 		.select-prefix__indicator-separator {
@@ -1185,14 +1185,14 @@
 		&.is-invalid {
 			input,
 			.select-prefix__control {
-				border-color: var(--color-error);
+				border-color: $color-error;
 			}
 		}
 	}
 
 	.vc-addr-error {
 		margin: 0;
-		color: var(--color-error);
+		color: $color-error;
 		font-size: 0.8125rem;
 	}
 
@@ -1216,7 +1216,7 @@
 
 	.vulocart-status-since {
 		font-size: 0.6875rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 		white-space: nowrap;
 	}
 }
@@ -1279,14 +1279,14 @@
 		height: 1.125rem;
 		padding: 0 0.4375rem;
 		border-radius: 999px;
-		background: var(--background-color);
+		background: $background-color;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: var(--text-color-2);
+		color: $text-color-2;
 
 		&.is-registered {
-			background: var(--color-success-soft);
-			color: var(--color-success);
+			background: $color-success-soft;
+			color: $color-success;
 		}
 	}
 
@@ -1421,7 +1421,7 @@
 			background 0.15s ease;
 
 		&:hover {
-			background: var(--background-color);
+			background: $background-color;
 			color: var(--vo-ink);
 		}
 
@@ -1477,7 +1477,7 @@
 
 		i {
 			font-size: 0.75rem;
-			color: var(--color-success);
+			color: $color-success;
 		}
 	}
 

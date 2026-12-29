@@ -7,23 +7,23 @@
 // MultiVendorX store dashboard. Everything is scoped under `.cx-inbox`, and buttons/inputs are reset first, so a
 // theme's own button and input styles don't leak in on the storefront.
 
-$cx-primary: var(--color-primary);
-$cx-primary-soft: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
-$cx-primary-dark: color-mix(in srgb, var(--color-primary) 75%, var(--color-shadow));
-$cx-ink: var(--text-color);
-$cx-text: var(--text-color-2);
-$cx-muted: var(--sub-text-color);
-$cx-border: var(--border-color);
-$cx-border-soft: var(--border-color-soft);
-$cx-surface: var(--background-white);
-$cx-canvas: var(--background-muted);
-$cx-hover: var(--background-muted);
-$cx-good: color-mix(in srgb, var(--color-success) 75%, var(--color-shadow));
-$cx-good-bg: var(--color-success-soft);
-$cx-bad: var(--color-error);
-$cx-bad-bg: var(--color-error-soft);
-$cx-warn: var(--color-warning);
-$cx-warn-bg: var(--color-warning-soft);
+$cx-primary: $theme-color;
+$cx-primary-soft: color-mix(in srgb, $theme-color 6%, $background-white);
+$cx-primary-dark: color-mix(in srgb, $theme-color 75%, $color-shadow);
+$cx-ink: $text-color;
+$cx-text: $text-color-2;
+$cx-muted: $sub-text-color;
+$cx-border: $border-color;
+$cx-border-soft: $border-color-soft;
+$cx-surface: $background-white;
+$cx-canvas: $background-muted;
+$cx-hover: $background-muted;
+$cx-good: color-mix(in srgb, $color-success 75%, $color-shadow);
+$cx-good-bg: $color-success-soft;
+$cx-bad: $color-error;
+$cx-bad-bg: $color-error-soft;
+$cx-warn: $color-warning;
+$cx-warn-bg: $color-warning-soft;
 $cx-radius: $border-radius-medium;
 
 .cx-inbox {
@@ -126,7 +126,7 @@ $cx-radius: $border-radius-medium;
 	height: 2.5rem;
 	border-radius: 50%;
 	background: $cx-primary;
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 	font-size: 0.8125rem;
 	font-weight: 600;
 	letter-spacing: 0.02em;
@@ -185,7 +185,7 @@ $cx-radius: $border-radius-medium;
 	transition: background 0.15s, border-color 0.15s;
 
 	&:hover:not(:disabled) {
-		border-color: var(--border-color-strong);
+		border-color: $border-color-strong;
 		background: $cx-hover;
 		text-decoration: none;
 	}
@@ -193,22 +193,22 @@ $cx-radius: $border-radius-medium;
 	&.is-primary {
 		border-color: $cx-primary;
 		background: $cx-primary;
-		color: var(--color-on-accent);
+		color: $color-on-accent;
 
 		&:hover:not(:disabled) {
 			border-color: $cx-primary-dark;
 			background: $cx-primary-dark;
-			color: var(--color-on-accent);
+			color: $color-on-accent;
 		}
 	}
 
 	&.is-danger {
 		border-color: $cx-bad;
 		background: $cx-bad;
-		color: var(--color-on-accent);
+		color: $color-on-accent;
 
 		&:hover:not(:disabled) {
-			background: var(--color-error);
+			background: $color-error;
 		}
 	}
 
@@ -272,7 +272,7 @@ $cx-radius: $border-radius-medium;
 
 	&:focus-within {
 		border-color: $cx-primary;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 	}
 
 	input {
@@ -364,7 +364,7 @@ $cx-radius: $border-radius-medium;
 
 		&.is-active {
 			background: $cx-surface;
-			box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 8%, transparent);
+			box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 8%, transparent);
 			color: $cx-ink;
 		}
 	}
@@ -375,7 +375,7 @@ $cx-radius: $border-radius-medium;
 	padding: 0 0.3125rem;
 	border-radius: 999px;
 	background: $cx-primary;
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 	font-size: 0.6875rem;
 	line-height: 1.125rem;
 	text-align: center;
@@ -519,7 +519,7 @@ $cx-radius: $border-radius-medium;
 	padding: 0 0.375rem;
 	border-radius: 999px;
 	background: $cx-primary;
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 	font-size: 0.6875rem;
 	font-weight: 600;
 	line-height: 1.25rem;
@@ -537,7 +537,7 @@ $cx-radius: $border-radius-medium;
 
 	> i {
 		font-size: 1.75rem;
-		color: var(--text-color-faint);
+		color: $text-color-faint;
 	}
 }
 
@@ -558,7 +558,7 @@ $cx-radius: $border-radius-medium;
 	border: 1px solid $cx-border;
 	border-radius: $cx-radius;
 	background: $cx-surface;
-	box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);
+	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 14%, transparent);
 
 	ul {
 		display: flex;
@@ -659,9 +659,9 @@ $cx-radius: $border-radius-medium;
 	align-items: center;
 	gap: 0.625rem;
 	padding: 0.5rem 1rem;
-	border-bottom: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
-	background: var(--color-warning-soft);
-	color: color-mix(in srgb, var(--color-orange) 75%, var(--color-black));
+	border-bottom: 1px solid color-mix(in srgb, $color-warning 35%, $background-white);
+	background: $color-warning-soft;
+	color: color-mix(in srgb, $color-orange 75%, $color-black);
 	font-size: 0.8125rem;
 
 	> i {
@@ -789,18 +789,18 @@ $cx-radius: $border-radius-medium;
 			border-color: $cx-primary;
 			border-radius: 1rem 1rem 0.25rem 1rem;
 			background: $cx-primary;
-			color: var(--color-on-accent);
+			color: $color-on-accent;
 
 			a {
-				color: var(--color-on-accent);
+				color: $color-on-accent;
 				text-decoration: underline;
 			}
 		}
 
 		.cx-inbox-quoted {
-			border-left-color: color-mix(in srgb, var(--color-on-accent) 60%, transparent);
-			background: color-mix(in srgb, var(--color-on-accent) 14%, transparent);
-			color: color-mix(in srgb, var(--color-on-accent) 90%, transparent);
+			border-left-color: color-mix(in srgb, $color-on-accent 60%, transparent);
+			background: color-mix(in srgb, $color-on-accent 14%, transparent);
+			color: color-mix(in srgb, $color-on-accent 90%, transparent);
 		}
 
 		.cx-inbox-msg-actions {
@@ -891,7 +891,7 @@ $cx-radius: $border-radius-medium;
 	margin-top: 0.5rem;
 	padding: 0.375rem 0.625rem;
 	border-radius: $border-radius-md;
-	background: color-mix(in srgb, var(--color-shadow) 5%, transparent);
+	background: color-mix(in srgb, $color-shadow 5%, transparent);
 	color: inherit;
 	font-size: 0.8125rem;
 	font-weight: 500;
@@ -921,7 +921,7 @@ $cx-radius: $border-radius-medium;
 	border: 1px solid $cx-border;
 	border-radius: $border-radius-md;
 	background: $cx-surface;
-	box-shadow: 0 4px 12px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	box-shadow: 0 4px 12px color-mix(in srgb, $color-shadow 10%, transparent);
 	opacity: 0;
 	pointer-events: none;
 	transform: translateX(100%);
@@ -1002,7 +1002,7 @@ $cx-radius: $border-radius-medium;
 
 	&:focus-within {
 		border-color: $cx-primary;
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 	}
 
 	textarea {
@@ -1036,7 +1036,7 @@ $cx-radius: $border-radius-medium;
 .cx-inbox .cx-inbox-hint {
 	margin-left: 0.5rem;
 	overflow: hidden;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 	font-size: 0.75rem;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -1062,7 +1062,7 @@ $cx-radius: $border-radius-medium;
 	padding: 0 0.875rem;
 	border-radius: $border-radius-md;
 	background: $cx-primary;
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 	font-weight: 600;
 
 	&:hover:not(:disabled) {
@@ -1070,7 +1070,7 @@ $cx-radius: $border-radius-medium;
 	}
 
 	&:disabled {
-		background: color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
+		background: color-mix(in srgb, $theme-color 35%, $background-white);
 		opacity: 1;
 	}
 }
@@ -1087,7 +1087,7 @@ $cx-radius: $border-radius-medium;
 	border: 1px solid $cx-border;
 	border-radius: $border-radius-md;
 	background: $cx-surface;
-	box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+	box-shadow: 0 8px 24px color-mix(in srgb, $color-shadow 12%, transparent);
 
 	button {
 		display: flex;
@@ -1166,9 +1166,9 @@ $cx-radius: $border-radius-medium;
 }
 
 .cx-inbox .cx-inbox-confirm {
-	border-color: var(--color-error-soft);
+	border-color: $color-error-soft;
 	background: $cx-bad-bg;
-	color: color-mix(in srgb, var(--color-error) 75%, var(--color-black));
+	color: color-mix(in srgb, $color-error 75%, $color-black);
 }
 
 .cx-inbox .cx-inbox-actions-row {
@@ -1184,7 +1184,7 @@ $cx-radius: $border-radius-medium;
 	padding: 0.75rem;
 	border-radius: 0.625rem;
 	background: $cx-good-bg;
-	color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+	color: color-mix(in srgb, $color-success 75%, $color-black);
 	font-size: 0.8125rem;
 
 	> i {
@@ -1374,7 +1374,7 @@ $cx-radius: $border-radius-medium;
 		bottom: 0;
 		z-index: 40;
 		width: min(20rem, 100%);
-		box-shadow: -12px 0 32px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+		box-shadow: -12px 0 32px color-mix(in srgb, $color-shadow 12%, transparent);
 		transform: translateX(100%);
 		visibility: hidden;
 		transition: transform 0.2s ease, visibility 0.2s;

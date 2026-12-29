@@ -9,9 +9,9 @@
 	align-items: center;
 	gap: 1rem;
 	padding: 1rem 1.25rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: $border-radius-lg;
-	background: var(--background-white);
+	background: $background-white;
 	box-shadow: $shadow-small;
 
 	> div {
@@ -25,13 +25,13 @@
 	strong {
 		font-size: 0.9375rem;
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	span {
 		font-size: 0.8125rem;
 		line-height: 1.45;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	.buttons-wrapper {
@@ -53,13 +53,13 @@
 
 .vuloform-cell-primary {
 	font-weight: 600;
-	color: var(--text-color);
+	color: $text-color;
 	overflow-wrap: anywhere;
 }
 
 .vuloform-cell-secondary {
 	font-size: 0.8125rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 	overflow-wrap: anywhere;
 }
 
@@ -94,13 +94,13 @@
 	border: none;
 	border-radius: $border-radius-sm;
 	background: none;
-	color: var(--text-color);
+	color: $text-color;
 	font-size: 0.8125rem;
 	text-align: left;
 	cursor: pointer;
 
 	span {
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	&:hover,
@@ -111,7 +111,7 @@
 
 	&.is-active {
 		background: $theme-color;
-		color: var(--background-white);
+		color: $background-white;
 
 		span {
 			color: inherit;
@@ -125,7 +125,7 @@
 	align-items: center;
 	gap: 0.5rem;
 	font-weight: 600;
-	color: var(--text-color);
+	color: $text-color;
 	font-variant-numeric: tabular-nums;
 	text-decoration: none;
 
@@ -143,7 +143,7 @@
 	max-width: 100%;
 	padding: 0.125rem 0.375rem;
 	border-radius: 0.25rem;
-	background: var(--background-color);
+	background: $background-color;
 	font-size: 0.8125rem;
 	user-select: all;
 }
@@ -164,8 +164,8 @@
 	padding: 1rem;
 	border: $border-light-small;
 	border-radius: $border-radius-md;
-	background: var(--background-white);
-	color: var(--text-color);
+	background: $background-white;
+	color: $text-color;
 	text-align: left;
 	cursor: pointer;
 
@@ -176,7 +176,7 @@
 
 	span {
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	&:hover,

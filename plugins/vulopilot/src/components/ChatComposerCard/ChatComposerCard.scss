@@ -3,7 +3,7 @@
 .ai-card-wrapper {
 	.chat-composer-body {
 		border-radius: $border-radius-md;
-		background: var(--background-muted);
+		background: $background-muted;
 	}
 
 	.chat-turns{
@@ -21,7 +21,7 @@
 			padding: 0.625rem 1rem;
 
 			.chat-message-content{
-				background: var(--background-white);
+				background: $background-white;
 			}
 		}
 
@@ -35,7 +35,7 @@
 			width: 100%;
 			box-sizing: border-box;
 			bottom: 0;
-			background: var(--background-white);
+			background: $background-white;
 
 			.chat-input-row {
 				display: flex;
@@ -60,8 +60,8 @@
 	}
 }
 
-$chat-message-bubble-bg: var(--background-muted);
-$chat-message-avatar-bg: var(--color-orange);
+$chat-message-bubble-bg: $background-muted;
+$chat-message-avatar-bg: $color-orange;
 
 .chat-message {
 	display: flex;

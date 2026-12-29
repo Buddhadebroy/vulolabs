@@ -1,9 +1,10 @@
+@use '../../styles/config' as *;
 // The frame, the step rail and the buttons are zyra's SetupWizardComponent; only the page list is drawn here.
 .vulocart-setup-pages {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: 0.5rem;
 
 	li {
@@ -15,7 +16,7 @@
 		padding: 0.875rem 1rem;
 
 		& + li {
-			border-top: 1px solid var(--border-color);
+			border-top: 1px solid $border-color;
 		}
 	}
 
@@ -31,7 +32,7 @@
 	}
 
 	label span span {
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	a {

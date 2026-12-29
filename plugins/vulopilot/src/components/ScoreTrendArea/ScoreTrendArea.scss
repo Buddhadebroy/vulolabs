@@ -1,3 +1,4 @@
+@use '../config' as *;
 // ScoreTrendArea.tsx: the chart box, its empty state and its tooltip.
 .vp-trend-area {
 	width: 100%;
@@ -7,11 +8,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border: 1px dashed var(--border-color);
+		border: 1px dashed $border-color;
 		border-radius: 0.5rem;
-		background: var(--background-muted);
+		background: $background-muted;
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 		text-align: center;
 
 		span {
@@ -29,20 +30,20 @@
 	flex-direction: column;
 	gap: 0.125rem;
 	padding: 0.5rem 0.625rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: 0.5rem;
-	background: var(--background-white);
-	box-shadow: 0 6px 18px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	background: $background-white;
+	box-shadow: 0 6px 18px color-mix(in srgb, $color-shadow 10%, transparent);
 
 	span {
 		font-size: 0.6875rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	strong {
 		font-size: 0.8125rem;
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 }
 
@@ -57,31 +58,31 @@
 		font-size: 1.75rem;
 		font-weight: 700;
 		letter-spacing: -0.01em;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	small {
 		font-size: 0.875rem;
 		font-weight: 500;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 }
 
 .vp-trend-delta {
 	padding: 0.125rem 0.5rem;
 	border-radius: 1rem;
-	background: var(--background-color);
+	background: $background-color;
 	font-size: 0.75rem;
 	font-weight: 600;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 
 	&.is-up {
-		background: var(--color-success-soft);
-		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+		background: $color-success-soft;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
 
 	&.is-down {
-		background: var(--color-error-soft);
-		color: var(--color-error);
+		background: $color-error-soft;
+		color: $color-error;
 	}
 }

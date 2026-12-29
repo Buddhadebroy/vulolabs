@@ -8,11 +8,11 @@
 	font-size: 0.8125rem;
 
 	&.is-good {
-		color: var(--color-success);
+		color: $color-success;
 	}
 
 	&.is-attention {
-		color: var(--color-error);
+		color: $color-error;
 	}
 
 	&.is-steady {

@@ -7,12 +7,12 @@
     gap: 1rem;
     border-radius: $border-radius-medium;
     padding: 0 1.25rem;
-    background-color: color-mix(in srgb, var(--color-primary) 4%, var(--background-white));
+    background-color: color-mix(in srgb, $theme-color 4%, $background-white);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     overflow: hidden;
-    border: 0.063rem solid color-mix(in srgb, var(--color-primary) 10%, var(--background-white));
+    border: 0.063rem solid color-mix(in srgb, $theme-color 10%, $background-white);
 
     @media (width <= 782px) {
         flex-wrap: wrap;
@@ -66,7 +66,7 @@
     color: $sub-text-color;
 
     &:hover {
-        color: var(--text-color);
+        color: $text-color;
     }
 }
 
@@ -76,13 +76,13 @@
 	padding-bottom: 1rem;
 
 	&.is-warn .info-banner-icon {
-		background: var(--color-warning-soft);
-		color: var(--color-warning);
+		background: $color-warning-soft;
+		color: $color-warning;
 	}
 
 	&.is-good .info-banner-icon {
-		background: var(--color-success-soft);
-		color: var(--color-success);
+		background: $color-success-soft;
+		color: $color-success;
 	}
 
 	.info-banner-title {
@@ -118,13 +118,13 @@
 	}
 
 	&.is-warn {
-		background: var(--color-warning-soft);
-		color: var(--color-warning);
+		background: $color-warning-soft;
+		color: $color-warning;
 	}
 
 	&.is-good {
-		background: var(--color-success-soft);
-		color: var(--color-success);
+		background: $color-success-soft;
+		color: $color-success;
 	}
 }
 
@@ -136,7 +136,7 @@
 	padding: 0;
 	list-style: none;
 	font-size: 0.8125rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 
 	li {
 		display: inline-flex;
@@ -147,11 +147,11 @@
 
 	i {
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	strong {
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 }

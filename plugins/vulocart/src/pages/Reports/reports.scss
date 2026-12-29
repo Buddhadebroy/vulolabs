@@ -1,3 +1,4 @@
+@use '../../styles/config' as *;
 // VuloCart → Reports (ReportsPage.tsx). Same surfaces and colours as the Dashboard (dashboard.scss): white cards
 // on hairline borders, one accent, green and red only for change against the period before. VuloCart Pro's reports (EU
 // VAT, Bundles) are drawn with the same `vcr-*` classes.
@@ -112,7 +113,7 @@
 
 	.vcr-dates-range {
 		font-weight: 400;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 }
 
@@ -123,12 +124,12 @@
 	z-index: 40;
 	width: 20rem;
 	max-width: calc(100vw - 2.5rem);
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: 0.75rem;
-	background: var(--background-white);
-	box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 14%, transparent);
+	background: $background-white;
+	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 14%, transparent);
 	font-size: 0.875rem;
-	color: var(--text-color);
+	color: $text-color;
 
 	ul {
 		margin: 0;
@@ -155,18 +156,18 @@
 		cursor: pointer;
 
 		&:hover {
-			background: var(--background-color);
+			background: $background-color;
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--color-primary);
+			outline: 2px solid $theme-color;
 			outline-offset: -2px;
 		}
 
 		&[aria-pressed="true"] {
-			background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
 			font-weight: 600;
-			color: var(--color-primary);
+			color: $theme-color;
 		}
 	}
 
@@ -175,21 +176,21 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.75rem;
 		padding: 0.875rem 1rem 1rem;
-		border-top: 1px solid var(--border-color-soft);
+		border-top: 1px solid $border-color-soft;
 	}
 
 	label span {
 		display: block;
 		margin-bottom: 0.25rem;
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	input[type="date"] {
 		width: 100%;
 		min-height: 2.25rem;
 		margin: 0;
-		border-color: var(--border-color);
+		border-color: $border-color;
 		border-radius: 0.5rem;
 	}
 
@@ -232,7 +233,7 @@
 		max-width: 44rem;
 		margin: 0.25rem 0 0;
 		font-size: 0.9375rem;
-		color: var(--text-color-2);
+		color: $text-color-2;
 	}
 
 	+ .vcr-kpis {
@@ -399,7 +400,7 @@
 	border-bottom: 1px solid var(--vcr-hair);
 
 	&:nth-child(3) {
-		border-color: var(--border-color-strong);
+		border-color: $border-color-strong;
 	}
 
 	span {
@@ -454,7 +455,7 @@
 	}
 
 	&.is-hover {
-		background: var(--background-color);
+		background: $background-color;
 	}
 
 	@media (max-width: 600px) {
@@ -482,8 +483,8 @@
 	padding: 0.5rem 0.75rem;
 	border: 1px solid var(--vcr-line);
 	border-radius: 0.5rem;
-	background: var(--background-white);
-	box-shadow: 0 4px 16px color-mix(in srgb, var(--color-shadow) 8%, transparent);
+	background: $background-white;
+	box-shadow: 0 4px 16px color-mix(in srgb, $color-shadow 8%, transparent);
 	font-size: 0.8125rem;
 	pointer-events: none;
 	transform: translateX(-50%);
@@ -589,7 +590,7 @@
 	height: 0.5rem;
 	overflow: hidden;
 	border-radius: 999px;
-	background: color-mix(in srgb, var(--color-primary) 10%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 10%, $background-white);
 
 	i {
 		display: block;

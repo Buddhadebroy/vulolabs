@@ -1,3 +1,4 @@
+@use '../../styles/config' as *;
 // "What are you selling?" - the first step of Add product. Same look as the dashboard: a soft lavender band behind
 // one white hairline card, quiet type, a single accent.
 .vulocart-product-edit-page.vc-chooser-page {
@@ -23,8 +24,8 @@
 		z-index: -1;
 		border-radius: 1rem;
 		background:
-			radial-gradient(40rem 12rem at 85% -10%, color-mix(in srgb, var(--color-primary) 9%, transparent), transparent 70%),
-			linear-gradient(180deg, var(--background-color), transparent);
+			radial-gradient(40rem 12rem at 85% -10%, color-mix(in srgb, $theme-color 9%, transparent), transparent 70%),
+			linear-gradient(180deg, $background-color, transparent);
 	}
 }
 
@@ -32,10 +33,10 @@
 	max-width: 50rem;
 	margin: 0 auto;
 	padding: 1.75rem 1.75rem 0;
-	background: var(--background-white);
+	background: $background-white;
 	border: 1px solid var(--vc-c-line);
 	border-radius: 14px;
-	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent), 0 12px 32px -16px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent), 0 12px 32px -16px color-mix(in srgb, $color-shadow 12%, transparent);
 	color: var(--vc-c-ink);
 }
 
@@ -104,7 +105,7 @@
 	padding: 1.125rem;
 	border: 1px solid var(--vc-c-line);
 	border-radius: 12px;
-	background: var(--background-white);
+	background: $background-white;
 	text-align: left;
 	cursor: pointer;
 	font: inherit;
@@ -113,13 +114,13 @@
 
 	&:hover,
 	&:focus-visible {
-		border-color: color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 8%, transparent), 0 8px 20px -12px color-mix(in srgb, var(--color-shadow) 35%, transparent);
+		border-color: color-mix(in srgb, $theme-color 35%, $background-white);
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 8%, transparent), 0 8px 20px -12px color-mix(in srgb, $color-shadow 35%, transparent);
 		outline: none;
 
 		.vc-type-card-go {
 			background: var(--vc-c-accent);
-			color: var(--color-on-accent);
+			color: $color-on-accent;
 			transform: translateX(2px);
 		}
 	}
@@ -214,7 +215,7 @@
 	padding: 0.0625rem 0.4375rem;
 	border-radius: 5px;
 	background: var(--vc-c-ink);
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 	font-size: 0.625rem;
 	letter-spacing: 0.06em;
 }
@@ -267,7 +268,7 @@
 	padding: 0.75rem;
 	border: 1px solid var(--vc-c-hair);
 	border-radius: 10px;
-	background: var(--background-muted);
+	background: $background-muted;
 	text-align: left;
 	font: inherit;
 	color: inherit;
@@ -278,7 +279,7 @@
 		&:hover,
 		&:focus-visible {
 			border-color: var(--vc-c-line);
-			background: var(--background-white);
+			background: $background-white;
 			outline: none;
 
 			.vc-type-tip {
@@ -302,7 +303,7 @@
 	}
 
 	.vc-type-tile-why {
-		color: var(--color-warning);
+		color: $color-warning;
 	}
 }
 
@@ -335,7 +336,7 @@
 	padding: 0.3125rem 0.625rem;
 	border: 1px solid var(--vc-c-line);
 	border-radius: 9px;
-	background: var(--background-white);
+	background: $background-white;
 	color: var(--vc-c-ink);
 	font: inherit;
 	font-size: 0.75rem;
@@ -362,7 +363,7 @@
 	padding: 0.625rem 0.75rem;
 	border-radius: 9px;
 	background: var(--vc-c-ink);
-	color: color-mix(in srgb, var(--color-on-accent) 78%, transparent);
+	color: color-mix(in srgb, $color-on-accent 78%, transparent);
 	font-size: 0.75rem;
 	line-height: 1.45;
 	text-align: left;
@@ -372,7 +373,7 @@
 	transition: opacity 0.12s, transform 0.12s;
 
 	b {
-		color: var(--color-on-accent);
+		color: $color-on-accent;
 		font-weight: 600;
 	}
 
@@ -380,7 +381,7 @@
 		display: block;
 		margin-top: 0.25rem;
 		font-style: normal;
-		color: color-mix(in srgb, var(--color-primary) 55%, var(--background-white));
+		color: color-mix(in srgb, $theme-color 55%, $background-white);
 	}
 }
 
@@ -391,7 +392,7 @@
 	padding: 0.875rem 1.75rem;
 	border-top: 1px solid var(--vc-c-hair);
 	border-radius: 0 0 14px 14px;
-	background: var(--background-muted);
+	background: $background-muted;
 
 	label {
 		display: inline-flex;

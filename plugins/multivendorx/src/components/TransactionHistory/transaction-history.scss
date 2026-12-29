@@ -93,8 +93,8 @@
 		}
 
 		&:hover {
-			background: color-mix(in srgb, var(--color-primary) 4%, transparent);
-			color: var(--text-color);
+			background: color-mix(in srgb, $theme-color 4%, transparent);
+			color: $text-color;
 		}
 
 		&:focus-visible {

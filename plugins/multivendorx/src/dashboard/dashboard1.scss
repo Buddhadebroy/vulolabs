@@ -18,7 +18,7 @@ input[type="checkbox"]:checked::before {
 
 // body:has(#store-dashboard) input, 
 body:has(#store-dashboard) {
-    background: var(--background-color);
+    background: $background-color;
     font-family: Figtree, sans-serif;
     font-weight: 400;
     font-size: 0.95rem;
@@ -42,7 +42,7 @@ body:has(#store-dashboard) {
                     .site-name {
                         padding: 0.313rem;
                         background: $theme-color;
-                        color: var(--color-on-accent);
+                        color: $color-on-accent;
                         width: 1.5rem;
                         height: 1.5rem;
                         margin: auto;
@@ -64,7 +64,7 @@ body:has(#store-dashboard) {
                         .subtabs .active {
                             a {
                                 background: $theme-color;
-                                color: var(--color-on-accent);
+                                color: $color-on-accent;
                             }
                         }
                     }
@@ -194,7 +194,7 @@ a {
             a.active.tab,
             a.active.tab:hover {
                 background-color: $theme-color;
-                color: var(--color-on-accent);
+                color: $color-on-accent;
             }
         }
 
@@ -288,11 +288,11 @@ a {
                         display: flex;
                         justify-content: center;
                         align-items: center;
-                        color: var(--color-on-accent);
+                        color: $color-on-accent;
 
                         i {
                             font-size: 1.2rem;
-                            color: var(--color-on-accent);
+                            color: $color-on-accent;
                         }
                     }
                 }
@@ -322,7 +322,7 @@ a {
     }
 
     .header-wrapper {
-        background: var(--background-white);
+        background: $background-white;
         display: flex;
         justify-content: end;
         padding: 2rem;
@@ -366,7 +366,7 @@ a {
         right: -0.25rem;
         top: -0.45rem;
         padding: 0.125rem;
-        background: var(--color-error);
+        background: $color-error;
         border-radius: 50%;
         width: 0.75rem;
         height: 0.75rem;
@@ -404,7 +404,7 @@ a {
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                color: var(--color-on-accent);
+                color: $color-on-accent;
                 background: $theme-color;
                 font-size: 0.875rem;
                 font-weight: 700;
@@ -414,7 +414,7 @@ a {
                 border-radius: 50%;
 
                 span {
-                    color: var(--color-on-accent);
+                    color: $color-on-accent;
                     font-size: 0.875rem;
                     font-weight: 700;
                     letter-spacing: .06em;
@@ -479,7 +479,7 @@ a {
                     }
 
                     &:hover {
-                        background: color-mix(in srgb, var(--text-color-2) 8%, transparent);
+                        background: color-mix(in srgb, $text-color-2 8%, transparent);
                     }
                 }
             }
@@ -528,7 +528,7 @@ a {
                 border-bottom: $border-light-small;
 
                 &:hover {
-                    background: var(--background-color);
+                    background: $background-color;
                 }
 
                 .icon {
@@ -592,7 +592,7 @@ a {
                     padding: 0.5rem;
                     background: $theme-color;
                     font-size: 1.25rem;
-                    color: var(--color-on-accent);
+                    color: $color-on-accent;
                     border-radius: 50%;
                 }
             }
@@ -606,7 +606,7 @@ a {
             .order-number {
                 font-size: 0.95rem;
                 padding-top: 0.4rem;
-                color: color-mix(in srgb, var(--color-shadow) 42%, transparent);
+                color: color-mix(in srgb, $color-shadow 42%, transparent);
             }
         }
 
@@ -678,7 +678,7 @@ a {
 
         .name {
             font-size: 1.063rem;
-            color: color-mix(in srgb, var(--color-shadow) 93%, transparent);
+            color: color-mix(in srgb, $color-shadow 93%, transparent);
             font-weight: 500;
 
             // padding-bottom: 0.313rem;
@@ -687,7 +687,7 @@ a {
         }
 
         .des {
-            color: color-mix(in srgb, var(--color-shadow) 49%, transparent);
+            color: color-mix(in srgb, $color-shadow 49%, transparent);
         }
     }
 }
@@ -736,7 +736,7 @@ a {
 
 .store-icon {
     background: $theme-color;
-    color: var(--color-on-accent);
+    color: $color-on-accent;
     padding: 0.313rem;
     border-radius: 50%;
     width: 1rem;
@@ -747,7 +747,7 @@ a {
 
     &.number {
         background: $theme-color;
-        color: var(--color-on-accent);
+        color: $color-on-accent;
     }
 }
 

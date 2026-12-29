@@ -43,12 +43,12 @@
 		strong {
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: var(--text-color);
+			color: $text-color;
 		}
 
 		.vp-quick-text span {
 			font-size: 0.75rem;
-			color: var(--sub-text-color);
+			color: $sub-text-color;
 		}
 
 		> i {
@@ -59,7 +59,7 @@
 
 		&:hover,
 		&:focus-visible {
-			background: var(--background-muted);
+			background: $background-muted;
 
 			strong,
 			> i {
@@ -108,16 +108,16 @@
 // The tint sits on the row, not the cells (zyra's rows are flex boxes, its cells are not equal height); the
 // selectors match zyra's own table rules, which would otherwise win.
 .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table .admin-table-body .admin-row.is-selected {
-	background: color-mix(in srgb, var(--color-primary) 4%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 4%, $background-white);
 	box-shadow: inset 3px 0 0 $theme-color;
 }
 
 body .admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table .admin-row.is-selected .admin-column.action .table-action .table-action-buttons .admin-btn {
 	border-color: $theme-color;
 	background: $theme-color;
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 
 	i {
-		color: var(--color-on-accent);
+		color: $color-on-accent;
 	}
 }

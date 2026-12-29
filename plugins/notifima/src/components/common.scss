@@ -1,3 +1,4 @@
+@use './config' as *;
 // style for form customization
 .registration-form-wrapper {
     .canvas-editor {
@@ -15,8 +16,8 @@
 }
 
 .badge-notification_sent {
-    color: var(--color-info);
-    background: var(--background-muted);
+    color: $color-info;
+    background: $background-muted;
 
 }
 
@@ -49,7 +50,7 @@
 
     .nf-cell-label {
         min-width: 4.75rem;
-        color: var(--sub-text-color);
+        color: $sub-text-color;
         font-size: 0.75rem;
         font-weight: 500;
     }

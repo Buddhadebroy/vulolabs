@@ -6,13 +6,13 @@
 }
 
 .admin-badge.badge-action-fix-ai {
-	color: var(--color-orange);
-	background: color-mix(in srgb, var(--color-orange) 14%, transparent);
+	color: $color-orange;
+	background: color-mix(in srgb, $color-orange 14%, transparent);
 }
 
 .admin-badge.badge-action-ignore {
-	color: var(--color-error);
-	background: color-mix(in srgb, var(--color-error) 14%, transparent);
+	color: $color-error;
+	background: color-mix(in srgb, $color-error 14%, transparent);
 }
 
 .chat-thinking-spinner {
@@ -51,7 +51,7 @@
 	margin-top: 0.875rem;
 	padding: 0.625rem 0.75rem;
 	border-radius: $border-radius-md;
-	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 	font-size: 0.8125rem;
 	font-weight: 500;
@@ -64,11 +64,11 @@
 	gap: 0.375rem;
 
 	i.adminfont-check {
-		color: var(--color-success);
+		color: $color-success;
 	}
 
 	i.adminfont-error {
-		color: var(--color-error);
+		color: $color-error;
 	}
 }
 
@@ -93,15 +93,15 @@
 }
 
 .geo-page-visibility-bar.is-good .geo-page-visibility-fill {
-	background: var(--color-success);
+	background: $color-success;
 }
 
 .geo-page-visibility-bar.is-attention .geo-page-visibility-fill {
-	background: var(--color-orange);
+	background: $color-orange;
 }
 
 .geo-page-visibility-bar.is-poor .geo-page-visibility-fill {
-	background: var(--color-error);
+	background: $color-error;
 }
 
 .geo-page-visibility-value {
@@ -153,11 +153,11 @@
 	font-weight: 700;
 
 	&.is-good {
-		color: var(--color-success);
+		color: $color-success;
 	}
 
 	&.is-attention {
-		color: var(--color-warning);
+		color: $color-warning;
 	}
 
 	&.is-muted {
@@ -207,11 +207,11 @@
 	font-weight: 600;
 
 	&.is-up {
-		color: var(--color-success);
+		color: $color-success;
 	}
 
 	&.is-down {
-		color: var(--color-error);
+		color: $color-error;
 	}
 
 	&.is-neutral {
@@ -288,7 +288,7 @@
 .visibility-source-dummy-bar {
 	flex: 1;
 	height: 0.5rem;
-	background: var(--background-color);
+	background: $background-color;
 	border-radius: 0.25rem;
 	overflow: hidden;
 
@@ -445,15 +445,15 @@
 }
 
 .schema-inspector-check-icon--good {
-	color: var(--color-success);
+	color: $color-success;
 }
 
 .schema-inspector-check-icon--warn {
-	color: var(--color-orange);
+	color: $color-orange;
 }
 
 .schema-inspector-check-icon--bad {
-	color: var(--color-error);
+	color: $color-error;
 }
 
 .schema-inspector-view-problems {
@@ -505,11 +505,11 @@
 .aeo-engine-testing-answer {
 	margin: 0.25rem 0 0;
 	padding: 0.625rem 0.875rem;
-	border-left: 3px solid var(--border-color);
-	background: var(--theme-background-color, var(--background-muted));
+	border-left: 3px solid $border-color;
+	background: var(--theme-background-color, $background-muted);
 	font-size: 0.8125rem;
 	font-style: italic;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 .keywords-connected-row {
@@ -665,7 +665,7 @@
 	align-items: center;
 	justify-content: center;
 	border-radius: 50%;
-	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 	font-size: 1rem;
 	flex-shrink: 0;
@@ -732,8 +732,8 @@
 	font-size: 1rem;
 
 	&.is-good {
-		background: var(--background-color);
-		color: var(--color-success);
+		background: $background-color;
+		color: $color-success;
 	}
 
 	&.is-muted {
@@ -742,23 +742,23 @@
 	}
 
 	&.color-green {
-		background: var(--background-color);
-		color: var(--color-success);
+		background: $background-color;
+		color: $color-success;
 	}
 
 	&.color-blue {
-		background: var(--background-muted);
-		color: var(--color-info);
+		background: $background-muted;
+		color: $color-info;
 	}
 
 	&.color-indigo {
-		background: var(--background-muted);
-		color: var(--color-primary);
+		background: $background-muted;
+		color: $theme-color;
 	}
 
 	&.color-purple {
-		background: var(--background-muted);
-		color: var(--color-primary);
+		background: $background-muted;
+		color: $theme-color;
 	}
 }
 
@@ -804,13 +804,13 @@
 }
 
 .business-name-panel-tip {
-	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 }
 
 .business-name-panel-recommendation {
-	background: var(--background-color);
-	color: var(--color-success);
+	background: $background-color;
+	color: $color-success;
 }
 
 .kg-diagram-wrap {
@@ -901,8 +901,8 @@
 	gap: 0.125rem;
 
 	&.is-missing {
-		background: var(--color-warning-soft);
-		border: 1.5px dashed var(--color-warning);
+		background: $color-warning-soft;
+		border: 1.5px dashed $color-warning;
 	}
 
 	&.is-na {
@@ -923,7 +923,7 @@
 .kg-diagram-node-missing-text {
 	font-size: 0.625rem;
 	font-weight: 600;
-	color: var(--color-warning);
+	color: $color-warning;
 }
 
 .kg-diagram-node-na-text {
@@ -991,8 +991,8 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: 50%;
-	background: color-mix(in srgb, var(--color-warning) 14%, transparent);
-	color: var(--color-warning);
+	background: color-mix(in srgb, $color-warning 14%, transparent);
+	color: $color-warning;
 
 	i {
 		font-size: 1rem;
@@ -1140,7 +1140,7 @@
 		width: 6rem;
 		height: 6rem;
 		border-radius: 50%;
-		background: var(--background-color);
+		background: $background-color;
 	}
 }
 
@@ -1174,7 +1174,7 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: 50%;
-	background: color-mix(in srgb, $theme-color 10%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 10%, $background-white);
 	font-size: 0.8125rem;
 	font-weight: 700;
 	color: $theme-color;
@@ -1199,7 +1199,7 @@
 	gap: 1rem;
 	padding: 1.25rem;
 	border-radius: 0.625rem;
-	background: linear-gradient(180deg, var(--background-muted), var(--background-white));
+	background: linear-gradient(180deg, $background-muted, $background-white);
 	text-align: center;
 
 	> p {
@@ -1228,13 +1228,13 @@
 	margin-top: 0.5rem;
 	overflow: hidden;
 	border-radius: 1rem;
-	background: var(--border-color-soft);
+	background: $border-color-soft;
 
 	i {
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: linear-gradient(90deg, var(--color-primary), $theme-color);
+		background: linear-gradient(90deg, $theme-color, $theme-color);
 	}
 }
 
@@ -1247,13 +1247,13 @@
 	background: $theme-color;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 	text-decoration: none;
 
 	&:hover,
 	&:focus {
-		background: color-mix(in srgb, $theme-color 86%, var(--color-shadow));
-		color: var(--color-on-accent);
+		background: color-mix(in srgb, $theme-color 86%, $color-shadow);
+		color: $color-on-accent;
 	}
 }
 
@@ -1279,11 +1279,11 @@
 		padding: 0.75rem 0.875rem;
 		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
-		background: var(--background-white);
+		background: $background-white;
 
 		&.is-missing {
-			border-color: var(--color-warning-soft);
-			background: var(--color-warning-soft);
+			border-color: $color-warning-soft;
+			background: $color-warning-soft;
 		}
 	}
 }
@@ -1296,17 +1296,17 @@
 	width: 2.25rem;
 	height: 2.25rem;
 	border-radius: $border-radius-md;
-	background: var(--color-success-soft);
-	color: var(--color-success);
+	background: $color-success-soft;
+	color: $color-success;
 
 	.is-missing & {
-		background: var(--color-warning-soft);
-		color: var(--color-orange);
+		background: $color-warning-soft;
+		color: $color-orange;
 	}
 
 	.is-na & {
-		background: var(--background-color);
-		color: var(--sub-text-color);
+		background: $background-color;
+		color: $sub-text-color;
 	}
 }
 
@@ -1332,7 +1332,7 @@
 
 	em {
 		font-style: normal;
-		color: var(--text-color-faint);
+		color: $text-color-faint;
 	}
 }
 
@@ -1344,18 +1344,18 @@
 	font-weight: 600;
 
 	&.is-found {
-		background: var(--color-success-soft);
-		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+		background: $color-success-soft;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
 
 	&.is-missing {
-		background: var(--color-warning-soft);
-		color: var(--color-orange);
+		background: $color-warning-soft;
+		color: $color-orange;
 	}
 
 	&.is-na {
-		background: var(--background-color);
-		color: var(--sub-text-color);
+		background: $background-color;
+		color: $sub-text-color;
 	}
 }
 

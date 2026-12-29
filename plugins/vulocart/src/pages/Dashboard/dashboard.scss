@@ -70,7 +70,7 @@
 	position: relative;
 	overflow: hidden;
 	padding: 2.25rem 1.25rem 6rem;
-	background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
 
 	h1 {
 		margin: 0.25rem 0 0;
@@ -100,12 +100,12 @@
 
 	circle {
 		fill: none;
-		stroke: color-mix(in srgb, var(--color-primary) 13%, var(--background-white));
+		stroke: color-mix(in srgb, $theme-color 13%, $background-white);
 		stroke-width: 1.5;
 	}
 
 	.is-fill {
-		fill: color-mix(in srgb, var(--color-primary) 9%, var(--background-white));
+		fill: color-mix(in srgb, $theme-color 9%, $background-white);
 		stroke: none;
 	}
 }
@@ -120,7 +120,7 @@
 	max-width: 40rem;
 	margin: 0.375rem 0 1rem;
 	font-size: 0.9375rem;
-	color: var(--text-color-2);
+	color: $text-color-2;
 
 	b {
 		font-weight: 600;
@@ -134,8 +134,8 @@
 	max-width: 100%;
 	padding: 1.25rem;
 	border-radius: 0.875rem;
-	background: var(--background-white);
-	box-shadow: 0 12px 32px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	background: $background-white;
+	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 10%, transparent);
 }
 
 .vcd-today-head {
@@ -200,7 +200,7 @@
 	width: 0.375rem;
 	height: 0.375rem;
 	border-radius: 50%;
-	background: var(--border-color-strong);
+	background: $border-color-strong;
 
 	&.is-good {
 		background: var(--vcd-good);
@@ -296,7 +296,7 @@
 	}
 
 	.is-later & i {
-		background: var(--border-color-strong);
+		background: $border-color-strong;
 	}
 }
 
@@ -320,15 +320,15 @@
 	}
 
 	&:hover {
-		background: var(--background-muted);
+		background: $background-muted;
 		color: var(--vcd-ink);
 	}
 
 	&.is-late {
-		background: var(--background-muted);
+		background: $background-muted;
 
 		&:hover {
-			background: var(--color-error-soft);
+			background: $color-error-soft;
 		}
 
 		.vcd-item-icon {
@@ -341,7 +341,7 @@
 		}
 
 		& + .is-late::before {
-			border-color: var(--color-error-soft);
+			border-color: $color-error-soft;
 		}
 	}
 
@@ -414,7 +414,7 @@
 	display: flex;
 	flex: none;
 	font-size: 0.75rem;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 }
 
 .vcd-clear {
@@ -432,7 +432,7 @@
 		height: 2.5rem;
 		margin-bottom: 0.5rem;
 		border-radius: 50%;
-		background: var(--color-success-soft);
+		background: $color-success-soft;
 		color: var(--vcd-good);
 		font-size: 1.125rem;
 	}
@@ -443,7 +443,7 @@
 	}
 
 	&.is-error i {
-		background: var(--color-error-soft);
+		background: $color-error-soft;
 		color: var(--vcd-bad);
 	}
 }
@@ -472,7 +472,7 @@
 		color: var(--vcd-ink);
 
 		&:hover {
-			background: var(--background-muted);
+			background: $background-muted;
 			color: var(--vcd-ink);
 		}
 	}
@@ -570,7 +570,7 @@
 		color: var(--vcd-ink);
 
 		&:hover {
-			background: var(--background-muted);
+			background: $background-muted;
 			color: var(--vcd-ink);
 		}
 	}
@@ -648,7 +648,7 @@
 
 	span:last-child {
 		flex: 1;
-		background: var(--border-color);
+		background: $border-color;
 	}
 }
 
@@ -664,7 +664,7 @@
 		height: 0.375rem;
 		margin-right: 0.375rem;
 		border-radius: 50%;
-		background: var(--border-color-strong);
+		background: $border-color-strong;
 		vertical-align: 1px;
 
 		&.is-accent {
@@ -702,7 +702,7 @@
 	margin-left: auto;
 	padding: 3px;
 	border-radius: 0.625rem;
-	background: var(--background-color);
+	background: $background-color;
 
 	button {
 		padding: 0.375rem 0.75rem;
@@ -716,9 +716,9 @@
 		cursor: pointer;
 
 		&.is-on {
-			background: var(--background-white);
+			background: $background-white;
 			color: var(--vcd-ink);
-			box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 8%, transparent);
+			box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 8%, transparent);
 		}
 	}
 }
@@ -786,7 +786,7 @@
 	}
 
 	.is-flat {
-		stroke: var(--text-color-faint);
+		stroke: $text-color-faint;
 		stroke-width: 1.5;
 		stroke-dasharray: 3 3;
 	}
@@ -812,12 +812,12 @@
 	}
 
 	.vcd-base {
-		stroke: var(--text-color-faint);
+		stroke: $text-color-faint;
 	}
 
 	.vcd-before {
 		fill: none;
-		stroke: var(--text-color-faint);
+		stroke: $text-color-faint;
 		stroke-width: 1.5;
 		stroke-dasharray: 4 4;
 	}
@@ -829,11 +829,11 @@
 	}
 
 	.vcd-cursor {
-		stroke: var(--text-color-faint);
+		stroke: $text-color-faint;
 	}
 
 	.vcd-dot {
-		fill: var(--color-on-accent);
+		fill: $color-on-accent;
 		stroke: var(--vcd-accent);
 		stroke-width: 2;
 	}
@@ -852,8 +852,8 @@
 	padding: 0.5rem 0.625rem;
 	border: 1px solid var(--vcd-line);
 	border-radius: 0.625rem;
-	background: var(--background-white);
-	box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	background: $background-white;
+	box-shadow: 0 8px 24px color-mix(in srgb, $color-shadow 10%, transparent);
 	font-size: 0.75rem;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.5;
@@ -876,7 +876,7 @@
 	align-items: center;
 	padding: 0.625rem 1.125rem;
 	border-radius: 0.625rem;
-	background: color-mix(in srgb, var(--color-on-accent) 92%, transparent);
+	background: color-mix(in srgb, $color-on-accent 92%, transparent);
 	text-align: center;
 	transform: translate(-50%, -50%);
 
@@ -926,7 +926,7 @@
 .vulocart-dash-skeleton {
 	height: 5rem;
 	border-radius: $border-radius-md;
-	background: linear-gradient(90deg, var(--background-color) 25%, var(--background-color) 37%, var(--background-color) 63%);
+	background: linear-gradient(90deg, $background-color 25%, $background-color 37%, $background-color 63%);
 	background-size: 400% 100%;
 	animation: vulocart-dash-shimmer 1.4s ease infinite;
 
@@ -956,8 +956,8 @@
 	padding: 1.5rem;
 	border: 1px solid var(--vi-border);
 	border-radius: $border-radius-medium;
-	background: var(--background-white);
-	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 3%, transparent);
+	background: $background-white;
+	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
 }
 
 .vi-head {
@@ -981,9 +981,9 @@
 			width: 1.75rem;
 			height: 1.75rem;
 			border-radius: $border-radius-md;
-			background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
 			font-size: 0.9375rem;
-			color: var(--color-primary);
+			color: $theme-color;
 		}
 	}
 
@@ -999,27 +999,27 @@
 	gap: 0.75rem;
 	padding: 0.875rem 1rem;
 	border-radius: 0.625rem;
-	background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 6%, var(--background-white)), var(--background-white) 80%);
-	border: 1px solid color-mix(in srgb, var(--color-primary) 14%, var(--background-white));
+	background: linear-gradient(135deg, color-mix(in srgb, $theme-color 6%, $background-white), $background-white 80%);
+	border: 1px solid color-mix(in srgb, $theme-color 14%, $background-white);
 
 	> i {
 		flex: none;
-		color: var(--color-primary);
+		color: $theme-color;
 	}
 
 	p {
 		margin: 0;
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: var(--text-color-2);
+		color: $text-color-2;
 	}
 
 	&.is-error {
-		border-color: var(--color-error-soft);
-		background: var(--background-muted);
+		border-color: $color-error-soft;
+		background: $background-muted;
 
 		> i {
-			color: var(--color-error);
+			color: $color-error;
 		}
 	}
 }
@@ -1052,7 +1052,7 @@
 	padding: 0.75rem 0.875rem;
 	border: 1px solid var(--vi-border);
 	border-radius: 0.625rem;
-	background: var(--background-white);
+	background: $background-white;
 	transition: border-color 0.2s, box-shadow 0.2s;
 
 	&:hover {
@@ -1077,11 +1077,11 @@
 	&.is-bad {
 		--tone: var(--color-error);
 		--tone-bg: var(--color-error-soft);
-		border-color: var(--color-error-soft);
-		background: var(--background-muted);
+		border-color: $color-error-soft;
+		background: $background-muted;
 
 		strong {
-			color: var(--color-error);
+			color: $color-error;
 		}
 	}
 }
@@ -1102,7 +1102,7 @@
 	grid-area: label;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	color: var(--text-color-2);
+	color: $text-color-2;
 }
 
 .vi-tile-hint {
@@ -1145,7 +1145,7 @@
 	justify-content: space-between;
 	margin-bottom: 0.375rem;
 	font-size: 0.8125rem;
-	color: var(--text-color-2);
+	color: $text-color-2;
 
 	strong {
 		font-size: 1rem;
@@ -1158,7 +1158,7 @@
 	height: 0.5rem;
 	overflow: hidden;
 	border-radius: 999px;
-	background: var(--background-color);
+	background: $background-color;
 
 	&.is-thin {
 		height: 0.3125rem;
@@ -1168,28 +1168,28 @@
 		display: block;
 		height: 100%;
 		border-radius: 999px;
-		background: linear-gradient(90deg, color-mix(in srgb, var(--color-info) 35%, var(--background-white)), var(--color-info));
+		background: linear-gradient(90deg, color-mix(in srgb, $color-info 35%, $background-white), $color-info);
 
 		&.is-good {
-			background: linear-gradient(90deg, color-mix(in srgb, var(--color-success) 35%, var(--background-white)), var(--color-success));
+			background: linear-gradient(90deg, color-mix(in srgb, $color-success 35%, $background-white), $color-success);
 		}
 
 		&.is-warn {
-			background: linear-gradient(90deg, var(--color-warning), var(--color-warning));
+			background: linear-gradient(90deg, $color-warning, $color-warning);
 		}
 
 		&.is-bad {
-			background: linear-gradient(90deg, color-mix(in srgb, var(--color-error) 35%, var(--background-white)), var(--color-error));
+			background: linear-gradient(90deg, color-mix(in srgb, $color-error 35%, $background-white), $color-error);
 		}
 	}
 }
 
 .vi-funnel li:nth-child(2) .vi-funnel-bar i {
-	background: linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 35%, var(--background-white)), var(--color-primary));
+	background: linear-gradient(90deg, color-mix(in srgb, $theme-color 35%, $background-white), $theme-color);
 }
 
 .vi-funnel li:nth-child(3) .vi-funnel-bar i {
-	background: linear-gradient(90deg, color-mix(in srgb, var(--color-success) 35%, var(--background-white)), var(--color-success));
+	background: linear-gradient(90deg, color-mix(in srgb, $color-success 35%, $background-white), $color-success);
 }
 
 .vi-funnel-drop {
@@ -1199,11 +1199,11 @@
 	font-weight: 600;
 
 	&.is-good {
-		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}
 
 	&.is-bad {
-		color: var(--color-error);
+		color: $color-error;
 	}
 }
 
@@ -1224,18 +1224,18 @@
 		white-space: nowrap;
 
 		&.is-bad {
-			color: var(--color-error);
+			color: $color-error;
 		}
 
 		&.is-warn {
-			color: var(--color-warning);
+			color: $color-warning;
 		}
 	}
 }
 
 .vi-people-name {
 	overflow: hidden;
-	color: var(--text-color-2);
+	color: $text-color-2;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
@@ -1257,8 +1257,8 @@
 }
 
 .vi-callout.is-good {
-	background: var(--background-color);
-	color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+	background: $background-color;
+	color: color-mix(in srgb, $color-success 75%, $color-black);
 }
 
 .vi-empty {
@@ -1272,11 +1272,11 @@
 	&.is-good {
 		padding: 0.625rem 0.75rem;
 		border-radius: $border-radius-md;
-		background: var(--background-color);
-		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+		background: $background-color;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 
 		i {
-			color: var(--color-success);
+			color: $color-success;
 		}
 	}
 }
@@ -1292,13 +1292,13 @@
 	font-weight: 500;
 
 	&.is-warn {
-		background: var(--color-warning-soft);
-		color: var(--color-orange);
+		background: $color-warning-soft;
+		color: $color-orange;
 	}
 
 	&.is-bad {
-		background: var(--color-error-soft);
-		color: var(--color-error);
+		background: $color-error-soft;
+		color: $color-error;
 	}
 }
 
@@ -1311,9 +1311,9 @@
 	min-height: 0;
 	margin: 0;
 	padding: 1rem 1.5rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: $border-radius-medium;
-	background: var(--background-white);
+	background: $background-white;
 	text-align: left;
 
 	> i {

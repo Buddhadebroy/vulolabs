@@ -1,9 +1,9 @@
 @use '../../components/config' as *;
 
-$vulopilot-rating-good: var(--color-success);
-$vulopilot-rating-needs-improvement: var(--color-orange);
-$vulopilot-rating-poor: var(--color-error);
-$vulopilot-rating-very-poor: var(--color-error);
+$vulopilot-rating-good: $color-success;
+$vulopilot-rating-needs-improvement: $color-orange;
+$vulopilot-rating-poor: $color-error;
+$vulopilot-rating-very-poor: $color-error;
 
 @mixin vulopilot-rating-colors {
 	&.good {
@@ -132,7 +132,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	margin: 0;
-	border: 1px solid var(--border-color-soft);
+	border: 1px solid $border-color-soft;
 	border-radius: 0.625rem;
 
 	> div {
@@ -143,13 +143,13 @@ $vulopilot-rating-very-poor: var(--color-error);
 		padding: 0.625rem 0.75rem;
 
 		+ div {
-			border-left: 1px solid var(--border-color-soft);
+			border-left: 1px solid $border-color-soft;
 		}
 	}
 
 	dt {
 		font-size: 0.75rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	dd {
@@ -157,7 +157,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 		font-size: 1.0625rem;
 		font-weight: 700;
 		letter-spacing: -0.01em;
-		color: var(--text-color);
+		color: $text-color;
 
 		&.is-good {
 			color: $color-success;
@@ -186,7 +186,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 		}
 
 		> div:nth-child(n + 3) {
-			border-top: 1px solid var(--border-color-soft);
+			border-top: 1px solid $border-color-soft;
 		}
 	}
 }
@@ -202,7 +202,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 	padding: 0;
 	list-style: none;
 	font-size: 0.75rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 
 	li {
 		margin: 0;
@@ -210,7 +210,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 
 	b {
 		font-weight: 600;
-		color: var(--text-color-2);
+		color: $text-color-2;
 	}
 
 	.is-attention b {
@@ -231,7 +231,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0.75rem 0;
-		border-top: 1px solid var(--border-color-soft);
+		border-top: 1px solid $border-color-soft;
 
 		&:first-child {
 			padding-top: 0;
@@ -252,13 +252,13 @@ $vulopilot-rating-very-poor: var(--color-error);
 			gap: 0.5rem;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: var(--text-color);
+			color: $text-color;
 		}
 
 		> div > span {
 			font-size: 0.75rem;
 			line-height: 1.5;
-			color: var(--sub-text-color);
+			color: $sub-text-color;
 		}
 	}
 }
@@ -280,8 +280,8 @@ $vulopilot-rating-very-poor: var(--color-error);
 	}
 
 	&.is-not-applicable {
-		background: var(--background-muted);
-		color: var(--sub-text-color);
+		background: $background-muted;
+		color: $sub-text-color;
 	}
 }
 
@@ -311,13 +311,13 @@ $vulopilot-rating-very-poor: var(--color-error);
 		font-weight: 700;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	p {
 		margin: 0;
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	.is-recommended & h4 {
@@ -351,7 +351,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 	gap: 0.75rem;
 	margin: 0;
 	padding: 0.625rem 0.5rem;
-	border-bottom: 1px solid var(--border-color-soft);
+	border-bottom: 1px solid $border-color-soft;
 	transition: background 0.15s;
 
 	&:last-child {
@@ -359,13 +359,13 @@ $vulopilot-rating-very-poor: var(--color-error);
 	}
 
 	&:hover {
-		background: var(--background-muted);
+		background: $background-muted;
 	}
 
 	&.is-recommended {
 		border-radius: $border-radius-medium;
 		border-bottom: 0;
-		background: var(--background-muted);
+		background: $background-muted;
 
 		+ .is-recommended {
 			margin-top: 0.375rem;
@@ -392,7 +392,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 		margin: 0;
 		font-size: 0.75rem;
 		line-height: 1.5;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 }
 
@@ -405,7 +405,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 	.vp-action-title {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 }
 
@@ -430,8 +430,8 @@ $vulopilot-rating-very-poor: var(--color-error);
 	}
 
 	&.is-low {
-		background: var(--background-muted);
-		color: var(--sub-text-color);
+		background: $background-muted;
+		color: $sub-text-color;
 	}
 }
 
@@ -512,7 +512,7 @@ $vulopilot-rating-very-poor: var(--color-error);
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: var(--color-on-accent);
+	color: $color-on-accent;
 	cursor: pointer;
 
 	&:disabled {
@@ -521,23 +521,23 @@ $vulopilot-rating-very-poor: var(--color-error);
 	}
 
 	.is-done & {
-		border: 1px solid var(--border-color);
-		background: var(--background-white);
-		color: var(--text-color-2);
+		border: 1px solid $border-color;
+		background: $background-white;
+		color: $text-color-2;
 	}
 
 	&:hover:not(:disabled) {
-		background: color-mix(in srgb, var(--color-primary) 75%, var(--color-shadow));
+		background: color-mix(in srgb, $theme-color 75%, $color-shadow);
 	}
 
 	&.is-careful {
-		border: 1px solid var(--border-color);
-		background: var(--background-white);
-		color: var(--text-color-2);
+		border: 1px solid $border-color;
+		background: $background-white;
+		color: $text-color-2;
 
 		&:hover:not(:disabled) {
 			border-color: $color-warning;
-			background: var(--background-white);
+			background: $background-white;
 			color: $color-warning;
 		}
 	}

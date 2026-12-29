@@ -1,13 +1,14 @@
+@use '../../styles/config' as *;
 // Products list (ProductsList.tsx): one row of pills with counts, the List/Grid switch, product cells with a
 // photo, and the grid of cards. The table itself is components/TableCard's card.
 
-$ink: var(--text-color);
-$muted: var(--sub-text-color);
-$faint: var(--text-color-faint);
-$line: var(--border-color);
-$hair: var(--background-color);
-$accent: var(--color-primary);
-$quiet: var(--background-color);
+$ink: $text-color;
+$muted: $sub-text-color;
+$faint: $text-color-faint;
+$line: $border-color;
+$hair: $background-color;
+$accent: $theme-color;
+$quiet: $background-color;
 
 .admin-main-wrapper.admin-main-wrapper {
 	// ---- Pills: statuses and views, each with its count ----
@@ -31,11 +32,11 @@ $quiet: var(--background-color);
 		align-items: center;
 		border: 1px solid $line;
 		border-radius: 999px;
-		background: var(--background-white);
+		background: $background-white;
 		transition: border-color 0.15s, background 0.15s;
 
 		&:hover {
-			border-color: var(--border-color-strong);
+			border-color: $border-color-strong;
 		}
 
 		> button:first-child {
@@ -59,11 +60,11 @@ $quiet: var(--background-color);
 			background: $ink;
 
 			> button {
-				color: var(--color-on-accent);
+				color: $color-on-accent;
 			}
 
 			.vc-pill-count {
-				color: color-mix(in srgb, var(--color-on-accent) 70%, transparent);
+				color: color-mix(in srgb, $color-on-accent 70%, transparent);
 			}
 		}
 
@@ -85,11 +86,11 @@ $quiet: var(--background-color);
 		border-radius: 50%;
 
 		&.is-bad {
-			background: var(--color-error);
+			background: $color-error;
 		}
 
 		&.is-warn {
-			background: var(--color-warning);
+			background: $color-warning;
 		}
 	}
 
@@ -117,18 +118,18 @@ $quiet: var(--background-color);
 	}
 
 	.vc-pill.is-active .vc-pill-remove {
-		color: color-mix(in srgb, var(--color-on-accent) 70%, transparent);
+		color: color-mix(in srgb, $color-on-accent 70%, transparent);
 
 		&:hover {
-			background: color-mix(in srgb, var(--color-on-accent) 15%, transparent);
-			color: var(--color-on-accent);
+			background: color-mix(in srgb, $color-on-accent 15%, transparent);
+			color: $color-on-accent;
 		}
 	}
 
 	.vc-pill-save {
 		height: 2.125rem;
 		padding: 0 0.875rem;
-		border: 1px dashed color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
+		border: 1px dashed color-mix(in srgb, $theme-color 35%, $background-white);
 		border-radius: 999px;
 		background: transparent;
 		font: inherit;
@@ -138,7 +139,7 @@ $quiet: var(--background-color);
 		cursor: pointer;
 
 		&:hover {
-			background: color-mix(in srgb, var(--color-primary) 4%, var(--background-white));
+			background: color-mix(in srgb, $theme-color 4%, $background-white);
 		}
 	}
 
@@ -149,7 +150,7 @@ $quiet: var(--background-color);
 		gap: 2px;
 		padding: 3px;
 		border-radius: 999px;
-		background: var(--background-color);
+		background: $background-color;
 
 		button {
 			height: 1.75rem;
@@ -165,7 +166,7 @@ $quiet: var(--background-color);
 
 			&.is-on {
 				background: $ink;
-				color: var(--color-on-accent);
+				color: $color-on-accent;
 			}
 		}
 	}
@@ -195,7 +196,7 @@ $quiet: var(--background-color);
 		border-radius: 0.5625rem;
 		font-size: 1rem;
 		font-weight: 600;
-		color: color-mix(in srgb, var(--color-shadow) 35%, transparent);
+		color: color-mix(in srgb, $color-shadow 35%, transparent);
 
 		img {
 			width: 100%;
@@ -230,7 +231,7 @@ $quiet: var(--background-color);
 
 	.vc-prod-star {
 		margin-inline-start: 0.375rem;
-		color: var(--color-orange);
+		color: $color-orange;
 	}
 
 	.vc-prod-sub {
@@ -255,11 +256,11 @@ $quiet: var(--background-color);
 		}
 
 		&.is-published {
-			color: var(--color-success);
+			color: $color-success;
 		}
 
 		&.is-draft {
-			color: var(--color-warning);
+			color: $color-warning;
 
 			&::before {
 				box-sizing: border-box;
@@ -288,13 +289,13 @@ $quiet: var(--background-color);
 		}
 
 		&.is-low {
-			background: var(--color-warning-soft);
-			color: var(--color-warning);
+			background: $color-warning-soft;
+			color: $color-warning;
 		}
 
 		&.is-out {
-			background: var(--color-error-soft);
-			color: var(--color-error);
+			background: $color-error-soft;
+			color: $color-error;
 		}
 
 		&.is-muted {
@@ -333,12 +334,12 @@ $quiet: var(--background-color);
 		overflow: hidden;
 		border: 1px solid $line;
 		border-radius: 0.875rem;
-		background: var(--background-white);
+		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.15s;
 
 		&:hover {
-			border-color: color-mix(in srgb, var(--color-primary) 35%, var(--background-white));
-			box-shadow: 0 8px 24px color-mix(in srgb, var(--color-shadow) 6%, transparent);
+			border-color: color-mix(in srgb, $theme-color 35%, $background-white);
+			box-shadow: 0 8px 24px color-mix(in srgb, $color-shadow 6%, transparent);
 		}
 
 		.vc-status.is-badge {
@@ -347,14 +348,14 @@ $quiet: var(--background-color);
 			left: 0.625rem;
 			padding: 0.125rem 0.5rem;
 			border-radius: 999px;
-			background: color-mix(in srgb, var(--color-on-accent) 92%, transparent);
+			background: color-mix(in srgb, $color-on-accent 92%, transparent);
 			font-size: 0.6875rem;
 		}
 
 		&.is-add {
 			display: grid;
 			border-style: dashed;
-			background: var(--background-muted);
+			background: $background-muted;
 
 			a {
 				display: flex;
@@ -374,7 +375,7 @@ $quiet: var(--background-color);
 					width: 2.75rem;
 					height: 2.75rem;
 					border-radius: 50%;
-					background: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
+					background: color-mix(in srgb, $theme-color 7%, $background-white);
 					font-size: 1.25rem;
 				}
 			}
@@ -393,10 +394,10 @@ $quiet: var(--background-color);
 		right: 0.625rem;
 		padding: 0.125rem 0.5rem;
 		border-radius: 999px;
-		background: var(--color-warning-soft);
+		background: $color-warning-soft;
 		font-size: 0.6875rem;
 		font-weight: 600;
-		color: var(--color-warning);
+		color: $color-warning;
 	}
 
 	.vc-prod-card-body {
@@ -435,8 +436,8 @@ $quiet: var(--background-color);
 		padding: 0.25rem;
 		border: 1px solid $line;
 		border-radius: 0.625rem;
-		background: var(--background-white);
-		box-shadow: 0 6px 18px color-mix(in srgb, var(--color-shadow) 12%, transparent);
+		background: $background-white;
+		box-shadow: 0 6px 18px color-mix(in srgb, $color-shadow 12%, transparent);
 		opacity: 0;
 		transform: translateX(-50%);
 		transition: opacity 0.15s;
@@ -450,7 +451,7 @@ $quiet: var(--background-color);
 			border: 0;
 			border-radius: 0.4375rem;
 			background: transparent;
-			color: var(--text-color-2);
+			color: $text-color-2;
 			cursor: pointer;
 
 			&:hover {
@@ -492,14 +493,14 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	height: 2.375rem;
 	margin: 0 0 1rem;
 	padding: 0 0.75rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: 9px;
-	background: var(--background-white);
-	color: var(--sub-text-color);
+	background: $background-white;
+	color: $sub-text-color;
 
 	&:focus-within {
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+		border-color: $theme-color;
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 10%, transparent);
 	}
 
 	input {
@@ -512,7 +513,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		background: none;
 		box-shadow: none;
 		font-size: 0.8125rem;
-		color: var(--text-color);
+		color: $text-color;
 
 		&:focus {
 			outline: none;

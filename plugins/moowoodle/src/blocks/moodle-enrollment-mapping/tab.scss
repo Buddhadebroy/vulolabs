@@ -1,3 +1,4 @@
+@use '../../storefront-config.scss' as *;
 #moodle-enrollment-mapping-tab {
 	.form-field {
 		display: flex;
@@ -25,8 +26,8 @@
 			top: -0.625rem;
 			right: -1.25rem;
 			font-size: 0.75rem;
-			color: #fff;
-			background-color: #e10000;
+			color: $color-on-accent;
+			background-color: $color-error;
 			padding: 0.125rem 0.5rem;
 			border-radius: 0.313rem;
 			margin-top: -2rem;

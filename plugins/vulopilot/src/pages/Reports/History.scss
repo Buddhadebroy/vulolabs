@@ -5,7 +5,7 @@
 	flex-direction: column;
 	gap: 0.75rem;
 	padding: 0 0 1rem;
-	border-bottom: 1px solid var(--border-color-soft);
+	border-bottom: 1px solid $border-color-soft;
 }
 
 .vp-history-filters {
@@ -22,9 +22,9 @@
 	gap: 0.5rem;
 	min-width: 0;
 	padding: 0 0.75rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: $border-radius-md;
-	background: var(--background-white);
+	background: $background-white;
 
 	i {
 		font-size: 0.8125rem;
@@ -71,7 +71,7 @@
 		font-weight: 700;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	> ul {
@@ -95,9 +95,9 @@
 	width: 100%;
 	margin: 0;
 	padding: 0.75rem 0.875rem;
-	border: 1px solid var(--border-color-soft);
+	border: 1px solid $border-color-soft;
 	border-radius: 0.625rem;
-	background: var(--background-white);
+	background: $background-white;
 	font: inherit;
 	text-align: left;
 	color: inherit;
@@ -115,7 +115,7 @@
 
 	&.is-selected {
 		border-color: $theme-color;
-		background: color-mix(in srgb, var(--color-primary) 4%, var(--background-white));
+		background: color-mix(in srgb, $theme-color 4%, $background-white);
 		box-shadow: inset 3px 0 0 $theme-color;
 	}
 }
@@ -141,7 +141,7 @@
 		font-weight: 600;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	> span {
@@ -149,7 +149,7 @@
 		font-size: 0.75rem;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 }
 
@@ -188,8 +188,8 @@
 		color: $color-warning;
 
 		&.is-more {
-			background: var(--background-muted);
-			color: var(--sub-text-color);
+			background: $background-muted;
+			color: $sub-text-color;
 		}
 	}
 
@@ -220,7 +220,7 @@
 .vp-hist-run {
 	&.is-open > .vp-hist-row,
 	&.has-selected > .vp-hist-row {
-		border-color: color-mix(in srgb, var(--color-primary) 18%, var(--background-white));
+		border-color: color-mix(in srgb, $theme-color 18%, $background-white);
 	}
 
 	&.is-open > .vp-hist-row {
@@ -235,10 +235,10 @@
 	gap: 0.25rem 0.75rem;
 	margin: 0;
 	padding: 0.625rem 0.875rem 0.75rem 4.375rem;
-	border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--background-white));
+	border: 1px solid color-mix(in srgb, $theme-color 18%, $background-white);
 	border-top: 0;
 	border-radius: 0 0 0.625rem 0.625rem;
-	background: var(--background-muted);
+	background: $background-muted;
 	list-style: none;
 
 	@media (width <= 900px) {
@@ -259,7 +259,7 @@
 		font: inherit;
 		font-size: 0.8125rem;
 		text-align: left;
-		color: var(--text-color-2);
+		color: $text-color-2;
 		cursor: pointer;
 
 		> i {
@@ -288,8 +288,8 @@
 
 		&:hover,
 		&.is-selected {
-			background: color-mix(in srgb, var(--color-primary) 6%, var(--background-white));
-			color: var(--text-color);
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
+			color: $text-color;
 		}
 	}
 
@@ -302,9 +302,9 @@
 	align-self: center;
 	margin: 0;
 	padding: 0.5rem 1.25rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: 999px;
-	background: var(--background-white);
+	background: $background-white;
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;

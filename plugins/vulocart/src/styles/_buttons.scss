@@ -1,3 +1,4 @@
+@use './config' as *;
 // Every button in the admin is zyra's: `ButtonInput`, or an element with its classes where the component cannot do the
 // job (a link, a form's submit button, a menu toggle). This file is the only place that says how they look:
 // - `btn-purple-bg` (ButtonInput's default colour): solid accent, the one main action of a screen, card or popup.
@@ -21,11 +22,11 @@
 	min-height: 0;
 	margin: 0;
 	padding: 0 0.875rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: 9px;
-	background: var(--background-white);
+	background: $background-white;
 	box-shadow: none;
-	color: var(--text-color-2);
+	color: $text-color-2;
 	font-family: inherit;
 	font-size: 0.875rem;
 	font-weight: 500;
@@ -42,18 +43,18 @@
 		margin: 0;
 		font-size: 1rem;
 		line-height: 1;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	&:hover:not(:disabled) {
-		border-color: var(--border-color-strong);
-		background: var(--background-white);
-		color: var(--text-color);
+		border-color: $border-color-strong;
+		background: $background-white;
+		color: $text-color;
 		text-decoration: none;
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--color-primary);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 
@@ -65,8 +66,8 @@
 
 @mixin button-primary {
 	border-color: transparent;
-	background: var(--color-primary);
-	color: var(--color-on-accent);
+	background: $theme-color;
+	color: $color-on-accent;
 	font-weight: 600;
 
 	i,
@@ -76,15 +77,15 @@
 
 	&:hover:not(:disabled) {
 		border-color: transparent;
-		background: color-mix(in srgb, var(--color-primary) 86%, var(--color-shadow));
-		color: var(--color-on-accent);
+		background: color-mix(in srgb, $theme-color 86%, $color-shadow);
+		color: $color-on-accent;
 	}
 }
 
 @mixin button-danger {
 	border-color: transparent;
-	background: var(--color-error-soft);
-	color: var(--color-error);
+	background: $color-error-soft;
+	color: $color-error;
 	font-weight: 600;
 
 	i,
@@ -93,9 +94,9 @@
 	}
 
 	&:hover:not(:disabled) {
-		border-color: color-mix(in srgb, var(--color-error) 35%, var(--background-white));
-		background: var(--color-error-soft);
-		color: var(--color-error);
+		border-color: color-mix(in srgb, $color-error 35%, $background-white);
+		background: $color-error-soft;
+		color: $color-error;
 	}
 }
 
@@ -125,7 +126,7 @@
 	border-radius: 0.25rem;
 	background: none;
 	box-shadow: none;
-	color: var(--color-primary);
+	color: $theme-color;
 	font-family: inherit;
 	font-size: 0.8125rem;
 	font-weight: 600;
@@ -143,12 +144,12 @@
 
 	&:hover:not(:disabled) {
 		background: none;
-		color: var(--color-primary);
+		color: $theme-color;
 		text-decoration: underline;
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--color-primary);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 
@@ -188,7 +189,7 @@ body:not(#_) .admin-btn:not(#{$elsewhere}) {
 
 	&.btn-text-red,
 	&.btn-text-red:hover:not(:disabled) {
-		color: var(--color-error);
+		color: $color-error;
 	}
 }
 

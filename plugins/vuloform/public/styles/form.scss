@@ -9,7 +9,7 @@
 	--vf-font-size: inherit;
 	--vf-radius: 6px;
 	--vf-border: #c3c8d1;
-	--vf-error: #b91c1c;
+	--vf-error: var(--wp--preset--color--error, #b91c1c);
 	--vf-success-bg: #ecfdf5;
 	--vf-success-text: #065f46;
 	--vf-gap: 1.25rem;
@@ -104,8 +104,8 @@
 	padding: 0.625rem 0.75rem;
 	border: 1px solid var(--vf-border);
 	border-radius: var(--vf-radius);
-	background: #fff;
-	color: #111827;
+	background: var(--wp--preset--color--base, #fff);
+	color: var(--wp--preset--color--contrast, #111827);
 	font: inherit;
 	line-height: 1.4;
 
@@ -139,7 +139,7 @@ textarea.vuloform-input {
 	margin-bottom: 0.5rem;
 	border: 1px dashed var(--vf-border);
 	border-radius: var(--vf-radius);
-	background: #fff;
+	background: var(--wp--preset--color--base, #fff);
 	touch-action: none;
 	cursor: crosshair;
 
@@ -326,7 +326,7 @@ textarea.vuloform-input {
 	border: 1px solid var(--vf-accent);
 	border-radius: var(--vf-radius);
 	background: var(--vf-accent);
-	color: #fff;
+	color: var(--wp--preset--color--base, #fff);
 	font: inherit;
 	font-weight: 600;
 	line-height: 1.2;

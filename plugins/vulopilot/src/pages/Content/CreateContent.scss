@@ -171,13 +171,13 @@
 
 	.content-tool-preview-before {
 		color: $sub-text-color;
-		background: color-mix(in srgb, var(--color-error) 6%, transparent);
+		background: color-mix(in srgb, $color-error 6%, transparent);
 		text-decoration: line-through;
 	}
 
 	.content-tool-preview-after {
 		font-weight: 500;
-		background: color-mix(in srgb, var(--color-success) 8%, transparent);
+		background: color-mix(in srgb, $color-success 8%, transparent);
 	}
 }
 
@@ -226,20 +226,20 @@
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	margin: 0;
-	border: 1px solid var(--border-color-soft);
+	border: 1px solid $border-color-soft;
 	border-radius: 0.625rem;
 
 	> div {
 		padding: 0.75rem 0.875rem;
 
 		+ div {
-			border-left: 1px solid var(--border-color-soft);
+			border-left: 1px solid $border-color-soft;
 		}
 	}
 
 	dt {
 		font-size: 0.75rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	dd {
@@ -251,7 +251,7 @@
 		font-weight: 700;
 		line-height: 1.1;
 		letter-spacing: -0.02em;
-		color: var(--text-color);
+		color: $text-color;
 	}
 }
 
@@ -313,9 +313,9 @@
 	min-width: 0;
 	margin: 0;
 	padding: 0.625rem 0.75rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: 0.625rem;
-	background: var(--background-white);
+	background: $background-white;
 	font: inherit;
 	text-align: left;
 	color: inherit;
@@ -326,7 +326,7 @@
 		font-weight: 600;
 		line-height: 1.3;
 		text-overflow: ellipsis;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	&:is(button) {
@@ -353,7 +353,7 @@
 	justify-content: space-between;
 	gap: 0.75rem;
 	font-size: 0.8125rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 
 	.buttons-wrapper {
 		margin: 0;

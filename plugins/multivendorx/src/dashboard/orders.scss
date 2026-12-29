@@ -172,7 +172,7 @@
         }
 
         &.red .title {
-            color: color-mix(in srgb, var(--color-error) 55%, var(--background-white));
+            color: color-mix(in srgb, $color-error 55%, $background-white);
         }
     }
 

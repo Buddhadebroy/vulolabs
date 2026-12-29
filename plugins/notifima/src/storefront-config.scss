@@ -1,0 +1,4 @@
+// zyra's `--zyra-*` colours, for pages with a theme of their own (storefront, post editor, emails).
+// Stylesheets `@use` this file instead of importing zyra directly; admin screens use the plugin's config.scss.
+
+@forward '@multivendorx/zyra/scss/storefront-colors';

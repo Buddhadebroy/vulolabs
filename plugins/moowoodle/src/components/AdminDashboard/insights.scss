@@ -2,14 +2,14 @@
 
 // Dashboard insights (Insights.tsx), on MooWoodle's zyra theme variables (config.scss). Status colours are kept
 // for state only (good / warning / critical / info) and always sit beside an icon and a text label.
-$mw-good: color-mix(in srgb, var(--color-success) 75%, var(--color-shadow));
-$mw-good-bg: var(--color-success-soft);
-$mw-warning: var(--color-warning);
-$mw-warning-bg: var(--color-warning-soft);
-$mw-critical: var(--color-error);
-$mw-critical-bg: var(--color-error-soft);
-$mw-info: var(--color-info);
-$mw-info-bg: var(--color-info-soft);
+$mw-good: color-mix(in srgb, $color-success 75%, $color-shadow);
+$mw-good-bg: $color-success-soft;
+$mw-warning: $color-warning;
+$mw-warning-bg: $color-warning-soft;
+$mw-critical: $color-error;
+$mw-critical-bg: $color-error-soft;
+$mw-info: $color-info;
+$mw-info-bg: $color-info-soft;
 
 // Soft tints for the checklist's icon circles (ActivityListComponent takes any CSS colour).
 .admin-main-wrapper .mw-dash {
@@ -260,27 +260,27 @@ $mw-info-bg: var(--color-info-soft);
 	padding: 0 1.25rem;
 	border: 0;
 	border-radius: $border-radius-md;
-	background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary) 100%);
-	box-shadow: 0 0.5rem 1.25rem -0.5rem color-mix(in srgb, var(--color-shadow) 55%, transparent);
-	color: var(--color-on-accent);
+	background: linear-gradient(135deg, $theme-color 0%, $theme-color 100%);
+	box-shadow: 0 0.5rem 1.25rem -0.5rem color-mix(in srgb, $color-shadow 55%, transparent);
+	color: $color-on-accent;
 	font-size: 0.875rem;
 	font-weight: 600;
 	cursor: pointer;
 	transition: box-shadow 0.15s ease, transform 0.15s ease, filter 0.15s ease;
 
 	i {
-		color: var(--color-on-accent);
+		color: $color-on-accent;
 		font-size: 1rem;
 	}
 
 	&:hover {
-		box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, var(--color-shadow) 65%, transparent);
+		box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, $color-shadow 65%, transparent);
 		filter: brightness(1.08);
 		transform: translateY(-1px);
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--color-primary);
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 

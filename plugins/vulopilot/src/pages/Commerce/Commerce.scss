@@ -27,7 +27,7 @@
 }
 
 .store-health-banner-count {
-	color: var(--color-error);
+	color: $color-error;
 	font-weight: 600;
 	margin-bottom: 0.25rem;
 }
@@ -49,12 +49,12 @@
 	padding: 0.25rem 0;
 
 	.value-warning {
-		color: var(--color-warning);
+		color: $color-warning;
 		font-weight: 600;
 	}
 
 	.value-good {
-		color: var(--color-success);
+		color: $color-success;
 		font-weight: 600;
 		display: inline-flex;
 		align-items: center;
@@ -63,7 +63,7 @@
 }
 
 .woocommerce-category-highlight {
-	color: var(--color-error);
+	color: $color-error;
 	font-weight: 700;
 	margin-top: 0.5rem;
 }
@@ -74,52 +74,52 @@
 .products-to-look-at {
 	.admin-badge {
 		&.red {
-			color: var(--color-error);
-			background: color-mix(in srgb, var(--color-error) 14%, transparent);
+			color: $color-error;
+			background: color-mix(in srgb, $color-error 14%, transparent);
 		}
 
 		&.orange {
-			color: var(--color-warning);
-			background: color-mix(in srgb, var(--color-warning) 14%, transparent);
+			color: $color-warning;
+			background: color-mix(in srgb, $color-warning 14%, transparent);
 		}
 
 		&.green {
-			color: var(--color-success);
-			background: color-mix(in srgb, var(--color-success) 14%, transparent);
+			color: $color-success;
+			background: color-mix(in srgb, $color-success 14%, transparent);
 		}
 
 		&.blue {
-			color: var(--color-info);
-			background: color-mix(in srgb, var(--color-info) 14%, transparent);
+			color: $color-info;
+			background: color-mix(in srgb, $color-info 14%, transparent);
 		}
 
 		&.purple {
-			color: var(--color-primary);
-			background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+			color: $theme-color;
+			background: color-mix(in srgb, $theme-color 14%, transparent);
 		}
 
 		&.indigo {
-			color: var(--color-primary);
-			background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+			color: $theme-color;
+			background: color-mix(in srgb, $theme-color 14%, transparent);
 		}
 	}
 }
 
 .store-intelligence-summary-card .item-list {
 	.item.is-orange .item-icon {
-		color: var(--color-orange);
+		color: $color-orange;
 	}
 
 	.item.is-green .item-icon {
-		color: var(--color-success);
+		color: $color-success;
 	}
 
 	.item.is-red .item-icon {
-		color: var(--color-error);
+		color: $color-error;
 	}
 
 	.item.is-blue .item-icon {
-		color: var(--color-info);
+		color: $color-info;
 	}
 }
 
@@ -146,7 +146,7 @@
 	}
 
 	.item.is-dark .item-icon {
-		background: var(--color-shadow);
+		background: $color-shadow;
 		color: $color-white;
 	}
 }

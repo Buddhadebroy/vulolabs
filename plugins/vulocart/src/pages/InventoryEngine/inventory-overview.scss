@@ -16,9 +16,9 @@
 
 .vulocart-inv-panel {
 	padding: 1rem 1.25rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: $border-radius-medium;
-	background: var(--background-white);
+	background: $background-white;
 	min-width: 0;
 
 	&.is-wide {
@@ -41,7 +41,7 @@
 		margin: 0;
 		font-size: 0.9375rem;
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	a {
@@ -51,14 +51,14 @@
 
 .vulocart-inv-panel-sub {
 	font-size: 0.75rem;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 }
 
 .vulocart-inv-empty {
 	padding: 1.25rem 0;
 	font-size: 0.8125rem;
 	text-align: center;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 }
 
 .vulocart-inv-health {
@@ -67,25 +67,25 @@
 	gap: 2px;
 	overflow: hidden;
 	border-radius: 999px;
-	background: var(--background-color);
+	background: $background-color;
 
 	span {
 		min-width: 4px;
 
 		&.is-good {
-			background: var(--color-success);
+			background: $color-success;
 		}
 
 		&.is-warn {
-			background: var(--color-warning);
+			background: $color-warning;
 		}
 
 		&.is-info {
-			background: var(--color-info);
+			background: $color-info;
 		}
 
 		&.is-bad {
-			background: var(--color-error);
+			background: $color-error;
 		}
 	}
 }
@@ -103,7 +103,7 @@
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0.625rem 0;
-		border-top: 1px solid var(--border-color-soft);
+		border-top: 1px solid $border-color-soft;
 		font-size: 0.8125rem;
 
 		&:first-child {
@@ -128,7 +128,7 @@
 .vulocart-inv-row-sub {
 	display: block;
 	font-size: 0.75rem;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 }
 
 // ---- Modern pass: icon tiles and tone-coloured panels, in step with the Dashboard cards ----
@@ -197,18 +197,18 @@
 		gap: 0.5rem;
 		padding: 0.875rem 1rem;
 		border-radius: $border-radius-md;
-		background: var(--background-color);
-		color: color-mix(in srgb, var(--color-success) 75%, var(--color-black));
+		background: $background-color;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 
 		i {
-			color: var(--color-success);
+			color: $color-success;
 		}
 	}
 }
 
 .vulocart-inv-forecast .vulocart-inv-muted {
 	font-size: 0.75rem;
-	color: var(--text-color-faint);
+	color: $text-color-faint;
 }
 
 .vulocart-inv-health {
@@ -258,7 +258,7 @@
 	border: 1px solid var(--inv-line);
 	border-left: 3px solid var(--focus);
 	border-radius: $border-radius-medium;
-	background: var(--background-white);
+	background: $background-white;
 
 	&.is-bad {
 		--focus: var(--color-error);
@@ -336,7 +336,7 @@
 	height: 1.25rem;
 	padding: 0 0.375rem;
 	border-radius: 999px;
-	background: var(--background-color);
+	background: $background-color;
 	font-size: 0.6875rem;
 	font-weight: 700;
 	color: var(--inv-text);
@@ -382,18 +382,18 @@
 	}
 
 	.is-out & {
-		background: var(--color-error-soft);
-		color: var(--color-error);
+		background: $color-error-soft;
+		color: $color-error;
 	}
 
 	.is-low & {
-		background: var(--color-warning-soft);
-		color: var(--color-orange);
+		background: $color-warning-soft;
+		color: $color-orange;
 	}
 
 	.is-none & {
-		background: var(--background-color);
-		color: var(--text-color-2);
+		background: $background-color;
+		color: $text-color-2;
 	}
 }
 
@@ -442,15 +442,15 @@
 	}
 
 	&.is-out {
-		color: var(--color-error);
+		color: $color-error;
 	}
 
 	&.is-low {
-		color: var(--color-warning);
+		color: $color-warning;
 	}
 
 	&.is-none {
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 }
 
@@ -486,9 +486,9 @@
 		height: 2.5rem;
 		margin-bottom: 0.25rem;
 		border-radius: 50%;
-		background: var(--color-success-soft);
+		background: $color-success-soft;
 		font-size: 1rem;
-		color: var(--color-success);
+		color: $color-success;
 	}
 
 	strong {
@@ -505,7 +505,7 @@
 .vulocart-inv-skeleton {
 	height: 9rem;
 	border-radius: $border-radius-md;
-	background: linear-gradient(90deg, var(--background-color) 25%, var(--background-muted) 50%, var(--background-color) 75%);
+	background: linear-gradient(90deg, $background-color 25%, $background-muted 50%, $background-color 75%);
 	background-size: 200% 100%;
 	animation: vulocart-inv-shimmer 1.2s linear infinite;
 }
@@ -551,7 +551,7 @@
 		color: var(--inv-text);
 
 		&:hover {
-			background: var(--background-color);
+			background: $background-color;
 		}
 
 		span {
@@ -570,19 +570,19 @@
 		border-radius: 50%;
 
 		&.is-good {
-			background: var(--color-success);
+			background: $color-success;
 		}
 
 		&.is-warn {
-			background: var(--color-warning);
+			background: $color-warning;
 		}
 
 		&.is-info {
-			background: var(--color-info);
+			background: $color-info;
 		}
 
 		&.is-bad {
-			background: var(--color-error);
+			background: $color-error;
 		}
 	}
 }
@@ -615,7 +615,7 @@
 		}
 
 		&:hover {
-			background: var(--background-color);
+			background: $background-color;
 			color: var(--inv-accent);
 
 			i {
@@ -641,7 +641,7 @@
 
 	.vulocart-inv-health-list i.is-none,
 	.vulocart-inv-health span.is-none {
-		background: var(--border-color-strong);
+		background: $border-color-strong;
 	}
 }
 
@@ -649,7 +649,7 @@
 .vulocart-inv-untracked {
 	width: 100%;
 	margin: 0.125rem 0 0.25rem !important;
-	border-top: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
+	border-top: 1px solid color-mix(in srgb, $color-warning 35%, $background-white);
 
 	li {
 		display: flex;
@@ -657,7 +657,7 @@
 		justify-content: space-between;
 		gap: 0.75rem;
 		padding: 0.5rem 0 !important;
-		border-bottom: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
+		border-bottom: 1px solid color-mix(in srgb, $color-warning 35%, $background-white);
 
 		a {
 			min-width: 0;

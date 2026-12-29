@@ -51,8 +51,8 @@
 			}
 
 			&:hover {
-				background: color-mix(in srgb, var(--color-primary) 4%, transparent);
-				color: var(--text-color);
+				background: color-mix(in srgb, $theme-color 4%, transparent);
+				color: $text-color;
 			}
 
 			&:focus-visible {
@@ -93,8 +93,8 @@
 				min-width: 1.25rem;
 				padding: 0 0.4375rem;
 				border-radius: 999px;
-				background: var(--background-color);
-				color: var(--text-color-2);
+				background: $background-color;
+				color: $text-color-2;
 				font-size: 0.75rem;
 				font-weight: 700;
 				line-height: 1.25rem;
@@ -105,7 +105,7 @@
 
 		.tab.active-tab .tab-name span {
 			background: $theme-color;
-			color: var(--color-on-accent);
+			color: $color-on-accent;
 		}
 
 		.des {
@@ -120,7 +120,7 @@
 		border: 0;
 
 		.typography-title {
-			color: var(--text-color);
+			color: $text-color;
 			font-size: 1.125rem;
 			font-weight: 700;
 		}

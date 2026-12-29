@@ -25,7 +25,7 @@
 	padding: 0.75rem;
 	border: $border-light-small;
 	border-radius: 0.45rem;
-	background: var(--background-color);
+	background: $background-color;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 	font-family: inherit;
@@ -37,7 +37,7 @@
 	margin: 0 0 1rem;
 	border: $border-light-small;
 	border-radius: 0.45rem;
-	background: var(--background-white);
+	background: $background-white;
 }
 
 // A text message has no markup to render differently, so "Preview" would otherwise show the
@@ -49,8 +49,8 @@
 	margin: 0 0 1rem;
 	padding: 0.625rem 0.875rem;
 	border-radius: 1.125rem 1.125rem 1.125rem 0.25rem;
-	background: var(--background-color);
-	color: var(--text-color);
+	background: $background-color;
+	color: $text-color;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 	font-family: inherit;
@@ -102,7 +102,7 @@
 	align-items: center;
 	gap: 0.375rem;
 	font-weight: 600;
-	color: var(--text-color);
+	color: $text-color;
 	overflow-wrap: anywhere;
 
 	i {
@@ -112,7 +112,7 @@
 
 .vulomail-log-secondary {
 	font-size: 0.8125rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 	overflow-wrap: anywhere;
 }
 
@@ -137,13 +137,13 @@
 	width: 2.25rem;
 	height: 2.25rem;
 	border-radius: $border-radius-md;
-	background: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
-	color: var(--color-primary);
+	background: color-mix(in srgb, $theme-color 7%, $background-white);
+	color: $theme-color;
 	font-size: 1rem;
 
 	&.is-sms {
-		background: var(--color-info-soft);
-		color: var(--color-info);
+		background: $color-info-soft;
+		color: $color-info;
 	}
 }
 
@@ -155,7 +155,7 @@
 	font: inherit;
 	font-weight: 600;
 	text-align: left;
-	color: var(--text-color);
+	color: $text-color;
 	cursor: pointer;
 	overflow-wrap: anywhere;
 
@@ -177,7 +177,7 @@
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 1;
 	font-size: 0.8125rem;
-	color: var(--color-error);
+	color: $color-error;
 }
 
 .vm-log-tags {
@@ -189,7 +189,7 @@
 .vm-log-date {
 	white-space: nowrap;
 	font-size: 0.875rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 // Log detail popup (Logs.tsx): a summary line, the From/To card, then the message beside a column of details.
@@ -213,7 +213,7 @@
 
 .vm-log-summary-meta {
 	font-size: 0.8125rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 .vm-log-detail-grid {
@@ -239,7 +239,7 @@
 	padding: 0.875rem 1rem;
 	border: $border-light-small;
 	border-radius: $border-radius-medium;
-	background: var(--background-white);
+	background: $background-white;
 
 	.vulomail-section-title {
 		margin-bottom: 0.625rem;
@@ -254,13 +254,13 @@
 	font-size: 0.8125rem;
 
 	dt {
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	dd {
 		margin: 0;
 		font-weight: 500;
-		color: var(--text-color);
+		color: $text-color;
 		text-align: right;
 		overflow-wrap: anywhere;
 	}
@@ -277,7 +277,7 @@
 		overflow: hidden;
 		padding: 0.125rem 0.375rem;
 		border-radius: 0.25rem;
-		background: var(--background-color);
+		background: $background-color;
 		font-size: 0.75rem;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -294,11 +294,11 @@
 	border: 0;
 	border-radius: $border-radius-sm;
 	background: transparent;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 	cursor: pointer;
 
 	&:hover {
-		background: var(--background-color);
+		background: $background-color;
 		color: $theme-color;
 	}
 
@@ -329,7 +329,7 @@
 			bottom: -0.75rem;
 			left: 0.3125rem;
 			width: 1px;
-			background: var(--border-color);
+			background: $border-color;
 		}
 	}
 
@@ -344,12 +344,12 @@
 	height: 0.6875rem;
 	margin-top: 0.25rem;
 	border-radius: 999px;
-	background: var(--color-error);
-	box-shadow: 0 0 0 3px var(--color-error-soft);
+	background: $color-error;
+	box-shadow: 0 0 0 3px $color-error-soft;
 
 	.is-good & {
-		background: color-mix(in srgb, var(--color-success) 75%, var(--color-shadow));
-		box-shadow: 0 0 0 3px var(--color-shadow);
+		background: color-mix(in srgb, $color-success 75%, $color-shadow);
+		box-shadow: 0 0 0 3px $color-shadow;
 	}
 }
 
@@ -366,19 +366,19 @@
 	gap: 0.125rem;
 	padding: 0.625rem 0.75rem;
 	border-radius: $border-radius-md;
-	background: var(--background-color);
+	background: $background-color;
 }
 
 .vm-log-stat-value {
 	font-size: 1.25rem;
 	font-weight: 700;
 	line-height: 1.2;
-	color: var(--text-color);
+	color: $text-color;
 }
 
 .vm-log-stat-when {
 	font-size: 0.6875rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 .vm-log-links {
@@ -410,7 +410,7 @@
 	margin: 0.75rem 0 0;
 	font-size: 0.75rem;
 	line-height: 1.45;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 .vulomail-log-route {
@@ -421,7 +421,7 @@
 	padding: 0.875rem;
 	border: $border-light-small;
 	border-radius: $border-radius-medium;
-	background: var(--background-color);
+	background: $background-color;
 }
 
 .vulomail-log-party {
@@ -440,8 +440,8 @@
 	place-items: center;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	background: var(--background-white);
-	color: var(--sub-text-color);
+	background: $background-white;
+	color: $sub-text-color;
 
 	&.is-from {
 		background: $theme-background-color;
@@ -465,13 +465,13 @@
 .vulomail-log-message-bar {
 	padding: 0.625rem 0.875rem;
 	border-bottom: $border-light-small;
-	background: var(--background-color);
+	background: $background-color;
 	font-size: 0.8125rem;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 
 	strong {
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 }
 
@@ -495,7 +495,7 @@
 	font-weight: 600;
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 }
 
 // ---- Dashboard (Dashboard.tsx): the parts only it draws. Cards, KPI tiles and lists are ui.scss. ----
@@ -509,9 +509,9 @@
 	justify-content: space-between;
 	gap: 1rem;
 	padding: 1rem 1.5rem;
-	border: 1px solid var(--border-color);
+	border: 1px solid $border-color;
 	border-radius: $border-radius-lg;
-	background: var(--background-muted);
+	background: $background-muted;
 
 	> div {
 		display: flex;
@@ -522,12 +522,12 @@
 	strong {
 		font-size: 0.9375rem;
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	span {
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	ol {
@@ -547,12 +547,12 @@
 			align-items: center;
 			gap: 0.5rem;
 			padding: 0.4375rem 0.875rem;
-			border: 1px solid var(--border-color);
+			border: 1px solid $border-color;
 			border-radius: 999px;
-			background: var(--background-white);
+			background: $background-white;
 			font-size: 0.8125rem;
 			font-weight: 500;
-			color: var(--text-color-2);
+			color: $text-color-2;
 			text-decoration: none;
 			transition: border-color 0.15s, color 0.15s;
 
@@ -568,8 +568,8 @@
 		}
 
 		&.is-done a {
-			border-color: color-mix(in srgb, var(--color-success) 35%, var(--background-white));
-			background: var(--background-color);
+			border-color: color-mix(in srgb, $color-success 35%, $background-white);
+			background: $background-color;
 			color: $color-success;
 
 			i {
@@ -600,8 +600,8 @@
 
 .vm-chart-plot {
 	position: relative;
-	border-bottom: 1px solid var(--border-color);
-	background: repeating-linear-gradient(to bottom, var(--background-color) 0, var(--background-color) 1px, transparent 1px, transparent 50%);
+	border-bottom: 1px solid $border-color;
+	background: repeating-linear-gradient(to bottom, $background-color 0, $background-color 1px, transparent 1px, transparent 50%);
 
 	svg {
 		display: block;
@@ -618,7 +618,7 @@
 		vector-effect: non-scaling-stroke;
 
 		&.is-failed {
-			stroke: var(--color-error);
+			stroke: $color-error;
 			stroke-width: 1.5;
 			stroke-dasharray: 4 3;
 		}
@@ -631,7 +631,7 @@
 	bottom: 0;
 
 	&.is-hover {
-		background: linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in srgb, var(--color-primary) 25%, transparent) calc(50% - 0.5px), color-mix(in srgb, var(--color-primary) 25%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+		background: linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in srgb, $theme-color 25%, transparent) calc(50% - 0.5px), color-mix(in srgb, $theme-color 25%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px));
 	}
 
 	i {
@@ -639,10 +639,10 @@
 		left: 50%;
 		width: 0.625rem;
 		height: 0.625rem;
-		border: 2px solid var(--background-white);
+		border: 2px solid $background-white;
 		border-radius: 50%;
 		background: $theme-color;
-		box-shadow: 0 1px 4px color-mix(in srgb, var(--color-shadow) 45%, transparent);
+		box-shadow: 0 1px 4px color-mix(in srgb, $color-shadow 45%, transparent);
 		transform: translate(-50%, -50%);
 	}
 }
@@ -655,8 +655,8 @@
 	flex-direction: column;
 	padding: 0.375rem 0.625rem;
 	border-radius: $border-radius-md;
-	background: var(--color-shadow);
-	color: var(--color-on-accent);
+	background: $color-shadow;
+	color: $color-on-accent;
 	font-size: 0.75rem;
 	white-space: nowrap;
 	pointer-events: none;
@@ -692,7 +692,7 @@
 
 		i {
 			font-size: 6rem;
-			color: var(--color-on-accent);
+			color: $color-on-accent;
 		}
 	}
 
@@ -775,13 +775,13 @@
 	gap: 1rem;
 	padding: 0.875rem 1.5rem;
 	border-top: $border-light-small;
-	background: var(--background-white);
+	background: $background-white;
 
 	> span {
 		flex: 1 1 0;
 		min-width: 0;
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 
 	> :last-child {
@@ -794,7 +794,7 @@
 	font-size: 0.8125rem;
 	font-weight: 600;
 	letter-spacing: 0.02em;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 	text-transform: uppercase;
 }
 
@@ -833,7 +833,7 @@
 	padding: 0.75rem 1rem 1rem;
 	font-size: 0.8125rem;
 	line-height: 1.5;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 
 	ol {
 		margin: 0.5rem 0 0 1.25rem;
@@ -853,7 +853,7 @@
 .vulomail-google-steps-title {
 	margin: 0;
 	font-weight: 600;
-	color: var(--text-color);
+	color: $text-color;
 }
 
 .vulomail-google-uri {
@@ -866,15 +866,15 @@
 	code {
 		padding: 0.25rem 0.5rem;
 		border-radius: 0.3rem;
-		background: var(--background-color);
-		color: var(--text-color);
+		background: $background-color;
+		color: $text-color;
 		overflow-wrap: anywhere;
 	}
 }
 
 .vulomail-google-warning {
 	margin: 0.5rem 0 0;
-	color: var(--text-color);
+	color: $text-color;
 	font-weight: 600;
 }
 
@@ -885,7 +885,7 @@
 	margin-top: 0.375rem;
 	font-size: 0.8125rem;
 	line-height: 1.4;
-	color: var(--sub-text-color);
+	color: $sub-text-color;
 
 	> i {
 		flex: none;
@@ -929,7 +929,7 @@
 
 	label {
 		font-weight: 600;
-		color: var(--text-color);
+		color: $text-color;
 	}
 
 	textarea {
@@ -938,7 +938,7 @@
 
 	.vulomail-alert-message-hint {
 		font-size: 0.8125rem;
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 	}
 }
 
@@ -989,11 +989,11 @@
 		padding: 0 0.75rem;
 		border: 1px solid $border-color;
 		border-radius: 999px;
-		background: var(--background-white);
+		background: $background-white;
 		box-shadow: none;
 		font-size: 0.8125rem;
 		font-weight: 500;
-		color: var(--text-color-2);
+		color: $text-color-2;
 		cursor: pointer;
 		transition:
 			background 0.15s ease,
@@ -1001,18 +1001,18 @@
 			color 0.15s ease;
 
 		&:hover {
-			border-color: var(--border-color-strong);
+			border-color: $border-color-strong;
 			color: $text-color;
 		}
 
 		&.active {
 			border-color: transparent;
-			background: color-mix(in srgb, $theme-color 10%, var(--background-white));
+			background: color-mix(in srgb, $theme-color 10%, $background-white);
 			color: $theme-color;
 			font-weight: 600;
 
 			.filter-chip-count {
-				background: color-mix(in srgb, $theme-color 16%, var(--background-white));
+				background: color-mix(in srgb, $theme-color 16%, $background-white);
 				color: $theme-color;
 			}
 		}
@@ -1025,7 +1025,7 @@
 		height: 1.25rem;
 		padding: 0 0.3125rem;
 		border-radius: 999px;
-		background: var(--background-color);
+		background: $background-color;
 		font-size: 0.6875rem;
 		font-weight: 600;
 		color: $sub-text-color;
@@ -1091,7 +1091,7 @@
 			padding: 0 0.75rem 0 2.125rem;
 			border: 1px solid $border-color;
 			border-radius: $border-radius-md;
-			background: var(--background-white);
+			background: $background-white;
 			box-shadow: none;
 			font-size: 0.8125rem;
 
@@ -1110,7 +1110,7 @@
 		padding: 0.1875rem;
 		border: 0;
 		border-radius: $border-radius-md;
-		background: var(--background-color);
+		background: $background-color;
 
 		.toggle-option {
 			margin: 0;
@@ -1129,7 +1129,7 @@
 				border: 0;
 				border-radius: inherit;
 				background: transparent;
-				color: var(--text-color-2);
+				color: $text-color-2;
 				cursor: pointer;
 			}
 
@@ -1138,16 +1138,16 @@
 				font-weight: 500;
 				line-height: 1.2;
 				white-space: nowrap;
-				color: var(--text-color-2);
+				color: $text-color-2;
 			}
 
 			.toggle-count {
-				color: var(--sub-text-color);
+				color: $sub-text-color;
 			}
 
 			&:has(input:checked) {
-				background: var(--background-white);
-				box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+				background: $background-white;
+				box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 10%, transparent);
 
 				.details-title,
 				.toggle-count {
@@ -1213,8 +1213,8 @@
 			overflow: hidden;
 			border: 1px solid $border-color;
 			border-radius: 0.625rem;
-			background: var(--background-white);
-			box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent);
+			background: $background-white;
+			box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 			list-style: none;
 		}
 
@@ -1247,8 +1247,8 @@
 				margin-left: 0.5rem;
 				padding: 0.05rem 0.4rem;
 				border-radius: 999px;
-				background: var(--background-color);
-				color: var(--text-color-2);
+				background: $background-color;
+				color: $text-color-2;
 				font-size: 0.6875rem;
 				font-style: normal;
 				font-weight: 500;
@@ -1281,11 +1281,11 @@
 		}
 
 		&.is-customer {
-			color: var(--color-info);
+			color: $color-info;
 		}
 
 		&.is-admin {
-			color: var(--color-warning);
+			color: $color-warning;
 		}
 	}
 
@@ -1295,10 +1295,10 @@
 		box-sizing: border-box;
 		height: 2rem;
 		padding: 0 0.875rem;
-		border: 1px solid var(--border-color-strong);
+		border: 1px solid $border-color-strong;
 		border-radius: $border-radius-sm;
-		background: var(--background-white);
-		color: var(--text-color-2);
+		background: $background-white;
+		color: $text-color-2;
 		font: inherit;
 		font-size: 0.8125rem;
 		font-weight: 500;
@@ -1306,7 +1306,7 @@
 		transition: border-color 0.15s, color 0.15s;
 
 		&:hover {
-			border-color: var(--border-color-strong);
+			border-color: $border-color-strong;
 			color: $text-color;
 		}
 

@@ -207,7 +207,7 @@
 	align-items: center;
 	margin-left: 0.75rem;
 	font-weight: 600;
-	color: var(--color-error);
+	color: $color-error;
 	cursor: pointer;
 
 	&:hover {
@@ -215,7 +215,7 @@
 	}
 
 	&.disabled {
-		color: var(--sub-text-color);
+		color: $sub-text-color;
 		cursor: default;
 		pointer-events: none;
 	}

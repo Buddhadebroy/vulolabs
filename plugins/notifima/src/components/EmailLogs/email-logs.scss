@@ -32,11 +32,11 @@
 	gap: 2rem;
 	box-sizing: border-box;
 	padding: 2.5rem 2.5rem;
-	border: 1px solid #e6dcf6;
+	border: 1px solid color-mix(in srgb, $theme-color 13%, $background-white);
 	border-radius: 0.875rem;
 	background:
-		radial-gradient(circle at 100% 0%, rgb(123 47 240 / 14%) 0, transparent 45%),
-		linear-gradient(135deg, #f4ecfd 0%, #fbf8ff 55%, #fff 100%);
+		radial-gradient(circle at 100% 0%, color-mix(in srgb, $theme-color 14%, transparent) 0, transparent 45%),
+		linear-gradient(135deg, color-mix(in srgb, $theme-color 6%, $background-white) 0%, $background-muted 55%, $background-white 100%);
 
 	@media (width <= 782px) {
 		padding: 1.75rem 1.5rem;
@@ -58,8 +58,8 @@
 	gap: 0.375rem;
 	padding: 0.1875rem 0.625rem;
 	border-radius: 999px;
-	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
-	color: #fff;
+	background: linear-gradient(135deg, $theme-color, $theme-color);
+	color: $color-on-accent;
 	font-size: 0.6875rem;
 	font-weight: 700;
 	letter-spacing: 0.04em;
@@ -74,7 +74,7 @@
 
 .nf-el-hero-text h1 {
 	max-width: 36rem;
-	color: #1f1b3e;
+	color: $text-color;
 	font-size: 1.625rem;
 	font-weight: 700;
 	line-height: 1.3;
@@ -83,7 +83,7 @@
 
 .nf-el-hero-text > p {
 	max-width: 38rem;
-	color: var(--text-color-2);
+	color: $text-color-2;
 	font-size: 0.9375rem;
 	line-height: 1.6;
 }
@@ -105,9 +105,9 @@
 	padding: 0 1.75rem;
 	border: 0;
 	border-radius: $border-radius-md;
-	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
-	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 45%);
-	color: #fff;
+	background: linear-gradient(135deg, $theme-color, $theme-color);
+	box-shadow: 0 0.75rem 1.5rem -0.75rem color-mix(in srgb, $color-shadow 45%, transparent);
+	color: $color-on-accent;
 	font-size: 1rem;
 	font-weight: 600;
 	text-decoration: none;
@@ -119,23 +119,23 @@
 
 	&:hover,
 	&:focus-visible {
-		background: linear-gradient(135deg, #42068c, #7b2ff0);
-		color: #fff;
+		background: linear-gradient(135deg, color-mix(in srgb, $theme-color 75%, $color-shadow), $theme-color);
+		color: $color-on-accent;
 	}
 
 	&.is-light {
-		background: #fff;
-		box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(20 0 50 / 45%);
-		color: var(--color-primary);
+		background: $background-white;
+		box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, $color-shadow 45%, transparent);
+		color: $theme-color;
 
 		.dashicons {
-			color: var(--color-primary);
+			color: $theme-color;
 		}
 
 		&:hover,
 		&:focus-visible {
-			background: #f8f3fe;
-			color: #42068c;
+			background: $background-color;
+			color: color-mix(in srgb, $theme-color 75%, $color-black);
 		}
 	}
 }
@@ -144,11 +144,11 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
-	color: #6b7280;
+	color: $sub-text-color;
 	font-size: 0.8125rem;
 
 	.dashicons {
-		color: #15803d;
+		color: color-mix(in srgb, $color-success 75%, $color-black);
 		font-size: 1rem;
 	}
 }
@@ -161,9 +161,9 @@
 	width: 6.5rem;
 	height: 6.5rem;
 	border-radius: 50%;
-	background: #fff;
-	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 30%);
-	color: var(--color-primary);
+	background: $background-white;
+	box-shadow: 0 0.75rem 1.5rem -0.75rem color-mix(in srgb, $color-shadow 30%, transparent);
+	color: $theme-color;
 	font-size: 2.75rem;
 }
 
@@ -183,9 +183,9 @@
 	gap: 0.875rem;
 	box-sizing: border-box;
 	padding: 1.25rem 1.5rem;
-	border: 1px solid #e3e6ef;
+	border: 1px solid $border-color;
 	border-radius: 0.875rem;
-	background: #fff;
+	background: $background-white;
 }
 
 .nf-el-feature-icon {
@@ -196,8 +196,8 @@
 	width: 2.5rem;
 	height: 2.5rem;
 	border-radius: 0.625rem;
-	background: #f4eefb;
-	color: var(--color-primary);
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
+	color: $theme-color;
 	font-size: 1.25rem;
 }
 
@@ -208,13 +208,13 @@
 	min-width: 0;
 
 	strong {
-		color: #1f1b3e;
+		color: $text-color;
 		font-size: 0.9375rem;
 		font-weight: 600;
 	}
 
 	span {
-		color: #6b7280;
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		line-height: 1.5;
 	}
@@ -230,8 +230,8 @@
 	box-sizing: border-box;
 	padding: 1.75rem 2rem;
 	border-radius: 0.875rem;
-	background: linear-gradient(135deg, #3f0588 0%, var(--color-primary) 45%, #7b2ff0 100%);
-	color: #fff;
+	background: linear-gradient(135deg, color-mix(in srgb, $theme-color 75%, $color-shadow) 0%, $theme-color 45%, $theme-color 100%);
+	color: $color-on-accent;
 
 	> div {
 		flex: 1 1 22rem;
@@ -239,7 +239,7 @@
 	}
 
 	h3 {
-		color: #fff;
+		color: $color-on-accent;
 		font-size: 1.1875rem;
 		font-weight: 700;
 		line-height: 1.3;
@@ -247,7 +247,7 @@
 
 	p {
 		margin-top: 0.375rem;
-		color: rgb(255 255 255 / 82%);
+		color: color-mix(in srgb, $color-on-accent 82%, transparent);
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
@@ -262,27 +262,27 @@
 // .nf-el-hero-badge) with the same purple ".is-active" palette as the rest of this page,
 // so both states share one design language instead of a separate hand-rolled layout.
 .nf-el-hero.is-active {
-	border-color: #e6dcf6;
+	border-color: color-mix(in srgb, $theme-color 13%, $background-white);
 	background:
-		radial-gradient(circle at 100% 0%, rgb(123 47 240 / 14%) 0, transparent 45%),
-		linear-gradient(135deg, #f4ecfd 0%, #fbf8ff 55%, #fff 100%);
+		radial-gradient(circle at 100% 0%, color-mix(in srgb, $theme-color 14%, transparent) 0, transparent 45%),
+		linear-gradient(135deg, color-mix(in srgb, $theme-color 6%, $background-white) 0%, $background-muted 55%, $background-white 100%);
 }
 
 .nf-el-pill.is-active {
-	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
+	background: linear-gradient(135deg, $theme-color, $theme-color);
 }
 
 .nf-el-btn.is-active {
-	background: linear-gradient(135deg, var(--color-primary), #8b3fd9);
-	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 45%);
+	background: linear-gradient(135deg, $theme-color, $theme-color);
+	box-shadow: 0 0.75rem 1.5rem -0.75rem color-mix(in srgb, $color-shadow 45%, transparent);
 
 	&:hover,
 	&:focus-visible {
-		background: linear-gradient(135deg, #42068c, #7b2ff0);
+		background: linear-gradient(135deg, color-mix(in srgb, $theme-color 75%, $color-shadow), $theme-color);
 	}
 }
 
 .nf-el-hero-badge.is-active {
-	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(80 7 170 / 30%);
-	color: var(--color-primary);
+	box-shadow: 0 0.75rem 1.5rem -0.75rem color-mix(in srgb, $color-shadow 30%, transparent);
+	color: $theme-color;
 }

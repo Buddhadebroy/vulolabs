@@ -1,3 +1,4 @@
+@use '../../storefront-config.scss' as *;
 :root {
     /* Primary color */
     --theme-primary-color:
@@ -5,7 +6,7 @@
         var(--ast-global-color-0,
         var(--global-palette1,
         var(--primary-color,
-        #1e73be))));
+        var(--zyra-color-info)))));
 
     /* Secondary color */
     --theme-secondary:
@@ -18,8 +19,7 @@
         var(--wp--preset--color--border,
         var(--ast-border-color,
         var(--global-palette3,
-        var(--border-color,
-        #ddd))));
+        var(--border-color))));
 
     /* RGB fallback */
     --theme-secondary-rgb: 80, 7, 170;
@@ -81,7 +81,7 @@
     display: flex;
     flex-wrap: wrap;
     padding: 1rem;
-    border: 0.063rem solid #00000047;
+    border: 0.063rem solid color-mix(in srgb, $color-shadow 28%, transparent);
     border-radius: 0.313rem;
     cursor: pointer;
 
@@ -112,7 +112,7 @@
         height: 1.313rem;
         margin-right: 0.625rem;
         padding: 0.5rem;
-        background: #0000000d;
+        background: color-mix(in srgb, $color-shadow 5%, transparent);
         border-radius: 0.313rem;
       }
     }
