@@ -214,11 +214,6 @@
 // Settings → Connections → Google Services.
 .gsc-panel {
 	--gsc-radius: 0.75rem;
-	--gsc-ok: var(--color-success);
-	--gsc-ok-bg: var(--color-success-soft);
-	--gsc-warn: var(--color-warning);
-	--gsc-warn-bg: var(--color-warning-soft);
-	--gsc-danger: var(--color-error);
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
@@ -287,8 +282,8 @@
 		margin-top: 0.0625rem;
 		border-radius: 50%;
 		font-size: 0.75rem;
-		color: var(--gsc-ok);
-		background: var(--gsc-ok-bg);
+		color: $color-success;
+		background: $color-success-soft;
 	}
 }
 // Connected: shared account bar.
@@ -370,8 +365,8 @@
 		}
 	}
 	&.is-destructive:hover:not(:disabled) {
-		background: color-mix(in srgb, var(--gsc-danger) 8%, transparent);
-		color: var(--gsc-danger);
+		background: color-mix(in srgb, $color-error 8%, transparent);
+		color: $color-error;
 	}
 	&:disabled {
 		opacity: 0.55;
@@ -394,12 +389,12 @@
 		font-size: 0.6875rem;
 	}
 	&.is-ok {
-		color: var(--gsc-ok);
-		background: var(--gsc-ok-bg);
+		color: $color-success;
+		background: $color-success-soft;
 	}
 	&.is-fail {
-		color: var(--gsc-danger);
-		background: color-mix(in srgb, var(--gsc-danger) 8%, transparent);
+		color: $color-error;
+		background: color-mix(in srgb, $color-error 8%, transparent);
 	}
 }
 // Service list.
@@ -485,12 +480,12 @@
 	font-weight: 600;
 	letter-spacing: 0.01em;
 	&.is-on {
-		color: var(--gsc-ok);
-		background: var(--gsc-ok-bg);
+		color: $color-success;
+		background: $color-success-soft;
 	}
 	&.is-off {
-		color: var(--gsc-warn);
-		background: var(--gsc-warn-bg);
+		color: $color-warning;
+		background: $color-warning-soft;
 	}
 }
 .gsc-status-dot {
@@ -672,7 +667,7 @@
 	color: $sub-text-color;
 }
 .gsc-switch.is-on ~ .gsc-switch-label .gsc-switch-state {
-	color: var(--gsc-ok);
+	color: $color-success;
 }
 .gsc-footnote {
 	display: flex;
@@ -684,7 +679,7 @@
 	color: $sub-text-color;
 	i {
 		margin-top: 0.125rem;
-		color: var(--gsc-ok);
+		color: $color-success;
 	}
 }
 // Narrow screens: stack every row instead of squeezing columns.

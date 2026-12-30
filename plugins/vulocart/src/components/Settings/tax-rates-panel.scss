@@ -1,5 +1,4 @@
 @use '../../styles/config.scss' as *;
-$primary: $theme-color;
 .vulocart-taxrates {
 	width: 100%;
 	select,
@@ -14,9 +13,9 @@ $primary: $theme-color;
 		font: inherit;
 		font-size: 0.875rem;
 		&:focus {
-			border-color: $primary;
+			border-color: $theme-color;
 			outline: 0;
-			box-shadow: 0 0 0 2px color-mix(in srgb, #{$primary} 18%, transparent);
+			box-shadow: 0 0 0 2px color-mix(in srgb, #{$theme-color} 18%, transparent);
 		}
 	}
 }

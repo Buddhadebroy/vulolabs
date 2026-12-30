@@ -1,9 +1,6 @@
 @use '../../styles/config.scss' as *;
 // AI Copilot page (AiEngine.tsx). The cards themselves come from vulocart-pro modules; they use these classes so the
 // page reads as one design. Scoped under `.vulocart-engine-page` so they win over the frame's generic form styles.
-$ai-primary: $theme-color;
-$ai-border: $border-color;
-$ai-muted: $sub-text-color;
 // Header status: a quiet outlined pill with a coloured dot - green when VuloCloud AI is connected; when it is not,
 // amber and a link to connect it. Sits on the header's title line like the other header actions.
 .vulocart-ai-status {
@@ -73,7 +70,7 @@ $ai-muted: $sub-text-color;
 		line-height: 1.45;
 		resize: vertical;
 		&:focus {
-			border-color: $ai-primary;
+			border-color: $theme-color;
 			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 			outline: 0;
 		}
@@ -94,7 +91,7 @@ $ai-muted: $sub-text-color;
 	}
 	.vulocart-ai-note {
 		font-size: 0.8125rem;
-		color: $ai-muted;
+		color: $sub-text-color;
 	}
 	.vulocart-ai-result {
 		display: flex;
@@ -135,7 +132,7 @@ $ai-muted: $sub-text-color;
 		}
 		span {
 			font-size: 0.75rem;
-			color: $ai-muted;
+			color: $sub-text-color;
 		}
 		&.is-high strong {
 			color: $color-error;
@@ -170,7 +167,7 @@ $ai-muted: $sub-text-color;
 			min-width: 0;
 			span {
 				overflow: hidden;
-				color: $ai-muted;
+				color: $sub-text-color;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
@@ -203,7 +200,7 @@ $ai-muted: $sub-text-color;
 		&.is-user {
 			align-self: flex-end;
 			border-bottom-right-radius: 0.25rem;
-			background: $ai-primary;
+			background: $theme-color;
 			color: $color-on-accent;
 		}
 		&.is-ai {
@@ -253,7 +250,7 @@ $ai-muted: $sub-text-color;
 			height: 3rem;
 			border-radius: $border-radius-medium;
 			background: color-mix(in srgb, $theme-color 6%, $background-white);
-			color: $ai-primary;
+			color: $theme-color;
 			font-size: 1.5rem;
 		}
 		strong {
@@ -262,7 +259,7 @@ $ai-muted: $sub-text-color;
 		}
 		> span {
 			font-size: 0.8125rem;
-			color: $ai-muted;
+			color: $sub-text-color;
 		}
 	}
 	.vulocart-ai-prompts {
@@ -278,7 +275,7 @@ $ai-muted: $sub-text-color;
 			gap: 0.5rem;
 			min-height: 0;
 			padding: 0.625rem 0.75rem;
-			border: 1px solid $ai-border;
+			border: 1px solid $border-color;
 			border-radius: 0.625rem;
 			background: $background-white;
 			font-size: 0.8125rem;
@@ -287,10 +284,10 @@ $ai-muted: $sub-text-color;
 			text-align: left;
 			cursor: pointer;
 			i {
-				color: $ai-primary;
+				color: $theme-color;
 			}
 			&:hover {
-				border-color: $ai-primary;
+				border-color: $theme-color;
 				background: $background-muted;
 				color: $text-color;
 			}
@@ -324,7 +321,7 @@ $ai-muted: $sub-text-color;
 			background: transparent;
 			font-size: 0.75rem;
 			font-weight: 600;
-			color: $ai-muted;
+			color: $sub-text-color;
 			cursor: pointer;
 			&:hover:not(:disabled) {
 				background: transparent;
@@ -333,7 +330,7 @@ $ai-muted: $sub-text-color;
 			&.is-active,
 			&.is-active:hover:not(:disabled) {
 				background: $background-white;
-				color: $ai-primary;
+				color: $theme-color;
 				box-shadow: 0 1px 3px color-mix(in srgb, $color-shadow 12%, transparent);
 			}
 		}

@@ -19,16 +19,16 @@
 		border: 0.063rem solid var(--recommended-bg);
 		border-radius: 0.313rem;
 		&.tone-red {
-			--recommended-bg: #{color-mix(in srgb, var(--color-error) 8%, transparent)};
-			--recommended-fg: var(--color-error);
+			--recommended-bg: #{color-mix(in srgb, $color-error 8%, transparent)};
+			--recommended-fg: #{$color-error};
 		}
 		&.tone-green {
-			--recommended-bg: #{color-mix(in srgb, var(--color-success) 8%, transparent)};
-			--recommended-fg: var(--color-success);
+			--recommended-bg: #{color-mix(in srgb, $color-success 8%, transparent)};
+			--recommended-fg: #{$color-success};
 		}
 		&.tone-teal {
-			--recommended-bg: #{color-mix(in srgb, var(--color-teal) 8%, transparent)};
-			--recommended-fg: var(--color-teal);
+			--recommended-bg: #{color-mix(in srgb, $color-teal 8%, transparent)};
+			--recommended-fg: #{$color-teal};
 		}
 	}
 	.recommended-actions-card-eyebrow {

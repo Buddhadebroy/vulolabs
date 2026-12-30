@@ -556,19 +556,12 @@
 // ---- Order edit screen (OrderEdit.tsx): Items & fulfilment, Payment, Timeline | Customer, Tags, Documents ----
 // Same tokens as the product editor: 14px text, 36px controls, uppercase 11px labels, purple accent, soft panels.
 .vulocart-order-edit-page {
-	--vo-ink: var(--text-color);
-	--vo-text: var(--text-color);
-	--vo-muted: var(--sub-text-color);
-	--vo-faint: var(--text-color-faint);
-	--vo-line: var(--border-color-soft);
-	--vo-panel: var(--background-muted);
-	--vo-accent: #{$theme-color};
 	.vc-order-meta {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.25rem 0.625rem;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		font-size: 0.875rem;
 		> span {
 			display: inline-flex;
@@ -584,7 +577,7 @@
 		}
 	}
 	.vc-order-muted {
-		color: var(--vo-faint);
+		color: $text-color-faint;
 	}
 	// Line items.
 	.vc-order-lines {
@@ -598,7 +591,7 @@
 			gap: 1rem;
 			margin: 0;
 			padding: 0.875rem 0;
-			border-bottom: 1px solid var(--vo-line);
+			border-bottom: 1px solid $border-color-soft;
 			&:first-child {
 				padding-top: 0;
 			}
@@ -613,7 +606,7 @@
 		border: 1px solid color-mix(in srgb, $theme-color 9%, $background-white);
 		border-radius: 0.625rem;
 		background: $background-color;
-		color: var(--vo-accent);
+		color: $theme-color;
 		font-size: 1.125rem;
 	}
 	.vc-order-line-main {
@@ -622,22 +615,22 @@
 		gap: 0.125rem;
 		min-width: 0;
 		strong {
-			color: var(--vo-ink);
+			color: $text-color;
 			font-size: 0.875rem;
 			font-weight: 600;
 		}
 		small {
-			color: var(--vo-muted);
+			color: $sub-text-color;
 			font-size: 0.75rem;
 		}
 	}
 	.vc-order-line-qty {
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 		white-space: nowrap;
 	}
 	.vc-order-line-total {
-		color: var(--vo-ink);
+		color: $text-color;
 		font-size: 0.875rem;
 		font-weight: 600;
 		text-align: right;
@@ -650,9 +643,9 @@
 		gap: 1rem;
 		margin-top: 1.25rem;
 		padding: 1rem 1.25rem;
-		border: 1px solid var(--vo-line);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.625rem;
-		background: var(--vo-panel);
+		background: $background-muted;
 		&.is-two {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -662,7 +655,7 @@
 			align-items: flex-start;
 			gap: 0.375rem;
 			min-width: 0;
-			color: var(--vo-text);
+			color: $text-color;
 			font-size: 0.875rem;
 			line-height: 1.3;
 			overflow-wrap: anywhere;
@@ -674,7 +667,7 @@
 			line-height: 1.3;
 		}
 		small {
-			color: var(--vo-faint);
+			color: $text-color-faint;
 			font-size: 0.6875rem;
 			font-weight: 700;
 			letter-spacing: 0.06em;
@@ -696,10 +689,10 @@
 		gap: 0.75rem 1rem;
 		margin-top: 1.25rem;
 		padding-top: 1.125rem;
-		border-top: 1px solid var(--vo-line);
+		border-top: 1px solid $border-color-soft;
 		> span {
 			flex: 1 1 14rem;
-			color: var(--vo-muted);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 			line-height: 1.5;
 		}
@@ -725,25 +718,25 @@
 		justify-content: space-between;
 		gap: 1rem;
 		padding: 0.3125rem 0;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		font-size: 0.875rem;
 		> span:last-child {
-			color: var(--vo-text);
+			color: $text-color;
 			font-variant-numeric: tabular-nums;
 		}
 		&.is-total {
 			margin-top: 0.375rem;
 			padding-top: 0.75rem;
-			border-top: 1px solid var(--vo-line);
-			color: var(--vo-ink);
+			border-top: 1px solid $border-color-soft;
+			color: $text-color;
 			font-size: 0.9375rem;
 			font-weight: 700;
 			> span:last-child {
-				color: var(--vo-ink);
+				color: $text-color;
 			}
 		}
 		&.is-balance {
-			color: var(--vo-ink);
+			color: $text-color;
 			font-weight: 700;
 		}
 		&.is-due > span:last-child {
@@ -758,12 +751,12 @@
 		padding: 0.625rem 0.75rem;
 		border-radius: $border-radius-md;
 		background: $background-color;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
 	.vc-order-subtitle {
 		margin: 1.25rem 0 0.25rem;
-		color: var(--vo-faint);
+		color: $text-color-faint;
 		font-size: 0.6875rem;
 		font-weight: 700;
 		letter-spacing: 0.06em;
@@ -780,14 +773,14 @@
 			gap: 1rem;
 			margin: 0;
 			padding: 0.625rem 0;
-			border-bottom: 1px solid var(--vo-line);
+			border-bottom: 1px solid $border-color-soft;
 			> div {
 				display: flex;
 				flex-direction: column;
 				gap: 0.125rem;
 			}
 			strong {
-				color: var(--vo-ink);
+				color: $text-color;
 				font-size: 0.875rem;
 				font-weight: 600;
 			}
@@ -795,7 +788,7 @@
 				text-align: right;
 			}
 			small {
-				color: var(--vo-muted);
+				color: $sub-text-color;
 				font-size: 0.75rem;
 			}
 		}
@@ -809,7 +802,7 @@
 		label {
 			display: block;
 			margin-bottom: 0.5rem;
-			color: var(--vo-text);
+			color: $text-color;
 			font-size: 0.875rem;
 			font-weight: 600;
 		}
@@ -828,7 +821,7 @@
 	}
 	// Sidebar.
 	.vc-order-card-link {
-		color: var(--vo-accent);
+		color: $theme-color;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		text-decoration: none;
@@ -845,7 +838,7 @@
 		border-radius: $border-radius-md;
 		font-size: 0.875rem;
 		&:focus {
-			border-color: var(--vo-accent);
+			border-color: $theme-color;
 			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 			outline: 0;
 		}
@@ -860,7 +853,7 @@
 		gap: 0.75rem;
 		p {
 			margin: 0;
-			color: var(--vo-muted);
+			color: $sub-text-color;
 			font-size: 0.8125rem;
 			line-height: 1.5;
 		}
@@ -879,9 +872,9 @@
 	.vulocart-order-inline-address {
 		gap: 0.75rem;
 		padding: 0.875rem;
-		border: 1px solid var(--vo-line);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.625rem;
-		background: var(--vo-panel);
+		background: $background-muted;
 	}
 	.vc-order-tracking-form {
 		margin-top: 1.25rem;
@@ -922,7 +915,7 @@
 			grid-column: 1 / -1;
 		}
 		> span {
-			color: var(--vo-text);
+			color: $text-color;
 			font-size: 0.75rem;
 			font-weight: 600;
 			em {
@@ -940,13 +933,13 @@
 			border: 1px solid $border-color;
 			border-radius: $border-radius-md;
 			background: $background-white;
-			color: var(--vo-ink);
+			color: $text-color;
 			font-size: 0.875rem;
 			&::placeholder {
 				color: $text-color-faint;
 			}
 			&:focus {
-				border-color: var(--vo-accent);
+				border-color: $theme-color;
 				box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 				outline: 0;
 			}
@@ -965,7 +958,7 @@
 			font-size: 0.875rem;
 		}
 		.select-prefix__control--is-focused {
-			border-color: var(--vo-accent);
+			border-color: $theme-color;
 			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 		}
 		.select-prefix__indicator-separator {
@@ -992,7 +985,7 @@
 	}
 }
 .vulocart-order-edit-page .vulocart-order-address p.is-name {
-	color: var(--vo-ink);
+	color: $text-color;
 	font-weight: 600;
 }
 /* A card header's status badge with its caption ("Fulfillment" / "Payment") underneath, matching the top bar. */
@@ -1033,12 +1026,12 @@
 		line-height: 1.35;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--vo-ink);
+		color: $text-color;
 		a {
 			color: inherit;
 			text-decoration: none;
 			&:hover {
-				color: var(--vo-accent);
+				color: $theme-color;
 			}
 		}
 	}
@@ -1049,7 +1042,7 @@
 		gap: 0.375rem;
 		margin-top: 0.25rem !important;
 		font-size: 0.75rem;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 	}
 	.vc-cust-badge {
 		display: inline-flex;
@@ -1071,21 +1064,21 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		margin: 1rem 0 0;
-		border: 1px solid var(--vo-line);
+		border: 1px solid $border-color-soft;
 		border-radius: 0.625rem;
-		background: var(--vo-panel);
+		background: $background-muted;
 		> div {
 			min-width: 0;
 			padding: 0.625rem 0.75rem;
 			+ div {
-				border-left: 1px solid var(--vo-line);
+				border-left: 1px solid $border-color-soft;
 			}
 		}
 		dt {
 			margin: 0;
 			font-size: 0.6875rem;
 			font-weight: 500;
-			color: var(--vo-muted);
+			color: $sub-text-color;
 		}
 		dd {
 			overflow: hidden;
@@ -1094,7 +1087,7 @@
 			font-weight: 700;
 			text-overflow: ellipsis;
 			white-space: nowrap;
-			color: var(--vo-ink);
+			color: $text-color;
 		}
 	}
 	.vc-cust-section {
@@ -1106,7 +1099,7 @@
 			margin: 0;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: var(--vo-ink);
+			color: $text-color;
 		}
 		// An open "Add phone" / "Add email": the field across the card, Save and Cancel under it on the right.
 		.vulocart-order-inline {
@@ -1138,13 +1131,13 @@
 		min-width: 0;
 		min-height: 2.25rem;
 		padding: 0 0.25rem 0 0.625rem;
-		border: 1px solid var(--vo-line);
+		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
 		font-size: 0.875rem;
 		> i {
 			flex: none;
 			font-size: 0.9375rem;
-			color: var(--vo-faint);
+			color: $text-color-faint;
 		}
 		> a {
 			flex: 1;
@@ -1153,9 +1146,9 @@
 			text-decoration: none;
 			text-overflow: ellipsis;
 			white-space: nowrap;
-			color: var(--vo-text);
+			color: $text-color;
 			&:hover {
-				color: var(--vo-accent);
+				color: $theme-color;
 			}
 		}
 		&:hover .vc-cust-copy,
@@ -1173,7 +1166,7 @@
 		border: 0;
 		border-radius: $border-radius-sm;
 		background: transparent;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		cursor: pointer;
 		opacity: 0;
 		transition:
@@ -1181,7 +1174,7 @@
 			background 0.15s ease;
 		&:hover {
 			background: $background-color;
-			color: var(--vo-ink);
+			color: $text-color;
 		}
 		i {
 			font-size: 0.875rem;
@@ -1200,19 +1193,19 @@
 		}
 		.vulocart-order-address {
 			padding: 0.625rem 0.75rem;
-			border: 1px solid var(--vo-line);
+			border: 1px solid $border-color-soft;
 			border-radius: $border-radius-md;
 			p {
 				margin: 0;
 				font-size: 0.8125rem;
 				line-height: 1.55;
-				color: var(--vo-text);
+				color: $text-color;
 				&.is-name {
 					font-weight: 600;
-					color: var(--vo-ink);
+					color: $text-color;
 				}
 				&.is-phone {
-					color: var(--vo-muted);
+					color: $sub-text-color;
 				}
 			}
 		}
@@ -1223,7 +1216,7 @@
 		gap: 0.375rem;
 		margin: 0;
 		font-size: 0.8125rem;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 		i {
 			font-size: 0.75rem;
 			color: $color-success;
@@ -1239,13 +1232,13 @@
 		font-size: 0.8125rem;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		color: var(--vo-text);
+		color: $text-color;
 	}
 	.vc-cust-hint {
 		margin: 0;
 		font-size: 0.75rem;
 		line-height: 1.5;
-		color: var(--vo-muted);
+		color: $sub-text-color;
 	}
 }
 // Downloads card (OrderDownloads.tsx).

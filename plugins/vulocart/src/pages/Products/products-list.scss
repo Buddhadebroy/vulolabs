@@ -1,13 +1,6 @@
 @use '../../styles/config' as *;
 // Products list (ProductsList.tsx): one row of pills with counts, the List/Grid switch, product cells with a
 // photo, and the grid of cards. The table itself is components/TableCard's card.
-$ink: $text-color;
-$muted: $sub-text-color;
-$faint: $text-color-faint;
-$line: $border-color;
-$hair: $background-color;
-$accent: $theme-color;
-$quiet: $background-color;
 .admin-main-wrapper.admin-main-wrapper {
 	// ---- Pills: statuses and views, each with its count ----
 	.vc-pills-row {
@@ -26,7 +19,7 @@ $quiet: $background-color;
 	.vc-pill {
 		display: inline-flex;
 		align-items: center;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 999px;
 		background: $background-white;
 		transition: border-color 0.15s, background 0.15s;
@@ -45,12 +38,12 @@ $quiet: $background-color;
 			font: inherit;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $ink;
+			color: $text-color;
 			cursor: pointer;
 		}
 		&.is-active {
-			border-color: $ink;
-			background: $ink;
+			border-color: $text-color;
+			background: $text-color;
 			> button {
 				color: $color-on-accent;
 			}
@@ -59,13 +52,13 @@ $quiet: $background-color;
 			}
 		}
 		button:focus-visible {
-			outline: 2px solid $accent;
+			outline: 2px solid $theme-color;
 			outline-offset: 2px;
 		}
 	}
 	.vc-pill-count {
 		font-weight: 500;
-		color: $faint;
+		color: $text-color-faint;
 		font-variant-numeric: tabular-nums;
 	}
 	.vc-pill-dot {
@@ -89,14 +82,14 @@ $quiet: $background-color;
 		border: 0;
 		border-radius: 50%;
 		background: transparent;
-		color: $faint;
+		color: $text-color-faint;
 		cursor: pointer;
 		i {
 			font-size: 0.5rem;
 		}
 		&:hover {
-			background: $quiet;
-			color: $ink;
+			background: $background-color;
+			color: $text-color;
 		}
 	}
 	.vc-pill.is-active .vc-pill-remove {
@@ -123,10 +116,10 @@ $quiet: $background-color;
 			font: inherit;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $muted;
+			color: $sub-text-color;
 			cursor: pointer;
 			&.is-on {
-				background: $ink;
+				background: $text-color;
 				color: $color-on-accent;
 			}
 		}
@@ -137,10 +130,10 @@ $quiet: $background-color;
 		align-items: center;
 		gap: 0.875rem;
 		min-width: 0;
-		color: $ink;
+		color: $text-color;
 		text-decoration: none;
 		&:hover .vc-prod-title {
-			color: $accent;
+			color: $theme-color;
 		}
 	}
 	.vc-prod-thumb {
@@ -176,7 +169,7 @@ $quiet: $background-color;
 		overflow: hidden;
 		font-size: 0.9375rem;
 		font-weight: 600;
-		color: $ink;
+		color: $text-color;
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		transition: color 0.12s;
@@ -187,7 +180,7 @@ $quiet: $background-color;
 	}
 	.vc-prod-sub {
 		font-size: 0.8125rem;
-		color: $faint;
+		color: $text-color-faint;
 	}
 	.vc-status {
 		display: inline-flex;
@@ -215,13 +208,13 @@ $quiet: $background-color;
 			}
 		}
 		&.is-archived {
-			color: $faint;
+			color: $text-color-faint;
 		}
 	}
 	.vc-stock {
 		font-size: 0.875rem;
 		font-variant-numeric: tabular-nums;
-		color: $ink;
+		color: $text-color;
 		white-space: nowrap;
 		&.is-low,
 		&.is-out {
@@ -239,15 +232,15 @@ $quiet: $background-color;
 			color: $color-error;
 		}
 		&.is-muted {
-			color: $faint;
+			color: $text-color-faint;
 		}
 	}
 	.vc-muted-cell {
-		color: $muted;
+		color: $sub-text-color;
 	}
 	.vc-price {
 		font-weight: 600;
-		color: $ink;
+		color: $text-color;
 		font-variant-numeric: tabular-nums;
 	}
 	// ---- Grid ----
@@ -267,7 +260,7 @@ $quiet: $background-color;
 		position: relative;
 		margin: 0;
 		overflow: hidden;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.875rem;
 		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.15s;
@@ -297,7 +290,7 @@ $quiet: $background-color;
 				min-height: 15rem;
 				font-size: 0.9375rem;
 				font-weight: 600;
-				color: $accent;
+				color: $theme-color;
 				text-decoration: none;
 				span {
 					display: grid;
@@ -313,7 +306,7 @@ $quiet: $background-color;
 	}
 	.vc-prod-card-link {
 		display: block;
-		color: $ink;
+		color: $text-color;
 		text-decoration: none;
 	}
 	.vc-prod-featured {
@@ -332,7 +325,7 @@ $quiet: $background-color;
 		flex-direction: column;
 		gap: 0.25rem;
 		padding: 0.75rem 0.875rem 0.875rem;
-		border-top: 1px solid $hair;
+		border-top: 1px solid $background-color;
 	}
 	.vc-prod-card-line {
 		display: flex;
@@ -341,7 +334,7 @@ $quiet: $background-color;
 		gap: 0.5rem;
 		.vc-stock {
 			font-size: 0.75rem;
-			color: $muted;
+			color: $sub-text-color;
 			&.is-low,
 			&.is-out {
 				padding: 0;
@@ -357,7 +350,7 @@ $quiet: $background-color;
 		display: flex;
 		gap: 0.125rem;
 		padding: 0.25rem;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: $background-white;
 		box-shadow: 0 6px 18px color-mix(in srgb, $color-shadow 12%, transparent);
@@ -376,8 +369,8 @@ $quiet: $background-color;
 			color: $text-color-2;
 			cursor: pointer;
 			&:hover {
-				background: $quiet;
-				color: $ink;
+				background: $background-color;
+				color: $text-color;
 			}
 		}
 	}
@@ -388,7 +381,7 @@ $quiet: $background-color;
 	.vc-prod-grid-more {
 		margin: 1rem 0 0;
 		font-size: 0.8125rem;
-		color: $muted;
+		color: $sub-text-color;
 		text-align: center;
 	}
 }

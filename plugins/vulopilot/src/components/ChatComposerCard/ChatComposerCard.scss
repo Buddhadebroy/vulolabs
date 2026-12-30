@@ -51,8 +51,6 @@
 		}
 	}
 }
-$chat-message-bubble-bg: $background-muted;
-$chat-message-avatar-bg: $color-orange;
 .chat-message {
 	display: flex;
 	align-items: flex-start;
@@ -66,7 +64,7 @@ $chat-message-avatar-bg: $color-orange;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: $chat-message-avatar-bg;
+	background: $color-orange;
 	color: $color-white;
 	i {
 		font-size: 1.125rem;
@@ -75,7 +73,7 @@ $chat-message-avatar-bg: $color-orange;
 .chat-message-content {
 	flex: 1;
 	min-width: 0;
-	background: $chat-message-bubble-bg;
+	background: $background-muted;
 	border-radius: $border-radius-small;
 	padding: 1rem 1.25rem;
 	font-size: 0.9375rem;
@@ -91,7 +89,7 @@ $chat-message-avatar-bg: $color-orange;
 		background: $sub-text-color;
 	}
 	.chat-message-content {
-		background: $chat-message-bubble-bg;
+		background: $background-muted;
 	}
 }
 .chat-input-textarea {

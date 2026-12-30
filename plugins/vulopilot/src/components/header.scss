@@ -92,11 +92,10 @@
 }
 // ---- AI credits chip (AiCredits/AiCreditsIndicator.tsx) ----
 .vp-credits {
-	--chip-text: var(--text-color-2);
-	--chip-bg: var(--background-white);
-	--chip-border: var(--border-color);
-	--bolt: var(--background-white);
-	--bolt-bg: var(--color-warning);
+	--chip-text: #{$text-color-2};
+	--chip-bg: #{$background-white};
+	--chip-border: #{$border-color};
+	--bolt-bg: #{$color-warning};
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -131,9 +130,9 @@
 	// Before connecting: a warm offer.
 	&.is-claim,
 	&.is-busy {
-		--chip-text: var(--color-orange);
-		--chip-bg: linear-gradient(90deg, var(--color-warning-soft), var(--background-muted));
-		--chip-border: color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
+		--chip-text: #{$color-orange};
+		--chip-bg: linear-gradient(90deg, #{$color-warning-soft}, #{$background-muted});
+		--chip-border: color-mix(in srgb, #{$color-warning} 35%, #{$background-white});
 		background: var(--chip-bg);
 		&:hover {
 			border-color: color-mix(in srgb, $color-orange 35%, $background-white);
@@ -141,13 +140,13 @@
 		}
 	}
 	&.is-low {
-		--chip-text: var(--color-orange);
-		--chip-border: color-mix(in srgb, var(--color-warning) 35%, var(--background-white));
+		--chip-text: #{$color-orange};
+		--chip-border: color-mix(in srgb, #{$color-warning} 35%, #{$background-white});
 	}
 	&.is-empty {
-		--chip-text: var(--color-error);
-		--chip-border: var(--color-error-soft);
-		--bolt-bg: var(--color-error);
+		--chip-text: #{$color-error};
+		--chip-border: #{$color-error-soft};
+		--bolt-bg: #{$color-error};
 	}
 }
 .vp-credits-bolt {
@@ -158,5 +157,5 @@
 	height: 1.5rem;
 	border-radius: 50%;
 	background: var(--bolt-bg);
-	color: var(--bolt);
+	color: $background-white;
 }

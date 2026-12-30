@@ -2,15 +2,6 @@
 // components/TableCard: every list as one card, in the dashboard's look. Status chips sit above the card; inside it,
 // a toolbar (search, filter pills, the Columns menu), the rows, and the pager. zyra draws all of it except the filter
 // pills (FilterRow) and the bulk bar (BulkBar); the layout below rearranges zyra's markup with flex order.
-$ink: $text-color;
-$muted: $sub-text-color;
-$faint: $text-color-faint;
-$line: $border-color;
-$hair: $background-color;
-$accent: $theme-color;
-$accent-dark: $color-primary-hover;
-$quiet: $background-color;
-$lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 // The extra wrapper is only there to find zyra's table from React; it takes no part in layout.
 .vc-table-card {
 	display: contents;
@@ -39,7 +30,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.875rem;
 		background: $background-white;
 		content: "";
@@ -79,13 +70,13 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		width: 17.5rem;
 		height: 2.25rem;
 		margin: 0.75rem 0 0.75rem 1rem;
-		border-color: $line;
+		border-color: $border-color;
 		border-radius: 0.5625rem;
 		background: $background-white;
 		transition: width 0.2s ease, border-color 0.15s, box-shadow 0.15s;
 		&:focus-within {
 			width: 21rem;
-			border-color: $accent;
+			border-color: $theme-color;
 			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
 		}
 		// The "/" shortcut, as a key cap at the end of the field.
@@ -98,7 +89,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 			font-size: 0.6875rem;
 			font-weight: 600;
 			line-height: 1.125rem;
-			color: $faint;
+			color: $text-color-faint;
 			content: "/";
 		}
 		&:focus-within::after {
@@ -131,7 +122,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-top: 1px solid $hair;
+		border-top: 1px solid $background-color;
 		border-radius: 0;
 		background: transparent;
 		box-shadow: none;
@@ -150,17 +141,17 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		gap: 0.75rem;
 		margin: 0;
 		padding: 0.75rem 1rem;
-		border-top: 1px solid $hair;
+		border-top: 1px solid $background-color;
 	}
 }
 // ---- Rows ----
 .admin-main-wrapper.admin-main-wrapper .vc-table-card .admin-table-wrapper .table-wrapper .admin-table {
 	.admin-table-header .header-row {
-		border-bottom: 1px solid $hair;
+		border-bottom: 1px solid $background-color;
 		background: $background-muted;
 	}
 	.admin-table-header .header-col {
-		color: $faint;
+		color: $text-color-faint;
 		font-size: 0.6875rem;
 		letter-spacing: 0.06em;
 	}
@@ -173,7 +164,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		padding-inline-end: 1.25rem;
 	}
 	.admin-table-body .admin-row {
-		border-bottom-color: $hair;
+		border-bottom-color: $background-color;
 		&:hover {
 			background: $background-muted;
 		}
@@ -183,7 +174,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		}
 	}
 	.admin-table-body .admin-column {
-		color: $ink;
+		color: $text-color;
 		overflow-wrap: anywhere;
 	}
 	// A tablet's columns are narrow: less room between them and statuses that may wrap, so nothing is cut off.
@@ -196,8 +187,8 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		}
 	}
 	input[type="checkbox"]:checked {
-		border-color: $accent;
-		background-color: $accent;
+		border-color: $theme-color;
+		background-color: $theme-color;
 	}
 	// Sortable headers: the arrows only while hovered or sorted, so the header row stays quiet.
 	.header-col.sortable .sort-icon {
@@ -215,18 +206,18 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 // ---- Pager: "1–10 of 48", rows per page, then the page buttons ----
 .admin-main-wrapper.admin-main-wrapper .vc-table-card .admin-pagination {
 	font-size: 0.8125rem;
-	color: $muted;
+	color: $sub-text-color;
 	.pagination-number-wrapper {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		font-size: 0.8125rem;
-		color: $muted;
+		color: $sub-text-color;
 	}
 	.show-section {
 		font-size: 0.8125rem;
 		font-weight: 500;
-		color: $ink;
+		color: $text-color;
 	}
 	// zyra's "Show [10] entries" and "Go to page" are fixed English words: hidden, and "Rows per page" (translated,
 	// passed in by TableCard as a CSS variable) goes before the size picker instead.
@@ -245,7 +236,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		font-size: 0;
 		.select-prefix__control {
 			min-height: 2rem;
-			border-color: $line;
+			border-color: $border-color;
 			border-radius: 0.5rem;
 			font-size: 0.8125rem;
 		}
@@ -268,10 +259,10 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 			width: 2rem;
 			height: 2rem;
 			border-radius: 0.5rem;
-			color: $ink;
+			color: $text-color;
 			cursor: pointer;
 			&:hover {
-				background: $quiet;
+				background: $background-color;
 			}
 			&.pagination-button-disabled {
 				color: $text-color-faint;
@@ -301,12 +292,12 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 			background: transparent;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $ink;
+			color: $text-color;
 			&:hover {
-				background: $quiet;
+				background: $background-color;
 			}
 			&.btn-primary {
-				background: $accent;
+				background: $theme-color;
 				color: $color-on-accent;
 			}
 		}
@@ -321,10 +312,10 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		place-items: center;
 		width: 2.25rem;
 		height: 2.25rem;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.5625rem;
 		background: $background-white;
-		color: $ink;
+		color: $text-color;
 	}
 	// zyra's toggle is a ⋮ glyph; a columns glyph says what the menu does.
 	.adminfont-more-vertical::before {
@@ -366,13 +357,13 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		&.is-set {
 			padding-inline-start: 0.875rem;
 			border: 1px solid color-mix(in srgb, $theme-color 15%, $background-white);
-			background: $lavender;
+			background: color-mix(in srgb, $theme-color 6%, $background-white);
 		}
 	}
 	.vc-filter-name {
 		font-size: 0.8125rem;
 		font-weight: 500;
-		color: $muted;
+		color: $sub-text-color;
 		white-space: nowrap;
 		&::after {
 			content: ":";
@@ -388,7 +379,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		border: 0;
 		border-radius: 50%;
 		background: transparent;
-		color: $accent;
+		color: $theme-color;
 		cursor: pointer;
 		i {
 			font-size: 0.5625rem;
@@ -423,12 +414,12 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		margin: 0;
 		font-size: 0.8125rem;
 		font-weight: 600;
-		color: $ink;
+		color: $text-color;
 		white-space: nowrap;
 		&::before {
 			margin-inline-end: 0.375rem;
 			font-weight: 500;
-			color: $faint;
+			color: $text-color-faint;
 			content: "+";
 		}
 	}
@@ -437,7 +428,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		margin: 0;
 		font-size: 0.8125rem;
 		font-weight: 600;
-		color: $accent;
+		color: $theme-color;
 	}
 	.select-prefix__multi-value {
 		border-radius: 999px;
@@ -449,7 +440,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 	}
 	.select-prefix__indicator {
 		padding: 0 0.625rem 0 0;
-		color: $faint;
+		color: $text-color-faint;
 		svg {
 			width: 0.875rem;
 			height: 0.875rem;
@@ -478,19 +469,19 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 			box-shadow: none;
 			font-size: 0.8125rem;
 			font-weight: 600;
-			color: $ink;
+			color: $text-color;
 			cursor: pointer;
 			&::placeholder {
-				color: $ink;
+				color: $text-color;
 			}
 		}
 		&.is-set .basic-input.basic-input {
-			color: $accent;
+			color: $theme-color;
 		}
 		&:not(.is-set)::before {
 			margin-inline-end: 0.125rem;
 			font-size: 0.8125rem;
-			color: $faint;
+			color: $text-color-faint;
 			content: "+";
 		}
 	}
@@ -513,7 +504,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 	max-width: calc(100vw - 2rem);
 	padding: 0.375rem 0.375rem 0.375rem 1rem;
 	border-radius: 0.75rem;
-	background: $ink;
+	background: $text-color;
 	box-shadow: 0 0.75rem 2rem color-mix(in srgb, $color-shadow 28%, transparent), 0 0.125rem 0.375rem color-mix(in srgb, $color-shadow 16%, transparent);
 	font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 	font-size: 0.875rem;
@@ -582,7 +573,7 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 		margin: 0;
 		padding: 0.375rem;
 		list-style: none;
-		border: 1px solid $line;
+		border: 1px solid $border-color;
 		border-radius: 0.625rem;
 		background: $background-white;
 		box-shadow: 0 8px 24px color-mix(in srgb, $color-shadow 14%, transparent);
@@ -592,10 +583,10 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 	}
 	ul button {
 		width: 100%;
-		color: $ink;
+		color: $text-color;
 		font-weight: 500;
 		&:hover {
-			background: $quiet;
+			background: $background-color;
 		}
 	}
 }
@@ -643,8 +634,8 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 	height: 3rem;
 	margin-bottom: 0.875rem;
 	border-radius: 0.875rem;
-	background: $lavender;
-	color: $accent;
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
+	color: $theme-color;
 	font-size: 1.25rem;
 }
 .vc-table-empty .vc-table-empty-title {
@@ -652,14 +643,14 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 	font-size: 1rem;
 	font-weight: 600;
 	line-height: 1.4;
-	color: $ink;
+	color: $text-color;
 	overflow-wrap: anywhere;
 }
 .vc-table-empty .vc-table-empty-desc {
 	margin: 0.25rem 0 0;
 	font-size: 0.875rem;
 	line-height: 1.5;
-	color: $muted;
+	color: $sub-text-color;
 }
 .vc-table-empty-actions {
 	display: flex;
@@ -678,25 +669,25 @@ $lavender: color-mix(in srgb, $theme-color 6%, $background-white);
 	border-radius: 9px;
 	background: $background-white;
 	font: 600 0.875rem/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-	color: $ink;
+	color: $text-color;
 	text-decoration: none;
 	cursor: pointer;
 	&:hover {
 		border-color: $border-color-strong;
 		background: $background-muted;
-		color: $ink;
+		color: $text-color;
 	}
 	&:focus-visible {
-		outline: 2px solid $accent;
+		outline: 2px solid $theme-color;
 		outline-offset: 2px;
 	}
 	&.is-primary {
-		border-color: $accent;
-		background: $accent;
+		border-color: $theme-color;
+		background: $theme-color;
 		color: $color-on-accent;
 		&:hover {
-			border-color: $accent-dark;
-			background: $accent-dark;
+			border-color: $color-primary-hover;
+			background: $color-primary-hover;
 			color: $color-on-accent;
 		}
 	}

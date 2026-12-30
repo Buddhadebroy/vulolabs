@@ -571,10 +571,10 @@
 		--sev: #{$color-error};
 	}
 	&.is-high {
-		--sev: var(--color-warning);
+		--sev: #{$color-warning};
 	}
 	&.is-medium {
-		--sev: var(--color-info);
+		--sev: #{$color-info};
 	}
 	> .zyra-list-main {
 		flex-basis: auto;
@@ -832,7 +832,7 @@
 }
 .vp-issue-row {
 	--sev: #{$text-color-faint};
-	--sev-bg: var(--background-color);
+	--sev-bg: #{$background-color};
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -851,11 +851,11 @@
 		--sev-bg: #{$color-error-soft};
 	}
 	&.is-high {
-		--sev: var(--color-warning);
+		--sev: #{$color-warning};
 		--sev-bg: #{$color-warning-soft};
 	}
 	&.is-medium {
-		--sev: var(--color-info);
+		--sev: #{$color-info};
 		--sev-bg: #{$color-info-soft};
 	}
 	&.is-low .vp-issue-meta em,

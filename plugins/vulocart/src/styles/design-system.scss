@@ -3,14 +3,11 @@
 // notices, pro tag, date popup...) lives in zyra; only what targets VuloCart's own `.vulocart-*` markup stays here.
 .admin-main-wrapper.admin-main-wrapper {
 	// The dashboard's palette: near-black ink, warm greys, hairline borders, one purple accent.
-	--vc-primary: var(--color-primary);
-	--vc-ink: var(--text-color);
-	--vc-text: var(--text-color-2);
-	--vc-muted: var(--sub-text-color);
-	--vc-border: var(--border-color);
-	--vc-border-soft: var(--background-color);
-	--vc-surface: var(--background-white);
-	--vc-surface-hover: var(--background-muted);
+	--vc-primary: #{$theme-color};
+	--vc-ink: #{$text-color};
+	--vc-muted: #{$sub-text-color};
+	--vc-border: #{$border-color};
+	--vc-surface: #{$background-white};
 	--vc-radius: 0.5rem;
 	--vc-radius-card: 14px;
 	// The dashboard's lavender behind every screen's header, fading into the page. The dashboard's rings stay on the
@@ -453,7 +450,7 @@ body .admin-main-wrapper.admin-main-wrapper {
 	}
 	.admin-btn.btn-secondary {
 		border-color: $border-color;
-		color: var(--vc-text);
+		color: $text-color-2;
 	}
 	.vulocart-settings .settings-input-content .choice-toggle-wrapper:has(.pro-tag) {
 		margin-top: 0;
@@ -495,11 +492,10 @@ body .admin-main-wrapper.admin-main-wrapper {
 	font-weight: 600;
 	box-shadow: none;
 }
-$vc-avatar-pastels: (color-mix(in srgb, $theme-color 7%, $background-white) $theme-color) ($color-success-soft $color-success) ($color-warning-soft $color-warning) ($color-info-soft $color-info) ($color-pink-soft $color-pink);
 @for $i from 1 through 5 {
 	.admin-main-wrapper.admin-main-wrapper .admin-table-body .admin-row:nth-child(5n + #{$i}) .zyra-avatar {
-		background: nth(nth($vc-avatar-pastels, $i), 1);
-		color: nth(nth($vc-avatar-pastels, $i), 2);
+		background: nth(nth((color-mix(in srgb, $theme-color 7%, $background-white) $theme-color) ($color-success-soft $color-success) ($color-warning-soft $color-warning) ($color-info-soft $color-info) ($color-pink-soft $color-pink), $i), 1);
+		color: nth(nth((color-mix(in srgb, $theme-color 7%, $background-white) $theme-color) ($color-success-soft $color-success) ($color-warning-soft $color-warning) ($color-info-soft $color-info) ($color-pink-soft $color-pink), $i), 2);
 	}
 }
 // ---- Settings, in the dashboard's look ----
@@ -540,7 +536,7 @@ $vc-avatar-pastels: (color-mix(in srgb, $theme-color 7%, $background-white) $the
 // Settings → Advanced → Logs: the console stays dark once it holds log lines (they read best as a terminal), but
 // "empty", "loading" and "could not load" are messages, not output: light, like every other empty state.
 #wpbody .vulocart-settings .log-console:has(> .log-state) {
-	border: 1px solid var(--vc-border-soft, $border-color-soft);
+	border: 1px solid $background-color;
 	background: $background-muted;
 	.log-state-title {
 		font-weight: 600;

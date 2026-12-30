@@ -892,7 +892,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							<div className="more-grid">
 								<label className="fld">
 									<span>{ __( 'Sale price', 'vulocart' ) }</span>
-									<div className="money-in" style={ saleWarn ? { borderColor: 'var(--warn)' } : undefined }>
+									<div className="money-in" style={ saleWarn ? { borderColor: 'var(--color-warning)' } : undefined }>
 										<span>{ symbol }</span>
 										<input
 											inputMode="decimal"
@@ -1119,7 +1119,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 				</table>
 			</div>
 			{ s.tried && check.missing > 0 && (
-				<div className="warn-line" style={ { color: 'var(--err)' } }>
+				<div className="warn-line" style={ { color: 'var(--color-error)' } }>
 					{ sprintf( /* translators: %d: number of variants. */ _n( '%d active variant needs a price.', '%d active variants need a price.', check.missing, 'vulocart' ), check.missing ) }
 				</div>
 			) }

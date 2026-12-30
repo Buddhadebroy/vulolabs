@@ -1,17 +1,13 @@
 @use '../../components/config' as *;
-$vulopilot-rating-good: $color-success;
-$vulopilot-rating-needs-improvement: $color-orange;
-$vulopilot-rating-poor: $color-error;
-$vulopilot-rating-very-poor: $color-error;
 @mixin vulopilot-rating-colors {
 	&.good {
-		color: $vulopilot-rating-good;
+		color: $color-success;
 	}
 	&.needs-improvement {
-		color: $vulopilot-rating-needs-improvement;
+		color: $color-orange;
 	}
 	&.poor {
-		color: $vulopilot-rating-poor;
+		color: $color-error;
 	}
 }
 .performance-quick-action-spinner {
@@ -29,13 +25,13 @@ $vulopilot-rating-very-poor: $color-error;
 	font-weight: 700;
 	font-size: 0.8125rem;
 	&.good {
-		color: $vulopilot-rating-good;
+		color: $color-success;
 	}
 	&.needs-improvement {
-		color: $vulopilot-rating-needs-improvement;
+		color: $color-orange;
 	}
 	&.poor {
-		color: $vulopilot-rating-poor;
+		color: $color-error;
 	}
 	&.unknown {
 		color: $sub-text-color;
@@ -58,13 +54,13 @@ $vulopilot-rating-very-poor: $color-error;
 	border-radius: 50%;
 	flex-shrink: 0;
 	&.good {
-		background: $vulopilot-rating-good;
+		background: $color-success;
 	}
 	&.needs-improvement {
-		background: $vulopilot-rating-needs-improvement;
+		background: $color-orange;
 	}
 	&.poor {
-		background: $vulopilot-rating-poor;
+		background: $color-error;
 	}
 	&.unknown {
 		background: $border-color;
@@ -91,10 +87,10 @@ $vulopilot-rating-very-poor: $color-error;
 			gap: 0.188rem;
 		}
 		.up {
-			color: $vulopilot-rating-good;
+			color: $color-success;
 		}
 		.down {
-			color: $vulopilot-rating-poor;
+			color: $color-error;
 		}
 	}
 }

@@ -51,10 +51,10 @@
 		--sev: #{$color-error};
 	}
 	&.is-high {
-		--sev: var(--color-warning);
+		--sev: #{$color-warning};
 	}
 	&.is-medium {
-		--sev: var(--color-info);
+		--sev: #{$color-info};
 	}
 }
 .vp-issue-detail-head {

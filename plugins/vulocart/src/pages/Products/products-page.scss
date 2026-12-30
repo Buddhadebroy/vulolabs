@@ -479,11 +479,11 @@
 		transform: rotate(180deg);
 	}
 	&.is-complete .vulocart-progress-ring {
-		--ring-color: var(--color-success);
+		--ring-color: #{$color-success};
 	}
 }
 .vulocart-progress-ring {
-	--ring-color: var(--color-primary);
+	--ring-color: #{$theme-color};
 	position: relative;
 	width: 1.5rem;
 	height: 1.5rem;
@@ -620,11 +620,11 @@
 // --- Product editor, modern pass: airy cards, quiet headers, one consistent field style ---
 // Appended last so it wins over the earlier rules above; everything is scoped to the editor page.
 .vulocart-product-edit-page {
-	--vc-border: var(--border-color);
-	--vc-muted: var(--sub-text-color);
-	--vc-ink: var(--text-color);
-	--vc-primary: var(--color-primary);
-	--vc-primary-soft: color-mix(in srgb, var(--vc-primary) 8%, var(--background-white));
+	--vc-border: #{$border-color};
+	--vc-muted: #{$sub-text-color};
+	--vc-ink: #{$text-color};
+	--vc-primary: #{$theme-color};
+	--vc-primary-soft: color-mix(in srgb, var(--vc-primary) 8%, #{$background-white});
 	--vc-radius: #{$border-radius-md};
 	padding-top: 0.5rem;
 	// ---- Top bar: back chip, bold title, quiet subtitle ----
@@ -2720,23 +2720,17 @@
 // edit-screen rules in styles/design-system.scss.
 // ============================================================================================================
 .admin-main-wrapper .vulocart-product-edit-page.vulocart-product-edit-page {
-	--pe-ink: var(--text-color);
-	--pe-text: var(--text-color-2);
-	--pe-muted: var(--sub-text-color);
-	--pe-border: var(--border-color);
-	--pe-border-strong: var(--border-color-strong);
-	--pe-accent: var(--color-primary);
 	// ---- Top bar: breadcrumb, title and meta on the left, status and actions on the right ----
 	.vulocart-product-edit-topbar {
 		margin-bottom: 1.5rem;
-		border-bottom: 1px solid var(--pe-border);
+		border-bottom: 1px solid $border-color;
 		background: color-mix(in srgb, $color-on-accent 94%, transparent);
 	}
 	.vulocart-edit-page-title {
 		font-size: 1.75rem;
 		line-height: 1.2;
 		letter-spacing: -0.02em;
-		color: var(--pe-ink);
+		color: $text-color;
 	}
 	// Title meta (type, kind, SKU) and the "Feature this" star: 28px meta chips with a hairline border.
 	.vulocart-title-meta .vulocart-pill,
@@ -2746,10 +2740,10 @@
 		gap: 0.375rem;
 		height: 1.75rem;
 		padding: 0 0.625rem;
-		border: 1px solid var(--pe-border);
+		border: 1px solid $border-color;
 		border-radius: 999px;
 		background: $background-muted;
-		color: var(--pe-ink);
+		color: $text-color;
 		font-size: 0.8125rem;
 		font-weight: 500;
 	}
@@ -2758,16 +2752,16 @@
 		font-size: 0.75rem;
 		cursor: pointer;
 		&:hover {
-			border-color: var(--pe-border-strong);
+			border-color: $border-color-strong;
 		}
 	}
 	// Setup progress: the shape of a secondary button, so it sits evenly beside Update.
 	.vulocart-progress-pill {
 		height: 2.3125rem;
-		border-color: var(--pe-border-strong);
+		border-color: $border-color-strong;
 		border-radius: $border-radius-sm;
 		font-weight: 500;
-		color: var(--pe-text);
+		color: $text-color-2;
 		&:hover,
 		&.is-open {
 			border-color: $border-color-strong;
@@ -2779,7 +2773,7 @@
 		flex-wrap: wrap;
 		gap: 0.25rem;
 		padding: 0.25rem;
-		border: 1px solid var(--pe-border);
+		border: 1px solid $border-color;
 		border-radius: $border-radius-md;
 		background: $background-muted;
 		button {
@@ -2788,17 +2782,17 @@
 			border: 1px solid transparent;
 			border-radius: $border-radius-sm;
 			background: transparent;
-			color: var(--pe-text);
+			color: $text-color-2;
 			font-size: 0.8125rem;
 			font-weight: 500;
 			cursor: pointer;
 			&:hover {
-				color: var(--pe-ink);
+				color: $text-color;
 			}
 			&.is-active {
-				border-color: var(--pe-border);
+				border-color: $border-color;
 				background: $background-white;
-				color: var(--pe-ink);
+				color: $text-color;
 				font-weight: 600;
 				box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 6%, transparent);
 			}
@@ -2807,16 +2801,16 @@
 	.vulocart-embed-code-block-header button {
 		height: 2rem;
 		padding: 0 0.75rem;
-		border: 1px solid var(--pe-border-strong);
+		border: 1px solid $border-color-strong;
 		border-radius: $border-radius-sm;
 		background: $background-white;
-		color: var(--pe-text);
+		color: $text-color-2;
 		font-size: 0.8125rem;
 		font-weight: 500;
 		cursor: pointer;
 		&:hover {
 			border-color: $border-color-strong;
-			color: var(--pe-ink);
+			color: $text-color;
 		}
 	}
 	// Status reads as a coloured dot and a word, like "● Published", not a grey pill.
@@ -2830,11 +2824,11 @@
 	.form-group-wrapper .form-group .settings-form-label .typography-title {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--pe-ink);
+		color: $text-color;
 	}
 	.vulocart-field-hint {
 		font-size: 0.8125rem;
-		color: var(--pe-muted);
+		color: $sub-text-color;
 	}
 	// ---- Sub-headings inside a card: sentence case and semibold, not tiny uppercase eyebrows ----
 	.vulocart-subsection-title,
@@ -2847,7 +2841,7 @@
 		font-weight: 600;
 		letter-spacing: 0;
 		text-transform: none;
-		color: var(--pe-ink);
+		color: $text-color;
 	}
 	// The "Currency" caption beside the Pricing header's select reads like the type pickers' captions.
 	.vulocart-currency-pill > span {
@@ -2855,7 +2849,7 @@
 		font-weight: 500;
 		letter-spacing: 0;
 		text-transform: none;
-		color: var(--pe-muted);
+		color: $sub-text-color;
 	}
 	// No empty band under a card's last field: the last block's bottom margin is dropped, and so is a field wrapper's
 	// bottom padding (its spacing between fields). Any other block keeps its padding: a boxed block (a Pro hint, a
@@ -2892,7 +2886,7 @@
 	}
 	.vulocart-status-since {
 		font-size: 0.75rem;
-		color: var(--pe-muted);
+		color: $sub-text-color;
 		white-space: nowrap;
 	}
 	.vulocart-status-trigger {
@@ -2910,7 +2904,7 @@
 		cursor: pointer;
 		.adminfont-keyboard-arrow-down {
 			font-size: 0.75rem;
-			color: var(--pe-muted);
+			color: $sub-text-color;
 		}
 		&:hover {
 			background: $track-color;
@@ -3029,12 +3023,12 @@
 	.vulocart-subsection-title {
 		font-size: 0.875rem;
 		font-weight: 600;
-		color: var(--pe-ink);
+		color: $text-color;
 	}
 	.vulocart-price-field > label em {
 		font-style: normal;
 		font-weight: 400;
-		color: var(--pe-muted);
+		color: $sub-text-color;
 	}
 	// Picker rows (Category, Tags, Related products...): label and its "+ Add" link on one line.
 	.vulocart-term-head {
