@@ -153,7 +153,7 @@ const Accessibility = () => {
 				<ColumnComponent>
 					<SectionedIssuesTable
 						id={ISSUES_TABLE_ID}
-						title={__('All Accessibility Findings', 'vulopilot')}
+						title={__('Accessibility issues', 'vulopilot')}
 						sections={ISSUES_TABLE_SECTIONS}
 						activeTab={activeTab}
 						onTabChange={setActiveTab}

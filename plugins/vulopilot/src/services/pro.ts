@@ -72,6 +72,13 @@ export const getProConfig = (): ProConfig => ({
 		bannerTitle: __('Available with VuloPilot Pro', 'vulopilot'),
 		bannerDescription: __('Unlock the full VuloPilot toolkit', 'vulopilot'),
 		bannerUpgrade: __('Unlock with Pro', 'vulopilot'),
+		unlock: __('Unlock', 'vulopilot'),
+		unlockSection: (heading) =>
+			sprintf(
+				/* translators: %s: section name, e.g. "Affected accounts". */
+				__('%s - unlock with VuloPilot Pro', 'vulopilot'),
+				heading
+			),
 	},
 	pluginsUrl: `${vulopilotAppLocalizer.admin_url.replace(/admin\.php.*/, '')}plugins.php`,
 	labels: {

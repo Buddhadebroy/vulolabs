@@ -5,6 +5,13 @@
 .list-table-card {
 	display: contents;
 }
+// ---- The card (list pages; a table nested in another card keeps that card's chrome) ----
+// zyra draws no card for a table in a column, but on these pages it is the only one.
+.admin-main-wrapper.admin-main-wrapper .list-table-card > .admin-table-wrapper.table-card:not(.card-content .admin-table-wrapper) .card-content.table-card-body {
+	border: 1px solid $border-color;
+	border-radius: 0.875rem;
+	background: $background-white;
+}
 // ---- Rows ----
 .admin-main-wrapper.admin-main-wrapper .list-table-card .admin-table-wrapper .table-wrapper .admin-table {
 	.admin-table-header .header-row {

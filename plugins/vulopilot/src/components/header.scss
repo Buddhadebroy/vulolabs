@@ -89,6 +89,15 @@
 			color: $theme-color;
 		}
 	}
+	// ---- Phones: the logo, then credits and account, then the search on a row of its own ----
+	@media (max-width: 37.5rem) {
+		flex-wrap: wrap;
+		row-gap: 0.5rem;
+		.search-field {
+			flex: 1 1 100%;
+			order: 1;
+		}
+	}
 }
 // ---- AI credits chip (AiCredits/AiCreditsIndicator.tsx) ----
 // A state's colours; hovering keeps the chip's usual purple edge.

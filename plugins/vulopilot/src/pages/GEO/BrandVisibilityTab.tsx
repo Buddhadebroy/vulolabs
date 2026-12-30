@@ -148,7 +148,7 @@ const BrandVisibilityTab = ({ initialScannerId }: BrandVisibilityTabProps) => {
 	return (
 		<>
 			<SectionedFindingsTab
-				title={__('All Brand Visibility Issues', 'vulopilot')}
+				title={__('Brand issues', 'vulopilot')}
 				sections={BRAND_SECTIONS}
 				activeTab={activeTab}
 				onTabChange={setActiveTab}

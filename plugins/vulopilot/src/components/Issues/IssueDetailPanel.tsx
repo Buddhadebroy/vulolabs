@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent, ProPopupComponent, EmptyStateComponent } from '@zyra/components';
+import { PopupComponent, ClipboardComponent, CardComponent, DummyDataComponent, SkeletonComponent, ProPopupComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { formatWpDate } from '../../services/formatWpDate';
 import { CATEGORY_LABELS, formatAffected, getObjectTypeNoun, FindingGroup } from './issuesTypes';
@@ -93,59 +93,6 @@ const SEVERITY_LABEL: Record<string, string> = {
 	low: __('Low Priority', 'vulopilot'),
 	info: __('Low Priority', 'vulopilot'),
 };
-
-/**
- * A Pro section on the free plan: its real title, its content blurred (placeholder, never the real data), and
- * one click to unlock. The blur shows there is more here without giving it away.
- */
-const LockedBlock = ({
-	title,
-	count,
-	onUnlock,
-	children,
-}: {
-	title: string;
-	count?: number;
-	onUnlock: () => void;
-	children: React.ReactNode;
-}) => (
-	<section className="issue-block">
-		<h4>
-			{title}
-			{undefined !== count && <span>{count}</span>}
-			<b className="pro-chip">
-				<i className="adminfont-pro-tag" aria-hidden="true" />
-				{__('Pro', 'vulopilot')}
-			</b>
-		</h4>
-		{/* A div, not a <button>: the placeholder holds lists and paragraphs, which a button may not contain. */}
-		<div
-			className="issue-locked"
-			role="button"
-			tabIndex={0}
-			onClick={onUnlock}
-			onKeyDown={(event) => {
-				if ('Enter' === event.key || ' ' === event.key) {
-					event.preventDefault();
-					onUnlock();
-				}
-			}}
-			aria-label={sprintf(
-				/* translators: %s: section name, e.g. "Affected accounts". */
-				__('%s - unlock with VuloPilot Pro', 'vulopilot'),
-				title
-			)}
-		>
-			<div className="issue-locked-blur" aria-hidden="true">
-				{children}
-			</div>
-			<span className="issue-locked-cta" aria-hidden="true">
-				<i className="adminfont-lock" />
-				{__('Unlock', 'vulopilot')}
-			</span>
-		</div>
-	</section>
-);
 
 interface IssueDetailPanelProps {
 	group: FindingGroup | null;
@@ -671,9 +618,11 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 						<>
 							{/* Free: the real sections, their content blurred - enough to see it is there, not to read it. */}
 							{(showRecommendedFix || group.sample) && (
-								<LockedBlock
-									title={sampleSectionTitle}
-									onUnlock={() => setProPopup('generic')}
+								<DummyDataComponent
+									variant="blur"
+									className="issue-locked"
+									heading={sampleSectionTitle}
+									onUpgrade={() => setProPopup('generic')}
 								>
 									{showRecommendedFix ? (
 										<ol className="issue-steps">
@@ -691,13 +640,15 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 											</div>
 										</>
 									)}
-								</LockedBlock>
+								</DummyDataComponent>
 							)}
 
-							<LockedBlock
-								title={AFFECTED_ITEMS_LABEL[group.object_type ?? ''] ?? __('Affected items', 'vulopilot')}
+							<DummyDataComponent
+								variant="blur"
+								className="issue-locked"
+								heading={AFFECTED_ITEMS_LABEL[group.object_type ?? ''] ?? __('Affected items', 'vulopilot')}
 								count={group.count}
-								onUnlock={() => setProPopup('generic')}
+								onUpgrade={() => setProPopup('generic')}
 							>
 								<ul className="issue-items">
 									{Array.from({ length: Math.min(3, Math.max(1, group.count)) }).map((_, index) => (
@@ -710,7 +661,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 										</li>
 									))}
 								</ul>
-							</LockedBlock>
+							</DummyDataComponent>
 
 							<div className="issue-unlock-cta">
 								<span>

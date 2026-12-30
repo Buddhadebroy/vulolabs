@@ -13,7 +13,7 @@ interface DashboardSummary {
 }
 
 interface AccessibilityHeroCardProps {
-	/** Opens the issues table on a check's tab ('all' for every issue). */
+	/** Opens the issue list on a check's tab ('all' for every issue, worst first). */
 	// eslint-disable-next-line no-unused-vars
 	onReviewIssues: (tab: string) => void;
 }
@@ -105,7 +105,7 @@ const AccessibilityHeroCard = ({ onReviewIssues }: AccessibilityHeroCardProps) =
 								: __("You're all caught up - no open accessibility issues right now.", 'vulopilot')}
 						</p>
 						{total > 0 && (
-							<ButtonInput unstyled type="button" className="a11y-btn" onClick={() => onReviewIssues('important')}>
+							<ButtonInput unstyled type="button" className="a11y-btn" onClick={() => onReviewIssues('all')}>
 								{__('Review important issues', 'vulopilot')}
 								<i className="adminfont-pagination-right-arrow" aria-hidden="true" />
 							</ButtonInput>

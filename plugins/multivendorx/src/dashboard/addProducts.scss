@@ -99,6 +99,12 @@
     border-bottom: $border-light-small;
     padding-bottom: 1rem;
 }
+// Existing attribute, then "Add New Attribute" (metaBoxes/attributes.tsx).
+.attribute-select {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
 .variant-wrapper {
     border: $border-light-small;
     border-radius: $border-radius-small;

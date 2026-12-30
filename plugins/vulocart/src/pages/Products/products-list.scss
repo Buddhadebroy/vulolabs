@@ -211,6 +211,10 @@
 			color: $text-color-faint;
 		}
 	}
+	// As wide as its text: a table cell stretches what is in it.
+	.admin-column > .stock-cell {
+		align-self: flex-start;
+	}
 	.stock-cell {
 		font-size: 0.875rem;
 		font-variant-numeric: tabular-nums;

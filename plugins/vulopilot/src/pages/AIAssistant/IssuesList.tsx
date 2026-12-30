@@ -3,10 +3,10 @@ import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
-import { TableToolbar } from '@zyra/table';
 import { CardComponent, ListComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
 import type { IssueSeverity } from '@zyra/components';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
+import PriorityFilter from '../../components/Issues/PriorityFilter';
 import {
 	CATEGORY_LABELS,
 	CATEGORY_TABS,
@@ -15,7 +15,6 @@ import {
 	formatAffected,
 	groupKey,
 	issueIconFor,
-	PRIORITY_OPTIONS,
 	type Priority,
 } from '../../components/Issues/issuesTypes';
 
@@ -39,6 +38,15 @@ const summarize = (text?: string | null): string => {
 /** `issueIconFor()` returns "glyph colour"; rows use only the glyph, the severity carries the colour. */
 const glyphFor = (group: FindingGroup): string => issueIconFor(group.category, group.scanner_id).split(' ')[0];
 
+/** Fixed (while its fix can be undone), or that AI can fix it. */
+const tagFor = (group: FindingGroup) => {
+	if (group.fixed) {
+		return { label: __('Fixed', 'vulopilot'), icon: 'check' };
+	}
+
+	return group.fix_action_id ? { label: __('AI fix', 'vulopilot'), icon: 'ai' } : undefined;
+};
+
 /** The details sit beside the list on wide screens and under it on narrow ones. */
 const isStacked = (): boolean => window.matchMedia('(max-width: 1100px)').matches;
 
@@ -56,13 +64,20 @@ export interface IssueArea {
 	scannerIds: string[];
 }
 
+/** A fix or an undo of a group, from its details. */
+export interface IssueActionEvent {
+	group: FindingGroup;
+	fixed: boolean;
+}
+
 /** A list that shows groups its page already fetched, with the page's own tabs (e.g. Security's areas). */
 export interface IssuesScope {
 	areas: IssueArea[];
 	groups: FindingGroup[];
 	isLoading: boolean;
-	/** Called after a fix or an ignore, so the page refetches. */
-	onChanged: () => void;
+	/** Called after a fix, an undo or an ignore, so the page refetches. `event` is set for a fix or an undo. */
+	// eslint-disable-next-line no-unused-vars -- parameter name in a type signature.
+	onChanged: (event?: IssueActionEvent) => void;
 	/** The chosen area, or `all`. The page owns it, so its other cards can pick an area. */
 	area: string;
 	// eslint-disable-next-line no-unused-vars -- parameter name in a type signature.
@@ -293,7 +308,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 				<EmptyStateComponent
 					icon="error"
 					title={__('Could not load issues', 'vulopilot')}
-					action={<ButtonInput buttons={[{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: refetch }]} />}
+					action={<ButtonInput buttons={[{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: () => refetch() }]} />}
 				>
 					{error}
 				</EmptyStateComponent>
@@ -350,7 +365,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 					severity: group.severity as IssueSeverity,
 					severityLabel: SEVERITY[group.severity] ?? SEVERITY.info,
 					meta: CATEGORY_LABELS[group.category] ?? group.category,
-					tag: group.fix_action_id ? { label: __('AI fix', 'vulopilot'), icon: 'ai' } : undefined,
+					tag: tagFor(group),
 					icon: glyphFor(group),
 					title: group.label,
 					desc: summarize(group.sample?.description),
@@ -388,19 +403,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								</ButtonInput>
 							))}
 						</div>
-						<TableToolbar
-							filters={[
-								{
-									key: 'priority',
-									label: __('Priority', 'vulopilot'),
-									type: 'select',
-									// No counts: the server counts findings, while the rows (and the tabs' counts) are groups.
-									options: PRIORITY_OPTIONS,
-								},
-							]}
-							values={{ priority: activePriority }}
-							onFilterChange={(_key, value) => changePriority((value as Priority) ?? 'all')}
-						/>
+						<PriorityFilter value={activePriority} onChange={changePriority} />
 					</header>
 
 					{body}
