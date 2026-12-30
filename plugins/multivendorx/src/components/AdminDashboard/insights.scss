@@ -1,19 +1,6 @@
 @use '../config.scss' as *;
 // Dashboard insights (Insights.tsx), on MultiVendorX's zyra theme variables (config.scss). Status colours are kept
 // for state only (good / warning / critical / info) and always sit beside an icon and a text label.
-$mvx-good: color-mix(in srgb, $color-success 75%, $color-shadow);
-$mvx-good-bg: $color-success-soft;
-$mvx-warning: $color-warning;
-$mvx-warning-bg: $color-warning-soft;
-$mvx-critical: $color-error;
-$mvx-critical-bg: $color-error-soft;
-$mvx-info: $color-info;
-$mvx-info-bg: $color-info-soft;
-// Soft tints for the checklist's icon circles (ActivityListComponent takes any CSS colour).
-#admin-main-wrapper.admin-main-wrapper .mvx-dash {
-	--mvx-primary-soft: color-mix(in srgb, var(--color-primary) 7%, var(--background-white));
-	--mvx-good-soft: #{$mvx-good-bg};
-}
 #admin-main-wrapper.admin-main-wrapper .mvx-insights {
 	display: flex;
 	flex-direction: column;
@@ -142,11 +129,11 @@ $mvx-info-bg: $color-info-soft;
 	align-items: center;
 	gap: 0.5rem;
 	margin-bottom: 1.25rem;
-	border-left: 3px solid $mvx-critical;
+	border-left: 3px solid $color-error;
 	color: $text-color-2;
 	font-size: 0.875rem;
 	i {
-		color: $mvx-critical;
+		color: $color-error;
 	}
 }
 // ---- Pro panel (free sites) ----

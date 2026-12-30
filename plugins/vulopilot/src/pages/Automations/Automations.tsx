@@ -25,12 +25,14 @@ const Automations = () => {
 				headerDescription={__('Routine work VuloPilot runs for you on a schedule, so you never have to remember it.', 'vulopilot')}
 				headerCustomContent={
 					<ButtonInput
-						buttons={{
-							text: __('Create automation', 'vulopilot'),
-							icon: 'pro-tag',
-							color: 'secondary',
-							onClick: openPro,
-						}}
+						buttons={[
+							{
+								text: __('Create automation', 'vulopilot'),
+								icon: 'pro-tag',
+								color: 'secondary',
+								onClick: openPro,
+							},
+						]}
 					/>
 				}
 			/>

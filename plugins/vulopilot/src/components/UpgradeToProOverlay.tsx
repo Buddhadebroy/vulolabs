@@ -29,7 +29,7 @@ export const BlurredProContent = ({
 		title={title}
 		desc={desc}
 		badges={[{ text: __('Sample', 'vulopilot') }]}
-		action={<ButtonInput buttons={{ text: buttonText, color: buttonColor, onClick }} />}
+		action={<ButtonInput buttons={[{ text: buttonText, color: buttonColor, onClick }]} />}
 	>
 		<div className={contentClassName}>{children}</div>
 	</CardComponent>

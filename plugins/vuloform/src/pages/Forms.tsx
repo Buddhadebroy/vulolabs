@@ -555,12 +555,14 @@ const Forms = () => {
 				)}
 				headerCustomContent={
 					<ButtonInput
-						buttons={{
-							text: __('New form', 'vuloform'),
-							icon: 'plus',
-							color: 'primary',
-							onClick: () => setIsChoosing(true),
-						}}
+						buttons={[
+							{
+								text: __('New form', 'vuloform'),
+								icon: 'plus',
+								color: 'primary',
+								onClick: () => setIsChoosing(true),
+							},
+						]}
 					/>
 				}
 			/>
@@ -611,15 +613,17 @@ const Forms = () => {
 									</span>
 								</div>
 								<ButtonInput
-									buttons={{
-										text: isMigrating
-											? __('Migrating…', 'vuloform')
-											: __('Migrate now', 'vuloform'),
-										icon: 'import',
-										color: 'primary',
-										disabled: isMigrating,
-										onClick: migrateDetected,
-									}}
+									buttons={[
+										{
+											text: isMigrating
+												? __('Migrating…', 'vuloform')
+												: __('Migrate now', 'vuloform'),
+											icon: 'import',
+											color: 'primary',
+											disabled: isMigrating,
+											onClick: migrateDetected,
+										},
+									]}
 								/>
 							</section>
 						)}
@@ -644,14 +648,16 @@ const Forms = () => {
 									</span>
 								</div>
 								<ButtonInput
-									buttons={{
-										text: isDeactivating
-											? __('Deactivating…', 'vuloform')
-											: __('Deactivate it', 'vuloform'),
-										color: 'secondary',
-										disabled: isDeactivating,
-										onClick: deactivateMigratedSources,
-									}}
+									buttons={[
+										{
+											text: isDeactivating
+												? __('Deactivating…', 'vuloform')
+												: __('Deactivate it', 'vuloform'),
+											color: 'secondary',
+											disabled: isDeactivating,
+											onClick: deactivateMigratedSources,
+										},
+									]}
 								/>
 							</section>
 						)}
@@ -666,12 +672,14 @@ const Forms = () => {
 									'vuloform'
 								)}
 								actions={<ButtonInput
-										buttons={{
-											text: __('New form', 'vuloform'),
-											icon: 'plus',
-											color: 'primary',
-											onClick: () => setIsChoosing(true),
-										}}
+										buttons={[
+											{
+												text: __('New form', 'vuloform'),
+												icon: 'plus',
+												color: 'primary',
+												onClick: () => setIsChoosing(true),
+											},
+										]}
 									/>}
 								note={__(
 									'A preview with sample data. Your own forms show here once you create one.',
@@ -892,13 +900,15 @@ const Forms = () => {
 							}
 						/>
 						<ButtonInput
-							buttons={{
-								text: __('Import a form (.json)', 'vuloform'),
-								icon: 'import',
-								color: 'secondary',
-								disabled: isBusy,
-								onClick: () => fileInput.current?.click(),
-							}}
+							buttons={[
+								{
+									text: __('Import a form (.json)', 'vuloform'),
+									icon: 'import',
+									color: 'secondary',
+									disabled: isBusy,
+									onClick: () => fileInput.current?.click(),
+								},
+							]}
 						/>
 					</div>
 				</div>

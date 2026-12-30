@@ -294,7 +294,7 @@ const SetupWizard = () => {
 				currentStep=""
 				title={ __( 'Setup could not be loaded', 'vulocart' ) }
 				description={ __( 'Reload the page to try again.', 'vulocart' ) }
-				actions={ <ButtonInput buttons={ { text: __( 'Go to Dashboard', 'vulocart' ), color: 'primary', onClick: goToDashboard } } /> }
+				actions={ <ButtonInput buttons={ [ { text: __( 'Go to Dashboard', 'vulocart' ), color: 'primary', onClick: goToDashboard } ] } /> }
 			/>
 		);
 	}

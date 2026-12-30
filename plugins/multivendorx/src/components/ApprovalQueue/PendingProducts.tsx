@@ -113,6 +113,7 @@ const PendingProducts: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
+			type: 'action',
 			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
 				return (
@@ -256,6 +257,7 @@ const PendingProducts: React.FC<object> = () => {
 					<TableCard
 						headers={headers}
 						variant="transparent"
+						hideHeader={false}
 						search={{
 							placeholder: __('Search products…', 'dc-woocommerce-multi-vendor'),
 						}}
@@ -307,6 +309,7 @@ const PendingProducts: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}

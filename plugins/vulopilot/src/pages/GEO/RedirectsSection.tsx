@@ -588,11 +588,13 @@ const RedirectsSection = () => {
 
 	const headerAction = (
 		<ButtonInput
-			buttons={{
-				text: __('Add redirect', 'vulopilot'),
-				icon: 'plus',
-				onClick: openAddForm,
-			}}
+			buttons={[
+				{
+					text: __('Add redirect', 'vulopilot'),
+					icon: 'plus',
+					onClick: openAddForm,
+				},
+			]}
 		/>
 	);
 
@@ -837,12 +839,14 @@ const RedirectsSection = () => {
 					}}
 					footer={
 						<ButtonInput
-							buttons={{
-								text: isSaving ? __('Saving…', 'vulopilot') : __('Save', 'vulopilot'),
-								icon: 'save',
-								onClick: handleSaveRedirect,
-								disabled: isSaving,
-							}}
+							buttons={[
+								{
+									text: isSaving ? __('Saving…', 'vulopilot') : __('Save', 'vulopilot'),
+									icon: 'save',
+									onClick: handleSaveRedirect,
+									disabled: isSaving,
+								},
+							]}
 						/>
 					}
 				>

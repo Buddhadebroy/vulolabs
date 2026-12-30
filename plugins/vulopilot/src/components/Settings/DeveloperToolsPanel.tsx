@@ -157,13 +157,15 @@ const DeveloperToolsPanel = () => {
 					)}
 				>
 					<ButtonInput
-						buttons={{
-							text: isClearing ? __('Clearing…', 'vulopilot') : __('Clear cache', 'vulopilot'),
-							icon: 'refresh',
-							color: 'secondary',
-							onClick: handleClearCache,
-							disabled: isClearing,
-						}}
+						buttons={[
+							{
+								text: isClearing ? __('Clearing…', 'vulopilot') : __('Clear cache', 'vulopilot'),
+								icon: 'refresh',
+								color: 'secondary',
+								onClick: handleClearCache,
+								disabled: isClearing,
+							},
+						]}
 					/>
 				</ToolRow>
 			</CardComponent>
@@ -183,12 +185,14 @@ const DeveloperToolsPanel = () => {
 				>
 					<div className={`vp-danger-btn${confirmReset ? ' is-confirming' : ''}`}>
 						<ButtonInput
-							buttons={{
-								text: resetText,
-								icon: 'refresh',
-								onClick: handleResetSettings,
-								disabled: isResetting,
-							}}
+							buttons={[
+								{
+									text: resetText,
+									icon: 'refresh',
+									onClick: handleResetSettings,
+									disabled: isResetting,
+								},
+							]}
 						/>
 					</div>
 				</ToolRow>

@@ -727,12 +727,14 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 										  )}
 								</span>
 								<ButtonInput
-									buttons={{
-										text: __('Unlock with Pro', 'vulopilot'),
-										icon: 'pro-tag',
-										color: 'primary',
-										onClick: () => setProPopup('generic'),
-									}}
+									buttons={[
+										{
+											text: __('Unlock with Pro', 'vulopilot'),
+											icon: 'pro-tag',
+											color: 'primary',
+											onClick: () => setProPopup('generic'),
+										},
+									]}
 								/>
 							</div>
 						</>

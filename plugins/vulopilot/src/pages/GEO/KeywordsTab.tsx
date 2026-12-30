@@ -53,11 +53,13 @@ const KeywordsTab = () => {
 					}
 				>
 					<ButtonInput
-						buttons={{
-							text: __('Connect Google Services', 'vulopilot'),
-							icon: 'link',
-							onClick: () => setIsPopupOpen(true),
-						}}
+						buttons={[
+							{
+								text: __('Connect Google Services', 'vulopilot'),
+								icon: 'link',
+								onClick: () => setIsPopupOpen(true),
+							},
+						]}
 					/>
 					<div className="gsc-benefits-title">
 						{__('Benefits of connecting your Google account', 'vulopilot')}

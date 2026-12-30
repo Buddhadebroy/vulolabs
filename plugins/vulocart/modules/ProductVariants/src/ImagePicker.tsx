@@ -100,8 +100,8 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 							{ __( 'Remove image', 'vulocart' ) }
 						</ButtonInput>
 					) }
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: onClose } } />
-					<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Use image', 'vulocart' ), className: 'is-small', onClick: () => onPick( chosen, !! extra && all ), disabled: null === chosen } } />
+					<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: onClose } ] } />
+					<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Use image', 'vulocart' ), className: 'is-small', onClick: () => onPick( chosen, !! extra && all ), disabled: null === chosen } ] } />
 				</div>
 			</div>
 		</div>

@@ -320,15 +320,17 @@ const InspectorSection = ({
 								</span>
 								<ButtonInput
 									position="left"
-									buttons={{
-										text: __(
-											'Validate homepage with Google ',
-											'vulopilot'
-										),
-										icon: 'external',
-										color: 'text-primary',
-										onClick: openRichResultsTest,
-									}}
+									buttons={[
+										{
+											text: __(
+												'Validate homepage with Google ',
+												'vulopilot'
+											),
+											icon: 'external',
+											color: 'text-primary',
+											onClick: openRichResultsTest,
+										},
+									]}
 								/>
 							</div>
 						)}
@@ -495,11 +497,13 @@ const InspectorSection = ({
 												}
 											/>
 											<ButtonInput
-												buttons={{
-													text: __('Export', 'vulopilot'),
-													icon: 'export',
-													onClick: handleExport,
-												}}
+												buttons={[
+													{
+														text: __('Export', 'vulopilot'),
+														icon: 'export',
+														onClick: handleExport,
+													},
+												]}
 											/>
 										</div>
 

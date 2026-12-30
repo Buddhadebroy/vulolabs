@@ -168,27 +168,31 @@ const VuloCloudAiConnectionPanel = () => {
 						action={
 							!vulocloudStatus.connected ? (
 								<ButtonInput
-									buttons={{
-										text: isConnectingToVulocloud
-											? __('Connecting…', 'vulopilot')
-											: __('Connect to VuloCloud', 'vulopilot'),
-											icon: 'link',
-											color: 'orange-bg',
-										disabled: isConnectingToVulocloud,
-										onClick: handleConnectToVulocloud,
-									}}
+									buttons={[
+										{
+											text: isConnectingToVulocloud
+												? __('Connecting…', 'vulopilot')
+												: __('Connect to VuloCloud', 'vulopilot'),
+												icon: 'link',
+												color: 'orange-bg',
+											disabled: isConnectingToVulocloud,
+											onClick: handleConnectToVulocloud,
+										},
+									]}
 								/>
 							) : (
 								<ButtonInput
-									buttons={{
-										text: isDisconnectingFromVulocloud
-											? __('Disconnecting…', 'vulopilot')
-											: __('Disconnect', 'vulopilot'),
-											icon: 'close',
-											color: 'text-red',
-										disabled: isDisconnectingFromVulocloud,
-										onClick: handleDisconnectFromVulocloud,
-									}}
+									buttons={[
+										{
+											text: isDisconnectingFromVulocloud
+												? __('Disconnecting…', 'vulopilot')
+												: __('Disconnect', 'vulopilot'),
+												icon: 'close',
+												color: 'text-red',
+											disabled: isDisconnectingFromVulocloud,
+											onClick: handleDisconnectFromVulocloud,
+										},
+									]}
 								/>
 							)
 						}

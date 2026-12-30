@@ -56,7 +56,7 @@ const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => 
 		desc={__('Choose what starts it and what happens next. VuloPilot then handles it for you, every time.', 'vulopilot')}
 		badges={[{ text: __('VuloPilot Pro', 'vulopilot') }]}
 		action={
-			<ButtonInput buttons={{ text: __('See what Pro adds', 'vulopilot'), icon: 'arrow-right', color: 'primary', onClick: onLearnMore }} />
+			<ButtonInput buttons={[{ text: __('See what Pro adds', 'vulopilot'), icon: 'arrow-right', color: 'primary', onClick: onLearnMore }]} />
 		}
 	>
 		<ul className="vp-auto-pro-points">

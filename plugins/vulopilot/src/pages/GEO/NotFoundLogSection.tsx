@@ -407,13 +407,15 @@ const NotFoundLogSection = () => {
 				}}
 				footer={
 					<ButtonInput
-						buttons={{
-							text: __('Save', 'vulopilot'),
-							icon: 'save',
-							onClick: handleConvertLog,
-							disabled:
-								isConverting || '' === convertTargetUrl.trim(),
-						}}
+						buttons={[
+							{
+								text: __('Save', 'vulopilot'),
+								icon: 'save',
+								onClick: handleConvertLog,
+								disabled:
+									isConverting || '' === convertTargetUrl.trim(),
+							},
+						]}
 					/>
 				}
 			>

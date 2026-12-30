@@ -83,22 +83,26 @@ const AiChatCard = <TTurn,>({
 					)}
 					{onNewChat && (
 						<ButtonInput
-							buttons={{
-								text: __('New Chat', 'vulopilot'),
-								leftIcon: 'plus',
-								color: 'text-primary',
-								onClick: onNewChat,
-							}}
+							buttons={[
+								{
+									text: __('New Chat', 'vulopilot'),
+									leftIcon: 'plus',
+									color: 'text-primary',
+									onClick: onNewChat,
+								},
+							]}
 						/>
 					)}
 					{onOpenHistoryPopup && (
 						<ButtonInput
-							buttons={{
-								text: __('Chat History', 'vulopilot'),
-								leftIcon: 'clock',
-								color: 'secondary',
-								onClick: onOpenHistoryPopup,
-							}}
+							buttons={[
+								{
+									text: __('Chat History', 'vulopilot'),
+									leftIcon: 'clock',
+									color: 'secondary',
+									onClick: onOpenHistoryPopup,
+								},
+							]}
 						/>
 					)}
 				</>

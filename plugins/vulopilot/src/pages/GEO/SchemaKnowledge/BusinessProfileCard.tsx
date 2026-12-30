@@ -291,12 +291,14 @@ const BusinessProfileCard = () => {
 					isLoading={isLoading || undefined}
 					action={
 						<ButtonInput
-							buttons={{
-								text: __('Add custom schema', 'vulopilot'),
-								icon: 'plus',
-								color: 'secondary',
-								onClick: () => setIsCustomSchemaProPopupOpen(true),
-							}}
+							buttons={[
+								{
+									text: __('Add custom schema', 'vulopilot'),
+									icon: 'plus',
+									color: 'secondary',
+									onClick: () => setIsCustomSchemaProPopupOpen(true),
+								},
+							]}
 						/>
 					}
 				>
@@ -455,13 +457,15 @@ const BusinessProfileCard = () => {
 											<>
 												{editUrl && (
 													<ButtonInput
-														buttons={{
-															text: __('Edit', 'vulopilot'),
-															rightIcon: 'edit',
-															color: 'text-primary',
-															onClick: () =>
-																window.open(editUrl, '_self'),
-														}}
+														buttons={[
+															{
+																text: __('Edit', 'vulopilot'),
+																rightIcon: 'edit',
+																color: 'text-primary',
+																onClick: () =>
+																	window.open(editUrl, '_self'),
+															},
+														]}
 													/>
 												)}
 											</>
@@ -507,12 +511,14 @@ const BusinessProfileCard = () => {
 											<>
 												{editUrl && (
 													<ButtonInput
-														buttons={{
-															text: __('Edit', 'vulopilot'),
-															rightIcon: 'edit',
-															color: 'text-primary',
-															onClick: () => window.open(editUrl, '_self'),
-														}}
+														buttons={[
+															{
+																text: __('Edit', 'vulopilot'),
+																rightIcon: 'edit',
+																color: 'text-primary',
+																onClick: () => window.open(editUrl, '_self'),
+															},
+														]}
 													/>
 												)}
 											</>

@@ -96,7 +96,7 @@ const Diagnostics = () => {
 				headerIcon="tools"
 				headerTitle={__('Diagnostics', 'vulobackup')}
 				headerDescription={__('What this server can do, and the record of what VuloBackup did.', 'vulobackup')}
-				headerCustomContent={<ButtonInput buttons={{ text: __('Check again', 'vulobackup'), color: 'secondary', icon: 'refresh', onClick: () => setReload((n) => n + 1) }} />}
+				headerCustomContent={<ButtonInput buttons={[{ text: __('Check again', 'vulobackup'), color: 'secondary', icon: 'refresh', onClick: () => setReload((n) => n + 1) }]} />}
 			/>
 			<ContainerComponent general>
 				<ColumnComponent>
@@ -139,7 +139,7 @@ const Diagnostics = () => {
 						id="diagnostics-activity"
 						title={__('Activity log', 'vulobackup')}
 						titleIcon="clock"
-						action={<ButtonInput buttons={{ text: __('Clear log', 'vulobackup'), icon: 'delete', color: 'border-red', disabled: 0 === logs.total, onClick: () => setConfirmClear(true) }} />}
+						action={<ButtonInput buttons={[{ text: __('Clear log', 'vulobackup'), icon: 'delete', color: 'border-red', disabled: 0 === logs.total, onClick: () => setConfirmClear(true) }]} />}
 					>
 						<TableCard
 							showMenu={false}

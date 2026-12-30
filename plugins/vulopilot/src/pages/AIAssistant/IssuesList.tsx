@@ -291,7 +291,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 				<EmptyStateComponent
 					icon="error"
 					title={__('Could not load issues', 'vulopilot')}
-					action={<ButtonInput buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: refetch }} />}
+					action={<ButtonInput buttons={[{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: refetch }]} />}
 				>
 					{error}
 				</EmptyStateComponent>
@@ -316,14 +316,16 @@ const IssuesList: React.FC<IssuesListProps> = ({
 					action={
 						isFiltered && (
 							<ButtonInput
-								buttons={{
-									text: __('Show all issues', 'vulopilot'),
-									color: 'secondary',
-									onClick: () => {
-										changeTab('all');
-										changePriority('all');
+								buttons={[
+									{
+										text: __('Show all issues', 'vulopilot'),
+										color: 'secondary',
+										onClick: () => {
+											changeTab('all');
+											changePriority('all');
+										},
 									},
-								}}
+								]}
 							/>
 						)
 					}

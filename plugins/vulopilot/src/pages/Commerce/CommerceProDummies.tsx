@@ -94,7 +94,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 				<div className="commerce-dummy-field">{__('Search products by name…', 'vulopilot')}</div>
 				<ButtonInput
 					position="left"
-					buttons={{ text: __('Run bulk optimization', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }}
+					buttons={[{ text: __('Run bulk optimization', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }]}
 				/>
 			</DummyCard>
 		</ColumnComponent>
@@ -201,7 +201,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 				</div>
 				<ButtonInput
 					position="left"
-					buttons={{ text: __('Let AI Optimize My Store', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }}
+					buttons={[{ text: __('Let AI Optimize My Store', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }]}
 				/>
 			</DummyCard>
 		</ColumnComponent>

@@ -553,25 +553,27 @@ const Submissions = () => {
 					forms && forms.length > 0 ? (
 						<div className="vuloform-inline">
 							<ButtonInput
-								buttons={{
-									text: __('Export CSV', 'vuloform'),
-									icon: 'export',
-									color: 'secondary',
-									disabled: 0 === list.total,
-									tooltip:
-										0 === list.total
-											? __(
-													'There is nothing to export.',
-													'vuloform'
-												)
-											: undefined,
-									onClick: () =>
-										download(
-											'submissions/export',
-											filters,
-											'submissions.csv'
-										),
-								}}
+								buttons={[
+									{
+										text: __('Export CSV', 'vuloform'),
+										icon: 'export',
+										color: 'secondary',
+										disabled: 0 === list.total,
+										tooltip:
+											0 === list.total
+												? __(
+														'There is nothing to export.',
+														'vuloform'
+													)
+												: undefined,
+										onClick: () =>
+											download(
+												'submissions/export',
+												filters,
+												'submissions.csv'
+											),
+									},
+								]}
 							/>
 						</div>
 					) : undefined
@@ -635,28 +637,32 @@ const Submissions = () => {
 								actions={<ButtonInput
 										buttons={
 											0 === forms.length
-												? {
-														text: __(
-															'Create a form',
-															'vuloform'
-														),
-														icon: 'plus',
-														color: 'primary',
-														onClick: () =>
-															goToTab(
-																'forms&new=1'
+												? [
+														{
+															text: __(
+																'Create a form',
+																'vuloform'
 															),
-													}
-												: {
-														text: __(
-															'Go to forms',
-															'vuloform'
-														),
-														icon: 'form',
-														color: 'primary',
-														onClick: () =>
-															goToTab('forms'),
-													}
+															icon: 'plus',
+															color: 'primary',
+															onClick: () =>
+																goToTab(
+																	'forms&new=1'
+																),
+														},
+													]
+												: [
+														{
+															text: __(
+																'Go to forms',
+																'vuloform'
+															),
+															icon: 'form',
+															color: 'primary',
+															onClick: () =>
+																goToTab('forms'),
+														},
+													]
 										}
 									/>}
 								note={__(

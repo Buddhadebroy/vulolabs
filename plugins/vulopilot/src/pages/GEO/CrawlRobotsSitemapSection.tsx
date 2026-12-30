@@ -425,12 +425,14 @@ const CrawlRobotsSitemapSection = () => {
 								{robots?.reachable ? (
 									<>
 										<ButtonInput
-											buttons={{
-												text: __('Test robots.txt', 'vulopilot'),
-												icon: 'refresh',
-												// Explicit click → refresh the editor content too.
-												onClick: () => loadRobots(true),
-											}}
+											buttons={[
+												{
+													text: __('Test robots.txt', 'vulopilot'),
+													icon: 'refresh',
+													// Explicit click → refresh the editor content too.
+													onClick: () => loadRobots(true),
+												},
+											]}
 										/>
 										<div className='broken-link-section'>
 											<div className="rt-editor-wrap">
@@ -444,15 +446,17 @@ const CrawlRobotsSitemapSection = () => {
 												/>
 												{robots.is_custom && (
 													<ButtonInput
-														buttons={{
-															text: __(
-																'Reset to WordPress default',
-																'vulopilot'
-															),
-															icon: 'refresh',
-															color: 'border-primary',
-															onClick: handleResetRobotsToDefault,
-														}}
+														buttons={[
+															{
+																text: __(
+																	'Reset to WordPress default',
+																	'vulopilot'
+																),
+																icon: 'refresh',
+																color: 'border-primary',
+																onClick: handleResetRobotsToDefault,
+															},
+														]}
 													/>
 												)}
 											</div>
@@ -604,15 +608,17 @@ const CrawlRobotsSitemapSection = () => {
 												)}
 											/>
 											<ButtonInput
-												buttons={{
-													text: isRegeneratingLlmsTxt
-														? __('Regenerating…', 'vulopilot')
-														: __('Regenerate', 'vulopilot'),
-													icon: 'refresh',
-													color: 'border-primary',
-													onClick: handleRegenerateLlmsTxt,
-													disabled: isRegeneratingLlmsTxt,
-												}}
+												buttons={[
+													{
+														text: isRegeneratingLlmsTxt
+															? __('Regenerating…', 'vulopilot')
+															: __('Regenerate', 'vulopilot'),
+														icon: 'refresh',
+														color: 'border-primary',
+														onClick: handleRegenerateLlmsTxt,
+														disabled: isRegeneratingLlmsTxt,
+													},
+												]}
 											/>
 										</div>
 									</div>

@@ -15,11 +15,13 @@ const ProLockedCard = ({ moduleName, buttonText }: ProLockedCardProps) => {
 	return (
 		<>
 			<ButtonInput
-				buttons={{
-					text: buttonText || __('Unlock with Pro', 'vulopilot'),
-					icon: 'lock',
-					onClick: () => setIsProPopupOpen(true),
-				}}
+				buttons={[
+					{
+						text: buttonText || __('Unlock with Pro', 'vulopilot'),
+						icon: 'lock',
+						onClick: () => setIsProPopupOpen(true),
+					},
+				]}
 			/>
 			<PopupComponent
 				open={isProPopupOpen}

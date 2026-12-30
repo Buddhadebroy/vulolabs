@@ -328,12 +328,14 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                         </div>
 
                                         <ButtonInput
-                                            buttons={{
-                                                icon: 'plus',
-                                                text: __('Add New', 'dc-woocommerce-multi-vendor'),
-                                                color: 'secondary',
-                                                onClick: () => handleAddNewOption(vIndex),
-                                            }}
+                                            buttons={[
+                                                {
+                                                    icon: 'plus',
+                                                    text: __('Add New', 'dc-woocommerce-multi-vendor'),
+                                                    color: 'secondary',
+                                                    onClick: () => handleAddNewOption(vIndex),
+                                                },
+                                            ]}
                                         />
                                     </div>
                                 </div>
@@ -356,12 +358,14 @@ const Attributes = ({ product, setProduct, productFields }) => {
                                 </div>
                                 <div className="right-section">
                                     <ButtonInput
-                                        buttons={{
-                                            icon: 'edit',
-                                            text: __('Edit', 'dc-woocommerce-multi-vendor'),
-                                            color: 'secondary',
-                                            onClick: () => saveEditAttribute(vIndex, true),
-                                        }}
+                                        buttons={[
+                                            {
+                                                icon: 'edit',
+                                                text: __('Edit', 'dc-woocommerce-multi-vendor'),
+                                                color: 'secondary',
+                                                onClick: () => saveEditAttribute(vIndex, true),
+                                            },
+                                        ]}
                                     />
                                 </div>
                             </div>

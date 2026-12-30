@@ -131,12 +131,14 @@ export const KnowledgePanelDummy = ({ onClick }: DummyCardProps) => (
 		)}
 		action={
 			<ButtonInput
-				buttons={{
-					text: __('Optimize Knowledge Panel', 'vulopilot'),
-					rightIcon: 'pagination-right-arrow',
-					color: 'text-primary',
-					onClick,
-				}}
+				buttons={[
+					{
+						text: __('Optimize Knowledge Panel', 'vulopilot'),
+						rightIcon: 'pagination-right-arrow',
+						color: 'text-primary',
+						onClick,
+					},
+				]}
 			/>
 		}
 		contentClassName="brand-knowledge-panel-dummy"

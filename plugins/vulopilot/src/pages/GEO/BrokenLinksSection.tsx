@@ -1117,23 +1117,27 @@ const BrokenLinksSection = () => {
 					/>
 					<div className="broken-link-redirect-actions">
 						<ButtonInput
-							buttons={{
-								text: __('Cancel', 'vulopilot'),
-								icon: 'close',
-								color: 'danger',
-								onClick: closeRedirectPopup,
-							}}
+							buttons={[
+								{
+									text: __('Cancel', 'vulopilot'),
+									icon: 'close',
+									color: 'danger',
+									onClick: closeRedirectPopup,
+								},
+							]}
 						/>
 						<ButtonInput
-							buttons={{
-								text: isSavingRedirect
-									? __('Creating…', 'vulopilot')
-									: __('Create redirect', 'vulopilot'),
-								icon: 'plus',
-								onClick: handleCreateRedirect,
-								disabled:
-									isSavingRedirect || '' === redirectTargetUrl.trim(),
-							}}
+							buttons={[
+								{
+									text: isSavingRedirect
+										? __('Creating…', 'vulopilot')
+										: __('Create redirect', 'vulopilot'),
+									icon: 'plus',
+									onClick: handleCreateRedirect,
+									disabled:
+										isSavingRedirect || '' === redirectTargetUrl.trim(),
+								},
+							]}
 						/>
 					</div>
 				</div>

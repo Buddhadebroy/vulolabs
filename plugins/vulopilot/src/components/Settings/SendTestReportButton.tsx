@@ -63,15 +63,17 @@ const SendTestReportButton = () => {
 				<ButtonInput
 					wrapperClass="send-test-report-button-input"
 					position="left"
-					buttons={{
-						color: 'text-primary',
-						rightIcon: 'send',
-						text: isSending
-							? __('Sending…', 'vulopilot')
-							: __('Send Test Report', 'vulopilot'),
-						disabled: isSending,
-						onClick: isPro ? sendTestReport : () => setIsProPopupOpen(true),
-					}}
+					buttons={[
+						{
+							color: 'text-primary',
+							rightIcon: 'send',
+							text: isSending
+								? __('Sending…', 'vulopilot')
+								: __('Send Test Report', 'vulopilot'),
+							disabled: isSending,
+							onClick: isPro ? sendTestReport : () => setIsProPopupOpen(true),
+						},
+					]}
 				/>
 			</div>
 

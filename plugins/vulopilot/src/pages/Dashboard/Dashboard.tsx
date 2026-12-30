@@ -287,7 +287,7 @@ const Dashboard = () => {
 								title={__('Could not load the dashboard', 'vulopilot')}
 								action={
 									<ButtonInput
-										buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: () => loadDashboard() }}
+										buttons={[{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: () => loadDashboard() }]}
 									/>
 								}
 							>

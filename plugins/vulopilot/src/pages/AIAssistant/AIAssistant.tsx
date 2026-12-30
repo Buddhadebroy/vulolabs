@@ -165,14 +165,16 @@ const AIAssistant = () => {
 								<>
 									<BadgeComponent variant="pill" color="off">{__('VuloCloud not connected', 'vulopilot')}</BadgeComponent>
 									<ButtonInput
-										buttons={{
-											text: __('Connect VuloCloud', 'vulopilot'),
-											icon: 'link',
-											color: 'primary',
-											onClick: () => {
-												window.location.href = CONNECT_URL;
+										buttons={[
+											{
+												text: __('Connect VuloCloud', 'vulopilot'),
+												icon: 'link',
+												color: 'primary',
+												onClick: () => {
+													window.location.href = CONNECT_URL;
+												},
 											},
-										}}
+										]}
 									/>
 								</>
 							)}

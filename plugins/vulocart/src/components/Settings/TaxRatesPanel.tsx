@@ -217,7 +217,7 @@ function TaxRatesEditor() {
 								/>
 							</>
 						) }
-						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Apply', 'vulocart' ), color: 'secondary', onClick: applyPreset, disabled: ! preset } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Apply', 'vulocart' ), color: 'secondary', onClick: applyPreset, disabled: ! preset } ] } />
 					</div>
 				) }
 
@@ -225,12 +225,12 @@ function TaxRatesEditor() {
 					showClasses ? sprintf( /* translators: %s: tax class name. */ __( 'Rates: %s', 'vulocart' ), currentName ) : __( 'Rates', 'vulocart' ),
 					__( 'Add a rate for each place you charge tax: a country, optionally a state or postcode. Where rates overlap, the most specific one wins.', 'vulocart' ),
 					<div className="vulocart-taxrates-actions">
-						<ButtonInput wrapperClass="is-inline" buttons={ { text: __( '+ Add rate', 'vulocart' ), color: 'secondary', onClick: addRate } } />
+						<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( '+ Add rate', 'vulocart' ), color: 'secondary', onClick: addRate } ] } />
 						{ 'standard' !== current && (
-							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Delete class', 'vulocart' ), color: 'text-red', onClick: () => removeClass( current ) } } />
+							<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Delete class', 'vulocart' ), color: 'text-red', onClick: () => removeClass( current ) } ] } />
 						) }
 						{ ! showClasses && (
-							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Some products taxed differently?', 'vulocart' ), color: 'text-primary', onClick: () => setShowClasses( true ) } } />
+							<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Some products taxed differently?', 'vulocart' ), color: 'text-primary', onClick: () => setShowClasses( true ) } ] } />
 						) }
 					</div>
 				) }
@@ -248,7 +248,7 @@ function TaxRatesEditor() {
 						/>
 						<div className="vulocart-taxrates-newclass">
 							<input aria-label={ __( 'New class, e.g. Digital goods', 'vulocart' ) } type="text" placeholder={ __( 'New class, e.g. Digital goods', 'vulocart' ) } value={ newClass } onChange={ ( event ) => setNewClass( event.target.value ) } onKeyDown={ ( event ) => 'Enter' === event.key && addClass() } />
-							<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Add class', 'vulocart' ), color: 'secondary', onClick: addClass, disabled: '' === newClass.trim() } } />
+							<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Add class', 'vulocart' ), color: 'secondary', onClick: addClass, disabled: '' === newClass.trim() } ] } />
 						</div>
 					</div>
 				) }

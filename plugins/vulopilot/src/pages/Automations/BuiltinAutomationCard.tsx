@@ -399,13 +399,15 @@ const BuiltinAutomationCard = ({
 					</span>
 				</div>
 				<ButtonInput
-					buttons={{
-						text: buttonText,
-						icon: buttonIcon,
-						color: enableFirst ? 'primary' : 'secondary',
-						disabled: isRunning,
-						onClick: enableFirst ? toggle : runNow,
-					}}
+					buttons={[
+						{
+							text: buttonText,
+							icon: buttonIcon,
+							color: enableFirst ? 'primary' : 'secondary',
+							disabled: isRunning,
+							onClick: enableFirst ? toggle : runNow,
+						},
+					]}
 				/>
 			</footer>
 		</CardComponent>

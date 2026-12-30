@@ -192,13 +192,15 @@ const BusinessNameDetailsPanel = ({
 									{source.url && (
 										<>
 											<ButtonInput
-												buttons={{
-													text: __('View Details', 'vulopilot'),
-													icon: 'external',
-													color: 'border-primary',
-													onClick: () =>
-														window.open(source.url as string, '_blank'),
-												}}
+												buttons={[
+													{
+														text: __('View Details', 'vulopilot'),
+														icon: 'external',
+														color: 'border-primary',
+														onClick: () =>
+															window.open(source.url as string, '_blank'),
+													},
+												]}
 											/>
 											<i className="adminfont-arrow-right business-name-panel-source-chevron" />
 										</>

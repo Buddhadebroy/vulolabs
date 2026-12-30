@@ -201,6 +201,7 @@ const PendingStores: React.FC<object> = () => {
 					<TableCard
 						headers={headers}
 						variant="transparent"
+						hideHeader={false}
 						search={{
 							placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor'),
 						}}
@@ -245,6 +246,7 @@ const PendingStores: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}

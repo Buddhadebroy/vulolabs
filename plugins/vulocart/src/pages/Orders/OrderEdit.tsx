@@ -226,7 +226,7 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 
 	if ( ! open ) {
 		return (
-			<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-primary', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { leftIcon: 'plus', text: label, color: 'text-primary', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } ] } />
 		);
 	}
 
@@ -258,8 +258,8 @@ function InlineAdd( { label, placeholder, type = 'text', options, onSave }: { la
 					} }
 				/>
 			) }
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: saving ? '…' : __( 'Save', 'vulocart' ), className: 'is-small vulocart-order-inline-save', onClick: save, disabled: saving || ! value.trim() } } />
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', className: 'is-small vulocart-order-inline-cancel', onClick: () => setOpen( false ) } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: saving ? '…' : __( 'Save', 'vulocart' ), className: 'is-small vulocart-order-inline-save', onClick: save, disabled: saving || ! value.trim() } ] } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', className: 'is-small vulocart-order-inline-cancel', onClick: () => setOpen( false ) } ] } />
 		</span>
 	);
 }
@@ -304,7 +304,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 
 	if ( ! open ) {
 		return (
-			<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: 'plus', text: label, color: 'text-primary', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { leftIcon: 'plus', text: label, color: 'text-primary', className: 'vulocart-order-missing', onClick: () => setOpen( true ) } ] } />
 		);
 	}
 
@@ -985,7 +985,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 										</span>
 									) : null }
 									{ 'edit' !== trackingForm && (
-										<ButtonInput wrapperClass="is-inline" buttons={ { leftIcon: order.tracking ? 'edit' : 'plus', text: order.tracking ? __( 'Edit tracking', 'vulocart' ) : __( 'Add tracking', 'vulocart' ), color: 'text-primary', className: 'vulocart-order-missing', onClick: () => setTrackingForm( 'edit' ) } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [ { leftIcon: order.tracking ? 'edit' : 'plus', text: order.tracking ? __( 'Edit tracking', 'vulocart' ) : __( 'Add tracking', 'vulocart' ), color: 'text-primary', className: 'vulocart-order-missing', onClick: () => setTrackingForm( 'edit' ) } ] } />
 									) }
 								</div>
 							) }
@@ -1006,13 +1006,15 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<span>{ nextFulfilment.hint }</span>
 								<ButtonInput
 									wrapperClass="is-inline"
-									buttons={ {
-										icon: 'delivery',
-										text: 'fulfil' === quickBusy ? __( 'Saving…', 'vulocart' ) : nextFulfilment.label,
-										// Shipping asks for the tracking details first; delivering needs nothing more.
-										onClick: () => ( 'shipped' === nextFulfilment.value ? setTrackingForm( 'ship' ) : quickStatus( 'fulfil', { fulfillment_status: nextFulfilment.value } ) ),
-										disabled: !! quickBusy,
-									} }
+									buttons={ [
+										{
+											icon: 'delivery',
+											text: 'fulfil' === quickBusy ? __( 'Saving…', 'vulocart' ) : nextFulfilment.label,
+											// Shipping asks for the tracking details first; delivering needs nothing more.
+											onClick: () => ( 'shipped' === nextFulfilment.value ? setTrackingForm( 'ship' ) : quickStatus( 'fulfil', { fulfillment_status: nextFulfilment.value } ) ),
+											disabled: !! quickBusy,
+										},
+									] }
 								/>
 							</div>
 						) }
@@ -1119,8 +1121,8 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									<label htmlFor="vulocart-order-refund-amount">{ __( 'Refund amount', 'vulocart' ) }</label>
 									<div>
 										<TextInput name="refund_amount" type="number" value={ refundAmount } onChange={ ( value ) => setRefundAmount( value as string ) } />
-										<ButtonInput wrapperClass="is-inline" buttons={ { text: isRefunding ? __( 'Refunding…', 'vulocart' ) : __( 'Confirm refund', 'vulocart' ), color: 'danger', onClick: handleRefund, disabled: isRefunding } } />
-										<ButtonInput wrapperClass="is-inline" buttons={ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: () => setShowRefundForm( false ) } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [ { text: isRefunding ? __( 'Refunding…', 'vulocart' ) : __( 'Confirm refund', 'vulocart' ), color: 'danger', onClick: handleRefund, disabled: isRefunding } ] } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', onClick: () => setShowRefundForm( false ) } ] } />
 									</div>
 								</div>
 							) }
@@ -1128,7 +1130,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							{ isPaid && ! showRefundForm && (
 								<div className="vc-order-card-foot">
 									<span>{ __( 'Money back to the customer goes through the same gateway.', 'vulocart' ) }</span>
-									<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'refund', text: __( 'Issue refund', 'vulocart' ), color: 'secondary', onClick: () => setShowRefundForm( true ) } } />
+									<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'refund', text: __( 'Issue refund', 'vulocart' ), color: 'secondary', onClick: () => setShowRefundForm( true ) } ] } />
 								</div>
 							) }
 
@@ -1143,11 +1145,11 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									</span>
 									<div className="vc-order-foot-actions">
 										{ order.customer_email ? (
-											<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'mail', text: isRequesting ? __( 'Sending…', 'vulocart' ) : order.payment_requests.length > 0 ? __( 'Ask again', 'vulocart' ) : __( 'Ask to pay', 'vulocart' ), color: 'secondary', onClick: askToPay, disabled: isRequesting } } />
+											<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'mail', text: isRequesting ? __( 'Sending…', 'vulocart' ) : order.payment_requests.length > 0 ? __( 'Ask again', 'vulocart' ) : __( 'Ask to pay', 'vulocart' ), color: 'secondary', onClick: askToPay, disabled: isRequesting } ] } />
 										) : (
 											<InlineAdd label={ __( 'Add email', 'vulocart' ) } type="email" onSave={ ( value ) => saveDetails( { customer_email: value } ) } />
 										) }
-										<ButtonInput wrapperClass="is-inline" buttons={ { icon: 'check', text: 'pay' === quickBusy ? __( 'Saving…', 'vulocart' ) : __( 'Mark as paid', 'vulocart' ), onClick: () => quickStatus( 'pay', { payment_status: 'paid' } ), disabled: !! quickBusy } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'check', text: 'pay' === quickBusy ? __( 'Saving…', 'vulocart' ) : __( 'Mark as paid', 'vulocart' ), onClick: () => quickStatus( 'pay', { payment_status: 'paid' } ), disabled: !! quickBusy } ] } />
 									</div>
 								</div>
 							) }
@@ -1345,7 +1347,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							) : (
 								<div className="vc-order-locked">
 									<p>{ __( 'Turn on PDF Invoices & Packing Slips to print them from this screen.', 'vulocart' ) }</p>
-									<ButtonInput wrapperClass="is-inline" buttons={ { text: activating ? __( 'Turning on…', 'vulocart' ) : __( 'Turn on', 'vulocart' ), color: 'secondary', onClick: activateDocuments, disabled: activating } } />
+									<ButtonInput wrapperClass="is-inline" buttons={ [ { text: activating ? __( 'Turning on…', 'vulocart' ) : __( 'Turn on', 'vulocart' ), color: 'secondary', onClick: activateDocuments, disabled: activating } ] } />
 								</div>
 							) }
 						</CardComponent>

@@ -32,12 +32,14 @@ const ReportsOverviewActions = ({
 			<>
 				<div className="reports-overview-actions">
 					<ButtonInput
-						buttons={{
-							text: __('Create report', 'vulopilot'),
-							icon: 'lock',
-							color: 'primary',
-							onClick: () => setIsProPopupOpen(true),
-						}}
+						buttons={[
+							{
+								text: __('Create report', 'vulopilot'),
+								icon: 'lock',
+								color: 'primary',
+								onClick: () => setIsProPopupOpen(true),
+							},
+						]}
 					/>
 				</div>
 				<PopupComponent

@@ -43,6 +43,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
+			type: 'action',
 			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => {
 				return (
@@ -139,6 +140,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					format={multivendorxAppLocalizer.date_format}
 					rows={sampleRowsData.map(toInfoRow)}
 					totalRows={sampleRowsData.length}
@@ -167,6 +169,7 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			<TableCard
 				headers={headers}
 				variant="transparent"
+				hideHeader={false}
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}

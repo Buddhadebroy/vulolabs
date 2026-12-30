@@ -52,7 +52,7 @@ export function ProModuleHint( { module, title, description }: ProModuleHintProp
 		action = <UpgradeToPro className="admin-btn btn-secondary" feature={ { title, description } } />;
 	} else {
 		action = (
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: busy ? __( 'Turning on…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName ) : __( 'Turn on', 'vulocart' ), color: 'secondary', onClick: activate, disabled: busy } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: busy ? __( 'Turning on…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName ) : __( 'Turn on', 'vulocart' ), color: 'secondary', onClick: activate, disabled: busy } ] } />
 		);
 	}
 

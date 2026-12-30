@@ -125,12 +125,14 @@ const AreaHero = ({
 					{groups.length > 0 && (
 						<div className="vp-hero-cta">
 							<ButtonInput
-								buttons={{
-									text: reviewLabel,
-									icon: 'arrow-down',
-									color: 'primary',
-									onClick: () => onReview('all'),
-								}}
+								buttons={[
+									{
+										text: reviewLabel,
+										icon: 'arrow-down',
+										color: 'primary',
+										onClick: () => onReview('all'),
+									},
+								]}
 							/>
 						</div>
 					)}

@@ -57,12 +57,14 @@ const Overview = () => {
 			headerDescription={__('Back up your WordPress site. Restore it when it matters.', 'vulobackup')}
 			headerCustomContent={
 				<ButtonInput
-					buttons={{
-						text: __('Back up now', 'vulobackup'),
-						icon: 'database',
-						disabled: Boolean(job),
-						onClick: () => setIsCreating(true),
-					}}
+					buttons={[
+						{
+							text: __('Back up now', 'vulobackup'),
+							icon: 'database',
+							disabled: Boolean(job),
+							onClick: () => setIsCreating(true),
+						},
+					]}
 				/>
 			}
 		/>
@@ -209,7 +211,7 @@ const Overview = () => {
 								</li>
 							))}
 						</ul>
-						<ButtonInput buttons={{ text: __('Storage settings', 'vulobackup'), color: 'secondary', icon: 'setting', onClick: () => go('&tab=settings&subtab=storage') }} />
+						<ButtonInput buttons={[{ text: __('Storage settings', 'vulobackup'), color: 'secondary', icon: 'setting', onClick: () => go('&tab=settings&subtab=storage') }]} />
 					</CardComponent>
 				</ColumnComponent>
 				<ColumnComponent>

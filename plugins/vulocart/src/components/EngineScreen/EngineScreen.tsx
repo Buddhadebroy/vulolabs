@@ -191,7 +191,7 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 		</div>
 	) : (
 		<div>
-			<ButtonInput wrapperClass="is-inline" buttons={ { text: busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ), onClick: activate, disabled: busy } } />
+			<ButtonInput wrapperClass="is-inline" buttons={ [ { text: busy ? __( 'Activating…', 'vulocart' ) : moduleName ? sprintf( /* translators: %s: module name. */ __( 'Activate %s', 'vulocart' ), moduleName ) : __( 'Activate module', 'vulocart' ), onClick: activate, disabled: busy } ] } />
 			<a className="admin-btn btn-text-primary" href={ `${ settingsUrl }modules` }>
 				{ __( 'Manage modules', 'vulocart' ) }
 			</a>

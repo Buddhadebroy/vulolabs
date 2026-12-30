@@ -1110,7 +1110,6 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									{
 										text: __('Add product', 'vulocart'),
 										icon: 'plus',
-										color: '',
 										onClick: () => {
 											window.location.href = 'admin.php?page=products&action=add';
 										},

@@ -198,16 +198,18 @@ const ProviderRow = ({ provider, icon, title, steps, guideLabel, guideUrl }: Pro
 					placeholder={__('Paste your verification code', 'vulopilot')}
 				/>
 				<ButtonInput
-					buttons={{
-						text: isVerifying
-							? __('Verifying…', 'vulopilot')
-							: isVerified
-								? __('Manage Verification', 'vulopilot')
-								: __('Verify', 'vulopilot'),
-						color: 'text-primary',
-						disabled: isVerifying,
-						onClick: verify,
-					}}
+					buttons={[
+						{
+							text: isVerifying
+								? __('Verifying…', 'vulopilot')
+								: isVerified
+									? __('Manage Verification', 'vulopilot')
+									: __('Verify', 'vulopilot'),
+							color: 'text-primary',
+							disabled: isVerifying,
+							onClick: verify,
+						},
+					]}
 				/>
 			</div>
 			<span className="desc">{HELPER_TEXT}</span>

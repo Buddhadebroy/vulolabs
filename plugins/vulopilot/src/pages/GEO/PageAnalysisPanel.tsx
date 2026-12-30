@@ -120,7 +120,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 				title={__('Something went wrong', 'vulopilot')}
 				action={
 					<ButtonInput
-						buttons={{ text: __('Try again', 'vulopilot'), color: 'secondary', onClick: () => setReloadToken((n) => n + 1) }}
+						buttons={[{ text: __('Try again', 'vulopilot'), color: 'secondary', onClick: () => setReloadToken((n) => n + 1) }]}
 					/>
 				}
 			>
@@ -288,23 +288,25 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 				<footer className="vp-pa-foot">
 					<ButtonInput
 						position="full-width"
-						buttons={{
-							icon: 'ai',
-							color: 'primary',
-							text: firstToFix
-								? sprintf(
-										/* translators: %d: number of checks to fix. */
-										_n('Fix %d check with AI', 'Fix %d checks with AI', counts.fail + counts.warn, 'vulopilot'),
-										counts.fail + counts.warn
-								  )
-								: __('Nothing to fix', 'vulopilot'),
-							disabled: !firstToFix,
-							onClick: () => {
-								if (firstToFix) {
-									window.location.href = buildCheckEditLink(postId, firstToFix.key);
-								}
+						buttons={[
+							{
+								icon: 'ai',
+								color: 'primary',
+								text: firstToFix
+									? sprintf(
+											/* translators: %d: number of checks to fix. */
+											_n('Fix %d check with AI', 'Fix %d checks with AI', counts.fail + counts.warn, 'vulopilot'),
+											counts.fail + counts.warn
+									  )
+									: __('Nothing to fix', 'vulopilot'),
+								disabled: !firstToFix,
+								onClick: () => {
+									if (firstToFix) {
+										window.location.href = buildCheckEditLink(postId, firstToFix.key);
+									}
+								},
 							},
-						}}
+						]}
 					/>
 					<div className="vp-pa-links">
 						<a href={buildEditLink(postId)}>

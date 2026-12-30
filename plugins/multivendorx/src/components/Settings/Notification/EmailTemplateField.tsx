@@ -280,12 +280,14 @@ const EmailTemplateField = ({
 			<div className="mvx-email-preview-frame">{previewFrameEl}</div>
 
 			<ButtonInput
-				buttons={{
-					text: __('Customize email template', 'dc-woocommerce-multi-vendor'),
-					icon: 'edit',
-					color: 'primary',
-					onClick: () => setOpen(true),
-				}}
+				buttons={[
+					{
+						text: __('Customize email template', 'dc-woocommerce-multi-vendor'),
+						icon: 'edit',
+						color: 'primary',
+						onClick: () => setOpen(true),
+					},
+				]}
 			/>
 
 			{open && (

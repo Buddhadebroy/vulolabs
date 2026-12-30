@@ -651,27 +651,31 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 					/>
 					<div className="backups-restore-confirm-actions">
 						<ButtonInput
-							buttons={{
-								text: __('Cancel', 'vulopilot'),
-								icon: 'close',
-								color: 'border-primary',
-								onClick: () => {
-									setRestoreTarget(null);
-									setConfirmText('');
+							buttons={[
+								{
+									text: __('Cancel', 'vulopilot'),
+									icon: 'close',
+									color: 'border-primary',
+									onClick: () => {
+										setRestoreTarget(null);
+										setConfirmText('');
+									},
 								},
-							}}
+							]}
 						/>
 						<ButtonInput
-							buttons={{
-								text: isRestoring
-									? __('Restoring…', 'vulopilot')
-									: __('Restore', 'vulopilot'),
-								icon: 'undo',
-								onClick: handleRestoreConfirmed,
-								disabled:
-									isRestoring ||
-									confirmText !== RESTORE_CONFIRM_PHRASE,
-							}}
+							buttons={[
+								{
+									text: isRestoring
+										? __('Restoring…', 'vulopilot')
+										: __('Restore', 'vulopilot'),
+									icon: 'undo',
+									onClick: handleRestoreConfirmed,
+									disabled:
+										isRestoring ||
+										confirmText !== RESTORE_CONFIRM_PHRASE,
+								},
+							]}
 						/>
 					</div>
 				</div>

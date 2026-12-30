@@ -92,12 +92,14 @@ const HealthHero: React.FC<{
 					{primary && (
 						<div className="vp-hero-cta">
 							<ButtonInput
-								buttons={{
-									text: primary.label,
-									icon: primary.icon,
-									color: 'primary',
-									onClick: primary.onClick,
-								}}
+								buttons={[
+									{
+										text: primary.label,
+										icon: primary.icon,
+										color: 'primary',
+										onClick: primary.onClick,
+									},
+								]}
 							/>
 						</div>
 					)}

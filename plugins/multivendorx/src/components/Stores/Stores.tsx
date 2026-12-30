@@ -309,13 +309,15 @@ const Stores = () => {
 										}
 									/>
 									<ButtonInput
-										buttons={{
-											text: __(
-												'Check Slug',
-												'dc-woocommerce-multi-vendor'
-											),
-											onClick: handleSlugCheck,
-										}}
+										buttons={[
+											{
+												text: __(
+													'Check Slug',
+													'dc-woocommerce-multi-vendor'
+												),
+												onClick: handleSlugCheck,
+											},
+										]}
 									/>
 								</FormGroupComponent>
 

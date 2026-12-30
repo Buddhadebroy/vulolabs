@@ -230,7 +230,7 @@ export const MoreToolsCard = () => {
 						SAMPLE_PRO_TOOLS.length
 					)}
 				</span>
-				<ButtonInput buttons={{ text: __('Turn on', 'vulopilot'), color: 'primary', onClick: () => setIsModuleOffOpen(true) }} />
+				<ButtonInput buttons={[{ text: __('Turn on', 'vulopilot'), color: 'primary', onClick: () => setIsModuleOffOpen(true) }]} />
 			</div>
 		);
 	} else {

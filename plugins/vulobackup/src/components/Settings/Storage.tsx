@@ -178,11 +178,13 @@ const Storage = () => {
 						</p>
 						{!draft && listing.destinations.length < listing.max && (
 							<ButtonInput
-								buttons={{
-									text: choosing ? __('Cancel', 'vulobackup') : __('Add destination', 'vulobackup'),
-									icon: choosing ? undefined : 'plus',
-									onClick: () => setChoosing(!choosing),
-								}}
+								buttons={[
+									{
+										text: choosing ? __('Cancel', 'vulobackup') : __('Add destination', 'vulobackup'),
+										icon: choosing ? undefined : 'plus',
+										onClick: () => setChoosing(!choosing),
+									},
+								]}
 							/>
 						)}
 					</div>

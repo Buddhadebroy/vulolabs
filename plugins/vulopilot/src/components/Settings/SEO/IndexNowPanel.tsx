@@ -224,14 +224,16 @@ const IndexNowPanel = () => {
 						onChange={(newValue) => setUrlsText(newValue as string)}
 					/>
 					<ButtonInput
-						buttons={{
-							text: isSubmitting
-								? __('Submitting…', 'vulopilot')
-								: __('Submit URLs', 'vulopilot'),
-							icon: 'send',
-							onClick: handleSubmitUrls,
-							disabled: isSubmitting,
-						}}
+						buttons={[
+							{
+								text: isSubmitting
+									? __('Submitting…', 'vulopilot')
+									: __('Submit URLs', 'vulopilot'),
+								icon: 'send',
+								onClick: handleSubmitUrls,
+								disabled: isSubmitting,
+							},
+						]}
 					/>
 				</FormGroupComponent>
 
@@ -245,12 +247,14 @@ const IndexNowPanel = () => {
 				isLoading={isLoadingHistory || undefined}
 				action={
 					<ButtonInput
-						buttons={{
-							text: __('Response code help', 'vulopilot'),
-							rightIcon: 'question',
-							color: 'text-primary',
-							onClick: () => setShowResponseHelp(!showResponseHelp),
-						}}
+						buttons={[
+							{
+								text: __('Response code help', 'vulopilot'),
+								rightIcon: 'question',
+								color: 'text-primary',
+								onClick: () => setShowResponseHelp(!showResponseHelp),
+							},
+						]}
 					/>
 				}
 			>

@@ -81,7 +81,8 @@ const RunScanHeaderExtra = ({
 									{
 										text: '',
 										icon: 'setting',
-										color: 'text-purple icon',
+										color: 'text-primary',
+										className: 'icon',
 										tooltip: __('Scan settings', 'vulopilot'),
 										onClick: () => {
 											window.location.hash = `#&tab=settings&subtab=${settingsSubtab}`;

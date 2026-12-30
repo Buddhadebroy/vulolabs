@@ -347,13 +347,15 @@ const Restore = () => {
 											<div className="vulobackup-inline">
 												{backup.verified ? <BadgeComponent color="green" text={__('Verified', 'vulobackup')} /> : <BadgeComponent color="yellow" text={__('Not verified', 'vulobackup')} />}
 												<ButtonInput
-													buttons={{
-														text: __('Restore', 'vulobackup'),
-														icon: 'refresh',
-														color: 'secondary',
-														disabled: Boolean(job),
-														onClick: () => go(`&tab=restore&backup=${backup.id}`),
-													}}
+													buttons={[
+														{
+															text: __('Restore', 'vulobackup'),
+															icon: 'refresh',
+															color: 'secondary',
+															disabled: Boolean(job),
+															onClick: () => go(`&tab=restore&backup=${backup.id}`),
+														},
+													]}
 												/>
 											</div>
 										</li>

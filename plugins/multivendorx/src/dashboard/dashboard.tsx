@@ -713,18 +713,20 @@ const Dashboard: React.FC = () => {
 
 						{lastWithdraws && lastWithdraws.length > 0 && (
 							<ButtonInput
-								buttons={{
-									icon: 'preview',
-									text: __(
-										'View transaction history',
-										'dc-woocommerce-multi-vendor'
-									),
-									onClick: () => {
-										window.open(
-											`${multivendorxAppLocalizer.site_url}/dashboard/transactions`
-										);
+								buttons={[
+									{
+										icon: 'preview',
+										text: __(
+											'View transaction history',
+											'dc-woocommerce-multi-vendor'
+										),
+										onClick: () => {
+											window.open(
+												`${multivendorxAppLocalizer.site_url}/dashboard/transactions`
+											);
+										},
 									},
-								}}
+								]}
 							/>
 						)}
 					</CardComponent>

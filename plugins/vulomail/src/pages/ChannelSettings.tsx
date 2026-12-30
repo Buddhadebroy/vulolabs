@@ -821,14 +821,16 @@ const ChannelSettings = ({
 				action={
 					own.length > 0 && (
 						<ButtonInput
-							buttons={{
-								text: isEmail
-									? __('Add connection', 'vulomail')
-									: __('Add gateway', 'vulomail'),
-								icon: 'plus',
-								color: 'primary',
-								onClick: () => setEditing({}),
-							}}
+							buttons={[
+								{
+									text: isEmail
+										? __('Add connection', 'vulomail')
+										: __('Add gateway', 'vulomail'),
+									icon: 'plus',
+									color: 'primary',
+									onClick: () => setEditing({}),
+								},
+							]}
 						/>
 					)
 				}
@@ -843,14 +845,16 @@ const ChannelSettings = ({
 						}
 						action={
 							<ButtonInput
-								buttons={{
-									text: isEmail
-										? __('Add email connection', 'vulomail')
-										: __('Add SMS gateway', 'vulomail'),
-									icon: 'plus',
-									color: 'primary',
-									onClick: () => setEditing({}),
-								}}
+								buttons={[
+									{
+										text: isEmail
+											? __('Add email connection', 'vulomail')
+											: __('Add SMS gateway', 'vulomail'),
+										icon: 'plus',
+										color: 'primary',
+										onClick: () => setEditing({}),
+									},
+								]}
 							/>
 						}
 					>

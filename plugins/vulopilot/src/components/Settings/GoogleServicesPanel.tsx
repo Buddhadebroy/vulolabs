@@ -128,12 +128,14 @@ const GoogleServiceCard = ( {
 
 			<div className="gsc-card-actions">
 				<ButtonInput
-					buttons={ {
-						text: isExpanded ? __( 'Close', 'vulopilot' ) : manageLabel,
-						icon: isExpanded ? undefined : isConnected ? 'setting' : undefined,
-						color: isConnected || isExpanded ? 'border-primary' : undefined,
-						onClick: onManage,
-					} }
+					buttons={ [
+						{
+							text: isExpanded ? __( 'Close', 'vulopilot' ) : manageLabel,
+							icon: isExpanded ? undefined : isConnected ? 'setting' : undefined,
+							color: isConnected || isExpanded ? 'border-primary' : undefined,
+							onClick: onManage,
+						},
+					] }
 				/>
 				<div className="gsc-service-menu">
 					<ButtonInput unstyled
@@ -596,12 +598,14 @@ const GoogleServicesPanel = () => {
 						) }
 						action={
 							<ButtonInput
-								buttons={ {
-									text: isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Connect Google Services', 'vulopilot' ),
-									icon: 'google',
-									onClick: handleConnect,
-									disabled: isConnecting,
-								} }
+								buttons={ [
+									{
+										text: isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Connect Google Services', 'vulopilot' ),
+										icon: 'google',
+										onClick: handleConnect,
+										disabled: isConnecting,
+									},
+								] }
 							/>
 						}
 					>

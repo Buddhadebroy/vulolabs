@@ -52,6 +52,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 			badgesKey: 'info_badges',
 		},
 		action: {
+			type: 'action',
 			label: __('Action', 'dc-woocommerce-multi-vendor'),
 			render: (row: any) => {
 				return (
@@ -149,6 +150,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 				<TableCard
 					headers={headers}
 					variant="transparent"
+					hideHeader={false}
 					format={multivendorxAppLocalizer.date_format}
 					currency={{
 						currencySymbol: multivendorxAppLocalizer.currency_symbol,
@@ -193,6 +195,7 @@ const PendingWithdrawal: React.FC<object> = () => {
 			<TableCard
 				headers={headers}
 				variant="transparent"
+				hideHeader={false}
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}

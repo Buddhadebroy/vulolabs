@@ -25,7 +25,7 @@ const EmptySample = ({ children, title, text, actionLabel, onAction, icon = 'inf
 		<DummyDataComponent
 			variant="banner"
 			heading={text}
-			actions={<ButtonInput buttons={{ text: actionLabel, color: 'primary', onClick: onAction }} />}
+			actions={<ButtonInput buttons={[{ text: actionLabel, color: 'primary', onClick: onAction }]} />}
 			labels={{
 				sample: __('Sample', 'vulopilot'),
 				bannerNote: __('This is dummy data for visualization purposes only.', 'vulopilot'),

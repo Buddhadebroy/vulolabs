@@ -445,7 +445,7 @@ export function ResourceList< T extends ResourceRow >( props: ResourceListProps<
 			{ canAdd && props.inlineAdd && rows.length > 0 && (
 				<div className="vulocart-resource-toolbar">
 					<div className="vulocart-resource-toolbar-info">{ props.children }</div>
-					<ButtonInput buttons={ { text: addLabel, icon: 'plus', onClick: openAdd } } />
+					<ButtonInput buttons={ [ { text: addLabel, icon: 'plus', onClick: openAdd } ] } />
 				</div>
 			) }
 			{ ! isLoading && 0 === rows.length ? (

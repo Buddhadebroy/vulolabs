@@ -293,9 +293,11 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 								tile(
 									card,
 									card.needs ? (
-										<ButtonInput wrapperClass="is-inline" buttons={ { text: activating === card.needs.module
-												? __( 'Turning on…', 'vulocart' )
-												: __( 'Turn on', 'vulocart' ), color: 'secondary', className: 'is-small vc-type-enable', onClick: () => activate( card.needs!.module ), disabled: null !== activating } } />
+										<ButtonInput wrapperClass="is-inline" buttons={ [
+													{ text: activating === card.needs.module
+													? __( 'Turning on…', 'vulocart' )
+													: __( 'Turn on', 'vulocart' ), color: 'secondary', className: 'is-small vc-type-enable', onClick: () => activate( card.needs!.module ), disabled: null !== activating },
+												] } />
 									) : undefined
 								)
 							) }

@@ -31,12 +31,14 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 			desc={__('Your latest generated reports.', 'vulopilot')}
 			action={
 				<ButtonInput
-					buttons={{
-						text: __('View All Reports', 'vulopilot'),
-						rightIcon: 'arrow-right',
-						color: 'text-primary',
-						onClick: () => scrollToId('reports-history'),
-					}}
+					buttons={[
+						{
+							text: __('View All Reports', 'vulopilot'),
+							rightIcon: 'arrow-right',
+							color: 'text-primary',
+							onClick: () => scrollToId('reports-history'),
+						},
+					]}
 				/>
 			}
 		>

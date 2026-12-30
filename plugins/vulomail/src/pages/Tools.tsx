@@ -328,17 +328,19 @@ const TestPanel = ({
 
 			<div className="vm-tools-send-row">
 				<ButtonInput
-					buttons={{
-						text: isSending
-							? __('Sending…', 'vulomail')
-							: isEmail
-								? __('Send test email', 'vulomail')
-								: __('Send test SMS', 'vulomail'),
-						icon: 'send',
-						color: 'primary',
-						disabled: isSending || '' === to[channel].trim(),
-						onClick: send,
-					}}
+					buttons={[
+						{
+							text: isSending
+								? __('Sending…', 'vulomail')
+								: isEmail
+									? __('Send test email', 'vulomail')
+									: __('Send test SMS', 'vulomail'),
+							icon: 'send',
+							color: 'primary',
+							disabled: isSending || '' === to[channel].trim(),
+							onClick: send,
+						},
+					]}
 				/>
 			</div>
 
@@ -568,15 +570,17 @@ const Tools = () => {
 				</div>
 				<div className="vm-set-hero-actions">
 					<ButtonInput
-						buttons={{
-							text: checks
-								? __('Check again', 'vulomail')
-								: __('Checking…', 'vulomail'),
-							icon: 'refresh',
-							color: 'secondary',
-							disabled: !checks && !error,
-							onClick: runDiagnostics,
-						}}
+						buttons={[
+							{
+								text: checks
+									? __('Check again', 'vulomail')
+									: __('Checking…', 'vulomail'),
+								icon: 'refresh',
+								color: 'secondary',
+								disabled: !checks && !error,
+								onClick: runDiagnostics,
+							},
+						]}
 					/>
 				</div>
 			</div>
