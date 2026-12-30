@@ -5,7 +5,6 @@ import {
 	CardComponent,
 	PopupComponent,
 	ProPopupComponent,
-	DummyDataComponent,
 } from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import ReportsDummyRows from './ReportsDummyRows';
@@ -38,7 +37,6 @@ const ReportHistoryTable = ({ refreshSignal }: ReportHistoryTableProps) => {
 					>
 						<ReportsDummyRows />
 					</BlurredProContent>
-					<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 					<PopupComponent
 						open={isProPopupOpen}
 						onClose={() => setIsProPopupOpen(false)}

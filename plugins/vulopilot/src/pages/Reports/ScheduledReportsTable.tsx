@@ -6,7 +6,6 @@ import {
 	CardComponent,
 	PopupComponent,
 	ProPopupComponent,
-	DummyDataComponent,
 } from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import { useFilterSlot } from '../../services/useFilterSlot';
@@ -79,7 +78,6 @@ const ScheduledReportsTable = ({ refreshSignal }: ScheduledReportsTableProps) =>
 							))}
 						</div>
 					</BlurredProContent>
-					<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 					<PopupComponent
 						position="lightbox"
 						open={isProPopupOpen}

@@ -5,7 +5,6 @@ import {
 	BadgeComponent,
 	CardComponent,
 	ListComponent,
-	DummyDataComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
@@ -49,7 +48,6 @@ const BlurredDummyContent = ({
 		<BlurredProContent contentClassName={contentClassName} onClick={onClick}>
 			{children}
 		</BlurredProContent>
-		<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 	</CardComponent>
 );
 

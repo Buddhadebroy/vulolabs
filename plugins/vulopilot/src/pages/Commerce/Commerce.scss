@@ -136,9 +136,6 @@
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 	gap: 1rem;
-	filter: blur(2px);
-	opacity: 0.6;
-	pointer-events: none;
 }
 .commerce-locked-tile {
 	border: $border-light-small;

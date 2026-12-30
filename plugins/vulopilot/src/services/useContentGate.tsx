@@ -5,7 +5,6 @@ import {
 	ModuleGuardComponent,
 	PopupComponent,
 	ProPopupComponent,
-	DummyDataComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { VuloCloudPopup } from '../components/VuloCloud';
@@ -78,19 +77,18 @@ export const useContentGate = (
 					<BlurredProContent
 						contentClassName="content-gate-dummy-content"
 						onClick={handleActivate}
-						icon={isVuloCloud ? 'cloud-upload orange' : undefined}
+						isPro={isPro}
 						title={isVuloCloud ? __('Connect to VuloCloud', 'vulopilot') : undefined}
 						desc={
 							isVuloCloud
 								? __('Connect your account to see real, live data here.', 'vulopilot')
 								: undefined
 						}
-						buttonColor="orange-bg"
 						buttonText={isVuloCloud ? __('Connect to VuloCloud', 'vulopilot') : undefined}
+						note={isVuloCloud ? '' : undefined}
 					>
 						{isVuloCloud ? realContent : dummyContent}
 					</BlurredProContent>
-					{!isVuloCloud && <DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />}
 					<PopupComponent
 						open={isPopupOpen}
 						onClose={() => setIsPopupOpen(false)}

@@ -5,7 +5,6 @@ import {
 	CardComponent,
 	PopupComponent,
 	ProPopupComponent,
-	DummyDataComponent,
 } from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import { useFilterSlot } from '../../services/useFilterSlot';
@@ -61,7 +60,6 @@ const VisibilityBySourceCard = () => {
 						</div>
 					))}
 				</BlurredProContent>
-				<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 			</CardComponent>
 			<PopupComponent
 				open={isProPopupOpen}

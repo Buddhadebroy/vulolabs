@@ -23,6 +23,12 @@
 	button {
 		margin: 0 auto 1.5rem;
 	}
+	// The privacy note lines up with the benefits above it.
+	.display-inline {
+		max-width: 28rem;
+		margin-inline: auto;
+		text-align: left;
+	}
 }
 .gsc-benefits-title {
 	font-weight: 600;

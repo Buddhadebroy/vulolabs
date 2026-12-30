@@ -34,7 +34,8 @@ const KeywordsTab = () => {
 				<BlurredProContent
 					contentClassName="gsc-connect-hero"
 					onClick={() => setIsPopupOpen(true)}
-					icon={isModuleGate ? 'unlock' : ''}
+					isPro={!isModuleGate}
+					note=""
 					title={
 						isModuleGate
 							? __('Enable Keyword Rank Tracking module', 'vulopilot')

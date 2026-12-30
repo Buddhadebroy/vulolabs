@@ -7,7 +7,6 @@ import {
 	ChartComponent,
 	ColumnComponent,
 	ListComponent,
-	DummyDataComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
@@ -40,7 +39,7 @@ const DummyCard = ({
 		<BlurredProContent
 			contentClassName={contentClassName}
 			onClick={onClick}
-			icon={isModuleGate ? 'unlock' : ''}
+			isPro={!isModuleGate}
 			title={isModuleGate ? __('Enable Commerce module', 'vulopilot') : undefined}
 			desc={
 				isModuleGate
@@ -54,7 +53,6 @@ const DummyCard = ({
 		>
 			{children}
 		</BlurredProContent>
-		<DummyDataComponent variant="banner" note={__('This is dummy data for visualization purposes only.', 'vulopilot')} />
 	</CardComponent>
 );
 
