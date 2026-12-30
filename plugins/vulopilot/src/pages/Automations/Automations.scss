@@ -32,9 +32,13 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+@mixin sum-tone($color, $soft) {
+	.vp-auto-sum-icon {
+		background: $soft;
+		color: $color;
+	}
+}
 .vp-auto-sum {
-	--sum-tone: #{$theme-color};
-	--sum-tone-bg: #{$theme-background-color};
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
@@ -49,12 +53,10 @@
 		}
 	}
 	&.is-good {
-		--sum-tone: #{$color-success};
-		--sum-tone-bg: #{$color-success-soft};
+		@include sum-tone($color-success, $color-success-soft);
 	}
 	&.is-bad {
-		--sum-tone: #{$color-error};
-		--sum-tone-bg: #{$color-error-soft};
+		@include sum-tone($color-error, $color-error-soft);
 	}
 }
 .vp-auto-sum-icon {
@@ -65,9 +67,9 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: $border-radius-md;
-	background: var(--sum-tone-bg);
+	background: $theme-background-color;
 	font-size: 0.9375rem;
-	color: var(--sum-tone);
+	color: $theme-color;
 }
 .vp-auto-sum-text {
 	display: flex;

@@ -1,11 +1,19 @@
 @use '../../components/config' as *;
+@mixin recommended-tone($color) {
+	border: 0.063rem solid color-mix(in srgb, $color 8%, transparent);
+	.recommended-actions-details {
+		background: color-mix(in srgb, $color 8%, transparent);
+	}
+	.recommended-actions-card-eyebrow {
+		color: $color;
+	}
+}
 .recommended-actions-grid {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 1rem;
 	.recommended-actions-details{
 		padding: 1rem;
-		background: var(--recommended-bg);
 		min-height: 6rem;
 	}
 	.admin-btn{
@@ -16,25 +24,20 @@
 		min-width: 12rem;
 		display: flex;
 		flex-direction: column;
-		border: 0.063rem solid var(--recommended-bg);
 		border-radius: 0.313rem;
 		&.tone-red {
-			--recommended-bg: #{color-mix(in srgb, $color-error 8%, transparent)};
-			--recommended-fg: #{$color-error};
+			@include recommended-tone($color-error);
 		}
 		&.tone-green {
-			--recommended-bg: #{color-mix(in srgb, $color-success 8%, transparent)};
-			--recommended-fg: #{$color-success};
+			@include recommended-tone($color-success);
 		}
 		&.tone-teal {
-			--recommended-bg: #{color-mix(in srgb, $color-teal 8%, transparent)};
-			--recommended-fg: #{$color-teal};
+			@include recommended-tone($color-teal);
 		}
 	}
 	.recommended-actions-card-eyebrow {
 		display: flex;
 		align-items: center;
-		color: var(--recommended-fg);
 		font-size: 0.938rem;
 		font-weight: 600;
 		margin-bottom: 0.45rem;

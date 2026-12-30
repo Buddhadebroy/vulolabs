@@ -213,7 +213,6 @@
 }
 // Settings → Connections → Google Services.
 .gsc-panel {
-	--gsc-radius: 0.75rem;
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
@@ -230,7 +229,7 @@
 }
 .gsc-skeleton {
 	height: 4.5rem;
-	border-radius: var(--gsc-radius, 0.75rem);
+	border-radius: 0.75rem;
 	background: linear-gradient(90deg, $background-color 25%, $background-white 50%, $background-color 75%);
 	background-size: 200% 100%;
 	animation: gsc-shimmer 1.4s ease-in-out infinite;
@@ -294,7 +293,7 @@
 	gap: 0.75rem 1rem;
 	padding: 1rem 1.25rem;
 	border: $border-light-small;
-	border-radius: var(--gsc-radius);
+	border-radius: 0.75rem;
 	background: $background-white;
 	.gsc-test-results {
 		grid-column: 1 / -1;
@@ -400,7 +399,7 @@
 // Service list.
 .gsc-card-list {
 	border: $border-light-small;
-	border-radius: var(--gsc-radius);
+	border-radius: 0.75rem;
 	background: $background-white;
 	overflow: visible;
 }

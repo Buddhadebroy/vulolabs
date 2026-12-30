@@ -3,7 +3,6 @@
 // prototype. Everything is scoped under `.vx` so the prototype's short class names cannot clash with WordPress or
 // other VuloCart screens; the tokens live on `.vx` too. `--shape` is set inline from the product's swatch shape.
 .vx {
-	--r: 10px;
 	color: $text-color;
 	font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
 	*,

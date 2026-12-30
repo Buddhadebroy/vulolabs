@@ -3,13 +3,6 @@
 // notices, pro tag, date popup...) lives in zyra; only what targets VuloCart's own `.vulocart-*` markup stays here.
 .admin-main-wrapper.admin-main-wrapper {
 	// The dashboard's palette: near-black ink, warm greys, hairline borders, one purple accent.
-	--vc-primary: #{$theme-color};
-	--vc-ink: #{$text-color};
-	--vc-muted: #{$sub-text-color};
-	--vc-border: #{$border-color};
-	--vc-surface: #{$background-white};
-	--vc-radius: 0.5rem;
-	--vc-radius-card: 14px;
 	// The dashboard's lavender behind every screen's header, fading into the page. The dashboard's rings stay on the
 	// dashboard: behind lists and forms they only showed as stray circles cut off by the cards.
 	background: linear-gradient(180deg, color-mix(in srgb, $theme-color 6%, $background-white) 0, color-mix(in srgb, $theme-color 6%, $background-white) 9rem, transparent 22rem) no-repeat;
@@ -441,8 +434,8 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 // `body` outranks zyra's own selectors, whichever stylesheet loads last.
 body .admin-main-wrapper.admin-main-wrapper {
 	.admin-table-wrapper {
-		border-color: var(--vc-border);
-		border-radius: var(--vc-radius-card);
+		border-color: $border-color;
+		border-radius: 14px;
 		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
 	}
 	.admin-btn {
@@ -475,7 +468,7 @@ body .admin-main-wrapper.admin-main-wrapper {
 	border: 0;
 	background: transparent;
 	font-size: 0;
-	color: var(--vc-muted);
+	color: $sub-text-color;
 	transform: translateY(-50%);
 	pointer-events: none;
 	i {
@@ -521,7 +514,7 @@ body .admin-main-wrapper.admin-main-wrapper {
 		border-radius: 0.75rem;
 		background: color-mix(in srgb, $theme-color 6%, $background-white);
 		font-size: 1.0625rem;
-		color: var(--vc-primary);
+		color: $theme-color;
 	}
 	.settings-right-section .settings-input-content {
 		> .setting-form-input,
@@ -540,10 +533,10 @@ body .admin-main-wrapper.admin-main-wrapper {
 	background: $background-muted;
 	.log-state-title {
 		font-weight: 600;
-		color: var(--vc-ink, $text-color);
+		color: $text-color;
 	}
 	.log-state-text {
-		color: var(--vc-muted, $sub-text-color);
+		color: $sub-text-color;
 	}
 }
 // A settings folder with a single page (Advanced → Logs) shows no sub-tab bar: one tab is not a choice.

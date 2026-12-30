@@ -46,15 +46,20 @@
 }
 // ---- The issue card (every page's Issues table shows the chosen issue in it). Built on ui.scss tokens. ----
 .vp-issue-detail {
-	--sev: #{$text-color-faint};
 	&.is-critical {
-		--sev: #{$color-error};
+		.vp-issue-detail-eyebrow em {
+			color: $color-error;
+		}
 	}
 	&.is-high {
-		--sev: #{$color-warning};
+		.vp-issue-detail-eyebrow em {
+			color: $color-warning;
+		}
 	}
 	&.is-medium {
-		--sev: #{$color-info};
+		.vp-issue-detail-eyebrow em {
+			color: $color-info;
+		}
 	}
 }
 .vp-issue-detail-head {
@@ -89,7 +94,7 @@
 		font-weight: 700;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		color: var(--sev);
+		color: $text-color-faint;
 	}
 }
 // Three facts in a row, divided by hairlines.

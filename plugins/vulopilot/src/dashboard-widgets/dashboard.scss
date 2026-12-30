@@ -313,22 +313,29 @@
 	}
 }
 .zyra-ring {
-	--ring: #{$theme-color};
 	position: relative;
 	flex: none;
 	width: 8.5rem;
 	height: 8.5rem;
 	&.is-green {
-		--ring: #{$color-success};
+		.zyra-ring-arc {
+			stroke: $color-success;
+		}
 	}
 	&.is-blue {
-		--ring: #{$color-info};
+		.zyra-ring-arc {
+			stroke: $color-info;
+		}
 	}
 	&.is-amber {
-		--ring: #{$color-warning};
+		.zyra-ring-arc {
+			stroke: $color-warning;
+		}
 	}
 	&.is-red {
-		--ring: #{$color-error};
+		.zyra-ring-arc {
+			stroke: $color-error;
+		}
 	}
 	svg {
 		width: 100%;
@@ -343,7 +350,7 @@
 		stroke: $color-on-accent;
 	}
 	.zyra-ring-arc {
-		stroke: var(--ring);
+		stroke: $theme-color;
 		stroke-linecap: round;
 		transition: stroke-dashoffset 0.8s ease;
 		@media (prefers-reduced-motion: reduce) {
@@ -499,39 +506,43 @@
 	padding: 0;
 	list-style: none;
 }
+@mixin step-tone($color, $soft) {
+	box-shadow: inset 3px 0 0 $color;
+	.vp-step-mark {
+		background: $soft;
+		color: $color;
+	}
+	.vp-step-main .vp-step-sev {
+		color: $color;
+	}
+}
 .vp-step {
-	--sev: #{$text-color-faint};
-	--sev-bg: #{$background-color};
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
 	margin: 0;
 	padding: 0.875rem 0 0.875rem 0.875rem;
 	border-top: 1px solid $border-color-soft;
-	box-shadow: inset 3px 0 0 var(--sev);
+	box-shadow: inset 3px 0 0 $text-color-faint;
 	transition: background 0.15s;
 	&:hover {
 		background: $background-muted;
 	}
 	&.is-critical {
-		--sev: #{$color-error};
-		--sev-bg: #{$color-error-soft};
+		@include step-tone($color-error, $color-error-soft);
 	}
 	&.is-high {
-		--sev: #{$color-warning};
-		--sev-bg: #{$color-warning-soft};
+		@include step-tone($color-warning, $color-warning-soft);
 	}
 	&.is-medium {
-		--sev: #{$color-info};
-		--sev-bg: #{$color-info-soft};
+		@include step-tone($color-info, $color-info-soft);
 	}
 	&.is-low .vp-step-sev,
 	&.is-info .vp-step-sev {
 		color: $sub-text-color;
 	}
 	&.is-approval {
-		--sev: #{$theme-color};
-		--sev-bg: #{$theme-background-color};
+		@include step-tone($theme-color, $theme-background-color);
 		background: $background-muted;
 	}
 	@media (width <= 700px) {
@@ -551,8 +562,8 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: $border-radius-md;
-	background: var(--sev-bg);
-	color: var(--sev);
+	background: $background-color;
+	color: $text-color-faint;
 	i {
 		font-size: 0.9375rem;
 	}
@@ -592,7 +603,7 @@
 		font-weight: 700;
 		line-height: 1.2;
 		letter-spacing: 0.05em;
-		color: var(--sev);
+		color: $text-color-faint;
 		text-transform: uppercase;
 	}
 	&:is(a):hover strong {
@@ -809,30 +820,30 @@
 	gap: 0.75rem 1.5rem;
 }
 // Today's score as a tile tinted by its band, the way the dashboard hero colours its ring.
+@mixin trend-tone($color, $soft) {
+	background: $soft;
+	> strong {
+		color: $color;
+	}
+}
 .vp-trend-now {
-	--now: #{$text-color};
-	--now-bg: #{$background-muted};
 	display: inline-flex;
 	align-items: center;
 	gap: 0.875rem;
 	padding: 0.625rem 1rem 0.625rem 0.875rem;
 	border-radius: $border-radius-medium;
-	background: var(--now-bg);
+	background: $background-muted;
 	&:has(.is-green) {
-		--now: #{$color-success};
-		--now-bg: #{$color-success-soft};
+		@include trend-tone($color-success, $color-success-soft);
 	}
 	&:has(.is-blue) {
-		--now: #{$color-info};
-		--now-bg: #{$color-info-soft};
+		@include trend-tone($color-info, $color-info-soft);
 	}
 	&:has(.is-amber) {
-		--now: #{$color-warning};
-		--now-bg: #{$color-warning-soft};
+		@include trend-tone($color-warning, $color-warning-soft);
 	}
 	&:has(.is-red) {
-		--now: #{$color-error};
-		--now-bg: #{$color-error-soft};
+		@include trend-tone($color-error, $color-error-soft);
 	}
 	> strong {
 		display: inline-flex;
@@ -841,7 +852,7 @@
 		font-weight: 700;
 		line-height: 1;
 		letter-spacing: -0.03em;
-		color: var(--now);
+		color: $text-color;
 		small {
 			margin-left: 0.125rem;
 			font-size: 0.8125rem;
@@ -1284,8 +1295,12 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+@mixin signal-tone($color) {
+	.vp-signal-bar i {
+		background: $color;
+	}
+}
 .vp-signal {
-	--tone: #{$sub-text-color};
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
@@ -1296,16 +1311,16 @@
 	border-radius: 0.625rem;
 	background: $background-white;
 	&.is-green {
-		--tone: #{$color-success};
+		@include signal-tone($color-success);
 	}
 	&.is-blue {
-		--tone: #{$color-info};
+		@include signal-tone($color-info);
 	}
 	&.is-amber {
-		--tone: #{$color-warning};
+		@include signal-tone($color-warning);
 	}
 	&.is-red {
-		--tone: #{$color-error};
+		@include signal-tone($color-error);
 	}
 }
 .vp-signal-label {
@@ -1337,7 +1352,7 @@
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: var(--tone);
+		background: $sub-text-color;
 	}
 }
 .vp-signal-hint {

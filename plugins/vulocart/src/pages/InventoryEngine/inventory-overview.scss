@@ -10,6 +10,12 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+@mixin inv-tone($color, $soft) {
+	.vulocart-inv-icon {
+		background: $soft;
+		color: $color;
+	}
+}
 .vulocart-inv-panel {
 	padding: 1rem 1.25rem;
 	border: 1px solid $border-color;
@@ -109,19 +115,14 @@
 }
 // ---- Modern pass: icon tiles and tone-coloured panels, in step with the Dashboard cards ----
 .vulocart-inv-panel {
-	--tone: #{$theme-color};
-	--tone-bg: color-mix(in srgb, #{$theme-color} 6%, #{$background-white});
 	&.is-good {
-		--tone: color-mix(in srgb, #{$color-success} 75%, #{$color-shadow});
-		--tone-bg: #{$color-success-soft};
+		@include inv-tone(color-mix(in srgb, $color-success 75%, $color-shadow), $color-success-soft);
 	}
 	&.is-warn {
-		--tone: #{$color-warning};
-		--tone-bg: #{$color-warning-soft};
+		@include inv-tone($color-warning, $color-warning-soft);
 	}
 	&.is-bad {
-		--tone: #{$color-error};
-		--tone-bg: #{$color-error-soft};
+		@include inv-tone($color-error, $color-error-soft);
 	}
 }
 .vulocart-inv-icon {
@@ -131,8 +132,8 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: $border-radius-md;
-	background: var(--tone-bg);
-	color: var(--tone);
+	background: color-mix(in srgb, $theme-color 6%, $background-white);
+	color: $theme-color;
 	i {
 		font-size: 0.9375rem;
 		color: inherit;
@@ -198,28 +199,30 @@
 	}
 }
 // 1. Focus banner.
+@mixin focus-tone($color, $soft) {
+	border-left-color: $color;
+	.vulocart-inv-focus-icon {
+		background: $soft;
+		color: $color;
+	}
+}
 .vulocart-inv-focus {
-	--focus: #{$text-color-2};
-	--focus-bg: #{$background-color};
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
 	padding: 1rem 1.25rem;
 	border: 1px solid $border-color;
-	border-left: 3px solid var(--focus);
+	border-left: 3px solid $text-color-2;
 	border-radius: $border-radius-medium;
 	background: $background-white;
 	&.is-bad {
-		--focus: #{$color-error};
-		--focus-bg: #{$color-error-soft};
+		@include focus-tone($color-error, $color-error-soft);
 	}
 	&.is-warn {
-		--focus: #{$color-warning};
-		--focus-bg: #{$color-warning-soft};
+		@include focus-tone($color-warning, $color-warning-soft);
 	}
 	&.is-good {
-		--focus: #{$color-success};
-		--focus-bg: #{$color-success-soft};
+		@include focus-tone($color-success, $color-success-soft);
 	}
 	@media (max-width: 782px) {
 		flex-wrap: wrap;
@@ -235,8 +238,8 @@
 	width: 2.5rem;
 	height: 2.5rem;
 	border-radius: 0.625rem;
-	background: var(--focus-bg);
-	color: var(--focus);
+	background: $background-color;
+	color: $text-color-2;
 	i {
 		font-size: 1.125rem;
 	}

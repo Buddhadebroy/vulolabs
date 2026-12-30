@@ -192,12 +192,11 @@
 	display: inline-block;
 	width: 1rem;
 	aspect-ratio: 1;
-	--c: no-repeat radial-gradient(farthest-side, #{$theme-color} 92%, transparent);
 	background:
-		var(--c) 50% 0,
-		var(--c) 50% 100%,
-		var(--c) 100% 50%,
-		var(--c) 0 50%;
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 50% 0,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 50% 100%,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 100% 50%,
+		no-repeat radial-gradient(farthest-side, $theme-color 92%, transparent) 0 50%;
 	background-size: 0.3125rem 0.3125rem;
 	animation: vulopilot-migration-loader 1s infinite;
 	position: relative;

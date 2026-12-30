@@ -564,17 +564,22 @@
 	cursor: pointer;
 }
 // "Start from an issue": a severity dot, the issue, and an Ask button.
+@mixin starter-tone($color) {
+	.vp-starter-mark {
+		background: $color;
+		box-shadow: 0 0 0 3px color-mix(in srgb, $color 15%, transparent);
+	}
+}
 .zyra-list.vp-starters > li {
-	--sev: #{$text-color-faint};
 	flex-wrap: nowrap;
 	&.is-critical {
-		--sev: #{$color-error};
+		@include starter-tone($color-error);
 	}
 	&.is-high {
-		--sev: #{$color-warning};
+		@include starter-tone($color-warning);
 	}
 	&.is-medium {
-		--sev: #{$color-info};
+		@include starter-tone($color-info);
 	}
 	> .zyra-list-main {
 		flex-basis: auto;
@@ -587,8 +592,8 @@
 	height: 0.5rem;
 	margin-top: 0.4375rem;
 	border-radius: 50%;
-	background: var(--sev);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--sev) 15%, transparent);
+	background: $text-color-faint;
+	box-shadow: 0 0 0 3px color-mix(in srgb, $text-color-faint 15%, transparent);
 }
 .vp-ask {
 	flex: none;
@@ -830,9 +835,17 @@
 		}
 	}
 }
+@mixin issue-tone($color, $soft) {
+	box-shadow: inset 3px 0 0 $color;
+	.vp-issue-mark {
+		background: $soft;
+		color: $color;
+	}
+	.vp-issue-meta em {
+		color: $color;
+	}
+}
 .vp-issue-row {
-	--sev: #{$text-color-faint};
-	--sev-bg: #{$background-color};
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -841,22 +854,19 @@
 	padding: 0.875rem 0 0.875rem 0.875rem;
 	border: 0;
 	background: $background-white;
-	box-shadow: inset 3px 0 0 var(--sev);
+	box-shadow: inset 3px 0 0 $text-color-faint;
 	font: inherit;
 	text-align: left;
 	cursor: pointer;
 	transition: background 0.15s;
 	&.is-critical {
-		--sev: #{$color-error};
-		--sev-bg: #{$color-error-soft};
+		@include issue-tone($color-error, $color-error-soft);
 	}
 	&.is-high {
-		--sev: #{$color-warning};
-		--sev-bg: #{$color-warning-soft};
+		@include issue-tone($color-warning, $color-warning-soft);
 	}
 	&.is-medium {
-		--sev: #{$color-info};
-		--sev-bg: #{$color-info-soft};
+		@include issue-tone($color-info, $color-info-soft);
 	}
 	&.is-low .vp-issue-meta em,
 	&.is-info .vp-issue-meta em {
@@ -904,8 +914,8 @@
 	width: 2rem;
 	height: 2rem;
 	border-radius: $border-radius-md;
-	background: var(--sev-bg);
-	color: var(--sev);
+	background: $background-color;
+	color: $text-color-faint;
 	i {
 		font-size: 0.9375rem;
 	}
@@ -938,7 +948,7 @@
 		font-weight: 700;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		color: var(--sev);
+		color: $text-color-faint;
 	}
 }
 .vp-issue-ai {

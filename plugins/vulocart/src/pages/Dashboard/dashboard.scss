@@ -860,9 +860,13 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+@mixin tile-tone($color, $soft) {
+	.vi-tile-icon {
+		background: $soft;
+		color: $color;
+	}
+}
 .vi-tile {
-	--tone: #{$color-info};
-	--tone-bg: #{$color-info-soft};
 	display: grid;
 	grid-template-columns: auto 1fr;
 	grid-template-areas:
@@ -877,8 +881,8 @@
 	background: $background-white;
 	transition: border-color 0.2s, box-shadow 0.2s;
 	&:hover {
-		border-color: var(--tone);
-		box-shadow: 0 6px 16px -10px var(--tone);
+		border-color: $color-info;
+		box-shadow: 0 6px 16px -10px $color-info;
 	}
 	strong {
 		grid-area: value;
@@ -889,16 +893,21 @@
 		color: $text-color;
 	}
 	&.is-violet {
-		--tone: #{$theme-color};
-		--tone-bg: color-mix(in srgb, #{$theme-color} 6%, #{$background-white});
+		@include tile-tone($theme-color, color-mix(in srgb, $theme-color 6%, $background-white));
+		&:hover {
+			border-color: $theme-color;
+			box-shadow: 0 6px 16px -10px $theme-color;
+		}
 	}
 	&.is-bad {
-		--tone: #{$color-error};
-		--tone-bg: #{$color-error-soft};
+		@include tile-tone($color-error, $color-error-soft);
 		border-color: $color-error-soft;
 		background: $background-muted;
 		strong {
 			color: $color-error;
+		}
+		&:hover {
+			box-shadow: 0 6px 16px -10px $color-error;
 		}
 	}
 }
@@ -909,9 +918,9 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: $border-radius-md;
-	background: var(--tone-bg);
+	background: $color-info-soft;
 	font-size: 0.875rem;
-	color: var(--tone);
+	color: $color-info;
 }
 .vi-tile-label {
 	grid-area: label;
