@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { CardComponent, IconComponent } from '@zyra/components';
+import type { UiKitTone as Tone } from '@zyra/components';
 
-import type { Tone } from '../../components/ui';
 
 interface ManualCheck {
 	key: string;

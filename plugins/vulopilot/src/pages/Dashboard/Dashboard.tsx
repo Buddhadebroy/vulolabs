@@ -5,13 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 
-import {
-	ColumnComponent,
-	ContainerComponent,
-	NavigatorHeaderComponent,
-	CardComponent,
-	TypographyComponent,
-} from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, TypographyComponent, EmptyStateComponent } from '@zyra/components';
 
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
 import DashboardGrid from '../../dashboard-widgets/DashboardGrid';
@@ -22,10 +16,20 @@ import NextSteps from './NextSteps';
 import type { StepFilter } from './NextSteps';
 import AutopilotCard from './AutopilotCard';
 import ActivityFeed from './ActivityFeed';
-import { EmptyState, greeting } from '../../components/ui';
 import '../../dashboard-widgets/dashboard.scss';
 
 import type { DashboardSummary } from '../../dashboard-widgets/types';
+
+/** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
+const greeting = (): string => {
+	const hour = new Date().getHours();
+
+	if (hour < 12) {
+		return __('Good morning', 'vulopilot');
+	}
+
+	return hour < 18 ? __('Good afternoon', 'vulopilot') : __('Good evening', 'vulopilot');
+};
 
 /** Empty dashboard summary. */
 const EMPTY_SUMMARY: DashboardSummary = {
@@ -278,17 +282,17 @@ const Dashboard = () => {
 				<ContainerComponent general>
 					<ColumnComponent>
 						<CardComponent>
-							<EmptyState
+							<EmptyStateComponent
 								icon="error"
-								tone="red"
 								title={__('Could not load the dashboard', 'vulopilot')}
-								text={error}
 								action={
 									<ButtonInput
 										buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: () => loadDashboard() }}
 									/>
 								}
-							/>
+							>
+								{error}
+							</EmptyStateComponent>
 						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>

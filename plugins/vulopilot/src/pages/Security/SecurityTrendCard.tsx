@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { ComponentType } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { ChartComponent, CardComponent, SkeletonComponent, BadgeComponent } from '@zyra/components';
-import { EmptyState, Segmented, scoreTone } from '../../components/ui';
+import { ChartComponent, CardComponent, SkeletonComponent, BadgeComponent, EmptyStateComponent, scoreTone } from '@zyra/components';
 import ProSample from '../../components/ProSample/ProSample';
 import { useApiList } from '../../services/useApiList';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import { formatWpDate } from '../../services/formatWpDate';
+import { ToggleInput } from '@zyra/inputs';
 
 interface SecurityScoreSnapshot {
 	snapshot_date: string;
@@ -68,12 +68,12 @@ const SecurityTrendCard = () => {
 		body = <SkeletonComponent variant="rectangular" height={12} />;
 	} else if (0 === snapshots.length) {
 		body = (
-			<EmptyState
-				compact
+			<EmptyStateComponent
 				icon="analytics"
 				title={__('No trend yet', 'vulopilot')}
-				text={__('Your daily score starts with your first security scan.', 'vulopilot')}
-			/>
+			>
+				{__('Your daily score starts with your first security scan.', 'vulopilot')}
+			</EmptyStateComponent>
 		);
 	} else {
 		body = (
@@ -116,7 +116,15 @@ const SecurityTrendCard = () => {
 				__('Day by day, over the last %d days.', 'vulopilot'),
 				days
 			)}
-			action={<Segmented size="sm" label={__('Period', 'vulopilot')} value={period} onChange={setPeriod} options={PERIODS} />}
+			action={<ToggleInput
+				wrapperClass="zyra-seg"
+				variant="filled"
+				size="sm"
+				ariaLabel={__('Period', 'vulopilot')}
+				value={period}
+				onChange={(next) => setPeriod(String(next))}
+				options={PERIODS}
+			/>}
 		>
 			{body}
 			{PeriodSummary ? <PeriodSummary days={days} /> : <PeriodSummarySample />}

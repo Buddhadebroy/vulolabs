@@ -8,10 +8,10 @@ import { VuloCloudInlineNotice, VuloCloudPopup } from '../../components/VuloClou
 import ContentToolPopup from './ContentToolPopup';
 import ProSample from '../../components/ProSample/ProSample';
 
-import type { Tone } from '../../components/ui';
 import { useFilterSlot, useIsRouteRegistered } from '../../services/useFilterSlot';
 import { useAiCredits } from '../../services/useAiCredits';
 import { useContentToolsEnabled } from '../../services/useContentToolsEnabled';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 export type ToolFieldType = 'post-picker' | 'text' | 'textarea' | 'media-picker' | 'duplicate-finding-picker' | 'select';
 

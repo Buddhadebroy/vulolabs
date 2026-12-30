@@ -7,8 +7,8 @@ import { PopupComponent, CardComponent, ProPopupComponent, ButtonInput, IconComp
 import { useFilterSlot } from '../../services/useFilterSlot';
 import { formatAffected } from '../../components/Issues/issuesTypes';
 
-import type { Tone } from '../../components/ui';
 import type { IssuesFilter } from './types';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 interface RecommendedActionsCardProps {
 	// eslint-disable-next-line no-unused-vars

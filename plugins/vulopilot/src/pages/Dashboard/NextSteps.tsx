@@ -2,9 +2,8 @@
 import React, { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { NoticeManager, CardComponent, SkeletonComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
-import { EmptyState, Segmented } from '../../components/ui';
+import { NoticeManager, CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 import { getCategoryTabHash } from '../../services/getCategoryTabLink';
@@ -128,8 +127,10 @@ const NextSteps: React.FC<{
 				  )
 				: __('Most urgent first.', 'vulopilot')}
 			action={
-				<Segmented
-					label={__('Show', 'vulopilot')}
+				<ToggleInput
+					wrapperClass="zyra-seg"
+					variant="filled"
+					ariaLabel={__('Show', 'vulopilot')}
 					size="sm"
 					value={filter}
 					onChange={(next) => onFilterChange(next as StepFilter)}
@@ -155,20 +156,21 @@ const NextSteps: React.FC<{
 
 			{isEmpty && (
 				<div className="vp-steps-body">
-					<EmptyState
+					<EmptyStateComponent
 						icon="check"
-						tone="green"
+						tone="success"
 						title={
 							'approvals' === filter
 								? __('Nothing waiting for your approval', 'vulopilot')
 								: __("You're all caught up", 'vulopilot')
 						}
-						text={
+					>
+						{
 							'approvals' === filter
 								? __('When an AI change needs your OK before it runs, it shows up here.', 'vulopilot')
 								: __('Nothing here needs you right now. Run a scan any time to check again.', 'vulopilot')
 						}
-					/>
+					</EmptyStateComponent>
 				</div>
 			)}
 

@@ -2,14 +2,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import {
-	NoticeComponent,
-	CardComponent,
-	SkeletonComponent,
-	IconComponent,
-	BadgeComponent,
-} from '@zyra/components';
-import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
+import { NoticeComponent, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, EmptyStateComponent } from '@zyra/components';
+import { ButtonInput, SelectInput, TextInput, ToggleInput } from '@zyra/inputs';
 import { apiGet, apiPost } from '../services/api';
 import { errorNoticeHtml } from '../services/errorHelp';
 import { errorMessage } from '../services/notify';
@@ -20,8 +14,7 @@ import type {
 	ConnectionsPayload,
 	TestResult,
 } from '../services/types';
-import { EmptyState, Segmented } from '../components/ui';
-import type { Status, Tone } from '../components/ui';
+import type { UiKitStatus as Status, UiKitTone as Tone } from '@zyra/components';
 
 interface Check {
 	id: string;
@@ -239,9 +232,11 @@ const TestPanel = ({
 				'vulomail'
 			)}
 		>
-			<Segmented
+			<ToggleInput
+				wrapperClass="zyra-seg"
+				variant="filled"
 				stretch
-				label={__('Channel', 'vulomail')}
+				ariaLabel={__('Channel', 'vulomail')}
 				value={channel}
 				onChange={(next) => pick(next as Channel)}
 				options={[
@@ -604,12 +599,12 @@ const Tools = () => {
 					)}
 				>
 					{error && (
-						<EmptyState
+						<EmptyStateComponent
 							icon="error"
-							tone="red"
 							title={__('Could not run the checks', 'vulomail')}
-							text={error}
-						/>
+						>
+							{error}
+						</EmptyStateComponent>
 					)}
 					{!checks && !error && (
 						<>

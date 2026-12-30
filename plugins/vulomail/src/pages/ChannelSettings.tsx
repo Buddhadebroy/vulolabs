@@ -2,19 +2,9 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import {
-	PopupComponent,
-	type SaveStatus,
-	SettingToggle,
-	CardComponent,
-	SkeletonComponent,
-	IconComponent,
-	BadgeComponent,
-} from '@zyra/components';
+import { PopupComponent, type SaveStatus, SettingToggle, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput, TextInput } from '@zyra/inputs';
 import ConnectionForm from './ConnectionForm';
-import { EmptyState } from '../components/ui';
-import type { Status } from '../components/ui';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
 import type {
@@ -24,6 +14,7 @@ import type {
 	Settings,
 } from '../services/types';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
+import type { UiKitStatus as Status } from '@zyra/components';
 
 type Channel = 'email' | 'sms';
 
@@ -186,12 +177,12 @@ const ChannelSettings = ({
 	if (error) {
 		return (
 			<CardComponent>
-				<EmptyState
+				<EmptyStateComponent
 					icon="error"
-					tone="red"
 					title={__('Could not load these settings', 'vulomail')}
-					text={error}
-				/>
+				>
+					{error}
+				</EmptyStateComponent>
 			</CardComponent>
 		);
 	}
@@ -843,21 +834,13 @@ const ChannelSettings = ({
 				}
 			>
 				{0 === own.length ? (
-					<EmptyState
+					<EmptyStateComponent
 						icon={isEmail ? 'mail' : 'send'}
 						title={
 							isEmail
 								? __('No email connection yet', 'vulomail')
 								: __('No SMS gateway yet', 'vulomail')
 						}
-						text={sprintf(
-							/* translators: %s: comma-separated provider names. */
-							__(
-								'Connect %s, or another provider you already use. It starts sending as soon as it is saved.',
-								'vulomail'
-							),
-							providers.slice(0, 4).join(', ')
-						)}
 						action={
 							<ButtonInput
 								buttons={{
@@ -870,7 +853,16 @@ const ChannelSettings = ({
 								}}
 							/>
 						}
-					/>
+					>
+						{sprintf(
+							/* translators: %s: comma-separated provider names. */
+							__(
+								'Connect %s, or another provider you already use. It starts sending as soon as it is saved.',
+								'vulomail'
+							),
+							providers.slice(0, 4).join(', ')
+						)}
+					</EmptyStateComponent>
 				) : (
 					<ol className={`vm-set-conns${enabled ? '' : ' is-muted'}`}>
 						{/* Until a connection is primary, WordPress's own mailer is what sends: say so at the top. */}

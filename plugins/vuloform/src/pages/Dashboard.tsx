@@ -2,18 +2,23 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, TypographyComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, TypographyComponent, EmptyStateComponent, percentChange } from '@zyra/components';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
-import {
-	EmptyState,
-	Segmented,
-	greeting,
-	percentChange,
-} from '../components/ui';
-import type { Tone } from '../components/ui';
+import type { UiKitTone as Tone } from '@zyra/components';
+
+/** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
+const greeting = (): string => {
+	const hour = new Date().getHours();
+
+	if (hour < 12) {
+		return __('Good morning', 'vuloform');
+	}
+
+	return hour < 18 ? __('Good afternoon', 'vuloform') : __('Good evening', 'vuloform');
+};
 
 interface Point {
 	date: string;
@@ -406,7 +411,12 @@ const Dashboard = () => {
 				<ContainerComponent general>
 					<ColumnComponent>
 						<CardComponent>
-							<EmptyState icon="error" tone="red" title={__('Could not load the dashboard', 'vuloform')} text={error} />
+							<EmptyStateComponent
+								icon="error"
+								title={__('Could not load the dashboard', 'vuloform')}
+							>
+								{error}
+							</EmptyStateComponent>
 						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
@@ -465,17 +475,17 @@ const Dashboard = () => {
 							<CardComponent title={__('Needs you', 'vuloform')} titleIcon="notification" desc={__('Most urgent first. Clear these and nobody is left waiting.', 'vuloform')}>
 								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === needs.length && (
-									<EmptyState
-										compact
+									<EmptyStateComponent
 										icon="check"
-										tone="green"
+										tone="success"
 										title={__('You\'re all caught up', 'vuloform')}
-										text={
+									>
+										{
 											setupLeft > 0
 												? __('Nothing to answer yet. Finish the steps above to start getting submissions.', 'vuloform')
 												: __('Every submission is read and every notification went out.', 'vuloform')
 										}
-									/>
+									</EmptyStateComponent>
 								)}
 								{needs.length > 0 && (
 									<ul className="zyra-list">
@@ -500,7 +510,14 @@ const Dashboard = () => {
 						{/* 3. How the forms are doing. */}
 						<div className="zyra-section-head">
 <TypographyComponent variant="h4" as="h2">{__('Activity', 'vuloform')}</TypographyComponent>
-							<Segmented options={RANGES} value={days} onChange={setDays} label={__('Date range', 'vuloform')} />
+							<ToggleInput
+								wrapperClass="zyra-seg"
+								variant="filled"
+								options={RANGES}
+								value={days}
+								onChange={(next) => setDays(String(next))}
+								ariaLabel={__('Date range', 'vuloform')}
+							/>
 						</div>
 
 						<AnalyticsComponent
@@ -572,12 +589,12 @@ const Dashboard = () => {
 							<CardComponent title={__('Top forms', 'vuloform')} titleIcon="form" link={{ label: __('All forms', 'vuloform'), href: tabUrl('forms') }}>
 								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === overview.top_forms.length && (
-									<EmptyState
-										compact
+									<EmptyStateComponent
 										icon="form"
 										title={__('No submissions in this period', 'vuloform')}
-										text={__('Your busiest forms show here once people fill them in.', 'vuloform')}
-									/>
+									>
+										{__('Your busiest forms show here once people fill them in.', 'vuloform')}
+									</EmptyStateComponent>
 								)}
 								{overview && overview.top_forms.length > 0 && (
 									<ul className="zyra-list">

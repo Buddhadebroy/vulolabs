@@ -2,20 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import {
-	DummyDataComponent,
-	BadgeComponent,
-	ColumnComponent,
-	ContainerComponent,
-	NavigatorHeaderComponent,
-	PopupComponent,
-	ConfirmPopupComponent,
-	CardComponent,
-	IconComponent,
-} from '@zyra/components';
+import { DummyDataComponent, BadgeComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, PopupComponent, ConfirmPopupComponent, CardComponent, IconComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
-import { EmptyState, } from '../components/ui';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
 import { goToTab, tabUrl } from '../services/types';
@@ -580,15 +569,15 @@ const Forms = () => {
 					<div className="zyra-page">
 						{error && (
 							<CardComponent>
-								<EmptyState
+								<EmptyStateComponent
 									icon="error"
-									tone="red"
 									title={__(
 										'Could not load your forms',
 										'vuloform'
 									)}
-									text={error}
-								/>
+								>
+									{error}
+								</EmptyStateComponent>
 							</CardComponent>
 						)}
 

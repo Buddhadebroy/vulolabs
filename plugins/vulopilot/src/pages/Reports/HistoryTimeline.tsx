@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 
-import type { Tone } from '../../components/ui';
 import { HistoryRow, dayLabel, rowStatusBadge, rowTime, rowTitle } from '../../services/historyTypes';
 import { ButtonInput, IconComponent } from '@zyra/components';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 interface HistoryTimelineProps {
 	rows: HistoryRow[];

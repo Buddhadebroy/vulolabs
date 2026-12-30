@@ -2,9 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ButtonInput } from '@zyra/inputs';
-import { CardComponent, SkeletonComponent } from '@zyra/components';
-import { EmptyState, Segmented } from '../../components/ui';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
+import { CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import {
 	CATEGORY_LABELS,
@@ -289,13 +288,13 @@ const IssuesList: React.FC<IssuesListProps> = ({
 	if (error) {
 		body = (
 			<div className="vp-steps-body">
-				<EmptyState
+				<EmptyStateComponent
 					icon="error"
-					tone="red"
 					title={__('Could not load issues', 'vulopilot')}
-					text={error}
 					action={<ButtonInput buttons={{ text: __('Try again', 'vulopilot'), icon: 'refresh', color: 'secondary', onClick: refetch }} />}
-				/>
+				>
+					{error}
+				</EmptyStateComponent>
 			</div>
 		);
 	} else if (loading && 0 === rows.length) {
@@ -310,15 +309,10 @@ const IssuesList: React.FC<IssuesListProps> = ({
 	} else if (0 === rows.length) {
 		body = (
 			<div className="vp-steps-body">
-				<EmptyState
+				<EmptyStateComponent
 					icon="check"
-					tone="green"
+					tone="success"
 					title={isFiltered ? __('Nothing matches this filter', 'vulopilot') : __("You're all caught up", 'vulopilot')}
-					text={
-						isFiltered
-							? __('No open issues in this view. Other areas may still have some.', 'vulopilot')
-							: __('Issues appear here once a scan finds something worth fixing.', 'vulopilot')
-					}
 					action={
 						isFiltered && (
 							<ButtonInput
@@ -333,7 +327,13 @@ const IssuesList: React.FC<IssuesListProps> = ({
 							/>
 						)
 					}
-				/>
+				>
+					{
+						isFiltered
+							? __('No open issues in this view. Other areas may still have some.', 'vulopilot')
+							: __('Issues appear here once a scan finds something worth fixing.', 'vulopilot')
+					}
+				</EmptyStateComponent>
 			</div>
 		);
 	} else {
@@ -406,8 +406,10 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								</ButtonInput>
 							))}
 						</div>
-						<Segmented
-							label={__('Priority', 'vulopilot')}
+						<ToggleInput
+							wrapperClass="zyra-seg"
+							variant="filled"
+							ariaLabel={__('Priority', 'vulopilot')}
 							size="sm"
 							value={activePriority}
 							onChange={(next) => changePriority(next as Priority)}

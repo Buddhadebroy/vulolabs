@@ -2,20 +2,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, TypographyComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, TypographyComponent, EmptyStateComponent, percentChange } from '@zyra/components';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { errorHelp } from '../services/errorHelp';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
 import type { Failure } from '../services/errorHelp';
-import {
-	EmptyState,
-	Segmented,
-	greeting,
-	percentChange,
-} from '../components/ui';
-import type { Status, Tone } from '../components/ui';
+import type { UiKitStatus as Status, UiKitTone as Tone } from '@zyra/components';
+
+/** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
+const greeting = (): string => {
+	const hour = new Date().getHours();
+
+	if (hour < 12) {
+		return __('Good morning', 'vulomail');
+	}
+
+	return hour < 18 ? __('Good afternoon', 'vulomail') : __('Good evening', 'vulomail');
+};
 
 interface ChannelState {
 	sent: number;
@@ -464,7 +469,12 @@ const Dashboard = () => {
 				<ContainerComponent general>
 					<ColumnComponent>
 						<CardComponent>
-							<EmptyState icon="error" tone="red" title={__('Could not load the dashboard', 'vulomail')} text={error} />
+							<EmptyStateComponent
+								icon="error"
+								title={__('Could not load the dashboard', 'vulomail')}
+							>
+								{error}
+							</EmptyStateComponent>
 						</CardComponent>
 					</ColumnComponent>
 				</ContainerComponent>
@@ -536,17 +546,17 @@ const Dashboard = () => {
 							<CardComponent title={__('Needs you', 'vulomail')} titleIcon="notification" desc={__('Most urgent first. Clear these so your provider keeps accepting messages.', 'vulomail')}>
 								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{overview && 0 === needs.length && (
-									<EmptyState
-										compact
+									<EmptyStateComponent
 										icon="check"
-										tone="green"
+										tone="success"
 										title={__('You\'re all caught up', 'vulomail')}
-										text={
+									>
+										{
 											setupLeft > 0
 												? __('Nothing has failed. Finish the steps above and every message is in safe hands.', 'vulomail')
 												: __('Everything is connected and nothing has failed.', 'vulomail')
 										}
-									/>
+									</EmptyStateComponent>
 								)}
 								{needs.length > 0 && (
 									<ul className="zyra-list">
@@ -571,7 +581,14 @@ const Dashboard = () => {
 						{/* 3. How delivery is going. */}
 						<div className="zyra-section-head">
 <TypographyComponent variant="h4" as="h2">{__('Delivery', 'vulomail')}</TypographyComponent>
-							<Segmented options={RANGES} value={days} onChange={setDays} label={__('Date range', 'vulomail')} />
+							<ToggleInput
+								wrapperClass="zyra-seg"
+								variant="filled"
+								options={RANGES}
+								value={days}
+								onChange={(next) => setDays(String(next))}
+								ariaLabel={__('Date range', 'vulomail')}
+							/>
 						</div>
 
 						<AnalyticsComponent
@@ -635,7 +652,9 @@ const Dashboard = () => {
 										: __('Delivered messages per day. Failed ones show as a red line.', 'vulomail')
 								}
 								action={
-									<Segmented
+									<ToggleInput
+										wrapperClass="zyra-seg"
+										variant="filled"
 										size="sm"
 										options={[
 											{ value: 'email', label: __('Email', 'vulomail') },
@@ -643,7 +662,7 @@ const Dashboard = () => {
 										]}
 										value={metric}
 										onChange={(next) => setMetric(next as 'email' | 'sms')}
-										label={__('Chart channel', 'vulomail')}
+										ariaLabel={__('Chart channel', 'vulomail')}
 									/>
 								}
 							>

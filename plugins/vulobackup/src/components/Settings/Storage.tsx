@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { BadgeComponent, CardComponent, ModuleGuardComponent, NoticeComponent, SettingToggle } from '@zyra/components';
+import { BadgeComponent, CardComponent, ModuleGuardComponent, NoticeComponent, SettingToggle, SettingRowComponent, SettingsFieldComponent, SettingsSectionComponent, SettingsPanelComponent, SettingsWideComponent } from '@zyra/components';
 import { ButtonInput, TextAreaInput, TextInput } from '@zyra/inputs';
-import { Row, Section, Sections, Wide } from '../Section';
-import Switch from '../Switch';
 import { apiDelete, apiGet, apiPost } from '../../services/api';
 import { errorMessage, notify } from '../../services/notify';
 import { useSettings } from '../../services/useSettings';
@@ -113,17 +111,17 @@ const Storage = () => {
 	const folderValue = null === folder ? values.backup_dir : folder;
 
 	return (
-		<Sections>
-			<Section
+		<SettingsPanelComponent>
+			<SettingsSectionComponent
 				icon="database"
 				title={__('This server', 'vulobackup')}
 				desc={__('Every backup is made here first. The folder has a name that cannot be guessed and refuses web requests; backups are only ever downloaded through WordPress, by an administrator.', 'vulobackup')}
 			>
-				<Row label={__('Backup folder', 'vulobackup')} desc={__('Leave empty for the default. To move it, enter the full path of a folder the web server can write to, ideally outside the web root.', 'vulobackup')}>
+				<SettingsFieldComponent label={__('Backup folder', 'vulobackup')} desc={__('Leave empty for the default. To move it, enter the full path of a folder the web server can write to, ideally outside the web root.', 'vulobackup')}>
 					<TextInput name="backup_dir" value={folderValue} placeholder={values.backup_dir_default} onChange={(value) => setFolder(String(value))} />
-				</Row>
+				</SettingsFieldComponent>
 				{null !== folder && folder !== values.backup_dir && (
-					<Wide>
+					<SettingsWideComponent>
 						<div className="vulobackup-inline">
 							<ButtonInput
 								buttons={[
@@ -140,9 +138,9 @@ const Storage = () => {
 							/>
 							<span className="vulobackup-secondary">{__('Backups already in the current folder stay there and will no longer be listed.', 'vulobackup')}</span>
 						</div>
-					</Wide>
+					</SettingsWideComponent>
 				)}
-				<Wide>
+				<SettingsWideComponent>
 					<NoticeComponent
 						displayPosition="inline-notice"
 						type={values.backup_dir_public ? 'warning' : 'success'}
@@ -161,14 +159,14 @@ const Storage = () => {
 								  )
 						}
 					/>
-				</Wide>
-			</Section>
-			<Section
+				</SettingsWideComponent>
+			</SettingsSectionComponent>
+			<SettingsSectionComponent
 				icon="link"
 				title={__('Remote storage', 'vulobackup')}
 				desc={__('A copy somewhere else is what saves you when the server itself is lost. Each new backup is uploaded to every destination that is switched on, and confirmed to have arrived.', 'vulobackup')}
 			>
-				<Wide>
+				<SettingsWideComponent>
 					<div className="vulobackup-subhead">
 						<p>
 							{sprintf(
@@ -188,9 +186,9 @@ const Storage = () => {
 							/>
 						)}
 					</div>
-				</Wide>
+				</SettingsWideComponent>
 				{choosing && (
-					<Wide>
+					<SettingsWideComponent>
 						<div className="vulobackup-checks">
 							{listing.providers.map((definition) => (
 								<label key={definition.id} htmlFor={`vulobackup-provider-${definition.id}`}>
@@ -206,20 +204,20 @@ const Storage = () => {
 								</label>
 							))}
 						</div>
-					</Wide>
+					</SettingsWideComponent>
 				)}
 				{!draft && !choosing && 0 === listing.destinations.length && (
-					<Wide>
+					<SettingsWideComponent>
 						<div className="vulobackup-empty">
 							<i className="adminfont-link" aria-hidden="true" />
 							<strong>{__('Backups are kept on this server only', 'vulobackup')}</strong>
 							<span>{__('Add a destination to keep a copy somewhere else as well.', 'vulobackup')}</span>
 						</div>
-					</Wide>
+					</SettingsWideComponent>
 				)}
 				{!draft &&
 					listing.destinations.map((destination) => (
-						<Wide key={destination.id}>
+						<SettingsWideComponent key={destination.id}>
 							<div className="vulobackup-item">
 								<div className="vulobackup-item-head">
 									<span className="vulobackup-item-toggle">
@@ -279,13 +277,13 @@ const Storage = () => {
 									/>
 								</div>
 							</div>
-						</Wide>
+						</SettingsWideComponent>
 					))}
 				{draft && provider && (
 					<>
-						<Row label={__('Name', 'vulobackup')} desc={__('Only you see this, in the list of backups.', 'vulobackup')}>
+						<SettingsFieldComponent label={__('Name', 'vulobackup')} desc={__('Only you see this, in the list of backups.', 'vulobackup')}>
 							<TextInput name="destination-name" value={draft.name} placeholder={provider.label} onChange={(value) => setDraft({ ...draft, name: String(value) })} />
-						</Row>
+						</SettingsFieldComponent>
 						{provider.fields.map((field) => {
 							const value = draft.config[field.key];
 							const change = (next: string | number | boolean) => setDraft({ ...draft, config: { ...draft.config, [field.key]: next } });
@@ -294,14 +292,25 @@ const Storage = () => {
 
 							if ('toggle' === field.type) {
 								return (
-									<Wide key={field.key}>
-										<Switch name={`destination-${field.key}`} label={field.label} desc={field.help} checked={Boolean(value)} onChange={change} />
-									</Wide>
+									<SettingsWideComponent key={field.key}>
+										<SettingRowComponent
+											title={field.label}
+											desc={field.help}
+											control={
+												<SettingToggle
+													label={false}
+													ariaLabel={field.label}
+													checked={Boolean(value)}
+													onChange={change}
+												/>
+											}
+										/>
+									</SettingsWideComponent>
 								);
 							}
 
 							return (
-								<Row key={field.key} label={field.label} desc={help}>
+								<SettingsFieldComponent key={field.key} label={field.label} desc={help}>
 									{'textarea' === field.type ? (
 										<TextAreaInput name={`destination-${field.key}`} rowNumber={4} usePlainText value={String(value ?? '')} onChange={(next) => change(String(next))} />
 									) : (
@@ -313,10 +322,10 @@ const Storage = () => {
 											onChange={(next) => change('number' === field.type ? Number(next) : String(next))}
 										/>
 									)}
-								</Row>
+								</SettingsFieldComponent>
 							);
 						})}
-						<Wide>
+						<SettingsWideComponent>
 							<div className="vulobackup-inline">
 								<ButtonInput
 									buttons={[
@@ -331,11 +340,11 @@ const Storage = () => {
 								/>
 								<span className="vulobackup-secondary">{__('A small test file is written, read back and deleted. Nothing is saved unless that works.', 'vulobackup')}</span>
 							</div>
-						</Wide>
+						</SettingsWideComponent>
 					</>
 				)}
-			</Section>
-		</Sections>
+			</SettingsSectionComponent>
+		</SettingsPanelComponent>
 	);
 };
 

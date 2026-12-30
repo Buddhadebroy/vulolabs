@@ -1,8 +1,8 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { CardComponent, SkeletonComponent, IconComponent } from '@zyra/components';
 
-import type { Tone } from '../../components/ui';
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 const TONE: Record<string, Tone> = { good: 'green', attention: 'amber', not_applicable: 'neutral' };
 

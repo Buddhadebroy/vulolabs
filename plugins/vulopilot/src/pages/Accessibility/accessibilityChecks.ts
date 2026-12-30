@@ -1,5 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import type { Tone } from '../../components/ui';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 export interface AccessibilityCheck {
 	/** React key, and the tab key SectionedIssuesTable.tsx uses for this check's own tab. */

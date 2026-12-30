@@ -4,9 +4,9 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
 import { PopupComponent, CardComponent, ConfirmPopupComponent, ButtonInput, IconComponent } from '@zyra/components';
 
-import type { Tone } from '../../components/ui';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
 import type { EfficiencyChecksResponse } from '../Security/efficiencyChecks';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 type Impact = 'high' | 'medium' | 'low';
 

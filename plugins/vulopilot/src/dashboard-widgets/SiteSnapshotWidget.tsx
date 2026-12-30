@@ -3,11 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import DashboardWidget from './DashboardWidget';
-import { scoreTone } from '../components/ui';
 import { useGeoScore } from '../pages/GEO/useGeoScore';
 import type { GeoSignalScore } from '../pages/GEO/useGeoScore';
 import type { EntitiesResponse } from '../pages/GEO/SchemaKnowledge/KnowledgeGraphSection';
 import { WidgetProps } from './types';
+import { scoreTone } from '@zyra/components';
 
 /** Same gate BusinessProfileCard.tsx uses. */
 const isKnowledgeGraphActive = () => vulopilotAppLocalizer.active_modules?.includes('knowledge-graph') ?? false;

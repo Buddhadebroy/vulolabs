@@ -2,8 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
-import { EmptyState, Segmented } from '../../components/ui';
+import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonInput, EmptyStateComponent } from '@zyra/components';
 import HistoryEmptySample from './HistoryEmptySample';
 import HistoryDetailPanel from './HistoryDetailPanel';
 import HistoryTimeline from './HistoryTimeline';
@@ -19,6 +18,7 @@ import '../AIAssistant/copilot.scss';
 import '../../components/common.scss';
 import './Reports.scss';
 import './History.scss';
+import { ToggleInput } from '@zyra/inputs';
 
 interface HistoryResponse {
 	data: HistoryRow[];
@@ -353,9 +353,11 @@ const HistoryTab = () => {
 									onChange={(event) => handleSearchChange(event.target.value)}
 								/>
 							</label>
-							<Segmented
+							<ToggleInput
+								wrapperClass="zyra-seg"
+								variant="filled"
 								size="sm"
-								label={__('Period', 'vulopilot')}
+								ariaLabel={__('Period', 'vulopilot')}
 								value={dateRange}
 								onChange={(value) => handleDateRangeChange(value)}
 								options={DATE_RANGE_OPTIONS}
@@ -365,7 +367,12 @@ const HistoryTab = () => {
 
 					<div className="vp-history-body">
 						{error && (
-							<EmptyState icon="error" tone="red" title={__('Could not load activity', 'vulopilot')} text={error} />
+							<EmptyStateComponent
+								icon="error"
+								title={__('Could not load activity', 'vulopilot')}
+							>
+								{error}
+							</EmptyStateComponent>
 						)}
 						{isLoading && 0 === rows.length && !error && (
 							<>
@@ -375,12 +382,12 @@ const HistoryTab = () => {
 							</>
 						)}
 						{isEmpty && isFiltered && (
-							<EmptyState
-								compact
+							<EmptyStateComponent
 								icon="search"
 								title={__('Nothing matches', 'vulopilot')}
-								text={__('Try another search, or a longer period.', 'vulopilot')}
-							/>
+							>
+								{__('Try another search, or a longer period.', 'vulopilot')}
+							</EmptyStateComponent>
 						)}
 						{isEmpty && !isFiltered && <HistoryEmptySample filter={activeFilter} />}
 						{rows.length > 0 && (

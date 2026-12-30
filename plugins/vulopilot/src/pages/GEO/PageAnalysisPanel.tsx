@@ -3,8 +3,7 @@ import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { ButtonInput } from '@zyra/inputs';
-import { CardComponent, SkeletonComponent } from '@zyra/components';
-import { EmptyState } from '../../components/ui';
+import { CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
 import { buildEditLink } from './seoIssuesShared';
 import { PAGE_ANALYSIS_CHECK_QUERY_PARAM } from '../../services/seoIssueEditorTarget';
 import { formatWpDate, formatWpTime } from '../../services/formatWpDate';
@@ -116,18 +115,17 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 
 	if (error) {
 		body = (
-			<EmptyState
-				compact
+			<EmptyStateComponent
 				icon="error"
-				tone="red"
 				title={__('Something went wrong', 'vulopilot')}
-				text={error}
 				action={
 					<ButtonInput
 						buttons={{ text: __('Try again', 'vulopilot'), color: 'secondary', onClick: () => setReloadToken((n) => n + 1) }}
 					/>
 				}
-			/>
+			>
+				{error}
+			</EmptyStateComponent>
 		);
 	} else if (!page) {
 		body = (

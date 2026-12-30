@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PopupComponent, CardComponent, ProPopupComponent, ButtonInput, IconComponent } from '@zyra/components';
 
-import type { Tone } from '../../components/ui';
 import './ReportsProPreview.scss';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 export const REPORTS_FEATURE = {
 	title: __('Reports', 'vulopilot'),

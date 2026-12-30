@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent } from '@zyra/components';
-import { scoreTone } from './ui';
+import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent, scoreTone } from '@zyra/components';
 import type { FindingGroup } from './Issues/issuesTypes';
 import type { IssueArea } from '../pages/AIAssistant/IssuesList';
 import { getRating } from '../pages/Dashboard/scoring';

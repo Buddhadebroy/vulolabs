@@ -3,13 +3,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
-import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent, ProPopupComponent } from '@zyra/components';
+import { PopupComponent, ClipboardComponent, CardComponent, SkeletonComponent, ProPopupComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { formatWpDate } from '../../services/formatWpDate';
 import { CATEGORY_LABELS, formatAffected, getObjectTypeNoun, FindingGroup } from './issuesTypes';
 import { FixOutcome } from '../../services/showFixOutcome';
 import { useFixNotice } from '../../services/useFixNotice';
-import { EmptyState } from '../ui';
 import './IssueDetailPanel.scss';
 
 interface BatchFixOutcome extends Omit<FixOutcome, 'noFixAvailable'> {
@@ -221,12 +220,12 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 	if (!group) {
 		return (
 			<CardComponent className="vp-issue-detail">
-				<EmptyState
+				<EmptyStateComponent
 					icon="issue"
-					tone="neutral"
 					title={__('Pick an issue', 'vulopilot')}
-					text={__('Choose one from the list to see what it means and how to fix it.', 'vulopilot')}
-				/>
+				>
+					{__('Choose one from the list to see what it means and how to fix it.', 'vulopilot')}
+				</EmptyStateComponent>
 			</CardComponent>
 		);
 	}

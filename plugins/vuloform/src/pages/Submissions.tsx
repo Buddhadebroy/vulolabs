@@ -3,20 +3,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import {
-	DummyDataComponent,
-	BadgeComponent,
-	ColumnComponent,
-	ContainerComponent,
-	NavigatorHeaderComponent,
-	NoticeComponent,
-	PopupComponent,
-	ConfirmPopupComponent,
-	CardComponent,
-} from '@zyra/components';
+import { DummyDataComponent, BadgeComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, NoticeComponent, PopupComponent, ConfirmPopupComponent, CardComponent, EmptyStateComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
-import { EmptyState, } from '../components/ui';
 import { goToTab } from '../services/types';
 import { apiDelete, apiGet, apiPost } from '../services/api';
 import { errorMessage, notify } from '../services/notify';
@@ -593,15 +582,15 @@ const Submissions = () => {
 					<div className="zyra-page">
 						{error && (
 							<CardComponent>
-								<EmptyState
+								<EmptyStateComponent
 									icon="error"
-									tone="red"
 									title={__(
 										'Could not load submissions',
 										'vuloform'
 									)}
-									text={error}
-								/>
+								>
+									{error}
+								</EmptyStateComponent>
 							</CardComponent>
 						)}
 						{!error && forms && isEmpty && (

@@ -3,15 +3,14 @@ import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
 import { CardComponent, NoticeManager, SettingToggle, BadgeComponent } from '@zyra/components';
-import { ButtonInput } from '@zyra/inputs';
-import { Segmented } from '../../components/ui';
-import type { Tone } from '../../components/ui';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import {
 	formatWpDate,
 	formatWpTime,
 	isWpToday,
 } from '../../services/formatWpDate';
 import type { AutomationRow } from './automationsTypes';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 interface TriggerConfig {
 	frequency: string;
@@ -361,19 +360,23 @@ const BuiltinAutomationCard = ({
 				<span className="vp-auto-label">
 					{__('How often', 'vulopilot')}
 				</span>
-				<Segmented
+				<ToggleInput
+					wrapperClass="zyra-seg"
+					variant="filled"
 					size="sm"
-					label={__('How often', 'vulopilot')}
+					ariaLabel={__('How often', 'vulopilot')}
 					value={frequency}
-					onChange={setFrequency}
+					onChange={(next) => setFrequency(String(next))}
 					options={look.schedules}
 				/>
 				{'weekly' === frequency && (
-					<Segmented
+					<ToggleInput
+						wrapperClass="zyra-seg"
+						variant="filled"
 						size="sm"
-						label={__('Day of the week', 'vulopilot')}
+						ariaLabel={__('Day of the week', 'vulopilot')}
 						value={String(config.day_of_week ?? 1)}
-						onChange={setDay}
+						onChange={(next) => setDay(String(next))}
 						options={DAYS.map(({ value, label }) => ({
 							value,
 							label,

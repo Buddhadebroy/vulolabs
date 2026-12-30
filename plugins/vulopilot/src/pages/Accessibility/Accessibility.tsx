@@ -1,10 +1,9 @@
 /* global vulopilotAppLocalizer */
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
-import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, EmptyStateComponent } from '@zyra/components';
 import RunScanHeaderExtra from '../../components/RunScanHeaderExtra';
 import ProSample from '../../components/ProSample/ProSample';
-import { EmptyState } from '../../components/ui';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import './Accessibility.scss';
 import SectionedIssuesTable from '../Security/SectionedIssuesTable';
@@ -40,16 +39,17 @@ const AccessibilityHistorySample = () => {
 	if (vulopilotAppLocalizer.is_data_populated) {
 		return (
 			<CardComponent title={__('Score history', 'vulopilot')} titleIcon="analytics">
-				<EmptyState
+				<EmptyStateComponent
 					icon="module"
 					title={__('Turn on Accessibility Checks', 'vulopilot')}
-					text={__('Your daily score history appears here once the module is on.', 'vulopilot')}
 					action={
 						<a className="vp-a11y-btn" href="?page=vulopilot#&tab=settings&subtab=modules">
 							{__('Open modules', 'vulopilot')}
 						</a>
 					}
-				/>
+				>
+					{__('Your daily score history appears here once the module is on.', 'vulopilot')}
+				</EmptyStateComponent>
 			</CardComponent>
 		);
 	}

@@ -1,9 +1,9 @@
 import { __ } from '@wordpress/i18n';
 import EmptySample from '../../components/ProSample/EmptySample';
 
-import type { Tone } from '../../components/ui';
 import type { HistoryFilter } from '../../services/historyTypes';
 import { IconComponent } from '@zyra/components';
+import type { UiKitTone as Tone } from '@zyra/components';
 
 interface SampleRow {
 	time: string;

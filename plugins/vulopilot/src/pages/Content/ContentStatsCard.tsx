@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
 import { CardComponent, ButtonInput, BadgeComponent } from '@zyra/components';
-import { Segmented } from '../../components/ui';
+import { ToggleInput } from '@zyra/inputs';
 
 interface StatMetric {
 	current: number;
@@ -74,7 +74,15 @@ const ContentStatsCard = () => {
 				period
 			)}
 			action={
-				<Segmented size="sm" label={__('Period', 'vulopilot')} value={period} onChange={setPeriod} options={PERIODS} />
+				<ToggleInput
+					wrapperClass="zyra-seg"
+					variant="filled"
+					size="sm"
+					ariaLabel={__('Period', 'vulopilot')}
+					value={period}
+					onChange={(next) => setPeriod(String(next))}
+					options={PERIODS}
+				/>
 			}
 		>
 			<dl className="vp-cstats">

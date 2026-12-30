@@ -2,10 +2,10 @@
 import { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { ChartComponent, CardComponent, SkeletonComponent, BadgeComponent } from '@zyra/components';
-import { EmptyState, Segmented, scoreTone } from '../../components/ui';
+import { ChartComponent, CardComponent, SkeletonComponent, BadgeComponent, EmptyStateComponent, scoreTone } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
+import { ToggleInput } from '@zyra/inputs';
 
 interface Snapshot {
 	snapshot_date: string;
@@ -109,12 +109,12 @@ const SpeedTrendCard = () => {
 		chart = <SkeletonComponent variant="rectangular" height={12} />;
 	} else if (0 === snapshots.length) {
 		chart = (
-			<EmptyState
-				compact
+			<EmptyStateComponent
 				icon="analytics"
 				title={__('No history yet', 'vulopilot')}
-				text={__('Your daily speed score starts with your first speed test.', 'vulopilot')}
-			/>
+			>
+				{__('Your daily speed score starts with your first speed test.', 'vulopilot')}
+			</EmptyStateComponent>
 		);
 	} else {
 		chart = (
@@ -154,7 +154,15 @@ const SpeedTrendCard = () => {
 				__('Your speed score, and what real visitors experienced, over the last %d days.', 'vulopilot'),
 				days
 			)}
-			action={<Segmented size="sm" label={__('Period', 'vulopilot')} value={period} onChange={setPeriod} options={PERIODS} />}
+			action={<ToggleInput
+				wrapperClass="zyra-seg"
+				variant="filled"
+				size="sm"
+				ariaLabel={__('Period', 'vulopilot')}
+				value={period}
+				onChange={(next) => setPeriod(String(next))}
+				options={PERIODS}
+			/>}
 		>
 			<div className="vp-speed-chart">{chart}</div>
 			<dl className="vp-speed-figures">

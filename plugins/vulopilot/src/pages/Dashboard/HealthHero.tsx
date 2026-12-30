@@ -1,9 +1,8 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ButtonInput } from '@zyra/inputs';
-import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent } from '@zyra/components';
+import { StatusRowListComponent, SkeletonComponent, ScoreRingComponent, scoreTone } from '@zyra/components';
 import type { StatusRowTone } from '@zyra/components';
-import { scoreTone } from '../../components/ui';
 import { getAreaScores, getRating, getRatingSummary } from './scoring';
 import type { DashboardSummary } from '../../dashboard-widgets/types';
 

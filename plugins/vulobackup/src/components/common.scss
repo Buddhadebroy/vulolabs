@@ -215,18 +215,6 @@
 	align-items: start;
 	gap: 0.75rem;
 }
-.vulobackup-switch-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-}
-.vulobackup-switch-text {
-	display: flex;
-	flex-direction: column;
-	gap: 0.125rem;
-	min-width: 0;
-}
 // One notification or webhook in the form settings: a line that opens to edit.
 .vulobackup-item {
 	border: 0.063rem solid $border-color;
@@ -373,26 +361,6 @@
 		color: $sub-text-color;
 	}
 }
-.vulobackup-sections {
-	background: $background-white;
-}
-.vulobackup-section-action {
-	margin-top: 0.75rem;
-}
-.vulobackup-sections .typography-desc {
-	overflow-wrap: anywhere;
-}
-// A switch or notice that spans the settings column.
-.vulobackup-wide {
-	width: 100%;
-}
-.vulobackup-wide .vulobackup-switch-row {
-	width: 100%;
-	box-sizing: border-box;
-	padding: 0.75rem 1rem;
-	border: 0.063rem solid $border-color;
-	border-radius: 0.5rem;
-}
 // A short caution inside a section, with a link to where it is resolved.
 .vulobackup-note {
 	margin: 0;
@@ -441,12 +409,12 @@
 	margin: 0;
 }
 // Blocks inside a settings section that take its whole width.
-.vulobackup-wide > .vulobackup-subhead,
-.vulobackup-wide > .vulobackup-item,
-.vulobackup-wide > .vulobackup-checks,
-.vulobackup-wide > .vulobackup-detail,
-.vulobackup-wide > .vulobackup-empty,
-.vulobackup-wide > details {
+.settings-wide > .vulobackup-subhead,
+.settings-wide > .vulobackup-item,
+.settings-wide > .vulobackup-checks,
+.settings-wide > .vulobackup-detail,
+.settings-wide > .vulobackup-empty,
+.settings-wide > details {
 	flex: 1 1 100%;
 	width: 100%;
 	min-width: 0;
