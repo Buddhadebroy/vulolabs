@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
-import { CardComponent } from '@zyra/components';
+import { CardComponent, DummyDataComponent } from '@zyra/components';
 import { ButtonInput, SelectInput } from '@zyra/inputs';
-import { useContentGate } from '../../services/useContentGate';
+import { useAiCredits } from '../../services/useAiCredits';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import type { ComponentType } from 'react';
 import type { AeoPageRow } from './useAeoPageAnalysis';
@@ -18,8 +18,7 @@ const AeoEngineTestingCard = ({ isActive, pages }: AeoEngineTestingCardProps) =>
 	const Panel = useFilterSlot<ComponentType<{ pages: AeoPageRow[] }>>(
 		'vulopilot_aeo_engine_testing_panel'
 	);
-
-	const { wrap } = useContentGate('answer-engine-optimization', isActive);
+	const { status } = useAiCredits();
 
 	const dummyContent = (
 		<div className="aeo-engine-testing-controls">
@@ -55,7 +54,15 @@ const AeoEngineTestingCard = ({ isActive, pages }: AeoEngineTestingCardProps) =>
 						)
 			}
 		>
-			{wrap(Panel ? <Panel pages={pages} /> : dummyContent, dummyContent)}
+			<DummyDataComponent
+				variant="banner"
+				sample={dummyContent}
+				isAiConnected={Boolean(status?.connected)}
+				moduleName="answer-engine-optimization"
+				isModuleActive={isActive}
+			>
+				{Panel ? <Panel pages={pages} /> : dummyContent}
+			</DummyDataComponent>
 		</CardComponent>
 	);
 };

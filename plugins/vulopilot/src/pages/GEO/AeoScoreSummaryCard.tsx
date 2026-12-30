@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { CardComponent, TypographyComponent } from '@zyra/components';
-import { useContentGate } from '../../services/useContentGate';
+import { CardComponent, DummyDataComponent, TypographyComponent } from '@zyra/components';
+import { useAiCredits } from '../../services/useAiCredits';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import type { ComponentType } from 'react';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -48,14 +48,13 @@ const dummyContent = (
 );
 
 /**
- * "AEO Score" - card shell only, same `useContentGate`/`useFilterSlot` pattern AeoCitationCoverageCard.tsx/AeoEngineTestingCard.tsx already use.
+ * "AEO Score" - card shell only, same `DummyDataComponent`/`useFilterSlot` pattern AeoCitationCoverageCard.tsx/AeoEngineTestingCard.tsx already use.
  */
 const AeoScoreSummaryCard = ({ isActive, ...panelProps }: AeoScoreSummaryCardProps) => {
 	const Panel = useFilterSlot<ComponentType<AeoScoreSummaryPanelProps>>(
 		'vulopilot_aeo_score_summary_panel'
 	);
-
-	const { wrap } = useContentGate('answer-engine-optimization', isActive);
+	const { status } = useAiCredits();
 
 	return (
 		<CardComponent
@@ -67,7 +66,15 @@ const AeoScoreSummaryCard = ({ isActive, ...panelProps }: AeoScoreSummaryCardPro
 			)}
 			isLoading={panelProps.isLoading || undefined}
 		>
-			{wrap(Panel ? <Panel {...panelProps} /> : dummyContent, dummyContent)}
+			<DummyDataComponent
+				variant="banner"
+				sample={dummyContent}
+				isAiConnected={Boolean(status?.connected)}
+				moduleName="answer-engine-optimization"
+				isModuleActive={isActive}
+			>
+				{Panel ? <Panel {...panelProps} /> : dummyContent}
+			</DummyDataComponent>
 		</CardComponent>
 	);
 };

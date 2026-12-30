@@ -85,7 +85,7 @@ const BusinessNameDetailsPanel = ({
 						{
 							text: __('View Source/Evidence', 'vulopilot'),
 							icon: 'external',
-							color: 'border-primary',
+							color: 'secondary',
 							onClick: () => window.open(vulopilotAppLocalizer.site_url, '_blank'),
 						},
 						{
@@ -196,7 +196,7 @@ const BusinessNameDetailsPanel = ({
 													{
 														text: __('View Details', 'vulopilot'),
 														icon: 'external',
-														color: 'border-primary',
+														color: 'secondary',
 														onClick: () =>
 															window.open(source.url as string, '_blank'),
 													},

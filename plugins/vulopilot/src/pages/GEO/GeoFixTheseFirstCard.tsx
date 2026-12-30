@@ -102,7 +102,7 @@ const GeoFixTheseFirstCard = ({
 									{
 										text: __('View', 'vulopilot'),
 										icon: 'eye',
-										color: 'text-primary',
+										color: 'secondary',
 										onClick: () => onSelectScanner(group.scanner_id),
 									},
 								]}

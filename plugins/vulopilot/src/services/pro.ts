@@ -1,7 +1,9 @@
 /* global vulopilotAppLocalizer */
+import { createElement } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import type { ProConfig, ProFeature } from '@zyra/core';
 import MODULES_CATALOG, { isModuleCatalogEntry } from '../components/Modules';
+import { VuloCloudPopup } from '../components/VuloCloud';
 
 /** Module catalog keyed by id for lookup below. */
 const MODULE_CATALOG_BY_ID = new Map(
@@ -50,7 +52,7 @@ const PRO_HIGHLIGHTS = [
 	__('Custom and AI automations', 'vulopilot'),
 ];
 
-/** What zyra's ProPopupComponent shows for this plugin. A function, as the localizer is read when it is called. */
+/** What zyra's ProPopupComponent and DummyDataComponent show for this plugin. A function, as the localizer is read when it is called. */
 export const getProConfig = (): ProConfig => ({
 	features: PRO_FEATURES,
 	highlights: PRO_HIGHLIGHTS,
@@ -58,6 +60,19 @@ export const getProConfig = (): ProConfig => ({
 		name: MODULE_CATALOG_BY_ID.get(id)?.name,
 		icon: resolveModuleIcon(id),
 	}),
+	ai: {
+		title: __('Connect to VuloCloud', 'vulopilot'),
+		description: __('Connect your account to see real, live data here.', 'vulopilot'),
+		popup: createElement(VuloCloudPopup),
+	},
+	dummyData: {
+		pro: __('Pro', 'vulopilot'),
+		sample: __('Sample', 'vulopilot'),
+		bannerNote: __('This is dummy data for visualization purposes only.', 'vulopilot'),
+		bannerTitle: __('Available with VuloPilot Pro', 'vulopilot'),
+		bannerDescription: __('Unlock the full VuloPilot toolkit', 'vulopilot'),
+		bannerUpgrade: __('Unlock with Pro', 'vulopilot'),
+	},
 	pluginsUrl: `${vulopilotAppLocalizer.admin_url.replace(/admin\.php.*/, '')}plugins.php`,
 	labels: {
 		pill: __('VuloPilot Pro', 'vulopilot'),

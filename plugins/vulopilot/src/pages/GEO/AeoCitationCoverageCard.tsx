@@ -1,6 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, ColumnComponent } from '@zyra/components';
-import { useContentGate } from '../../services/useContentGate';
+import { CardComponent, ColumnComponent, DummyDataComponent } from '@zyra/components';
+import { useAiCredits } from '../../services/useAiCredits';
 import { useFilterSlot } from '../../services/useFilterSlot';
 import type { ComponentType } from 'react';
 
@@ -12,12 +12,11 @@ interface AeoCitationCoverageCardProps {
 /** Card shell only. */
 const AeoCitationCoverageCard = ({ isActive }: AeoCitationCoverageCardProps) => {
 	const Panel = useFilterSlot<ComponentType>('vulopilot_aeo_citation_coverage_panel');
+	const { status } = useAiCredits();
 
 	const badges = [
 		{ text: __('Simulated Citation Checks', 'vulopilot'), color: 'primary' },
 	];
-
-	const { wrap } = useContentGate('answer-engine-optimization', isActive);
 
 	const dummyContent = (
 		<>
@@ -46,7 +45,15 @@ const AeoCitationCoverageCard = ({ isActive }: AeoCitationCoverageCardProps) => 
 				)}
 				badges={badges}
 			>
-				{wrap(Panel ? <Panel /> : dummyContent, dummyContent)}
+				<DummyDataComponent
+					variant="banner"
+					sample={dummyContent}
+					isAiConnected={Boolean(status?.connected)}
+					moduleName="answer-engine-optimization"
+					isModuleActive={isActive}
+				>
+					{Panel ? <Panel /> : dummyContent}
+				</DummyDataComponent>
 			</CardComponent>
 		</ColumnComponent>
 	);

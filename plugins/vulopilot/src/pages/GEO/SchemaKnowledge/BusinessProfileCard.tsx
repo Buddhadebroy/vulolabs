@@ -461,7 +461,7 @@ const BusinessProfileCard = () => {
 															{
 																text: __('Edit', 'vulopilot'),
 																rightIcon: 'edit',
-																color: 'text-primary',
+																color: 'secondary',
 																onClick: () =>
 																	window.open(editUrl, '_self'),
 															},
@@ -515,7 +515,7 @@ const BusinessProfileCard = () => {
 															{
 																text: __('Edit', 'vulopilot'),
 																rightIcon: 'edit',
-																color: 'text-primary',
+																color: 'secondary',
 																onClick: () => window.open(editUrl, '_self'),
 															},
 														]}

@@ -192,7 +192,7 @@ const GeoAeoPageAnalysisPanel = ({
 						buttons={[
 							{
 								icon: 'edit',
-								color: 'border-green',
+								color: 'secondary',
 								text: __('Edit', 'vulopilot'),
 								onClick: () => {
 									window.location.href = page.edit_link;
@@ -200,7 +200,7 @@ const GeoAeoPageAnalysisPanel = ({
 							},
 							{
 								icon: 'eye',
-								color: 'border-blue',
+								color: 'secondary',
 								text: __('View', 'vulopilot'),
 								disabled: !page.permalink,
 								onClick: () => {

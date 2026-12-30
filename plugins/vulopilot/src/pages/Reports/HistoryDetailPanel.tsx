@@ -314,7 +314,7 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 											{
 												text: __('View', 'vulopilot'),
 												icon: 'eye',
-												color: 'text-primary',
+												color: 'secondary',
 												onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
 											},
 										]}
@@ -353,7 +353,7 @@ const HistoryDetailPanel: React.FC<HistoryDetailPanelProps> = ({
 												{
 													text: __('View', 'vulopilot'),
 													icon: 'eye',
-													color: 'text-primary',
+													color: 'secondary',
 													onClick: () => window.open(page.edit_link ?? undefined, '_blank', 'noopener,noreferrer'),
 												},
 											]}
