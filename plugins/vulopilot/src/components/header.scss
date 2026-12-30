@@ -99,7 +99,7 @@
 		border-color: color-mix(in srgb, $theme-color 35%, $background-white);
 	}
 }
-.vp-credits {
+.credits {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -147,12 +147,12 @@
 	}
 	&.is-empty {
 		@include credits-tone($color-error, $color-error-soft);
-		.vp-credits-bolt {
+		.credits-bolt {
 			background: $color-error;
 		}
 	}
 }
-.vp-credits-bolt {
+.credits-bolt {
 	display: inline-grid;
 	flex: none;
 	place-items: center;

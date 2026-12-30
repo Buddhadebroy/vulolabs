@@ -1,19 +1,19 @@
 @use '../../components/config.scss' as *;
-// ---- History (HistoryTab, HistoryTimeline): the filter pills are AI Copilot's `vp-tabs` (copilot.scss). ----
-.vp-history-toolbar {
+// ---- History (HistoryTab, HistoryTimeline): the filter pills are AI Copilot's `page-tabs` (copilot.scss). ----
+.history-filter-bar {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
 	padding: 0 0 1rem;
 	border-bottom: 1px solid $border-color-soft;
 }
-.vp-history-filters {
+.history-filters {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.625rem;
 }
-.vp-history-search {
+.history-search {
 	display: flex;
 	flex: 1 1 14rem;
 	align-items: center;
@@ -45,17 +45,17 @@
 		border-color: $theme-color;
 	}
 }
-.vp-history-detail {
+.history-detail {
 	position: sticky;
 	top: 2.5rem;
 }
 // ---- The timeline ----
-.vp-hist {
+.hist {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-.vp-hist-day {
+.hist-day {
 	h4 {
 		margin: 0 0 0.5rem;
 		font-size: 0.75rem;
@@ -76,7 +76,7 @@
 		margin: 0;
 	}
 }
-.vp-hist-row {
+.hist-row {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
@@ -104,14 +104,14 @@
 		box-shadow: inset 3px 0 0 $theme-color;
 	}
 }
-.vp-hist-time {
+.hist-time {
 	flex: none;
 	width: 2.75rem;
 	font-size: 0.75rem;
 	font-variant-numeric: tabular-nums;
 	color: $text-color-faint;
 }
-.vp-hist-main {
+.hist-main {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -133,7 +133,7 @@
 		color: $sub-text-color;
 	}
 }
-.vp-hist-result {
+.hist-result {
 	flex: none;
 	font-size: 0.75rem;
 	font-weight: 600;
@@ -142,13 +142,13 @@
 		color: $color-warning;
 	}
 }
-.vp-hist-go {
+.hist-go {
 	flex: none;
 	font-size: 0.625rem;
 	color: $text-color-faint;
 }
 // A scan: the checks that found something as chips; opens to every check.
-.vp-hist-chips {
+.hist-chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.3125rem;
@@ -171,7 +171,7 @@
 		font-weight: 700;
 	}
 }
-.vp-hist-toggle {
+.hist-toggle {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -179,25 +179,25 @@
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: $theme-color;
-	.vp-hist-caret {
+	.hist-caret {
 		font-size: 0.875rem;
 		transition: transform 0.15s;
 	}
-	.is-open & .vp-hist-caret {
+	.is-open & .hist-caret {
 		transform: rotate(180deg);
 	}
 }
-.vp-hist-run {
-	&.is-open > .vp-hist-row,
-	&.has-selected > .vp-hist-row {
+.hist-run {
+	&.is-open > .hist-row,
+	&.has-selected > .hist-row {
 		border-color: color-mix(in srgb, $theme-color 18%, $background-white);
 	}
-	&.is-open > .vp-hist-row {
+	&.is-open > .hist-row {
 		border-bottom-right-radius: 0;
 		border-bottom-left-radius: 0;
 	}
 }
-.vp-hist-checks {
+.hist-checks {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.25rem 0.75rem;
@@ -257,11 +257,11 @@
 		color: $color-warning;
 	}
 }
-.vp-hist-more {
+.hist-more {
 	align-self: center;
 	margin: 0;
 }
-.vp-hist-sample {
+.hist-sample {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -272,7 +272,7 @@
 		margin: 0;
 	}
 }
-.vp-hist-checks .vp-hist-checks-more {
+.hist-checks .hist-checks-more {
 	grid-column: 1 / -1;
 	button {
 		justify-content: center;

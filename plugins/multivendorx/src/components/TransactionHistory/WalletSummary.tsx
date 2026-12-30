@@ -147,28 +147,28 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 
 	return (
 		<CardComponent>
-			<div className="mvx-wallet-hero">
-				<span className="mvx-wallet-hero-icon" aria-hidden="true">
+			<div className="wallet-hero">
+				<span className="wallet-hero-icon" aria-hidden="true">
 					<i className="adminfont-wallet" />
 				</span>
-				<div className="mvx-wallet-hero-text">
-					<span className="mvx-wallet-label">
+				<div className="wallet-hero-text">
+					<span className="wallet-label">
 						{__('Available to pay out', 'dc-woocommerce-multi-vendor')}
 					</span>
-					<strong className="mvx-wallet-amount">
+					<strong className="wallet-amount">
 						{isLoading ? (
 							<SkeletonComponent width={8} />
 						) : (
 							formatCurrency(available)
 						)}
 					</strong>
-					<p className="mvx-wallet-hint">
+					<p className="wallet-hint">
 						{isLoading ? <SkeletonComponent width={14} /> : balanceHint}
 					</p>
 				</div>
 				<ButtonInput
 					type="button"
-					color="secondary" className="mvx-wallet-payout"
+					color="secondary" className="wallet-payout"
 					onClick={onPayOut}
 					disabled={isLoading || available <= 0}
 				>
@@ -177,27 +177,27 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 				</ButtonInput>
 			</div>
 
-			<dl className="mvx-wallet-stats">
+			<dl className="wallet-stats">
 				{stats.map((stat) => (
-					<div className="mvx-wallet-stat" key={stat.label}>
+					<div className="wallet-stat" key={stat.label}>
 						<dt>
-							<span className="mvx-wallet-stat-icon" aria-hidden="true">
+							<span className="wallet-stat-icon" aria-hidden="true">
 								<i className={`adminfont-${stat.icon}`} />
 							</span>
 							{stat.label}
 						</dt>
 						<dd
-							className={`mvx-wallet-stat-value${stat.isEmpty ? ' is-empty' : ''}`}
+							className={`wallet-stat-value${stat.isEmpty ? ' is-empty' : ''}`}
 						>
 							{isLoading ? <SkeletonComponent width={5} /> : stat.value}
 						</dd>
-						<dd className="mvx-wallet-stat-hint">{stat.hint}</dd>
+						<dd className="wallet-stat-hint">{stat.hint}</dd>
 					</div>
 				))}
 			</dl>
 
 			{freeWithdrawals > 0 && lastPayout && (
-				<p className="mvx-wallet-foot">
+				<p className="wallet-foot">
 					<i className="adminfont-calendar" aria-hidden="true" />
 					{sprintf(
 						/* translators: 1: last payout amount, 2: its date. */

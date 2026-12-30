@@ -271,7 +271,7 @@ const DashboardTab: React.FC<object> = () => {
 				'moowoodle'
 			)}
 			action={
-				<span className="mw-dash-pro-cta">
+				<span className="dash-pro-cta">
 					<span>
 						{__('15-day money-back guarantee', 'moowoodle')}
 					</span>
@@ -287,7 +287,7 @@ const DashboardTab: React.FC<object> = () => {
 			}
 		>
 			<FeatureHighlightListComponent
-				className="mw-dash-pro-features"
+				className="dash-pro-features"
 				items={PRO_FEATURES.map((feature) => ({
 					id: feature.title,
 					icon: feature.icon,
@@ -331,7 +331,7 @@ const DashboardTab: React.FC<object> = () => {
 				'moowoodle'
 			)}
 		>
-			<div className="mw-dash-help-groups">
+			<div className="dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'moowoodle')}</h3>
 					<LinkRowListComponent

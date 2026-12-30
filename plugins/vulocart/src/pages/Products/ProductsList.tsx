@@ -566,7 +566,7 @@ function Thumb({ row, large = false }: { row: ProductRow; large?: boolean }) {
 	const image = (metaOf(row).featured_image as { url?: string } | null | undefined)?.url;
 
 	return (
-		<span className={`vc-prod-thumb${large ? ' is-large' : ''}${image ? '' : ' is-empty'}`} style={image ? undefined : { background: TILES[Number(row.id) % TILES.length] }} aria-hidden="true">
+		<span className={`prod-thumb${large ? ' is-large' : ''}${image ? '' : ' is-empty'}`} style={image ? undefined : { background: TILES[Number(row.id) % TILES.length] }} aria-hidden="true">
 			{image ? (
 				<img src={image} alt="" loading="lazy" />
 			) : (
@@ -587,26 +587,26 @@ function Stock({ row, compact = false }: { row: ProductRow; compact?: boolean })
 	const quantity = Number(meta.stock_quantity);
 
 	if ('out_of_stock' === meta.stock_status || (tracked && quantity <= 0)) {
-		return <span className="vc-stock is-out">{__('Out of stock', 'vulocart')}</span>;
+		return <span className="stock-cell is-out">{__('Out of stock', 'vulocart')}</span>;
 	}
 
 	if (tracked && quantity <= threshold) {
 		return (
-			<span className="vc-stock is-low">
+			<span className="stock-cell is-low">
 				{compact ? sprintf(/* translators: %d: units. */ __('%d left · Low', 'vulocart'), quantity) : sprintf(/* translators: %d: units. */ __('%d · Low', 'vulocart'), quantity)}
 			</span>
 		);
 	}
 
 	if (tracked) {
-		return <span className="vc-stock">{compact ? sprintf(/* translators: %d: units. */ __('%d in stock', 'vulocart'), quantity) : quantity}</span>;
+		return <span className="stock-cell">{compact ? sprintf(/* translators: %d: units. */ __('%d in stock', 'vulocart'), quantity) : quantity}</span>;
 	}
 
 	if ('backorder' === meta.stock_status) {
-		return <span className="vc-stock is-muted">{__('On backorder', 'vulocart')}</span>;
+		return <span className="stock-cell is-muted">{__('On backorder', 'vulocart')}</span>;
 	}
 
-	return <span className="vc-stock is-muted">{__('Not tracked', 'vulocart')}</span>;
+	return <span className="stock-cell is-muted">{__('Not tracked', 'vulocart')}</span>;
 }
 
 export function ProductsList({ status: initialStatus = null }: { status?: string | null } = {}) {
@@ -951,18 +951,18 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 
 				// The photo, the name (a star when featured), then SKU and type: enough to tell rows apart at a glance.
 				return (
-					<a className="vc-prod" href={editLink(product)}>
+					<a className="prod" href={editLink(product)}>
 						<Thumb row={product} />
-						<span className="vc-prod-text">
-							<span className="vc-prod-title">
+						<span className="prod-text">
+							<span className="prod-title">
 								{String(product.title)}
 								{!!metaOf(product).featured && (
-									<span className="vc-prod-star" title={__('Featured', 'vulocart')}>
+									<span className="prod-star" title={__('Featured', 'vulocart')}>
 										★
 									</span>
 								)}
 							</span>
-							<span className="vc-prod-sub">
+							<span className="prod-sub">
 								{product.sku ? String(product.sku) : __('No SKU', 'vulocart')} · {typeLabel(product.type)}
 							</span>
 						</span>
@@ -975,7 +975,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 			render: (row?: TableRow) => {
 				const status = String(row?.status ?? '');
 
-				return <span className={`vc-status is-${status}`}>{STATUS_LABELS[status] ?? status}</span>;
+				return <span className={`status-chip is-${status}`}>{STATUS_LABELS[status] ?? status}</span>;
 			},
 		},
 		stock: {
@@ -987,7 +987,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 			render: (row?: TableRow) => {
 				const names = row ? categoryNames(row as ProductRow) : [];
 
-				return names.length ? <span className="vc-muted-cell">{names.join(', ')}</span> : <span className="vc-muted-cell">—</span>;
+				return names.length ? <span className="muted-cell">{names.join(', ')}</span> : <span className="muted-cell">—</span>;
 			},
 		},
 		price: {
@@ -996,9 +996,9 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 			isNumeric: true,
 			render: (row?: TableRow) =>
 				row?.price !== null && row?.price !== undefined ? (
-					<strong className="vc-price">{formatMoney(Number(row.price), row.currency as string | null)}</strong>
+					<strong className="price-cell">{formatMoney(Number(row.price), row.currency as string | null)}</strong>
 				) : (
-					<span className="vc-muted-cell">{__('No price', 'vulocart')}</span>
+					<span className="muted-cell">{__('No price', 'vulocart')}</span>
 				),
 		},
 		actions: {
@@ -1134,21 +1134,21 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 				/>
 
 				{/* Statuses and views in one row; a saved view keeps its own filters (TableCard can't show them in its pills). */}
-				<div className="vc-pills-row">
-					<div className="vc-pills" role="tablist" aria-label={__('Views', 'vulocart')}>
+				<div className="pills-row">
+					<div className="pills" role="tablist" aria-label={__('Views', 'vulocart')}>
 						{pills
 							.filter((pill) => pill.always || pill.id === activeView || (counts[pill.id] ?? 0) > 0)
 							.map((pill) => (
-								<span key={pill.id} className={`vc-pill${pill.id === activeView ? ' is-active' : ''}`}>
+								<span key={pill.id} className={`view-pill${pill.id === activeView ? ' is-active' : ''}`}>
 									<ButtonInput unstyled type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
-										{pill.dot && <i className={`vc-pill-dot is-${pill.dot}`} aria-hidden="true" />}
+										{pill.dot && <i className={`pill-dot is-${pill.dot}`} aria-hidden="true" />}
 										{pill.label}
-										{undefined !== counts[pill.id] && <span className="vc-pill-count">{counts[pill.id]}</span>}
+										{undefined !== counts[pill.id] && <span className="pill-count">{counts[pill.id]}</span>}
 									</ButtonInput>
 									{pill.saved && (
 										<ButtonInput unstyled
 											type="button"
-											className="vc-pill-remove"
+											className="view-pill-remove"
 											aria-label={sprintf(/* translators: %s: view name. */ __('Delete the saved view %s', 'vulocart'), pill.label)}
 											onClick={() => deleteSavedView(pill.label)}
 										>
@@ -1164,7 +1164,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 						)}
 					</div>
 
-					<div className="vc-layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
+					<div className="layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
 						<ButtonInput unstyled type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
 							{__('List', 'vulocart')}
 						</ButtonInput>
@@ -1219,7 +1219,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 					/>
 				) : (
 					<>
-						<label className="vc-grid-search">
+						<label className="grid-search">
 							<i className="adminfont-search" aria-hidden="true" />
 							<input
 								type="search"
@@ -1229,25 +1229,25 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 								onChange={(event) => searchGrid(event.target.value)}
 							/>
 						</label>
-						{!isLoading && !visibleRows.length && gridSearch && <p className="vc-prod-grid-more">{__('Nothing matches. Try another search.', 'vulocart')}</p>}
-						<ul className={`vc-prod-grid${isLoading ? ' is-loading' : ''}`}>
+						{!isLoading && !visibleRows.length && gridSearch && <p className="prod-grid-more">{__('Nothing matches. Try another search.', 'vulocart')}</p>}
+						<ul className={`prod-grid${isLoading ? ' is-loading' : ''}`}>
 							{visibleRows.map((row) => (
-								<li key={String(row.id)} className="vc-prod-card">
-									<a className="vc-prod-card-link" href={editLink(row)}>
+								<li key={String(row.id)} className="prod-card">
+									<a className="prod-card-link" href={editLink(row)}>
 										<Thumb row={row} large />
-										<span className={`vc-status is-${String(row.status)} is-badge`}>{STATUS_LABELS[String(row.status)] ?? String(row.status)}</span>
-										{!!metaOf(row).featured && <span className="vc-prod-featured">★ {__('Featured', 'vulocart')}</span>}
-										<span className="vc-prod-card-body">
-											<span className="vc-prod-title">{String(row.title)}</span>
-											<span className="vc-prod-card-line">
-												<strong className="vc-price">
+										<span className={`status-chip is-${String(row.status)} is-badge`}>{STATUS_LABELS[String(row.status)] ?? String(row.status)}</span>
+										{!!metaOf(row).featured && <span className="prod-featured">★ {__('Featured', 'vulocart')}</span>}
+										<span className="prod-card-body">
+											<span className="prod-title">{String(row.title)}</span>
+											<span className="prod-card-line">
+												<strong className="price-cell">
 													{null !== row.price && undefined !== row.price ? formatMoney(Number(row.price), row.currency as string | null) : __('No price', 'vulocart')}
 												</strong>
 												<Stock row={row} compact />
 											</span>
 										</span>
 									</a>
-									<span className="vc-prod-card-actions">
+									<span className="prod-card-actions">
 										{rowActions.map((action) => (
 											<ButtonInput unstyled
 												key={action.label}
@@ -1262,7 +1262,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									</span>
 								</li>
 							))}
-							<li className="vc-prod-card is-add">
+							<li className="prod-card is-add">
 								<a href="admin.php?page=products&action=add">
 									<span aria-hidden="true">+</span>
 									{__('Add product', 'vulocart')}
@@ -1272,7 +1272,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 					</>
 				)}
 				{'grid' === layout && totalRows > rows.length && (
-					<p className="vc-prod-grid-more">
+					<p className="prod-grid-more">
 						{sprintf(/* translators: 1: products shown, 2: all products. */ __('Showing %1$d of %2$d. Switch to the list to page through and filter.', 'vulocart'), rows.length, totalRows)}
 					</p>
 				)}

@@ -148,6 +148,14 @@ const PendingWithdrawal: React.FC<object> = () => {
 			}}
 			sample={
 				<TableCard
+					title={__(
+						'Withdrawals waiting for approval',
+						'dc-woocommerce-multi-vendor'
+					)}
+					description={__(
+						'Approve a request to pay the store from its wallet.',
+						'dc-woocommerce-multi-vendor'
+					)}
 					headers={headers}
 					variant="transparent"
 					hideHeader={false}
@@ -193,6 +201,14 @@ const PendingWithdrawal: React.FC<object> = () => {
 			}}
 		>
 			<TableCard
+				title={__(
+					'Withdrawals waiting for approval',
+					'dc-woocommerce-multi-vendor'
+				)}
+				description={__(
+					'Approve a request to pay the store from its wallet.',
+					'dc-woocommerce-multi-vendor'
+				)}
 				headers={headers}
 				variant="transparent"
 				hideHeader={false}

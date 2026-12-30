@@ -25,7 +25,7 @@ export const ScoreRing = ({
 	size?: 'md' | 'lg';
 }) => (
 	<span
-		className={`vp-score-ring is-${bandFor(score)} is-${size}`}
+		className={`score-ring-chart is-${bandFor(score)} is-${size}`}
 		style={{ '--vp-ring-score': Math.max(0, Math.min(100, score)) } as CSSProperties}
 		role="img"
 		aria-label={sprintf(
@@ -68,24 +68,24 @@ interface ScoreBreakdownProps {
  * with its own colour, its score, the change and a bar. Rows open their part when they have an `onClick`.
  */
 const ScoreBreakdown = ({ score, ratingLabel, summary, rows, stats }: ScoreBreakdownProps) => (
-	<div className="vp-breakdown">
-		<div className="vp-breakdown-main">
-			<div className="vp-breakdown-score">
+	<div className="breakdown">
+		<div className="breakdown-main">
+			<div className="breakdown-score">
 				<ScoreRing score={score} label={ratingLabel} />
 				<p>{summary}</p>
 			</div>
-			<ul className="vp-breakdown-rows">
+			<ul className="breakdown-rows">
 				{rows.map((row) => {
 					const body = (
 						<>
-							<span className="vp-breakdown-icon" aria-hidden="true">
+							<span className="breakdown-icon" aria-hidden="true">
 								<i className={`adminfont-${row.icon}`} />
 							</span>
-							<span className="vp-breakdown-name">
+							<span className="breakdown-name">
 								{row.title}
 								{row.sub && <small>{row.sub}</small>}
 							</span>
-							<span className="vp-breakdown-value">
+							<span className="breakdown-value">
 								{null === row.score ? (
 									row.status
 								) : (
@@ -101,7 +101,7 @@ const ScoreBreakdown = ({ score, ratingLabel, summary, rows, stats }: ScoreBreak
 								)}
 							</span>
 							{null !== row.score && (
-								<span className={`vp-breakdown-bar is-${bandFor(row.score)}`} aria-hidden="true">
+								<span className={`breakdown-bar is-${bandFor(row.score)}`} aria-hidden="true">
 									<i style={{ width: `${Math.max(0, Math.min(100, row.score))}%` }} />
 								</span>
 							)}
@@ -111,11 +111,11 @@ const ScoreBreakdown = ({ score, ratingLabel, summary, rows, stats }: ScoreBreak
 					return (
 						<li key={row.key}>
 							{row.onClick ? (
-								<ButtonInput unstyled type="button" className="vp-breakdown-row" onClick={row.onClick}>
+								<ButtonInput unstyled type="button" className="breakdown-row" onClick={row.onClick}>
 									{body}
 								</ButtonInput>
 							) : (
-								<div className="vp-breakdown-row">{body}</div>
+								<div className="breakdown-row">{body}</div>
 							)}
 						</li>
 					);
@@ -123,7 +123,7 @@ const ScoreBreakdown = ({ score, ratingLabel, summary, rows, stats }: ScoreBreak
 			</ul>
 		</div>
 		{stats && stats.length > 0 && (
-			<dl className="vp-breakdown-stats">
+			<dl className="breakdown-stats">
 				{stats.map((stat) => (
 					<div key={stat.label} className={stat.tone ? `is-${stat.tone}` : undefined}>
 						<dt>{stat.label}</dt>

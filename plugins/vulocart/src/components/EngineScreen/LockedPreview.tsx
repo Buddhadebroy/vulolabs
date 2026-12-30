@@ -52,17 +52,17 @@ export function LockedPreview( { preview }: { preview: PagePreview } ) {
 
 	return (
 		// `inert` keeps the sample out of tab order and clicks; spread because these React typings predate the attribute.
-		<div className="vc-locked-preview" aria-hidden="true" { ...( { inert: true } as Record< string, unknown > ) }>
+		<div className="locked-preview" aria-hidden="true" { ...( { inert: true } as Record< string, unknown > ) }>
 			{ preview.stats && (
-				<div className="vc-locked-stats">
+				<div className="locked-stats">
 					{ preview.stats.map( ( stat ) => (
-						<div className="vc-locked-stat" key={ stat.label }>
-							<span className="vc-locked-stat-label">
+						<div className="locked-stat" key={ stat.label }>
+							<span className="locked-stat-label">
 								<i className={ `adminfont-${ stat.icon }` } />
 								{ stat.label }
 							</span>
 							<strong>{ stat.value }</strong>
-							<span className="vc-locked-stat-hint">{ stat.hint }</span>
+							<span className="locked-stat-hint">{ stat.hint }</span>
 						</div>
 					) ) }
 				</div>

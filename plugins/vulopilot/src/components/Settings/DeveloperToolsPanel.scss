@@ -1,29 +1,29 @@
 @use '../config.scss' as *;
 // Settings → Developer Tools: a Maintenance card and a Danger zone card, rows laid out as on the other settings cards.
-.admin-main-wrapper.admin-main-wrapper .vp-tools {
+.admin-main-wrapper.admin-main-wrapper .tools-page {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
-	.vp-tool-row {
+	.tool-row {
 		display: grid;
 		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
 		gap: 0 1rem;
 		align-items: center;
 		padding: 0;
-		& + .vp-tool-row {
+		& + .tool-row {
 			padding-top: 1rem;
 			border-top: 1px solid $border-color-soft;
 		}
 		@media (width <= 782px) {
 			grid-template-columns: 2.25rem minmax(0, 1fr);
-			.vp-tool-control {
+			.tool-control {
 				grid-column: 2;
 				justify-content: flex-start;
 				margin-top: 0.75rem;
 			}
 		}
 	}
-	.vp-tool-icon {
+	.tool-icon {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -35,23 +35,23 @@
 		font-size: 1.125rem;
 		color: $theme-color;
 	}
-	.vp-tool-text {
+	.tool-text {
 		min-width: 0;
 		max-width: 40rem;
 	}
-	.vp-tool-title {
+	.tool-title {
 		font-size: 0.9375rem;
 		font-weight: 600;
 		line-height: 1.4;
 		color: $text-color;
 	}
-	.vp-tool-desc {
+	.tool-desc {
 		margin-top: 0.125rem;
 		font-size: 0.8125rem;
 		line-height: 1.5;
 		color: $sub-text-color;
 	}
-	.vp-tool-control {
+	.tool-control {
 		display: flex;
 		justify-content: flex-end;
 		min-width: 0;
@@ -61,12 +61,12 @@
 	}
 	// ---- Danger zone: red icon tiles and a red outlined reset button. ----
 	.is-danger {
-		.vp-tool-icon {
+		.tool-icon {
 			background: $color-error-soft;
 			color: $color-error;
 		}
 	}
-	.vp-danger-btn .admin-btn {
+	.danger-btn .admin-btn {
 		border: 1px solid color-mix(in srgb, $color-error 35%, $background-white);
 		background: $background-white;
 		color: $color-error;
@@ -80,8 +80,8 @@
 		}
 	}
 	// Asked to confirm: the button turns solid red until it is clicked again or the question times out.
-	.vp-danger-btn.is-confirming .admin-btn,
-	.vp-danger-btn.is-confirming .admin-btn:hover:not(:disabled) {
+	.danger-btn.is-confirming .admin-btn,
+	.danger-btn.is-confirming .admin-btn:hover:not(:disabled) {
 		border-color: $color-error;
 		background: $color-error;
 		color: $color-on-accent;

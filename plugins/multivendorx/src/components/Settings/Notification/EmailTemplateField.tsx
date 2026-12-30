@@ -277,7 +277,7 @@ const EmailTemplateField = ({
 
 	return (
 		<>
-			<div className="mvx-email-preview-frame">{previewFrameEl}</div>
+			<div className="email-preview-frame">{previewFrameEl}</div>
 
 			<ButtonInput
 				buttons={[

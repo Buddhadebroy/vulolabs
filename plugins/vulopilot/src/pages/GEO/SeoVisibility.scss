@@ -874,14 +874,14 @@
 }
 // Crawl & URLs → Overall Crawl Health: the line under each check is its result, in the quiet text colour.
 // Brand Visibility: Brand, Trust and Authority, each a card with its ring on the right.
-.admin-main-wrapper.admin-main-wrapper .vp-brand-scores {
+.admin-main-wrapper.admin-main-wrapper .brand-scores {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1rem;
 	@media (width <= 1100px) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.vp-brand-score {
+	.brand-score {
 		display: flex;
 		align-items: center;
 		gap: 1rem;
@@ -891,20 +891,20 @@
 		border-radius: 0.625rem;
 		background: $background-white;
 		box-shadow: $shadow-small;
-		&:nth-child(1) .vp-brand-score-icon {
+		&:nth-child(1) .brand-score-icon {
 			background: $theme-background-color;
 			color: $theme-color;
 		}
-		&:nth-child(2) .vp-brand-score-icon {
+		&:nth-child(2) .brand-score-icon {
 			background: $color-info-soft;
 			color: $color-info;
 		}
-		&:nth-child(3) .vp-brand-score-icon {
+		&:nth-child(3) .brand-score-icon {
 			background: color-mix(in srgb, $accent-color 10%, $background-white);
 			color: $accent-color;
 		}
 	}
-	.vp-brand-score-text {
+	.brand-score-text {
 		flex: 1;
 		min-width: 0;
 		h3 {
@@ -920,7 +920,7 @@
 			color: $sub-text-color;
 		}
 	}
-	.vp-brand-score-icon {
+	.brand-score-icon {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -928,7 +928,7 @@
 		height: 2.25rem;
 		border-radius: $border-radius-md;
 	}
-	.vp-brand-score-skel {
+	.brand-score-skel {
 		flex: 0 0 auto;
 		width: 6rem;
 		height: 6rem;
@@ -938,7 +938,7 @@
 }
 // ---- Business Identity & Schema ----
 // A numbered heading over each half of the page.
-.admin-main-wrapper.admin-main-wrapper .vp-schema-section {
+.admin-main-wrapper.admin-main-wrapper .schema-section {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
@@ -955,7 +955,7 @@
 		color: $sub-text-color;
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-schema-section-step {
+.admin-main-wrapper.admin-main-wrapper .schema-section-step {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -969,7 +969,7 @@
 	color: $theme-color;
 }
 // Business profile: the score and progress on the left, the checklist on the right.
-.admin-main-wrapper.admin-main-wrapper .vp-profile-hero {
+.admin-main-wrapper.admin-main-wrapper .profile-hero {
 	display: grid;
 	grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr);
 	gap: 2rem;
@@ -978,7 +978,7 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-hero-summary {
+.admin-main-wrapper.admin-main-wrapper .profile-hero-summary {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -995,7 +995,7 @@
 		color: $sub-text-color;
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-progress {
+.admin-main-wrapper.admin-main-wrapper .profile-progress {
 	width: 100%;
 	max-width: 16rem;
 	strong {
@@ -1004,7 +1004,7 @@
 		color: $text-color;
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-progress-bar {
+.admin-main-wrapper.admin-main-wrapper .profile-progress-bar {
 	display: block;
 	height: 0.4375rem;
 	margin-top: 0.5rem;
@@ -1018,7 +1018,7 @@
 		background: linear-gradient(90deg, $theme-color, $theme-color);
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-cta {
+.admin-main-wrapper.admin-main-wrapper .profile-cta {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
@@ -1035,7 +1035,7 @@
 		color: $color-on-accent;
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-checklist {
+.admin-main-wrapper.admin-main-wrapper .profile-checklist {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.625rem;
@@ -1062,7 +1062,7 @@
 		}
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-check-icon {
+.admin-main-wrapper.admin-main-wrapper .profile-check-icon {
 	display: inline-flex;
 	grid-row: 1 / span 2;
 	align-items: center;
@@ -1081,7 +1081,7 @@
 		color: $sub-text-color;
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-check-text {
+.admin-main-wrapper.admin-main-wrapper .profile-check-text {
 	display: flex;
 	grid-row: 1 / span 2;
 	flex-direction: column;
@@ -1103,7 +1103,7 @@
 		color: $text-color-faint;
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-check-state {
+.admin-main-wrapper.admin-main-wrapper .profile-check-state {
 	justify-self: end;
 	padding: 0.0625rem 0.5rem;
 	border-radius: 1rem;
@@ -1122,7 +1122,7 @@
 		color: $sub-text-color;
 	}
 }
-.admin-main-wrapper.admin-main-wrapper .vp-profile-check-action {
+.admin-main-wrapper.admin-main-wrapper .profile-check-action {
 	grid-column: 3;
 	justify-self: end;
 }

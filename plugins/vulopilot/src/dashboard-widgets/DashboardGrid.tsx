@@ -114,13 +114,13 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 
 	if (isLoading || isLayoutLoading) {
 		return (
-			<div className="vp-dash-grid">
+			<div className="dash-grid">
 				{widgets.slice(0, 4).map((widget) => {
 					const Widget = widget.component;
 					return (
 						<div
 							key={widget.id}
-							className="vp-dash-cell"
+							className="dash-cell"
 							style={{ gridColumn: `span ${spanOf(widget)}` }}
 						>
 							<Widget
@@ -154,7 +154,7 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 		return (
 			<div
 				key={widget.id}
-				className={`vp-dash-cell${isCustomizing ? ' is-customizing' : ''}`}
+				className={`dash-cell${isCustomizing ? ' is-customizing' : ''}`}
 				style={{ gridColumn: `span ${spanOf(widget)}` }}
 			>
 				<Widget
@@ -177,16 +177,16 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 					setList={handleReorder}
 					handle=".widget-drag-handle"
 					animation={150}
-					className="vp-dash-grid is-customizing"
+					className="dash-grid is-customizing"
 				>
 					{visible.map(renderWidgetCell)}
 				</ReactSortable>
 			) : (
-				<div className="vp-dash-grid">{visible.map(renderWidgetCell)}</div>
+				<div className="dash-grid">{visible.map(renderWidgetCell)}</div>
 			)}
 
 			{isCustomizing && hidden.length > 0 && (
-				<div className="vp-hidden-widgets">
+				<div className="hidden-widgets">
 					<span>{__('Hidden widgets', 'vulopilot')}</span>
 					{hidden.map((entry) => {
 						const widget = widgetsById.get(entry.id);

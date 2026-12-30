@@ -53,13 +53,13 @@ const IncidentReportsSample = () => (
 			text={__('Keep a record of every incident, from first sign to fix.', 'vulopilot')}
 			cta={__('Unlock incident reports', 'vulopilot')}
 		>
-			<ul className="vp-incidents">
+			<ul className="incidents">
 				{SAMPLE_INCIDENTS.map((incident) => (
 					<li key={incident.title}>
-						<span className={`vp-incident-sev is-${incident.severity}`}>{incident.label}</span>
+						<span className={`incident-sev is-${incident.severity}`}>{incident.label}</span>
 						<strong>{incident.title}</strong>
-						<span className="vp-incident-by">{incident.by}</span>
-						<span className="vp-incident-when">{incident.when}</span>
+						<span className="incident-by">{incident.by}</span>
+						<span className="incident-when">{incident.when}</span>
 					</li>
 				))}
 			</ul>

@@ -122,13 +122,13 @@
 	color: $sub-text-color;
 }
 // ---- Forms and Submissions lists, laid out like VuloCart's: one rich first column, short columns, icon actions ----
-.vf-row-main {
+.row-main {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	min-width: 0;
 }
-.vf-list-icon {
+.list-icon {
 	display: inline-grid;
 	flex: none;
 	place-items: center;
@@ -139,19 +139,19 @@
 	color: $theme-color;
 	font-size: 1rem;
 }
-.vf-list-date {
+.list-date {
 	font-size: 0.875rem;
 	color: $sub-text-color;
 }
 // A date with a status pill under it (Submissions' Received column).
-.vf-list-when {
+.list-when {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 0.375rem;
 }
 // The shortcode with a copy button, one click instead of selecting the text.
-.vf-shortcode {
+.shortcode {
 	display: inline-flex;
 	// zyra's cells are flex columns that stretch their children; the box keeps to its text.
 	align-self: flex-start;

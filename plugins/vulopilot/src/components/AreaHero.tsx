@@ -64,7 +64,7 @@ interface AreaHeroProps {
 }
 
 /**
- * A page's opening answer, in the dashboard hero's shape (dashboard.scss `vp-hero`): the score and what it means, the
+ * A page's opening answer, in the dashboard hero's shape (dashboard.scss `hero-panel`): the score and what it means, the
  * headline, a note and facts on the left; every area with its state on the right. An area with issues opens them in
  * the list below. Security, Site Health and Performance use it.
  */
@@ -83,7 +83,7 @@ const AreaHero = ({
 }: AreaHeroProps) => {
 	if (isLoading) {
 		return (
-			<section className="vp-hero is-loading" aria-busy="true">
+			<section className="hero-panel is-loading" aria-busy="true">
 				<SkeletonComponent variant="rectangular" height={5.5} />
 				<SkeletonComponent variant="rectangular" height={7} />
 			</section>
@@ -98,11 +98,11 @@ const AreaHero = ({
 	const noteIcon = { up: 'check', down: 'error', flat: 'info' }[note.tone];
 
 	return (
-		<section className="vp-hero vp-area-hero" aria-label={label}>
-			<div className="vp-hero-main">
+		<section className="hero-panel area-hero" aria-label={label}>
+			<div className="hero-main">
 				<ScoreRingComponent variant="banded" score={shown} label={__('of 100', 'vulopilot')} />
-				<div className="vp-hero-copy">
-					<span className={`vp-hero-eyebrow is-${scoreTone(shown)}`}>
+				<div className="hero-copy">
+					<span className={`hero-eyebrow is-${scoreTone(shown)}`}>
 						{sprintf(
 							/* translators: 1: what is scored, e.g. "Security", 2: rating such as "Excellent". */
 							__('%1$s · %2$s', 'vulopilot'),
@@ -111,19 +111,19 @@ const AreaHero = ({
 						)}
 					</span>
 					<h2>{headline}</h2>
-					<p className={`vp-hero-trend is-${note.tone}`}>
+					<p className={`hero-trend is-${note.tone}`}>
 						<i className={`adminfont-${noteIcon}`} aria-hidden="true" />
 						<span>{note.text}</span>
 					</p>
 					{facts.length > 0 && (
-						<ul className="vp-hero-facts">
+						<ul className="hero-facts">
 							{facts.map((fact, index) => (
 								<li key={index}>{fact}</li>
 							))}
 						</ul>
 					)}
 					{groups.length > 0 && (
-						<div className="vp-hero-cta">
+						<div className="hero-cta">
 							<ButtonInput
 								buttons={[
 									{

@@ -5,7 +5,7 @@
 // ---- VuloPilot only ----
 // ---- A rail list of one-click actions: icon tile, name and one line, an arrow (Content quick start, Performance
 // quick fixes) ----
-.vp-quick {
+.quick {
 	margin: 0 -0.5rem;
 	padding: 0;
 	list-style: none;
@@ -27,7 +27,7 @@
 		color: inherit;
 		cursor: pointer;
 		transition: background 0.15s;
-		.vp-quick-text {
+		.quick-text {
 			display: flex;
 			flex: 1;
 			flex-direction: column;
@@ -38,7 +38,7 @@
 			font-weight: 600;
 			color: $text-color;
 		}
-		.vp-quick-text span {
+		.quick-text span {
 			font-size: 0.75rem;
 			color: $sub-text-color;
 		}
@@ -64,7 +64,7 @@
 		}
 	}
 }
-.vp-spin {
+.spinning-icon {
 	display: inline-block;
 	animation: vp-spin 1s linear infinite;
 	@media (prefers-reduced-motion: reduce) {

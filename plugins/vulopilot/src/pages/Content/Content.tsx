@@ -26,11 +26,11 @@ const Content = () => (
 		/>
 		<ContainerComponent general>
 			<ColumnComponent>
-				<div className="zyra-page vp-content">
+				<div className="zyra-page content-page">
 					<InsufficientCreditsNotice />
-					<div className="zyra-row is-side vp-content-top">
+					<div className="zyra-row is-side content-top">
 						<ContentAssistant />
-						<aside className="vp-rail">
+						<aside className="rail">
 							<ContentStatsCard />
 							<QuickStartCard />
 						</aside>

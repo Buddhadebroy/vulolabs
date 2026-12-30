@@ -35,7 +35,7 @@ const PeriodSummarySample = () => (
 		text={__('See what was fixed and what is new in each period.', 'vulopilot')}
 		cta={__('Unlock reports', 'vulopilot')}
 	>
-		<dl className="vp-trend-stats vp-sec-period">
+		<dl className="trend-stats sec-period">
 			<div className="is-up">
 				<dt>{__('Fixed', 'vulopilot')}</dt>
 				<dd>12</dd>
@@ -78,8 +78,8 @@ const SecurityTrendCard = () => {
 	} else {
 		body = (
 			<>
-				<div className="vp-trend-head">
-					<div className="vp-trend-now">
+				<div className="trend-head">
+					<div className="trend-now">
 						<strong className={`is-${scoreTone(latest.security_score)}`}>
 							{latest.security_score}
 							<small>/100</small>

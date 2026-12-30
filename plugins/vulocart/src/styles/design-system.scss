@@ -21,7 +21,7 @@
 	}
 	// ---- Shared pieces any screen can use ----
 	// "Advanced" / "Use sample data": a quiet disclosure for options most people never need.
-	.vc-disclosure {
+	.disclosure {
 		margin-top: 0.25rem;
 		summary {
 			display: inline-block;
@@ -33,7 +33,7 @@
 		}
 	}
 	// Output of a run (test results, logs).
-	.vc-code-result {
+	.code-result {
 		width: 100%;
 		max-height: 16rem;
 		overflow: auto;
@@ -44,7 +44,7 @@
 		font-size: 0.75rem;
 	}
 	// A highlighted call to action: icon, title, one line, then the button underneath.
-	.vc-callout {
+	.callout {
 		display: grid;
 		grid-template-columns: auto 1fr;
 		gap: 0.5rem 1rem;
@@ -54,7 +54,7 @@
 		border-radius: $border-radius-md;
 		background: linear-gradient(135deg, color-mix(in srgb, $theme-color 8%, $background-white) 0%, $background-white 70%);
 		box-shadow: 0 2px 8px color-mix(in srgb, $theme-color 10%, transparent);
-		.vc-callout-icon {
+		.callout-icon {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
@@ -77,17 +77,17 @@
 			font-size: 0.8125rem;
 			color: $sub-text-color;
 		}
-		.vc-disclosure {
+		.disclosure {
 			margin-top: 0.5rem;
 		}
 		> div:has(> .admin-btn),
 		> .buttons-wrapper,
-		> .vc-code-result {
+		> .code-result {
 			grid-column: 1 / -1;
 		}
 	}
 	// A page title you can rename in place: reads as text until hovered or focused.
-	.vc-inline-title[type='text'] {
+	.inline-title[type='text'] {
 		display: block;
 		width: 100%;
 		min-width: 16rem;
@@ -230,7 +230,7 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 }
 // The same for the main cell of a Pro list (Pro's RecordCell), whose table can come without a checkbox column.
-body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table:has(.vc-record) {
+body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table:has(.record-panel) {
 	.admin-table-header .header-row .header-col:first-child:not(.select):not(.id):not(.drag):not(.expand),
 	.admin-table-header .header-row .header-col.select + .header-col:not(.select):not(.id):not(.drag):not(.expand),
 	.admin-table-body .admin-row .admin-column:first-child:not(.select):not(.id):not(.drag):not(.expand),
@@ -239,9 +239,9 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 	}
 }
 // A status is a small coloured dot and a word, never a filled chip: green good, amber (an open dot) waiting, red wrong,
-// grey over. Lists write it as `.vc-status`; zyra's own cells write `.admin-badge`, which is drawn the same way here.
+// grey over. Lists write it as `.status-chip`; zyra's own cells write `.admin-badge`, which is drawn the same way here.
 .admin-main-wrapper.admin-main-wrapper {
-	.vc-status:is(.is-good, .is-wait, .is-bad, .is-off),
+	.status-chip:is(.is-good, .is-wait, .is-bad, .is-off),
 	.admin-badge:is(.badge-active, .badge-pending, .badge-danger, .badge-inactive, .zyra-green, .zyra-yellow):not(.popup-icon) {
 		display: inline-flex;
 		align-items: center;
@@ -267,11 +267,11 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 			content: "";
 		}
 	}
-	.vc-status.is-good,
+	.status-chip.is-good,
 	.admin-badge:is(.badge-active, .zyra-green):not(.popup-icon) {
 		color: $color-success;
 	}
-	.vc-status.is-wait,
+	.status-chip.is-wait,
 	.admin-badge.badge-pending:not(.popup-icon) {
 		color: $color-warning;
 		&::before {
@@ -279,11 +279,11 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 			background: transparent;
 		}
 	}
-	.vc-status.is-bad,
+	.status-chip.is-bad,
 	.admin-badge.badge-danger:not(.popup-icon) {
 		color: $color-error;
 	}
-	.vc-status.is-off,
+	.status-chip.is-off,
 	.admin-badge:is(.badge-inactive, .zyra-yellow):not(.popup-icon) {
 		color: $sub-text-color;
 	}
@@ -303,8 +303,8 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		display: inline-flex !important;
 	}
 	// The name of a row: ink, and purple only under the pointer.
-	:is(a, button).vc-record-title:not(:hover, :focus-visible),
-	.vc-record-title a:not(:hover, :focus-visible) {
+	:is(a, button).record-title:not(:hover, :focus-visible),
+	.record-title a:not(:hover, :focus-visible) {
 		color: $text-color;
 	}
 	// A plain tag (a type, a count): quiet grey.
@@ -322,10 +322,10 @@ body .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper 
 		color: $text-color-2;
 	}
 	// Units or money that came in and went out.
-	.vc-plus {
+	.plus-amount {
 		color: $color-success;
 	}
-	.vc-minus {
+	.minus-amount {
 		color: $color-error;
 	}
 }

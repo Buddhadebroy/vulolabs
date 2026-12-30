@@ -187,11 +187,11 @@ const AdminDashboard = () => {
 	// actions at the right.
 	// Once the marketplace runs it is compact, so the figures sit higher.
 	const welcome = (
-		<CardComponent className={`mvx-dash-welcome${isRunning ? ' is-compact' : ''}`}>
-			<div className="mvx-dash-welcome-body">
-				<img className="mvx-dash-welcome-mascot" src={mascot} alt="" />
-				<div className="mvx-dash-welcome-text">
-					<span className="mvx-dash-welcome-date">
+		<CardComponent className={`dash-welcome${isRunning ? ' is-compact' : ''}`}>
+			<div className="dash-welcome-body">
+				<img className="dash-welcome-mascot" src={mascot} alt="" />
+				<div className="dash-welcome-text">
+					<span className="dash-welcome-date">
 						{new Date().toLocaleDateString(undefined, {
 							weekday: 'long',
 							month: 'long',
@@ -211,10 +211,10 @@ const AdminDashboard = () => {
 					<p>{welcomeLine}</p>
 				</div>
 				{/* Least to most important, so the main action ends the row at the right edge. */}
-				<div className="mvx-dash-welcome-actions">
+				<div className="dash-welcome-actions">
 					{!isRunning && (
 						<a
-							className="mvx-insights-more"
+							className="insights-more"
 							href={DOCS_URL}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -230,7 +230,7 @@ const AdminDashboard = () => {
 					{!isPro && 0 === activeIndex && (
 						<ButtonInput unstyled
 							type="button"
-							className="admin-btn mvx-upgrade-btn is-outline"
+							className="admin-btn upgrade-btn is-outline"
 							onClick={() => setProPopupOpen(true)}
 						>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
@@ -245,14 +245,14 @@ const AdminDashboard = () => {
 
 	return (
 		<>
-			<ContainerComponent general className="dashboard-tab mvx-dash">
+			<ContainerComponent general className="dashboard-tab dash">
 				<ColumnComponent>
 					{welcome}
 					{1 === tabs.length ? (
 						<>
 							{/* With Pro there is no tab bar: the period switch gets the same row on its own. */}
 							{isRunning && (
-								<div className="mvx-dash-tabs-row">
+								<div className="dash-tabs-row">
 									{periodSwitch}
 								</div>
 							)}
@@ -263,7 +263,7 @@ const AdminDashboard = () => {
 							tabs={tabs}
 							activeIndex={activeIndex}
 							onTabChange={openTab}
-							className="mvx-dash-tabs"
+							className="dash-tabs"
 							headerExtra={
 								0 === activeIndex && isRunning && periodSwitch
 							}

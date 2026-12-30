@@ -7,7 +7,6 @@ import { __ } from '@wordpress/i18n';
 import { useLocation, Link } from 'react-router-dom';
 import { applyFilters } from '@wordpress/hooks';
 import { fetchQueueCounts } from '../../services/queueCounts';
-import '../queue-tabs.scss';
 import PendingStores from './PendingStores';
 import PendingProducts from './PendingProducts';
 import PendingCoupons from './PendingCoupons';
@@ -114,11 +113,8 @@ const ApprovalQueue = () => {
 				id: 'stores',
 				headerTitle: __('Stores', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __('New store applications', 'dc-woocommerce-multi-vendor'),
-				settingTitle: __('Stores waiting for approval', 'dc-woocommerce-multi-vendor'),
-				settingSubTitle: __(
-					'Approve a store to open it on your marketplace, or reject it with a reason.',
-					'dc-woocommerce-multi-vendor'
-				),
+				// The table carries its own title and description.
+				hideSettingHeader: true,
 				headerIcon: 'storefront',
 			},
 		},
@@ -135,11 +131,7 @@ const ApprovalQueue = () => {
 					'New listings from stores',
 					'dc-woocommerce-multi-vendor'
 				),
-				settingTitle: __('Products waiting for review', 'dc-woocommerce-multi-vendor'),
-				settingSubTitle: __(
-					'Publish a listing to put it on sale, or reject it so the store can fix it.',
-					'dc-woocommerce-multi-vendor'
-				),
+				hideSettingHeader: true,
 				headerIcon: 'multi-product',
 			},
 		},
@@ -156,11 +148,7 @@ const ApprovalQueue = () => {
 					'Discounts stores created',
 					'dc-woocommerce-multi-vendor'
 				),
-				settingTitle: __('Coupons waiting for review', 'dc-woocommerce-multi-vendor'),
-				settingSubTitle: __(
-					'Publish a coupon so shoppers can use it, or reject it before it goes live.',
-					'dc-woocommerce-multi-vendor'
-				),
+				hideSettingHeader: true,
 				headerIcon: 'coupon',
 			},
 		},
@@ -174,14 +162,7 @@ const ApprovalQueue = () => {
 					'Stores asking to be paid',
 					'dc-woocommerce-multi-vendor'
 				),
-				settingTitle: __(
-					'Withdrawals waiting for approval',
-					'dc-woocommerce-multi-vendor'
-				),
-				settingSubTitle: __(
-					'Approve a request to pay the store from its wallet.',
-					'dc-woocommerce-multi-vendor'
-				),
+				hideSettingHeader: true,
 				headerIcon: 'bank',
 			},
 		},
@@ -191,11 +172,7 @@ const ApprovalQueue = () => {
 				id: 'deactivate-requests',
 				headerTitle: __('Deactivations', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __('Stores asking to close', 'dc-woocommerce-multi-vendor'),
-				settingTitle: __('Stores asking to close', 'dc-woocommerce-multi-vendor'),
-				settingSubTitle: __(
-					'Approve to close the store for good, or reject to keep it open.',
-					'dc-woocommerce-multi-vendor'
-				),
+				hideSettingHeader: true,
 				headerIcon: 'rejecte',
 			},
 		},
@@ -260,14 +237,13 @@ const ApprovalQueue = () => {
 			multivendorxAppLocalizer={multivendorxAppLocalizer}
 			menuIcon={true}
 			Link={Link}
-			variant={'card'}
+			variant="tab-bar"
 			headerIcon="approval"
 			headerTitle={__('Approval Queue', 'dc-woocommerce-multi-vendor')}
 			headerDescription={__(
 				'Everything stores are waiting on you for: new stores, listings, coupons, payouts and closures.',
 				'dc-woocommerce-multi-vendor'
 			)}
-			className="mvx-queue-page"
 		/>
 	);
 };

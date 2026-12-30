@@ -89,7 +89,7 @@ const BlurField = ({
 				}}
 			/>
 			{problem && (
-				<p className="vm-set-field-error" role="alert">
+				<p className="set-field-error" role="alert">
 					{problem}
 				</p>
 			)}
@@ -109,12 +109,12 @@ export const FieldRow = ({
 	help?: string;
 	children: ReactNode;
 }) => (
-	<div className="vm-set-field">
-		<div className="vm-set-field-label">
+	<div className="set-field">
+		<div className="set-field-label">
 			<label htmlFor={htmlFor}>{label}</label>
 			{help && <p>{help}</p>}
 		</div>
-		<div className="vm-set-field-main">{children}</div>
+		<div className="set-field-main">{children}</div>
 	</div>
 );
 
@@ -189,7 +189,7 @@ const ChannelSettings = ({
 
 	if (!settings || !connections) {
 		return (
-			<div className="zyra-page vm-set" aria-busy="true">
+			<div className="zyra-page channel-set" aria-busy="true">
 				<SkeletonComponent variant="rectangular" height={5.5} />
 				<SkeletonComponent variant="rectangular" height={7} />
 				<SkeletonComponent variant="rectangular" height={7} />
@@ -543,32 +543,32 @@ const ChannelSettings = ({
 					.filter(Boolean)
 					.join(' ')}
 			>
-				<span className="vm-set-step" aria-hidden={!step}>
+				<span className="set-step" aria-hidden={!step}>
 					{step ?? ''}
 				</span>
-				<div className="vm-set-conn-main">
-					<div className="vm-set-conn-title">
+				<div className="set-conn-main">
+					<div className="set-conn-title">
 						<strong>{item.label}</strong>
 						{isPrimary && (
-							<span className="vm-set-tag is-primary">
+							<span className="set-tag is-primary">
 								{__('Primary', 'vulomail')}
 							</span>
 						)}
 						{isBackup && (
-							<span className="vm-set-tag">
+							<span className="set-tag">
 								{__('Backup', 'vulomail')}
 							</span>
 						)}
 					</div>
 					<span
-						className={`vm-set-conn-sub${incomplete ? ' is-bad' : ''}`}
+						className={`set-conn-sub${incomplete ? ' is-bad' : ''}`}
 					>
 						{incomplete
 							? sub
 							: [sub, meta].filter(Boolean).join(' · ')}
 					</span>
 				</div>
-				<div className="vm-set-conn-roles">
+				<div className="set-conn-roles">
 					{incomplete && (
 						<ButtonInput unstyled
 							type="button"
@@ -619,9 +619,9 @@ const ChannelSettings = ({
 						</ButtonInput>
 					)}
 				</div>
-				<div className="vm-set-conn-actions">
+				<div className="set-conn-actions">
 					<a
-						className={`vm-set-icon-btn${incomplete ? ' is-disabled' : ''}`}
+						className={`set-icon-btn${incomplete ? ' is-disabled' : ''}`}
 						href={
 							incomplete
 								? undefined
@@ -641,7 +641,7 @@ const ChannelSettings = ({
 					</a>
 					<ButtonInput unstyled
 						type="button"
-						className="vm-set-icon-btn"
+						className="set-icon-btn"
 						title={__('Edit', 'vulomail')}
 						onClick={() => setEditing({ connection: item })}
 					>
@@ -656,7 +656,7 @@ const ChannelSettings = ({
 					</ButtonInput>
 					<ButtonInput unstyled
 						type="button"
-						className="vm-set-icon-btn is-danger"
+						className="set-icon-btn is-danger"
 						title={__('Delete', 'vulomail')}
 						onClick={() => setPendingDelete(item)}
 					>
@@ -685,13 +685,13 @@ const ChannelSettings = ({
 	};
 
 	return (
-		<div className="zyra-page vm-set">
+		<div className="zyra-page channel-set">
 			{/* 1. Is it working? Status and the route on top, the main action beside them, the switch underneath. */}
 			<section
-				className={`vm-set-hero is-${tone}`}
+				className={`set-hero is-${tone}`}
 				aria-labelledby={`vm-set-hero-${channel}`}
 			>
-				<div className="vm-set-hero-main">
+				<div className="set-hero-main">
 					<IconComponent variant="tile" name={isEmail ? 'mail' : 'send'} tone={
 							'good' === tone
 								? 'green'
@@ -701,8 +701,8 @@ const ChannelSettings = ({
 										? 'red'
 										: 'neutral'
 						} tileSize="lg" />
-					<div className="vm-set-hero-text">
-						<div className="vm-set-hero-title">
+					<div className="set-hero-text">
+						<div className="set-hero-title">
 							<h3 id={`vm-set-hero-${channel}`}>
 								{isEmail
 									? __('Email delivery', 'vulomail')
@@ -712,8 +712,8 @@ const ChannelSettings = ({
 						</div>
 						<p>{statusText}</p>
 						{enabled && (
-							<div className="vm-set-path">
-								<span className="vm-set-path-label">
+							<div className="set-path">
+								<span className="set-path-label">
 									{__('Sends through', 'vulomail')}
 								</span>
 								<ol>
@@ -728,11 +728,11 @@ const ChannelSettings = ({
 										>
 											{index > 0 && (
 												<i
-													className="vm-set-path-arrow"
+													className="set-path-arrow"
 													aria-hidden="true"
 												/>
 											)}
-											<span className="vm-set-path-chip">
+											<span className="set-path-chip">
 												{step.label}
 												{step.note && (
 													<em>{step.note}</em>
@@ -744,7 +744,7 @@ const ChannelSettings = ({
 							</div>
 						)}
 					</div>
-					<div className="vm-set-hero-actions">
+					<div className="set-hero-actions">
 						<ButtonInput
 							buttons={[
 								// A text message test needs a gateway; an email one can always go through WordPress.
@@ -769,7 +769,7 @@ const ChannelSettings = ({
 						/>
 					</div>
 				</div>
-				<div className="vm-set-hero-foot">
+				<div className="set-hero-foot">
 					<div>
 						<strong>{switchLabel}</strong>
 						<span>
@@ -868,24 +868,24 @@ const ChannelSettings = ({
 						)}
 					</EmptyStateComponent>
 				) : (
-					<ol className={`vm-set-conns${enabled ? '' : ' is-muted'}`}>
+					<ol className={`set-conns${enabled ? '' : ' is-muted'}`}>
 						{/* Until a connection is primary, WordPress's own mailer is what sends: say so at the top. */}
 						{isEmail && !primaryWorks && (
 							<li className="is-wp">
-								<span className="vm-set-step">1</span>
-								<div className="vm-set-conn-main">
-									<div className="vm-set-conn-title">
+								<span className="set-step">1</span>
+								<div className="set-conn-main">
+									<div className="set-conn-title">
 										<strong>
 											{__(
 												'WordPress default mailer',
 												'vulomail'
 											)}
 										</strong>
-										<span className="vm-set-tag is-warn">
+										<span className="set-tag is-warn">
 											{__('Sending now', 'vulomail')}
 										</span>
 									</div>
-									<span className="vm-set-conn-sub">
+									<span className="set-conn-sub">
 										{usableCount > 0
 											? __(
 													'Make one of your connections primary below to send through it instead.',
@@ -904,14 +904,14 @@ const ChannelSettings = ({
 						{/* The natural next step once one connection sends: a second one to fall back on. */}
 						{primaryWorks && !backup && 1 === usableCount && (
 							<li className="is-add">
-								<span className="vm-set-step">2</span>
-								<div className="vm-set-conn-main">
-									<div className="vm-set-conn-title">
+								<span className="set-step">2</span>
+								<div className="set-conn-main">
+									<div className="set-conn-title">
 										<strong>
 											{__('Add a backup', 'vulomail')}
 										</strong>
 									</div>
-									<span className="vm-set-conn-sub">
+									<span className="set-conn-sub">
 										{sprintf(
 											/* translators: %s: primary connection name. */
 											__(
@@ -922,7 +922,7 @@ const ChannelSettings = ({
 										)}
 									</span>
 								</div>
-								<div className="vm-set-conn-roles">
+								<div className="set-conn-roles">
 									<ButtonInput unstyled
 										type="button"
 										className="zyra-chip-link is-accent"
@@ -945,22 +945,22 @@ const ChannelSettings = ({
 						{/* Last stop for email: hand it to WordPress rather than lose it. */}
 						{isEmail && primaryWorks && (
 							<li className="is-wp">
-								<span className="vm-set-step">
+								<span className="set-step">
 									{backup && isUsable(backup) ? 3 : 2}
 								</span>
-								<div className="vm-set-conn-main">
-									<div className="vm-set-conn-title">
+								<div className="set-conn-main">
+									<div className="set-conn-title">
 										<strong>
 											{__(
 												'WordPress default mailer',
 												'vulomail'
 											)}
 										</strong>
-										<span className="vm-set-tag">
+										<span className="set-tag">
 											{__('Last resort', 'vulomail')}
 										</span>
 									</div>
-									<span className="vm-set-conn-sub">
+									<span className="set-conn-sub">
 										{settings.fallback_to_default
 											? __(
 													'If every connection fails, the email goes out this way instead of being lost.',
@@ -972,7 +972,7 @@ const ChannelSettings = ({
 												)}
 									</span>
 								</div>
-								<div className="vm-set-conn-actions">
+								<div className="set-conn-actions">
 									<SettingToggle
 										label={false}
 										checked={Boolean(
@@ -994,7 +994,7 @@ const ChannelSettings = ({
 						)}
 						{spares.length > 0 && (
 							<li
-								className="vm-set-conns-group"
+								className="set-conns-group"
 								aria-hidden="true"
 							>
 								{__('Not in use', 'vulomail')}
@@ -1040,7 +1040,7 @@ const ChannelSettings = ({
 							}
 							onSave={(next) => save({ from_email: next })}
 						/>
-						<label className="vm-set-check">
+						<label className="set-check">
 							<input
 								type="checkbox"
 								checked={Boolean(settings.force_from_email)}
@@ -1074,7 +1074,7 @@ const ChannelSettings = ({
 							)}
 							onSave={(next) => save({ from_name: next })}
 						/>
-						<label className="vm-set-check">
+						<label className="set-check">
 							<input
 								type="checkbox"
 								checked={Boolean(settings.force_from_name)}
@@ -1163,7 +1163,7 @@ const ChannelSettings = ({
 							/>
 						</FieldRow>
 					</CardComponent>
-					<a className="vm-set-link-card" href={tabUrl('sms-alerts')}>
+					<a className="set-link-card" href={tabUrl('sms-alerts')}>
 						<IconComponent variant="tile" name="notification" tone="primary" />
 						<span>
 							<strong>{__('SMS alerts', 'vulomail')}</strong>

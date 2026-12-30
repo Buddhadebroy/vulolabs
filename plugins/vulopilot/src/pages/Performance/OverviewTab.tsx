@@ -129,7 +129,7 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 		<>
 			<strong>{urgent}</strong> {__('critical or high', 'vulopilot')}
 		</>,
-		<ButtonInput type="button" color="link" className="vp-link-btn" onClick={onNavigateToSlowPages}>
+		<ButtonInput type="button" color="link" className="link-btn" onClick={onNavigateToSlowPages}>
 			{__('Check page by page', 'vulopilot')} →
 		</ButtonInput>,
 	];
@@ -145,7 +145,7 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent>
-				<div className="zyra-page vp-performance">
+				<div className="zyra-page performance">
 					<AreaHero
 						label={__('Speed', 'vulopilot')}
 						score={score}
@@ -175,8 +175,8 @@ const OverviewTab = ({ onNavigateToSlowPages }: OverviewTabProps) => {
 					/>
 
 					{/* 2. How the server is set up and whether speed is improving, beside what to do about it. */}
-					<div className="zyra-row vp-perf-split">
-						<div className="vp-rail">
+					<div className="zyra-row perf-split">
+						<div className="rail">
 							<ServerSetupCard data={efficiency} isLoading={isLoadingEfficiency} />
 							<SpeedTrendCard />
 						</div>

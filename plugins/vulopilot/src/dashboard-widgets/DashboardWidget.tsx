@@ -44,13 +44,13 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
 		link={isCustomizing ? undefined : headerLink}
 		action={
 			isCustomizing ? (
-				<div className="vp-widget-tools">
-					<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={onHide}>
+				<div className="widget-tools">
+					<ButtonInput unstyled type="button" className="widget-tool" onClick={onHide}>
 						<i className="adminfont-eye-blocked" aria-hidden="true" />
 						{__('Hide', 'vulopilot')}
 					</ButtonInput>
 					{/* DashboardGrid.tsx sorts by `handle=".widget-drag-handle"`. */}
-					<span className="vp-widget-tool is-handle widget-drag-handle" title={__('Drag to reorder', 'vulopilot')}>
+					<span className="widget-tool is-handle widget-drag-handle" title={__('Drag to reorder', 'vulopilot')}>
 						<i className="adminfont-move" aria-hidden="true" />
 						<span className="screen-reader-text">{__('Drag to reorder', 'vulopilot')}</span>
 					</span>

@@ -212,7 +212,7 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 			<p>{ view.description }</p>
 			{ action }
 			{ preview && (
-				<p className="vc-locked-note">
+				<p className="locked-note">
 					<i className="adminfont-eye" aria-hidden="true" />
 					{ __( 'A preview with sample data. Your own records show here once it is on.', 'vulocart' ) }
 				</p>
@@ -226,15 +226,15 @@ export function ModuleRequired( { view, compact = false, previewKey, previewNode
 	}
 
 	return (
-		<div className={ `vc-locked${ previewNode ? ' is-full' : '' }` }>
+		<div className={ `locked-view${ previewNode ? ' is-full' : '' }` }>
 			{ previewNode ? (
-				<div className="vc-locked-preview" aria-hidden="true" { ...( { inert: true } as Record< string, unknown > ) }>
+				<div className="locked-preview" aria-hidden="true" { ...( { inert: true } as Record< string, unknown > ) }>
 					{ previewNode }
 				</div>
 			) : (
 				<LockedPreview preview={ preview as PagePreview } />
 			) }
-			<div className="vc-locked-overlay">{ card }</div>
+			<div className="locked-overlay">{ card }</div>
 		</div>
 	);
 }

@@ -9,7 +9,7 @@ const CopilotScopeCard: React.FC = () => (
 		title={__('What Copilot does', 'vulopilot')}
 		desc={__('Nothing changes on your site without your say.', 'vulopilot')}
 	>
-		<ul className="zyra-list vp-scope">
+		<ul className="zyra-list scope">
 			<li>
 				<IconComponent variant="tile" name="edit" tone="green" tileSize="sm" />
 				<div className="zyra-list-main">

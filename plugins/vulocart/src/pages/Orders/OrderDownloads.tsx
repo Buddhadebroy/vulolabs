@@ -63,7 +63,7 @@ export function OrderDownloads( { orderId }: { orderId: number } ) {
 
 	return (
 		<CardComponent titleIcon="download" title={ __( 'Downloads', 'vulocart' ) } desc={ __( 'The buyer\'s own links to the digital products in this order.', 'vulocart' ) }>
-			<ul className="vc-order-downloads">
+			<ul className="order-downloads">
 				{ grants.map( ( grant ) => (
 					<li key={ grant.id }>
 						<div>

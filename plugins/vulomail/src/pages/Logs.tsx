@@ -402,7 +402,7 @@ const Logs = () => {
 				}
 			/>
 			<ContainerComponent general>
-				<div id="logs-delivery-log-card" className="vm-log-list">
+				<div id="logs-delivery-log-card" className="log-list">
 					{error ? (
 						<CardComponent>
 							<EmptyStateComponent
@@ -473,9 +473,9 @@ const Logs = () => {
 									label: __('Message', 'vulomail'),
 									flex: '2.6 0 0',
 									render: (row: LogRow) => (
-										<div className="vm-log-message">
+										<div className="log-message">
 											<span
-												className={`vm-log-icon is-${row.channel}`}
+												className={`log-icon is-${row.channel}`}
 												aria-hidden="true"
 											>
 												<i
@@ -485,7 +485,7 @@ const Logs = () => {
 											<div className="vulomail-log-cell">
 												<ButtonInput unstyled
 													type="button"
-													className="vm-log-title"
+													className="log-title"
 													onClick={() =>
 														openDetail(row)
 													}
@@ -510,7 +510,7 @@ const Logs = () => {
 												</span>
 												{'failed' === row.status &&
 													row.error_message && (
-														<span className="vm-log-error">
+														<span className="log-error">
 															{row.error_message}
 														</span>
 													)}
@@ -522,7 +522,7 @@ const Logs = () => {
 									label: __('Status', 'vulomail'),
 									flex: '1.4 0 0',
 									render: (row: LogRow) => (
-										<div className="vm-log-tags">
+										<div className="log-tags">
 											{statusBadge(row)}
 											{'yes' === row.opened && (
 												<BadgeComponent
@@ -569,7 +569,7 @@ const Logs = () => {
 									defaultSort: true,
 									defaultOrder: 'desc',
 									render: (row: LogRow) => (
-										<span className="vm-log-date">
+										<span className="log-date">
 											{displayDate(row)}
 										</span>
 									),
@@ -699,10 +699,10 @@ const Logs = () => {
 				}
 			>
 				{detail && (
-					<div className="vulomail-popup-body vm-log-detail">
+					<div className="vulomail-popup-body log-detail">
 						{/* At a glance: how it went, when, through what, and whether anyone opened it. */}
-						<div className="vm-log-summary">
-							<div className="vm-log-tags">
+						<div className="log-summary">
+							<div className="log-tags">
 								{statusBadge(detail)}
 								{'yes' === detail.opened && (
 									<BadgeComponent
@@ -717,7 +717,7 @@ const Logs = () => {
 									/>
 								)}
 							</div>
-							<span className="vm-log-summary-meta">
+							<span className="log-summary-meta">
 								{[
 									displayDate(detail),
 									providerLabel(detail.provider) &&
@@ -799,9 +799,9 @@ const Logs = () => {
 								/>
 							)}
 
-						<div className="vm-log-detail-grid">
+						<div className="log-detail-grid">
 							{/* The message itself, first: it is what people open an entry to see. */}
-							<section className="vm-log-panel">
+							<section className="log-detail-panel">
 								<header className="vulomail-log-message-head">
 									<h4 className="vulomail-section-title">
 										{__('Message', 'vulomail')}
@@ -902,12 +902,12 @@ const Logs = () => {
 								)}
 							</section>
 
-							<aside className="vm-log-side">
-								<section className="vm-log-panel">
+							<aside className="log-side">
+								<section className="log-detail-panel">
 									<h4 className="vulomail-section-title">
 										{__('Details', 'vulomail')}
 									</h4>
-									<dl className="vm-log-facts">
+									<dl className="log-facts">
 										<dt>{__('Channel', 'vulomail')}</dt>
 										<dd>
 											{'sms' === detail.channel
@@ -948,7 +948,7 @@ const Logs = () => {
 														'vulomail'
 													)}
 												</dt>
-												<dd className="vm-log-id">
+												<dd className="log-id">
 													<code
 														title={
 															detail.message_id
@@ -958,7 +958,7 @@ const Logs = () => {
 													</code>
 													<ButtonInput unstyled
 														type="button"
-														className="vm-log-copy"
+														className="log-copy"
 														onClick={copyMessageId}
 														aria-label={__(
 															'Copy provider ID',
@@ -981,14 +981,14 @@ const Logs = () => {
 								</section>
 
 								{detail.attempts.length > 1 && (
-									<section className="vm-log-panel">
+									<section className="log-detail-panel">
 										<h4 className="vulomail-section-title">
 											{__(
 												'Delivery attempts',
 												'vulomail'
 											)}
 										</h4>
-										<ol className="vm-log-attempts">
+										<ol className="log-attempts">
 											{detail.attempts.map(
 												(attempt, index) => (
 													<li
@@ -1000,7 +1000,7 @@ const Logs = () => {
 														}
 													>
 														<span
-															className="vm-log-attempt-dot"
+															className="log-attempt-dot"
 															aria-hidden="true"
 														/>
 														<div className="vulomail-log-cell">
@@ -1035,11 +1035,11 @@ const Logs = () => {
 
 								{('not_tracked' !== detail.opened ||
 									'not_tracked' !== detail.clicked) && (
-									<section className="vm-log-panel">
+									<section className="log-detail-panel">
 										<h4 className="vulomail-section-title">
 											{__('Activity', 'vulomail')}
 										</h4>
-										<div className="vm-log-stats">
+										<div className="log-stats">
 											{[
 												{
 													label: __(
@@ -1065,10 +1065,10 @@ const Logs = () => {
 												},
 											].map((stat) => (
 												<div
-													className="vm-log-stat"
+													className="log-stat"
 													key={stat.label}
 												>
-													<span className="vm-log-stat-value">
+													<span className="log-stat-value">
 														{'not_tracked' ===
 														stat.state
 															? '—'
@@ -1078,7 +1078,7 @@ const Logs = () => {
 														{stat.label}
 													</span>
 													{stat.last && (
-														<span className="vm-log-stat-when">
+														<span className="log-stat-when">
 															{sprintf(
 																/* translators: %s: date of the latest open or click. */
 																__(
@@ -1093,14 +1093,14 @@ const Logs = () => {
 											))}
 										</div>
 										{detail.tracking.links.length > 0 && (
-											<ul className="vm-log-links">
+											<ul className="log-links">
 												{detail.tracking.links.map(
 													(link, index) => (
 														<li
 															key={`${link.url}-${index}`}
 														>
 															<span
-																className="vm-log-link-url"
+																className="log-link-url"
 																title={link.url}
 															>
 																{link.url}
@@ -1126,7 +1126,7 @@ const Logs = () => {
 												)}
 											</ul>
 										)}
-										<p className="vm-log-note">
+										<p className="log-note">
 											{__(
 												'Estimates: some mail apps block images, and security scanners can open links on their own.',
 												'vulomail'

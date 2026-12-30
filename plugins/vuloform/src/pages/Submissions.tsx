@@ -469,8 +469,8 @@ const Submissions = () => {
 			flex: '1.3 0 0',
 			// When it came in, with its status under it: one column instead of two.
 			render: (row: Row) => (
-				<div className="vf-list-when">
-					<span className="vf-list-date">
+				<div className="list-when">
+					<span className="list-date">
 						{row.created_at_display}
 					</span>
 					{'spam' === row.status ? (

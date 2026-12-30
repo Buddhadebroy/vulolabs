@@ -58,7 +58,7 @@ export function BulkBar( {
 			}
 		};
 		const onDown = ( event: MouseEvent ) => {
-			if ( menu && ! ( event.target as Element ).closest?.( '.vc-bulk-more' ) ) {
+			if ( menu && ! ( event.target as Element ).closest?.( '.bulk-more' ) ) {
 				setMenu( null );
 			}
 		};
@@ -77,7 +77,7 @@ export function BulkBar( {
 	const danger = actions.filter( ( action ) => ! action.group && isDanger( action ) );
 
 	const renderMenu = ( key: string, label: string, items: Action[] ) => (
-		<div key={ key } className="vc-bulk-more">
+		<div key={ key } className="bulk-more">
 			<ButtonInput unstyled type="button" aria-haspopup="menu" aria-expanded={ key === menu } onClick={ () => setMenu( ( open ) => ( key === open ? null : key ) ) }>
 				{ label }
 				<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
@@ -106,18 +106,18 @@ export function BulkBar( {
 	const more = safe.length > VISIBLE + 1 ? safe.slice( VISIBLE ) : [];
 
 	return createPortal(
-		<div ref={ barRef } className="vc-bulk-bar" role="toolbar" aria-label={ __( 'Bulk actions', 'vulocart' ) } style={ position }>
-			<span className="vc-bulk-count" aria-live="polite">
+		<div ref={ barRef } className="bulk-bar" role="toolbar" aria-label={ __( 'Bulk actions', 'vulocart' ) } style={ position }>
+			<span className="bulk-count" aria-live="polite">
 				{ sprintf( /* translators: %d: number of selected rows. */ _n( '%d selected', '%d selected', count, 'vulocart' ), count ) }
 			</span>
 
 			{ count < pageCount && (
-				<ButtonInput unstyled type="button" className="vc-bulk-link" onClick={ onToggleAll }>
+				<ButtonInput unstyled type="button" className="bulk-link" onClick={ onToggleAll }>
 					{ sprintf( /* translators: %d: rows on this page. */ __( 'Select all %d on this page', 'vulocart' ), pageCount ) }
 				</ButtonInput>
 			) }
 
-			{ ( shown.length > 0 || groups.length > 0 || onExport ) && <span className="vc-bulk-divider" aria-hidden="true" /> }
+			{ ( shown.length > 0 || groups.length > 0 || onExport ) && <span className="bulk-divider" aria-hidden="true" /> }
 
 			{ shown.map( ( action ) => (
 				<ButtonInput unstyled key={ action.value } type="button" onClick={ () => onApply( action.value ) }>
@@ -142,7 +142,7 @@ export function BulkBar( {
 				</ButtonInput>
 			) }
 
-			{ danger.length > 0 && <span className="vc-bulk-divider" aria-hidden="true" /> }
+			{ danger.length > 0 && <span className="bulk-divider" aria-hidden="true" /> }
 
 			{ danger.map( ( action ) => (
 				<ButtonInput unstyled key={ action.value } type="button" className="is-danger" onClick={ () => onApply( action.value ) }>
@@ -151,8 +151,8 @@ export function BulkBar( {
 				</ButtonInput>
 			) ) }
 
-			<span className="vc-bulk-divider" aria-hidden="true" />
-			<ButtonInput unstyled type="button" className="vc-bulk-close" aria-label={ __( 'Clear selection', 'vulocart' ) } onClick={ onClear }>
+			<span className="bulk-divider" aria-hidden="true" />
+			<ButtonInput unstyled type="button" className="bulk-close" aria-label={ __( 'Clear selection', 'vulocart' ) } onClick={ onClear }>
 				<i className="adminfont-close" aria-hidden="true" />
 			</ButtonInput>
 		</div>,

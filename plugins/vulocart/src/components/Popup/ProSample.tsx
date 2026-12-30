@@ -24,7 +24,7 @@ export function ProSample( { children, feature, text, cta }: ProSampleProps ) {
 	return (
 		<DummyDataComponent
 			variant="banner"
-			className="vc-sample"
+			className="sample-view"
 			feature={ feature }
 			heading={ __( 'Available with VuloCart Pro', 'vulocart' ) }
 			description={ text }

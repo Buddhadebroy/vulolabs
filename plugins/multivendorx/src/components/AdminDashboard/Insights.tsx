@@ -569,8 +569,8 @@ const Insights: React.FC<InsightsProps> = ({
 
 	if (failed) {
 		return (
-			<div className="mvx-insights">
-				<div className="mvx-insights-failed" role="alert">
+			<div className="insights">
+				<div className="insights-failed" role="alert">
 					<i className="adminfont-error" aria-hidden="true" />
 					{__(
 						'The dashboard figures could not be loaded. Reload the page, or check Settings → Status & Tools.',
@@ -587,18 +587,18 @@ const Insights: React.FC<InsightsProps> = ({
 	if (!data) {
 		return (
 			<div
-				className="mvx-insights"
+				className="insights"
 				aria-busy="true"
 				aria-label={__(
 					'Loading dashboard',
 					'dc-woocommerce-multi-vendor'
 				)}
 			>
-				<ContainerComponent className="mvx-insights-grid">
-					<ColumnComponent grid={6} className="mvx-col-60">
+				<ContainerComponent className="insights-grid">
+					<ColumnComponent grid={6} className="col-60">
 						<CardComponent isLoading />
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="mvx-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -738,7 +738,7 @@ const Insights: React.FC<InsightsProps> = ({
 								{step.cta}
 							</a>
 							<a
-								className="mvx-insights-more"
+								className="insights-more"
 								href={DOCS_URL}
 								target="_blank"
 								rel="noopener noreferrer"
@@ -767,14 +767,14 @@ const Insights: React.FC<InsightsProps> = ({
 
 	if (!hasData) {
 		return (
-			<div className="mvx-insights">
-				<ContainerComponent className="mvx-insights-grid">
-					<ColumnComponent grid={6} className="mvx-col-60">
+			<div className="insights">
+				<ContainerComponent className="insights-grid">
+					<ColumnComponent grid={6} className="col-60">
 						{setupCard}
 						{insights.length > 0 && attentionCard}
 						{modules}
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="mvx-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -784,8 +784,8 @@ const Insights: React.FC<InsightsProps> = ({
 	}
 
 	return (
-		<div className="mvx-insights">
-			<div className={isRefreshing ? 'mvx-insights-refreshing' : ''}>
+		<div className="insights">
+			<div className={isRefreshing ? 'insights-refreshing' : ''}>
 				<TrendStatComponent
 					cols={4}
 					items={[
@@ -839,7 +839,7 @@ const Insights: React.FC<InsightsProps> = ({
 				/>
 			</div>
 
-			<ContainerComponent className="mvx-insights-grid">
+			<ContainerComponent className="insights-grid">
 				<ColumnComponent grid={8}>
 					{attentionCard}
 
@@ -898,7 +898,7 @@ const Insights: React.FC<InsightsProps> = ({
 					>
 						<div
 							className={
-								isRefreshing ? 'mvx-insights-refreshing' : ''
+								isRefreshing ? 'insights-refreshing' : ''
 							}
 						>
 							{'orders' === chartMetric ? (
@@ -974,7 +974,7 @@ const Insights: React.FC<InsightsProps> = ({
 						)}
 					>
 						{data.top_stores.length > 0 ? (
-							<table className="mvx-insights-table">
+							<table className="insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1008,7 +1008,7 @@ const Insights: React.FC<InsightsProps> = ({
 								<tbody>
 									{data.top_stores.map((store) => (
 										<tr key={store.id}>
-											<td className="mvx-insights-table-title">
+											<td className="insights-table-title">
 												{store.name ||
 													__(
 														'Deleted store',
@@ -1028,7 +1028,7 @@ const Insights: React.FC<InsightsProps> = ({
 													store.orders
 												)}
 											</td>
-											<td className="mvx-insights-table-action">
+											<td className="insights-table-action">
 												{store.name && (
 													<a
 														href={TAB.store(
@@ -1137,7 +1137,7 @@ const Insights: React.FC<InsightsProps> = ({
 						}}
 					>
 						{activeModules.length > 0 ? (
-							<dl className="mvx-insights-pulse">
+							<dl className="insights-pulse">
 								{activeModules
 									.slice(0, MODULES_SHOWN)
 									.map((id) => (

@@ -342,20 +342,20 @@ const EditStore = () => {
 	/** One image row of the Store profile card: a preview, then Upload/Replace and Remove. */
 	const imageRow = (key: 'image' | 'banner', label: string, help: string) => (
 		<FormGroupComponent label={label} desc={help}>
-			<div className={`mvx-upload-row is-${key}`}>
-				<span className="mvx-upload-preview">
+			<div className={`upload-row is-${key}`}>
+				<span className="upload-preview">
 					{data?.[key] ? (
 						<img src={data[key]} alt="" />
 					) : (
 						<i className="adminfont-image" aria-hidden="true" />
 					)}
 				</span>
-				<span className="mvx-upload-state">
+				<span className="upload-state">
 					{data?.[key]
 						? __('Uploaded', 'dc-woocommerce-multi-vendor')
 						: __('None', 'dc-woocommerce-multi-vendor')}
 				</span>
-				<span className="mvx-upload-actions">
+				<span className="upload-actions">
 					<ButtonInput
 						type="button"
 						color="secondary"
@@ -368,7 +368,7 @@ const EditStore = () => {
 					{data?.[key] && (
 						<ButtonInput unstyled
 							type="button"
-							className="mvx-store-more is-danger"
+							className="store-more is-danger"
 							onClick={() => removeImage(key)}
 						>
 							{__('Remove', 'dc-woocommerce-multi-vendor')}
@@ -647,12 +647,12 @@ const EditStore = () => {
 				getForm={getForm}
 				prepareUrl={prepareUrl}
 				multivendorxAppLocalizer={multivendorxAppLocalizer}
-				className="without-border mvx-store-page"
+				className="without-border store-page"
 				settingTitleSection={
 					<>
 						{/* The page's own breadcrumb: back to the store list, then this store. */}
 						<nav
-							className="mvx-store-breadcrumb"
+							className="store-breadcrumb"
 							aria-label={__('Breadcrumb', 'dc-woocommerce-multi-vendor')}
 						>
 							<a href="?page=multivendorx#&tab=stores">
@@ -665,10 +665,10 @@ const EditStore = () => {
 						</nav>
 						{/* The store at a glance: who it is, its state, the actions, and its key figures. Its name,
 						    description and images are edited under General → Store profile. */}
-						<header className="mvx-store-hero">
+						<header className="store-hero">
 							{/* The store's cover: its banner, or a brand gradient until it has one. */}
 							<div
-								className={`mvx-store-cover${data?.banner ? '' : ' is-empty'}`}
+								className={`store-cover${data?.banner ? '' : ' is-empty'}`}
 								style={
 									data?.banner
 										? {
@@ -679,7 +679,7 @@ const EditStore = () => {
 							>
 								<ButtonInput unstyled
 									type="button"
-									className="mvx-store-cover-edit"
+									className="store-cover-edit"
 									onClick={() => runUploader('banner')}
 								>
 									<i
@@ -691,8 +691,8 @@ const EditStore = () => {
 										: __('Add cover', 'dc-woocommerce-multi-vendor')}
 								</ButtonInput>
 							</div>
-							<div className="mvx-store-hero-main">
-								<span className="mvx-store-hero-logo">
+							<div className="store-hero-main">
+								<span className="store-hero-logo">
 									{data?.image ? (
 										<img src={data.image} alt="" />
 									) : (
@@ -704,7 +704,7 @@ const EditStore = () => {
 									)}
 									<ButtonInput unstyled
 										type="button"
-										className="mvx-store-logo-edit"
+										className="store-logo-edit"
 										onClick={() => runUploader('image')}
 										aria-label={
 											data?.image
@@ -729,8 +729,8 @@ const EditStore = () => {
 										/>
 									</ButtonInput>
 								</span>
-								<div className="mvx-store-hero-text">
-									<div className="mvx-store-hero-title">
+								<div className="store-hero-text">
+									<div className="store-hero-title">
 										<h1>
 											{data?.name || (
 												<SkeletonComponent width={12} />
@@ -738,7 +738,7 @@ const EditStore = () => {
 										</h1>
 										{data?.status && (
 											<span
-												className={`mvx-status-pill is-${data.status.replace(/_/g, '-')}`}
+												className={`status-pill is-${data.status.replace(/_/g, '-')}`}
 											>
 												{STATUS_LABELS[data.status] ??
 													data.status}
@@ -746,11 +746,11 @@ const EditStore = () => {
 										)}
 									</div>
 									{data?.description && (
-										<p className="mvx-store-hero-desc">
+										<p className="store-hero-desc">
 											{data.description}
 										</p>
 									)}
-									<ul className="mvx-store-hero-meta">
+									<ul className="store-hero-meta">
 										{data?.slug && (
 											<li>
 												<i
@@ -807,7 +807,7 @@ const EditStore = () => {
 													)}{' '}
 													<ButtonInput unstyled
 														type="button"
-														className="mvx-store-hero-link"
+														className="store-hero-link"
 														onClick={() =>
 															navigate(
 																prepareUrl(
@@ -850,8 +850,8 @@ const EditStore = () => {
 										)}
 									</ul>
 								</div>
-								<div className="mvx-store-hero-side">
-									<div className="mvx-store-hero-actions">
+								<div className="store-hero-side">
+									<div className="store-hero-actions">
 										{data?.status === 'active' &&
 											data?.slug && (
 												<a
@@ -885,14 +885,14 @@ const EditStore = () => {
 										</PopupComponent>
 									</div>
 									{/* The figures under the actions, as on a profile: big numbers, what they count, hairlines between. */}
-									<ul className="mvx-store-hero-figures">
+									<ul className="store-hero-figures">
 										{heroFigures.map((figure) => {
 											const inner = (
 												<>
-													<span className="mvx-figure-value">
+													<span className="figure-value">
 														{figure.value}
 													</span>
-													<span className="mvx-figure-label">
+													<span className="figure-label">
 														{figure.icon && (
 															<i
 																className={`adminfont-${figure.icon}`}
@@ -907,7 +907,7 @@ const EditStore = () => {
 												<li key={figure.key}>
 													{figure.href && (
 														<a
-															className="mvx-figure is-link"
+															className="figure is-link"
 															href={figure.href}
 														>
 															{inner}
@@ -917,7 +917,7 @@ const EditStore = () => {
 														figure.onClick && (
 															<ButtonInput unstyled
 																type="button"
-																className="mvx-figure is-link"
+																className="figure is-link"
 																onClick={
 																	figure.onClick
 																}
@@ -927,7 +927,7 @@ const EditStore = () => {
 														)}
 													{!figure.href &&
 														!figure.onClick && (
-															<div className="mvx-figure">
+															<div className="figure">
 																{inner}
 															</div>
 														)}

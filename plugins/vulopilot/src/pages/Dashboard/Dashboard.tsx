@@ -306,12 +306,12 @@ const Dashboard = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="zyra-page vp-dashboard">
+					<div className="zyra-page dashboard-page">
 						{/* 1. How the site is doing, and the one thing to do about it. */}
 						<HealthHero summary={summary} isLoading={isLoading} primary={primary} />
 
 						{/* 2. Everything waiting on the user, beside what runs on its own and what just happened. */}
-						<div className="vp-command" ref={stepsRef}>
+						<div className="command" ref={stepsRef}>
 							<NextSteps
 								key={`steps-${refreshKey}`}
 								id="vp-next-steps"
@@ -320,7 +320,7 @@ const Dashboard = () => {
 								openTotal={summary.open_findings}
 								onChanged={() => loadDashboard(true)}
 							/>
-							<aside className="vp-rail">
+							<aside className="rail">
 								<AutopilotCard key={`autopilot-${refreshKey}`} onChanged={() => loadDashboard(true)} />
 								<ActivityFeed key={`feed-${refreshKey}`} />
 							</aside>
@@ -350,7 +350,7 @@ const Dashboard = () => {
 									]}
 								/>
 							) : (
-								<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={() => setIsCustomizing(true)}>
+								<ButtonInput unstyled type="button" className="widget-tool" onClick={() => setIsCustomizing(true)}>
 									<i className="adminfont-edit" aria-hidden="true" />
 									{__('Customize', 'vulopilot')}
 								</ButtonInput>
@@ -358,7 +358,7 @@ const Dashboard = () => {
 						</div>
 
 						{isCustomizing && (
-							<p className="vp-customize-note">
+							<p className="customize-note">
 								<i className="adminfont-move" aria-hidden="true" />
 								{__('Drag cards by their handle to reorder them, or hide the ones you do not need. Changes save as you go.', 'vulopilot')}
 							</p>

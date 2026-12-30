@@ -316,19 +316,19 @@ const HistoryTab = () => {
 		<ContainerComponent>
 			<ColumnComponent grid={8}>
 				<CardComponent
-					className="vp-history"
+					className="history"
 					title={__('Activity', 'vulopilot')}
 					titleIcon="recent"
 					desc={__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}
 					action={
-						<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={handleExport} disabled={0 === rows.length}>
+						<ButtonInput unstyled type="button" className="widget-tool" onClick={handleExport} disabled={0 === rows.length}>
 							<i className="adminfont-download" aria-hidden="true" />
 							{__('Export CSV', 'vulopilot')}
 						</ButtonInput>
 					}
 				>
-					<div className="vp-history-toolbar">
-						<div className="vp-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
+					<div className="history-filter-bar">
+						<div className="page-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
 							{FILTER_TABS.map((tab) => (
 								<ButtonInput unstyled
 									key={tab.id}
@@ -342,8 +342,8 @@ const HistoryTab = () => {
 								</ButtonInput>
 							))}
 						</div>
-						<div className="vp-history-filters">
-							<label className="vp-history-search">
+						<div className="history-filters">
+							<label className="history-search">
 								<i className="adminfont-search" aria-hidden="true" />
 								<input
 									type="search"
@@ -365,7 +365,7 @@ const HistoryTab = () => {
 						</div>
 					</div>
 
-					<div className="vp-history-body">
+					<div className="history-body">
 						{error && (
 							<EmptyStateComponent
 								icon="error"
@@ -405,7 +405,7 @@ const HistoryTab = () => {
 			</ColumnComponent>
 
 			<ColumnComponent grid={4}>
-				<div id="history-detail-panel" className="vp-history-detail">
+				<div id="history-detail-panel" className="history-detail">
 					<HistoryDetailPanel
 						row={selectedRow}
 						onDeleted={handleDelete}

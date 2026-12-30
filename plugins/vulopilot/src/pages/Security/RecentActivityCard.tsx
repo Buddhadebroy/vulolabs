@@ -56,18 +56,18 @@ const RecentActivityCard = () => {
 		>
 			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
-				<p className="vp-rail-note">{__('Nothing yet. Security checks and alerts show up here as they happen.', 'vulopilot')}</p>
+				<p className="rail-note">{__('Nothing yet. Security checks and alerts show up here as they happen.', 'vulopilot')}</p>
 			)}
 
 			{data.length > 0 && (
-				<ol className="vp-feed">
+				<ol className="feed">
 					{data.map((row) => {
 						const result = outcome(row);
 						const isScan = row.event_type.startsWith('scan.');
 
 						return (
 							<li key={row.id} className={result.flagged ? 'is-flagged' : ''}>
-								<span className="vp-feed-dot" aria-hidden="true">
+								<span className="feed-dot" aria-hidden="true">
 									<i className={`adminfont-${isScan ? 'scan' : 'security'}`} />
 								</span>
 								<a href={historyUrl(IN_HISTORY.includes(row.event_type) ? row.id : undefined)}>

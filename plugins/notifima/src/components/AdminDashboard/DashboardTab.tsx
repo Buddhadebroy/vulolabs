@@ -219,7 +219,7 @@ const DashboardTab: React.FC<object> = () => {
 				'woocommerce-product-stock-alert'
 			)}
 			action={
-				<span className="nf-dash-pro-cta">
+				<span className="dash-pro-cta">
 					<span>
 						{__('15-day money-back guarantee', 'woocommerce-product-stock-alert')}
 					</span>
@@ -236,7 +236,7 @@ const DashboardTab: React.FC<object> = () => {
 		>
 			{/* The first six of the features the Pro popup lists, so the two never disagree. */}
 			<FeatureHighlightListComponent
-				className="nf-dash-pro-features"
+				className="dash-pro-features"
 				items={PRO_FEATURES.slice(0, 6).map((feature) => ({
 					id: feature.title,
 					icon: feature.icon,
@@ -280,7 +280,7 @@ const DashboardTab: React.FC<object> = () => {
 				'woocommerce-product-stock-alert'
 			)}
 		>
-			<div className="nf-dash-help-groups">
+			<div className="dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'woocommerce-product-stock-alert')}</h3>
 					<LinkRowListComponent

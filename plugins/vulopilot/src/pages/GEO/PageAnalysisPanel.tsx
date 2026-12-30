@@ -142,8 +142,8 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 		body = (
 			<>
 				{/* How the page scores: passed of total, then a bar split by status. */}
-				<div className="vp-pa-summary">
-					<div className="vp-pa-score">
+				<div className="pa-summary">
+					<div className="pa-score">
 						<strong>{counts.pass}</strong>
 						<span>
 							{sprintf(
@@ -153,12 +153,12 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 							)}
 						</span>
 					</div>
-					<div className="vp-pa-bar" aria-hidden="true">
+					<div className="pa-bar" aria-hidden="true">
 						{(['fail', 'warn', 'pass'] as CheckStatus[]).map(
 							(status) => counts[status] > 0 && <i key={status} className={`is-${status}`} style={{ flexGrow: counts[status] }} />
 						)}
 					</div>
-					<ul className="vp-pa-counts">
+					<ul className="pa-counts">
 						{(['fail', 'warn', 'pass'] as CheckStatus[]).map((status) => (
 							<li key={status} className={`is-${status}`}>
 								<b>{counts[status]}</b> {STATUS_WORD[status].toLowerCase()}
@@ -168,10 +168,10 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 				</div>
 
 				{/* Google's view of the page. */}
-				<div className="vp-pa-serp">
-					<span className="vp-pa-serp-label">{__('Google preview', 'vulopilot')}</span>
-					<div className="vp-pa-serp-site">
-						<span className="vp-pa-serp-favicon" aria-hidden="true">
+				<div className="pa-serp">
+					<span className="pa-serp-label">{__('Google preview', 'vulopilot')}</span>
+					<div className="pa-serp-site">
+						<span className="pa-serp-favicon" aria-hidden="true">
 							{host.charAt(0).toUpperCase()}
 						</span>
 						<span>
@@ -182,13 +182,13 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 							</em>
 						</span>
 					</div>
-					<a className="vp-pa-serp-title" href={page.permalink} target="_blank" rel="noreferrer">
+					<a className="pa-serp-title" href={page.permalink} target="_blank" rel="noreferrer">
 						{clip(page.title || __('(no title)', 'vulopilot'), 60)}
 					</a>
 					{page.meta_description ? (
-						<p className="vp-pa-serp-desc">{clip(page.meta_description, 160)}</p>
+						<p className="pa-serp-desc">{clip(page.meta_description, 160)}</p>
 					) : (
-						<p className="vp-pa-serp-desc is-missing">
+						<p className="pa-serp-desc is-missing">
 							<i className="adminfont-error" aria-hidden="true" />
 							{__('No meta description - Google will pick a snippet from the page for you.', 'vulopilot')}
 						</p>
@@ -206,18 +206,18 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 					const folded = 'pass' === status && !showPassing;
 
 					return (
-						<section key={status} className={`vp-pa-group is-${status}`}>
+						<section key={status} className={`pa-group is-${status}`}>
 							<header>
 								{'pass' === status ? (
 									<ButtonInput unstyled type="button" onClick={() => setShowPassing((open) => !open)} aria-expanded={!folded}>
 										{title}
-										<span className="vp-pa-n">{rows.length}</span>
-										<i className={`vp-pa-fold adminfont-keyboard-arrow-down${folded ? '' : ' is-open'}`} aria-hidden="true" />
+										<span className="pa-n">{rows.length}</span>
+										<i className={`pa-fold adminfont-keyboard-arrow-down${folded ? '' : ' is-open'}`} aria-hidden="true" />
 									</ButtonInput>
 								) : (
 									<h4>
 										{title}
-										<span className="vp-pa-n">{rows.length}</span>
+										<span className="pa-n">{rows.length}</span>
 									</h4>
 								)}
 							</header>
@@ -226,19 +226,19 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 									{rows.map((check) => (
 										<li key={check.key}>
 											<a
-												className={`vp-pa-check is-${check.status}`}
+												className={`pa-check is-${check.status}`}
 												href={buildCheckEditLink(page.post_id, check.key)}
 												target="_blank"
 												rel="noopener noreferrer"
 											>
-												<span className="vp-pa-mark" aria-hidden="true">
+												<span className="pa-mark" aria-hidden="true">
 													<i className={`adminfont-${'pass' === status ? 'check' : 'fail' === status ? 'close' : 'error'}`} />
 												</span>
-												<span className="vp-pa-check-text">
+												<span className="pa-check-text">
 													<strong>{check.label}</strong>
 													<span>{check.message}</span>
 												</span>
-												<span className="vp-pa-check-go">
+												<span className="pa-check-go">
 													{'pass' === status ? __('View', 'vulopilot') : __('Fix', 'vulopilot')}
 													<i className="adminfont-arrow-right" aria-hidden="true" />
 												</span>
@@ -256,7 +256,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 
 	return (
 		<CardComponent
-			className="vp-pa"
+			className="pa"
 			ariaLabel={__('Page analysis', 'vulopilot')}
 			ariaBusy={isLoading}
 			title={__('Page analysis', 'vulopilot')}
@@ -272,20 +272,20 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 			action={
 				<ButtonInput unstyled
 					type="button"
-					className="vp-pa-recheck"
+					className="pa-recheck"
 					onClick={() => setReloadToken((n) => n + 1)}
 					disabled={isLoading}
 					aria-label={__('Check again', 'vulopilot')}
 					title={__('Check again', 'vulopilot')}
 				>
-					<i className={`adminfont-refresh${isLoading ? ' vp-spin' : ''}`} aria-hidden="true" />
+					<i className={`adminfont-refresh${isLoading ? ' spinning-icon' : ''}`} aria-hidden="true" />
 				</ButtonInput>
 			}
 		>
-			<div className="vp-pa-body">{body}</div>
+			<div className="pa-body">{body}</div>
 
 			{page && (
-				<footer className="vp-pa-foot">
+				<footer className="pa-foot">
 					<ButtonInput
 						position="full-width"
 						buttons={[
@@ -308,7 +308,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 							},
 						]}
 					/>
-					<div className="vp-pa-links">
+					<div className="pa-links">
 						<a href={buildEditLink(postId)}>
 							<i className="adminfont-edit" aria-hidden="true" />
 							{__('Edit page', 'vulopilot')}

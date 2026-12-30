@@ -85,21 +85,21 @@ const BrandScoreCard = () => {
 	}, []);
 
 	return (
-		<div className="vp-brand-scores">
+		<div className="brand-scores">
 			{SCORE_TILES.map((tile) => {
 				const score = data ? data[tile.key] : 0;
 
 				return (
-					<section key={tile.key} className="vp-brand-score">
-						<div className="vp-brand-score-text">
-							<span className="vp-brand-score-icon" aria-hidden="true">
+					<section key={tile.key} className="brand-score">
+						<div className="brand-score-text">
+							<span className="brand-score-icon" aria-hidden="true">
 								<i className={`adminfont-${tile.icon.split(' ')[0]}`} />
 							</span>
 							<h3>{tile.title}</h3>
 							<p>{tile.desc}</p>
 						</div>
 						{isLoading ? (
-							<span className="vp-brand-score-skel" aria-hidden="true" />
+							<span className="brand-score-skel" aria-hidden="true" />
 						) : (
 							<ScoreRing score={score} label={getRating(score)} size="md" />
 						)}

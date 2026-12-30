@@ -158,13 +158,13 @@ const Company: React.FC = () => {
 								actions={
 									<>
 										<a
-											className="mw-locked-button"
+											className="locked-button"
 											href="#&tab=synchronization&subtab=synchronize-company"
 										>
 											{__('Sync companies', 'moowoodle')}
 										</a>
 										<a
-											className="mw-locked-link"
+											className="locked-link"
 											href="#&tab=settings&subtab=connection-access"
 										>
 											{__('Connect IOMAD™', 'moowoodle')}

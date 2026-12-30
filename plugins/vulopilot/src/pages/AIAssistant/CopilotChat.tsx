@@ -186,13 +186,13 @@ const CopilotChat = ({
 		if (activeStep && 'findings' === activeStep.kind) {
 			if (isLoadingFindings) {
 				choices = (
-					<p className="vp-chat-note">
+					<p className="chat-note">
 						{__('Checking your site data…', 'vulopilot')}
 					</p>
 				);
 			} else if (findings.length > 0) {
 				choices = (
-					<div className="vp-chat-choices">
+					<div className="chat-choices">
 						{findings.map((group) => (
 							<ButtonInput unstyled
 								key={group.scanner_id}
@@ -210,7 +210,7 @@ const CopilotChat = ({
 				);
 			} else {
 				choices = (
-					<p className="vp-chat-note">
+					<p className="chat-note">
 						{__(
 							'No open findings here right now - moving to the next question.',
 							'vulopilot'
@@ -225,10 +225,10 @@ const CopilotChat = ({
 			choices = (
 				<>
 					{activeStep.prefillHint && (
-						<p className="vp-chat-note">{activeStep.prefillHint}</p>
+						<p className="chat-note">{activeStep.prefillHint}</p>
 					)}
 					{options.length > 0 && (
-						<div className="vp-chat-choices">
+						<div className="chat-choices">
 							{options.map((option) => (
 								<ButtonInput unstyled
 									key={option.value}
@@ -242,7 +242,7 @@ const CopilotChat = ({
 					)}
 					{allowOther && (
 						<form
-							className="vp-chat-other"
+							className="chat-other"
 							onSubmit={(event) => {
 								event.preventDefault();
 
@@ -280,7 +280,7 @@ const CopilotChat = ({
 		}
 
 		guidedPanel = (
-			<div className="vp-chat-guided">
+			<div className="chat-guided">
 				{guidedTurns.map((turn, index) => (
 					<ChatMessage
 						key={`guided-${index}`}
@@ -290,11 +290,11 @@ const CopilotChat = ({
 						{turn.content}
 					</ChatMessage>
 				))}
-				<div className="vp-chat-guided-actions">
+				<div className="chat-guided-actions">
 					{choices}
 					<ButtonInput unstyled
 						type="button"
-						className="vp-chat-cancel"
+						className="chat-cancel"
 						onClick={guided.cancelFlow}
 					>
 						{__('Cancel', 'vulopilot')}
@@ -306,7 +306,7 @@ const CopilotChat = ({
 
 	return (
 		<CardComponent
-			className="vp-chat"
+			className="chat"
 			ariaLabel={__('Chat with VuloPilot', 'vulopilot')}
 			title={__('Chat with VuloPilot', 'vulopilot')}
 			titleIcon="ai"
@@ -318,7 +318,7 @@ const CopilotChat = ({
 				(turns.length > 0 || isSending) && (
 					<ButtonInput unstyled
 						type="button"
-						className="vp-widget-tool"
+						className="widget-tool"
 						onClick={chat.startNewConversation}
 					>
 						<i className="adminfont-plus" aria-hidden="true" />
@@ -329,12 +329,12 @@ const CopilotChat = ({
 		>
 			<AiCopilotGuard>
 				<div
-					className="vp-chat-stream"
+					className="chat-stream"
 					ref={streamRef}
 					aria-live="polite"
 				>
 					{isEmpty ? (
-						<div className="vp-chat-welcome">
+						<div className="chat-welcome">
 							<IconComponent variant="tile" name="ai" tone="primary" tileSize="lg" />
 							<h4>
 								{__('How can I help you today?', 'vulopilot')}
@@ -345,7 +345,7 @@ const CopilotChat = ({
 									'vulopilot'
 								)}
 							</p>
-							<div className="vp-prompts">
+							<div className="prompts">
 								{prompts.map((prompt) => (
 									<ButtonInput unstyled
 										key={prompt.id}
@@ -362,9 +362,9 @@ const CopilotChat = ({
 							</div>
 						</div>
 					) : (
-						<div className="vp-chat-turns">
+						<div className="chat-turn-list">
 							{isLoadingConversation && 0 === turns.length && (
-								<p className="vp-chat-note">
+								<p className="chat-note">
 									{__('Opening conversation…', 'vulopilot')}
 								</p>
 							)}
@@ -385,9 +385,9 @@ const CopilotChat = ({
 							))}
 							{isSending && (
 								<ChatMessage sender="ai" avatarIcon="ai">
-									<span className="vp-chat-thinking">
+									<span className="chat-thinking">
 										<span
-											className="vp-dots"
+											className="typing-dots"
 											aria-hidden="true"
 										>
 											<i />
@@ -403,9 +403,9 @@ const CopilotChat = ({
 					)}
 				</div>
 
-				<footer className="vp-composer">
+				<footer className="composer">
 					{attachments.length > 0 && (
-						<ul className="vp-composer-files">
+						<ul className="composer-files">
 							{attachments.map((attachment) => (
 								<li key={attachment.id}>
 									<i
@@ -440,7 +440,7 @@ const CopilotChat = ({
 					)}
 
 					{isAttachOpen && (
-						<div className="vp-composer-attach">
+						<div className="composer-attach">
 							<p>
 								{__(
 									'Attach a .txt/.csv file to read, or a .jpg/.png/.gif/.webp image for the AI to see. Files are uploaded to your Media Library first.',
@@ -465,7 +465,7 @@ const CopilotChat = ({
 					)}
 
 					<div
-						className={`vp-composer-box${isLocked ? ' is-locked' : ''}`}
+						className={`composer-box${isLocked ? ' is-locked' : ''}`}
 					>
 						<TextAreaInput
 							id="vp-copilot-message"
@@ -480,10 +480,10 @@ const CopilotChat = ({
 									: __('Ask VuloPilot anything about your website…', 'vulopilot')
 							}
 						/>
-						<div className="vp-composer-bar">
+						<div className="composer-bar">
 							<ButtonInput unstyled
 								type="button"
-								className={`vp-composer-tool${isAttachOpen ? ' is-active' : ''}`}
+								className={`composer-tool${isAttachOpen ? ' is-active' : ''}`}
 								aria-pressed={isAttachOpen}
 								onClick={() => setIsAttachOpen((open) => !open)}
 							>
@@ -496,7 +496,7 @@ const CopilotChat = ({
 									<b>{attachments.length}</b>
 								)}
 							</ButtonInput>
-							<span className="vp-composer-auto">
+							<span className="composer-auto">
 								<SettingToggle
 									label={false}
 									checked={autoApply}
@@ -523,7 +523,7 @@ const CopilotChat = ({
 									/>
 								</TooltipComponent>
 							</span>
-							<span className="vp-composer-hint">
+							<span className="composer-hint">
 								{__(
 									'Enter to send · Shift+Enter for a new line',
 									'vulopilot'
@@ -531,7 +531,7 @@ const CopilotChat = ({
 							</span>
 							<ButtonInput unstyled
 								type="button"
-								className="vp-composer-send"
+								className="composer-send"
 								disabled={!canSend}
 								onClick={handleSend}
 								aria-label={__('Send', 'vulopilot')}

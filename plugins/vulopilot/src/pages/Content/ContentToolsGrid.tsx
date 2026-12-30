@@ -124,11 +124,11 @@ const ToolTile = ({ icon, tone, title, onClick }: { icon: string; tone: Tone; ti
 	);
 
 	return onClick ? (
-		<ButtonInput unstyled type="button" className="vp-wtool" onClick={onClick}>
+		<ButtonInput unstyled type="button" className="wtool" onClick={onClick}>
 			{inner}
 		</ButtonInput>
 	) : (
-		<div className="vp-wtool">{inner}</div>
+		<div className="wtool">{inner}</div>
 	);
 };
 
@@ -166,12 +166,12 @@ export const QuickStartCard = () => {
 			title={__('Quick start', 'vulopilot')}
 			desc={__('Free AI tools that work on your site.', 'vulopilot')}
 		>
-			<ul className="vp-quick">
+			<ul className="quick">
 				{FREE_TOOLS.map((tool) => (
 					<li key={tool.id}>
 						<ButtonInput unstyled type="button" onClick={() => open(tool)}>
 							<IconComponent variant="tile" name={tool.icon} tone={TONE[tool.color] ?? 'neutral'} tileSize="sm" />
-							<span className="vp-quick-text">
+							<span className="quick-text">
 								<strong>{tool.title}</strong>
 								<span>{tool.desc}</span>
 							</span>
@@ -203,7 +203,7 @@ export const MoreToolsCard = () => {
 
 	if (proTools.length > 0) {
 		body = (
-			<div className="vp-wtools">
+			<div className="wtools">
 				{proTools.map((tool) => (
 					<ToolTile key={tool.id} icon={tool.icon} tone={TONE[tool.color] ?? 'neutral'} title={tool.title} onClick={() => open(tool)} />
 				))}
@@ -222,7 +222,7 @@ export const MoreToolsCard = () => {
 	} else if (vulopilotAppLocalizer.is_data_populated) {
 		// Licensed, but the module that holds these tools is off.
 		body = (
-			<div className="vp-wtools-off">
+			<div className="wtools-off">
 				<span>
 					{sprintf(
 						/* translators: %d: number of tools. */
@@ -244,7 +244,7 @@ export const MoreToolsCard = () => {
 				text={__('Landing pages, product copy, FAQs, schema, alt text, keyword research and a planner.', 'vulopilot')}
 				cta={__('Unlock all tools', 'vulopilot')}
 			>
-				<div className="vp-wtools">
+				<div className="wtools">
 					{SAMPLE_PRO_TOOLS.map((tool) => (
 						<ToolTile key={tool.title} icon={tool.icon} tone={tool.tone} title={tool.title} />
 					))}

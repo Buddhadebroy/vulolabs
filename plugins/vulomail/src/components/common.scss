@@ -98,17 +98,17 @@
 }
 // Log list (Logs.tsx), laid out like VuloCart's lists: one rich Message cell, then short columns and the row's actions.
 // The page's only content: take the full width of the container row, like VuloCart's tables.
-.vm-log-list {
+.log-list {
 	flex: 1 0 100%;
 	min-width: 0;
 }
-.vm-log-message {
+.log-message {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.75rem;
 	min-width: 0;
 }
-.vm-log-icon {
+.log-icon {
 	display: inline-grid;
 	flex: none;
 	place-items: center;
@@ -124,7 +124,7 @@
 	}
 }
 // The subject opens the entry, like a product name opens its product in VuloCart.
-.vm-log-title {
+.log-title {
 	padding: 0;
 	border: 0;
 	background: none;
@@ -144,7 +144,7 @@
 		border-radius: 2px;
 	}
 }
-.vm-log-error {
+.log-error {
 	display: -webkit-box;
 	overflow: hidden;
 	-webkit-box-orient: vertical;
@@ -152,18 +152,18 @@
 	font-size: 0.8125rem;
 	color: $color-error;
 }
-.vm-log-tags {
+.log-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.375rem;
 }
-.vm-log-date {
+.log-date {
 	white-space: nowrap;
 	font-size: 0.875rem;
 	color: $sub-text-color;
 }
 // Log detail popup (Logs.tsx): a summary line, the From/To card, then the message beside a column of details.
-.vm-log-detail {
+.log-detail {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
@@ -172,17 +172,17 @@
 		margin: 0;
 	}
 }
-.vm-log-summary {
+.log-summary {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem 0.875rem;
 }
-.vm-log-summary-meta {
+.log-summary-meta {
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-.vm-log-detail-grid {
+.log-detail-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
 	gap: 1rem;
@@ -191,14 +191,14 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-.vm-log-side {
+.log-side {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	min-width: 0;
 }
 // Each group on the right: a hairline card, like the cards on VuloCart's detail screens.
-.vm-log-side .vm-log-panel {
+.log-side .log-detail-panel {
 	padding: 0.875rem 1rem;
 	border: $border-light-small;
 	border-radius: $border-radius-medium;
@@ -207,7 +207,7 @@
 		margin-bottom: 0.625rem;
 	}
 }
-.vm-log-facts {
+.log-facts {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
 	gap: 0.5rem 1rem;
@@ -224,7 +224,7 @@
 		overflow-wrap: anywhere;
 	}
 }
-.vm-log-id {
+.log-id {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
@@ -240,7 +240,7 @@
 		white-space: nowrap;
 	}
 }
-.vm-log-copy {
+.log-copy {
 	display: inline-grid;
 	flex: none;
 	place-items: center;
@@ -261,7 +261,7 @@
 	}
 }
 // Delivery attempts: a short timeline, red for a failure and green for the one that got through.
-.vm-log-attempts {
+.log-attempts {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
@@ -287,7 +287,7 @@
 		font-size: 0.8125rem;
 	}
 }
-.vm-log-attempt-dot {
+.log-attempt-dot {
 	flex: none;
 	width: 0.6875rem;
 	height: 0.6875rem;
@@ -301,12 +301,12 @@
 	}
 }
 // Opens and clicks: two small numbers, then the links that were clicked.
-.vm-log-stats {
+.log-stats {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 0.5rem;
 }
-.vm-log-stat {
+.log-stat {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
@@ -314,17 +314,17 @@
 	border-radius: $border-radius-md;
 	background: $background-color;
 }
-.vm-log-stat-value {
+.log-stat-value {
 	font-size: 1.25rem;
 	font-weight: 700;
 	line-height: 1.2;
 	color: $text-color;
 }
-.vm-log-stat-when {
+.log-stat-when {
 	font-size: 0.6875rem;
 	color: $sub-text-color;
 }
-.vm-log-links {
+.log-links {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -338,7 +338,7 @@
 		margin: 0;
 	}
 }
-.vm-log-link-url {
+.log-link-url {
 	overflow: hidden;
 	font-size: 0.8125rem;
 	font-weight: 500;
@@ -346,7 +346,7 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-.vm-log-note {
+.log-note {
 	margin: 0.75rem 0 0;
 	font-size: 0.75rem;
 	line-height: 1.45;
@@ -429,7 +429,7 @@
 // ---- Dashboard (Dashboard.tsx): the parts only it draws. Cards, KPI tiles and lists are ui.scss. ----
 // First-send checklist: one soft strip with a pill per step, done steps in green (VuloCart's "Get ready for your
 // first order").
-.vm-setup {
+.setup {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -496,14 +496,14 @@
 	}
 }
 // ---- Trend chart (VuloCart's sales chart) ----
-.vm-chart {
+.trend-chart {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
 	grid-template-rows: 11rem auto;
 	column-gap: 0.75rem;
 	margin-top: 0.25rem;
 }
-.vm-chart-grid {
+.chart-grid {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -512,7 +512,7 @@
 	color: $text-color-faint;
 	text-align: right;
 }
-.vm-chart-plot {
+.chart-plot {
 	position: relative;
 	border-bottom: 1px solid $border-color;
 	background: repeating-linear-gradient(to bottom, $background-color 0, $background-color 1px, transparent 1px, transparent 50%);
@@ -521,7 +521,7 @@
 		width: 100%;
 		height: 100%;
 	}
-	.vm-chart-line {
+	.chart-line {
 		fill: none;
 		stroke: $theme-color;
 		stroke-width: 2;
@@ -535,7 +535,7 @@
 		}
 	}
 }
-.vm-chart-hit {
+.chart-hit {
 	position: absolute;
 	top: 0;
 	bottom: 0;
@@ -554,7 +554,7 @@
 		transform: translate(-50%, -50%);
 	}
 }
-.vm-chart-tip {
+.chart-tip {
 	position: absolute;
 	top: 0.25rem;
 	z-index: 2;
@@ -575,7 +575,7 @@
 		opacity: 0.7;
 	}
 }
-.vm-chart-axis {
+.chart-axis {
 	display: flex;
 	grid-column: 2;
 	justify-content: space-between;

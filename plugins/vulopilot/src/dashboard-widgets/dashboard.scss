@@ -2,20 +2,20 @@
 // ---- Dashboard (pages/Dashboard + this folder): the parts only it draws. Cards, KPI tiles, lists: ui.scss. ----
 // Laid out like VuloCart's, VuloForm's and VuloMail's dashboards: setup strip, key figures, then cards.
 // ---- Widget grid: 12 columns, each widget spans its `grid` (DashboardGrid.tsx) ----
-.vp-dash-grid {
+.dash-grid {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	gap: 1.25rem;
 	// Cards side by side share one height, so a short card never leaves a hole beside a tall one.
 	align-items: stretch;
 	@media (width <= 1100px) {
-		> .vp-dash-cell {
+		> .dash-cell {
 			grid-column: 1 / -1 !important;
 		}
 	}
 }
 // A widget may draw more than one card (Website Health Scores + Health timeline); they stack.
-.vp-dash-cell {
+.dash-cell {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
@@ -35,16 +35,16 @@
 		flex: 1;
 	}
 }
-.vp-dashboard .card-content {
+.dashboard-page .card-content {
 	scroll-margin-top: 3rem;
 }
 // ---- Customize mode ----
-.vp-widget-tools {
+.widget-tools {
 	display: flex;
 	align-items: center;
 	gap: 0.375rem;
 }
-.vp-widget-tool {
+.widget-tool {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
@@ -72,7 +72,7 @@
 		}
 	}
 }
-.vp-customize-note {
+.customize-note {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -87,7 +87,7 @@
 		color: $theme-color;
 	}
 }
-.vp-hidden-widgets {
+.hidden-widgets {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -109,7 +109,7 @@
 	}
 }
 // ---- Setup strip (GettingStartedCard): one soft strip with a pill per link ----
-.vp-setup {
+.setup-page {
 	position: relative;
 	display: flex;
 	flex-wrap: wrap;
@@ -177,7 +177,7 @@
 	color: $text-color-faint;
 }
 // ---- AI crawler traffic ----
-.vp-crawler-total {
+.crawler-total {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -198,7 +198,7 @@
 	}
 }
 // The pages AI crawlers read most, as a compact numbered list.
-.vp-crawler-pages {
+.crawler-pages {
 	padding-top: 0.75rem;
 	border-top: 1px solid $border-color-soft;
 	h4 {
@@ -247,7 +247,7 @@
 	}
 }
 // Before the first visit: what to expect, and where to check access.
-.vp-crawler-tip {
+.crawler-tip {
 	display: flex;
 	gap: 0.625rem;
 	margin: auto 0 0;
@@ -273,7 +273,7 @@
 }
 // Quiet right-aligned text in a list row ("Last seen …"). When the row wraps on a phone it lines up under the
 // row's text, past the small icon tile.
-.vp-list-meta {
+.list-meta {
 	flex: none;
 	font-size: 0.75rem;
 	color: $sub-text-color;
@@ -283,7 +283,7 @@
 	}
 }
 // ---- 1. Health hero (pages/Dashboard/HealthHero.tsx) ----
-.vp-hero {
+.hero-panel {
 	display: grid;
 	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 	overflow: hidden;
@@ -299,7 +299,7 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-.vp-hero-main {
+.hero-main {
 	display: flex;
 	align-items: center;
 	gap: 1.75rem;
@@ -377,7 +377,7 @@
 		color: $sub-text-color;
 	}
 }
-.vp-hero-copy {
+.hero-copy {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -391,7 +391,7 @@
 		color: $text-color;
 	}
 }
-.vp-hero-eyebrow {
+.hero-eyebrow {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
@@ -420,7 +420,7 @@
 		color: $color-error;
 	}
 }
-.vp-hero-trend {
+.hero-trend {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.5rem;
@@ -457,7 +457,7 @@
 		}
 	}
 }
-.vp-hero-facts {
+.hero-facts {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25rem 1rem;
@@ -474,7 +474,7 @@
 		color: $text-color;
 	}
 }
-.vp-hero-cta {
+.hero-cta {
 	margin-top: 0.5rem;
 	.buttons-wrapper {
 		justify-content: flex-start;
@@ -482,7 +482,7 @@
 	}
 }
 // ---- 2. Next steps beside the rail ----
-.vp-command {
+.command {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 22rem;
 	gap: 1.25rem;
@@ -492,31 +492,31 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-.vp-steps .zyra-seg {
+.next-step-items .zyra-seg {
 	max-width: 100%;
 	overflow-x: auto;
 }
-.vp-steps-body {
+.steps-body {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
 }
-.vp-step-list {
+.step-list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 @mixin step-tone($color, $soft) {
 	box-shadow: inset 3px 0 0 $color;
-	.vp-step-mark {
+	.step-mark {
 		background: $soft;
 		color: $color;
 	}
-	.vp-step-main .vp-step-sev {
+	.step-main .step-sev {
 		color: $color;
 	}
 }
-.vp-step {
+.step-item {
 	display: flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -537,8 +537,8 @@
 	&.is-medium {
 		@include step-tone($color-info, $color-info-soft);
 	}
-	&.is-low .vp-step-sev,
-	&.is-info .vp-step-sev {
+	&.is-low .step-sev,
+	&.is-info .step-sev {
 		color: $sub-text-color;
 	}
 	&.is-approval {
@@ -547,15 +547,15 @@
 	}
 	@media (width <= 700px) {
 		flex-wrap: wrap;
-		.vp-step-main {
+		.step-main {
 			flex-basis: calc(100% - 3rem);
 		}
-		.vp-step-actions {
+		.step-actions {
 			margin-left: 2.875rem;
 		}
 	}
 }
-.vp-step-mark {
+.step-mark {
 	display: inline-grid;
 	flex: none;
 	place-items: center;
@@ -568,7 +568,7 @@
 		font-size: 0.9375rem;
 	}
 }
-.vp-step-main {
+.step-main {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -597,7 +597,7 @@
 	}
 	// Severity: plain coloured words above the title (the stripe and icon carry the same colour), so the only
 	// shaped control in a row is its action.
-	.vp-step-sev {
+	.step-sev {
 		font-size: 0.6875rem;
 		font-style: normal;
 		font-weight: 700;
@@ -610,7 +610,7 @@
 		color: $theme-color;
 	}
 }
-.vp-step-actions {
+.step-actions {
 	display: flex;
 	flex: none;
 	align-items: center;
@@ -619,7 +619,7 @@
 		margin: 0;
 	}
 }
-.vp-step-cta {
+.step-cta {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -664,7 +664,7 @@
 		}
 	}
 }
-.vp-steps-foot {
+.steps-foot {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -678,13 +678,13 @@
 	}
 }
 // ---- The rail: Autopilot and What changed ----
-.vp-rail {
+.rail {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 	min-width: 0;
 }
-.vp-rail-note {
+.rail-note {
 	margin: 0;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
@@ -695,7 +695,7 @@
 		color: $theme-color;
 	}
 }
-.zyra-list.vp-autopilot > li {
+.zyra-list.autopilot > li {
 	flex-wrap: nowrap;
 	> .zyra-list-main {
 		flex-basis: auto;
@@ -704,7 +704,7 @@
 		color: $sub-text-color;
 	}
 }
-.vp-rail-upsell {
+.rail-upsell {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
@@ -740,7 +740,7 @@
 		background: color-mix(in srgb, $theme-color 6%, $background-white);
 	}
 }
-.vp-feed {
+.feed {
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -791,7 +791,7 @@
 		color: $sub-text-color;
 	}
 }
-.vp-feed-dot {
+.feed-dot {
 	display: inline-grid;
 	flex: none;
 	place-items: center;
@@ -812,7 +812,7 @@
 }
 // ---- Health trend: the score header, the figures and the per-area week chart (AreaShiftChart). Free draws them with
 // sample data inside ProSample; Pro draws them with real data until there are two days of daily history. ----
-.vp-trend-head {
+.trend-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -826,7 +826,7 @@
 		color: $color;
 	}
 }
-.vp-trend-now {
+.trend-now {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.875rem;
@@ -874,7 +874,7 @@
 	}
 }
 // Up / down / steady as soft chips: the count, then the word.
-.vp-trend-stats {
+.trend-stats {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
@@ -924,7 +924,7 @@
 	}
 }
 // ---- Each area a week ago against today (AreaShiftChart) ----
-.vp-shift {
+.shift {
 	--shift-cols: 9rem minmax(0, 1fr) 5.75rem;
 	display: flex;
 	flex-direction: column;
@@ -954,7 +954,7 @@
 		&:focus-visible {
 			border-radius: $border-radius-md;
 			background: $background-muted;
-			.vp-shift-name {
+			.shift-name {
 				color: $theme-color;
 			}
 		}
@@ -966,7 +966,7 @@
 		}
 	}
 }
-.vp-shift-scale {
+.shift-scale {
 	display: grid;
 	grid-template-columns: var(--shift-cols);
 	gap: 1rem;
@@ -975,7 +975,7 @@
 		gap: 0.625rem;
 	}
 }
-.vp-shift-axis {
+.shift-axis {
 	position: relative;
 	height: 1rem;
 	em {
@@ -987,7 +987,7 @@
 		transform: translateX(-50%);
 	}
 }
-.vp-shift-name {
+.shift-name {
 	display: flex;
 	align-items: center;
 	gap: 0.625rem;
@@ -1009,7 +1009,7 @@
 	}
 }
 // One rounded rail per area; the shared scale's ticks run faintly through it.
-.vp-shift-track {
+.shift-track {
 	position: relative;
 	height: 1.5rem;
 	&::before {
@@ -1031,7 +1031,7 @@
 		background: $border-color;
 	}
 }
-.vp-shift-span {
+.shift-span {
 	position: absolute;
 	top: 50%;
 	height: 0.5rem;
@@ -1045,8 +1045,8 @@
 		background: linear-gradient(90deg, $color-error, $color-error-soft);
 	}
 }
-.vp-shift-then,
-.vp-shift-now {
+.shift-then,
+.shift-now {
 	position: absolute;
 	top: 50%;
 	width: 0.875rem;
@@ -1054,11 +1054,11 @@
 	border-radius: 50%;
 	transform: translate(-50%, -50%);
 }
-.vp-shift-then {
+.shift-then {
 	border: 2px solid $border-color-strong;
 	background: $background-white;
 }
-.vp-shift-now {
+.shift-now {
 	background: $text-color-2;
 	box-shadow: 0 0 0 3px $background-white, 0 2px 6px color-mix(in srgb, $color-shadow 25%, transparent);
 	.is-up & {
@@ -1068,7 +1068,7 @@
 		background: $color-error;
 	}
 }
-.vp-shift-score {
+.shift-score {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
@@ -1077,7 +1077,7 @@
 	font-weight: 700;
 	color: $text-color;
 }
-.vp-shift-delta {
+.shift-delta {
 	display: flex;
 	justify-content: flex-end;
 	width: 2.75rem;
@@ -1091,7 +1091,7 @@
 		color: $sub-text-color;
 	}
 }
-.vp-shift-legend {
+.shift-legend {
 	display: flex;
 	gap: 1.25rem;
 	padding: 0.5rem 0.5rem 0;
@@ -1106,21 +1106,21 @@
 		position: static;
 		transform: none;
 	}
-	.vp-shift-now {
+	.shift-now {
 		box-shadow: none;
 	}
 }
 // The free sample inside ProSample.
-.vp-week-sample {
+.week-sample {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
-	.vp-trend-stats {
+	.trend-stats {
 		margin-top: 1.5rem;
 	}
 }
 // ---- Site profile (SiteSnapshotWidget) ----
-.vp-profile {
+.profile-panel {
 	display: grid;
 	grid-template-areas:
 		'id signals'
@@ -1136,14 +1136,14 @@
 			'facts';
 		grid-template-columns: minmax(0, 1fr);
 	}
-	> .vp-profile-section:nth-of-type(1) {
+	> .profile-section:nth-of-type(1) {
 		grid-area: signals;
 	}
-	> .vp-profile-section:nth-of-type(2) {
+	> .profile-section:nth-of-type(2) {
 		grid-area: identity;
 	}
 }
-.vp-profile-id {
+.profile-id {
 	display: flex;
 	grid-area: id;
 	flex-direction: column;
@@ -1157,7 +1157,7 @@
 		border-right: 0;
 	}
 }
-.vp-profile-shot {
+.profile-shot {
 	display: grid;
 	place-items: center;
 	width: 100%;
@@ -1181,7 +1181,7 @@
 		width: 8rem;
 	}
 }
-.vp-profile-name {
+.profile-name {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -1223,7 +1223,7 @@
 		}
 	}
 }
-.vp-profile-tech {
+.profile-tech {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -1258,7 +1258,7 @@
 		width: 100%;
 	}
 }
-.vp-profile-section {
+.profile-section {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
@@ -1281,7 +1281,7 @@
 	}
 }
 // Four AI-reading signals as tiles: the figure, a bar for scores, what it means, and what to do.
-.vp-signals {
+.signal-list {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 0.75rem;
@@ -1296,11 +1296,11 @@
 	}
 }
 @mixin signal-tone($color) {
-	.vp-signal-bar i {
+	.signal-bar i {
 		background: $color;
 	}
 }
-.vp-signal {
+.signal {
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
@@ -1323,12 +1323,12 @@
 		@include signal-tone($color-error);
 	}
 }
-.vp-signal-label {
+.signal-label {
 	font-size: 0.75rem;
 	font-weight: 600;
 	color: $sub-text-color;
 }
-.vp-signal-value {
+.signal-value {
 	font-size: 1.5rem;
 	font-weight: 700;
 	line-height: 1.1;
@@ -1342,7 +1342,7 @@
 		color: $text-color-faint;
 	}
 }
-.vp-signal-bar {
+.signal-bar {
 	display: block;
 	height: 0.3125rem;
 	overflow: hidden;
@@ -1355,13 +1355,13 @@
 		background: $sub-text-color;
 	}
 }
-.vp-signal-hint {
+.signal-hint {
 	flex: 1;
 	font-size: 0.75rem;
 	line-height: 1.45;
 	color: $sub-text-color;
 }
-.vp-signal-cta {
+.signal-cta {
 	display: inline-flex;
 	align-items: center;
 	align-self: flex-start;
@@ -1390,7 +1390,7 @@
 		}
 	}
 }
-.vp-signal-ok {
+.signal-ok {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
@@ -1401,7 +1401,7 @@
 		font-size: 0.6875rem;
 	}
 }
-.vp-profile-meter {
+.profile-meter {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -1423,7 +1423,7 @@
 	}
 }
 // Identity checklist: found details with their values, missing ones with an "Add" link.
-.vp-identity {
+.identity {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0 1.5rem;
@@ -1470,14 +1470,14 @@
 		}
 	}
 }
-.vp-identity-label {
+.identity-label {
 	flex: none;
 	color: $text-color-2;
 	.is-missing & {
 		color: $sub-text-color;
 	}
 }
-.vp-identity-value {
+.identity-value {
 	min-width: 0;
 	margin-left: auto;
 	overflow: hidden;
@@ -1486,7 +1486,7 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-.vp-profile-prompt {
+.profile-prompt {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1513,12 +1513,12 @@
 		color: $text-color;
 	}
 }
-.vp-profile-note {
+.profile-note {
 	margin: 0;
 	font-size: 0.8125rem;
 	color: $sub-text-color;
 }
-.vp-profile-facts {
+.profile-facts {
 	display: flex;
 	flex-wrap: wrap;
 	grid-area: facts;
@@ -1553,16 +1553,16 @@
 	}
 }
 // ---- Soft colour: pastel accents so the page reads at a glance without turning loud ----
-.admin-main-wrapper.admin-main-wrapper .vp-dashboard {
+.admin-main-wrapper.admin-main-wrapper .dashboard-page {
 	// Hero: a light wash from violet into blue behind the score.
-	.vp-hero {
+	.hero-panel {
 		background:
 			radial-gradient(circle at 0% 0%, $theme-background-color, transparent 45%),
 			radial-gradient(circle at 100% 100%, $color-info-soft, transparent 50%),
 			$background-white;
 	}
 	// Next steps: a faint wash by priority behind each row, the label in its colour.
-	.vp-step {
+	.step-item {
 		&.is-critical {
 			background: linear-gradient(90deg, $color-error-soft, $background-white 40%);
 		}
@@ -1576,15 +1576,15 @@
 			background: linear-gradient(90deg, $theme-background-color, $background-white 40%);
 		}
 	}
-	.vp-feed-dot {
+	.feed-dot {
 		background: $color-info-soft;
 		color: $color-info;
 	}
-	.vp-rail-upsell {
+	.rail-upsell {
 		background: linear-gradient(135deg, $theme-background-color, $color-info-soft);
 	}
 	// Site profile signals: each tile a soft tint of its own.
-	.vp-signals > * {
+	.signal-list > * {
 		&:nth-child(1) {
 			background: $theme-background-color;
 		}
@@ -1598,7 +1598,7 @@
 			background: $color-warning-soft;
 		}
 	}
-	.vp-profile-shot {
+	.profile-shot {
 		background: linear-gradient(135deg, $theme-background-color, $color-info-soft);
 	}
 }

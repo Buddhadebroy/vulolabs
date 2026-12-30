@@ -73,7 +73,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 			isCustomizing={isCustomizing}
 			headerLink={{ label: __('Full report', 'vulopilot'), href: REPORT }}
 		>
-			<div className="vp-crawler-total">
+			<div className="crawler-total">
 				<strong>{visits.toLocaleString()}</strong>
 				<span>{_n('visit from AI crawlers', 'visits from AI crawlers', visits, 'vulopilot')}</span>
 			</div>
@@ -86,7 +86,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 							<strong>{bot.bot_name}</strong>
 						</div>
 						{bot.last_seen_at ? (
-							<span className="vp-list-meta">
+							<span className="list-meta">
 								{sprintf(
 									/* translators: %s: date the crawler was last seen. */
 									__('Last seen %s', 'vulopilot'),
@@ -101,7 +101,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 			</ul>
 
 			{hasVisits && pages.length > 0 && (
-				<div className="vp-crawler-pages">
+				<div className="crawler-pages">
 					<h4>{__('Most read by AI', 'vulopilot')}</h4>
 					<ol>
 						{pages.map((page) => (
@@ -121,7 +121,7 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 			)}
 
 			{!hasVisits && (
-				<p className="vp-crawler-tip">
+				<p className="crawler-tip">
 					<i className="adminfont-info" aria-hidden="true" />
 					<span>
 						{__('AI crawlers find sites over time. VuloPilot logs each visit from here on; check that robots.txt does not block them.', 'vulopilot')}{' '}

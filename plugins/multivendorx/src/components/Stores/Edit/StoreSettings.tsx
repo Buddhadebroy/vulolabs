@@ -477,7 +477,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 	// link), then how to reach it, where it is, and its social links. Each field is a row: label and help on the
 	// left, the control on the right (store-page.scss).
 	return (
-		<div className="mvx-store-form">
+		<div className="store-form">
 			{profileCard}
 			{/* Manage Store Status */}
 			<CardComponent
@@ -541,7 +541,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 							value={formData.slug || ''}
 							onChange={(val) => handleChange('slug', val)}
 						/>
-						<div className="mvx-store-url">
+						<div className="store-url">
 							{__('Store URL', 'dc-woocommerce-multi-vendor')} :{' '}
 							<a
 								className="link-item"
@@ -592,7 +592,7 @@ const StoreSettings: React.FC<StoreSettingsProps> = ({
 						)}
 						notice={errorMsg.phone}
 					>
-						<div className="mvx-phone-input">
+						<div className="phone-input">
 							<SelectInput
 								type="single-select"
 								name="country_code"

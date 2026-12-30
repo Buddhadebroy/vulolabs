@@ -64,9 +64,9 @@ const Managestock = () => {
         stock: {
             label: __('Stock', 'woocommerce-product-stock-alert'),
             render: (row) => (
-                <div className="nf-cell-stack">
-                    <div className="nf-cell-line">
-                        <span className="nf-cell-label">
+                <div className="cell-stack">
+                    <div className="cell-line">
+                        <span className="cell-label">
                             {__('Track', 'woocommerce-product-stock-alert')}
                         </span>
                         <MultiCheckboxInput
@@ -84,14 +84,14 @@ const Managestock = () => {
                     </div>
                     {row.manage_stock && (
                         <>
-                            <div className="nf-cell-line">
-                                <span className="nf-cell-label">
+                            <div className="cell-line">
+                                <span className="cell-label">
                                     {__('Qty', 'woocommerce-product-stock-alert')}
                                 </span>
                                 <span>{row.stock_quantity ?? 0}</span>
                             </div>
-                            <div className="nf-cell-line">
-                                <span className="nf-cell-label">
+                            <div className="cell-line">
+                                <span className="cell-label">
                                     {__('Backorders', 'woocommerce-product-stock-alert')}
                                 </span>
                                 <span>{row.backorders}</span>

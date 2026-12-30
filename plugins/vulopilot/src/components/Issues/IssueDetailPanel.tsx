@@ -109,18 +109,18 @@ const LockedBlock = ({
 	onUnlock: () => void;
 	children: React.ReactNode;
 }) => (
-	<section className="vp-issue-block">
+	<section className="issue-block">
 		<h4>
 			{title}
 			{undefined !== count && <span>{count}</span>}
-			<b className="vp-pro-chip">
+			<b className="pro-chip">
 				<i className="adminfont-pro-tag" aria-hidden="true" />
 				{__('Pro', 'vulopilot')}
 			</b>
 		</h4>
 		{/* A div, not a <button>: the placeholder holds lists and paragraphs, which a button may not contain. */}
 		<div
-			className="vp-issue-locked"
+			className="issue-locked"
 			role="button"
 			tabIndex={0}
 			onClick={onUnlock}
@@ -136,10 +136,10 @@ const LockedBlock = ({
 				title
 			)}
 		>
-			<div className="vp-issue-locked-blur" aria-hidden="true">
+			<div className="issue-locked-blur" aria-hidden="true">
 				{children}
 			</div>
-			<span className="vp-issue-locked-cta" aria-hidden="true">
+			<span className="issue-locked-cta" aria-hidden="true">
 				<i className="adminfont-lock" />
 				{__('Unlock', 'vulopilot')}
 			</span>
@@ -219,7 +219,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	if (!group) {
 		return (
-			<CardComponent className="vp-issue-detail">
+			<CardComponent className="issue-detail">
 				<EmptyStateComponent
 					icon="issue"
 					title={__('Pick an issue', 'vulopilot')}
@@ -488,7 +488,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	/** Where the sample was found: the location to copy, and a link to it when it is a page. */
 	const whereRow = (
-		<div className="vp-issue-where">
+		<div className="issue-where">
 			<ClipboardComponent
 				text={where}
 				variant="code"
@@ -496,7 +496,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 				copiedLabel={__('Copied!', 'vulopilot')}
 			/>
 			{samplePageLink && (
-				<a href={samplePageLink} target="_blank" rel="noreferrer" className="vp-issue-link">
+				<a href={samplePageLink} target="_blank" rel="noreferrer" className="issue-link">
 					{__('View page', 'vulopilot')}
 					<i className="adminfont-external" aria-hidden="true" />
 				</a>
@@ -509,9 +509,9 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	if (showRecommendedFix) {
 		finding = (
-			<section className="vp-issue-block">
+			<section className="issue-block">
 				<h4>{sampleSectionTitle}</h4>
-				<ol className="vp-issue-steps">
+				<ol className="issue-steps">
 					{recommendedFixSteps.map((step, index) => (
 						<li key={index}>{step}</li>
 					))}
@@ -520,13 +520,13 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 		);
 	} else if (group.sample) {
 		finding = (
-			<section className="vp-issue-block">
+			<section className="issue-block">
 				<h4>{sampleSectionTitle}</h4>
 				{showWhatHappened ? (
 					<p>{whatHappened}</p>
 				) : (
 					<>
-						<strong className="vp-issue-sample-title">{group.sample.title}</strong>
+						<strong className="issue-sample-title">{group.sample.title}</strong>
 						{group.sample.description && <p>{group.sample.description}</p>}
 					</>
 				)}
@@ -537,11 +537,11 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	/** Pro: why there is no automatic fix, and where to fix it by hand. */
 	const manualFix = !fixNotice && !group.fix_action_id && group.no_fix_reason && (
-		<div className="vp-issue-manual">
+		<div className="issue-manual">
 			<strong>{__('Needs a manual fix', 'vulopilot')}</strong>
 			{!showRecommendedFix && <p>{group.no_fix_reason}</p>}
 			{group.no_fix_link && (
-				<a href={group.no_fix_link.url} target="_blank" rel="noreferrer" className="vp-issue-link">
+				<a href={group.no_fix_link.url} target="_blank" rel="noreferrer" className="issue-link">
 					{group.no_fix_link.label}
 					<i className="adminfont-external" aria-hidden="true" />
 				</a>
@@ -551,7 +551,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 
 	/** Pro: every other affected item (the sample is shown above), each linking to its page when it has one. */
 	const affectedList = (
-		<section className="vp-issue-block">
+		<section className="issue-block">
 			<h4>
 				{AFFECTED_ITEMS_LABEL[group.object_type ?? ''] ?? __('Affected items', 'vulopilot')}
 				<span>{group.count}</span>
@@ -560,11 +560,11 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 			{isLoadingAffected && <SkeletonComponent variant="rectangular" height={3} />}
 
 			{!isLoadingAffected && affectedItems && 0 === affectedItems.length && (
-				<p className="vp-issue-note">{__('No individual findings could be loaded for this group right now.', 'vulopilot')}</p>
+				<p className="issue-note">{__('No individual findings could be loaded for this group right now.', 'vulopilot')}</p>
 			)}
 
 			{!isLoadingAffected && affectedItems && affectedItems.length > 0 && 0 === otherAffectedItems.length && (
-				<p className="vp-issue-note">
+				<p className="issue-note">
 					{sprintf(
 						/* translators: %s: the section above, e.g. "Example finding". */
 						__('This is the only one - its details are under "%s" above.', 'vulopilot'),
@@ -574,7 +574,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 			)}
 
 			{otherAffectedItems.length > 0 && (
-				<ul className="vp-issue-items">
+				<ul className="issue-items">
 					{otherAffectedItems.map((row) => {
 						const pageLink = getAffectedItemLink(row);
 
@@ -592,7 +592,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 									</span>
 								</div>
 								{pageLink && (
-									<a href={pageLink} target="_blank" rel="noreferrer" className="vp-issue-link">
+									<a href={pageLink} target="_blank" rel="noreferrer" className="issue-link">
 										{__('View', 'vulopilot')}
 										<i className="adminfont-external" aria-hidden="true" />
 									</a>
@@ -604,7 +604,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 			)}
 
 			{!isLoadingAffected && affectedItems && group.count > affectedItems.length && (
-				<p className="vp-issue-note">
+				<p className="issue-note">
 					{sprintf(
 						/* translators: %d: how many further open findings exist beyond the list shown above */
 						__('+%d more not listed. Resolve all and Ignore all below cover every one.', 'vulopilot'),
@@ -618,11 +618,11 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 	return (
 		<>
 			<CardComponent
-				className={`vp-issue-detail is-${group.severity}`}
+				className={`issue-detail is-${group.severity}`}
 				ariaLabel={__('Issue details', 'vulopilot')}
 			>
-				<header className="vp-issue-detail-head">
-					<span className="vp-issue-detail-eyebrow">
+				<header className="issue-detail-head">
+					<span className="issue-detail-eyebrow">
 						{group.fixed && <span className="zyra-pill">{__('Fixed', 'vulopilot')}</span>}
 						<em>{SEVERITY_LABEL[group.severity]}</em>
 						<span aria-hidden="true">·</span>
@@ -631,14 +631,14 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<h3>{group.label}</h3>
 					{headerDesc && <p>{headerDesc}</p>}
 					{onAsk && (
-						<ButtonInput type="button" color="secondary" className="vp-issue-ask pill" onClick={() => onAsk(group)}>
+						<ButtonInput type="button" color="secondary" className="issue-ask pill" onClick={() => onAsk(group)}>
 							<i className="adminfont-ai" aria-hidden="true" />
 							{__('Ask Copilot about this', 'vulopilot')}
 						</ButtonInput>
 					)}
 				</header>
 
-				<dl className="vp-issue-facts">
+				<dl className="issue-facts">
 					<div>
 						<dt>{__('Affected', 'vulopilot')}</dt>
 						<dd>{formatAffected(group.count, group.object_type)}</dd>
@@ -653,9 +653,9 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					</div>
 				</dl>
 
-				<div className="vp-issue-detail-body">
+				<div className="issue-detail-body">
 					{whyItMatters && (
-						<div className="vp-issue-why">
+						<div className="issue-why">
 							<strong>{__('Why it matters', 'vulopilot')}</strong>
 							<p>{whyItMatters}</p>
 						</div>
@@ -676,18 +676,18 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 									onUnlock={() => setProPopup('generic')}
 								>
 									{showRecommendedFix ? (
-										<ol className="vp-issue-steps">
+										<ol className="issue-steps">
 											<li>{__('Open the settings screen where this is configured on your site.', 'vulopilot')}</li>
 											<li>{__('Change the value flagged by the scan to the recommended one.', 'vulopilot')}</li>
 											<li>{__('Save, then run the scan again to confirm it is fixed.', 'vulopilot')}</li>
 										</ol>
 									) : (
 										<>
-											<strong className="vp-issue-sample-title">{group.label}</strong>
+											<strong className="issue-sample-title">{group.label}</strong>
 											<p>{__('The exact item this check found, what is wrong with it, and how it affects your visitors and search engines.', 'vulopilot')}</p>
-											<div className="vp-issue-where">
+											<div className="issue-where">
 												<code>/{__('the-affected-page', 'vulopilot')}/</code>
-												<span className="vp-issue-link">{__('View page', 'vulopilot')}</span>
+												<span className="issue-link">{__('View page', 'vulopilot')}</span>
 											</div>
 										</>
 									)}
@@ -699,20 +699,20 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 								count={group.count}
 								onUnlock={() => setProPopup('generic')}
 							>
-								<ul className="vp-issue-items">
+								<ul className="issue-items">
 									{Array.from({ length: Math.min(3, Math.max(1, group.count)) }).map((_, index) => (
 										<li key={index}>
 											<div>
 												<strong>{__('An affected item on your site', 'vulopilot')}</strong>
 												<span>{__('/its-page/ · Detected recently', 'vulopilot')}</span>
 											</div>
-											<span className="vp-issue-link">{__('View', 'vulopilot')}</span>
+											<span className="issue-link">{__('View', 'vulopilot')}</span>
 										</li>
 									))}
 								</ul>
 							</LockedBlock>
 
-							<div className="vp-issue-unlock-cta">
+							<div className="issue-unlock-cta">
 								<span>
 									{1 === group.count
 										? sprintf(
@@ -742,12 +742,12 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 				</div>
 
 				{isProActive && (
-					<footer className="vp-issue-detail-actions">
+					<footer className="issue-detail-actions">
 						{fixNotice}
-						<div className="vp-issue-detail-buttons">
+						<div className="issue-detail-buttons">
 							<ButtonInput unstyled
 								type="button"
-								className="vp-text-btn is-danger"
+								className="text-btn is-danger"
 								disabled={isBusy}
 								onClick={() => handleBulkStatus('ignored', __('All findings in this group ignored.', 'vulopilot'))}
 							>

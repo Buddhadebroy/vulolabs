@@ -23,8 +23,8 @@ interface SchemaKnowledgeTabProps {
 
 /** A numbered heading between the page's two halves. */
 const SectionTitle = ({ step, title, desc }: { step: number; title: string; desc: string }) => (
-	<div className="vp-schema-section">
-		<span className="vp-schema-section-step" aria-hidden="true">
+	<div className="schema-section">
+		<span className="schema-section-step" aria-hidden="true">
 			{step}
 		</span>
 		<div>

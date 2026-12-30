@@ -99,12 +99,12 @@ const HistoryEmptySample = ({ filter }: { filter: HistoryFilter }) => {
 				window.location.hash = sample.hash;
 			}}
 		>
-			<ul className="vp-hist-sample">
+			<ul className="hist-sample">
 				{sample.rows.map((row) => (
-					<li key={row.title} className="vp-hist-row">
-						<span className="vp-hist-time">{row.time}</span>
+					<li key={row.title} className="hist-row">
+						<span className="hist-time">{row.time}</span>
 						<IconComponent variant="tile" name={row.icon} tone={row.tone} tileSize="sm" />
-						<span className="vp-hist-main">
+						<span className="hist-main">
 							<strong>{row.title}</strong>
 							<span>{row.detail}</span>
 						</span>

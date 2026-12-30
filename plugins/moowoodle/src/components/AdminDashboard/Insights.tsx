@@ -533,7 +533,7 @@ interface InsightsProps {
  */
 const SupportRows = ({ pro, learn, help }: Omit<InsightsProps, 'team'>) => (
 	<>
-		<ContainerComponent className="mw-insights-grid is-equal">
+		<ContainerComponent className="insights-grid is-equal">
 			<ColumnComponent grid={4}>{learn}</ColumnComponent>
 			<ColumnComponent grid={8}>{help}</ColumnComponent>
 		</ContainerComponent>
@@ -604,8 +604,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	if (failed) {
 		return (
-			<div className="mw-insights">
-				<div className="mw-insights-failed" role="alert">
+			<div className="insights">
+				<div className="insights-failed" role="alert">
 					<i className="adminfont-error" aria-hidden="true" />
 					{__(
 						'The dashboard figures could not be loaded. Reload the page, or check Settings → System & Logs.',
@@ -621,15 +621,15 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	if (!data) {
 		return (
 			<div
-				className="mw-insights"
+				className="insights"
 				aria-busy="true"
 				aria-label={__('Loading dashboard', 'moowoodle')}
 			>
-				<ContainerComponent className="mw-insights-grid">
-					<ColumnComponent grid={6} className="mw-col-60">
+				<ContainerComponent className="insights-grid">
+					<ColumnComponent grid={6} className="col-60">
 						<CardComponent isLoading />
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="mw-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -713,7 +713,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							{'connect' === step.id &&
 								!connection.configured && (
 									<a
-										className="mw-insights-more"
+										className="insights-more"
 										href={DOCS_URL}
 										target="_blank"
 										rel="noopener noreferrer"
@@ -740,12 +740,12 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	if (!hasData) {
 		return (
-			<div className="mw-insights">
-				<ContainerComponent className="mw-insights-grid is-equal">
-					<ColumnComponent grid={6} className="mw-col-60">
+			<div className="insights">
+				<ContainerComponent className="insights-grid is-equal">
+					<ColumnComponent grid={6} className="col-60">
 						{setupCard}
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="mw-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -755,8 +755,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	}
 
 	return (
-		<div className="mw-insights">
-			<div className="mw-insights-toolbar">
+		<div className="insights">
+			<div className="insights-toolbar">
 				<p>
 					{isConnected && (
 						<BadgeComponent variant="dot" color="green">
@@ -791,7 +791,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				/>
 			</div>
 
-			<div className={isRefreshing ? 'mw-insights-refreshing' : ''}>
+			<div className={isRefreshing ? 'insights-refreshing' : ''}>
 				<TrendStatComponent
 					cols={4}
 					items={[
@@ -895,7 +895,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				/>
 			</div>
 
-			<ContainerComponent className="mw-insights-grid">
+			<ContainerComponent className="insights-grid">
 				<ColumnComponent grid={8}>
 					{(insights.length > 0 || setupComplete) && (
 						<CardComponent
@@ -1007,7 +1007,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					>
 						<div
 							className={
-								isRefreshing ? 'mw-insights-refreshing' : ''
+								isRefreshing ? 'insights-refreshing' : ''
 							}
 						>
 							{'revenue' === chartMetric ? (
@@ -1078,7 +1078,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						}}
 					>
 						{data.top_courses.length > 0 ? (
-							<table className="mw-insights-table">
+							<table className="insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1100,7 +1100,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								<tbody>
 									{data.top_courses.map((course) => (
 										<tr key={course.course_id}>
-											<td className="mw-insights-table-title">
+											<td className="insights-table-title">
 												{course.name ||
 													__(
 														'Deleted course',
@@ -1120,7 +1120,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 											<td className="is-number">
 												{money(course.revenue ?? 0)}
 											</td>
-											<td className="mw-insights-table-action">
+											<td className="insights-table-action">
 												{course.product_url && (
 													<a
 														href={
@@ -1160,7 +1160,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								: __('Not connected', 'moowoodle')
 						}
 					>
-						<dl className="mw-insights-pulse">
+						<dl className="insights-pulse">
 							<div>
 								<dt>{__('Status', 'moowoodle')}</dt>
 								<dd>
@@ -1206,7 +1206,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							data.recent.length > 0 &&
 							moowoodleAppLocalizer.is_data_populated ? (
 								<a
-									className="mw-insights-more"
+									className="insights-more"
 									href={TAB.enrollments}
 								>
 									{__('View all', 'moowoodle')}

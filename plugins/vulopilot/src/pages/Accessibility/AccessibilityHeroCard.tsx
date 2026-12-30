@@ -72,12 +72,12 @@ const AccessibilityHeroCard = ({ onReviewIssues }: AccessibilityHeroCardProps) =
 	const band = bandFor(value);
 
 	return (
-		<section className="vp-a11y-hero">
-			<div className="vp-a11y-score">
+		<section className="a11y-hero">
+			<div className="a11y-score">
 				{isReady ? (
 					<>
 						<span
-							className={`vp-a11y-ring is-${band}`}
+							className={`a11y-ring is-${band}`}
 							style={{ '--vp-a11y-score': value } as CSSProperties}
 							role="img"
 							aria-label={sprintf(
@@ -105,7 +105,7 @@ const AccessibilityHeroCard = ({ onReviewIssues }: AccessibilityHeroCardProps) =
 								: __("You're all caught up - no open accessibility issues right now.", 'vulopilot')}
 						</p>
 						{total > 0 && (
-							<ButtonInput unstyled type="button" className="vp-a11y-btn" onClick={() => onReviewIssues('important')}>
+							<ButtonInput unstyled type="button" className="a11y-btn" onClick={() => onReviewIssues('important')}>
 								{__('Review important issues', 'vulopilot')}
 								<i className="adminfont-pagination-right-arrow" aria-hidden="true" />
 							</ButtonInput>

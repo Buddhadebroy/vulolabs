@@ -210,7 +210,7 @@ const CrawlerAnalyticsSection = ({
 													),
 										score: null,
 										status: (
-											<span className={`vp-check-pill is-${null === item.isGood ? 'wait' : item.isGood ? 'good' : 'bad'}`}>
+											<span className={`check-pill is-${null === item.isGood ? 'wait' : item.isGood ? 'good' : 'bad'}`}>
 												{null === item.isGood
 													? __('Checking…', 'vulopilot')
 													: item.isGood

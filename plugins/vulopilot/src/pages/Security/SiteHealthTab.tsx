@@ -92,7 +92,7 @@ const SiteHealthTab = ({ onNavigateToBackups }: SiteHealthTabProps) => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent>
-				<div className="zyra-page vp-site-health">
+				<div className="zyra-page site-health-panel">
 					<BackupProtectionNotice onNavigateToBackups={onNavigateToBackups} />
 	
 					<AreaHero

@@ -85,7 +85,7 @@ const AdminDashboard = () => {
 	) : (
 		<ButtonInput unstyled
 			type="button"
-			className="admin-btn cx-upgrade-btn"
+			className="admin-btn upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>
 			<i className="adminfont-pro-tag" aria-hidden="true"></i>
@@ -117,7 +117,7 @@ const AdminDashboard = () => {
 				)}
 				headerCustomContent={actions}
 			/>
-			<ContainerComponent general className="dashboard-tab cx-dash">
+			<ContainerComponent general className="dashboard-tab dash">
 				<ColumnComponent>
 					{1 === tabs.length ? (
 						tabs[0].content

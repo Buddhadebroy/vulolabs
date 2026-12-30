@@ -287,7 +287,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 
 	if (error) {
 		body = (
-			<div className="vp-steps-body">
+			<div className="steps-body">
 				<EmptyStateComponent
 					icon="error"
 					title={__('Could not load issues', 'vulopilot')}
@@ -299,7 +299,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 		);
 	} else if (loading && 0 === rows.length) {
 		body = (
-			<div className="vp-steps-body">
+			<div className="steps-body">
 				<SkeletonComponent variant="rectangular" height={3} />
 				<SkeletonComponent variant="rectangular" height={3} />
 				<SkeletonComponent variant="rectangular" height={3} />
@@ -308,7 +308,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 		);
 	} else if (0 === rows.length) {
 		body = (
-			<div className="vp-steps-body">
+			<div className="steps-body">
 				<EmptyStateComponent
 					icon="check"
 					tone="success"
@@ -340,7 +340,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 		);
 	} else {
 		body = (
-			<ul className={`vp-issue-list${loading ? ' is-loading' : ''}`}>
+			<ul className={`issue-list${loading ? ' is-loading' : ''}`}>
 				{rows.map((group) => {
 					const key = groupKey(group);
 					const isActive = shownGroup ? key === groupKey(shownGroup) : false;
@@ -350,30 +350,30 @@ const IssuesList: React.FC<IssuesListProps> = ({
 						<li key={key}>
 							<ButtonInput unstyled
 								type="button"
-								className={`vp-issue-row is-${group.severity}${isActive ? ' is-active' : ''}`}
+								className={`issue-row is-${group.severity}${isActive ? ' is-active' : ''}`}
 								aria-pressed={isActive}
 								onClick={() => selectGroup(group)}
 							>
-								<span className="vp-issue-mark" aria-hidden="true">
+								<span className="issue-mark" aria-hidden="true">
 									<i className={`adminfont-${glyphFor(group)}`} />
 								</span>
-								<span className="vp-issue-main">
-									<span className="vp-issue-meta">
+								<span className="issue-main">
+									<span className="issue-meta">
 										<em>{SEVERITY[group.severity] ?? SEVERITY.info}</em>
 										<span aria-hidden="true">·</span>
 										{CATEGORY_LABELS[group.category] ?? group.category}
 										{group.fix_action_id && (
-											<span className="vp-issue-ai">
+											<span className="issue-ai">
 												<i className="adminfont-ai" aria-hidden="true" />
 												{__('AI fix', 'vulopilot')}
 											</span>
 										)}
 									</span>
 									<strong>{group.label}</strong>
-									{detail && <span className="vp-issue-desc">{detail}</span>}
+									{detail && <span className="issue-desc">{detail}</span>}
 								</span>
-								<span className="vp-issue-count">{formatAffected(group.count, group.object_type)}</span>
-								<i className="adminfont-arrow-right vp-issue-go" aria-hidden="true" />
+								<span className="issue-count">{formatAffected(group.count, group.object_type)}</span>
+								<i className="adminfont-arrow-right issue-go" aria-hidden="true" />
 							</ButtonInput>
 						</li>
 					);
@@ -383,7 +383,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 	}
 
 	return (
-		<section className="vp-issues" id={id} aria-label={title}>
+		<section className="issues-page" id={id} aria-label={title}>
 			<div className="zyra-section-head">
 				<div>
 					<h2>{title}</h2>
@@ -391,10 +391,10 @@ const IssuesList: React.FC<IssuesListProps> = ({
 				</div>
 			</div>
 
-			<div className={`vp-issues-layout${showDetail ? '' : ' is-single'}`}>
-				<CardComponent className="vp-issue-browser">
-					<header className="vp-issue-toolbar">
-						<div className="vp-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
+			<div className={`issues-layout${showDetail ? '' : ' is-single'}`}>
+				<CardComponent className="issue-browser">
+					<header className="issue-toolbar">
+						<div className="page-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
 							{tabs.map((tab) => (
 								<ButtonInput unstyled
 									key={tab.id}
@@ -428,7 +428,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 					{body}
 
 					{rowCount > PER_PAGE && !error && (
-						<footer className="vp-steps-foot vp-pager">
+						<footer className="steps-foot pager">
 							<span>
 								{sprintf(
 									/* translators: 1: first row shown, 2: last row shown, 3: number of issues. */
@@ -438,7 +438,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 									rowCount
 								)}
 							</span>
-							<span className="vp-pager-nav">
+							<span className="pager-nav">
 								<ButtonInput unstyled
 									type="button"
 									disabled={paged <= 1 || loading}
@@ -469,7 +469,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 				</CardComponent>
 
 				{showDetail && (
-					<aside id={detailId} className="vp-issues-detail">
+					<aside id={detailId} className="issues-detail">
 						<IssueDetailPanel group={shownGroup} onActionComplete={refetch} onAsk={onAsk} />
 					</aside>
 				)}

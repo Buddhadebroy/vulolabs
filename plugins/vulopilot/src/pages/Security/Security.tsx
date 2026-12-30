@@ -84,7 +84,7 @@ const Security = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="zyra-page vp-security">
+					<div className="zyra-page security-page">
 						<SecurityHero score={score} groups={groups} isLoading={isLoading} onReview={review} />
 
 						<IssuesList

@@ -27,7 +27,7 @@ const REASONS: { icon: string; tone: Tone; title: string; text: string }[] = [
 /** Why the checks above are worth fixing, in three lines. */
 const WhyAccessibilityMattersCard = () => (
 	<CardComponent
-		className="vp-a11y-why"
+		className="a11y-why"
 		id="why-accessibility-matters-card"
 		title={__('Why it matters', 'vulopilot')}
 		titleIcon="question"
@@ -37,7 +37,7 @@ const WhyAccessibilityMattersCard = () => (
 			href: 'https://www.w3.org/WAI/fundamentals/accessibility-intro/',
 		}}
 	>
-		<ul className="vp-a11y-why-list">
+		<ul className="a11y-why-list">
 			{REASONS.map((reason) => (
 				<li key={reason.title}>
 					<IconComponent variant="tile" name={reason.icon} tone={reason.tone} tileSize="sm" />

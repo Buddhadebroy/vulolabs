@@ -142,17 +142,17 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 			isCustomizing={isCustomizing}
 			headerLink={{ label: __('Edit business details', 'vulopilot'), href: BUSINESS_SETTINGS }}
 		>
-			<div className="vp-profile">
+			<div className="profile-panel">
 				{/* Who you are */}
-				<div className="vp-profile-id">
-					<a className="vp-profile-shot" href={siteUrl} target="_blank" rel="noreferrer">
+				<div className="profile-id">
+					<a className="profile-shot" href={siteUrl} target="_blank" rel="noreferrer">
 						{previewImage ? (
 							<img src={previewImage} alt={__('Your homepage', 'vulopilot')} onError={() => setScreenshotFailed(true)} />
 						) : (
 							<i className="adminfont-website" aria-hidden="true" />
 						)}
 					</a>
-					<div className="vp-profile-name">
+					<div className="profile-name">
 						<strong>{siteName || __('Untitled site', 'vulopilot')}</strong>
 						<a href={siteUrl} target="_blank" rel="noreferrer">
 							{siteUrl.replace(/^https?:\/\//, '')}
@@ -167,7 +167,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 							</p>
 						)}
 					</div>
-					<ul className="vp-profile-tech" aria-label={__('Technology', 'vulopilot')}>
+					<ul className="profile-tech" aria-label={__('Technology', 'vulopilot')}>
 						<li>
 							<i className="adminfont-wordpress" aria-hidden="true" />
 							{sprintf(/* translators: %s: WordPress version. */ __('WordPress %s', 'vulopilot'), snapshot.wp_version || '-')}
@@ -191,7 +191,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 				</div>
 
 				{/* How AI engines read the site */}
-				<section className="vp-profile-section">
+				<section className="profile-section">
 					<header>
 						<h4>{__('How AI engines read your site', 'vulopilot')}</h4>
 						{geo && (
@@ -201,7 +201,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 							</a>
 						)}
 					</header>
-					<ul className="vp-signals">
+					<ul className="signal-list">
 						{signals.map((signal) => {
 							const value = 'score' === signal.kind ? signal.data?.score ?? null : signal.data?.open_count ?? null;
 							const measured = null !== value;
@@ -215,9 +215,9 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 							const needsWork = measured && ('score' === signal.kind ? value < 70 : value > 0);
 
 							return (
-								<li key={signal.key} className={`vp-signal is-${tone}`}>
-									<span className="vp-signal-label">{signal.label}</span>
-									<span className="vp-signal-value">
+								<li key={signal.key} className={`signal is-${tone}`}>
+									<span className="signal-label">{signal.label}</span>
+									<span className="signal-value">
 										{measured ? value : '-'}
 										{measured && 'score' === signal.kind && <small>/100</small>}
 										{measured && 'count' === signal.kind && (
@@ -225,21 +225,21 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 										)}
 									</span>
 									{'score' === signal.kind && (
-										<span className="vp-signal-bar" aria-hidden="true">
+										<span className="signal-bar" aria-hidden="true">
 											<i style={{ width: `${measured ? Math.max(0, Math.min(100, value as number)) : 0}%` }} />
 										</span>
 									)}
-									<span className="vp-signal-hint">
+									<span className="signal-hint">
 										{measured ? signal.hint : __('Not measured yet. Run a scan to check.', 'vulopilot')}
 									</span>
 									{needsWork ? (
-										<a className="vp-signal-cta" href={GEO_PAGE}>
+										<a className="signal-cta" href={GEO_PAGE}>
 											{signal.action}
 											<i className="adminfont-arrow-right" aria-hidden="true" />
 										</a>
 									) : (
 										measured && (
-											<span className="vp-signal-ok">
+											<span className="signal-ok">
 												<i className="adminfont-check" aria-hidden="true" />
 												{__('Looks good', 'vulopilot')}
 											</span>
@@ -252,11 +252,11 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 				</section>
 
 				{/* Business identity */}
-				<section className="vp-profile-section">
+				<section className="profile-section">
 					<header>
 						<h4>{__('Business identity', 'vulopilot')}</h4>
 						{entities && (
-							<span className="vp-profile-meter">
+							<span className="profile-meter">
 								<span aria-hidden="true">
 									<i style={{ width: `${completeness}%` }} />
 								</span>
@@ -271,29 +271,29 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 					</header>
 
 					{!graphActive && (
-						<div className="vp-profile-prompt">
+						<div className="profile-prompt">
 							<i className="adminfont-knowledge-graph" aria-hidden="true" />
 							<span>
 								<strong>{__('Let VuloPilot find your business identity', 'vulopilot')}</strong>
 								{__('Turn on Knowledge Graph to detect your organization, locations, services and people from your content.', 'vulopilot')}
 							</span>
-							<a className="vp-signal-cta" href={page('settings&subtab=modules&module=knowledge-graph')}>
+							<a className="signal-cta" href={page('settings&subtab=modules&module=knowledge-graph')}>
 								{__('Turn on', 'vulopilot')}
 								<i className="adminfont-arrow-right" aria-hidden="true" />
 							</a>
 						</div>
 					)}
 
-					{graphActive && !entities && <p className="vp-profile-note">{__('Reading your business details…', 'vulopilot')}</p>}
+					{graphActive && !entities && <p className="profile-note">{__('Reading your business details…', 'vulopilot')}</p>}
 
 					{entities && (
-						<ul className="vp-identity">
+						<ul className="identity">
 							{identity.map((item) => (
 								<li key={item.key} className={item.count > 0 ? 'is-set' : 'is-missing'}>
 									<i className={`adminfont-${item.count > 0 ? 'check' : 'plus'}`} aria-hidden="true" />
-									<span className="vp-identity-label">{item.label}</span>
+									<span className="identity-label">{item.label}</span>
 									{item.count > 0 ? (
-										<span className="vp-identity-value" title={item.value}>
+										<span className="identity-value" title={item.value}>
 											{item.value}
 										</span>
 									) : (
@@ -306,7 +306,7 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 				</section>
 
 				{/* Content */}
-				<ul className="vp-profile-facts" aria-label={__('Content', 'vulopilot')}>
+				<ul className="profile-facts" aria-label={__('Content', 'vulopilot')}>
 					{facts.map((fact) => (
 						<li key={fact.key}>
 							<a href={fact.href}>

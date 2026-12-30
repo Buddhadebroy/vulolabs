@@ -152,12 +152,12 @@ const StoreTabLayout = ({
 			behavior: prefersReducedMotion() ? 'auto' : 'smooth',
 			block: 'center',
 		});
-		field.classList.remove('mvx-field-flash');
+		field.classList.remove('field-flash');
 		// Restart the animation when the same field is picked twice in a row.
 		void field.offsetWidth;
-		field.classList.add('mvx-field-flash');
+		field.classList.add('field-flash');
 		window.setTimeout(
-			() => field.classList.remove('mvx-field-flash'),
+			() => field.classList.remove('field-flash'),
 			1800
 		);
 		field
@@ -297,13 +297,13 @@ const StoreTabLayout = ({
 	const percent = Math.round((doneCount / steps.length) * 100);
 
 	return (
-		<div className="mvx-store-layout">
-			<div className="mvx-store-layout-main" ref={mainRef}>
+		<div className="store-layout">
+			<div className="store-layout-main" ref={mainRef}>
 				{children}
 			</div>
-			<aside className="mvx-store-aside">
+			<aside className="store-aside">
 				{sections.length > 1 && (
-					<CardComponent className="mvx-aside-card mvx-aside-sections" title={__('On this tab', 'dc-woocommerce-multi-vendor')}>
+					<CardComponent className="aside-card aside-sections" title={__('On this tab', 'dc-woocommerce-multi-vendor')}>
 						<nav aria-label={__('Sections on this tab', 'dc-woocommerce-multi-vendor')}>
 							<ul>
 								{sections.map((section, index) => (
@@ -331,10 +331,10 @@ const StoreTabLayout = ({
 					</CardComponent>
 				)}
 				<CardComponent
-					className="mvx-aside-card mvx-aside-setup"
+					className="aside-card aside-setup"
 					title={__('Store setup', 'dc-woocommerce-multi-vendor')}
 					action={
-						<span className="mvx-aside-count">
+						<span className="aside-count">
 							{sprintf(
 								/* translators: 1: steps done, 2: all steps. */
 								__('%1$s of %2$s', 'dc-woocommerce-multi-vendor'),
@@ -345,7 +345,7 @@ const StoreTabLayout = ({
 					}
 				>
 					<div
-						className="mvx-aside-progress"
+						className="aside-progress"
 						role="progressbar"
 						aria-valuemin={0}
 						aria-valuemax={steps.length}
@@ -355,7 +355,7 @@ const StoreTabLayout = ({
 						<span style={{ width: `${percent}%` }} />
 					</div>
 					{doneCount === steps.length ? (
-						<p className="mvx-aside-done">
+						<p className="aside-done">
 							<i className="adminfont-check" aria-hidden="true" />
 							{__(
 								'All set: customers see a complete store.',
@@ -363,14 +363,14 @@ const StoreTabLayout = ({
 							)}
 						</p>
 					) : (
-						<p className="mvx-aside-note">
+						<p className="aside-note">
 							{__(
 								'A complete store earns more trust from customers.',
 								'dc-woocommerce-multi-vendor'
 							)}
 						</p>
 					)}
-					<ul className="mvx-aside-steps">
+					<ul className="aside-steps">
 						{steps.map((step) => {
 							const done = isDone(step.key);
 							return (
@@ -381,14 +381,14 @@ const StoreTabLayout = ({
 										onClick={() => goToStep(step)}
 									>
 										<span
-											className="mvx-aside-check"
+											className="aside-check"
 											aria-hidden="true"
 										>
 											{done && (
 												<i className="adminfont-check" />
 											)}
 										</span>
-										<span className="mvx-aside-step-label">
+										<span className="aside-step-label">
 											{step.label}
 										</span>
 										<span className="screen-reader-text">
@@ -397,7 +397,7 @@ const StoreTabLayout = ({
 												: __('(to do)', 'dc-woocommerce-multi-vendor')}
 										</span>
 										<i
-											className="adminfont-arrow-right mvx-aside-go"
+											className="adminfont-arrow-right aside-go"
 											aria-hidden="true"
 										/>
 									</ButtonInput>

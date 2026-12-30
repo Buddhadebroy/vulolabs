@@ -44,7 +44,7 @@ const CountryField = ({ field, value, onChange }: FieldProps) => {
 			placeholder={field.placeholder ?? __('Search countries…', 'vulopilot')}
 			noOptionsText={__('No country matches that', 'vulopilot')}
 			isClearable
-			wrapperClass="vp-address-field"
+			wrapperClass="address-field"
 			onChange={(next) => onChange(asString(next))}
 		/>
 	);
@@ -86,7 +86,7 @@ const RegionField = ({ field, value, onChange, settings }: FieldProps) => {
 						? __('State, province or region', 'vulopilot')
 						: __('Choose a country first, or type it', 'vulopilot')
 				}
-				wrapperClass="vp-address-field"
+				wrapperClass="address-field"
 				onChange={(next) => onChange(String(next))}
 			/>
 		);
@@ -104,7 +104,7 @@ const RegionField = ({ field, value, onChange, settings }: FieldProps) => {
 			placeholder={__('Search…', 'vulopilot')}
 			noOptionsText={__('No match', 'vulopilot')}
 			isClearable
-			wrapperClass="vp-address-field"
+			wrapperClass="address-field"
 			onChange={(next) => onChange(asString(next))}
 		/>
 	);

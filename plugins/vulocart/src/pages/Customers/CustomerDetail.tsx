@@ -349,12 +349,12 @@ export function CustomerDetail( { id }: { id: number } ) {
 						desc={ sprintf( /* translators: %d: number of orders. */ __( '%d orders placed.', 'vulocart' ), orders.length ) }
 					>
 						{ 0 === orders.length ? (
-							<div className="vc-table-empty is-compact">
-								<span className="vc-table-empty-icon" aria-hidden="true">
+							<div className="table-empty is-compact">
+								<span className="table-empty-icon" aria-hidden="true">
 									<i className="adminfont-cart" />
 								</span>
-								<p className="vc-table-empty-title">{ __( 'No orders yet', 'vulocart' ) }</p>
-								<p className="vc-table-empty-desc">{ __( 'Their orders show up here, newest first.', 'vulocart' ) }</p>
+								<p className="table-empty-title">{ __( 'No orders yet', 'vulocart' ) }</p>
+								<p className="table-empty-desc">{ __( 'Their orders show up here, newest first.', 'vulocart' ) }</p>
 							</div>
 						) : (
 							<table className="vulocart-customer-orders-table">

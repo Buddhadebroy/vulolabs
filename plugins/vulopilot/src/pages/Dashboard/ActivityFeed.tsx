@@ -26,18 +26,18 @@ const ActivityFeed: React.FC = () => {
 		>
 			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
-				<p className="vp-rail-note">{__('Nothing yet. Scans, fixes and AI actions show up here as they happen.', 'vulopilot')}</p>
+				<p className="rail-note">{__('Nothing yet. Scans, fixes and AI actions show up here as they happen.', 'vulopilot')}</p>
 			)}
 
 			{data.length > 0 && (
-				<ol className="vp-feed">
+				<ol className="feed">
 					{data.map((row) => {
 						const look = LOOK[row.category] ?? LOOK.scan;
 						const flagged = 'critical' === row.severity || 'high' === row.severity;
 
 						return (
 							<li key={row.id} className={flagged ? 'is-flagged' : ''}>
-								<span className="vp-feed-dot" aria-hidden="true">
+								<span className="feed-dot" aria-hidden="true">
 									<i className={`adminfont-${look.icon}`} />
 								</span>
 								<a href={historyUrl(row.id)}>

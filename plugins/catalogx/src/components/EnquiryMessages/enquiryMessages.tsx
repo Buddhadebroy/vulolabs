@@ -44,7 +44,7 @@ const AVATAR_COLORS = ['var(--color-primary)', 'var(--color-teal)', 'var(--color
 /** Initials avatar, as the real inbox draws it. */
 const Avatar = ({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' | 'lg' }) => (
 	<span
-		className={`cx-inbox-avatar is-${size}`}
+		className={`inbox-avatar is-${size}`}
 		style={{
 			background:
 				AVATAR_COLORS[[...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % AVATAR_COLORS.length],
@@ -108,56 +108,56 @@ const EnquiryMessages = () => {
  * sample data. It is only ever drawn inert behind the Pro card, so nothing in it does anything.
  */
 const SampleInbox = () => (
-	<div className="cx-inbox">
-		<aside className="cx-inbox-list">
-			<header className="cx-inbox-list-head">
-				<div className="cx-inbox-list-title">
+	<div className="inbox">
+		<aside className="inbox-list">
+			<header className="inbox-list-head">
+				<div className="inbox-list-title">
 					<h2>{__('Enquiries', 'woocommerce-catalog-enquiry')}</h2>
-					<span className="cx-inbox-count">{SAMPLE_CONVERSATIONS.length}</span>
+					<span className="inbox-count">{SAMPLE_CONVERSATIONS.length}</span>
 				</div>
-				<div className="cx-inbox-list-tools">
-					<span className="cx-inbox-icon-btn">
+				<div className="inbox-list-tools">
+					<span className="inbox-icon-btn">
 						<i className="adminfont-star-o" aria-hidden="true" />
 					</span>
-					<span className="cx-inbox-icon-btn">
+					<span className="inbox-icon-btn">
 						<i className="adminfont-download" aria-hidden="true" />
 					</span>
 				</div>
 			</header>
-			<div className="cx-inbox-filters">
-				<span className="cx-inbox-search">
+			<div className="inbox-filters">
+				<span className="inbox-search">
 					<i className="adminfont-search" aria-hidden="true" />
 					<input type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'woocommerce-catalog-enquiry')} />
 				</span>
-				<div className="cx-inbox-filter-row">
-					<div className="cx-inbox-tabs">
+				<div className="inbox-filter-row">
+					<div className="inbox-tabs">
 						<ButtonInput unstyled type="button" tabIndex={-1} className="is-active">
 							{__('All', 'woocommerce-catalog-enquiry')}
 						</ButtonInput>
 						<ButtonInput unstyled type="button" tabIndex={-1}>
 							{__('Unread', 'woocommerce-catalog-enquiry')}
-							<span className="cx-inbox-tab-badge">2</span>
+							<span className="inbox-tab-badge">2</span>
 						</ButtonInput>
 					</div>
 				</div>
 			</div>
-			<ul className="cx-inbox-conversations">
+			<ul className="inbox-conversations">
 				{SAMPLE_CONVERSATIONS.map((conversation, index) => (
 					<li key={conversation.name}>
 						<span
-							className={`cx-inbox-row${0 === index ? ' is-active' : ''}${conversation.unread ? ' is-unread' : ''}`}
+							className={`inbox-row${0 === index ? ' is-active' : ''}${conversation.unread ? ' is-unread' : ''}`}
 						>
 							<Avatar name={conversation.name} />
-							<span className="cx-inbox-row-body">
-								<span className="cx-inbox-row-top">
-									<span className="cx-inbox-row-name">{conversation.name}</span>
-									<span className="cx-inbox-row-date">{conversation.date}</span>
+							<span className="inbox-row-body">
+								<span className="inbox-row-top">
+									<span className="inbox-row-name">{conversation.name}</span>
+									<span className="inbox-row-date">{conversation.date}</span>
 								</span>
-								<span className="cx-inbox-row-product">{conversation.product}</span>
-								<span className="cx-inbox-row-bottom">
-									<span className="cx-inbox-row-preview">{conversation.preview}</span>
+								<span className="inbox-row-product">{conversation.product}</span>
+								<span className="inbox-row-bottom">
+									<span className="inbox-row-preview">{conversation.preview}</span>
 									{conversation.unread > 0 && (
-										<span className="cx-inbox-unread">{conversation.unread}</span>
+										<span className="inbox-unread">{conversation.unread}</span>
 									)}
 								</span>
 							</span>
@@ -167,30 +167,30 @@ const SampleInbox = () => (
 			</ul>
 		</aside>
 
-		<section className="cx-inbox-thread">
-			<header className="cx-inbox-thread-head">
+		<section className="inbox-thread">
+			<header className="inbox-thread-head">
 				<Avatar name="Sophia Williams" />
-				<div className="cx-inbox-thread-who">
+				<div className="inbox-thread-who">
 					<strong>Sophia Williams</strong>
 					<span>{__('Enquiry #1042', 'woocommerce-catalog-enquiry')} · sophia@example.com</span>
 				</div>
-				<div className="cx-inbox-thread-tools">
-					<span className="cx-inbox-icon-btn">
+				<div className="inbox-thread-tools">
+					<span className="inbox-icon-btn">
 						<i className="adminfont-search" aria-hidden="true" />
 					</span>
 				</div>
 			</header>
-			<div className="cx-inbox-pinned">
+			<div className="inbox-pinned">
 				<i className="adminfont-pushpin" aria-hidden="true" />
-				<span className="cx-inbox-pinned-text">
+				<span className="inbox-pinned-text">
 					{__('Trade discount: 12% off for 4 tables or more.', 'woocommerce-catalog-enquiry')}
 				</span>
 			</div>
-			<div className="cx-inbox-messages">
-				<div className="cx-inbox-day">
+			<div className="inbox-messages">
+				<div className="inbox-day">
 					<span>{__('Today', 'woocommerce-catalog-enquiry')}</span>
 				</div>
-				<article className="cx-inbox-form-card">
+				<article className="inbox-form-card">
 					<header>
 						<i className="adminfont-enquiry" aria-hidden="true" />
 						<span>
@@ -208,33 +208,33 @@ const SampleInbox = () => (
 					</dl>
 				</article>
 				{SAMPLE_MESSAGES.map((message) => (
-					<div key={message.time} className={`cx-inbox-msg${message.own ? ' is-own' : ''}`}>
+					<div key={message.time} className={`inbox-msg${message.own ? ' is-own' : ''}`}>
 						{!message.own && <Avatar name={message.author} size="sm" />}
-						<div className="cx-inbox-msg-body">
-							<div className="cx-inbox-msg-meta">
-								<span className="cx-inbox-msg-author">{message.author}</span>
+						<div className="inbox-msg-body">
+							<div className="inbox-msg-meta">
+								<span className="inbox-msg-author">{message.author}</span>
 								<time>{message.time}</time>
 							</div>
-							<div className="cx-inbox-bubble">
-								<div className="cx-inbox-text">{message.text}</div>
+							<div className="inbox-bubble">
+								<div className="inbox-text">{message.text}</div>
 							</div>
 						</div>
 					</div>
 				))}
 			</div>
-			<div className="cx-inbox-composer">
-				<div className="cx-inbox-compose-box">
+			<div className="inbox-composer">
+				<div className="inbox-compose-box">
 					<TextAreaInput readOnly rowNumber={1} placeholder={__('Reply to Sophia Williams…', 'woocommerce-catalog-enquiry')} />
-					<div className="cx-inbox-compose-bar">
-						<div className="cx-inbox-compose-tools">
-							<span className="cx-inbox-icon-btn">
+					<div className="inbox-compose-bar">
+						<div className="inbox-compose-tools">
+							<span className="inbox-icon-btn">
 								<i className="adminfont-plus" aria-hidden="true" />
 							</span>
-							<span className="cx-inbox-icon-btn">
+							<span className="inbox-icon-btn">
 								<i className="adminfont-smile-o" aria-hidden="true" />
 							</span>
 						</div>
-						<span className="cx-inbox-send">
+						<span className="inbox-send">
 							{__('Send', 'woocommerce-catalog-enquiry')}
 							<i className="adminfont-send" aria-hidden="true" />
 						</span>
@@ -243,34 +243,34 @@ const SampleInbox = () => (
 			</div>
 		</section>
 
-		<aside className="cx-inbox-side">
-			<div className="cx-inbox-side-head">
+		<aside className="inbox-side">
+			<div className="inbox-side-head">
 				<Avatar name="Sophia Williams" size="lg" />
 				<strong>Sophia Williams</strong>
-				<span className="cx-inbox-muted">sophia@example.com</span>
+				<span className="inbox-muted">sophia@example.com</span>
 			</div>
-			<div className="cx-inbox-quote">
-				<span className="cx-inbox-btn is-primary is-block">
+			<div className="inbox-quote">
+				<span className="inbox-btn is-primary is-block">
 					<i className="adminfont-quote" aria-hidden="true" />
 					{__('Create quote', 'woocommerce-catalog-enquiry')}
 				</span>
 			</div>
-			<div className="cx-inbox-side-section">
+			<div className="inbox-side-section">
 				<h3>
 					{__('Products', 'woocommerce-catalog-enquiry')}
-					<span className="cx-inbox-count">{SAMPLE_PRODUCTS.length}</span>
+					<span className="inbox-count">{SAMPLE_PRODUCTS.length}</span>
 				</h3>
-				<ul className="cx-inbox-products">
+				<ul className="inbox-products">
 					{SAMPLE_PRODUCTS.map((product) => (
-						<li key={product.name} className="cx-inbox-product">
-							<span className="cx-inbox-avatar is-sm" style={{ background: 'var(--border-color-soft)', color: 'var(--sub-text-color)', borderRadius: '0.5rem' }}>
+						<li key={product.name} className="inbox-product">
+							<span className="inbox-avatar is-sm" style={{ background: 'var(--border-color-soft)', color: 'var(--sub-text-color)', borderRadius: '0.5rem' }}>
 								<i className="adminfont-cart" aria-hidden="true" />
 							</span>
-							<span className="cx-inbox-product-text">
+							<span className="inbox-product-text">
 								<strong>{product.name}</strong>
-								<span className="cx-inbox-product-meta">{product.meta}</span>
+								<span className="inbox-product-meta">{product.meta}</span>
 							</span>
-							<span className={`cx-inbox-stock ${product.stockClass}`}>{product.stock}</span>
+							<span className={`inbox-stock ${product.stockClass}`}>{product.stock}</span>
 						</li>
 					))}
 				</ul>

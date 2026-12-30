@@ -492,7 +492,7 @@ interface InsightsProps {
  */
 const SupportRows = ({ pro, learn, help }: Omit<InsightsProps, 'team'>) => (
 	<>
-		<ContainerComponent className="cx-insights-grid is-equal">
+		<ContainerComponent className="insights-grid is-equal">
 			<ColumnComponent grid={4}>{learn}</ColumnComponent>
 			<ColumnComponent grid={8}>{help}</ColumnComponent>
 		</ContainerComponent>
@@ -553,8 +553,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	if (failed) {
 		return (
-			<div className="cx-insights">
-				<div className="cx-insights-failed" role="alert">
+			<div className="insights">
+				<div className="insights-failed" role="alert">
 					<i className="adminfont-error" aria-hidden="true" />
 					{__(
 						'The dashboard figures could not be loaded. Reload the page, or check Settings → System.',
@@ -570,18 +570,18 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	if (!data) {
 		return (
 			<div
-				className="cx-insights"
+				className="insights"
 				aria-busy="true"
 				aria-label={__(
 					'Loading dashboard',
 					'woocommerce-catalog-enquiry'
 				)}
 			>
-				<ContainerComponent className="cx-insights-grid">
-					<ColumnComponent grid={6} className="cx-col-60">
+				<ContainerComponent className="insights-grid">
+					<ColumnComponent grid={6} className="col-60">
 						<CardComponent isLoading />
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="cx-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -663,7 +663,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								{step.cta}
 							</a>
 							<a
-								className="cx-insights-more"
+								className="insights-more"
 								href={DOCS_URL}
 								target="_blank"
 								rel="noopener noreferrer"
@@ -692,12 +692,12 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	if (!hasData) {
 		return (
-			<div className="cx-insights">
-				<ContainerComponent className="cx-insights-grid is-equal">
-					<ColumnComponent grid={6} className="cx-col-60">
+			<div className="insights">
+				<ContainerComponent className="insights-grid is-equal">
+					<ColumnComponent grid={6} className="col-60">
 						{setupCard}
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="cx-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -725,8 +725,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	];
 
 	return (
-		<div className="cx-insights">
-			<div className="cx-insights-toolbar">
+		<div className="insights">
+			<div className="insights-toolbar">
 				<p>
 					<span>
 						{sprintf(
@@ -759,7 +759,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				/>
 			</div>
 
-			<div className={isRefreshing ? 'cx-insights-refreshing' : ''}>
+			<div className={isRefreshing ? 'insights-refreshing' : ''}>
 				<TrendStatComponent
 					cols={4}
 					items={[
@@ -832,7 +832,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				/>
 			</div>
 
-			<ContainerComponent className="cx-insights-grid">
+			<ContainerComponent className="insights-grid">
 				<ColumnComponent grid={8}>
 					{(insights.length > 0 || setupComplete) && (
 						<CardComponent
@@ -955,7 +955,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					>
 						<div
 							className={
-								isRefreshing ? 'cx-insights-refreshing' : ''
+								isRefreshing ? 'insights-refreshing' : ''
 							}
 						>
 							{'quotes' === metric ? (
@@ -1039,7 +1039,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						)}
 					>
 						{data.top_products.length > 0 ? (
-							<table className="cx-insights-table">
+							<table className="insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1073,7 +1073,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								<tbody>
 									{data.top_products.map((product) => (
 										<tr key={product.product_id}>
-											<td className="cx-insights-table-title">
+											<td className="insights-table-title">
 												{product.name ||
 													__(
 														'Deleted product',
@@ -1098,7 +1098,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 													product.quotes
 												)}
 											</td>
-											<td className="cx-insights-table-action">
+											<td className="insights-table-action">
 												{product.edit_url && (
 													<a href={product.edit_url}>
 														{__(
@@ -1147,7 +1147,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							href: TAB.modules,
 						}}
 					>
-						<dl className="cx-insights-pulse">
+						<dl className="insights-pulse">
 							{featureRows.map(([label, on]) => (
 								<div key={label}>
 									<dt>{label}</dt>

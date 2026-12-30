@@ -154,7 +154,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 							0 ===
 								Object.keys(formData.payment_methods || {})
 									.length && (
-								<p className="mvx-store-empty">
+								<p className="store-empty">
 									{__(
 										'No withdrawal methods yet. Add one so the store can be paid.',
 										'dc-woocommerce-multi-vendor'
@@ -228,7 +228,7 @@ const PaymentSettings: React.FC<PaymentSettingsProps> = ({
 									</>
 								}
 							>
-								<div className="mvx-commission-input">
+								<div className="commission-input">
 									<TextInput
 										preText={multivendorxAppLocalizer.currency_symbol}
 										name="commission_fixed"

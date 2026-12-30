@@ -262,7 +262,7 @@ const OverviewTab = ({ onNavigateTab }: OverviewTabProps) => {
 					}
 				>
 					{progress && (
-						<div className="vp-vis-trend">
+						<div className="vis-trend">
 							<TrendHead points={progress.trend} days={progress.days ?? Number(period)} />
 							<ScoreTrendArea
 								points={progress.trend}

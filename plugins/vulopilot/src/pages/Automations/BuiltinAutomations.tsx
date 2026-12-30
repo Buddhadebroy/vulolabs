@@ -99,7 +99,7 @@ const BuiltinAutomations = ({ refetchSignal = 0, showSummary = true }: BuiltinAu
 
 	if (isLoading && 0 === builtins.length) {
 		return (
-			<div className="vp-auto-grid">
+			<div className="auto-grid">
 				<SkeletonComponent variant="rectangular" height={22} />
 				<SkeletonComponent variant="rectangular" height={22} />
 			</div>
@@ -111,15 +111,15 @@ const BuiltinAutomations = ({ refetchSignal = 0, showSummary = true }: BuiltinAu
 	}
 
 	return (
-		<div className="vp-auto-builtins">
+		<div className="auto-builtins">
 			{showSummary && (
-				<ul className="vp-auto-summary" aria-label={__('Automation summary', 'vulopilot')}>
-					<li className="vp-auto-sum">
-						<span className="vp-auto-sum-icon" aria-hidden="true">
+				<ul className="auto-summary" aria-label={__('Automation summary', 'vulopilot')}>
+					<li className="auto-sum">
+						<span className="auto-sum-icon" aria-hidden="true">
 							<i className="adminfont-automation" />
 						</span>
-						<span className="vp-auto-sum-text">
-							<strong className="vp-auto-sum-value">
+						<span className="auto-sum-text">
+							<strong className="auto-sum-value">
 								{sprintf(
 									/* translators: 1: automations switched on, 2: all automations. */
 									__('%1$d of %2$d on', 'vulopilot'),
@@ -130,12 +130,12 @@ const BuiltinAutomations = ({ refetchSignal = 0, showSummary = true }: BuiltinAu
 							{__('Automations', 'vulopilot')}
 						</span>
 					</li>
-					<li className="vp-auto-sum">
-						<span className="vp-auto-sum-icon" aria-hidden="true">
+					<li className="auto-sum">
+						<span className="auto-sum-icon" aria-hidden="true">
 							<i className="adminfont-clock" />
 						</span>
-						<span className="vp-auto-sum-text">
-							<strong className="vp-auto-sum-value">{latest?.last_run_finished_at ? shortWhen(latest.last_run_finished_at) : __('Not yet', 'vulopilot')}</strong>
+						<span className="auto-sum-text">
+							<strong className="auto-sum-value">{latest?.last_run_finished_at ? shortWhen(latest.last_run_finished_at) : __('Not yet', 'vulopilot')}</strong>
 							{latest
 								? sprintf(
 										/* translators: %s: automation name. */
@@ -145,12 +145,12 @@ const BuiltinAutomations = ({ refetchSignal = 0, showSummary = true }: BuiltinAu
 								: __('Last run', 'vulopilot')}
 						</span>
 					</li>
-					<li className={`vp-auto-sum ${failedRuns > 0 ? 'is-bad' : 'is-good'}`}>
-						<span className="vp-auto-sum-icon" aria-hidden="true">
+					<li className={`auto-sum ${failedRuns > 0 ? 'is-bad' : 'is-good'}`}>
+						<span className="auto-sum-icon" aria-hidden="true">
 							<i className={`adminfont-${failedRuns > 0 ? 'error' : 'check'}`} />
 						</span>
-						<span className="vp-auto-sum-text">
-							<strong className="vp-auto-sum-value">
+						<span className="auto-sum-text">
+							<strong className="auto-sum-value">
 								{failedRuns > 0
 									? sprintf(
 											/* translators: %d: failed runs. */
@@ -166,7 +166,7 @@ const BuiltinAutomations = ({ refetchSignal = 0, showSummary = true }: BuiltinAu
 			)}
 
 			{failing.length > 0 && (
-				<div className="vp-auto-alert" role="status">
+				<div className="auto-alert" role="status">
 					<i className="adminfont-error" aria-hidden="true" />
 					<ul>
 						{failing.map((row) => (
@@ -182,7 +182,7 @@ const BuiltinAutomations = ({ refetchSignal = 0, showSummary = true }: BuiltinAu
 				</div>
 			)}
 
-			<div className="vp-auto-grid">
+			<div className="auto-grid">
 				{scan && <BuiltinAutomationCard row={scan} kind="scan" onChanged={refetch} />}
 				{report && <BuiltinAutomationCard row={report} kind="report" onChanged={refetch} />}
 			</div>

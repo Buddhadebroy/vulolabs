@@ -43,7 +43,7 @@ const MANUAL_CHECKS: ManualCheck[] = [
 /** The checks no scanner can make for you, each with a quick way to try it. */
 const AccessibilityManualTestingPanel = () => (
 	<CardComponent
-		className="vp-a11y-manual"
+		className="a11y-manual"
 		id="accessibility-manual-testing-card"
 		title={__('Checks that need a person', 'vulopilot')}
 		titleIcon="person"
@@ -53,14 +53,14 @@ const AccessibilityManualTestingPanel = () => (
 			href: 'https://www.w3.org/WAI/WCAG21/quickref/',
 		}}
 	>
-		<ol className="vp-a11y-manual-list">
+		<ol className="a11y-manual-list">
 			{MANUAL_CHECKS.map((check) => (
 				<li key={check.key}>
 					<IconComponent variant="tile" name={check.icon} tone={check.tone} />
 					<div>
 						<strong>{check.title}</strong>
-						<span className="vp-a11y-manual-q">{check.question}</span>
-						<span className="vp-a11y-manual-how">
+						<span className="a11y-manual-q">{check.question}</span>
+						<span className="a11y-manual-how">
 							<b>{__('Try it:', 'vulopilot')}</b> {check.howTo}
 						</span>
 					</div>

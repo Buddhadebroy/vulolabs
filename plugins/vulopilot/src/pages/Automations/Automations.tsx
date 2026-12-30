@@ -39,7 +39,7 @@ const Automations = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="zyra-page vp-automations">
+					<div className="zyra-page automations-page">
 						<div className="zyra-section-head"><TypographyComponent variant="h4" as="h2">{__('Included with VuloPilot', 'vulopilot')}</TypographyComponent></div>
 						<BuiltinAutomations />
 

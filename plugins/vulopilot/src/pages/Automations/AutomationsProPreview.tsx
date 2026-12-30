@@ -59,7 +59,7 @@ const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => 
 			<ButtonInput buttons={[{ text: __('See what Pro adds', 'vulopilot'), icon: 'arrow-right', color: 'primary', onClick: onLearnMore }]} />
 		}
 	>
-		<ul className="vp-auto-pro-points">
+		<ul className="auto-pro-points">
 			{POINTS.map((point) => (
 				<li key={point.text}>
 					<i className={`adminfont-${point.icon}`} aria-hidden="true" />
@@ -68,8 +68,8 @@ const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => 
 			))}
 		</ul>
 
-		<div className="vp-auto-pro-examples">
-			<span className="vp-auto-pro-eyebrow">{__('For example', 'vulopilot')}</span>
+		<div className="auto-pro-examples">
+			<span className="auto-pro-eyebrow">{__('For example', 'vulopilot')}</span>
 			<ul>
 				{EXAMPLES.map((example) => (
 					<li key={example.name}>
@@ -78,11 +78,11 @@ const AutomationsProPreview = ({ onLearnMore }: { onLearnMore: () => void }) => 
 						</span>
 						<div>
 							<strong>{example.name}</strong>
-							<span className="vp-auto-pro-flow">
+							<span className="auto-pro-flow">
 								<em>{__('When', 'vulopilot')}</em>
 								{example.when}
 							</span>
-							<span className="vp-auto-pro-flow">
+							<span className="auto-pro-flow">
 								<em className="is-then">{__('Then', 'vulopilot')}</em>
 								{example.then}
 							</span>

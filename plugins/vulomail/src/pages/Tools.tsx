@@ -99,19 +99,19 @@ const checkedStamp = (checked: number) => {
  */
 const CheckRow = ({ check }: { check: Check }) => (
 	<details
-		className={`vm-check is-${check.status}`}
+		className={`check-item is-${check.status}`}
 		open={'error' === check.status}
 	>
 		<summary>
 			<IconComponent variant="tile" name={STATUS[check.status].icon} tone={STATUS[check.status].tone} />
-			<span className="vm-check-head">
-				<span className="vm-check-title">
+			<span className="check-head">
+				<span className="check-title">
 					<strong>{escapeHtml(check.label)}</strong>
 					<BadgeComponent variant="pill" color={STATUS[check.status].pill}>
 						{STATUS[check.status].text}
 					</BadgeComponent>
 				</span>
-				<span className="vm-check-line">{check.message}</span>
+				<span className="check-line">{check.message}</span>
 			</span>
 			{check.action && (
 				<ButtonInput unstyled
@@ -125,12 +125,12 @@ const CheckRow = ({ check }: { check: Check }) => (
 					{check.action.label}
 				</ButtonInput>
 			)}
-			<span className="vm-check-chevron" aria-hidden="true" />
+			<span className="check-chevron" aria-hidden="true" />
 		</summary>
-		<div className="vm-check-body">
+		<div className="check-body">
 			<p>{check.message}</p>
 			{check.fix && (
-				<div className="vm-check-fix">
+				<div className="check-fix">
 					<i className="adminfont-lightbulb" aria-hidden="true" />
 					<p>
 						<strong>{__('How to fix it', 'vulomail')}</strong>
@@ -222,7 +222,7 @@ const TestPanel = ({
 
 	return (
 		<CardComponent
-			className="vm-tools-test"
+			className="tools-test"
 			highlight={isHighlighted}
 			id="tools-test-card"
 			titleIcon="send"
@@ -326,7 +326,7 @@ const TestPanel = ({
 				/>
 			</FieldRow>
 
-			<div className="vm-tools-send-row">
+			<div className="tools-send-row">
 				<ButtonInput
 					buttons={[
 						{
@@ -516,10 +516,10 @@ const Tools = () => {
 
 	const header = (
 		<section
-			className={`vm-set-hero is-${tone}`}
+			className={`set-hero is-${tone}`}
 			aria-labelledby="vm-tools-hero"
 		>
-			<div className="vm-set-hero-main">
+			<div className="set-hero-main">
 				<IconComponent variant="tile" name="security" tone={
 						'good' === tone
 							? 'green'
@@ -529,8 +529,8 @@ const Tools = () => {
 									? 'red'
 									: 'neutral'
 					} tileSize="lg" />
-				<div className="vm-set-hero-text">
-					<div className="vm-set-hero-title">
+				<div className="set-hero-text">
+					<div className="set-hero-title">
 						<h3 id="vm-tools-hero">
 							{__('Delivery health', 'vulomail')}
 						</h3>
@@ -545,15 +545,15 @@ const Tools = () => {
 								)}
 					</p>
 					{counts.length > 0 && (
-						<div className="vm-set-path">
-							<span className="vm-set-path-label">
+						<div className="set-path">
+							<span className="set-path-label">
 								{__('Results', 'vulomail')}
 							</span>
 							<ol>
 								{counts.map((count) => (
 									<li key={count.key}>
 										<span
-											className={`vm-set-path-chip vm-tools-count is-${count.key}`}
+											className={`set-path-chip tools-count is-${count.key}`}
 										>
 											{count.label}
 										</span>
@@ -561,14 +561,14 @@ const Tools = () => {
 								))}
 							</ol>
 							{lastChecked && (
-								<span className="vm-tools-stamp">
+								<span className="tools-stamp">
 									{checkedStamp(lastChecked)}
 								</span>
 							)}
 						</div>
 					)}
 				</div>
-				<div className="vm-set-hero-actions">
+				<div className="set-hero-actions">
 					<ButtonInput
 						buttons={[
 							{
@@ -588,7 +588,7 @@ const Tools = () => {
 	);
 
 	return (
-		<div className="zyra-page vm-set vm-tools">
+		<div className="zyra-page channel-set tools">
 			{header}
 
 			{/* The checks, with the test sender beside them: it stays in view while you work down the list. */}
@@ -627,19 +627,19 @@ const Tools = () => {
 						</>
 					)}
 					{checks && (
-						<div className="vm-checks">
+						<div className="checks">
 							{toReview.map((check) => (
 								<CheckRow key={check.id} check={check} />
 							))}
 							{passed.length > 0 && (
 								<details
-									className="vm-check is-good vm-check-passed"
+									className="check-item is-good check-passed"
 									open={0 === toReview.length}
 								>
 									<summary>
 										<IconComponent variant="tile" name="check" tone="green" />
-										<span className="vm-check-head">
-											<span className="vm-check-title">
+										<span className="check-head">
+											<span className="check-title">
 												<strong>
 													{sprintf(
 														/* translators: %d: number of passed checks. */
@@ -653,7 +653,7 @@ const Tools = () => {
 													)}
 												</strong>
 											</span>
-											<span className="vm-check-line">
+											<span className="check-line">
 												{passed
 													.map((check) =>
 														escapeHtml(check.label)
@@ -662,11 +662,11 @@ const Tools = () => {
 											</span>
 										</span>
 										<span
-											className="vm-check-chevron"
+											className="check-chevron"
 											aria-hidden="true"
 										/>
 									</summary>
-									<ul className="vm-check-passed-list">
+									<ul className="check-passed-list">
 										{passed.map((check) => (
 											<li key={check.id}>
 												<i
@@ -690,7 +690,7 @@ const Tools = () => {
 					)}
 				</CardComponent>
 
-				<div className="vm-tools-side">
+				<div className="tools-side">
 					{connections ? (
 						<TestPanel
 							connections={connections}

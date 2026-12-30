@@ -83,7 +83,7 @@ const COMPOSER_MAX_HEIGHT = 160;
 
 /**
  * The writing assistant (`POST /content-assistant/chat`): starter prompts that ask one question first, then the
- * conversation. Drawn like AI Copilot's chat (`vp-chat` in AIAssistant/copilot.scss).
+ * conversation. Drawn like AI Copilot's chat (`chat` in AIAssistant/copilot.scss).
  */
 const ContentAssistant = () => {
 	const [message, setMessage] = useState('');
@@ -229,23 +229,23 @@ const ContentAssistant = () => {
 
 	return (
 		<CardComponent
-			className="vp-chat vp-writer"
+			className="chat writer"
 			ariaLabel={__('Writing assistant', 'vulopilot')}
 			title={__('Writing assistant', 'vulopilot')}
 			titleIcon="edit"
 			desc={__('Drafts posts, product copy, FAQs and meta titles in your site’s voice.', 'vulopilot')}
 			action={
 				(turns.length > 0 || isSending) && (
-					<ButtonInput unstyled type="button" className="vp-widget-tool" onClick={startOver}>
+					<ButtonInput unstyled type="button" className="widget-tool" onClick={startOver}>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
 					</ButtonInput>
 				)
 			}
 		>
-			<div className="vp-chat-stream" ref={streamRef} aria-live="polite">
+			<div className="chat-stream" ref={streamRef} aria-live="polite">
 				{isEmpty ? (
-					<div className="vp-chat-welcome">
+					<div className="chat-welcome">
 						<IconComponent variant="tile" name="edit" tone="primary" tileSize="lg" />
 						<h4>
 							{sprintf(
@@ -255,7 +255,7 @@ const ContentAssistant = () => {
 							)}
 						</h4>
 						<p>{__('Pick a starting point, or describe what you need.', 'vulopilot')}</p>
-						<div className="vp-prompts">
+						<div className="prompts">
 							{PROMPT_CHIPS.map((chip) => (
 								<ButtonInput unstyled key={chip.id} type="button" onClick={() => pickChip(chip)}>
 									<i className={`adminfont-${chip.icon}`} aria-hidden="true" />
@@ -265,7 +265,7 @@ const ContentAssistant = () => {
 						</div>
 					</div>
 				) : (
-					<div className="vp-chat-turns">
+					<div className="chat-turn-list">
 						{turns.map((turn, index) => (
 							<CopilotTurnBubble
 								key={index}
@@ -277,8 +277,8 @@ const ContentAssistant = () => {
 						))}
 						{isSending && (
 							<ChatMessage sender="ai" avatarIcon="edit">
-								<span className="vp-chat-thinking">
-									<span className="vp-dots" aria-hidden="true">
+								<span className="chat-thinking">
+									<span className="typing-dots" aria-hidden="true">
 										<i />
 										<i />
 										<i />
@@ -291,9 +291,9 @@ const ContentAssistant = () => {
 				)}
 			</div>
 
-			<footer className="vp-composer">
+			<footer className="composer">
 				{'meta-title' === pendingChip?.id ? (
-					<div className="vp-writer-pick">
+					<div className="writer-pick">
 						<SelectInput
 							type="single-select"
 							options={pageOptions}
@@ -308,12 +308,12 @@ const ContentAssistant = () => {
 							placeholder={isLoadingPages ? __('Loading pages…', 'vulopilot') : __('Search for a page…', 'vulopilot')}
 							disabled={isSending || isLoadingPages}
 						/>
-						<ButtonInput unstyled type="button" className="vp-chat-cancel" onClick={startOver}>
+						<ButtonInput unstyled type="button" className="chat-cancel" onClick={startOver}>
 							{__('Cancel', 'vulopilot')}
 						</ButtonInput>
 					</div>
 				) : (
-					<div className={`vp-composer-box${isSending ? ' is-locked' : ''}`}>
+					<div className={`composer-box${isSending ? ' is-locked' : ''}`}>
 						<TextAreaInput
 							id="vp-writer-message"
 							rowNumber={1}
@@ -325,15 +325,15 @@ const ContentAssistant = () => {
 								pendingChip ? __('Type your answer…', 'vulopilot') : __('Describe what you want to write…', 'vulopilot')
 							}
 						/>
-						<div className="vp-composer-bar">
-							<a className="vp-composer-tool" href="#&tab=reports&subtab=history">
+						<div className="composer-bar">
+							<a className="composer-tool" href="#&tab=reports&subtab=history">
 								<i className="adminfont-recent" aria-hidden="true" />
 								{__('History', 'vulopilot')}
 							</a>
-							<span className="vp-composer-hint">{__('Enter to send · Shift+Enter for a new line', 'vulopilot')}</span>
+							<span className="composer-hint">{__('Enter to send · Shift+Enter for a new line', 'vulopilot')}</span>
 							<ButtonInput unstyled
 								type="button"
-								className="vp-composer-send"
+								className="composer-send"
 								disabled={isSending || '' === message.trim()}
 								onClick={() => submit(message.trim())}
 								aria-label={__('Send', 'vulopilot')}

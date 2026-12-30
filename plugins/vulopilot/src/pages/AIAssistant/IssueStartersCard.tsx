@@ -42,14 +42,14 @@ const IssueStartersCard: React.FC<{
 		>
 			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
-				<p className="vp-rail-note">{__('No open issues. Run a scan any time to check again.', 'vulopilot')}</p>
+				<p className="rail-note">{__('No open issues. Run a scan any time to check again.', 'vulopilot')}</p>
 			)}
 
 			{data.length > 0 && (
-				<ul className="zyra-list vp-starters">
+				<ul className="zyra-list starters">
 					{data.map((group) => (
 						<li key={`${group.scanner_id}-${group.category}`} className={`is-${group.severity}`}>
-							<span className="vp-starter-mark" aria-hidden="true" />
+							<span className="starter-mark" aria-hidden="true" />
 							<ButtonInput unstyled type="button" className="zyra-list-main" onClick={() => onShow(group)}>
 								<strong>{group.label}</strong>
 								<span>
@@ -58,7 +58,7 @@ const IssueStartersCard: React.FC<{
 							</ButtonInput>
 							<ButtonInput
 								type="button"
-								color="secondary" className="vp-ask pill"
+								color="secondary" className="ask pill"
 								disabled={disabled}
 								onClick={() => onAsk(group)}
 								aria-label={sprintf(
@@ -76,7 +76,7 @@ const IssueStartersCard: React.FC<{
 			)}
 
 			{total > data.length && (
-				<ButtonInput unstyled type="button" className="zyra-card-link vp-rail-more" onClick={() => onShow()}>
+				<ButtonInput unstyled type="button" className="zyra-card-link rail-more" onClick={() => onShow()}>
 					{sprintf(
 						/* translators: %d: number of open issues. */
 						_n('See %d open issue', 'See all %d open issues', total, 'vulopilot'),

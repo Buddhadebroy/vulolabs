@@ -118,7 +118,7 @@ export const TransactionHistory: React.FC = () => {
 
 		// Shown in the page header, beside the title it changes. (Pro's Facilitator tab swaps in its own switcher.)
 		customContent: (
-			<div className="mvx-store-switcher">
+			<div className="store-switcher">
 				<label htmlFor="mvx-transaction-store">
 					{__('Store', 'dc-woocommerce-multi-vendor')}
 				</label>
@@ -197,13 +197,13 @@ export const TransactionHistory: React.FC = () => {
 				}
 				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				Link={Link}
-				variant={'compact'}
+				variant="tab-bar"
 				menuIcon={true}
 				headerIcon="store-reactivated"
 				headerTitle={navigatorMeta.headerTitle}
 				headerDescription={navigatorMeta.headerDescription}
 				headerCustomContent={navigatorMeta.customContent}
-				className="mvx-transaction-history"
+				className="transaction-history"
 			/>
 		</>
 	);

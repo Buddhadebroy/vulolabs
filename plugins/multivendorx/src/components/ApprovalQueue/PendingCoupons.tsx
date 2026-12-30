@@ -251,6 +251,14 @@ const PendingCoupons: React.FC<object> = () => {
 				}}
 				sample={
 					<TableCard
+						title={__(
+							'Coupons waiting for review',
+							'dc-woocommerce-multi-vendor'
+						)}
+						description={__(
+							'Publish a coupon so shoppers can use it, or reject it before it goes live.',
+							'dc-woocommerce-multi-vendor'
+						)}
 						headers={headers}
 						variant="transparent"
 						hideHeader={false}
@@ -303,6 +311,14 @@ const PendingCoupons: React.FC<object> = () => {
 				}}
 			>
 				<TableCard
+					title={__(
+						'Coupons waiting for review',
+						'dc-woocommerce-multi-vendor'
+					)}
+					description={__(
+						'Publish a coupon so shoppers can use it, or reject it before it goes live.',
+						'dc-woocommerce-multi-vendor'
+					)}
 					headers={headers}
 					variant="transparent"
 					hideHeader={false}

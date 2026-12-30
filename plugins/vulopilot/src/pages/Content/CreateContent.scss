@@ -155,23 +155,23 @@
 // ---- The redesigned page (Content.tsx): the writing assistant beside the rail, then More AI tools. The chat is
 // AI Copilot's (AIAssistant/copilot.scss); cards, rail and samples are ui.scss / dashboard.scss / ProSample. ----
 // The chat fills the row's height, so it lines up with the rail beside it.
-.zyra-row.vp-content-top {
+.zyra-row.content-top {
 	align-items: stretch;
 }
-.vp-writer {
+.writer {
 	min-height: 0;
-	.vp-chat-stream {
+	.chat-stream {
 		flex: 1;
 		height: auto;
 		min-height: 17rem;
 		max-height: 34rem;
 	}
-	.vp-prompts {
+	.prompts {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		max-width: 30rem;
 	}
 }
-.vp-writer-pick {
+.writer-pick {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
@@ -181,10 +181,10 @@
 	}
 }
 // ---- Rail: your content ----
-.vp-cstats-card .card-header .zyra-seg {
+.cstats-card .card-header .zyra-seg {
 	flex: none;
 }
-.vp-cstats {
+.cstats {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	margin: 0;
@@ -212,7 +212,7 @@
 		color: $text-color;
 	}
 }
-.vp-cstats-issues {
+.cstats-issues {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -244,7 +244,7 @@
 	}
 }
 // ---- More AI tools: small tiles, five to a row ----
-.vp-wtools {
+.wtools {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 0.625rem;
@@ -255,7 +255,7 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-.vp-wtool {
+.wtool {
 	display: flex;
 	align-items: center;
 	gap: 0.625rem;
@@ -290,7 +290,7 @@
 	}
 }
 // Licensed, but Content Optimization is off.
-.vp-wtools-off {
+.wtools-off {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;

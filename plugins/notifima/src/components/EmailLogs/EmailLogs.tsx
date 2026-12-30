@@ -53,9 +53,9 @@ const EmailLogs = () => {
 
     if ( isVuloMailActive ) {
         return (
-            <section className="nf-el-hero is-active">
-                <div className="nf-el-hero-text">
-                    <span className="nf-el-pill is-active">
+            <section className="el-hero is-active">
+                <div className="el-hero-text">
+                    <span className="el-pill is-active">
                         <i className="dashicons dashicons-yes-alt" aria-hidden="true" />
                         { __( 'VuloMail', 'woocommerce-product-stock-alert' ) }
                     </span>
@@ -66,12 +66,12 @@ const EmailLogs = () => {
                             'woocommerce-product-stock-alert'
                         ) }
                     </p>
-                    <a className="nf-el-btn" href={ vulomail.email_logs_url }>
+                    <a className="el-btn" href={ vulomail.email_logs_url }>
                         <i className="dashicons dashicons-list-view" aria-hidden="true" />
                         { __( 'Open VuloMail Email Logs', 'woocommerce-product-stock-alert' ) }
                     </a>
                 </div>
-                <span className="nf-el-hero-badge is-active">
+                <span className="el-hero-badge is-active">
                     <i className="dashicons dashicons-yes-alt" aria-hidden="true" />
                 </span>
             </section>
@@ -80,9 +80,9 @@ const EmailLogs = () => {
 
     return (
         <>
-            <section className="nf-el-hero">
-                <div className="nf-el-hero-text">
-                    <span className="nf-el-pill">
+            <section className="el-hero">
+                <div className="el-hero-text">
+                    <span className="el-pill">
                         <i className="dashicons dashicons-email-alt" aria-hidden="true" />
                         { __( 'VuloMail', 'woocommerce-product-stock-alert' ) }
                     </span>
@@ -98,29 +98,29 @@ const EmailLogs = () => {
                             'woocommerce-product-stock-alert'
                         ) }
                     </p>
-                    <div className="nf-el-hero-actions">
-                        <a className="nf-el-btn is-large" href={ vulomail.install_url }>
+                    <div className="el-hero-actions">
+                        <a className="el-btn is-large" href={ vulomail.install_url }>
                             <i className="dashicons dashicons-download" aria-hidden="true" />
                             { __( 'Install VuloMail for free', 'woocommerce-product-stock-alert' ) }
                         </a>
-                        <span className="nf-el-note">
+                        <span className="el-note">
                             <i className="dashicons dashicons-shield" aria-hidden="true" />
                             { __( 'Free & built by MultiVendorX', 'woocommerce-product-stock-alert' ) }
                         </span>
                     </div>
                 </div>
-                <span className="nf-el-hero-badge">
+                <span className="el-hero-badge">
                     <i className="dashicons dashicons-email-alt" aria-hidden="true" />
                 </span>
             </section>
 
-            <div className="nf-el-features">
+            <div className="el-features">
                 { FEATURES.map( ( feature ) => (
-                    <div className="nf-el-feature" key={ feature.title }>
-                        <span className="nf-el-feature-icon">
+                    <div className="el-feature" key={ feature.title }>
+                        <span className="el-feature-icon">
                             <i className={ `dashicons dashicons-${ feature.icon }` } aria-hidden="true" />
                         </span>
-                        <div className="nf-el-feature-body">
+                        <div className="el-feature-body">
                             <strong>{ feature.title }</strong>
                             <span>{ feature.description }</span>
                         </div>
@@ -128,7 +128,7 @@ const EmailLogs = () => {
                 ) ) }
             </div>
 
-            <section className="nf-el-cta">
+            <section className="el-cta">
                 <div>
                     <h3>{ __( 'Set it up once, see every email forever', 'woocommerce-product-stock-alert' ) }</h3>
                     <p>
@@ -138,7 +138,7 @@ const EmailLogs = () => {
                         ) }
                     </p>
                 </div>
-                <a className="nf-el-btn is-light" href={ vulomail.install_url }>
+                <a className="el-btn is-light" href={ vulomail.install_url }>
                     <i className="dashicons dashicons-download" aria-hidden="true" />
                     { __( 'Install VuloMail for free', 'woocommerce-product-stock-alert' ) }
                 </a>

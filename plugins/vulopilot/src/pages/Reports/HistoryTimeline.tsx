@@ -148,21 +148,21 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			<ButtonInput unstyled
 				type="button"
 				id={`vulopilot-history-row-${row.id}`}
-				className={`vp-hist-row${isSelected ? ' is-selected' : ''}`}
+				className={`hist-row${isSelected ? ' is-selected' : ''}`}
 				aria-pressed={isSelected}
 				onClick={() => onSelectRow(row)}
 			>
-				<span className="vp-hist-time">{rowTime(row.created_at)}</span>
+				<span className="hist-time">{rowTime(row.created_at)}</span>
 				<IconComponent variant="tile" name={look.icon} tone={look.tone} tileSize="sm" />
-				<span className="vp-hist-main">
+				<span className="hist-main">
 					<strong>{title}</strong>
 					{detail && <span>{detail}</span>}
 				</span>
 				{status && <span className={`zyra-pill is-${STATUS_TONE[status.className] ?? 'off'}`}>{status.text}</span>}
 				{row.scan && (
-					<span className={`vp-hist-result${row.scan.total ? ' is-found' : ''}`}>{checkResult(row).text}</span>
+					<span className={`hist-result${row.scan.total ? ' is-found' : ''}`}>{checkResult(row).text}</span>
 				)}
-				<i className="adminfont-arrow-right vp-hist-go" aria-hidden="true" />
+				<i className="adminfont-arrow-right hist-go" aria-hidden="true" />
 			</ButtonInput>
 		);
 	};
@@ -174,11 +174,11 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 		const isOpen = toggled[run.key] ?? holdsSelected;
 
 		return (
-			<div className={`vp-hist-run${isOpen ? ' is-open' : ''}${holdsSelected ? ' has-selected' : ''}`}>
-				<ButtonInput unstyled type="button" className="vp-hist-row" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
-					<span className="vp-hist-time">{rowTime(run.at)}</span>
+			<div className={`hist-run${isOpen ? ' is-open' : ''}${holdsSelected ? ' has-selected' : ''}`}>
+				<ButtonInput unstyled type="button" className="hist-row" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
+					<span className="hist-time">{rowTime(run.at)}</span>
 					<IconComponent variant="tile" name="scan" tone="blue" tileSize="sm" />
-					<span className="vp-hist-main">
+					<span className="hist-main">
 						<strong>
 							{sprintf(
 								/* translators: %d: number of checks in the scan. */
@@ -197,7 +197,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 								: __('Every check came back clear', 'vulopilot')}
 						</span>
 						{withIssues.length > 0 && (
-							<span className="vp-hist-chips">
+							<span className="hist-chips">
 								{withIssues.slice(0, 4).map((check) => (
 									<em key={check.id}>
 										{rowTitle(check)} <b>{check.scan?.total}</b>
@@ -215,14 +215,14 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 							</span>
 						)}
 					</span>
-					<span className="vp-hist-toggle">
+					<span className="hist-toggle">
 						{isOpen ? __('Hide checks', 'vulopilot') : __('All checks', 'vulopilot')}
-						<i className="vp-hist-caret adminfont-keyboard-arrow-down" aria-hidden="true" />
+						<i className="hist-caret adminfont-keyboard-arrow-down" aria-hidden="true" />
 					</span>
 				</ButtonInput>
 
 				{isOpen && (
-					<ul className="vp-hist-checks">
+					<ul className="hist-checks">
 						{[...run.checks]
 							.sort((a, b) => (b.scan?.total ?? 0) - (a.scan?.total ?? 0))
 							// Clear checks stay folded (unless one is selected) - the ones that found something come first.
@@ -253,7 +253,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 								);
 							})}
 						{run.checks.length > withIssues.length && !showClear.includes(run.key) && (
-							<li className="vp-hist-checks-more">
+							<li className="hist-checks-more">
 								<ButtonInput unstyled type="button" onClick={() => setShowClear((current) => [...current, run.key])}>
 									{sprintf(
 										/* translators: %d: number of checks that found nothing. */
@@ -270,9 +270,9 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 	};
 
 	return (
-		<div className="vp-hist">
+		<div className="hist">
 			{days.map((day) => (
-				<section key={day.label} className="vp-hist-day">
+				<section key={day.label} className="hist-day">
 					<h4>{day.label}</h4>
 					<ul>
 						{day.items.map((item) => (
@@ -283,7 +283,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			))}
 
 			{rows.length < total && (
-				<ButtonInput type="button" color="secondary" className="vp-hist-more pill" onClick={onLoadMore} disabled={isLoadingMore}>
+				<ButtonInput type="button" color="secondary" className="hist-more pill" onClick={onLoadMore} disabled={isLoadingMore}>
 					{isLoadingMore ? __('Loading…', 'vulopilot') : __('Show older', 'vulopilot')}
 				</ButtonInput>
 			)}

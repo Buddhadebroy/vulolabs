@@ -60,21 +60,21 @@ const PERKS = [
 
 /** The sample report on the right of the hero: a picture of what a sent report looks like, not real data. */
 const SampleReport = () => (
-	<div className="vp-rp-sample" aria-hidden="true">
-		<div className="vp-rp-doc">
-			<div className="vp-rp-doc-head">
-				<span className="vp-rp-doc-logo" />
+	<div className="rp-sample" aria-hidden="true">
+		<div className="rp-doc">
+			<div className="rp-doc-head">
+				<span className="rp-doc-logo" />
 				<div>
 					<strong>{__('Website health report', 'vulopilot')}</strong>
 					<span>{__('Last 30 days', 'vulopilot')}</span>
 				</div>
-				<span className="vp-rp-doc-tag">{__('Sample', 'vulopilot')}</span>
+				<span className="rp-doc-tag">{__('Sample', 'vulopilot')}</span>
 			</div>
-			<div className="vp-rp-doc-score">
-				<span className="vp-rp-ring" style={{ '--vp-rp-score': 82 } as CSSProperties}>
+			<div className="rp-doc-score">
+				<span className="rp-ring" style={{ '--vp-rp-score': 82 } as CSSProperties}>
 					<b>82</b>
 				</span>
-				<div className="vp-rp-doc-kpis">
+				<div className="rp-doc-kpis">
 					<span>
 						<b className="is-good">24</b>
 						{__('Fixed', 'vulopilot')}
@@ -89,14 +89,14 @@ const SampleReport = () => (
 					</span>
 				</div>
 			</div>
-			<div className="vp-rp-doc-bars">
+			<div className="rp-doc-bars">
 				{[
 					[__('SEO', 'vulopilot'), 88],
 					[__('Security', 'vulopilot'), 94],
 					[__('Speed', 'vulopilot'), 71],
 					[__('AI visibility', 'vulopilot'), 64],
 				].map(([label, value]) => (
-					<div key={label as string} className="vp-rp-bar">
+					<div key={label as string} className="rp-bar">
 						<span>{label}</span>
 						<i style={{ width: `${value}%` }} />
 						<b>{value}</b>
@@ -113,10 +113,10 @@ const ReportsProPreview = () => {
 	const openPro = () => setIsProPopupOpen(true);
 
 	return (
-		<div className="vp-rp">
-			<section className="vp-rp-hero">
-				<div className="vp-rp-hero-main">
-					<span className="vp-rp-eyebrow">
+		<div className="rp">
+			<section className="rp-hero">
+				<div className="rp-hero-main">
+					<span className="rp-eyebrow">
 						<i className="adminfont-pro-tag" aria-hidden="true" />
 						{__('VuloPilot Pro', 'vulopilot')}
 					</span>
@@ -127,7 +127,7 @@ const ReportsProPreview = () => {
 							'vulopilot'
 						)}
 					</p>
-					<ul className="vp-rp-perks">
+					<ul className="rp-perks">
 						{PERKS.map((perk) => (
 							<li key={perk}>
 								<i className="adminfont-check" aria-hidden="true" />
@@ -135,12 +135,12 @@ const ReportsProPreview = () => {
 							</li>
 						))}
 					</ul>
-					<div className="vp-rp-actions">
-						<ButtonInput unstyled type="button" className="vp-rp-btn is-primary" onClick={openPro}>
+					<div className="rp-actions">
+						<ButtonInput unstyled type="button" className="rp-btn is-primary" onClick={openPro}>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
 							{__('Unlock reports', 'vulopilot')}
 						</ButtonInput>
-						<a className="vp-rp-btn" href="?page=vulopilot#&tab=reports&subtab=history">
+						<a className="rp-btn" href="?page=vulopilot#&tab=reports&subtab=history">
 							<i className="adminfont-clock" aria-hidden="true" />
 							{__('See your activity history', 'vulopilot')}
 						</a>
@@ -154,18 +154,18 @@ const ReportsProPreview = () => {
 				titleIcon="document"
 				desc={__('Pick one, choose the period, then download it or put it on a schedule.', 'vulopilot')}
 			>
-				<div className="vp-rp-types">
+				<div className="rp-types">
 					{REPORT_TYPES.map((type) => (
-						<ButtonInput unstyled type="button" key={type.title} className="vp-rp-type" onClick={openPro}>
-							<span className="vp-rp-type-head">
+						<ButtonInput unstyled type="button" key={type.title} className="rp-type" onClick={openPro}>
+							<span className="rp-type-head">
 								<IconComponent variant="tile" name={type.icon} tone={type.tone} />
-								<span className="vp-rp-lock">
+								<span className="rp-lock">
 									<i className="adminfont-lock" aria-hidden="true" />
 									{__('Pro', 'vulopilot')}
 								</span>
 							</span>
 							<strong>{type.title}</strong>
-							<span className="vp-rp-type-desc">{type.desc}</span>
+							<span className="rp-type-desc">{type.desc}</span>
 							<ul>
 								{type.includes.map((line) => (
 									<li key={line}>{line}</li>

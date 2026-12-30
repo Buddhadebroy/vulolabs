@@ -98,13 +98,13 @@ const RecentConversationsCard: React.FC<{
 			link={{ label: __('History', 'vulopilot'), href: '?page=vulopilot#&tab=reports&subtab=history' }}
 		>
 			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
-			{!isLoading && error && <p className="vp-rail-note is-bad">{error}</p>}
+			{!isLoading && error && <p className="rail-note is-bad">{error}</p>}
 			{!isLoading && !error && 0 === data.length && (
-				<p className="vp-rail-note">{__('Your conversations show up here, so you can come back to them.', 'vulopilot')}</p>
+				<p className="rail-note">{__('Your conversations show up here, so you can come back to them.', 'vulopilot')}</p>
 			)}
 
 			{data.length > 0 && (
-				<ul className="zyra-list vp-chats">
+				<ul className="zyra-list chats">
 					{data.map((row) => (
 						<li key={row.id} className={activeId === row.id ? 'is-active' : ''}>
 							<ButtonInput unstyled
@@ -118,7 +118,7 @@ const RecentConversationsCard: React.FC<{
 							</ButtonInput>
 							<ButtonInput unstyled
 								type="button"
-								className="vp-icon-btn"
+								className="icon-btn"
 								onClick={() => openPreview(row)}
 								aria-label={sprintf(
 									/* translators: %s: conversation title. */
@@ -141,7 +141,7 @@ const RecentConversationsCard: React.FC<{
 				position="lightbox"
 			>
 				{preview && (
-					<div className="recent-conversation-preview vp-chat-preview">
+					<div className="recent-conversation-preview chat-preview">
 						<div className="recent-conversation-preview-title">{preview.title}</div>
 						{isLoadingPreview && 0 === preview.turns.length ? (
 							<p>{__('Loading…', 'vulopilot')}</p>

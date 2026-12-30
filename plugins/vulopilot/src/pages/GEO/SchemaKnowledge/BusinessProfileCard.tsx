@@ -302,12 +302,12 @@ const BusinessProfileCard = () => {
 						/>
 					}
 				>
-					<div className="vp-profile-hero">
-						<div className="vp-profile-hero-summary">
+					<div className="profile-hero">
+						<div className="profile-hero-summary">
 							{null !== entityScore && <ScoreRing score={entityScore} label={getRating(entityScore)} />}
 							{entities && (
 								<>
-									<div className="vp-profile-progress">
+									<div className="profile-progress">
 										<div>
 											<strong>
 												{sprintf(
@@ -318,7 +318,7 @@ const BusinessProfileCard = () => {
 												)}
 											</strong>
 										</div>
-										<span className="vp-profile-progress-bar" aria-hidden="true">
+										<span className="profile-progress-bar" aria-hidden="true">
 											<i style={{ width: `${totalCount ? (foundCount / totalCount) * 100 : 0}%` }} />
 										</span>
 									</div>
@@ -337,7 +337,7 @@ const BusinessProfileCard = () => {
 											: __('Every detail is in place. AI has a complete picture of your business.', 'vulopilot')}
 									</p>
 									{missingCount > 0 && (
-										<a className="vp-profile-cta" href={ENTITY_SETTINGS_URL}>
+										<a className="profile-cta" href={ENTITY_SETTINGS_URL}>
 											<i className="adminfont-plus" aria-hidden="true" />
 											{__('Add missing details', 'vulopilot')}
 										</a>
@@ -362,17 +362,17 @@ const BusinessProfileCard = () => {
 								/>
 							)
 						) : (
-							<ul className="vp-profile-checklist">
+							<ul className="profile-checklist">
 								{orderedRows.map((row) => {
 									const action = actionFor(row);
 									const state = row.notApplicable ? 'na' : row.found ? 'found' : 'missing';
 
 									return (
 										<li key={row.key} className={`is-${state}`}>
-											<span className="vp-profile-check-icon" aria-hidden="true">
+											<span className="profile-check-icon" aria-hidden="true">
 												<i className={`adminfont-${ROW_ICON[row.key].split(' ')[0]}`} />
 											</span>
-											<span className="vp-profile-check-text">
+											<span className="profile-check-text">
 												<strong>{row.label}</strong>
 												<span>
 													{row.value}
@@ -388,13 +388,13 @@ const BusinessProfileCard = () => {
 													)}
 												</span>
 											</span>
-											<span className={`vp-profile-check-state is-${state}`}>
+											<span className={`profile-check-state is-${state}`}>
 												{'found' === state && __('Found', 'vulopilot')}
 												{'missing' === state && __('Missing', 'vulopilot')}
 												{'na' === state && __('N/A', 'vulopilot')}
 											</span>
 											{action && (
-												<ButtonInput type="button" color="link" className="vp-profile-check-action" onClick={action.onClick}>
+												<ButtonInput type="button" color="link" className="profile-check-action" onClick={action.onClick}>
 													{action.label}
 												</ButtonInput>
 											)}

@@ -17,7 +17,7 @@ interface FieldErrorProps {
  * it for a value that is wrong or an action that failed in place; a saved/failed toast stays a NoticeManager notice.
  */
 const FieldError = ({ children, id, variant = 'field' }: FieldErrorProps) => (
-	<p className={`vp-field-error is-${variant}`} id={id} role="alert">
+	<p className={`field-error is-${variant}`} id={id} role="alert">
 		<i className="adminfont-error" aria-hidden="true" />
 		<span>{children}</span>
 	</p>
@@ -25,7 +25,7 @@ const FieldError = ({ children, id, variant = 'field' }: FieldErrorProps) => (
 
 /** Wraps an input and its FieldError, so the error sits right under the input and the input turns red. */
 export const Field = ({ children, invalid }: { children: ReactNode; invalid?: boolean }) => (
-	<div className={`vp-field${invalid ? ' is-invalid' : ''}`}>{children}</div>
+	<div className={`field-row${invalid ? ' is-invalid' : ''}`}>{children}</div>
 );
 
 export default FieldError;

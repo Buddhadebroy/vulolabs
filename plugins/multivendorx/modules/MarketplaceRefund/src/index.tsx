@@ -33,11 +33,7 @@ addFilter(
 				id: 'refund-requests',
 				headerTitle: __('Refunds', 'dc-woocommerce-multi-vendor'),
 				headerDescription: __('Need your decision', 'dc-woocommerce-multi-vendor'),
-				settingTitle: __('Refund tracker', 'dc-woocommerce-multi-vendor'),
-				settingSubTitle: __(
-					'Monitor refund trends and stay informed on returns.',
-					'dc-woocommerce-multi-vendor'
-				),
+				hideSettingHeader: true,
 				headerIcon: 'marketplace-refund blue',
 			},
 		});

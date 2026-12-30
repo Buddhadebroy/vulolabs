@@ -32,22 +32,22 @@ const VuloMailPanel = () => {
 			</div>
 			<div className="settings-right-section">
 				<FormGroupWrapperComponent>
-					<div className={ `vc-connect is-${ installed ? 'good' : 'off' }` }>
-						<span className="vc-connect-chip" aria-hidden="true">
+					<div className={ `connect-panel is-${ installed ? 'good' : 'off' }` }>
+						<span className="connect-chip" aria-hidden="true">
 							<i className="adminfont-mail" />
 						</span>
-						<div className="vc-connect-text">
-							<div className="vc-connect-title">
+						<div className="connect-text">
+							<div className="connect-title">
 								{ __( 'Your store’s emails', 'vulocart' ) }
-								<span className="vc-connect-pill">{ badge }</span>
+								<span className="connect-pill">{ badge }</span>
 							</div>
-							<p className="vc-connect-desc">
+							<p className="connect-desc">
 								{ installed
 									? __( 'VuloMail sends the emails of your store and keeps a log. Change the words of each one there, or switch it off.', 'vulocart' )
 									: __( 'Your store sends its emails in VuloCart’s own words. Add VuloMail to change them.', 'vulocart' ) }
 							</p>
 						</div>
-						<div className="vc-connect-action">
+						<div className="connect-action">
 							<a className="admin-btn btn-secondary" href={ installed ? templatesUrl : pluginUrl }>
 								{ action }
 							</a>

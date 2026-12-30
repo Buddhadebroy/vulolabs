@@ -307,7 +307,7 @@ const BuiltinAutomationCard = ({
 
 	return (
 		<CardComponent
-			className={`vp-auto${isOn ? '' : ' is-off'}`}
+			className={`automation-card${isOn ? '' : ' is-off'}`}
 			id={`builtin-automation-${kind}`}
 			title={
 				<>
@@ -329,17 +329,17 @@ const BuiltinAutomationCard = ({
 			}
 		>
 			<ol
-				className="vp-auto-recipe"
+				className="auto-recipe"
 				aria-label={__('How it works', 'vulopilot')}
 			>
 				<li>
-					<span className="vp-auto-step">
+					<span className="auto-step">
 						{__('When', 'vulopilot')}
 					</span>
 					<strong>{scheduleLabel(config)}</strong>
 				</li>
 				<li>
-					<span className="vp-auto-step is-then">
+					<span className="auto-step is-then">
 						{__('Then', 'vulopilot')}
 					</span>
 					<strong>
@@ -356,8 +356,8 @@ const BuiltinAutomationCard = ({
 				</li>
 			</ol>
 
-			<div className="vp-auto-schedule">
-				<span className="vp-auto-label">
+			<div className="auto-schedule">
+				<span className="auto-label">
 					{__('How often', 'vulopilot')}
 				</span>
 				<ToggleInput
@@ -385,13 +385,13 @@ const BuiltinAutomationCard = ({
 				)}
 			</div>
 
-			<footer className="vp-auto-foot">
-				<div className="vp-auto-when">
-					<span className={`vp-auto-next${isOn ? ' is-on' : ''}`}>
-						<i className="vp-auto-dot" aria-hidden="true" />
+			<footer className="auto-foot">
+				<div className="auto-when">
+					<span className={`auto-next${isOn ? ' is-on' : ''}`}>
+						<i className="auto-dot" aria-hidden="true" />
 						{upcoming}
 					</span>
-					<span className={`vp-auto-last${failed ? ' is-bad' : ''}`}>
+					<span className={`auto-last${failed ? ' is-bad' : ''}`}>
 						{failed && (
 							<i className="adminfont-error" aria-hidden="true" />
 						)}

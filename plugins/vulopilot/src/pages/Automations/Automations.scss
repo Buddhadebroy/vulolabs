@@ -2,13 +2,13 @@
 // ---- Automations (pages/Automations): the two built-ins (also shown on Pro's page through the
 // `vulopilot_builtin_automations` filter), the summary, the Pro description and the guide link.
 // Cards, pills, switch and segmented control are ui.scss.
-.vp-auto-builtins {
+.auto-builtins {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	min-width: 0;
 }
-.vp-auto-grid {
+.auto-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 1.25rem;
@@ -18,7 +18,7 @@
 	}
 }
 // ---- One line of status above the cards ----
-.vp-auto-summary {
+.auto-summary {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	margin: 0;
@@ -33,12 +33,12 @@
 	}
 }
 @mixin sum-tone($color, $soft) {
-	.vp-auto-sum-icon {
+	.auto-sum-icon {
 		background: $soft;
 		color: $color;
 	}
 }
-.vp-auto-sum {
+.auto-sum {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
@@ -59,7 +59,7 @@
 		@include sum-tone($color-error, $color-error-soft);
 	}
 }
-.vp-auto-sum-icon {
+.auto-sum-icon {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -71,14 +71,14 @@
 	font-size: 0.9375rem;
 	color: $theme-color;
 }
-.vp-auto-sum-text {
+.auto-sum-text {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 	font-size: 0.75rem;
 	color: $sub-text-color;
 }
-.vp-auto-sum-value {
+.auto-sum-value {
 	font-size: 0.9375rem;
 	font-weight: 600;
 	line-height: 1.35;
@@ -88,14 +88,14 @@
 	}
 }
 // ---- A built-in automation ----
-.vp-auto {
+.automation-card {
 	// Cards in a row are equally tall, so their footers line up at the bottom.
 	> .card-body {
 		flex: 1;
 	}
 }
 // "When … Then …": what starts it and what it does, in words.
-.vp-auto-recipe {
+.auto-recipe {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -126,7 +126,7 @@
 		}
 	}
 }
-.vp-auto-step {
+.auto-step {
 	flex: none;
 	width: 2.75rem;
 	padding: 0.0625rem 0;
@@ -143,10 +143,10 @@
 		color: $theme-color;
 	}
 }
-.vp-auto.is-off .vp-auto-recipe {
+.automation-card.is-off .auto-recipe {
 	opacity: 0.7;
 }
-.vp-auto-schedule {
+.auto-schedule {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -156,12 +156,12 @@
 		overflow-x: auto;
 	}
 }
-.vp-auto-label {
+.auto-label {
 	font-size: 0.8125rem;
 	font-weight: 500;
 	color: $text-color-2;
 }
-.vp-auto-foot {
+.auto-foot {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -174,13 +174,13 @@
 		margin: 0;
 	}
 }
-.vp-auto-when {
+.auto-when {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
 	min-width: 0;
 }
-.vp-auto-next {
+.auto-next {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -188,7 +188,7 @@
 	font-weight: 500;
 	color: $text-color-2;
 }
-.vp-auto-dot {
+.auto-dot {
 	flex: none;
 	width: 0.5rem;
 	height: 0.5rem;
@@ -199,7 +199,7 @@
 		box-shadow: 0 0 0 3px $color-success-soft;
 	}
 }
-.vp-auto-last {
+.auto-last {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
@@ -212,7 +212,7 @@
 	}
 }
 // ---- What needs the user, above the cards ----
-.vp-auto-alert {
+.auto-alert {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.75rem;
@@ -234,7 +234,7 @@
 		color: $text-color;
 	}
 }
-.vp-auto-pro-points {
+.auto-pro-points {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -257,7 +257,7 @@
 		color: $theme-color;
 	}
 }
-.vp-auto-pro-examples {
+.auto-pro-examples {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
@@ -291,14 +291,14 @@
 		color: $text-color;
 	}
 }
-.vp-auto-pro-eyebrow {
+.auto-pro-eyebrow {
 	font-size: 0.6875rem;
 	font-weight: 600;
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	color: $sub-text-color;
 }
-.vp-auto-pro-flow {
+.auto-pro-flow {
 	display: flex;
 	align-items: baseline;
 	gap: 0.5rem;

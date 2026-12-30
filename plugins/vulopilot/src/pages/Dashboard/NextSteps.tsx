@@ -111,7 +111,7 @@ const NextSteps: React.FC<{
 
 	return (
 		<CardComponent
-			className="vp-steps"
+			className="next-step-items"
 			id={id}
 			title={__('Next steps', 'vulopilot')}
 			desc={openTotal > 0
@@ -147,7 +147,7 @@ const NextSteps: React.FC<{
 			}
 		>
 			{isLoading && (
-				<div className="vp-steps-body">
+				<div className="steps-body">
 					<SkeletonComponent variant="rectangular" height={3} />
 					<SkeletonComponent variant="rectangular" height={3} />
 					<SkeletonComponent variant="rectangular" height={3} />
@@ -155,7 +155,7 @@ const NextSteps: React.FC<{
 			)}
 
 			{isEmpty && (
-				<div className="vp-steps-body">
+				<div className="steps-body">
 					<EmptyStateComponent
 						icon="check"
 						tone="success"
@@ -175,14 +175,14 @@ const NextSteps: React.FC<{
 			)}
 
 			{!isLoading && !isEmpty && (
-				<ol className="vp-step-list">
+				<ol className="step-list">
 					{shownApprovals.map((row) => (
-						<li key={`approval-${row.id}`} className="vp-step is-approval">
-							<span className="vp-step-mark" aria-hidden="true">
+						<li key={`approval-${row.id}`} className="step-item is-approval">
+							<span className="step-mark" aria-hidden="true">
 								<i className="adminfont-approval" />
 							</span>
-							<div className="vp-step-main">
-								<em className="vp-step-sev">{__('Needs your approval', 'vulopilot')}</em>
+							<div className="step-main">
+								<em className="step-sev">{__('Needs your approval', 'vulopilot')}</em>
 								<strong>{humanize(row.action_id)}</strong>
 								<span>
 									{sprintf(
@@ -192,7 +192,7 @@ const NextSteps: React.FC<{
 									)}
 								</span>
 							</div>
-							<div className="vp-step-actions">
+							<div className="step-actions">
 								<ButtonInput
 									buttons={[
 										{
@@ -219,20 +219,20 @@ const NextSteps: React.FC<{
 						const detail = summarize(group.sample?.description);
 
 						return (
-							<li key={`${group.scanner_id}-${group.category}`} className={`vp-step is-${group.severity}`}>
-								<span className="vp-step-mark" aria-hidden="true">
+							<li key={`${group.scanner_id}-${group.category}`} className={`step-item is-${group.severity}`}>
+								<span className="step-mark" aria-hidden="true">
 									<i className={`adminfont-${isUrgent(group) ? 'error' : 'info'}`} />
 								</span>
-								<a className="vp-step-main" href={href}>
-									<em className="vp-step-sev">{severity}</em>
+								<a className="step-main" href={href}>
+									<em className="step-sev">{severity}</em>
 									<strong>{group.label}</strong>
 									<span>
 										<b>{formatAffected(group.count, group.object_type)}</b>
 										{detail && ` · ${detail}`}
 									</span>
 								</a>
-								<div className="vp-step-actions">
-									<a className={`vp-step-cta${group.fix_action_id ? ' is-ai' : ''}`} href={href}>
+								<div className="step-actions">
+									<a className={`step-cta${group.fix_action_id ? ' is-ai' : ''}`} href={href}>
 										{group.fix_action_id ? (
 											<>
 												<i className="adminfont-ai" aria-hidden="true" />
@@ -253,7 +253,7 @@ const NextSteps: React.FC<{
 			)}
 
 			{!isLoading && (hiddenCount > 0 || openTotal > shownIssues.length) && (
-				<footer className="vp-steps-foot">
+				<footer className="steps-foot">
 					<span>
 						{hiddenCount > 0 &&
 							sprintf(

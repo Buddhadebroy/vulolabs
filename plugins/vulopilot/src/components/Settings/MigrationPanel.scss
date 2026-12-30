@@ -1,13 +1,13 @@
 @use '../config.scss' as *;
 // Settings → Migration: one card - what the import does and its button, then the SEO plugins whose data was found.
-.admin-main-wrapper.admin-main-wrapper .vp-migrate {
+.admin-main-wrapper.admin-main-wrapper .migrate {
 	box-sizing: border-box;
 	padding: 1.25rem 1.375rem;
 	border: 1px solid $border-color;
 	border-radius: 0.625rem;
 	background: $background-white;
 	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
-	.vp-migrate-head {
+	.migrate-head {
 		display: grid;
 		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
 		gap: 1rem;
@@ -22,7 +22,7 @@
 			}
 		}
 	}
-	.vp-migrate-icon {
+	.migrate-icon {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -34,7 +34,7 @@
 		font-size: 1.125rem;
 		color: $theme-color;
 	}
-	.vp-migrate-text {
+	.migrate-text {
 		min-width: 0;
 		h3 {
 			margin: 0;
@@ -51,13 +51,13 @@
 			color: $sub-text-color;
 		}
 	}
-	.vp-migrate-sources {
+	.migrate-sources {
 		padding: 1rem 0 0 3.25rem;
 		@media (width <= 782px) {
 			padding-left: 0;
 		}
 	}
-	.vp-migrate-sources-title {
+	.migrate-sources-title {
 		margin-bottom: 0.5rem;
 		font-size: 0.6875rem;
 		font-weight: 600;
@@ -65,13 +65,13 @@
 		text-transform: uppercase;
 		color: $sub-text-color;
 	}
-	.vp-migrate-empty {
+	.migrate-empty {
 		margin: 0;
 		font-size: 0.8125rem;
 		line-height: 1.5;
 		color: $sub-text-color;
 	}
-	.vp-migrate-source {
+	.migrate-source {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -81,16 +81,16 @@
 		border: 1px solid $border-color-soft;
 		border-radius: $border-radius-md;
 		background: $background-muted;
-		& + .vp-migrate-source {
+		& + .migrate-source {
 			margin-top: 0.5rem;
 		}
 	}
-	.vp-migrate-source-name {
+	.migrate-source-name {
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: $text-color;
 	}
-	.vp-migrate-source-count {
+	.migrate-source-count {
 		font-size: 0.8125rem;
 		color: color-mix(in srgb, $color-success 75%, $color-black);
 	}

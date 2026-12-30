@@ -1,6 +1,6 @@
 @use '../config' as *;
 // ScoreTrendArea.tsx: the chart box, its empty state and its tooltip.
-.vp-trend-area {
+.trend-area {
 	width: 100%;
 	min-width: 0;
 	&.is-empty {
@@ -21,7 +21,7 @@
 		overflow: visible;
 	}
 }
-.vp-trend-tip {
+.trend-tip {
 	display: flex;
 	flex-direction: column;
 	gap: 0.125rem;
@@ -41,7 +41,7 @@
 	}
 }
 // TrendHead: today's value and its change.
-.vp-trend-head {
+.trend-head {
 	display: flex;
 	align-items: baseline;
 	gap: 0.75rem;
@@ -58,7 +58,7 @@
 		color: $sub-text-color;
 	}
 }
-.vp-trend-delta {
+.trend-delta {
 	padding: 0.125rem 0.5rem;
 	border-radius: 1rem;
 	background: $background-color;

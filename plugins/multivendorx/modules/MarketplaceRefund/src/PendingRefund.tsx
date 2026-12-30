@@ -333,6 +333,11 @@ const PendingRefund: React.FC<object> = () => {
 				}}
 				sample={
 					<TableCard
+						title={__('Refund tracker', 'dc-woocommerce-multi-vendor')}
+						description={__(
+							'Monitor refund trends and stay informed on returns.',
+							'dc-woocommerce-multi-vendor'
+						)}
 						headers={headers}
 						variant="transparent"
 						search={{}}
@@ -373,6 +378,11 @@ const PendingRefund: React.FC<object> = () => {
 				}}
 			>
 				<TableCard
+					title={__('Refund tracker', 'dc-woocommerce-multi-vendor')}
+					description={__(
+						'Monitor refund trends and stay informed on returns.',
+						'dc-woocommerce-multi-vendor'
+					)}
 					headers={headers}
 					variant="transparent"
 					rows={infoRows}

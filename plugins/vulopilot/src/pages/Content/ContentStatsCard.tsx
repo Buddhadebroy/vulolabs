@@ -65,7 +65,7 @@ const ContentStatsCard = () => {
 
 	return (
 		<CardComponent
-			className="vp-cstats-card"
+			className="cstats-card"
 			ariaLabel={__('Your content', 'vulopilot')}
 			title={__('Your content', 'vulopilot')}
 			desc={sprintf(
@@ -85,7 +85,7 @@ const ContentStatsCard = () => {
 				/>
 			}
 		>
-			<dl className="vp-cstats">
+			<dl className="cstats">
 				<div>
 					<dt>{__('Pieces created', 'vulopilot')}</dt>
 					<dd>
@@ -104,7 +104,7 @@ const ContentStatsCard = () => {
 
 			<ButtonInput unstyled
 				type="button"
-				className={`vp-cstats-issues${issues ? ' is-open' : ''}`}
+				className={`cstats-issues${issues ? ' is-open' : ''}`}
 				disabled={!issues}
 				onClick={() => scrollToId('content-audit-section')}
 			>

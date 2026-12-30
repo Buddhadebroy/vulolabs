@@ -199,6 +199,14 @@ const PendingStores: React.FC<object> = () => {
 				}}
 				sample={
 					<TableCard
+						title={__(
+							'Stores waiting for approval',
+							'dc-woocommerce-multi-vendor'
+						)}
+						description={__(
+							'Approve a store to open it on your marketplace, or reject it with a reason.',
+							'dc-woocommerce-multi-vendor'
+						)}
 						headers={headers}
 						variant="transparent"
 						hideHeader={false}
@@ -244,6 +252,14 @@ const PendingStores: React.FC<object> = () => {
 				}}
 			>
 				<TableCard
+					title={__(
+						'Stores waiting for approval',
+						'dc-woocommerce-multi-vendor'
+					)}
+					description={__(
+						'Approve a store to open it on your marketplace, or reject it with a reason.',
+						'dc-woocommerce-multi-vendor'
+					)}
 					headers={headers}
 					variant="transparent"
 					hideHeader={false}

@@ -43,8 +43,8 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 	const clearCount = results.filter((result) => 0 === result.total).length;
 
 	return (
-		<div className="vp-a11y-checks">
-			<div className="vp-a11y-checks-head">
+		<div className="a11y-checks">
+			<div className="a11y-checks-head">
 				<h3>{__('Checks', 'vulopilot')}</h3>
 				{!isLoading && (
 					<span>
@@ -59,7 +59,7 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 			</div>
 
 			{isLoading ? (
-				<div className="vp-a11y-checks-loading">
+				<div className="a11y-checks-loading">
 					{CHECKS.map((check) => (
 						<SkeletonComponent key={check.key} variant="rectangular" height={3} />
 					))}
@@ -71,7 +71,7 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 						const body = (
 							<>
 								<IconComponent variant="tile" name={check.tileIcon ?? 'check'} tone={check.tone} />
-								<span className="vp-a11y-check-text">
+								<span className="a11y-check-text">
 									<strong>{check.title}</strong>
 									<span>
 										{total > 0
@@ -100,12 +100,12 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 						return (
 							<li key={check.key}>
 								{total > 0 ? (
-									<ButtonInput unstyled type="button" className="vp-a11y-check is-open" onClick={() => onReview(check.key)}>
+									<ButtonInput unstyled type="button" className="a11y-check is-open" onClick={() => onReview(check.key)}>
 										{body}
-										<i className="adminfont-pagination-right-arrow vp-a11y-check-go" aria-hidden="true" />
+										<i className="adminfont-pagination-right-arrow a11y-check-go" aria-hidden="true" />
 									</ButtonInput>
 								) : (
-									<div className="vp-a11y-check">{body}</div>
+									<div className="a11y-check">{body}</div>
 								)}
 							</li>
 						);

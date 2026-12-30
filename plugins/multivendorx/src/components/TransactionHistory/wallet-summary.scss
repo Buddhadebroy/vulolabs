@@ -3,14 +3,14 @@
 // - the hero: a wallet tile, what can be paid out now with a line saying what that means, and the payout action;
 // - a row of four figures (clearing, reserve, payout minimum, last payout), hairline-divided, each with a small icon.
 // Four figures across from 1100px, two by two below that, one column on phones.
-.mvx-wallet-hero {
+.wallet-hero {
 	display: flex;
 	align-items: center;
 	gap: 1.25rem;
 	padding-bottom: 1.25rem;
 	border-bottom: 1px solid $border-color;
 }
-.mvx-wallet-hero-icon {
+.wallet-hero-icon {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -23,19 +23,19 @@
 	font-size: 1.5rem;
 	box-shadow: 0 0.5rem 1rem -0.375rem color-mix(in srgb, $color-shadow 45%, transparent);
 }
-.mvx-wallet-hero-text {
+.wallet-hero-text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
 	gap: 0.125rem;
 	min-width: 0;
 }
-.mvx-wallet-label {
+.wallet-label {
 	color: $sub-text-color;
 	font-size: 0.8125rem;
 	font-weight: 600;
 }
-.mvx-wallet-amount {
+.wallet-amount {
 	color: $text-color;
 	font-size: 2rem;
 	font-weight: 700;
@@ -43,13 +43,13 @@
 	letter-spacing: -0.02em;
 	font-variant-numeric: tabular-nums;
 }
-#admin-main-wrapper .mvx-wallet-hint {
+#admin-main-wrapper .wallet-hint {
 	margin: 0;
 	color: $sub-text-color;
 	font-size: 0.8125rem;
 	line-height: 1.5;
 }
-#admin-main-wrapper .mvx-wallet-payout {
+#admin-main-wrapper .wallet-payout {
 	flex: none;
 	align-self: center;
 	&:disabled {
@@ -60,12 +60,12 @@
 		cursor: not-allowed;
 	}
 }
-.mvx-wallet-stats {
+.wallet-stats {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	margin: 0;
 }
-.mvx-wallet-stat {
+.wallet-stat {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
@@ -90,7 +90,7 @@
 		margin: 0;
 	}
 }
-.mvx-wallet-stat-icon {
+.wallet-stat-icon {
 	display: inline-flex;
 	flex: none;
 	align-items: center;
@@ -102,7 +102,7 @@
 	color: $theme-color;
 	font-size: 0.9375rem;
 }
-.mvx-wallet-stat-value {
+.wallet-stat-value {
 	color: $text-color;
 	font-size: 1.25rem;
 	font-weight: 600;
@@ -112,12 +112,12 @@
 		color: $text-color-faint;
 	}
 }
-.mvx-wallet-stat-hint {
+.wallet-stat-hint {
 	color: $sub-text-color;
 	font-size: 0.8125rem;
 	line-height: 1.45;
 }
-#admin-main-wrapper .mvx-wallet-foot {
+#admin-main-wrapper .wallet-foot {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -128,10 +128,10 @@
 	font-size: 0.8125rem;
 }
 @media (width <= 1100px) {
-	.mvx-wallet-stats {
+	.wallet-stats {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	.mvx-wallet-stat {
+	.wallet-stat {
 		&:nth-child(odd) {
 			padding-left: 0;
 			border-left: 0;
@@ -143,17 +143,17 @@
 	}
 }
 @media (width <= 600px) {
-	.mvx-wallet-hero {
+	.wallet-hero {
 		flex-wrap: wrap;
 	}
-	#admin-main-wrapper .mvx-wallet-payout {
+	#admin-main-wrapper .wallet-payout {
 		width: 100%;
 		justify-content: center;
 	}
-	.mvx-wallet-stats {
+	.wallet-stats {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.mvx-wallet-stat {
+	.wallet-stat {
 		& + & {
 			padding: 1rem 0 0;
 			border-top: 1px solid $border-color;

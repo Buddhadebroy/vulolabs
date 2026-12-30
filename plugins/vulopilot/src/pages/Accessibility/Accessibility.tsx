@@ -43,7 +43,7 @@ const AccessibilityHistorySample = () => {
 					icon="module"
 					title={__('Turn on Accessibility Checks', 'vulopilot')}
 					action={
-						<a className="vp-a11y-btn" href="?page=vulopilot#&tab=settings&subtab=modules">
+						<a className="a11y-btn" href="?page=vulopilot#&tab=settings&subtab=modules">
 							{__('Open modules', 'vulopilot')}
 						</a>
 					}
@@ -69,17 +69,17 @@ const AccessibilityHistorySample = () => {
 				text={__('Your score every day, so you can see fixes pay off.', 'vulopilot')}
 				cta={__('Unlock history', 'vulopilot')}
 			>
-				<div className="vp-a11y-trend">
-					<div className="vp-a11y-trend-head">
+				<div className="a11y-trend">
+					<div className="a11y-trend-head">
 						<strong>
 							82<small>/100</small>
 						</strong>
-						<span className="vp-a11y-trend-delta">
+						<span className="a11y-trend-delta">
 							<i className="adminfont-arrow-up" aria-hidden="true" />
 							{__('+20 in 30 days', 'vulopilot')}
 						</span>
 					</div>
-					<svg viewBox="0 0 300 100" preserveAspectRatio="none" className="vp-a11y-trend-chart">
+					<svg viewBox="0 0 300 100" preserveAspectRatio="none" className="a11y-trend-chart">
 						<defs>
 							<linearGradient id="vp-a11y-trend-fill" x1="0" y1="0" x2="0" y2="1">
 								<stop offset="0" stopColor="var(--color-success)" stopOpacity="0.18" />
@@ -87,12 +87,12 @@ const AccessibilityHistorySample = () => {
 							</linearGradient>
 						</defs>
 						{[25, 50, 75].map((y) => (
-							<line key={y} x1="0" x2="300" y1={y} y2={y} className="vp-a11y-trend-grid" />
+							<line key={y} x1="0" x2="300" y1={y} y2={y} className="a11y-trend-grid" />
 						))}
 						<path d={samplePath(true)} fill="url(#vp-a11y-trend-fill)" />
-						<path d={samplePath(false)} className="vp-a11y-trend-line" />
+						<path d={samplePath(false)} className="a11y-trend-line" />
 					</svg>
-					<div className="vp-a11y-trend-axis">
+					<div className="a11y-trend-axis">
 						<span>{__('30 days ago', 'vulopilot')}</span>
 						<span>{__('Today', 'vulopilot')}</span>
 					</div>

@@ -134,10 +134,10 @@ const MigrationPanel = () => {
 
 	return (
 		<>
-			<section className="vp-migrate">
-				<header className="vp-migrate-head">
-					<i className="vp-migrate-icon adminfont-import" aria-hidden="true" />
-					<div className="vp-migrate-text">
+			<section className="migrate">
+				<header className="migrate-head">
+					<i className="migrate-icon adminfont-import" aria-hidden="true" />
+					<div className="migrate-text">
 						<h3>{__('Import from another SEO plugin', 'vulopilot')}</h3>
 						<p>
 							{__(
@@ -158,13 +158,13 @@ const MigrationPanel = () => {
 					/>
 				</header>
 
-				<div className="vp-migrate-sources">
-					<div className="vp-migrate-sources-title">{__('Found on this site', 'vulopilot')}</div>
+				<div className="migrate-sources">
+					<div className="migrate-sources-title">{__('Found on this site', 'vulopilot')}</div>
 					{isLoadingSources && (
-						<p className="vp-migrate-empty">{__('Looking for SEO plugin data…', 'vulopilot')}</p>
+						<p className="migrate-empty">{__('Looking for SEO plugin data…', 'vulopilot')}</p>
 					)}
 					{!isLoadingSources && 0 === sources.length && (
-						<p className="vp-migrate-empty">
+						<p className="migrate-empty">
 							{__(
 								'No data from Yoast SEO, Rank Math or All in One SEO was found. Install or reactivate the old plugin first if you still need its data.',
 								'vulopilot'
@@ -173,9 +173,9 @@ const MigrationPanel = () => {
 					)}
 					{!isLoadingSources &&
 						sources.map((source) => (
-							<div key={source.id} className="vp-migrate-source">
-								<span className="vp-migrate-source-name">{source.label}</span>
-								<span className="vp-migrate-source-count">
+							<div key={source.id} className="migrate-source">
+								<span className="migrate-source-name">{source.label}</span>
+								<span className="migrate-source-count">
 									{sprintf(
 										/* translators: %d: number of posts with SEO data. */
 										__('%d item(s) ready to import', 'vulopilot'),

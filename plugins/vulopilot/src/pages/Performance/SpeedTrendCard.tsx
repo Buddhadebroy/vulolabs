@@ -119,8 +119,8 @@ const SpeedTrendCard = () => {
 	} else {
 		chart = (
 			<>
-				<div className="vp-trend-head">
-					<div className="vp-trend-now">
+				<div className="trend-head">
+					<div className="trend-now">
 						<strong className={`is-${scoreTone(latest.performance_score)}`}>
 							{latest.performance_score}
 							<small>/100</small>
@@ -164,8 +164,8 @@ const SpeedTrendCard = () => {
 				options={PERIODS}
 			/>}
 		>
-			<div className="vp-speed-chart">{chart}</div>
-			<dl className="vp-speed-figures">
+			<div className="speed-chart">{chart}</div>
+			<dl className="speed-figures">
 				{figures.map((figure) => (
 					<div key={figure.label}>
 						<dt>{figure.label}</dt>

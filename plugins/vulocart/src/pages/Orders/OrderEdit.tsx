@@ -309,7 +309,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 	}
 
 	const field = ( key: keyof AddressBag, text: string, props: { autoComplete: string; placeholder?: string; type?: string; required?: boolean; wide?: boolean } ) => (
-		<label className={ `vc-addr-field${ props.wide ? ' is-wide' : '' }${ invalid( key ) ? ' is-invalid' : '' }` }>
+		<label className={ `addr-field${ props.wide ? ' is-wide' : '' }${ invalid( key ) ? ' is-invalid' : '' }` }>
 			<span>
 				{ text }
 				{ props.required && <em aria-hidden="true">*</em> }
@@ -328,7 +328,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 
 	return (
 		<form
-			className="vulocart-order-inline-address vc-addr-form"
+			className="vulocart-order-inline-address addr-form"
 			// Our own check below names the missing fields and outlines them; the browser's would stop at the first.
 			noValidate
 			onSubmit={ ( event ) => {
@@ -337,16 +337,16 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			} }
 		>
 			{ prefill && (
-				<ButtonInput type="button" color="link" className="vc-addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
+				<ButtonInput type="button" color="link" className="addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
 					<i className="adminfont-copy" aria-hidden="true" />
 					{ prefillLabel }
 				</ButtonInput>
 			) }
 
-			<div className="vc-addr-grid">
+			<div className="addr-grid">
 				{ field( 'full_name', __( 'Full name', 'vulocart' ), { autoComplete: 'name', wide: true } ) }
 
-				<div className={ `vc-addr-field is-wide${ invalid( 'country' ) ? ' is-invalid' : '' }` }>
+				<div className={ `addr-field is-wide${ invalid( 'country' ) ? ' is-invalid' : '' }` }>
 					<span>
 						{ __( 'Country / region', 'vulocart' ) }
 						<em aria-hidden="true">*</em>
@@ -369,7 +369,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 				{ field( 'postcode', __( 'Postcode', 'vulocart' ), { autoComplete: 'postal-code' } ) }
 
 				{ states ? (
-					<div className="vc-addr-field is-wide">
+					<div className="addr-field is-wide">
 						<span>{ __( 'State / province', 'vulocart' ) }</span>
 						<SelectInput
 							name="state"
@@ -388,12 +388,12 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			</div>
 
 			{ tried && missing.length > 0 && (
-				<p className="vc-addr-error" role="alert">
+				<p className="addr-error" role="alert">
 					{ __( 'Fill in the street address, city and country.', 'vulocart' ) }
 				</p>
 			) }
 
-			<div className="vc-addr-actions">
+			<div className="addr-actions">
 				<ButtonInput type="submit" color="primary" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
 				</ButtonInput>
@@ -411,7 +411,7 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 	const [ saving, setSaving ] = useState( false );
 
 	const field = ( key: keyof OrderTracking, text: string, props: { placeholder: string; type?: string; wide?: boolean } ) => (
-		<label className={ `vc-addr-field${ props.wide ? ' is-wide' : '' }` }>
+		<label className={ `addr-field${ props.wide ? ' is-wide' : '' }` }>
 			<span>{ text }</span>
 			<input type={ props.type ?? 'text' } value={ tracking[ key ] } placeholder={ props.placeholder } onChange={ ( e ) => setTracking( ( current ) => ( { ...current, [ key ]: e.target.value } ) ) } />
 		</label>
@@ -419,7 +419,7 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 
 	return (
 		<form
-			className="vulocart-order-inline-address vc-addr-form vc-order-tracking-form"
+			className="vulocart-order-inline-address addr-form order-tracking-form"
 			onSubmit={ ( event ) => {
 				event.preventDefault();
 				setSaving( true );
@@ -429,12 +429,12 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 			} }
 		>
 			<p className="vulocart-field-hint">{ hint }</p>
-			<div className="vc-addr-grid">
+			<div className="addr-grid">
 				{ field( 'carrier', __( 'Carrier', 'vulocart' ), { placeholder: __( 'e.g. UPS, FedEx, DHL', 'vulocart' ) } ) }
 				{ field( 'number', __( 'Tracking number', 'vulocart' ), { placeholder: __( 'e.g. 1Z999AA10123456784', 'vulocart' ) } ) }
 				{ field( 'url', __( 'Tracking link', 'vulocart' ), { placeholder: 'https://', type: 'url', wide: true } ) }
 			</div>
-			<div className="vc-addr-actions">
+			<div className="addr-actions">
 				<ButtonInput type="submit" color="primary" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : submitLabel }
 				</ButtonInput>
@@ -825,7 +825,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 
 	// A card's status, captioned with what it is about (as in the top bar), since an order is both "Pending" fulfilment and "Pending" payment.
 	const statusTag = ( status: string, caption: string ) => (
-		<span className="vc-order-card-status">
+		<span className="order-card-status">
 			<span className={ `vulocart-status-tag ${ STATUS_TAG_CLASS[ status ] ?? '' }` }>
 				<i aria-hidden="true" />
 				{ labelOf( status ) }
@@ -835,7 +835,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 	);
 
 	const summaryRow = ( label: ReactNode, value: ReactNode, modifier = '' ) => (
-		<div className={ `vc-order-sum-row${ modifier ? ` ${ modifier }` : '' }` }>
+		<div className={ `order-sum-row${ modifier ? ` ${ modifier }` : '' }` }>
 			<span>{ label }</span>
 			<span>{ value }</span>
 		</div>
@@ -853,7 +853,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 					<h1 className="vulocart-edit-page-title">
 						{ __( 'Order', 'vulocart' ) } #{ order.order_number }
 					</h1>
-					<div className="vulocart-title-meta vc-order-meta">
+					<div className="vulocart-title-meta order-meta">
 						<span>{ sprintf( /* translators: %s: date and time. */ __( 'Placed %s', 'vulocart' ), formatWpDateTime( order.created_at ) ) }</span>
 						<span>{ sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', order.item_count, 'vulocart' ), order.item_count ) }</span>
 						<span>{ money( order.total, order.currency ) }</span>
@@ -930,13 +930,13 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						{ order.items.length === 0 ? (
 							<p className="vulocart-field-hint">{ __( 'No line items.', 'vulocart' ) }</p>
 						) : (
-							<ul className="vc-order-lines">
+							<ul className="order-lines">
 								{ order.items.map( ( item ) => (
 									<li key={ item.id }>
-										<span className="vc-order-line-thumb" aria-hidden="true">
+										<span className="order-line-thumb" aria-hidden="true">
 											<i className="adminfont-catalog" />
 										</span>
-										<div className="vc-order-line-main">
+										<div className="order-line-main">
 											<strong>{ item.title }</strong>
 											{ item.price && ( item.price.label || billingText( item.price ) ) && (
 												<small>{ [ item.price.label, billingText( item.price ) ].filter( Boolean ).join( ' · ' ) }</small>
@@ -947,16 +947,16 @@ export function OrderEdit( { id }: OrderEditProps ) {
 												</small>
 											) ) }
 										</div>
-										<span className="vc-order-line-qty">
+										<span className="order-line-qty">
 											{ formatMoney( Number( item.unit_price ), item.currency ) } × { item.quantity }
 										</span>
-										<strong className="vc-order-line-total">{ formatMoney( Number( item.subtotal ), item.currency ) }</strong>
+										<strong className="order-line-total">{ formatMoney( Number( item.subtotal ), item.currency ) }</strong>
 									</li>
 								) ) }
 							</ul>
 						) }
 
-						<div className="vc-order-fulfil">
+						<div className="order-fulfil">
 							<div>
 								<small>{ __( 'Shipping method', 'vulocart' ) }</small>
 								{ order.shipping_method ? <span>{ order.shipping_label || order.shipping_method }</span> : <InlineAdd label={ __( 'Add shipping method', 'vulocart' ) } placeholder={ __( 'e.g. Standard delivery', 'vulocart' ) } onSave={ ( value ) => saveDetails( { shipping_method: value } ) } /> }
@@ -967,7 +967,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							</div>
 							<div>
 								<small>{ __( 'Ship to', 'vulocart' ) }</small>
-								{ shipTo ? <span>{ shipTo }</span> : <span className="vc-order-muted">{ __( 'No shipping address yet', 'vulocart' ) }</span> }
+								{ shipTo ? <span>{ shipTo }</span> : <span className="order-muted">{ __( 'No shipping address yet', 'vulocart' ) }</span> }
 							</div>
 							{ [ 'shipped', 'completed' ].includes( order.fulfillment_status ) && (
 								<div>
@@ -1002,7 +1002,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						) }
 
 						{ nextFulfilment && 'ship' !== trackingForm && (
-							<div className="vc-order-card-foot">
+							<div className="order-card-foot">
 								<span>{ nextFulfilment.hint }</span>
 								<ButtonInput
 									wrapperClass="is-inline"
@@ -1047,7 +1047,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							desc={ methodLabel || undefined }
 							action={ statusTag( order.payment_status, __( 'Payment', 'vulocart' ) ) }
 						>
-							<div className="vc-order-sum">
+							<div className="order-sum">
 								{ summaryRow( __( 'Subtotal', 'vulocart' ), formatMoney( Number( order.subtotal ), order.currency ) ) }
 								{ order.discount_total > 0 && summaryRow( order.coupons?.length || order.coupon ? sprintf( /* translators: %s: coupon codes, comma-separated. */ __( 'Discount · %s', 'vulocart' ), ( order.coupons?.length ? order.coupons : [ order.coupon! ] ).map( ( used ) => used.code ).join( ', ' ) ) : __( 'Discount', 'vulocart' ), `-${ formatMoney( Number( order.discount_total ), order.currency ) }` ) }
 								{ order.shipping_method && summaryRow( `${ __( 'Shipping', 'vulocart' ) } · ${ order.shipping_label || order.shipping_method }`, formatMoney( Number( order.shipping_cost ), order.currency ) ) }
@@ -1062,13 +1062,13 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									formatMoney( order.store_total, order.store_currency )
 								) }
 							</div>
-							<div className="vc-order-sum is-settlement">
+							<div className="order-sum is-settlement">
 								{ summaryRow( __( 'Paid by customer', 'vulocart' ), money( paidAmount, order.currency ) ) }
 								{ order.refunded_amount !== null && summaryRow( __( 'Refunded', 'vulocart' ), `-${ formatMoney( Number( order.refunded_amount ), order.currency ) }` ) }
 								{ summaryRow( __( 'Balance due', 'vulocart' ), money( balanceDue, order.currency ), balanceDue > 0 ? 'is-balance is-due' : 'is-balance' ) }
 							</div>
 
-							<div className="vc-order-fulfil is-two">
+							<div className="order-fulfil is-two">
 								<div>
 									<small>{ __( 'Method', 'vulocart' ) }</small>
 									{ order.payment_method ? (
@@ -1085,12 +1085,12 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								</div>
 								<div>
 									<small>{ __( 'Transaction ID', 'vulocart' ) }</small>
-									{ order.gateway_transaction_id ? <code>{ order.gateway_transaction_id }</code> : <span className="vc-order-muted">—</span> }
+									{ order.gateway_transaction_id ? <code>{ order.gateway_transaction_id }</code> : <span className="order-muted">—</span> }
 								</div>
 							</div>
 
 							{ 0 === transactions.length && ( isPaid || isRefunded ) && (
-								<p className="vc-order-note">
+								<p className="order-note">
 									<i className="adminfont-info" aria-hidden="true" />
 									{ __( 'Marked as paid by hand - no gateway events were recorded.', 'vulocart' ) }
 								</p>
@@ -1098,8 +1098,8 @@ export function OrderEdit( { id }: OrderEditProps ) {
 
 							{ transactions.length > 0 && (
 								<>
-									<h4 className="vc-order-subtitle">{ __( 'Transaction history', 'vulocart' ) }</h4>
-									<ul className="vc-order-txns">
+									<h4 className="order-subtitle">{ __( 'Transaction history', 'vulocart' ) }</h4>
+									<ul className="order-txns">
 										{ transactions.map( ( transaction ) => (
 											<li key={ transaction.id }>
 												<div>
@@ -1117,7 +1117,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							) }
 
 							{ showRefundForm && (
-								<div className="vc-order-refund">
+								<div className="order-refund">
 									<label htmlFor="vulocart-order-refund-amount">{ __( 'Refund amount', 'vulocart' ) }</label>
 									<div>
 										<TextInput name="refund_amount" type="number" value={ refundAmount } onChange={ ( value ) => setRefundAmount( value as string ) } />
@@ -1128,14 +1128,14 @@ export function OrderEdit( { id }: OrderEditProps ) {
 							) }
 
 							{ isPaid && ! showRefundForm && (
-								<div className="vc-order-card-foot">
+								<div className="order-card-foot">
 									<span>{ __( 'Money back to the customer goes through the same gateway.', 'vulocart' ) }</span>
 									<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'refund', text: __( 'Issue refund', 'vulocart' ), color: 'secondary', onClick: () => setShowRefundForm( true ) } ] } />
 								</div>
 							) }
 
 							{ ! isPaid && ! isRefunded && (
-								<div className="vc-order-card-foot">
+								<div className="order-card-foot">
 									<span>
 										{ order.payment_requests.length > 0
 											? sprintf( /* translators: %s: date and time. */ __( 'Payment requested %s.', 'vulocart' ), formatWpDateTime( order.payment_requests[ order.payment_requests.length - 1 ] ) )
@@ -1143,7 +1143,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 											? sprintf( /* translators: %s: customer email. */ __( 'Waiting for payment. You can email %s how to pay.', 'vulocart' ), order.customer_email )
 											: __( 'Waiting for payment. Add the customer\'s email to send a payment request.', 'vulocart' ) }
 									</span>
-									<div className="vc-order-foot-actions">
+									<div className="order-foot-actions">
 										{ order.customer_email ? (
 											<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'mail', text: isRequesting ? __( 'Sending…', 'vulocart' ) : order.payment_requests.length > 0 ? __( 'Ask again', 'vulocart' ) : __( 'Ask to pay', 'vulocart' ), color: 'secondary', onClick: askToPay, disabled: isRequesting } ] } />
 										) : (
@@ -1190,21 +1190,21 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						title={ __( 'Customer', 'vulocart' ) }
 						action={
 							profileUrl ? (
-								<a className="vc-order-card-link" href={ profileUrl }>
+								<a className="order-card-link" href={ profileUrl }>
 									{ __( 'View profile', 'vulocart' ) }
 								</a>
 							) : undefined
 						}
 					>
 						{ /* Who: avatar, name (to the profile), a Guest / Registered badge and how long they have been a customer. */ }
-						<div className="vc-cust-id">
+						<div className="cust-id">
 							<AvatarComponent name={ order.customer_name || order.customer_email || '' } />
-							<div className="vc-cust-id-text">
-								<p className="vc-cust-name">
+							<div className="cust-id-text">
+								<p className="cust-name">
 									{ profileUrl ? <a href={ profileUrl }>{ order.customer_name || order.customer_email }</a> : order.customer_name || __( 'Guest customer', 'vulocart' ) }
 								</p>
-								<p className="vc-cust-meta">
-									<span className={ `vc-cust-badge${ isRegistered ? ' is-registered' : '' }` }>{ isRegistered ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) }</span>
+								<p className="cust-meta">
+									<span className={ `cust-badge${ isRegistered ? ' is-registered' : '' }` }>{ isRegistered ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) }</span>
 									{ order.customer && <span>{ sprintf( /* translators: %s: date. */ __( 'Since %s', 'vulocart' ), formatWpDate( order.customer.since ) ) }</span> }
 								</p>
 							</div>
@@ -1212,7 +1212,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 
 						{ /* Their history in three figures, readable at a glance. */ }
 						{ order.customer && (
-							<dl className="vc-cust-stats">
+							<dl className="cust-stats">
 								<div>
 									<dt>{ __( 'Orders', 'vulocart' ) }</dt>
 									<dd>{ order.customer.total_orders }</dd>
@@ -1229,13 +1229,13 @@ export function OrderEdit( { id }: OrderEditProps ) {
 						) }
 
 						{ /* Contact: each detail on its own row with its action; a missing one is a dashed row to add it. */ }
-						<div className="vc-cust-section">
+						<div className="cust-section">
 							<h4>{ __( 'Contact', 'vulocart' ) }</h4>
 							{ order.customer_email ? (
-								<div className="vc-cust-row">
+								<div className="cust-row">
 									<i className="adminfont-mail" aria-hidden="true" />
 									<a href={ `mailto:${ order.customer_email }` } title={ __( 'Send an email', 'vulocart' ) }>{ order.customer_email }</a>
-									<ButtonInput unstyled type="button" className="vc-cust-copy" onClick={ () => copy( order.customer_email as string ) } aria-label={ __( 'Copy email address', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.customer_email as string ) } aria-label={ __( 'Copy email address', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
 									</ButtonInput>
 								</div>
@@ -1243,10 +1243,10 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<InlineAdd label={ __( 'Add email', 'vulocart' ) } type="email" placeholder={ __( 'Email address', 'vulocart' ) } onSave={ ( value ) => saveDetails( { customer_email: value } ) } />
 							) }
 							{ order.customer_phone ? (
-								<div className="vc-cust-row">
+								<div className="cust-row">
 									<i className="adminfont-form-phone" aria-hidden="true" />
 									<a href={ `tel:${ order.customer_phone }` } title={ __( 'Call', 'vulocart' ) }>{ order.customer_phone }</a>
-									<ButtonInput unstyled type="button" className="vc-cust-copy" onClick={ () => copy( order.customer_phone as string ) } aria-label={ __( 'Copy phone number', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.customer_phone as string ) } aria-label={ __( 'Copy phone number', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
 									</ButtonInput>
 								</div>
@@ -1257,31 +1257,31 @@ export function OrderEdit( { id }: OrderEditProps ) {
 
 						{ /* Order lookup: what a guest finds this order with, to pass on to one who lost their email. */ }
 						{ order.access_token && (
-							<div className="vc-cust-section">
+							<div className="cust-section">
 								<h4>{ __( 'Order lookup', 'vulocart' ) }</h4>
-								<div className="vc-cust-row">
+								<div className="cust-row">
 									<i className="adminfont-lock" aria-hidden="true" />
-									<code className="vc-cust-token" title={ __( 'Access token', 'vulocart' ) }>{ order.access_token }</code>
-									<ButtonInput unstyled type="button" className="vc-cust-copy" onClick={ () => copy( order.access_token as string ) } aria-label={ __( 'Copy access token', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<code className="cust-token" title={ __( 'Access token', 'vulocart' ) }>{ order.access_token }</code>
+									<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.access_token as string ) } aria-label={ __( 'Copy access token', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
 									</ButtonInput>
 								</div>
 								{ order.account_url && (
-									<div className="vc-cust-row">
+									<div className="cust-row">
 										<i className="adminfont-link" aria-hidden="true" />
 										<a href={ order.account_url } target="_blank" rel="noopener noreferrer">{ __( 'Customer’s order page', 'vulocart' ) }</a>
-										<ButtonInput unstyled type="button" className="vc-cust-copy" onClick={ () => copy( order.account_url as string ) } aria-label={ __( 'Copy link to the order', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+										<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.account_url as string ) } aria-label={ __( 'Copy link to the order', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 											<i className="adminfont-copy" aria-hidden="true" />
 										</ButtonInput>
 									</div>
 								) }
-								<p className="vc-cust-hint">{ __( 'A guest finds this order with its number and this access token. Both are in their order emails.', 'vulocart' ) }</p>
+								<p className="cust-hint">{ __( 'A guest finds this order with its number and this access token. Both are in their order emails.', 'vulocart' ) }</p>
 							</div>
 						) }
 
 						{ /* Addresses: each titled, then the address, "Same as shipping", or a dashed button to add it. */ }
-						<div className="vc-cust-section">
-							<div className="vc-cust-addr">
+						<div className="cust-section">
+							<div className="cust-addr">
 								<h4>{ __( 'Shipping address', 'vulocart' ) }</h4>
 								{ order.shipping_address ? (
 									<AddressDisplay address={ order.shipping_address } />
@@ -1289,11 +1289,11 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									<InlineAddress label={ __( 'Add shipping address', 'vulocart' ) } prefill={ order.billing_address } prefillLabel={ __( 'Copy billing address', 'vulocart' ) } onSave={ ( address ) => saveDetails( { shipping_address: address } ) } />
 								) }
 							</div>
-							<div className="vc-cust-addr">
+							<div className="cust-addr">
 								<h4>{ __( 'Billing address', 'vulocart' ) }</h4>
 								{ order.billing_address ? (
 									sameAddress ? (
-										<p className="vc-cust-same">
+										<p className="cust-same">
 											<i className="adminfont-check" aria-hidden="true" />
 											{ __( 'Same as shipping address', 'vulocart' ) }
 										</p>
@@ -1340,12 +1340,12 @@ export function OrderEdit( { id }: OrderEditProps ) {
 					{ null !== activeModules && ! activeModules.includes( 'pdf-invoices' ) && (
 						<CardComponent titleIcon="document" title={ __( 'Documents', 'vulocart' ) } desc={ __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ) }>
 							{ ! vulocartLocalizer.pro_version || ! vulocartLocalizer.is_data_populated ? (
-								<div className="vc-order-locked">
+								<div className="order-locked">
 									<p>{ __( 'PDF invoices and packing slips are part of VuloCart Pro.', 'vulocart' ) }</p>
 									<UpgradeToPro className="admin-btn btn-secondary" feature={ { title: __( 'Documents', 'vulocart' ), description: __( 'Invoice, packing slip and credit note as PDF.', 'vulocart' ), icon: 'document' } } />
 								</div>
 							) : (
-								<div className="vc-order-locked">
+								<div className="order-locked">
 									<p>{ __( 'Turn on PDF Invoices & Packing Slips to print them from this screen.', 'vulocart' ) }</p>
 									<ButtonInput wrapperClass="is-inline" buttons={ [ { text: activating ? __( 'Turning on…', 'vulocart' ) : __( 'Turn on', 'vulocart' ), color: 'secondary', onClick: activateDocuments, disabled: activating } ] } />
 								</div>

@@ -233,13 +233,13 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 	const button = (fix: Fix, result?: Result) => (
 		<ButtonInput unstyled
 			type="button"
-			className={`vp-fix-btn${fix.confirm ? ' is-careful' : ''}`}
+			className={`fix-btn${fix.confirm ? ' is-careful' : ''}`}
 			disabled={Boolean(runningId)}
 			onClick={() => (fix.confirm ? setConfirming(fix) : run(fix))}
 		>
 			{runningId === fix.id ? (
 				<>
-					<i className="adminfont-refresh vp-spin" aria-hidden="true" />
+					<i className="adminfont-refresh spinning-icon" aria-hidden="true" />
 					{__('Working…', 'vulopilot')}
 				</>
 			) : result?.ok ? (
@@ -258,22 +258,22 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 		return (
 			<li
 				key={fix.id}
-				className={`vp-action${reason ? ' is-recommended' : ''}${result ? (result.ok ? ' is-done' : ' is-info') : ''}`}
+				className={`quick-action${reason ? ' is-recommended' : ''}${result ? (result.ok ? ' is-done' : ' is-info') : ''}`}
 			>
 				<IconComponent variant="tile" name={result?.ok ? 'check' : fix.icon} tone={result?.ok ? 'green' : fix.tone} tileSize="sm" />
-				<div className="vp-action-main">
-					<div className="vp-action-name">
-						<strong className="vp-action-title">{fix.title}</strong>
-						<span className={`vp-action-impact is-${fix.impact}`}>{IMPACT[fix.impact]}</span>
-						<span className={`vp-action-kind ${kind.tone}`}>{kind.label}</span>
+				<div className="action-main">
+					<div className="action-name">
+						<strong className="action-title">{fix.title}</strong>
+						<span className={`action-impact is-${fix.impact}`}>{IMPACT[fix.impact]}</span>
+						<span className={`action-kind ${kind.tone}`}>{kind.label}</span>
 					</div>
 					{result ? (
-						<p className={`vp-action-result${result.ok ? '' : ' is-info'}`}>{result.message}</p>
+						<p className={`action-result${result.ok ? '' : ' is-info'}`}>{result.message}</p>
 					) : (
 						<p>{fix.desc}</p>
 					)}
 					{reason && !result && (
-						<span className="vp-action-why">
+						<span className="action-why">
 							<i className="adminfont-error" aria-hidden="true" />
 							{sprintf(
 								/* translators: %s: what the last scan found, e.g. "CSS Optimization found 1 issue". */
@@ -290,38 +290,38 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 
 	return (
 		<CardComponent
-			className="vp-fixes"
+			className="fix-list"
 			id="performance-quick-actions-card"
 			title={__('What to do next', 'vulopilot')}
 			titleIcon="speed"
 			desc={__('Every one-click speed fix, the ones your site needs first.', 'vulopilot')}
 		>
-			<div className="vp-fixes-body">
+			<div className="fixes-body">
 				{recommended.length > 0 ? (
-					<section className="vp-fixes-group is-recommended">
-						<div className="vp-fixes-group-head">
+					<section className="fixes-group is-recommended">
+						<div className="fixes-group-head">
 							<h4>{__('Recommended for your site', 'vulopilot')}</h4>
 							<p>{__('Your last scan found an issue each of these fixes solves.', 'vulopilot')}</p>
 						
 			</div>
-						<ul className="vp-actions">{recommended.map(({ fix, reason }) => tile(fix, reason))}</ul>
+						<ul className="action-list">{recommended.map(({ fix, reason }) => tile(fix, reason))}</ul>
 					</section>
 				) : (
-					<p className="vp-fixes-clear">
+					<p className="fixes-clear">
 						<i className="adminfont-check" aria-hidden="true" />
 						{__('Your last scan found nothing these fixes are needed for. Every tool is still here below.', 'vulopilot')}
 					</p>
 				)}
 
 				{others.length > 0 && (
-					<section className="vp-fixes-group">
-						<div className="vp-fixes-group-head">
+					<section className="fixes-group">
+						<div className="fixes-group-head">
 							<h4>{recommended.length ? __('More speed tools', 'vulopilot') : __('Speed tools', 'vulopilot')}</h4>
 							<p>
 								{__('“Stays on” settings work on every page, “Instant” ones are safe to run any time, “Asks first” ones change files.', 'vulopilot')}
 							</p>
 						</div>
-						<ul className="vp-actions">{others.map((fix) => tile(fix))}</ul>
+						<ul className="action-list">{others.map((fix) => tile(fix))}</ul>
 					</section>
 				)}
 			</div>

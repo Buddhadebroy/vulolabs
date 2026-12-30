@@ -95,9 +95,9 @@
 	}
 }
 // ---- Overview (OverviewTab.tsx). The hero is components/AreaHero; the issue list is AI Copilot's; the rail list
-// is ui.scss `vp-quick`. ----
+// is ui.scss `quick`. ----
 // What real visitors experienced: four figures in one strip.
-.vp-speed-figures {
+.speed-figures {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	margin: 0;
@@ -150,7 +150,7 @@
 }
 // The one fix worth most: a tinted, clickable card at the top of the rail.
 // ---- Server setup: one row per caching check ----
-.vp-setup-details {
+.setup-details {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.125rem 0.875rem;
@@ -170,7 +170,7 @@
 		color: $color-warning;
 	}
 }
-.vp-setup-checks {
+.setup-checks {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	margin: 0;
@@ -209,7 +209,7 @@
 		}
 	}
 }
-.vp-setup-badge {
+.setup-badge {
 	padding: 0.0625rem 0.5rem;
 	border-radius: 999px;
 	font-size: 0.6875rem;
@@ -228,17 +228,17 @@
 	}
 }
 // ---- What to do next (QuickActionsCard): one action list - recommended fixes first, on a soft tint ----
-.vp-fixes-body {
+.fixes-body {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
-.vp-fixes-group {
+.fixes-group {
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
 }
-.vp-fixes-group-head {
+.fixes-group-head {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -260,7 +260,7 @@
 		color: $theme-color;
 	}
 }
-.vp-fixes-clear {
+.fixes-clear {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -272,12 +272,12 @@
 	font-weight: 500;
 	color: $color-success;
 }
-.vp-actions {
+.action-list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
-.vp-action {
+.quick-action {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr) auto;
 	align-items: center;
@@ -302,13 +302,13 @@
 	}
 	@media (width <= 480px) {
 		grid-template-columns: auto minmax(0, 1fr);
-		> .vp-fix-btn {
+		> .fix-btn {
 			grid-column: 2;
 			justify-self: start;
 		}
 	}
 }
-.vp-action-main {
+.action-main {
 	display: flex;
 	flex-direction: column;
 	gap: 0.1875rem;
@@ -320,23 +320,23 @@
 		color: $sub-text-color;
 	}
 }
-.vp-action-name {
+.action-name {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.375rem 0.5rem;
-	.vp-action-title {
+	.action-title {
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: $text-color;
 	}
 }
-.vp-action-impact,
-.vp-action-kind {
+.action-impact,
+.action-kind {
 	font-size: 0.6875rem;
 	font-weight: 600;
 }
-.vp-action-impact {
+.action-impact {
 	padding: 0.0625rem 0.5rem;
 	border-radius: 999px;
 	&.is-high {
@@ -352,7 +352,7 @@
 		color: $sub-text-color;
 	}
 }
-.vp-action-kind {
+.action-kind {
 	color: $text-color-faint;
 	&::before {
 		content: '·';
@@ -362,7 +362,7 @@
 		color: $color-warning;
 	}
 }
-.vp-action-why {
+.action-why {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
@@ -373,26 +373,26 @@
 		font-size: 0.6875rem;
 	}
 }
-.vp-action-result {
+.action-result {
 	font-weight: 500;
-	.vp-action-main > & {
+	.action-main > & {
 		color: $color-success;
 	}
-	.vp-action-main > &.is-info {
+	.action-main > &.is-info {
 		color: $color-warning;
 	}
 }
 // Speed over time: the chart beside what visitors experienced.
-.vp-speed-chart {
+.speed-chart {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
 	min-width: 0;
 }
-.vp-link-btn {
+.link-btn {
 	margin: 0;
 }
-.vp-fix-btn {
+.fix-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -434,12 +434,12 @@
 	}
 }
 // Server setup and Speed over time on the left, What to do next on the right - the two columns end level.
-.vp-perf-split {
+.perf-split {
 	align-items: stretch;
-	> .vp-rail > .card-content:last-child {
+	> .rail > .card-content:last-child {
 		flex: 1;
 	}
-	> .vp-fixes {
+	> .fix-list {
 		height: 100%;
 	}
 }

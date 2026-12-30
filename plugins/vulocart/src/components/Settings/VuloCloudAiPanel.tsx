@@ -149,19 +149,19 @@ const VuloCloudAiPanel = () => {
 					) : (
 						// One connection row, like a payment method on the Payments tab: an icon chip, the name with
 						// its state as a soft pill, what that state means, and the one thing to do next.
-						<div className={ `vc-connect is-${ state }` }>
-							<span className="vc-connect-chip" aria-hidden="true">
+						<div className={ `connect-panel is-${ state }` }>
+							<span className="connect-chip" aria-hidden="true">
 								<i className="adminfont-ai" />
 							</span>
-							<div className="vc-connect-text">
-								<div className="vc-connect-title">
+							<div className="connect-text">
+								<div className="connect-title">
 									{ /* The section above is already titled "VuloCloud AI"; the row is about this site's link to it. */ }
 									{ __( 'This site', 'vulocart' ) }
-									<span className="vc-connect-pill">{ badgeText }</span>
+									<span className="connect-pill">{ badgeText }</span>
 								</div>
-								<p className="vc-connect-desc">{ description }</p>
+								<p className="connect-desc">{ description }</p>
 								{ status.connected && status.configured && (
-									<p className="vc-connect-desc">
+									<p className="connect-desc">
 										{ __( 'AI credits remaining:', 'vulocart' ) } <strong>{ status.credits }</strong>
 										{ status.buy_credits_url && (
 											<>
@@ -174,7 +174,7 @@ const VuloCloudAiPanel = () => {
 									</p>
 								) }
 							</div>
-							<div className="vc-connect-action">
+							<div className="connect-action">
 								{ ! status.connected ? (
 									<ButtonInput wrapperClass="is-inline" buttons={ [ { icon: 'link', text: isConnecting ? __( 'Connecting…', 'vulocart' ) : __( 'Connect to VuloCloud', 'vulocart' ), onClick: handleConnect, disabled: isConnecting } ] } />
 								) : (

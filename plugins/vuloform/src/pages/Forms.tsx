@@ -419,8 +419,8 @@ const Forms = () => {
 			flex: '2.6 0 0',
 			// Name and status on one line, then the form number and when it was last edited: one cell, not three columns.
 			render: (row: FormRow) => (
-				<div className="vf-row-main">
-					<span className="vf-list-icon" aria-hidden="true">
+				<div className="row-main">
+					<span className="list-icon" aria-hidden="true">
 						<i className="adminfont-form" />
 					</span>
 					<div className="vuloform-cell">
@@ -483,7 +483,7 @@ const Forms = () => {
 			label: __('Shortcode', 'vuloform'),
 			flex: '1.5 0 0',
 			render: (row: FormRow) => (
-				<span className="vf-shortcode">
+				<span className="shortcode">
 					<code>{`[vuloform id="${row.id}"]`}</code>
 					<ButtonInput unstyled
 						type="button"
@@ -585,7 +585,7 @@ const Forms = () => {
 
 						{/* Forms another plugin still holds: an opportunity, so it reads as one. */}
 						{!error && detectedSources.length > 0 && (
-							<section className="vf-banner">
+							<section className="setup-banner">
 								<IconComponent variant="tile" name="import" tone="primary" />
 								<div>
 									<strong>
@@ -628,7 +628,7 @@ const Forms = () => {
 							</section>
 						)}
 						{!error && migratedSources.length > 0 && (
-							<section className="vf-banner is-good">
+							<section className="setup-banner is-good">
 								<IconComponent variant="tile" name="check" tone="green" />
 								<div>
 									<strong>

@@ -340,11 +340,11 @@
 }
 // ---- Locked page preview (ModuleRequired + LockedPreview) ----
 // The real page drawn with sample rows, dimmed and fading out, with the unlock card floating over it.
-.vc-locked {
+.locked-view {
 	position: relative;
 	min-height: 34rem;
 }
-.vc-locked-preview {
+.locked-preview {
 	max-height: 38rem;
 	overflow: hidden;
 	pointer-events: none;
@@ -354,13 +354,13 @@
 	-webkit-mask-image: linear-gradient(to bottom, $color-shadow 40%, color-mix(in srgb, $color-shadow 25%, transparent) 75%, transparent 100%);
 	mask-image: linear-gradient(to bottom, $color-shadow 40%, color-mix(in srgb, $color-shadow 25%, transparent) 75%, transparent 100%);
 }
-.vc-locked-stats {
+.locked-stats {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
 	gap: 1rem;
 	margin-bottom: 1.25rem;
 }
-.vc-locked-stat {
+.locked-stat {
 	display: flex;
 	flex-direction: column;
 	gap: 0.375rem;
@@ -375,7 +375,7 @@
 		line-height: 1.2;
 	}
 }
-.vc-locked-stat-label {
+.locked-stat-label {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -387,11 +387,11 @@
 		font-size: 1rem;
 	}
 }
-.vc-locked-stat-hint {
+.locked-stat-hint {
 	color: $sub-text-color;
 	font-size: 0.75rem;
 }
-.vc-locked-overlay {
+.locked-overlay {
 	position: absolute;
 	inset: 0;
 	z-index: 3;
@@ -451,7 +451,7 @@
 		font-size: 0.875rem;
 	}
 }
-.vc-locked-note {
+.locked-note {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -469,13 +469,13 @@
 }
 // A page's own sample layout (the AI page's cards): shown at full height so every card is visible, faded only at the
 // very bottom, with the card centred in the viewport while scrolling past it.
-.vc-locked.is-full {
-	.vc-locked-preview {
+.locked-view.is-full {
+	.locked-preview {
 		max-height: none;
 		-webkit-mask-image: linear-gradient(to bottom, $color-shadow 80%, transparent 100%);
 		mask-image: linear-gradient(to bottom, $color-shadow 80%, transparent 100%);
 	}
-	.vc-locked-overlay {
+	.locked-overlay {
 		align-items: flex-start;
 		padding-top: 10rem;
 		> * {

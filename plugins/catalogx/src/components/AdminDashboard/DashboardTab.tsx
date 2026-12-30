@@ -284,7 +284,7 @@ const DashboardTab: React.FC<object> = () => {
 				'woocommerce-catalog-enquiry'
 			)}
 			action={
-				<span className="cx-dash-pro-cta">
+				<span className="dash-pro-cta">
 					<span>
 						{__('15-day money-back guarantee', 'woocommerce-catalog-enquiry')}
 					</span>
@@ -300,7 +300,7 @@ const DashboardTab: React.FC<object> = () => {
 			}
 		>
 			<FeatureHighlightListComponent
-				className="cx-dash-pro-features"
+				className="dash-pro-features"
 				items={PRO_FEATURES.map((feature) => ({
 					id: feature.title,
 					icon: feature.icon,
@@ -337,7 +337,7 @@ const DashboardTab: React.FC<object> = () => {
 				'woocommerce-catalog-enquiry'
 			)}
 		>
-			<div className="cx-dash-help-groups">
+			<div className="dash-help-groups">
 				<section>
 					<h3>{__('Troubleshoot first', 'woocommerce-catalog-enquiry')}</h3>
 					<LinkRowListComponent

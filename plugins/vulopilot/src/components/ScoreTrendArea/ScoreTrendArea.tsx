@@ -29,12 +29,12 @@ export const TrendHead = ({ points, days, suffix = '/100' }: { points: ScorePoin
 	const tone = change > 0 ? 'up' : change < 0 ? 'down' : 'flat';
 
 	return (
-		<div className="vp-trend-head">
+		<div className="trend-head">
 			<strong>
 				{now.toLocaleString()}
 				{suffix && <small>{suffix}</small>}
 			</strong>
-			<span className={`vp-trend-delta is-${tone}`}>
+			<span className={`trend-delta is-${tone}`}>
 				{change > 0 ? '+' : change < 0 ? '−' : '±'}
 				{Math.abs(change).toLocaleString()}{' '}
 				{sprintf(
@@ -68,7 +68,7 @@ const ScoreTrendArea = ({ points, height = 220, label = __('Score', 'vulopilot')
 
 	if (points.length < 2) {
 		return (
-			<div className="vp-trend-area is-empty" style={{ height }}>
+			<div className="trend-area is-empty" style={{ height }}>
 				<span>{__('Not enough history yet - the trend appears after a few daily scans.', 'vulopilot')}</span>
 			</div>
 		);
@@ -97,7 +97,7 @@ const ScoreTrendArea = ({ points, height = 220, label = __('Score', 'vulopilot')
 	const midDate = points[Math.floor((points.length - 1) / 2)].date;
 
 	return (
-		<div className={`vp-trend-area is-${tone.name}`} style={{ height }}>
+		<div className={`trend-area is-${tone.name}`} style={{ height }}>
 			<ResponsiveContainer width="100%" height="100%">
 				<AreaChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
 					<defs>
@@ -133,7 +133,7 @@ const ScoreTrendArea = ({ points, height = 220, label = __('Score', 'vulopilot')
 							}
 							const point = payload[0].payload as ScorePoint;
 							return (
-								<div className="vp-trend-tip">
+								<div className="trend-tip">
 									<span>{formatWpDay(point.date)}</span>
 									<strong>
 										{sprintf(

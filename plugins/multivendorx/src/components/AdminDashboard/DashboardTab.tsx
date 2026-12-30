@@ -287,7 +287,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				'dc-woocommerce-multi-vendor'
 			)}
 			action={
-				<span className="mvx-dash-pro-cta">
+				<span className="dash-pro-cta">
 					<span>{__('Starting at $299/year', 'dc-woocommerce-multi-vendor')}</span>
 					<ButtonInput
 						type="button"
@@ -301,7 +301,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 			}
 		>
 			<FeatureHighlightListComponent
-				className="mvx-dash-pro-features"
+				className="dash-pro-features"
 				items={PRO_FEATURES.map((feature) => ({
 					id: feature.title,
 					icon: feature.icon,
@@ -326,7 +326,7 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				'dc-woocommerce-multi-vendor'
 			)}
 		>
-			<div className="mvx-dash-help-groups">
+			<div className="dash-help-groups">
 				<section>
 					<h3>{__('Learn', 'dc-woocommerce-multi-vendor')}</h3>
 					<LinkRowListComponent

@@ -48,9 +48,9 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 			text={__('Your own areas, week by week, and your score every day.', 'vulopilot')}
 			cta={__('Unlock health trends', 'vulopilot')}
 		>
-			<div className="vp-week-sample">
-				<div className="vp-trend-head">
-					<div className="vp-trend-now">
+			<div className="week-sample">
+				<div className="trend-head">
+					<div className="trend-now">
 						<strong className="is-blue">
 							84
 							<small>/100</small>
@@ -59,7 +59,7 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 							<span>{__('Overall score · today', 'vulopilot')}</span>
 						</div>
 					</div>
-					<dl className="vp-trend-stats">
+					<dl className="trend-stats">
 						<div className="is-up">
 							<dt>{__('Up', 'vulopilot')}</dt>
 							<dd>2</dd>
@@ -75,10 +75,10 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 					</dl>
 				</div>
 
-				<div className="vp-shift">
-					<div className="vp-shift-scale">
+				<div className="shift">
+					<div className="shift-scale">
 						<span />
-						<span className="vp-shift-axis">
+						<span className="shift-axis">
 							{SAMPLE_TICKS.map((tick) => (
 								<em key={tick.value} style={{ left: tick.at }}>
 									{tick.value}
@@ -92,21 +92,21 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 						{SAMPLE_AREAS.map((area) => (
 								<li key={area.label}>
 									<a className={area.row}>
-										<span className="vp-shift-name">
+										<span className="shift-name">
 											<i className={`adminfont-${area.icon}`} />
 											{area.label}
 										</span>
-										<span className="vp-shift-track">
+										<span className="shift-track">
 											{SAMPLE_TICKS.map((tick) => (
 												<b key={tick.value} style={{ left: tick.at }} />
 											))}
-											<span className="vp-shift-span" style={{ left: area.bar[0], width: area.bar[1] }} />
-											<i className="vp-shift-then" style={{ left: area.then }} />
-											<i className="vp-shift-now" style={{ left: area.now }} />
+											<span className="shift-span" style={{ left: area.bar[0], width: area.bar[1] }} />
+											<i className="shift-then" style={{ left: area.then }} />
+											<i className="shift-now" style={{ left: area.now }} />
 										</span>
-										<span className="vp-shift-score">
+										<span className="shift-score">
 											{area.today}
-											<span className="vp-shift-delta">
+											<span className="shift-delta">
 												{area.change ? (
 													<span className={`zyra-delta ${area.chip}`}>
 														<i className={`adminfont-arrow-${area.arrow}`} />
@@ -122,13 +122,13 @@ const HealthTrendSample: React.FC<WidgetProps> = ({ isLoading, onHide, isCustomi
 						))}
 					</ul>
 
-					<div className="vp-shift-legend">
+					<div className="shift-legend">
 						<span>
-							<i className="vp-shift-then" />
+							<i className="shift-then" />
 							{__('7 days ago', 'vulopilot')}
 						</span>
 						<span>
-							<i className="vp-shift-now" />
+							<i className="shift-now" />
 							{__('Today', 'vulopilot')}
 						</span>
 					</div>

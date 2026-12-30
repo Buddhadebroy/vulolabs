@@ -120,14 +120,14 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 	const active = null !== hover ? series[hover] : null;
 
 	return (
-		<div className="vm-chart">
-			<div className="vm-chart-grid" aria-hidden="true">
+		<div className="trend-chart">
+			<div className="chart-grid" aria-hidden="true">
 				<span>{max ? max.toLocaleString() : ''}</span>
 				<span>{max ? Math.round(max / 2).toLocaleString() : ''}</span>
 				<span>0</span>
 			</div>
 			<div
-				className="vm-chart-plot"
+				className="chart-plot"
 				onMouseLeave={() => setHover(null)}
 				role="img"
 				aria-label={
@@ -142,13 +142,13 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 						</linearGradient>
 					</defs>
 					<path d={`${sentPath} L ${x(count - 1)} 190 L ${x(0)} 190 Z`} fill="url(#vm-area)" />
-					<path d={sentPath} className="vm-chart-line" />
-					{failed.some(Boolean) && <path d={failedPath} className="vm-chart-line is-failed" />}
+					<path d={sentPath} className="chart-line" />
+					{failed.some(Boolean) && <path d={failedPath} className="chart-line is-failed" />}
 				</svg>
 				{series.map((point, index) => (
 					<span
 						key={point.date}
-						className={`vm-chart-hit${hover === index ? ' is-hover' : ''}`}
+						className={`chart-hit${hover === index ? ' is-hover' : ''}`}
 						style={{ left: `${(index / count) * 100}%`, width: `${100 / count}%` }}
 						onMouseEnter={() => setHover(index)}
 					>
@@ -156,7 +156,7 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 					</span>
 				))}
 				{active && null !== hover && (
-					<div className="vm-chart-tip" style={{ left: `${((hover + 0.5) / count) * 100}%` }}>
+					<div className="chart-tip" style={{ left: `${((hover + 0.5) / count) * 100}%` }}>
 						<strong>
 							{sprintf(
 								/* translators: %d: number of messages delivered that day. */
@@ -176,7 +176,7 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 					</div>
 				)}
 			</div>
-			<div className="vm-chart-axis">
+			<div className="chart-axis">
 				{ticks.map((index) => (
 					<span key={index}>{series[index] ? shortDate(series[index].date) : ''}</span>
 				))}
@@ -516,7 +516,7 @@ const Dashboard = () => {
 					<div className={`zyra-page${isLoading && overview ? ' is-loading' : ''}`}>
 						{/* 1. Get set up. */}
 						{overview && setupLeft > 0 && (
-							<section className="vm-setup">
+							<section className="setup">
 								<div>
 									<strong>{__('Get ready to send', 'vulomail')}</strong>
 									<span>

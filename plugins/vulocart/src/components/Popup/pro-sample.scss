@@ -1,10 +1,10 @@
 @use '../../styles/config.scss' as *;
 // ProSample.tsx: how a Pro-only section's sample table looks inside zyra's dummy data banner.
-.vc-sample {
+.sample-view {
 	margin: 1rem 0 0.25rem;
 }
 
-.vc-sample .zyra-locked-preview {
+.sample-view .zyra-locked-preview {
 	overflow: hidden;
 	border: 0.063rem solid $border-color;
 	border-radius: 0.625rem;
@@ -42,6 +42,6 @@
 }
 
 // A sample right under a section title (no settings-card spacing around it).
-.vd .vc-sample {
+.vd .sample-view {
 	margin: 0;
 }

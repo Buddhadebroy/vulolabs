@@ -199,10 +199,10 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 		const isPro = needsPro.some( ( card ) => card.key === key );
 		const body = (
 			<>
-				<span className="vc-type-tile-icon" aria-hidden="true">
+				<span className="type-tile-icon" aria-hidden="true">
 					<i className={ `adminfont-${ profile.icon }` } />
 				</span>
-				{ ( isPro || off ) && ! needs && <i className="adminfont-lock vc-type-tile-lock" aria-hidden="true" /> }
+				{ ( isPro || off ) && ! needs && <i className="adminfont-lock type-tile-lock" aria-hidden="true" /> }
 				<strong>{ profile.label }</strong>
 				<small>
 					{ needs
@@ -210,7 +210,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 						: SHORT_HINTS[ key ] ?? profile.hint }
 				</small>
 				{ action }
-				{ ! action && off && ! isPro && needsModule.some( ( card ) => card.key === key ) && <small className="vc-type-tile-why">{ off }</small> }
+				{ ! action && off && ! isPro && needsModule.some( ( card ) => card.key === key ) && <small className="type-tile-why">{ off }</small> }
 			</>
 		);
 
@@ -219,17 +219,17 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 				{ isPro ? (
 					<ButtonInput unstyled
 						type="button"
-						className="vc-type-tile"
+						className="type-tile"
 						aria-label={ sprintf( /* translators: 1: product type, 2: what it is. */ __( '%1$s is in VuloCart Pro. %2$s', 'vulocart' ), profile.label, profile.hint ) }
 						onClick={ () => setProType( profile ) }
 					>
 						{ body }
-						<span className="vc-type-tip" role="tooltip">
+						<span className="type-tip" role="tooltip">
 							<b>{ sprintf( /* translators: %s: product type. */ __( '%s is in Pro.', 'vulocart' ), profile.label ) }</b> { profile.hint } <em>{ __( 'See plans →', 'vulocart' ) }</em>
 						</span>
 					</ButtonInput>
 				) : (
-					<div className="vc-type-tile is-static" title={ profile.hint }>
+					<div className="type-tile is-static" title={ profile.hint }>
 						{ body }
 					</div>
 				) }
@@ -238,35 +238,35 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 	};
 
 	return (
-		<div className="vulocart-product-edit-page vc-chooser-page">
-			<section className="vc-chooser" aria-labelledby="vc-chooser-title">
-				<header className="vc-chooser-head">
+		<div className="vulocart-product-edit-page chooser-page">
+			<section className="type-chooser" aria-labelledby="vc-chooser-title">
+				<header className="chooser-head">
 					<div>
 						<h1 id="vc-chooser-title">{ __( 'What are you selling?', 'vulocart' ) }</h1>
 						<p>{ __( 'Pick the closest match. You can change it later from the editor.', 'vulocart' ) }</p>
 					</div>
-					<a className="vc-chooser-close" href="admin.php?page=products" aria-label={ __( 'Back to products', 'vulocart' ) }>
+					<a className="chooser-close" href="admin.php?page=products" aria-label={ __( 'Back to products', 'vulocart' ) }>
 						<i className="adminfont-close" aria-hidden="true" />
 					</a>
 				</header>
 
 				{ /* Types that can be started now: one big tile each; the kind (Simple, Pre-order…) is picked in the editor. */ }
-				<ul className={ `vc-type-big${ available.length > 2 ? ' is-many' : '' }` }>
+				<ul className={ `type-big${ available.length > 2 ? ' is-many' : '' }` }>
 					{ available.map( ( { key, kind: startKind, profile } ) => (
 						<li key={ key }>
-							<ButtonInput unstyled type="button" className="vc-type-card" onClick={ () => onChoose( profile.value, startKind ) }>
-								<span className="vc-type-card-icon" aria-hidden="true">
+							<ButtonInput unstyled type="button" className="type-card" onClick={ () => onChoose( profile.value, startKind ) }>
+								<span className="type-card-icon" aria-hidden="true">
 									<i className={ `adminfont-${ profile.icon }` } />
 								</span>
-								<span className="vc-type-card-text">
+								<span className="type-card-text">
 									<strong>
 										{ profile.label }
-										{ 'physical' === key && <span className="vc-type-badge">{ __( 'Most common', 'vulocart' ) }</span> }
+										{ 'physical' === key && <span className="type-badge">{ __( 'Most common', 'vulocart' ) }</span> }
 									</strong>
 									<span>{ SHORT_HINTS[ key ] ?? profile.hint }</span>
 									{ EXAMPLES[ key ] && <small>{ EXAMPLES[ key ] }</small> }
 								</span>
-								<span className="vc-type-card-go" aria-hidden="true">
+								<span className="type-card-go" aria-hidden="true">
 									<i className="adminfont-arrow-right" />
 								</span>
 							</ButtonInput>
@@ -275,20 +275,20 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 				</ul>
 
 				{ needsPro.length > 0 && (
-					<div className="vc-type-group">
+					<div className="type-group">
 						<h2>
 							{ __( 'More product types', 'vulocart' ) }
-							<span className="vc-type-pro">{ __( 'Pro', 'vulocart' ) }</span>
-							<UpgradeToPro className="vc-type-group-link" label={ __( "See what's in Pro", 'vulocart' ) } />
+							<span className="type-pro">{ __( 'Pro', 'vulocart' ) }</span>
+							<UpgradeToPro className="type-group-link" label={ __( "See what's in Pro", 'vulocart' ) } />
 						</h2>
-						<ul className="vc-type-tiles">{ needsPro.map( ( card ) => tile( card ) ) }</ul>
+						<ul className="type-tiles">{ needsPro.map( ( card ) => tile( card ) ) }</ul>
 					</div>
 				) }
 
 				{ needsModule.length > 0 && (
-					<div className="vc-type-group">
+					<div className="type-group">
 						<h2>{ __( 'Needs a module', 'vulocart' ) }</h2>
-						<ul className="vc-type-tiles">
+						<ul className="type-tiles">
 							{ needsModule.map( ( card ) =>
 								tile(
 									card,
@@ -296,7 +296,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 										<ButtonInput wrapperClass="is-inline" buttons={ [
 													{ text: activating === card.needs.module
 													? __( 'Turning on…', 'vulocart' )
-													: __( 'Turn on', 'vulocart' ), color: 'secondary', className: 'is-small vc-type-enable', onClick: () => activate( card.needs!.module ), disabled: null !== activating },
+													: __( 'Turn on', 'vulocart' ), color: 'secondary', className: 'is-small type-enable', onClick: () => activate( card.needs!.module ), disabled: null !== activating },
 												] } />
 									) : undefined
 								)
@@ -306,25 +306,25 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 				) }
 
 				{ comingSoon.length > 0 && (
-					<div className="vc-type-group">
+					<div className="type-group">
 						<h2>{ __( 'Coming soon', 'vulocart' ) }</h2>
-						<ul className="vc-type-tiles">{ comingSoon.map( ( card ) => tile( card ) ) }</ul>
+						<ul className="type-tiles">{ comingSoon.map( ( card ) => tile( card ) ) }</ul>
 					</div>
 				) }
 
 				{ turnedOff.length > 0 && (
-					<div className="vc-type-group">
+					<div className="type-group">
 						<h2>
 							{ __( 'Turned off for this store', 'vulocart' ) }
-							<a className="vc-type-group-link" href="admin.php?page=products&view=product-types">
+							<a className="type-group-link" href="admin.php?page=products&view=product-types">
 								{ __( 'Manage product types', 'vulocart' ) }
 							</a>
 						</h2>
-						<ul className="vc-type-tiles">{ turnedOff.map( ( card ) => tile( card ) ) }</ul>
+						<ul className="type-tiles">{ turnedOff.map( ( card ) => tile( card ) ) }</ul>
 					</div>
 				) }
 
-				<footer className="vc-chooser-foot">
+				<footer className="chooser-foot">
 					<label>
 						<input type="checkbox" checked={ skipNext } onChange={ ( event ) => rememberChoice( event.target.checked ) } />
 						{ __( 'Remember my choice and skip this step', 'vulocart' ) }

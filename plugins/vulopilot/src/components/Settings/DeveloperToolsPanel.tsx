@@ -20,13 +20,13 @@ const ToolRow = ({
 	desc: ReactNode;
 	children: ReactNode;
 }) => (
-	<div className="vp-tool-row">
-		<i className={`vp-tool-icon adminfont-${icon}`} aria-hidden="true" />
-		<div className="vp-tool-text">
-			<div className="vp-tool-title">{title}</div>
-			<div className="vp-tool-desc">{desc}</div>
+	<div className="tool-row">
+		<i className={`tool-icon adminfont-${icon}`} aria-hidden="true" />
+		<div className="tool-text">
+			<div className="tool-title">{title}</div>
+			<div className="tool-desc">{desc}</div>
 		</div>
-		<div className="vp-tool-control">{children}</div>
+		<div className="tool-control">{children}</div>
 	</div>
 );
 
@@ -117,7 +117,7 @@ const DeveloperToolsPanel = () => {
 	}
 
 	return (
-		<div className="vp-tools">
+		<div className="tools-page">
 			<CardComponent
 				title={__('Maintenance', 'vulopilot')}
 				desc={__('Diagnostics and housekeeping for troubleshooting VuloPilot.', 'vulopilot')}
@@ -183,7 +183,7 @@ const DeveloperToolsPanel = () => {
 						'vulopilot'
 					)}
 				>
-					<div className={`vp-danger-btn${confirmReset ? ' is-confirming' : ''}`}>
+					<div className={`danger-btn${confirmReset ? ' is-confirming' : ''}`}>
 						<ButtonInput
 							buttons={[
 								{

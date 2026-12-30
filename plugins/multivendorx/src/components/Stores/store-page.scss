@@ -3,13 +3,13 @@
 // One breadcrumb back to the list, a compact hero card (short banner, logo, name, one line of facts, two figures),
 // underline tabs, then the tab's cards. The rules in ViewStore.scss stay for the parts not restyled here; these win
 // by being scoped to the page.
-#admin-main-wrapper.admin-main-wrapper .settings-wrapper.mvx-store-page {
+#admin-main-wrapper.admin-main-wrapper .settings-wrapper.store-page {
 	// zyra's title row (breadcrumb "Store / Overview" and an "Overview" title) repeats the tab and links nowhere useful:
 	// the page's own breadcrumb above the hero replaces it.
 	> .title-section {
 		display: none;
 	}
-	.mvx-store-breadcrumb {
+	.store-breadcrumb {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
@@ -34,7 +34,7 @@
 	// ---- Header: the store's profile card ----
 	// A cover (the store's banner, or a brand gradient), the logo overlapping its lower edge, the name, status, facts
 	// and actions beside it, the key figures, and the section tabs along the card's bottom edge.
-	.mvx-store-hero {
+	.store-hero {
 		position: relative;
 		margin: 0 1.25rem;
 		overflow: hidden;
@@ -44,7 +44,7 @@
 		background: $background-white;
 		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
 	}
-	.mvx-store-cover {
+	.store-cover {
 		position: relative;
 		height: 10rem;
 		background-color: color-mix(in srgb, $theme-color 9%, $background-white);
@@ -58,7 +58,7 @@
 				linear-gradient(120deg, $theme-color 0%, $theme-color 55%, color-mix(in srgb, $theme-color 35%, $background-white) 100%);
 		}
 	}
-	.mvx-store-cover-edit {
+	.store-cover-edit {
 		position: absolute;
 		top: 0.875rem;
 		right: 0.875rem;
@@ -79,14 +79,14 @@
 			background: $background-white;
 		}
 	}
-	.mvx-store-hero-main {
+	.store-hero-main {
 		display: flex;
 		align-items: flex-start;
 		gap: 1.25rem;
 		padding: 0 1.75rem 1.25rem;
 	}
 	// The logo sits half over the cover, ringed in white so it reads on any banner.
-	.mvx-store-hero-logo {
+	.store-hero-logo {
 		position: relative;
 		display: flex;
 		flex: none;
@@ -109,7 +109,7 @@
 			object-fit: cover;
 		}
 	}
-	.mvx-store-logo-edit {
+	.store-logo-edit {
 		position: absolute;
 		right: -0.5rem;
 		bottom: -0.5rem;
@@ -127,12 +127,12 @@
 		cursor: pointer;
 		box-shadow: 0 1px 3px color-mix(in srgb, $color-shadow 25%, transparent);
 	}
-	.mvx-store-hero-text {
+	.store-hero-text {
 		flex: 1;
 		min-width: 0;
 		padding-top: 0.875rem;
 	}
-	.mvx-store-hero-title {
+	.store-hero-title {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -147,14 +147,14 @@
 			letter-spacing: -0.02em;
 		}
 	}
-	.mvx-store-hero-desc {
+	.store-hero-desc {
 		max-width: 48rem;
 		margin: 0.375rem 0 0;
 		color: $sub-text-color;
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
-	.mvx-store-hero-meta {
+	.store-hero-meta {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.375rem 1.25rem;
@@ -181,7 +181,7 @@
 			}
 		}
 	}
-	.mvx-store-hero-actions {
+	.store-hero-actions {
 		display: flex;
 		flex: none;
 		align-items: center;
@@ -197,7 +197,7 @@
 		}
 	}
 	// A status as a soft pill with a dot: green for selling, amber for waiting, red for stopped.
-	.mvx-status-pill {
+	.status-pill {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
@@ -237,18 +237,18 @@
 	}
 	// Key figures: a quiet row inside the card, the number over its label.
 	// Right of the name: the actions, then the figures under them, as on a profile page.
-	.mvx-store-hero-side {
+	.store-hero-side {
 		display: flex;
 		flex: none;
 		flex-direction: column;
 		align-items: flex-end;
 		gap: 1.125rem;
 		padding-top: 0.875rem;
-		.mvx-store-hero-actions {
+		.store-hero-actions {
 			padding-top: 0;
 		}
 	}
-	.mvx-store-hero-figures {
+	.store-hero-figures {
 		display: flex;
 		margin: 0;
 		padding: 0;
@@ -261,7 +261,7 @@
 			}
 		}
 	}
-	.mvx-figure {
+	.figure {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
@@ -281,10 +281,10 @@
 			&:hover,
 			&:focus-visible {
 				color: inherit;
-				.mvx-figure-value {
+				.figure-value {
 					color: $theme-color;
 				}
-				.mvx-figure-label {
+				.figure-label {
 					color: $theme-color;
 					text-decoration: underline;
 					text-underline-offset: 0.1875rem;
@@ -297,7 +297,7 @@
 			}
 		}
 	}
-	.mvx-figure-value {
+	.figure-value {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3125rem;
@@ -313,7 +313,7 @@
 			font-size: 1.125rem;
 		}
 	}
-	.mvx-figure-label {
+	.figure-label {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3125rem;
@@ -330,7 +330,7 @@
 		}
 	}
 	// "Owned by <name>": the name opens the Staff tab.
-	.mvx-store-hero-link {
+	.store-hero-link {
 		padding: 0;
 		border: 0;
 		background: none;
@@ -401,12 +401,12 @@
 		}
 	}
 	// ---- Store profile: image rows ----
-	.mvx-upload-row {
+	.upload-row {
 		display: flex;
 		align-items: center;
 		gap: 0.875rem;
 	}
-	.mvx-upload-preview {
+	.upload-preview {
 		display: flex;
 		flex: none;
 		align-items: center;
@@ -425,20 +425,20 @@
 			object-fit: cover;
 		}
 	}
-	.is-banner .mvx-upload-preview {
+	.is-banner .upload-preview {
 		width: 6.5rem;
 	}
-	.mvx-upload-state {
+	.upload-state {
 		flex: 1;
 		color: $sub-text-color;
 		font-size: 0.8125rem;
 	}
-	.mvx-upload-actions {
+	.upload-actions {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.75rem;
 	}
-	.mvx-store-more {
+	.store-more {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
@@ -460,17 +460,17 @@
 			font-size: 0.875rem;
 		}
 	}
-	.mvx-store-empty {
+	.store-empty {
 		margin: 0;
 		padding: 0.25rem 0;
 		color: $sub-text-color;
 		font-size: 0.875rem;
 	}
-	.mvx-store-muted {
+	.store-muted {
 		color: $sub-text-color;
 	}
 	// Store details: label left, value right, a hairline between rows.
-	.mvx-store-facts {
+	.store-facts {
 		margin: 0;
 		> div {
 			display: flex;
@@ -507,7 +507,7 @@
 	// ---- Every tab but the Overview: one column of cards, a row per field ----
 	// As on the Settings screens (and Educube's): cards stacked full width; in each, label and help text on the left,
 	// the control on the right, a hairline between rows. The Overview keeps its two columns (figures and a side card).
-	.tab-content .mvx-store-layout-main > .container-wrapper {
+	.tab-content .store-layout-main > .container-wrapper {
 		flex-direction: column;
 		box-sizing: border-box;
 		width: 100%;
@@ -517,7 +517,7 @@
 			max-width: none;
 		}
 	}
-	.mvx-store-form {
+	.store-form {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
@@ -527,17 +527,17 @@
 	// ---- Every tab but the Overview: the form, and at its right a column that stays in view ----
 	// As on Educube's settings: the form gets a reading width (inputs no longer stretch across a wide screen), and
 	// the side column carries the tab's sections and the store's setup checklist.
-	.mvx-store-layout {
+	.store-layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 18rem;
 		gap: 1.5rem;
 		align-items: start;
 		max-width: 84rem;
 	}
-	.mvx-store-layout-main {
+	.store-layout-main {
 		min-width: 0;
 	}
-	.mvx-store-aside {
+	.store-aside {
 		position: sticky;
 		top: 3.25rem; // under the 32px admin bar, with air
 		display: flex;
@@ -545,7 +545,7 @@
 		gap: 1rem;
 		min-width: 0;
 	}
-	.mvx-aside-card {
+	.aside-card {
 		ul {
 			margin: 0;
 			padding: 0;
@@ -556,7 +556,7 @@
 		}
 	}
 	// The tab's sections: a slim rail; the one being read is marked in brand purple.
-	.mvx-aside-sections {
+	.aside-sections {
 		ul {
 			border-left: 2px solid $border-color-soft;
 		}
@@ -592,12 +592,12 @@
 		}
 	}
 	// The setup checklist.
-	.mvx-aside-count {
+	.aside-count {
 		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 600;
 	}
-	.mvx-aside-progress {
+	.aside-progress {
 		height: 0.375rem;
 		margin: 0.75rem 0 0.625rem;
 		overflow: hidden;
@@ -611,21 +611,21 @@
 			transition: width 0.4s ease;
 		}
 	}
-	.mvx-aside-note,
-	.mvx-aside-done {
+	.aside-note,
+	.aside-done {
 		margin: 0 0 0.75rem;
 		color: $sub-text-color;
 		font-size: 0.8125rem;
 		line-height: 1.5;
 	}
-	.mvx-aside-done {
+	.aside-done {
 		display: flex;
 		gap: 0.375rem;
 		align-items: center;
 		color: color-mix(in srgb, $color-success 75%, $color-black);
 		font-weight: 500;
 	}
-	.mvx-aside-steps button {
+	.aside-steps button {
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
@@ -645,7 +645,7 @@
 		&:hover,
 		&:focus-visible {
 			background: $background-muted;
-			.mvx-aside-go {
+			.aside-go {
 				opacity: 1;
 				transform: translateX(0);
 			}
@@ -654,13 +654,13 @@
 			outline: 2px solid $theme-color;
 			outline-offset: 0;
 		}
-		&.is-done .mvx-aside-step-label {
+		&.is-done .aside-step-label {
 			color: $sub-text-color;
 			text-decoration: line-through;
 			text-decoration-color: $border-color-soft;
 		}
 	}
-	.mvx-aside-check {
+	.aside-check {
 		display: inline-flex;
 		flex: none;
 		align-items: center;
@@ -672,16 +672,16 @@
 		box-sizing: border-box;
 		font-size: 0.6875rem;
 	}
-	.mvx-aside-steps .is-done .mvx-aside-check {
+	.aside-steps .is-done .aside-check {
 		border-color: $color-success;
 		background: $color-success;
 		color: $color-on-accent;
 	}
-	.mvx-aside-step-label {
+	.aside-step-label {
 		flex: 1;
 		min-width: 0;
 	}
-	.mvx-aside-go {
+	.aside-go {
 		flex: none;
 		color: $sub-text-color;
 		font-size: 0.75rem;
@@ -692,7 +692,7 @@
 			transform 0.15s ease;
 	}
 	// A field reached from the checklist: a soft purple wash that fades, so the eye lands on it.
-	.mvx-field-flash {
+	.field-flash {
 		border-radius: $border-radius-md;
 		animation: mvx-field-flash 1.8s ease-out;
 	}
@@ -708,38 +708,38 @@
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.mvx-field-flash {
+		.field-flash {
 			animation-duration: 0.01s;
 			outline: 2px solid $theme-color;
 			outline-offset: 0.25rem;
 		}
-		.mvx-aside-progress > span,
-		.mvx-aside-go {
+		.aside-progress > span,
+		.aside-go {
 			transition: none;
 		}
 	}
 	// Narrower screens: one column; the checklist follows the form and the section rail (no room to stay in view)
 	// is left out.
 	@media (width <= 1180px) {
-		.mvx-store-layout {
+		.store-layout {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.mvx-store-aside {
+		.store-aside {
 			position: static;
 		}
-		.mvx-aside-sections {
+		.aside-sections {
 			display: none;
 		}
 	}
 	// No withdrawal methods yet: the line and its "Add New" button share one row instead of the button stranded
 	// below at the far right.
-	.card-body:has(> .mvx-store-empty + .expandable-panel-group > .buttons-wrapper:only-child) {
+	.card-body:has(> .store-empty + .expandable-panel-group > .buttons-wrapper:only-child) {
 		display: flex;
 		flex-flow: row wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem 1rem;
-		> .mvx-store-empty {
+		> .store-empty {
 			flex: 1 1 16rem;
 			margin: 0;
 		}
@@ -771,7 +771,7 @@
 			margin-right: 0.375rem;
 		}
 		// Phone: the country code and the number on one line.
-		.mvx-phone-input {
+		.phone-input {
 			display: flex;
 			gap: 0.5rem;
 			> :first-child {
@@ -784,7 +784,7 @@
 			}
 		}
 		// Commission: the fixed amount, "+", the percentage, on one line.
-		.mvx-commission-input {
+		.commission-input {
 			display: flex;
 			align-items: center;
 			gap: 0.625rem;
@@ -800,7 +800,7 @@
 			}
 		}
 		// The storefront's full address, under its input.
-		.mvx-store-url {
+		.store-url {
 			margin-top: 0.5rem;
 			color: $sub-text-color;
 			font-size: 0.8125rem;
@@ -873,21 +873,21 @@
 		}
 	}
 	@media (width <= 782px) {
-		.mvx-store-hero-main {
+		.store-hero-main {
 			flex-wrap: wrap;
 			padding-inline: 1.25rem;
 		}
-		.mvx-store-hero-actions {
+		.store-hero-actions {
 			width: 100%;
 			padding-top: 0;
 		}
 		// The column drops under the name: the figures start at the left.
-		.mvx-store-hero-side {
+		.store-hero-side {
 			align-items: flex-start;
 			width: 100%;
 			padding-top: 0;
 		}
-		.mvx-figure {
+		.figure {
 			align-items: flex-start;
 			padding-inline: 1rem;
 			text-align: left;

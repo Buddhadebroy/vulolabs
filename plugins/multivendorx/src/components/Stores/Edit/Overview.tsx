@@ -188,7 +188,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 		onClick: () => void,
 		label: string = __('View all', 'dc-woocommerce-multi-vendor')
 	) => (
-		<ButtonInput unstyled type="button" className="mvx-store-more" onClick={onClick}>
+		<ButtonInput unstyled type="button" className="store-more" onClick={onClick}>
 			{label}
 			<i className="adminfont-arrow-right" aria-hidden="true" />
 		</ButtonInput>
@@ -235,7 +235,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 								/>
 							))
 						) : (
-							<p className="mvx-store-empty">
+							<p className="store-empty">
 								{__(
 									'No payouts yet. Each one this store receives shows up here.',
 									'dc-woocommerce-multi-vendor'
@@ -356,7 +356,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 								);
 							})
 						) : (
-							<p className="mvx-store-empty">
+							<p className="store-empty">
 								{__(
 									'No products/listings yet.',
 									'dc-woocommerce-multi-vendor'
@@ -404,7 +404,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 				<ColumnComponent grid={4}>
 					{/* The facts an admin checks first, as one list: label left, value right. */}
 					<CardComponent title={__('Store details', 'dc-woocommerce-multi-vendor')}>
-						<dl className="mvx-store-facts">
+						<dl className="store-facts">
 							<div>
 								<dt>{__('Owner', 'dc-woocommerce-multi-vendor')}</dt>
 								<dd>
@@ -437,7 +437,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 										</span>
 									) : (
 										<>
-											<span className="mvx-store-muted">
+											<span className="store-muted">
 												{__(
 													'None saved',
 													'dc-woocommerce-multi-vendor'

@@ -91,10 +91,10 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 		>
 			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && error && (
-				<p className="vp-rail-note is-bad">{error}</p>
+				<p className="rail-note is-bad">{error}</p>
 			)}
 			{!isLoading && !error && 0 === rows.length && (
-				<p className="vp-rail-note">
+				<p className="rail-note">
 					{__('No automations yet.', 'vulopilot')}{' '}
 					<a href="?page=vulopilot#&tab=automations">
 						{__('Set them up', 'vulopilot')}
@@ -103,7 +103,7 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 			)}
 
 			{rows.length > 0 && (
-				<ul className="zyra-list vp-autopilot">
+				<ul className="zyra-list autopilot">
 					{rows.map(({ trigger, icon, tone, desc, row }) => {
 						const isOn = 'enabled' === row.status;
 
@@ -135,7 +135,7 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 
 			{!vulopilotAppLocalizer.is_data_populated && (
 				<a
-					className="vp-rail-upsell"
+					className="rail-upsell"
 					href={vulopilotAppLocalizer.shop_url}
 					target="_blank"
 					rel="noopener noreferrer"

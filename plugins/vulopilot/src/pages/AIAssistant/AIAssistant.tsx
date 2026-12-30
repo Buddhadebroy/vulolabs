@@ -158,7 +158,7 @@ const AIAssistant = () => {
 				}
 				headerCustomContent={
 					'unknown' === cloudState ? undefined : (
-						<div className="vp-copilot-status">
+						<div className="copilot-status">
 							{'on' === cloudState ? (
 								<BadgeComponent variant="pill" color="good">{__('VuloCloud connected', 'vulopilot')}</BadgeComponent>
 							) : (
@@ -185,10 +185,10 @@ const AIAssistant = () => {
 
 			<ContainerComponent general>
 				<ColumnComponent>
-					<div className="zyra-page vp-copilot">
+					<div className="zyra-page copilot">
 						{/* 1. The conversation, beside the ways into one. */}
-						<div className="vp-command">
-							<div className="vp-copilot-main" ref={chatRef}>
+						<div className="command">
+							<div className="copilot-main" ref={chatRef}>
 								<CopilotChat
 									chat={chat}
 									guided={guided}
@@ -200,7 +200,7 @@ const AIAssistant = () => {
 									onUndo={handleUndo}
 								/>
 							</div>
-							<aside className="vp-rail">
+							<aside className="rail">
 								<IssueStartersCard
 									disabled={chat.isSending || Boolean(guided.activeFlow)}
 									onAsk={handleAskAboutIssue}

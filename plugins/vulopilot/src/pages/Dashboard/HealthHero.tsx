@@ -27,7 +27,7 @@ const HealthHero: React.FC<{
 
 	if (isLoading) {
 		return (
-			<section className="vp-hero is-loading" aria-busy="true">
+			<section className="hero-panel is-loading" aria-busy="true">
 				<SkeletonComponent variant="rectangular" height={5.5} />
 				<SkeletonComponent variant="rectangular" height={7} />
 			</section>
@@ -65,11 +65,11 @@ const HealthHero: React.FC<{
 	}
 
 	return (
-		<section className="vp-hero" aria-label={__('Site health', 'vulopilot')}>
-			<div className="vp-hero-main">
+		<section className="hero-panel" aria-label={__('Site health', 'vulopilot')}>
+			<div className="hero-main">
 				<ScoreRingComponent variant="banded" score={summary.overall_score} label={__('of 100', 'vulopilot')} />
-				<div className="vp-hero-copy">
-					<span className={`vp-hero-eyebrow is-${scoreTone(summary.overall_score)}`}>
+				<div className="hero-copy">
+					<span className={`hero-eyebrow is-${scoreTone(summary.overall_score)}`}>
 						{sprintf(
 							/* translators: %s: rating such as "Excellent". */
 							__('Site health · %s', 'vulopilot'),
@@ -77,11 +77,11 @@ const HealthHero: React.FC<{
 						)}
 					</span>
 					<h2>{getRatingSummary(summary.overall_score)}</h2>
-					<p className={`vp-hero-trend ${trendTone}`}>
+					<p className={`hero-trend ${trendTone}`}>
 						<i className={`adminfont-arrow-${'is-down' === trendTone ? 'down' : 'up'}`} aria-hidden="true" />
 						<span>{trend}</span>
 					</p>
-					<ul className="vp-hero-facts">
+					<ul className="hero-facts">
 						<li>
 							<strong>{summary.fixed_findings_this_week}</strong> {__('fixed this week', 'vulopilot')}
 						</li>
@@ -90,7 +90,7 @@ const HealthHero: React.FC<{
 						</li>
 					</ul>
 					{primary && (
-						<div className="vp-hero-cta">
+						<div className="hero-cta">
 							<ButtonInput
 								buttons={[
 									{

@@ -65,7 +65,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 			title={__('Suggested by VuloPilot', 'vulopilot')}
 			desc={__('The highest-impact fix in each area, ready for the AI to work on with VuloPilot Pro.', 'vulopilot')}
 		>
-			<div className="vp-suggest">
+			<div className="suggest-list">
 				{recommendations.map((rec) => {
 					const meta = BUCKET_META[rec.bucket];
 					const urgent = isUrgent(rec.severity);
@@ -74,20 +74,20 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 						<ButtonInput unstyled
 							type="button"
 							key={rec.bucket}
-							className={`vp-suggest-tile is-${urgent ? 'red' : meta.tone}`}
+							className={`suggest-tile is-${urgent ? 'red' : meta.tone}`}
 							onClick={() => setIsProPopupOpen(true)}
 						>
-							<span className="vp-suggest-eyebrow">
+							<span className="suggest-eyebrow">
 								<IconComponent variant="tile" name={meta.icon} tone={urgent ? 'red' : meta.tone} tileSize="sm" />
 								{urgent ? __('Critical', 'vulopilot') : meta.label}
-								<span className="vp-pro-tag">
+								<span className="pro-label">
 									<i className="adminfont-pro-tag" aria-hidden="true" />
 									{__('Pro', 'vulopilot')}
 								</span>
 							</span>
 							<strong>{rec.label}</strong>
-							<span className="vp-suggest-detail">{formatAffected(rec.count, rec.object_type)}</span>
-							<span className="vp-suggest-cta">
+							<span className="suggest-detail">{formatAffected(rec.count, rec.object_type)}</span>
+							<span className="suggest-cta">
 								<i className="adminfont-ai" aria-hidden="true" />
 								{urgent ? __('Investigate with AI', 'vulopilot') : __('Improve with AI', 'vulopilot')}
 							</span>

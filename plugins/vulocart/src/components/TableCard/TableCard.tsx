@@ -69,8 +69,8 @@ function FilterRow( {
 					const set = isSet( values[ filter.key ] );
 
 					return (
-						<div className={ `group-field vc-filter-pill${ set ? ' is-set' : '' }${ 'date' === filter.type ? ' is-date' : '' }` } key={ filter.key }>
-							{ set && <span className="vc-filter-name">{ filter.label }</span> }
+						<div className={ `group-field filter-pill${ set ? ' is-set' : '' }${ 'date' === filter.type ? ' is-date' : '' }` } key={ filter.key }>
+							{ set && <span className="filter-name">{ filter.label }</span> }
 							{ 'date' === filter.type ? (
 								// Only a range that is really applied is shown; until one is picked the field reads as the
 								// filter's name, like the pills beside it.
@@ -92,7 +92,7 @@ function FilterRow( {
 							{ set && (
 								<ButtonInput unstyled
 									type="button"
-									className="vc-filter-remove"
+									className="filter-remove"
 									aria-label={ sprintf( /* translators: %s: filter name. */ __( 'Remove the %s filter', 'vulocart' ), filter.label ) }
 									onClick={ () => onRemove( filter.key ) }
 								>
@@ -103,7 +103,7 @@ function FilterRow( {
 					);
 				} ) }
 				{ active > 1 && (
-					<ButtonInput type="button" color="link" className="vc-filter-clear" onClick={ onClear }>
+					<ButtonInput type="button" color="link" className="filter-clear" onClick={ onClear }>
 						{ clearLabel }
 					</ButtonInput>
 				) }
@@ -115,16 +115,16 @@ function FilterRow( {
 /** One empty state: an icon, a title, a line of help and its buttons. Drawn inside zyra's empty-table cell. */
 function EmptyPanel( { icon = 'info', title, description, actions = [] }: EmptyState ) {
 	return (
-		<div className="vc-table-empty">
-			<span className="vc-table-empty-icon" aria-hidden="true">
+		<div className="table-empty">
+			<span className="table-empty-icon" aria-hidden="true">
 				<i className={ `adminfont-${ icon }` } />
 			</span>
-			<p className="vc-table-empty-title">{ title }</p>
-			{ description && <p className="vc-table-empty-desc">{ description }</p> }
+			<p className="table-empty-title">{ title }</p>
+			{ description && <p className="table-empty-desc">{ description }</p> }
 			{ actions.length > 0 && (
-				<div className="vc-table-empty-actions">
+				<div className="table-empty-buttons">
 					{ actions.map( ( action ) => {
-						const className = `vc-table-empty-button${ action.primary ? ' is-primary' : '' }`;
+						const className = `table-empty-button${ action.primary ? ' is-primary' : '' }`;
 						const content = (
 							<>
 								{ action.icon && <i className={ `adminfont-${ action.icon }` } aria-hidden="true" /> }
@@ -243,7 +243,7 @@ export function TableCard( {
 		}
 
 		const element = document.createElement( 'div' );
-		element.className = 'filter-wrapper vc-table-filters';
+		element.className = 'filter-wrapper table-filters';
 		wrapper.appendChild( element );
 		setSlot( element );
 
@@ -443,7 +443,7 @@ export function TableCard( {
 	return (
 		<div
 			ref={ host }
-			className={ `vc-table-card${ hasFilters ? ' has-filters' : '' }${ selected.length ? ' has-selection' : '' }${ emptyPanel ? ' has-empty-panel' : '' }` }
+			className={ `list-table-card${ hasFilters ? ' has-filters' : '' }${ selected.length ? ' has-selection' : '' }${ emptyPanel ? ' has-empty-panel' : '' }` }
 			style={ { '--vc-rows-label': JSON.stringify( __( 'Rows per page', 'vulocart' ) ) } as CSSProperties }
 		>
 			<ZyraTableCard

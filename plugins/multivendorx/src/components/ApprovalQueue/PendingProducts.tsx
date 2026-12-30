@@ -255,6 +255,14 @@ const PendingProducts: React.FC<object> = () => {
 				}}
 				sample={
 					<TableCard
+						title={__(
+							'Products waiting for review',
+							'dc-woocommerce-multi-vendor'
+						)}
+						description={__(
+							'Publish a listing to put it on sale, or reject it so the store can fix it.',
+							'dc-woocommerce-multi-vendor'
+						)}
 						headers={headers}
 						variant="transparent"
 						hideHeader={false}
@@ -307,6 +315,14 @@ const PendingProducts: React.FC<object> = () => {
 				}}
 			>
 				<TableCard
+					title={__(
+						'Products waiting for review',
+						'dc-woocommerce-multi-vendor'
+					)}
+					description={__(
+						'Publish a listing to put it on sale, or reject it so the store can fix it.',
+						'dc-woocommerce-multi-vendor'
+					)}
 					headers={headers}
 					variant="transparent"
 					hideHeader={false}

@@ -536,7 +536,7 @@ interface InsightsProps {
  */
 const SupportRows = ({ pro, learn, help }: Omit<InsightsProps, 'team'>) => (
 	<>
-		<ContainerComponent className="nf-insights-grid is-equal">
+		<ContainerComponent className="insights-grid is-equal">
 			<ColumnComponent grid={4}>{learn}</ColumnComponent>
 			<ColumnComponent grid={8}>{help}</ColumnComponent>
 		</ContainerComponent>
@@ -594,8 +594,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	if (failed) {
 		return (
-			<div className="nf-insights">
-				<div className="nf-insights-failed" role="alert">
+			<div className="insights">
+				<div className="insights-failed" role="alert">
 					<i className="adminfont-error" aria-hidden="true" />
 					{__(
 						'The dashboard figures could not be loaded. Reload the page, or contact support if it keeps happening.',
@@ -611,18 +611,18 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	if (!data) {
 		return (
 			<div
-				className="nf-insights"
+				className="insights"
 				aria-busy="true"
 				aria-label={__(
 					'Loading dashboard',
 					'woocommerce-product-stock-alert'
 				)}
 			>
-				<ContainerComponent className="nf-insights-grid">
-					<ColumnComponent grid={6} className="nf-col-60">
+				<ContainerComponent className="insights-grid">
+					<ColumnComponent grid={6} className="col-60">
 						<CardComponent isLoading />
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="nf-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -695,12 +695,12 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 
 	if (!hasData) {
 		return (
-			<div className="nf-insights">
-				<ContainerComponent className="nf-insights-grid is-equal">
-					<ColumnComponent grid={6} className="nf-col-60">
+			<div className="insights">
+				<ContainerComponent className="insights-grid is-equal">
+					<ColumnComponent grid={6} className="col-60">
 						{setupCard}
 					</ColumnComponent>
-					<ColumnComponent grid={6} className="nf-col-40">
+					<ColumnComponent grid={6} className="col-40">
 						{team}
 					</ColumnComponent>
 				</ContainerComponent>
@@ -710,8 +710,8 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 	}
 
 	return (
-		<div className="nf-insights">
-			<div className="nf-insights-toolbar">
+		<div className="insights">
+			<div className="insights-toolbar">
 				<p>
 					<span>
 						{sprintf(
@@ -744,7 +744,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				/>
 			</div>
 
-			<div className={isRefreshing ? 'nf-insights-refreshing' : ''}>
+			<div className={isRefreshing ? 'insights-refreshing' : ''}>
 				<TrendStatComponent
 					cols={4}
 					items={[
@@ -843,7 +843,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 				/>
 			</div>
 
-			<ContainerComponent className="nf-insights-grid">
+			<ContainerComponent className="insights-grid">
 				<ColumnComponent grid={8}>
 					{(insights.length > 0 || setupComplete) && (
 						<CardComponent
@@ -926,7 +926,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					>
 						<div
 							className={
-								isRefreshing ? 'nf-insights-refreshing' : ''
+								isRefreshing ? 'insights-refreshing' : ''
 							}
 						>
 							<DailyTrend daily={data.daily} />
@@ -945,7 +945,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						action={
 							notifimaAppLocalizer.is_data_populated ? (
 								<a
-									className="nf-insights-more"
+									className="insights-more"
 									href={TAB.inventory}
 								>
 									{__(
@@ -961,7 +961,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						}
 					>
 						{data.top_products.length > 0 ? (
-							<table className="nf-insights-table">
+							<table className="insights-table">
 								<thead>
 									<tr>
 										<th scope="col">
@@ -1005,7 +1005,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 								<tbody>
 									{data.top_products.map((product) => (
 										<tr key={product.product_id}>
-											<td className="nf-insights-table-title">
+											<td className="insights-table-title">
 												{product.name ||
 													__(
 														'Deleted product',
@@ -1042,7 +1042,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 													}
 												/>
 											</td>
-											<td className="nf-insights-table-action">
+											<td className="insights-table-action">
 												{product.edit_url && (
 													<a href={product.edit_url}>
 														{__(
@@ -1087,7 +1087,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 									)
 						}
 					>
-						<dl className="nf-insights-pulse">
+						<dl className="insights-pulse">
 							<div>
 								<dt>
 									{__(
@@ -1169,7 +1169,7 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 							data.recent.length > 0 &&
 							notifimaAppLocalizer.is_data_populated ? (
 								<a
-									className="nf-insights-more"
+									className="insights-more"
 									href={TAB.subscribers}
 								>
 									{__(

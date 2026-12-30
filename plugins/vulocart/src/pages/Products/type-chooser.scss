@@ -1,7 +1,7 @@
 @use '../../styles/config' as *;
 // "What are you selling?" - the first step of Add product. Same look as the dashboard: a soft lavender band behind
 // one white hairline card, quiet type, a single accent.
-.vulocart-product-edit-page.vc-chooser-page {
+.vulocart-product-edit-page.chooser-page {
 	position: relative;
 	padding: 2.5rem 1.5rem 3rem !important;
 	isolation: isolate;
@@ -18,7 +18,7 @@
 			linear-gradient(180deg, $background-color, transparent);
 	}
 }
-.vc-chooser {
+.type-chooser {
 	max-width: 50rem;
 	margin: 0 auto;
 	padding: 1.75rem 1.75rem 0;
@@ -28,7 +28,7 @@
 	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent), 0 12px 32px -16px color-mix(in srgb, $color-shadow 12%, transparent);
 	color: $text-color;
 }
-.vc-chooser-head {
+.chooser-head {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
@@ -49,7 +49,7 @@
 		color: $sub-text-color;
 	}
 }
-.vc-chooser-close {
+.chooser-close {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -66,7 +66,7 @@
 	}
 }
 // The types that can be started now.
-.vc-type-big {
+.type-big {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.75rem;
@@ -77,7 +77,7 @@
 		margin: 0;
 	}
 }
-.vc-type-card {
+.type-card {
 	display: flex;
 	align-items: flex-start;
 	gap: 0.875rem;
@@ -97,14 +97,14 @@
 		border-color: color-mix(in srgb, $theme-color 35%, $background-white);
 		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 8%, transparent), 0 8px 20px -12px color-mix(in srgb, $color-shadow 35%, transparent);
 		outline: none;
-		.vc-type-card-go {
+		.type-card-go {
 			background: $theme-color;
 			color: $color-on-accent;
 			transform: translateX(2px);
 		}
 	}
 }
-.vc-type-card-icon {
+.type-card-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -116,7 +116,7 @@
 	color: $theme-color;
 	font-size: 1.25rem;
 }
-.vc-type-card-text {
+.type-card-text {
 	display: flex;
 	flex-direction: column;
 	gap: 0.1875rem;
@@ -141,7 +141,7 @@
 		color: $text-color-faint;
 	}
 }
-.vc-type-badge {
+.type-badge {
 	padding: 0.125rem 0.5rem;
 	border-radius: 999px;
 	background: color-mix(in srgb, $theme-color 6%, $background-white);
@@ -150,7 +150,7 @@
 	font-weight: 600;
 	line-height: 1.5;
 }
-.vc-type-card-go {
+.type-card-go {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -165,7 +165,7 @@
 	transition: background 0.15s, color 0.15s, transform 0.15s;
 }
 // The types waiting on Pro, a module or a setting.
-.vc-type-group {
+.type-group {
 	margin-top: 1.625rem;
 	h2 {
 		display: flex;
@@ -180,7 +180,7 @@
 		color: $sub-text-color;
 	}
 }
-.vc-type-pro {
+.type-pro {
 	padding: 0.0625rem 0.4375rem;
 	border-radius: 5px;
 	background: $text-color;
@@ -188,7 +188,7 @@
 	font-size: 0.625rem;
 	letter-spacing: 0.06em;
 }
-.vc-chooser .vc-type-group-link {
+.type-chooser .type-group-link {
 	margin-left: auto;
 	padding: 0;
 	min-height: 0;
@@ -209,7 +209,7 @@
 		text-decoration: underline;
 	}
 }
-.vc-type-tiles {
+.type-tiles {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 0.5rem;
@@ -221,7 +221,7 @@
 		margin: 0;
 	}
 }
-.vc-type-tile {
+.type-tile {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -243,7 +243,7 @@
 			border-color: $border-color;
 			background: $background-white;
 			outline: none;
-			.vc-type-tip {
+			.type-tip {
 				opacity: 1;
 				transform: translate(-50%, 0);
 			}
@@ -260,11 +260,11 @@
 		line-height: 1.35;
 		color: $text-color-faint;
 	}
-	.vc-type-tile-why {
+	.type-tile-why {
 		color: $color-warning;
 	}
 }
-.vc-type-tile-icon {
+.type-tile-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -275,14 +275,14 @@
 	color: $sub-text-color;
 	font-size: 0.9375rem;
 }
-.vc-type-tile-lock {
+.type-tile-lock {
 	position: absolute;
 	top: 0.75rem;
 	right: 0.75rem;
 	font-size: 0.6875rem;
 	color: $text-color-faint;
 }
-.vc-type-enable {
+.type-enable {
 	max-width: 100%;
 	min-width: 0;
 	margin-top: 0.5rem;
@@ -306,7 +306,7 @@
 		cursor: progress;
 	}
 }
-.vc-type-tip {
+.type-tip {
 	position: absolute;
 	bottom: calc(100% + 0.5rem);
 	left: 50%;
@@ -334,7 +334,7 @@
 		color: color-mix(in srgb, $theme-color 55%, $background-white);
 	}
 }
-.vc-chooser-foot {
+.chooser-foot {
 	display: flex;
 	align-items: center;
 	margin: 1.625rem -1.75rem 0;
@@ -355,16 +355,16 @@
 	}
 }
 @media (max-width: 960px) {
-	.vc-type-tiles {
+	.type-tiles {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 @media (max-width: 600px) {
-	.vc-type-big,
-	.vc-type-tiles {
+	.type-big,
+	.type-tiles {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	.vc-type-big {
+	.type-big {
 		grid-template-columns: 1fr;
 	}
 }

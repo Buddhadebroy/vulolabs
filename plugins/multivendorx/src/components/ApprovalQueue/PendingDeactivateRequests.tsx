@@ -138,6 +138,14 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			}}
 			sample={
 				<TableCard
+					title={__(
+						'Stores asking to close',
+						'dc-woocommerce-multi-vendor'
+					)}
+					description={__(
+						'Approve to close the store for good, or reject to keep it open.',
+						'dc-woocommerce-multi-vendor'
+					)}
 					headers={headers}
 					variant="transparent"
 					hideHeader={false}
@@ -167,6 +175,14 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 			}}
 		>
 			<TableCard
+				title={__(
+					'Stores asking to close',
+					'dc-woocommerce-multi-vendor'
+				)}
+				description={__(
+					'Approve to close the store for good, or reject to keep it open.',
+					'dc-woocommerce-multi-vendor'
+				)}
 				headers={headers}
 				variant="transparent"
 				hideHeader={false}

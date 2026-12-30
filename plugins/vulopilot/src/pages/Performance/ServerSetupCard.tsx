@@ -33,18 +33,18 @@ const ServerSetupCard = ({ data, isLoading }: { data: EfficiencyChecksResponse |
 			{isLoading && !data ? (
 				<SkeletonComponent variant="rectangular" height={7} />
 			) : (
-				<ul className="vp-setup-checks">
+				<ul className="setup-checks">
 					{checks.map((check) => (
 						<li key={check.id} className={`is-${check.status.replace('_', '-')}`}>
 							<IconComponent variant="tile" name={(check.icon || 'setting').split(' ')[0]} tone={TONE[check.status] ?? 'neutral'} tileSize="sm" />
 							<div>
 								<strong>
 									{check.title}
-									<span className={`vp-setup-badge is-${check.status.replace('_', '-')}`}>{check.badge}</span>
+									<span className={`setup-badge is-${check.status.replace('_', '-')}`}>{check.badge}</span>
 								</strong>
 								<span>{check.description}</span>
 								{check.technical_details.length > 0 && (
-									<ul className="vp-setup-details">
+									<ul className="setup-details">
 										{check.technical_details.map((detail) => (
 											<li key={detail.label} className={`is-${detail.status}`}>
 												{detail.label}: <b>{detail.value}</b>

@@ -30,7 +30,7 @@
 }
 // ---- Address dropdowns (Settings/fields/AddressFields.tsx): the same type size and height as the text inputs ----
 /* stylelint-disable selector-class-pattern -- react-select's own class names. */
-.admin-main-wrapper .vp-address-field {
+.admin-main-wrapper .address-field {
 	width: 100%;
 	.select-prefix__control {
 		min-height: 2.125rem;
