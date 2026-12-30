@@ -30,8 +30,8 @@ class DeprecatedActionHooks extends \WC_Deprecated_Hooks {
      * @var array
      */
     protected $deprecated_version = array(
-        'quote_set_cart_cookies'      => '6.2.5',
-        'load_premium_catalog_module' => '6.2.5',
+        'quote_set_cart_cookies'      => '6.2.4',
+        'load_premium_catalog_module' => '6.2.4',
     );
 
     /**
