@@ -23,6 +23,7 @@ export const MODULE_GRID_LABELS = {
 			count
 		),
 	clearAll: __('Clear all', 'dc-woocommerce-multi-vendor'),
+	pro: __('Pro', 'dc-woocommerce-multi-vendor'),
 	requires: __('Requires:', 'dc-woocommerce-multi-vendor'),
 	install: __('Install', 'dc-woocommerce-multi-vendor'),
 	requiredPluginsTitle: __('Required plugins missing', 'dc-woocommerce-multi-vendor'),

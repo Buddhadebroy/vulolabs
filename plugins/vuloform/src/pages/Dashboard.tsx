@@ -2,11 +2,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, TypographyComponent, EmptyStateComponent, percentChange } from '@zyra/components';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, TypographyComponent, EmptyStateComponent, percentChange, ListComponent } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
+import type { RowItem } from '@zyra/components';
 import type { UiKitTone as Tone } from '@zyra/components';
 
 /** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
@@ -167,18 +168,15 @@ const TrendChart = ({ series }: { series: Point[] }) => {
 };
 
 /** One row of "Needs you" / "Get more from VuloForm": icon, a line of text, its action. */
-const ActionRow = ({ icon, tone, title, text, cta }: Omit<Action, 'id'>) => (
-	<li>
-		<IconComponent variant="tile" name={icon} tone={tone} />
-		<a className="zyra-list-main" href={cta.href}>
-			<strong>{title}</strong>
-			<span>{text}</span>
-		</a>
-		<a className="zyra-chip-link" href={cta.href}>
-			{cta.label}
-		</a>
-	</li>
-);
+const actionRow = ({ id, icon, tone, title, text, cta }: Action): RowItem => ({
+	id,
+	icon,
+	tone,
+	title,
+	desc: text,
+	href: cta.href,
+	link: cta,
+});
 
 /**
  * Dashboard: what needs doing first, then how the forms are doing. Laid out like VuloCart's and
@@ -488,21 +486,13 @@ const Dashboard = () => {
 									</EmptyStateComponent>
 								)}
 								{needs.length > 0 && (
-									<ul className="zyra-list">
-										{needs.map(({ id, ...item }) => (
-											<ActionRow key={id} {...item} />
-										))}
-									</ul>
+									<ListComponent variant="rows" items={needs.map(actionRow)} />
 								)}
 							</CardComponent>
 							<CardComponent title={__('Get more from VuloForm', 'vuloform')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vuloform')}>
 								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{ideas.length > 0 && (
-									<ul className="zyra-list">
-										{ideas.map(({ id, ...item }) => (
-											<ActionRow key={id} {...item} />
-										))}
-									</ul>
+									<ListComponent variant="rows" items={ideas.map(actionRow)} />
 								)}
 							</CardComponent>
 						</div>
@@ -597,23 +587,22 @@ const Dashboard = () => {
 									</EmptyStateComponent>
 								)}
 								{overview && overview.top_forms.length > 0 && (
-									<ul className="zyra-list">
-										{overview.top_forms.map((form) => (
-											<li key={form.id}>
-												<IconComponent variant="tile" name="form" tone="primary" tileSize="sm" />
-												<a className="zyra-list-main" href={tabUrl(`submissions&form=${form.id}`)}>
-													<strong>{form.title}</strong>
-													<span>
-														{sprintf(
-															/* translators: %d: number of submissions. */
-															_n('%d submission', '%d submissions', form.count, 'vuloform'),
-															form.count
-														)}
-													</span>
-												</a>
-											</li>
-										))}
-									</ul>
+									<ListComponent
+										variant="rows"
+										items={overview.top_forms.map((form) => ({
+											id: form.id,
+											icon: 'form',
+											tone: 'primary',
+											tileSize: 'sm',
+											title: form.title,
+											desc: sprintf(
+												/* translators: %d: number of submissions. */
+												_n('%d submission', '%d submissions', form.count, 'vuloform'),
+												form.count
+											),
+											href: tabUrl(`submissions&form=${form.id}`),
+										}))}
+									/>
 								)}
 							</CardComponent>
 						</div>

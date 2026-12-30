@@ -48,6 +48,7 @@ const PluginModules: React.FC = () => (
 							count
 						),
 					clearAll: __('Clear all', 'woocommerce-catalog-enquiry'),
+					pro: __('Pro', 'woocommerce-catalog-enquiry'),
 					requires: __('Requires:', 'woocommerce-catalog-enquiry'),
 					install: __('Install', 'woocommerce-catalog-enquiry'),
 					requiredPluginsTitle: __('Required plugins missing', 'woocommerce-catalog-enquiry'),

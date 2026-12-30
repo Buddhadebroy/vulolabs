@@ -2,13 +2,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, IconComponent, BadgeComponent, TypographyComponent, EmptyStateComponent, percentChange } from '@zyra/components';
+import { AnalyticsComponent, ColumnComponent, ContainerComponent, NavigatorHeaderComponent, CardComponent, SkeletonComponent, BadgeComponent, TypographyComponent, EmptyStateComponent, percentChange, ListComponent } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { apiGet } from '../services/api';
 import { errorMessage } from '../services/notify';
 import { errorHelp } from '../services/errorHelp';
 import { goToTab, settingsUrl, tabUrl } from '../services/types';
 import type { Failure } from '../services/errorHelp';
+import type { RowItem } from '@zyra/components';
 import type { UiKitStatus as Status, UiKitTone as Tone } from '@zyra/components';
 
 /** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
@@ -186,21 +187,18 @@ const TrendChart = ({ series, metric }: { series: Point[]; metric: 'email' | 'sm
 };
 
 /** One row of "Needs you" / "Get more from VuloMail": icon, a line of text, its action. */
-const ActionRow = ({ icon, tone, title, text, cta }: { icon: string; tone: Tone; title: ReactNode; text: string; cta: { label: string; href: string } }) => (
-	<li>
-		<IconComponent variant="tile" name={icon} tone={tone} />
-		<a className="zyra-list-main" href={cta.href}>
-			<strong>{title}</strong>
-			<span>{text}</span>
-		</a>
-		<a className="zyra-chip-link" href={cta.href}>
-			{cta.label}
-		</a>
-	</li>
-);
+const actionRow = ({ id, icon, tone, title, text, cta }: { id: string; icon: string; tone: Tone; title: ReactNode; text: string; cta: { label: string; href: string } }): RowItem => ({
+	id,
+	icon,
+	tone,
+	title,
+	desc: text,
+	href: cta.href,
+	link: cta,
+});
 
 /** One channel's state in the Channels card. */
-const ChannelRow = ({ channel, state, icon }: { channel: 'email' | 'sms'; state: ChannelState; icon: string }) => {
+const channelRow = (channel: 'email' | 'sms', state: ChannelState, icon: string): RowItem => {
 	let status: Status = 'good';
 	let word = __('Working', 'vulomail');
 	let text = state.backup
@@ -232,16 +230,15 @@ const ChannelRow = ({ channel, state, icon }: { channel: 'email' | 'sms'; state:
 				: __('Add an SMS gateway to start sending.', 'vulomail');
 	}
 
-	return (
-		<li>
-			<IconComponent variant="tile" name={icon} tone={'email' === channel ? 'green' : 'blue'} />
-			<a className="zyra-list-main" href={settingsUrl(channel)}>
-				<strong>{'email' === channel ? __('Email', 'vulomail') : __('SMS', 'vulomail')}</strong>
-				<span>{text}</span>
-			</a>
-			<BadgeComponent variant="pill" color={status}>{word}</BadgeComponent>
-		</li>
-	);
+	return {
+		id: channel,
+		icon,
+		tone: 'email' === channel ? 'green' : 'blue',
+		title: 'email' === channel ? __('Email', 'vulomail') : __('SMS', 'vulomail'),
+		desc: text,
+		href: settingsUrl(channel),
+		action: <BadgeComponent variant="pill" color={status}>{word}</BadgeComponent>,
+	};
 };
 
 const Dashboard = () => {
@@ -559,21 +556,13 @@ const Dashboard = () => {
 									</EmptyStateComponent>
 								)}
 								{needs.length > 0 && (
-									<ul className="zyra-list">
-										{needs.map(({ id, ...item }) => (
-											<ActionRow key={id} {...item} />
-										))}
-									</ul>
+									<ListComponent variant="rows" items={needs.map(actionRow)} />
 								)}
 							</CardComponent>
 							<CardComponent title={__('Get more from VuloMail', 'vulomail')} titleIcon="analytics" desc={__('What would make the biggest difference next.', 'vulomail')}>
 								{!overview && <SkeletonComponent variant="rectangular" height={7} />}
 								{ideas.length > 0 && (
-									<ul className="zyra-list">
-										{ideas.map(({ id, ...item }) => (
-											<ActionRow key={id} {...item} />
-										))}
-									</ul>
+									<ListComponent variant="rows" items={ideas.map(actionRow)} />
 								)}
 							</CardComponent>
 						</div>
@@ -671,10 +660,10 @@ const Dashboard = () => {
 
 							<CardComponent title={__('Sending through', 'vulomail')} titleIcon="link" link={{ label: __('Settings', 'vulomail'), href: settingsUrl('email') }}>
 								{email && sms ? (
-									<ul className="zyra-list">
-										<ChannelRow channel="email" state={email} icon="mail" />
-										<ChannelRow channel="sms" state={sms} icon="send" />
-									</ul>
+									<ListComponent
+										variant="rows"
+										items={[channelRow('email', email, 'mail'), channelRow('sms', sms, 'send')]}
+									/>
 								) : (
 									<SkeletonComponent variant="rectangular" height={7} />
 								)}

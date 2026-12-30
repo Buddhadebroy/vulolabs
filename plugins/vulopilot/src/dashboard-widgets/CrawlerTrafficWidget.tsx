@@ -6,7 +6,7 @@ import { getApiLink, getApiResponse } from '@zyra/core';
 import DashboardWidget from './DashboardWidget';
 import { formatWpDate } from '../services/formatWpDate';
 import { WidgetProps } from './types';
-import { IconComponent, BadgeComponent } from '@zyra/components';
+import { BadgeComponent, ListComponent } from '@zyra/components';
 
 interface BotLastSeen {
 	bot_name: string;
@@ -78,27 +78,29 @@ const CrawlerTrafficWidget: React.FC<WidgetProps> = ({ onHide, isCustomizing }) 
 				<span>{_n('visit from AI crawlers', 'visits from AI crawlers', visits, 'vulopilot')}</span>
 			</div>
 
-			<ul className="zyra-list">
-				{rows.map((bot) => (
-					<li key={bot.bot_name}>
-						<IconComponent variant="tile" name="ai" tone={bot.last_seen_at ? 'primary' : 'neutral'} tileSize="sm" />
-						<div className="zyra-list-main">
-							<strong>{bot.bot_name}</strong>
-						</div>
-						{bot.last_seen_at ? (
-							<span className="list-meta">
-								{sprintf(
-									/* translators: %s: date the crawler was last seen. */
-									__('Last seen %s', 'vulopilot'),
-									formatWpDate(bot.last_seen_at)
-								)}
-							</span>
-						) : (
-							<BadgeComponent variant="pill" color="off">{__('Not seen yet', 'vulopilot')}</BadgeComponent>
-						)}
-					</li>
-				))}
-			</ul>
+			<ListComponent
+				variant="rows"
+				items={rows.map((bot) => ({
+					id: bot.bot_name,
+					icon: 'ai',
+					tone: bot.last_seen_at ? 'primary' : 'neutral',
+					tileSize: 'sm',
+					title: bot.bot_name,
+					action: bot.last_seen_at ? (
+						<span className="list-meta">
+							{sprintf(
+								/* translators: %s: date the crawler was last seen. */
+								__('Last seen %s', 'vulopilot'),
+								formatWpDate(bot.last_seen_at)
+							)}
+						</span>
+					) : (
+						<BadgeComponent variant="pill" color="off">
+							{__('Not seen yet', 'vulopilot')}
+						</BadgeComponent>
+					),
+				}))}
+			/>
 
 			{hasVisits && pages.length > 0 && (
 				<div className="crawler-pages">

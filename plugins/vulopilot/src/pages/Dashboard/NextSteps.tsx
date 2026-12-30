@@ -2,7 +2,8 @@
 import React, { useState } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { NoticeManager, CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
+import { NoticeManager, CardComponent, ListComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
+import type { IssueSeverity } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
@@ -175,24 +176,21 @@ const NextSteps: React.FC<{
 			)}
 
 			{!isLoading && !isEmpty && (
-				<ol className="step-list">
-					{shownApprovals.map((row) => (
-						<li key={`approval-${row.id}`} className="step-item is-approval">
-							<span className="step-mark" aria-hidden="true">
-								<i className="adminfont-approval" />
-							</span>
-							<div className="step-main">
-								<em className="step-sev">{__('Needs your approval', 'vulopilot')}</em>
-								<strong>{humanize(row.action_id)}</strong>
-								<span>
-									{sprintf(
-										/* translators: %s: date the AI asked for approval. */
-										__('AI change waiting for your OK · asked %s', 'vulopilot'),
-										formatWpDate(row.created_at)
-									)}
-								</span>
-							</div>
-							<div className="step-actions">
+				<ListComponent
+					variant="issue"
+					items={[
+						...shownApprovals.map((row) => ({
+							id: `approval-${row.id}`,
+							severity: 'approval' as const,
+							severityLabel: __('Needs your approval', 'vulopilot'),
+							icon: 'approval',
+							title: humanize(row.action_id),
+							desc: sprintf(
+								/* translators: %s: date the AI asked for approval. */
+								__('AI change waiting for your OK · asked %s', 'vulopilot'),
+								formatWpDate(row.created_at)
+							),
+							action: (
 								<ButtonInput
 									buttons={[
 										{
@@ -209,47 +207,31 @@ const NextSteps: React.FC<{
 										},
 									]}
 								/>
-							</div>
-						</li>
-					))}
+							),
+						})),
+						...shownIssues.map((group) => {
+							const href = `?page=vulopilot${getCategoryTabHash(group.category)}`;
+							const detail = summarize(group.sample?.description);
 
-					{shownIssues.map((group) => {
-						const severity = SEVERITY[group.severity] ?? SEVERITY.info;
-						const href = `?page=vulopilot${getCategoryTabHash(group.category)}`;
-						const detail = summarize(group.sample?.description);
-
-						return (
-							<li key={`${group.scanner_id}-${group.category}`} className={`step-item is-${group.severity}`}>
-								<span className="step-mark" aria-hidden="true">
-									<i className={`adminfont-${isUrgent(group) ? 'error' : 'info'}`} />
-								</span>
-								<a className="step-main" href={href}>
-									<em className="step-sev">{severity}</em>
-									<strong>{group.label}</strong>
-									<span>
+							return {
+								id: `${group.scanner_id}-${group.category}`,
+								severity: group.severity as IssueSeverity,
+								severityLabel: SEVERITY[group.severity] ?? SEVERITY.info,
+								title: group.label,
+								desc: (
+									<>
 										<b>{formatAffected(group.count, group.object_type)}</b>
 										{detail && ` · ${detail}`}
-									</span>
-								</a>
-								<div className="step-actions">
-									<a className={`step-cta${group.fix_action_id ? ' is-ai' : ''}`} href={href}>
-										{group.fix_action_id ? (
-											<>
-												<i className="adminfont-ai" aria-hidden="true" />
-												{__('Fix with AI', 'vulopilot')}
-											</>
-										) : (
-											<>
-												{__('Review', 'vulopilot')}
-												<i className="adminfont-arrow-right" aria-hidden="true" />
-											</>
-										)}
-									</a>
-								</div>
-							</li>
-						);
-					})}
-				</ol>
+									</>
+								),
+								href,
+								link: group.fix_action_id
+									? { label: __('Fix with AI', 'vulopilot'), href, icon: 'ai', primary: true }
+									: { label: __('Review', 'vulopilot'), href },
+							};
+						}),
+					]}
+				/>
 			)}
 
 			{!isLoading && (hiddenCount > 0 || openTotal > shownIssues.length) && (

@@ -1,7 +1,7 @@
 /* global vulopilotAppLocalizer */
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent } from '@zyra/components';
+import { CardComponent, ListComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 import type { HistoryRow } from '../../services/historyTypes';
@@ -24,32 +24,28 @@ const ActivityFeed: React.FC = () => {
 			desc={__('Scans, fixes and AI actions, newest first.', 'vulopilot')}
 			link={{ label: __('History', 'vulopilot'), href: historyUrl() }}
 		>
-			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
 				<p className="rail-note">{__('Nothing yet. Scans, fixes and AI actions show up here as they happen.', 'vulopilot')}</p>
 			)}
 
-			{data.length > 0 && (
-				<ol className="feed">
-					{data.map((row) => {
+			{(isLoading || data.length > 0) && (
+				<ListComponent
+					variant="activity"
+					layout="feed"
+					loading={isLoading}
+					items={data.map((row) => {
 						const look = LOOK[row.category] ?? LOOK.scan;
-						const flagged = 'critical' === row.severity || 'high' === row.severity;
 
-						return (
-							<li key={row.id} className={flagged ? 'is-flagged' : ''}>
-								<span className="feed-dot" aria-hidden="true">
-									<i className={`adminfont-${look.icon}`} />
-								</span>
-								<a href={historyUrl(row.id)}>
-									<strong>{row.message}</strong>
-									<span>
-										{look.label} · {formatWpDate(row.created_at)}
-									</span>
-								</a>
-							</li>
-						);
+						return {
+							id: String(row.id),
+							icon: look.icon,
+							title: row.message,
+							desc: look.label,
+							timestamp: formatWpDate(row.created_at),
+							href: historyUrl(row.id),
+						};
 					})}
-				</ol>
+				/>
 			)}
 		</CardComponent>
 	);

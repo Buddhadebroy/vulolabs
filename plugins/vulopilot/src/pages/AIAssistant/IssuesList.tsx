@@ -3,7 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
-import { CardComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
+import { CardComponent, ListComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
+import type { IssueSeverity } from '@zyra/components';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import {
 	CATEGORY_LABELS,
@@ -340,45 +341,23 @@ const IssuesList: React.FC<IssuesListProps> = ({
 		);
 	} else {
 		body = (
-			<ul className={`issue-list${loading ? ' is-loading' : ''}`}>
-				{rows.map((group) => {
-					const key = groupKey(group);
-					const isActive = shownGroup ? key === groupKey(shownGroup) : false;
-					const detail = summarize(group.sample?.description);
-
-					return (
-						<li key={key}>
-							<ButtonInput unstyled
-								type="button"
-								className={`issue-row is-${group.severity}${isActive ? ' is-active' : ''}`}
-								aria-pressed={isActive}
-								onClick={() => selectGroup(group)}
-							>
-								<span className="issue-mark" aria-hidden="true">
-									<i className={`adminfont-${glyphFor(group)}`} />
-								</span>
-								<span className="issue-main">
-									<span className="issue-meta">
-										<em>{SEVERITY[group.severity] ?? SEVERITY.info}</em>
-										<span aria-hidden="true">·</span>
-										{CATEGORY_LABELS[group.category] ?? group.category}
-										{group.fix_action_id && (
-											<span className="issue-ai">
-												<i className="adminfont-ai" aria-hidden="true" />
-												{__('AI fix', 'vulopilot')}
-											</span>
-										)}
-									</span>
-									<strong>{group.label}</strong>
-									{detail && <span className="issue-desc">{detail}</span>}
-								</span>
-								<span className="issue-count">{formatAffected(group.count, group.object_type)}</span>
-								<i className="adminfont-arrow-right issue-go" aria-hidden="true" />
-							</ButtonInput>
-						</li>
-					);
-				})}
-			</ul>
+			<ListComponent
+				variant="issue"
+				loading={loading}
+				items={rows.map((group) => ({
+					id: groupKey(group),
+					severity: group.severity as IssueSeverity,
+					severityLabel: SEVERITY[group.severity] ?? SEVERITY.info,
+					meta: CATEGORY_LABELS[group.category] ?? group.category,
+					tag: group.fix_action_id ? { label: __('AI fix', 'vulopilot'), icon: 'ai' } : undefined,
+					icon: glyphFor(group),
+					title: group.label,
+					desc: summarize(group.sample?.description),
+					count: formatAffected(group.count, group.object_type),
+					active: !!shownGroup && groupKey(group) === groupKey(shownGroup),
+					onClick: () => selectGroup(group),
+				}))}
+			/>
 		);
 	}
 

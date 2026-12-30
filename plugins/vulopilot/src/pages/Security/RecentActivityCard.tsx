@@ -1,6 +1,6 @@
 /* global vulopilotAppLocalizer */
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent } from '@zyra/components';
+import { CardComponent, ListComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { dayLabel, rowTime, rowTitle, toHistoryRow } from '../../services/historyTypes';
 
@@ -17,25 +17,22 @@ const EVENT_TYPES = ['scan.completed.security', 'security.alert', 'security.new_
 const IN_HISTORY = ['scan.completed', 'scan.completed.security'];
 
 /** "Found 2 issues" / "Nothing found" for a scan row; the message itself for anything else. */
-const outcome = (row: ActivityLogRow): { text: string; flagged: boolean } => {
+const outcome = (row: ActivityLogRow): string => {
 	const found = /with (\d+) finding/.exec(row.message);
 
 	if (!found) {
-		return { text: row.message, flagged: 'security.alert' === row.event_type };
+		return row.message;
 	}
 
 	const count = Number(found[1]);
 
-	return {
-		text: count
-			? sprintf(
-					/* translators: %d: number of findings. */
-					_n('Found %d issue', 'Found %d issues', count, 'vulopilot'),
-					count
-			  )
-			: __('Nothing found', 'vulopilot'),
-		flagged: count > 0,
-	};
+	return count
+		? sprintf(
+				/* translators: %d: number of findings. */
+				_n('Found %d issue', 'Found %d issues', count, 'vulopilot'),
+				count
+		  )
+		: __('Nothing found', 'vulopilot');
 };
 
 /** The latest security events (`GET /activity-logs`): checks that ran and alerts, newest first. */
@@ -54,33 +51,28 @@ const RecentActivityCard = () => {
 			desc={__('Security checks and alerts, newest first.', 'vulopilot')}
 			link={{ label: __('History', 'vulopilot'), href: historyUrl() }}
 		>
-			{isLoading && <SkeletonComponent variant="rectangular" height={3} />}
 			{!isLoading && 0 === data.length && (
 				<p className="rail-note">{__('Nothing yet. Security checks and alerts show up here as they happen.', 'vulopilot')}</p>
 			)}
 
-			{data.length > 0 && (
-				<ol className="feed">
-					{data.map((row) => {
-						const result = outcome(row);
+			{(isLoading || data.length > 0) && (
+				<ListComponent
+					variant="activity"
+					layout="feed"
+					loading={isLoading}
+					items={data.map((row) => {
 						const isScan = row.event_type.startsWith('scan.');
 
-						return (
-							<li key={row.id} className={result.flagged ? 'is-flagged' : ''}>
-								<span className="feed-dot" aria-hidden="true">
-									<i className={`adminfont-${isScan ? 'scan' : 'security'}`} />
-								</span>
-								<a href={historyUrl(IN_HISTORY.includes(row.event_type) ? row.id : undefined)}>
-									<strong>{isScan ? rowTitle(toHistoryRow(row)) : row.message}</strong>
-									<span>
-										{isScan ? `${result.text} · ` : ''}
-										{dayLabel(row.created_at)}, {rowTime(row.created_at)}
-									</span>
-								</a>
-							</li>
-						);
+						return {
+							id: String(row.id),
+							icon: isScan ? 'scan' : 'security',
+							title: isScan ? rowTitle(toHistoryRow(row)) : row.message,
+							desc: isScan ? outcome(row) : undefined,
+							timestamp: `${dayLabel(row.created_at)}, ${rowTime(row.created_at)}`,
+							href: historyUrl(IN_HISTORY.includes(row.event_type) ? row.id : undefined),
+						};
 					})}
-				</ol>
+				/>
 			)}
 		</CardComponent>
 	);

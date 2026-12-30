@@ -1,7 +1,7 @@
 /* global vulopilotAppLocalizer */
 import React, { useEffect, useRef, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PopupComponent, CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
+import { PopupComponent, CardComponent, SkeletonComponent, ButtonInput, ListComponent } from '@zyra/components';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { useApiList } from '../../services/useApiList';
 import { ChatMarkdown } from '../../components/ChatMarkdown';
@@ -104,19 +104,19 @@ const RecentConversationsCard: React.FC<{
 			)}
 
 			{data.length > 0 && (
-				<ul className="zyra-list chats">
-					{data.map((row) => (
-						<li key={row.id} className={activeId === row.id ? 'is-active' : ''}>
-							<ButtonInput unstyled
-								type="button"
-								className="zyra-list-main"
-								onClick={() => onSelectConversation(row.id)}
-								aria-current={activeId === row.id ? 'true' : undefined}
-							>
-								<strong>{row.title}</strong>
-								<span>{activeId === row.id ? __('Open now', 'vulopilot') : timeAgo(row.updated_at)}</span>
-							</ButtonInput>
-							<ButtonInput unstyled
+				<ListComponent
+					variant="rows"
+					className="chats"
+					items={data.map((row) => ({
+						id: row.id,
+						className: activeId === row.id ? 'is-active' : '',
+						title: row.title,
+						desc: activeId === row.id ? __('Open now', 'vulopilot') : timeAgo(row.updated_at),
+						onClick: () => onSelectConversation(row.id),
+						current: activeId === row.id,
+						action: (
+							<ButtonInput
+								unstyled
 								type="button"
 								className="icon-btn"
 								onClick={() => openPreview(row)}
@@ -128,9 +128,9 @@ const RecentConversationsCard: React.FC<{
 							>
 								<i className="adminfont-eye" aria-hidden="true" />
 							</ButtonInput>
-						</li>
-					))}
-				</ul>
+						),
+					}))}
+				/>
 			)}
 
 			<PopupComponent

@@ -25,7 +25,16 @@ class Status {
      */
     public static function get_system_info() {
 
-        // Core debug data.
+        // Core debug data. A REST request does not load the admin files its functions come from.
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/misc.php';
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        require_once ABSPATH . 'wp-admin/includes/update.php';
+
+        if ( ! class_exists( 'WP_Site_Health' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/class-wp-site-health.php';
+        }
+
         if ( ! class_exists( 'WP_Debug_Data' ) ) {
             require_once ABSPATH . 'wp-admin/includes/class-wp-debug-data.php';
         }

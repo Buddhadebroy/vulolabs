@@ -42,36 +42,6 @@ const invoiceTaxDetailsField = {
 		'Give customers a fair way to share feedback! Define what they rate, like product/listing quality, delivery, or service. You’ll start with five default parameters that can be edited or removed, but make sure at least three stay active for balanced, detailed reviews.',
 		'dc-woocommerce-multi-vendor'
 	),
-	modal: [
-		{
-			id: '1',
-			label: __('VAT / Tax number', 'dc-woocommerce-multi-vendor'),
-			desc: __('DE987654321', 'dc-woocommerce-multi-vendor'),
-			isCustom: true,
-			disableBtn: true,
-		},
-		{
-			id: '2',
-			label: __('Marketplace tax ID', 'dc-woocommerce-multi-vendor'),
-			desc: __('GB123456789', 'dc-woocommerce-multi-vendor'),
-			isCustom: true,
-			disableBtn: true,
-		},
-		{
-			id: '3',
-			label: __('Marketplace registration number', 'dc-woocommerce-multi-vendor'),
-			desc: __('GB123456789', 'dc-woocommerce-multi-vendor'),
-			isCustom: true,
-			disableBtn: true,
-		},
-		{
-			id: '4',
-			label: __('Company registration number', 'dc-woocommerce-multi-vendor'),
-			desc: __('GB123456789', 'dc-woocommerce-multi-vendor'),
-			isCustom: true,
-			disableBtn: true,
-		},
-	],
 	addNewBtn: true,
 	addNewTemplate: {
 		label: __('New Tax Detail', 'dc-woocommerce-multi-vendor'),
@@ -83,6 +53,37 @@ const invoiceTaxDetailsField = {
 		},
 	},
 };
+
+// Shown until tax details are saved. Same ids as the rows Pro saves on install.
+const DEFAULT_TAX_DETAILS = {
+	'vat-tax-number': {
+		title: __('VAT / Tax number', 'dc-woocommerce-multi-vendor'),
+		description: 'DE987654321',
+		isCustom: true,
+		disableBtn: true,
+	},
+	'marketplace-tax-id': {
+		title: __('Marketplace tax ID', 'dc-woocommerce-multi-vendor'),
+		description: 'GB123456789',
+		isCustom: true,
+		disableBtn: true,
+	},
+	'marketplace-registration-number': {
+		title: __('Marketplace registration number', 'dc-woocommerce-multi-vendor'),
+		description: 'GB123456789',
+		isCustom: true,
+		disableBtn: true,
+	},
+	'company-registration-number': {
+		title: __('Company registration number', 'dc-woocommerce-multi-vendor'),
+		description: 'GB123456789',
+		isCustom: true,
+		disableBtn: true,
+	},
+};
+
+// The rows come from the saved value alone, so a deleted row stays deleted.
+const NO_FIXED_TAX_DETAILS: [] = [];
 
 const COLOR_PALETTES = [
 	{
@@ -186,7 +187,7 @@ const getDefaultColors = (paletteKey = DEFAULT_COLOR_PALETTE) => {
 
 // Default templates for each invoice type
 const DEFAULT_TEMPLATES = {
-	customer: 'order_invoice_default',
+	customer: 'order_default',
 	admin: 'commission_default',
 	membership: 'membership_invoice_default',
 	packing: 'packing_slip_default',
@@ -284,6 +285,10 @@ const Invoice: React.FC = () => {
 			admin_template: ensureTemplateDefaults(savedData.admin_template, defaultData.admin_template),
 			membership_template: ensureTemplateDefaults(savedData.membership_template, defaultData.membership_template),
 			packing_template: ensureTemplateDefaults(savedData.packing_template, defaultData.packing_template),
+			invoice_tax_details:
+				Object.keys(savedData.invoice_tax_details || {}).length > 0
+					? savedData.invoice_tax_details
+					: DEFAULT_TAX_DETAILS,
 		};
 	});
 
@@ -354,7 +359,7 @@ const Invoice: React.FC = () => {
 											'multivendorx_order_invoice',
 											[
 												{
-													key: 'order_invoice_default',
+													key: 'order_default',
 													label: 'Default',
 													preview: orderInvoiceDefault,
 													component: orderInvoiceDefault,
@@ -773,8 +778,8 @@ const Invoice: React.FC = () => {
 						>
 							<ExpandablePanelInput
 								name={invoiceTaxDetailsField.key}
-								methods={invoiceTaxDetailsField.modal}
-								value={formData.invoice_tax_details || []}
+								methods={NO_FIXED_TAX_DETAILS}
+								value={formData.invoice_tax_details}
 								onChange={(val) => handleChange('invoice_tax_details', val)}
 								canAccess={true}
 								min={invoiceTaxDetailsField.min}

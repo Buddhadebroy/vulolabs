@@ -2,7 +2,7 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { SettingToggle, CardComponent, SkeletonComponent, IconComponent } from '@zyra/components';
+import { SettingToggle, CardComponent, SkeletonComponent, ListComponent } from '@zyra/components';
 
 import { useApiList } from '../../services/useApiList';
 import type { UiKitTone as Tone } from '@zyra/components';
@@ -103,34 +103,33 @@ const AutopilotCard: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
 			)}
 
 			{rows.length > 0 && (
-				<ul className="zyra-list autopilot">
-					{rows.map(({ trigger, icon, tone, desc, row }) => {
+				<ListComponent
+					variant="rows"
+					className="autopilot"
+					items={rows.map(({ trigger, icon, tone, desc, row }) => {
 						const isOn = 'enabled' === row.status;
-
-						return (
-							<li key={trigger} className={isOn ? '' : 'is-off'}>
-								<IconComponent variant="tile" name={icon} tone={isOn ? tone : 'neutral'} tileSize="sm" />
-								<div className="zyra-list-main">
-									<strong>{row.name}</strong>
-									<span>
-										{isOn
-											? desc
-											: __(
-													'Off - turn on to let VuloPilot handle this.',
-													'vulopilot'
-												)}
-									</span>
-								</div>
+				
+						return {
+							id: trigger,
+							className: isOn ? '' : 'is-off',
+							icon,
+							tone: isOn ? tone : 'neutral',
+							tileSize: 'sm',
+							title: row.name,
+							desc: isOn
+								? desc
+								: __('Off - turn on to let VuloPilot handle this.', 'vulopilot'),
+							action: (
 								<SettingToggle
 									label={false}
 									checked={isOn}
 									onChange={() => toggle(row)}
 									ariaLabel={row.name}
 								/>
-							</li>
-						);
+							),
+						};
 					})}
-				</ul>
+				/>
 			)}
 
 			{!vulopilotAppLocalizer.is_data_populated && (

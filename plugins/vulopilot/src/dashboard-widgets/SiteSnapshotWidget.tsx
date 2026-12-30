@@ -7,7 +7,7 @@ import { useGeoScore } from '../pages/GEO/useGeoScore';
 import type { GeoSignalScore } from '../pages/GEO/useGeoScore';
 import type { EntitiesResponse } from '../pages/GEO/SchemaKnowledge/KnowledgeGraphSection';
 import { WidgetProps } from './types';
-import { scoreTone } from '@zyra/components';
+import { AnalyticsComponent, EmptyStateComponent, scoreTone } from '@zyra/components';
 
 /** Same gate BusinessProfileCard.tsx uses. */
 const isKnowledgeGraphActive = () => vulopilotAppLocalizer.active_modules?.includes('knowledge-graph') ?? false;
@@ -201,54 +201,38 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 							</a>
 						)}
 					</header>
-					<ul className="signal-list">
-						{signals.map((signal) => {
-							const value = 'score' === signal.kind ? signal.data?.score ?? null : signal.data?.open_count ?? null;
-							const measured = null !== value;
-							const tone = !measured
-								? 'off'
-								: 'score' === signal.kind
-									? scoreTone(value)
-									: 0 === value
-										? 'green'
-										: 'amber';
-							const needsWork = measured && ('score' === signal.kind ? value < 70 : value > 0);
+					<AnalyticsComponent
+						variant="signal"
+						ariaLabel={__('How AI engines read your site', 'vulopilot')}
+						data={signals.map((signal) => {
+							const isScore = 'score' === signal.kind;
+							const value = (isScore ? signal.data?.score : signal.data?.open_count) ?? null;
 
-							return (
-								<li key={signal.key} className={`signal is-${tone}`}>
-									<span className="signal-label">{signal.label}</span>
-									<span className="signal-value">
-										{measured ? value : '-'}
-										{measured && 'score' === signal.kind && <small>/100</small>}
-										{measured && 'count' === signal.kind && (
-											<small>{_n('open', 'open', value as number, 'vulopilot')}</small>
-										)}
-									</span>
-									{'score' === signal.kind && (
-										<span className="signal-bar" aria-hidden="true">
-											<i style={{ width: `${measured ? Math.max(0, Math.min(100, value as number)) : 0}%` }} />
-										</span>
-									)}
-									<span className="signal-hint">
-										{measured ? signal.hint : __('Not measured yet. Run a scan to check.', 'vulopilot')}
-									</span>
-									{needsWork ? (
-										<a className="signal-cta" href={GEO_PAGE}>
-											{signal.action}
-											<i className="adminfont-arrow-right" aria-hidden="true" />
-										</a>
-									) : (
-										measured && (
-											<span className="signal-ok">
-												<i className="adminfont-check" aria-hidden="true" />
-												{__('Looks good', 'vulopilot')}
-											</span>
-										)
-									)}
-								</li>
-							);
+							if (null === value) {
+								return {
+									text: signal.label,
+									number: '-',
+									progress: isScore ? 0 : undefined,
+									desc: __('Not measured yet. Run a scan to check.', 'vulopilot'),
+								};
+							}
+
+							const countTone = 0 === value ? 'green' : 'amber';
+							const needsWork = isScore ? value < 70 : value > 0;
+
+							return {
+								text: signal.label,
+								number: value,
+								unit: isScore ? '/100' : _n('open', 'open', value, 'vulopilot'),
+								progress: isScore ? value : undefined,
+								colorClass: isScore ? scoreTone(value) : countTone,
+								desc: signal.hint,
+								link: needsWork ? GEO_PAGE : undefined,
+								linkText: signal.action,
+								okText: __('Looks good', 'vulopilot'),
+							};
 						})}
-					</ul>
+					/>
 				</section>
 
 				{/* Business identity */}
@@ -271,17 +255,19 @@ const SiteSnapshotWidget: React.FC<WidgetProps> = ({ summary, isLoading, onHide,
 					</header>
 
 					{!graphActive && (
-						<div className="profile-prompt">
-							<i className="adminfont-knowledge-graph" aria-hidden="true" />
-							<span>
-								<strong>{__('Let VuloPilot find your business identity', 'vulopilot')}</strong>
-								{__('Turn on Knowledge Graph to detect your organization, locations, services and people from your content.', 'vulopilot')}
-							</span>
-							<a className="signal-cta" href={page('settings&subtab=modules&module=knowledge-graph')}>
-								{__('Turn on', 'vulopilot')}
-								<i className="adminfont-arrow-right" aria-hidden="true" />
-							</a>
-						</div>
+						<EmptyStateComponent
+							variant="prompt"
+							icon="knowledge-graph"
+							title={__('Let VuloPilot find your business identity', 'vulopilot')}
+							action={
+								<a href={page('settings&subtab=modules&module=knowledge-graph')}>
+									{__('Turn on', 'vulopilot')}
+									<i className="adminfont-arrow-right" aria-hidden="true" />
+								</a>
+							}
+						>
+							{__('Turn on Knowledge Graph to detect your organization, locations, services and people from your content.', 'vulopilot')}
+						</EmptyStateComponent>
 					)}
 
 					{graphActive && !entities && <p className="profile-note">{__('Reading your business details…', 'vulopilot')}</p>}

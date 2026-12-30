@@ -1,6 +1,6 @@
 import React from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
+import { CardComponent, SkeletonComponent, ButtonInput, ListComponent } from '@zyra/components';
 import { useApiList } from '../../services/useApiList';
 import { formatAffected } from '../../components/Issues/issuesTypes';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
@@ -46,19 +46,21 @@ const IssueStartersCard: React.FC<{
 			)}
 
 			{data.length > 0 && (
-				<ul className="zyra-list starters">
-					{data.map((group) => (
-						<li key={`${group.scanner_id}-${group.category}`} className={`is-${group.severity}`}>
-							<span className="starter-mark" aria-hidden="true" />
-							<ButtonInput unstyled type="button" className="zyra-list-main" onClick={() => onShow(group)}>
-								<strong>{group.label}</strong>
-								<span>
-									{SEVERITY[group.severity] ?? SEVERITY.info} · {formatAffected(group.count, group.object_type)}
-								</span>
-							</ButtonInput>
+				<ListComponent
+					variant="rows"
+					className="starters"
+					items={data.map((group) => ({
+						id: `${group.scanner_id}-${group.category}`,
+						className: `is-${group.severity}`,
+						media: <span className="starter-mark" aria-hidden="true" />,
+						title: group.label,
+						desc: `${SEVERITY[group.severity] ?? SEVERITY.info} · ${formatAffected(group.count, group.object_type)}`,
+						onClick: () => onShow(group),
+						action: (
 							<ButtonInput
 								type="button"
-								color="secondary" className="ask pill"
+								color="secondary"
+								className="ask pill"
 								disabled={disabled}
 								onClick={() => onAsk(group)}
 								aria-label={sprintf(
@@ -70,9 +72,9 @@ const IssueStartersCard: React.FC<{
 								<i className="adminfont-ai" aria-hidden="true" />
 								{__('Ask', 'vulopilot')}
 							</ButtonInput>
-						</li>
-					))}
-				</ul>
+						),
+					}))}
+				/>
 			)}
 
 			{total > data.length && (
