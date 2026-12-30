@@ -38,18 +38,13 @@ export type ModuleCatalogItem = ModuleCatalogEntry | ModuleCatalogSeparator;
  */
 export const MODULE_CARD_OF: Record< string, string > = {
 	fulfillment: 'shipping',
-	'stripe-tax': 'taxes',
 	'tax-ids': 'taxes',
 	'gift-cards': 'coupons',
 	'pricing-rules': 'coupons',
 	'abandoned-checkout': 'coupons',
 	'checkout-links': 'coupons',
 	upsells: 'coupons',
-	'order-bumps': 'coupons',
 	'stock-alerts': 'inventory',
-	'product-templates': 'bulk-editor',
-	'csv-import': 'bulk-editor',
-	suppliers: 'inventory',
 	'catalog-ai': 'ai',
 	'checkout-ai': 'ai',
 	'support-ai': 'ai',
@@ -243,7 +238,7 @@ const MODULES_CATALOG: {
 			icon: 'coupon',
 			name: __( 'Marketing', 'vulocart' ),
 			desc: __(
-				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, order bumps at checkout, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
+				'Everything for promoting and recovering sales, under the Marketing menu: coupon codes, and with Pro gift cards, automatic pricing rules, abandoned-checkout recovery and shareable payment links with QR codes. One switch for the whole menu.',
 				'vulocart'
 			),
 			proModule: false,
@@ -262,7 +257,6 @@ const MODULES_CATALOG: {
 				__( 'List of started-but-unfinished checkouts', 'vulocart' ),
 				__( 'Shareable checkout links', 'vulocart' ),
 				__( 'Upsell and "bought together" blocks on the product page', 'vulocart' ),
-				__( 'Order bumps: one-tick offers at checkout', 'vulocart' ),
 				__( 'QR codes for in-person sales', 'vulocart' ),
 			],
 		},
@@ -460,27 +454,6 @@ const MODULES_CATALOG: {
 				__( 'Take a part of the price at checkout and the rest when the work is ready', 'vulocart' ),
 				__( 'Send a price when somebody asks for one, or ask for more along the way', 'vulocart' ),
 				__( 'See what is due, overdue and waiting for the customer', 'vulocart' ),
-			],
-		},
-
-		{
-			id: 'pre-orders',
-			settingsLink: '?page=orders&view=pre-orders',
-			icon: 'calendar',
-			name: __( 'Pre-orders', 'vulocart' ),
-			desc: __(
-				'Unlocks the Pre-order and Made to order kinds of Physical products: take orders before a product is in stock, or show how long each one takes to make.',
-				'vulocart'
-			),
-			proModule: true,
-			category: 'sales-marketing',
-			freeFeatures: [],
-			proFeatures: [
-				__( 'Release date on the product page, in the cart and on the order', 'vulocart' ),
-				__( 'A limit on how many you take', 'vulocart' ),
-				__( 'Released on the date or by hand, with an email to every customer', 'vulocart' ),
-				__( 'Customers are told when the date changes', 'vulocart' ),
-				__( 'Production time for products made to order', 'vulocart' ),
 			],
 		},
 

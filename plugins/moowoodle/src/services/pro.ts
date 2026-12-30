@@ -69,6 +69,22 @@ export const PRO_FEATURES = [
 		),
 	},
 	{
+		icon: 'company',
+		title: __('IOMAD Company & Department Sync', 'moowoodle'),
+		description: __(
+			'Synchronize IOMAD companies and departments with WooCommerce and WordPress.',
+			'moowoodle'
+		),
+	},
+	{
+		icon: 'company',
+		title: __('IOMAD Company Licence Mapping', 'moowoodle'),
+		description: __(
+			'Sync company licence details and map company data to products, including creating or updating products.',
+			'moowoodle'
+		),
+	},
+	{
 		icon: 'user-network-icon',
 		title: __('Unified Access', 'moowoodle'),
 		description: __(
@@ -108,7 +124,7 @@ export const PRO_CONFIG: ProConfig = {
 		pill: __('MooWoodle Pro', 'moowoodle'),
 		title: __('Your students will love this', 'moowoodle'),
 		description: __(
-			'Bulk sync, cohort and group enrollment, single sign-on and subscriptions, in the admin you already use.',
+			'Bulk course sync, group and classroom enrollment, Single Sign-On, subscriptions, and IOMAD company and department management.',
 			'moowoodle'
 		),
 		included: (feature) =>

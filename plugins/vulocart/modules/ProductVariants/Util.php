@@ -82,6 +82,55 @@ class Util {
         add_action( 'init', array( $this, 'maybe_create_table' ), 5 );
         add_filter( 'vulocart_return_variant_stock', array( $this, 'return_units' ), 10, 3 );
         add_filter( 'vulocart_take_variant_stock', array( $this, 'take_units' ), 10, 3 );
+        add_action( 'vulocart_product_deleted', array( $this, 'forget_product' ) );
+        add_action( 'vulocart_product_duplicated', array( $this, 'copy_product' ), 10, 2 );
+    }
+
+    /**
+     * A deleted product's variants and options go with it, so their SKUs can be used again.
+     *
+     * @param array{product?: \VuloCart\Product\Product} $payload Event payload.
+     * @return void
+     */
+    public function forget_product( $payload ): void {
+        $product_id = (int) ( $payload['product']->id ?? 0 );
+
+        if ( $product_id ) {
+            global $wpdb;
+
+            $wpdb->delete( $this->get_table(), array( 'product_id' => $product_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->delete( $this->get_options_table(), array( 'product_id' => $product_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
+    }
+
+    /**
+     * A copy of a Variable product gets its options and variants, without SKUs (a SKU belongs to one variant).
+     *
+     * @param \VuloCart\Product\Product $copy   The new draft.
+     * @param \VuloCart\Product\Product $source The product it was copied from.
+     * @return void
+     */
+    public function copy_product( $copy, $source ): void {
+        if ( ! Checkout::is_variable( $source ) || ! $copy || ! $copy->id ) {
+            return;
+        }
+
+        global $wpdb;
+
+        foreach ( $this->list_for_product( (int) $source->id ) as $row ) {
+            unset( $row['id'], $row['created_at'], $row['updated_at'] );
+            $row['product_id'] = (int) $copy->id;
+            $row['sku']        = null;
+            $wpdb->insert( $this->get_table(), $row ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        }
+
+        $wpdb->replace( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $this->get_options_table(),
+            array(
+                'product_id' => (int) $copy->id,
+                'options'    => wp_json_encode( $this->get_config( (int) $source->id ) ),
+            )
+        );
     }
 
     /**

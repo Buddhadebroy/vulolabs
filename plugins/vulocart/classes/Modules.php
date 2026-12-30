@@ -204,6 +204,12 @@ class Modules {
                     continue;
                 }
 
+                // Already running this request (activate_modules() loads again): a second instance would hook in twice.
+                if ( isset( $this->container[ $key ] ) ) {
+                    $resolved = true;
+                    continue;
+                }
+
                 require_once $module['module_file'];
 
                 try {

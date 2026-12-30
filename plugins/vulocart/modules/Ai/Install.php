@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  * VuloCart Ai module Install class - owns `vulocart_ai_provider_configs`
  * (one row per BYOK provider, `credentials` always encrypted,
  * classes/AI/CredentialEncryption.php) and `vulocart_ai_usage_log`
- * (insert-only call log, classes/AI/AiUsageLogUtil.php). Same
+ * (insert-only call log, classes/AI/AiClient.php). Same
  * version-gated dbDelta shape as vulocart-pro's own module Install
  * classes (Fulfillment\Install's own docblock).
  *
