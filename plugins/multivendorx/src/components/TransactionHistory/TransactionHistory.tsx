@@ -197,7 +197,7 @@ export const TransactionHistory: React.FC = () => {
 				}
 				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				Link={Link}
-				variant="tab-bar"
+				variant="small-card"
 				menuIcon={true}
 				headerIcon="store-reactivated"
 				headerTitle={navigatorMeta.headerTitle}

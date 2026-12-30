@@ -1,8 +1,12 @@
 import React from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, SkeletonComponent, ButtonInput } from '@zyra/components';
+import {
+	AnalyticsComponent,
+	ButtonInput,
+	CardComponent,
+	SkeletonComponent,
+} from '@zyra/components';
 import { formatCurrency, formatDate } from '../../services/commonFunction';
-import './wallet-summary.scss';
 
 /** The store wallet as `GET transactions/{store_id}` returns it, as far as the summary reads it. */
 export interface StoreWallet {
@@ -40,9 +44,9 @@ const formatMethod = (method?: string): string =>
 		.replace(/\b\w/g, (char) => char.toUpperCase());
 
 /**
- * Transaction history → Wallet: what the store can be paid now, with the one action that pays it, then a row of the
- * figures that explain that amount (still clearing, held in reserve, the payout minimum, and the last payout). A figure
- * with nothing to show reads "—" with a line saying why, rather than a bold "None".
+ * Transaction history → Wallet: what the store can be paid now, with the one action that pays it, then the figures that
+ * explain that amount (still clearing, held in reserve, the payout minimum, and the last payout). A figure with nothing
+ * to show reads "—" with a line saying why. Drawn by zyra's card and `kpi` tiles, so it has no styles of its own.
  */
 const WalletSummary: React.FC<WalletSummaryProps> = ({
 	wallet,
@@ -75,52 +79,59 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 		balanceHint = __('Ready to pay out to this store.', 'dc-woocommerce-multi-vendor');
 	}
 
-	const stats = [
+	const payoutAmount = formatCurrency(Math.abs(Number(lastPayout?.debit) || 0));
+	// The last payout has its own tile, unless the free withdrawals take that place.
+	if (freeWithdrawals > 0 && lastPayout) {
+		balanceHint += ` ${sprintf(
+			/* translators: 1: last payout amount, 2: its date. */
+			__('Last payout: %1$s on %2$s.', 'dc-woocommerce-multi-vendor'),
+			payoutAmount,
+			formatDate(lastPayout.created_at)
+		)}`;
+	}
+
+	const figures = [
 		{
 			icon: 'clock',
-			label: __('Clearing', 'dc-woocommerce-multi-vendor'),
-			value: formatCurrency(clearing),
-			isEmpty: clearing <= 0,
-			hint: wallet.payment_schedules
+			text: __('Clearing', 'dc-woocommerce-multi-vendor'),
+			number: formatCurrency(clearing),
+			desc: wallet.payment_schedules
 				? sprintf(
 						/* translators: %s: payout schedule, e.g. "weekly". */
-						__('Released to the balance %s', 'dc-woocommerce-multi-vendor'),
+						__('Released %s', 'dc-woocommerce-multi-vendor'),
 						wallet.payment_schedules
 					)
-				: __('Released to the balance every hour', 'dc-woocommerce-multi-vendor'),
+				: __('Released every hour', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			icon: 'lock',
-			label: __('Reserve', 'dc-woocommerce-multi-vendor'),
-			value: reserve > 0 ? formatCurrency(reserve) : '—',
-			isEmpty: reserve <= 0,
-			hint:
+			text: __('Reserve', 'dc-woocommerce-multi-vendor'),
+			number: reserve > 0 ? formatCurrency(reserve) : '—',
+			desc:
 				reserve > 0
 					? __('Held back from every payout', 'dc-woocommerce-multi-vendor')
 					: __('No reserve is held back', 'dc-woocommerce-multi-vendor'),
 		},
 		{
 			icon: 'wallet-open',
-			label: __('Payout minimum', 'dc-woocommerce-multi-vendor'),
-			value: minimum > 0 ? formatCurrency(minimum) : '—',
-			isEmpty: minimum <= 0,
-			hint:
+			text: __('Payout minimum', 'dc-woocommerce-multi-vendor'),
+			number: minimum > 0 ? formatCurrency(minimum) : '—',
+			desc:
 				minimum > 0
-					? __('Smallest amount the store can withdraw', 'dc-woocommerce-multi-vendor')
+					? __('Smallest allowed withdrawal', 'dc-woocommerce-multi-vendor')
 					: __('Any amount can be paid out', 'dc-woocommerce-multi-vendor'),
 		},
 		freeWithdrawals > 0
 			? {
 					icon: 'bank-payment',
-					label: __('Free withdrawals left', 'dc-woocommerce-multi-vendor'),
-					value: sprintf(
+					text: __('Free withdrawals left', 'dc-woocommerce-multi-vendor'),
+					number: sprintf(
 						/* translators: 1: free withdrawals left, 2: free withdrawals allowed. */
 						__('%1$d of %2$d', 'dc-woocommerce-multi-vendor'),
 						freeLeft,
 						freeWithdrawals
 					),
-					isEmpty: false,
-					hint: sprintf(
+					desc: sprintf(
 						/* translators: 1: fee percentage, 2: fixed fee amount. */
 						__('Then %1$s%% + %2$s per withdrawal', 'dc-woocommerce-multi-vendor'),
 						Number(withdrawalRule?.withdrawal_percentage) || 0,
@@ -129,12 +140,9 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 				}
 			: {
 					icon: 'calendar',
-					label: __('Last payout', 'dc-woocommerce-multi-vendor'),
-					value: lastPayout
-						? formatCurrency(Math.abs(Number(lastPayout.debit) || 0))
-						: '—',
-					isEmpty: !lastPayout,
-					hint: lastPayout
+					text: __('Last payout', 'dc-woocommerce-multi-vendor'),
+					number: lastPayout ? payoutAmount : '—',
+					desc: lastPayout
 						? [
 								formatDate(lastPayout.created_at),
 								formatMethod(lastPayout.payment_method),
@@ -146,68 +154,43 @@ const WalletSummary: React.FC<WalletSummaryProps> = ({
 	];
 
 	return (
-		<CardComponent>
-			<div className="wallet-hero">
-				<span className="wallet-hero-icon" aria-hidden="true">
-					<i className="adminfont-wallet" />
-				</span>
-				<div className="wallet-hero-text">
-					<span className="wallet-label">
-						{__('Available to pay out', 'dc-woocommerce-multi-vendor')}
-					</span>
-					<strong className="wallet-amount">
-						{isLoading ? (
-							<SkeletonComponent width={8} />
-						) : (
+		<>
+			<CardComponent
+				titleIcon="wallet"
+				title={
+					isLoading ? (
+						<SkeletonComponent width={14} />
+					) : (
+						sprintf(
+							/* translators: %s: amount the store can be paid now, e.g. "$120.00". */
+							__('Available to pay out: %s', 'dc-woocommerce-multi-vendor'),
 							formatCurrency(available)
-						)}
-					</strong>
-					<p className="wallet-hint">
-						{isLoading ? <SkeletonComponent width={14} /> : balanceHint}
-					</p>
-				</div>
-				<ButtonInput
-					type="button"
-					color="secondary" className="wallet-payout"
-					onClick={onPayOut}
-					disabled={isLoading || available <= 0}
-				>
-					<i className="adminfont-wallet" aria-hidden="true" />
-					{__('Pay out store', 'dc-woocommerce-multi-vendor')}
-				</ButtonInput>
-			</div>
-
-			<dl className="wallet-stats">
-				{stats.map((stat) => (
-					<div className="wallet-stat" key={stat.label}>
-						<dt>
-							<span className="wallet-stat-icon" aria-hidden="true">
-								<i className={`adminfont-${stat.icon}`} />
-							</span>
-							{stat.label}
-						</dt>
-						<dd
-							className={`wallet-stat-value${stat.isEmpty ? ' is-empty' : ''}`}
-						>
-							{isLoading ? <SkeletonComponent width={5} /> : stat.value}
-						</dd>
-						<dd className="wallet-stat-hint">{stat.hint}</dd>
-					</div>
-				))}
-			</dl>
-
-			{freeWithdrawals > 0 && lastPayout && (
-				<p className="wallet-foot">
-					<i className="adminfont-calendar" aria-hidden="true" />
-					{sprintf(
-						/* translators: 1: last payout amount, 2: its date. */
-						__('Last payout: %1$s on %2$s', 'dc-woocommerce-multi-vendor'),
-						formatCurrency(Math.abs(Number(lastPayout.debit) || 0)),
-						formatDate(lastPayout.created_at)
-					)}
-				</p>
-			)}
-		</CardComponent>
+						)
+					)
+				}
+				desc={isLoading ? <SkeletonComponent width={14} /> : balanceHint}
+				action={
+					<ButtonInput
+						buttons={[
+							{
+								icon: 'wallet',
+								text: __('Pay out store', 'dc-woocommerce-multi-vendor'),
+								color: 'secondary',
+								disabled: isLoading || available <= 0,
+								onClick: onPayOut,
+							},
+						]}
+					/>
+				}
+			/>
+			<AnalyticsComponent
+				variant="kpi"
+				cols={4}
+				data={figures}
+				isLoading={isLoading}
+				ariaLabel={__('Wallet figures', 'dc-woocommerce-multi-vendor')}
+			/>
+		</>
 	);
 };
 

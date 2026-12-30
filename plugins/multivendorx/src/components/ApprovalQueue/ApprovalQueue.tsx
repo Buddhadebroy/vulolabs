@@ -237,7 +237,7 @@ const ApprovalQueue = () => {
 			multivendorxAppLocalizer={multivendorxAppLocalizer}
 			menuIcon={true}
 			Link={Link}
-			variant="tab-bar"
+			variant="small-card"
 			headerIcon="approval"
 			headerTitle={__('Approval Queue', 'dc-woocommerce-multi-vendor')}
 			headerDescription={__(
