@@ -155,7 +155,6 @@ const SpeedTrendCard = () => {
 				days
 			)}
 			action={<ToggleInput
-				wrapperClass="zyra-seg"
 				variant="filled"
 				size="sm"
 				ariaLabel={__('Period', 'vulopilot')}

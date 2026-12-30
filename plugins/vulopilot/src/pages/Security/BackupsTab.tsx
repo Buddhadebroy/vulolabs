@@ -442,21 +442,21 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 						filters={[
 							{
 								key: 'trigger_type',
-								label: __('All triggers', 'vulopilot'),
+								label: __('Trigger', 'vulopilot'),
 								type: 'select',
 								size: 10,
 								options: triggerFilterOptions,
 							},
 							{
 								key: 'status',
-								label: __('All statuses', 'vulopilot'),
+								label: __('Status', 'vulopilot'),
 								type: 'select',
 								size: 10,
 								options: statusFilterOptions,
 							},
 							{
 								key: 'destination',
-								label: __('All destinations', 'vulopilot'),
+								label: __('Destination', 'vulopilot'),
 								type: 'select',
 								size: 10,
 								options: destinationFilterOptions,

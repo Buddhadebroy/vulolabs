@@ -7,7 +7,7 @@ import { ColumnComponent, ContainerComponent, ModuleGuardComponent, SectionCompo
 import { TableCard } from '@zyra/table';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
 import { CATEGORY_LABELS, formatAffected, groupKey, issueIconFor } from '../../components/Issues/issuesTypes';
-import IssuesSummaryCards, { Priority } from '../../components/Issues/IssuesSummaryCards';
+import { PRIORITY_OPTIONS, type Priority } from '../../components/Issues/issuesTypes';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import ProLockedCard from '../../components/ProLockedCard';
 import type { FindingsSection } from './SectionedFindingsTab';
@@ -218,7 +218,9 @@ const SectionedIssuesTable = ({
 		activeScannerIds.includes(group.scanner_id)
 	);
 
-	// Real "Search by title or source page…" / "All resources" (object_type) filters.
+	const isFiltered = Boolean(searchValue || resourceFilterValue) || 'all' !== activePriority;
+
+	// Real "Search by title or source page…" / "Resource" (object_type) filters.
 	const searchFilteredGroups = tabGroups.filter((group: FindingGroup) => {
 		if (resourceFilterValue && group.object_type !== resourceFilterValue) {
 			return false;
@@ -277,11 +279,6 @@ const SectionedIssuesTable = ({
 		});
 	}, [groups, activeTab, activePriority, searchValue, resourceFilterValue, paged]);
 
-	const handlePriorityChange = (priority: Priority) => {
-		setActivePriority(priority);
-		setPaged(1);
-	};
-
 	/** Shared by the row click and the action cell's own "More Details"/ "Showing" button below. */
 	const handleSelectGroup = (group: FindingGroup) => {
 		const isDeselecting =
@@ -320,12 +317,7 @@ const SectionedIssuesTable = ({
 					/>
 				) : (
 					<>
-						<IssuesSummaryCards
-							activePriority={activePriority}
-							onSelectPriority={handlePriorityChange}
-						/>
-
-						{!isLoading && 0 === sortedGroups.length ? (
+						{!isLoading && 0 === sortedGroups.length && !isFiltered ? (
 							<ModuleGuardComponent
 								icon="check"
 								title={__('Nothing here right now', 'vulopilot')}
@@ -339,11 +331,11 @@ const SectionedIssuesTable = ({
 							/>
 						) : (
 							<TableCard
+								// A tab starts with no search or filters.
+								key={activeTab}
 								showMenu={false}
 								hideHeader={true}
 								variant="transparent"
-								// Real "All resources" filter rendered in the table's own action row, before the search field.
-								filtersBeforeSearch
 								search={{
 									placeholder: __(
 										'Search by title or source page…',
@@ -352,8 +344,14 @@ const SectionedIssuesTable = ({
 								}}
 								filters={[
 									{
+										key: 'priority',
+										label: __('Priority', 'vulopilot'),
+										type: 'select',
+										options: PRIORITY_OPTIONS,
+									},
+									{
 										key: 'object_type',
-										label: __('All resources', 'vulopilot'),
+										label: __('Resource', 'vulopilot'),
 										type: 'select',
 										size: 10,
 										options: resourceFilterOptions,
@@ -449,6 +447,7 @@ const SectionedIssuesTable = ({
 								onQueryUpdate={(query: QueryProps) => {
 									setPaged(Number(query.paged) || 1);
 									setSearchValue(query.searchValue ?? '');
+									setActivePriority((query.filter?.priority as Priority) ?? 'all');
 									setResourceFilterValue(
 										// A single-choice filter: one string.
 										(query.filter?.object_type as string) ?? ''

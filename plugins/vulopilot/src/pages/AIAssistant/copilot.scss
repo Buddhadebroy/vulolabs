@@ -751,9 +751,10 @@
 	gap: 0.75rem 1rem;
 	padding: 0 0 0.75rem;
 	border-bottom: 1px solid $border-color-soft;
-	.zyra-seg {
-		max-width: 100%;
-		overflow-x: auto;
+	// The filters under the area tabs, like a table's toolbar under its status chips.
+	.list-filters {
+		flex: 0 0 100%;
+		margin-bottom: 0;
 	}
 }
 .page-tabs {

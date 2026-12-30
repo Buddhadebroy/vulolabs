@@ -13,21 +13,6 @@
 	// 1rem on top, like the Edit Product page's top bar, so every page title starts at the same height.
 	padding: 1rem 0 0.5rem;
 }
-// The table's filter bar (Type, Category, Bulk actions) shrink-wraps its zyra selects to ~64px, which cuts off the
-// placeholder and the chosen value. Give each one a width that fits its content.
-.table-filter .group-field {
-	flex: 0 0 auto;
-	width: 12rem;
-	min-width: 12rem;
-	max-width: 16rem;
-	.form-select-field,
-	.form-select-field .select-wrapper,
-	.form-select-field .select-prefix__control {
-		width: 100% !important;
-		min-width: 0 !important;
-		max-width: none !important;
-	}
-}
 // react-select (zyra SelectInput) pads its value/input containers and inherits WP's `line-height: 2` on its search
 // input, which made every dropdown taller than the text inputs beside it. Neutralise that once for all pages; each
 // page sets the control's own height.

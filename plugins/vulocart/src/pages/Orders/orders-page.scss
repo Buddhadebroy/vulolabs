@@ -348,22 +348,6 @@
 	}
 }
 // --- Add order page ---
-.vulocart-order-add-search {
-	position: relative;
-	display: flex;
-	align-items: center;
-	i {
-		position: absolute;
-		left: 0.625rem;
-		font-size: 0.875rem;
-		color: $text-color-faint;
-		pointer-events: none;
-	}
-	input {
-		width: 100%;
-		padding-left: 2rem;
-	}
-}
 .vulocart-order-add-results {
 	margin: 0.375rem 0 0;
 	padding: 0.25rem;

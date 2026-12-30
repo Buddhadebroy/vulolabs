@@ -129,7 +129,6 @@ const NextSteps: React.FC<{
 				: __('Most urgent first.', 'vulopilot')}
 			action={
 				<ToggleInput
-					wrapperClass="zyra-seg"
 					variant="filled"
 					ariaLabel={__('Show', 'vulopilot')}
 					size="sm"

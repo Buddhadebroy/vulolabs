@@ -571,7 +571,6 @@ const Dashboard = () => {
 						<div className="zyra-section-head">
 <TypographyComponent variant="h4" as="h2">{__('Delivery', 'vulomail')}</TypographyComponent>
 							<ToggleInput
-								wrapperClass="zyra-seg"
 								variant="filled"
 								options={RANGES}
 								value={days}
@@ -642,7 +641,6 @@ const Dashboard = () => {
 								}
 								action={
 									<ToggleInput
-										wrapperClass="zyra-seg"
 										variant="filled"
 										size="sm"
 										options={[

@@ -3,7 +3,7 @@ import React from 'react';
 import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { CardComponent, ChartComponent, ContainerComponent, InformationItemComponent, ModuleGuardComponent, SectionComponent } from '@zyra/components';
-import { TableCard } from '@zyra/table';
+import { TableCard, type RealtimeFilterConfig } from '@zyra/table';
 import { SEO_ISSUE_QUERY_PARAM, FINDING_ID_QUERY_PARAM, getEditorTargetForScanner } from '../../services/seoIssueEditorTarget';
 import { formatWpDate } from '../../services/formatWpDate';
 import { ratingColor } from './seoRating';
@@ -42,6 +42,7 @@ interface TableCardQuery {
 	searchValue?: string;
 	orderby?: string;
 	order?: string;
+	filter?: Record<string, unknown>;
 }
 
 /** Same navigate-and-highlight deep link `post-editor/index.tsx` reads. */
@@ -89,7 +90,7 @@ const formatStatusLabel = (value: string): string =>
 interface SeoIssuesByPageTableProps {
 	rows: PageRow[];
 	activeScannerIds: 'all' | string[];
-	/** IssuesSection.tsx's own real `IssuesSummaryCards` priority tile. */
+	/** IssuesSection.tsx's own priority. */
 	activePriority: Priority;
 	scannerLabelMap: Map<string, string>;
 	isLoading: boolean;
@@ -112,8 +113,11 @@ interface SeoIssuesByPageTableProps {
 	showScoreChange?: boolean;
 	/** Only set by `IssuesSection.tsx`'s own `content` mode. */
 	showContentScore?: boolean;
-	/** Only set by `IssuesSection.tsx`'s own `content.toolbarFilters` mode. */
-	hideSearch?: boolean;
+	/** Filter pills after the search box; the parent applies them (see `onQuery`). */
+	filters?: RealtimeFilterConfig[];
+	/** Called with the search and filters whenever they change. */
+	// eslint-disable-next-line no-unused-vars
+	onQuery?: (query: TableCardQuery) => void;
 	/** Only set by `IssuesSection.tsx`'s own `content` mode (`RecentContentCard.tsx`). */
 	// eslint-disable-next-line no-unused-vars
 	onDelete?: (row: PageRow) => void;
@@ -137,12 +141,14 @@ const SeoIssuesByPageTable = ({
 	onVisibleRowsChange,
 	showScoreChange,
 	showContentScore,
-	hideSearch,
+	filters,
+	onQuery,
 	onDelete,
 	deletingId,
 }: SeoIssuesByPageTableProps) => {
 	/** This table's OWN "Search pages…" box. */
 	const [searchValue, setSearchValue] = useState('');
+	const [isFiltered, setIsFiltered] = useState(false);
 	/** This table's OWN sort state, read back out of TableCard's `onQueryUpdate`. */
 	const [sortBy, setSortBy] = useState<string | null>(null);
 	const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
@@ -208,7 +214,7 @@ const SeoIssuesByPageTable = ({
 		rows.filter((row) => rowMatchesFilter(row) && rowMatchesSearch(row))
 	);
 
-	const isEmptyForTab = !isLoading && 0 === visibleRows.length && '' === searchValue.trim();
+	const isEmptyForTab = !isLoading && 0 === visibleRows.length && '' === searchValue.trim() && !isFiltered;
 
 	// Tells the parent which pages are on screen, so its detail panel can follow the list.
 	const visibleKey = isLoading ? '' : visibleRows.map((row) => row.id).join(',');
@@ -272,7 +278,8 @@ const SeoIssuesByPageTable = ({
 					hideHeader
 					variant="transparent"
 					activeRowId={activePostId ?? undefined}
-					search={hideSearch ? undefined : { placeholder: __('Search pages…', 'vulopilot') }}
+					search={{ placeholder: __('Search pages…', 'vulopilot') }}
+					filters={filters}
 					buttonActions={
 						onExportCsv
 							? [
@@ -288,6 +295,8 @@ const SeoIssuesByPageTable = ({
 						setSearchValue(query.searchValue ?? '');
 						setSortBy(query.orderby || null);
 						setSortOrder('asc' === query.order ? 'asc' : 'desc');
+						setIsFiltered(Object.keys(query.filter ?? {}).length > 0);
+						onQuery?.(query);
 					}}
 					headers={columns({
 						title: {

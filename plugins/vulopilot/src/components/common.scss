@@ -2,15 +2,6 @@
 .history-severity-breakdown {
     margin: 0 !important;
 }
-.issues-summary-cards {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    padding: 0.625rem;
-    border: $border-light-small;
-    border-radius: $border-radius-small;
-    background: color-mix(in srgb, $color-on-accent 65%, transparent);
-}
 .seo-health-score-category-list {
     .item {
         .details .typography-desc {

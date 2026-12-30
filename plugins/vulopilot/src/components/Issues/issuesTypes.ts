@@ -1,3 +1,5 @@
+import { __ } from '@wordpress/i18n';
+
 /**
  * Shared `FindingGroup`/`Finding` types and helpers (`formatAffected()`, `issueIconFor()`, `CATEGORY_LABELS`, `CATEGORY_TABS`, …) behind every "Issues" table in this plugin.
  */
@@ -39,6 +41,15 @@ export interface FindingGroup {
 	/** Step-by-step version of no_fix_reason, shown as a numbered "Recommended fix" list when present. */
 	no_fix_steps?: string[] | null;
 }
+
+export type Priority = 'all' | 'high' | 'medium' | 'low';
+
+/** Every issue list's "Priority" filter. No filter means any priority. */
+export const PRIORITY_OPTIONS: { value: Exclude<Priority, 'all'>; label: string }[] = [
+	{ value: 'high', label: __('High', 'vulopilot') },
+	{ value: 'medium', label: __('Medium', 'vulopilot') },
+	{ value: 'low', label: __('Low', 'vulopilot') },
+];
 
 /** Real category strings (Scanners/*::get_category()) mapped to display labels. */
 export const CATEGORY_LABELS: Record<string, string> = {

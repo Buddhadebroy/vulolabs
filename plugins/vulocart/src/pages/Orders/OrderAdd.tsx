@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent } from '@zyra/components';
+import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, SearchComponent } from '@zyra/components';
 import { TextInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatMoney } from '../../blocks/shared/money';
@@ -262,16 +262,12 @@ export function OrderAdd() {
 						title={ __( 'Items', 'vulocart' ) }
 						desc={ lines.length > 0 ? sprintf( /* translators: %d: number of units. */ __( '%d item(s) on this order.', 'vulocart' ), units ) : __( 'Search your catalogue and click a product to add it.', 'vulocart' ) }
 					>
-						<div className="vulocart-order-add-search">
-							<i className="adminfont-search" aria-hidden="true" />
-							<input
-								aria-label={ __( 'Search products by name or SKU…', 'vulocart' ) }
-								type="text"
-								value={ productQuery }
-								placeholder={ __( 'Search products by name or SKU…', 'vulocart' ) }
-								onChange={ ( event ) => setProductQuery( event.target.value ) }
-							/>
-						</div>
+						<SearchComponent
+							variant="full"
+							value={ productQuery }
+							placeholder={ __( 'Search products by name or SKU…', 'vulocart' ) }
+							onChange={ ( value ) => setProductQuery( value ) }
+						/>
 
 						{ productsLoaded && 0 === products.length ? (
 							<p className="vulocart-field-hint">
@@ -377,20 +373,16 @@ export function OrderAdd() {
 						) : (
 							<>
 								<div className="vulocart-order-add-customer" ref={ customerBox }>
-									<div className="vulocart-order-add-search">
-										<i className="adminfont-search" aria-hidden="true" />
-										<input
-											aria-label={ __( 'Find an existing customer…', 'vulocart' ) }
-											type="text"
-											value={ customerQuery }
-											placeholder={ __( 'Find an existing customer…', 'vulocart' ) }
-											onFocus={ () => setShowCustomerResults( true ) }
-											onChange={ ( event ) => {
-												setCustomerQuery( event.target.value );
-												setShowCustomerResults( true );
-											} }
-										/>
-									</div>
+									<SearchComponent
+										variant="full"
+										value={ customerQuery }
+										placeholder={ __( 'Find an existing customer…', 'vulocart' ) }
+										onFocus={ () => setShowCustomerResults( true ) }
+										onChange={ ( value ) => {
+											setCustomerQuery( value );
+											setShowCustomerResults( true );
+										} }
+									/>
 									{ showCustomerResults && customerQuery.trim().length >= 2 && (
 										<ul className="vulocart-order-add-results is-floating">
 											{ customerResults.length > 0 ? (

@@ -209,7 +209,7 @@ const Attributes = ({ product, setProduct, productFields }) => {
                             )}
 
                             {showAttributeSelect && (
-                                <div className="search-field">
+                                <div className="attribute-select">
                                     <SelectInput
                                         name="attribute"
                                         type="single-select"

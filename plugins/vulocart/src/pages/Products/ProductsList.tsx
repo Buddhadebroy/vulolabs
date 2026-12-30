@@ -7,7 +7,7 @@ import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle } from '@zyra/components';
 import { SelectInput, ButtonInput } from '@zyra/inputs';
-import { TableRow, QueryProps } from '@zyra/table';
+import { TableToolbar, type TableRow, type QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
 import { useUndoableDelete } from '../../components/TableCard/useUndoableDelete';
 import { showErrorToast } from '../../services/rest-errors';
@@ -1219,16 +1219,13 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 					/>
 				) : (
 					<>
-						<label className="grid-search">
-							<i className="adminfont-search" aria-hidden="true" />
-							<input
-								type="search"
-								value={gridSearch}
-								placeholder={__('Search name or SKU', 'vulocart')}
-								aria-label={__('Search products', 'vulocart')}
-								onChange={(event) => searchGrid(event.target.value)}
-							/>
-						</label>
+						<TableToolbar
+							search={{
+								value: gridSearch,
+								onChange: (value: string) => searchGrid(value),
+								placeholder: __('Search name or SKU', 'vulocart'),
+							}}
+						/>
 						{!isLoading && !visibleRows.length && gridSearch && <p className="prod-grid-more">{__('Nothing matches. Try another search.', 'vulocart')}</p>}
 						<ul className={`prod-grid${isLoading ? ' is-loading' : ''}`}>
 							{visibleRows.map((row) => (

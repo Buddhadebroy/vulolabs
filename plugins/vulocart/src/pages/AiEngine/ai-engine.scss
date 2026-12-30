@@ -59,8 +59,7 @@
 		margin: 0;
 	}
 	// `.vulocart-ai-card` in front: outranks the frame's generic field rule (its margin and min-height).
-	.vulocart-ai-card .vulocart-ai-textarea,
-	.vulocart-ai-card .vulocart-ai-input {
+	.vulocart-ai-card .vulocart-ai-textarea {
 		width: 100%;
 		margin: 0;
 		padding: 0.625rem 0.75rem;
@@ -75,16 +74,11 @@
 			outline: 0;
 		}
 	}
-	.vulocart-ai-card .vulocart-ai-input {
-		min-height: 2.375rem;
-		padding: 0 0.75rem;
-	}
 	.vulocart-ai-row {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		.vulocart-ai-input,
-		.vulocart-ai-input {
+		.search-field {
 			flex: 1;
 			min-width: 0;
 		}

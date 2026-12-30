@@ -18,7 +18,7 @@ import '../AIAssistant/copilot.scss';
 import '../../components/common.scss';
 import './Reports.scss';
 import './History.scss';
-import { ToggleInput } from '@zyra/inputs';
+import { TableToolbar } from '@zyra/table';
 
 interface HistoryResponse {
 	data: HistoryRow[];
@@ -33,8 +33,8 @@ type DateRangePreset = 'all' | 'today' | '7d' | '30d';
 const DATE_RANGE_OPTIONS = [
 	{ value: 'all', label: __('All time', 'vulopilot') },
 	{ value: 'today', label: __('Today', 'vulopilot') },
-	{ value: '7d', label: __('7D', 'vulopilot') },
-	{ value: '30d', label: __('30D', 'vulopilot') },
+	{ value: '7d', label: __('Last 7 days', 'vulopilot') },
+	{ value: '30d', label: __('Last 30 days', 'vulopilot') },
 ];
 
 /** Real `date_from` (Y-m-d), computed client-side from a preset. */
@@ -292,22 +292,6 @@ const HistoryTab = () => {
 		URL.revokeObjectURL(url);
 	};
 
-	// Handle search change from TextInput
-	const handleSearchChange = (value: string | number | FileList) => {
-		// Ensure we're working with a string
-		const searchValue = typeof value === 'string' ? value : String(value);
-		setSearch(searchValue);
-	};
-
-	// Handle date range change from SelectInput
-	const handleDateRangeChange = (value: string | string[]) => {
-		// Ensure we're working with a single string value
-		const newRange = Array.isArray(value) ? value[0] : value;
-		if (newRange && DATE_RANGE_OPTIONS.some(opt => opt.value === newRange)) {
-			setDateRange(newRange as DateRangePreset);
-		}
-	};
-
 	const isEmpty = !error && !isLoading && 0 === rows.length;
 	// Only a search counts: the period is always set (30 days by default).
 	const isFiltered = Boolean(search);
@@ -342,27 +326,23 @@ const HistoryTab = () => {
 								</ButtonInput>
 							))}
 						</div>
-						<div className="history-filters">
-							<label className="history-search">
-								<i className="adminfont-search" aria-hidden="true" />
-								<input
-									type="search"
-									value={search}
-									placeholder={__('Search activity…', 'vulopilot')}
-									aria-label={__('Search activity', 'vulopilot')}
-									onChange={(event) => handleSearchChange(event.target.value)}
-								/>
-							</label>
-							<ToggleInput
-								wrapperClass="zyra-seg"
-								variant="filled"
-								size="sm"
-								ariaLabel={__('Period', 'vulopilot')}
-								value={dateRange}
-								onChange={(value) => handleDateRangeChange(value)}
-								options={DATE_RANGE_OPTIONS}
-							/>
-						</div>
+						<TableToolbar
+							search={{
+								value: search,
+								onChange: (value) => setSearch(value),
+								placeholder: __('Search activity…', 'vulopilot'),
+							}}
+							filters={[
+								{
+									key: 'period',
+									label: __('Period', 'vulopilot'),
+									type: 'select',
+									options: DATE_RANGE_OPTIONS,
+								},
+							]}
+							values={{ period: dateRange }}
+							onFilterChange={(_key, value) => setDateRange((value as DateRangePreset) ?? 'all')}
+						/>
 					</div>
 
 					<div className="history-body">

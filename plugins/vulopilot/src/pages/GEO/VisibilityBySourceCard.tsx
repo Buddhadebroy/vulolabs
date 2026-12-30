@@ -12,11 +12,11 @@ import './SeoVisibility.scss';
 
 /** Inert example rows, clearly not real numbers. */
 const DUMMY_SOURCES = [
-	{ label: __('Organic search', 'vulopilot'), sessions: 5491, percent: 44, color: 'var(--color-info)' },
-	{ label: __('Direct', 'vulopilot'), sessions: 2870, percent: 23, color: 'var(--color-primary)' },
-	{ label: __('Referral', 'vulopilot'), sessions: 1622, percent: 13, color: 'var(--color-teal)' },
-	{ label: __('Organic social', 'vulopilot'), sessions: 1123, percent: 9, color: 'var(--color-warning)' },
-	{ label: __('AI referrals', 'vulopilot'), sessions: 374, percent: 3, color: 'var(--color-info)' },
+	{ key: 'organic', label: __('Organic search', 'vulopilot'), sessions: 5491, percent: 44 },
+	{ key: 'direct', label: __('Direct', 'vulopilot'), sessions: 2870, percent: 23 },
+	{ key: 'referral', label: __('Referral', 'vulopilot'), sessions: 1622, percent: 13 },
+	{ key: 'social', label: __('Organic social', 'vulopilot'), sessions: 1123, percent: 9 },
+	{ key: 'ai', label: __('AI referrals', 'vulopilot'), sessions: 374, percent: 3 },
 ];
 
 /** Google Analytics sessions by channel. */
@@ -41,19 +41,11 @@ const VisibilityBySourceCard = () => {
 				>
 					<div className="visibility-source-dummy-total">12,480</div>
 					{DUMMY_SOURCES.map((source) => (
-						<div key={source.label} className="visibility-source-dummy-row">
-							<span
-								className="visibility-source-dummy-dot"
-								style={{ backgroundColor: source.color }}
-							/>
+						<div key={source.key} className={`visibility-source-dummy-row is-${source.key}`}>
+							<span className="visibility-source-dummy-dot" />
 							<span className="visibility-source-dummy-name">{source.label}</span>
 							<span className="visibility-source-dummy-bar">
-								<span
-									style={{
-										width: `${source.percent * 2}%`,
-										backgroundColor: source.color,
-									}}
-								/>
+								<span style={{ width: `${source.percent * 2}%` }} />
 							</span>
 							<span>{source.sessions.toLocaleString()}</span>
 							<span>{source.percent}%</span>

@@ -10,7 +10,7 @@ import {
 	PopupComponent,
 	ListComponent,
 	NavigatorHeaderComponent,
-	HeaderSearchComponent,
+	SearchComponent,
 } from '@zyra/components';
 import { __ } from '@wordpress/i18n';
 import { truncateChars } from '@/services/commonFunction';
@@ -106,12 +106,9 @@ const Documentation: React.FC = () => {
 			/>
 
 			<CardComponent>
-				<HeaderSearchComponent
-					// variant="mini-search"
-					search={{ placeholder: 'Search .....' }}
-					onQueryUpdate={(e) => {
-						setSearchText(e.searchValue);
-					}}
+				<SearchComponent
+					placeholder={__('Search…', 'dc-woocommerce-multi-vendor')}
+					onChange={(value) => setSearchText(value)}
 				/>
 				{filteredDocuments.length === 0 && (
 					<ModuleGuardComponent

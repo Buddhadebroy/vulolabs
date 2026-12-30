@@ -17,7 +17,7 @@ const MAX_FINDINGS = 1000;
 
 export type FindingSeverity = 'critical' | 'high' | 'medium' | 'low' | 'info';
 
-export type { Priority } from '../../components/Issues/IssuesSummaryCards';
+export type { Priority } from '../../components/Issues/issuesTypes';
 
 /** Same 3-tier critical→high/info→low fold `SectionedIssuesTable.tsx`'s own local copy and Findings.php's own `PRIORITY_SEVERITY_RANKS` use. */
 export const PRIORITY_SEVERITIES: Record<'high' | 'medium' | 'low', FindingSeverity[]> = {

@@ -501,7 +501,6 @@ const Dashboard = () => {
 						<div className="zyra-section-head">
 <TypographyComponent variant="h4" as="h2">{__('Activity', 'vuloform')}</TypographyComponent>
 							<ToggleInput
-								wrapperClass="zyra-seg"
 								variant="filled"
 								options={RANGES}
 								value={days}

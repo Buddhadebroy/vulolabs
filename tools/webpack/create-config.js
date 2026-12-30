@@ -380,8 +380,13 @@ module.exports = function createWebpackConfig(
 				{
 					test: /\.(t|j)sx?$/,
 
-					exclude:
+					// A linked local zyra resolves outside node_modules, but it
+					// is already compiled: running Babel over its 2.8 MB again
+					// makes every zyra edit take much longer to show up.
+					exclude: [
 						/[\\/]node_modules[\\/]/,
+						/[\\/]zyra[\\/]packages[\\/]bundle[\\/]/,
+					],
 
 					use: {
 						loader: 'babel-loader',

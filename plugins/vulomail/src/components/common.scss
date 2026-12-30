@@ -914,39 +914,6 @@
 		width: auto;
 		margin: 0;
 	}
-	.list-toolbar-search {
-		position: relative;
-		display: flex;
-		align-items: center;
-		flex: 0 1 18rem;
-		margin: 0;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		box-shadow: none;
-		i {
-			position: absolute;
-			left: 0.75rem;
-			font-size: 0.875rem;
-			color: $sub-text-color;
-			pointer-events: none;
-		}
-		input {
-			width: 100%;
-			height: 2.25rem;
-			padding: 0 0.75rem 0 2.125rem;
-			border: 1px solid $border-color;
-			border-radius: $border-radius-md;
-			background: $background-white;
-			box-shadow: none;
-			font-size: 0.8125rem;
-			&:focus {
-				border-color: $theme-color;
-				outline: 0;
-				box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
-			}
-		}
-	}
 	// Anyone / Customers / Admins: one segmented control.
 	.choice-toggle-wrapper.chips {
 		display: inline-flex;
@@ -999,8 +966,8 @@
 		.list-toolbar-secondary {
 			flex-wrap: wrap;
 		}
-		.list-toolbar-search {
-			flex-basis: 100%;
+		.search-field {
+			flex: 1 1 100%;
 		}
 	}
 	// ---- Sections ----

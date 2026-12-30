@@ -2,7 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ButtonInput, ToggleInput } from '@zyra/inputs';
+import { ButtonInput } from '@zyra/inputs';
+import { TableToolbar } from '@zyra/table';
 import { CardComponent, ListComponent, SkeletonComponent, EmptyStateComponent } from '@zyra/components';
 import type { IssueSeverity } from '@zyra/components';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
@@ -14,6 +15,8 @@ import {
 	formatAffected,
 	groupKey,
 	issueIconFor,
+	PRIORITY_OPTIONS,
+	type Priority,
 } from '../../components/Issues/issuesTypes';
 
 const PER_PAGE = 8;
@@ -38,8 +41,6 @@ const glyphFor = (group: FindingGroup): string => issueIconFor(group.category, g
 
 /** The details sit beside the list on wide screens and under it on narrow ones. */
 const isStacked = (): boolean => window.matchMedia('(max-width: 1100px)').matches;
-
-type Priority = 'all' | 'high' | 'medium' | 'low';
 
 interface GroupsResponse {
 	data: FindingGroup[];
@@ -387,20 +388,18 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								</ButtonInput>
 							))}
 						</div>
-						<ToggleInput
-							wrapperClass="zyra-seg"
-							variant="filled"
-							ariaLabel={__('Priority', 'vulopilot')}
-							size="sm"
-							value={activePriority}
-							onChange={(next) => changePriority(next as Priority)}
-							options={[
-								// No counts: the server counts findings, while the rows (and the tabs' counts) are groups.
-								{ value: 'all', label: __('Any priority', 'vulopilot') },
-								{ value: 'high', label: __('High', 'vulopilot') },
-								{ value: 'medium', label: __('Medium', 'vulopilot') },
-								{ value: 'low', label: __('Low', 'vulopilot') },
+						<TableToolbar
+							filters={[
+								{
+									key: 'priority',
+									label: __('Priority', 'vulopilot'),
+									type: 'select',
+									// No counts: the server counts findings, while the rows (and the tabs' counts) are groups.
+									options: PRIORITY_OPTIONS,
+								},
 							]}
+							values={{ priority: activePriority }}
+							onFilterChange={(_key, value) => changePriority((value as Priority) ?? 'all')}
 						/>
 					</header>
 

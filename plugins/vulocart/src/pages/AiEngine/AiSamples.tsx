@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { CardComponent, ButtonInput } from '@zyra/components';
+import { CardComponent, ButtonInput, SearchComponent } from '@zyra/components';
 import { TextAreaInput } from '@zyra/inputs';
 
 /**
@@ -155,7 +155,7 @@ function SampleSearch() {
 		>
 			<span className="vulocart-ai-note">{ __( '128 products searchable by meaning.', 'vulocart' ) }</span>
 			<div className="vulocart-ai-row">
-				<input className="vulocart-ai-input" type="search" readOnly tabIndex={ -1 } value={ __( 'something to keep coffee hot on a hike', 'vulocart' ) } />
+				<SearchComponent variant="full" readOnly tabIndex={ -1 } label={ __( 'Smart search', 'vulocart' ) } value={ __( 'something to keep coffee hot on a hike', 'vulocart' ) } />
 				<ButtonInput type="button" color="secondary" tabIndex={ -1 }>
 					{ __( 'Try', 'vulocart' ) }
 				</ButtonInput>

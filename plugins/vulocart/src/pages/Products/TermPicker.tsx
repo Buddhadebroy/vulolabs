@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
+import { SearchComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 
 export interface TermOption {
@@ -143,34 +144,31 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 
 			{ isOpen && (
 				<div className="vulocart-term-pop">
-					<div className="vulocart-term-search">
-						<i className="adminfont-search" aria-hidden="true" />
-						<input
-							ref={ inputRef }
-							type="text"
-							value={ query }
-							disabled={ isCreating }
-							placeholder={
-								onCreate
-									? sprintf( /* translators: %s: noun. */ __( 'Search or type a new %s…', 'vulocart' ), noun )
-									: sprintf( /* translators: %s: noun. */ __( 'Search for a %s…', 'vulocart' ), noun )
+					<SearchComponent
+						variant="panel"
+						inputRef={ inputRef }
+						value={ query }
+						disabled={ isCreating }
+						placeholder={
+							onCreate
+								? sprintf( /* translators: %s: noun. */ __( 'Search or type a new %s…', 'vulocart' ), noun )
+								: sprintf( /* translators: %s: noun. */ __( 'Search for a %s…', 'vulocart' ), noun )
+						}
+						label={ sprintf( /* translators: %s: noun. */ __( 'Search or add a %s', 'vulocart' ), noun ) }
+						onChange={ ( value ) => setQuery( value ) }
+						onKeyDown={ ( event ) => {
+							if ( 'Enter' === event.key ) {
+								event.preventDefault();
+
+								create();
 							}
-							aria-label={ sprintf( /* translators: %s: noun. */ __( 'Search or add a %s', 'vulocart' ), noun ) }
-							onChange={ ( event ) => setQuery( event.target.value ) }
-							onKeyDown={ ( event ) => {
-								if ( 'Enter' === event.key ) {
-									event.preventDefault();
 
-									create();
-								}
-
-								if ( 'Escape' === event.key ) {
-									close();
-								}
-							} }
-						/>
-						<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Done', 'vulocart' ), color: 'text-primary', onClick: close } ] } />
-					</div>
+							if ( 'Escape' === event.key ) {
+								close();
+							}
+						} }
+						action={ <ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Done', 'vulocart' ), color: 'text-primary', onClick: close } ] } /> }
+					/>
 
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>
 						{ matches.map( ( option ) => (

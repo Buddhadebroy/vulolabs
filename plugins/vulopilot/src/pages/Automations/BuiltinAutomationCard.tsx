@@ -361,7 +361,6 @@ const BuiltinAutomationCard = ({
 					{__('How often', 'vulopilot')}
 				</span>
 				<ToggleInput
-					wrapperClass="zyra-seg"
 					variant="filled"
 					size="sm"
 					ariaLabel={__('How often', 'vulopilot')}
@@ -371,7 +370,6 @@ const BuiltinAutomationCard = ({
 				/>
 				{'weekly' === frequency && (
 					<ToggleInput
-						wrapperClass="zyra-seg"
 						variant="filled"
 						size="sm"
 						ariaLabel={__('Day of the week', 'vulopilot')}

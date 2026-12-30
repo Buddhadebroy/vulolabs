@@ -228,7 +228,7 @@ const Settings = () => {
 								<CloudStoragePanel />
 							) : (
 								<div className="settings-section-group cloud-storage-section-group">
-									<div className="settings-left-section" style={{ position: 'relative' }}>
+									<div className="settings-left-section">
 										<span className="admin-tag pro-tag">
 											<i className="adminfont-pro-tag" />
 											{__('Pro', 'vulopilot')}

@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { formatCurrency, dashNavigate } from '../services/commonFunction';
-import { ModuleGuardComponent, SkeletonComponent, NoticeComponent } from '@zyra/components';
-import { ButtonInput, TextInput } from '@zyra/inputs';
+import { ModuleGuardComponent, SearchComponent, SkeletonComponent, NoticeComponent } from '@zyra/components';
+import { ButtonInput } from '@zyra/inputs';
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import './sharedListing.scss';
@@ -146,20 +146,12 @@ const SpmvProducts: React.FC = () => {
 					</div>
 
 					<div className="search-section-wrapper">
-						<div className="search-field">
-							<div className="search-section">
-								<TextInput
-									type="text"
-									placeholder={__(
-										'Search by an existing listing',
-										'dc-woocommerce-multi-vendor'
-									)}
-									value={query}
-									onChange={(value) => setQuery(value)}
-								/>
-								<i className="adminfont-search"></i>
-							</div>
-						</div>
+						<SearchComponent
+							variant="full"
+							placeholder={__('Search by an existing listing', 'dc-woocommerce-multi-vendor')}
+							value={query}
+							onChange={(value) => setQuery(value)}
+						/>
 					</div>
 
 					<div className="buttons-wrapper center">

@@ -45,7 +45,7 @@ const timeAgo = (dateString: string): string => {
 interface SeoSiteWideIssuesTableProps {
 	findings: RawFinding[];
 	activeScannerIds: 'all' | string[];
-	/** IssuesSection.tsx's own real `IssuesSummaryCards` priority tile. */
+	/** IssuesSection.tsx's own priority. */
 	activePriority: Priority;
 	isLoading: boolean;
 	hasError: boolean;

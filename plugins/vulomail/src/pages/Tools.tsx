@@ -233,7 +233,6 @@ const TestPanel = ({
 			)}
 		>
 			<ToggleInput
-				wrapperClass="zyra-seg"
 				variant="filled"
 				stretch
 				ariaLabel={__('Channel', 'vulomail')}

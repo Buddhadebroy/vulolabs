@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
 import { TabsComponent, CardComponent } from '@zyra/components';
-import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
-import { Priority } from '../../components/Issues/IssuesSummaryCards';
+import type { Priority } from '../../components/Issues/issuesTypes';
 import {
 	FindingSeverity,
 	PageRow,
@@ -609,20 +608,15 @@ const IssuesSection = ({
 		info: 4,
 	};
 
-	/** `toolbarFilters`'s own real severity `select` options. */
-	const toolbarSeverityOptions: { id: 'all' | FindingSeverity; label: string }[] = content
+	/** The table's severity filter: only the severities these rows have. */
+	const toolbarSeverityOptions: { value: FindingSeverity; label: string }[] = content
 		?.toolbarFilters
-		? [
-				{ id: 'all', label: __('All issues', 'vulopilot') },
-				...Array.from(
-					new Set(rows.flatMap((row) => row.findings.map((finding) => finding.severity)))
-				)
-					.sort((a, b) => SEVERITY_RANK[a] - SEVERITY_RANK[b])
-					.map((severity) => ({
-						id: severity,
-						label: SEVERITY_LABELS[severity],
-					})),
-			]
+		? Array.from(new Set(rows.flatMap((row) => row.findings.map((finding) => finding.severity))))
+				.sort((a, b) => SEVERITY_RANK[a] - SEVERITY_RANK[b])
+				.map((severity) => ({
+					value: severity,
+					label: SEVERITY_LABELS[severity],
+				}))
 		: [];
 
 	/** A row's findings that are actually relevant to show right now. */
@@ -658,69 +652,18 @@ const IssuesSection = ({
 			desc={desc}
 			action={headerAction}
 		>
-			{content?.toolbarFilters ? (
-				<div className="recent-content-toolbar">
-					<TextInput
-						// zyra passes the type to the <input>; its types leave out "search".
-						type={'search' as 'text'}
-						name="recent-content-search"
-						value={toolbarSearch}
-						onChange={(value) => setToolbarSearch(value as string)}
-						placeholder={__('Search by title or source page…', 'vulopilot')}
-						size={20}
-						wrapperClass="recent-content-search"
-					/>
-					<SelectInput
-						name="recent-content-severity-filter"
-						type="single-select"
-						value={toolbarSeverity}
-						onChange={(value) =>
-							setToolbarSeverity(value as 'all' | FindingSeverity)
-						}
-						options={toolbarSeverityOptions.map((option) => ({
-							label: option.label,
-							value: option.id,
-						}))}
-						isClearable={false}
-					/>
-					<SelectInput
-						name="recent-content-resource-filter"
-						type="single-select"
-						value={activeTab}
-						onChange={(value) => setActiveTab(value as string)}
-						options={content.rowTabs.map((tab) => ({
-							label: tab.label,
-							value: tab.key,
-						}))}
-						isClearable={false}
-					/>
-					{exportCsv && (
-						<ButtonInput
-							buttons={[
-								{
-									text: __('Export CSV', 'vulopilot'),
-									icon: 'download',
-									onClick: exportCsv,
-									disabled: 0 === toolbarRows.length,
-								},
-							]}
-						/>
+			{!content?.toolbarFilters && (
+				<TabsComponent
+					className="seo-issues-filter-tabs"
+					activeIndex={Math.max(
+						tabs.findIndex((tab) => tab.id === activeTab),
+						0
 					)}
-				</div>
-			) : (
-				<>
-					<TabsComponent
-						className="seo-issues-filter-tabs"
-						activeIndex={Math.max(
-							tabs.findIndex((tab) => tab.id === activeTab),
-							0
-						)}
-						onTabChange={(index: number) => setActiveTab(tabs[index].id)}
-						tabs={tabs.map((tab) => ({
-							label: sprintf('%1$s (%2$d)', tab.label, tab.count),
-						}))}
-					/>
-				</>
+					onTabChange={(index: number) => setActiveTab(tabs[index].id)}
+					tabs={tabs.map((tab) => ({
+						label: sprintf('%1$s (%2$d)', tab.label, tab.count),
+					}))}
+				/>
 			)}
 			<SeoIssuesByPageTable
 				rows={content?.toolbarFilters ? toolbarRows : content ? contentRows : rows}
@@ -731,8 +674,34 @@ const IssuesSection = ({
 				hasError={hasError}
 				issuesColumnLabel={issuesColumnLabel}
 				visibilityColumnLabel={pageAnalysis?.scoreColumnLabel || (pageAnalysis ? __('AI Visibility', 'vulopilot') : undefined)}
-				onExportCsv={content?.toolbarFilters ? undefined : exportCsv}
-				hideSearch={Boolean(content?.toolbarFilters)}
+				onExportCsv={exportCsv}
+				filters={
+					content?.toolbarFilters
+						? [
+								{
+									key: 'severity',
+									label: __('Severity', 'vulopilot'),
+									type: 'select',
+									options: toolbarSeverityOptions,
+								},
+								{
+									key: 'resource',
+									label: __('Resource', 'vulopilot'),
+									type: 'select',
+									options: content.rowTabs.map((tab) => ({ label: tab.label, value: tab.key })),
+								},
+							]
+						: undefined
+				}
+				onQuery={
+					content?.toolbarFilters
+						? (query) => {
+								setToolbarSearch(query.searchValue ?? '');
+								setToolbarSeverity((query.filter?.severity as FindingSeverity) ?? 'all');
+								setActiveTab((query.filter?.resource as string) ?? 'all');
+							}
+						: undefined
+				}
 				onAnalyze={onAnalyze}
 				activePostId={activePostId}
 				onVisibleRowsChange={setVisibleIds}

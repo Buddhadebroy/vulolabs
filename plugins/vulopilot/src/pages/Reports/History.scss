@@ -7,43 +7,8 @@
 	padding: 0 0 1rem;
 	border-bottom: 1px solid $border-color-soft;
 }
-.history-filters {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.625rem;
-}
-.history-search {
-	display: flex;
-	flex: 1 1 14rem;
-	align-items: center;
-	gap: 0.5rem;
-	min-width: 0;
-	padding: 0 0.75rem;
-	border: 1px solid $border-color;
-	border-radius: $border-radius-md;
-	background: $background-white;
-	i {
-		font-size: 0.8125rem;
-		color: $text-color-faint;
-	}
-	input {
-		flex: 1;
-		min-width: 0;
-		min-height: 2.125rem;
-		padding: 0;
-		border: 0;
-		background: none;
-		box-shadow: none;
-		font-size: 0.8125rem;
-		&:focus {
-			outline: none;
-			box-shadow: none;
-		}
-	}
-	&:focus-within {
-		border-color: $theme-color;
-	}
+.history-filter-bar .list-filters {
+	margin-bottom: 0;
 }
 .history-detail {
 	position: sticky;

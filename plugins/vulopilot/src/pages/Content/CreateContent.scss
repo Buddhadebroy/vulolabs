@@ -57,13 +57,6 @@
 	flex-direction: column;
 	gap: 1.25rem;
 }
-.recent-content-toolbar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: end;
-	gap: 0.625rem;
-}
 .content-tool-field {
 	margin-bottom: 1.25rem;
 	&:last-child {
@@ -181,9 +174,6 @@
 	}
 }
 // ---- Rail: your content ----
-.cstats-card .card-header .zyra-seg {
-	flex: none;
-}
 .cstats {
 	display: grid;
 	grid-template-columns: 1fr 1fr;

@@ -379,10 +379,7 @@ const NotFoundLogSection = () => {
 									)}
 									<a
 										href={`${vulopilotAppLocalizer.admin_url}#&tab=settings&subtab=seo-content`}
-										style={{
-											color: 'var(--color-primary)',
-											textDecoration: 'underline',
-										}}
+										className="not-found-settings-link"
 									>
 										{__('Settings → Scanning → SEO', 'vulopilot')}
 									</a>
