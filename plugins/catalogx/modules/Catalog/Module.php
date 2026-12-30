@@ -37,7 +37,6 @@ class Module {
         $this->register_services();
 
         do_action( 'catalogx_load_premium_catalog_module' );
-        do_action_deprecated( 'load_premium_catalog_module', array(), '6.2.5', 'catalogx_load_premium_catalog_module' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- legacy name, fires only for add-ons still using it.
     }
 
     /**

@@ -159,7 +159,6 @@ class QuoteCart {
 		}
 
         do_action( 'catalogx_quote_set_cart_cookies', $set );
-        do_action_deprecated( 'quote_set_cart_cookies', array( $set ), '6.2.5', 'catalogx_quote_set_cart_cookies' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- legacy name, fires only for add-ons still using it.
     }
 
     /**
