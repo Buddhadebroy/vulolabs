@@ -7,6 +7,7 @@ import {
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	EntityCellComponent,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	NavigatorHeaderComponent,
@@ -14,6 +15,7 @@ import {
 } from '@zyra/components';
 import { TableRow, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
+import { detailsOf, kindBadge } from '../../components/TableCard/cells';
 import { TextInput, TextAreaInput, SelectInput, ButtonInput } from '@zyra/inputs';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 import '../Products/products-page.scss';
@@ -252,33 +254,22 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 				const parent = parentName( row );
 
 				return (
-					<div className={ `vulocart-product-cell${ parent ? ' is-child' : '' }` } style={ { paddingLeft: `${ ( depths.get( row.id ) ?? 0 ) * 1.25 }rem` } }>
-						<a
-							className="vulocart-product-cell-title"
-							href="#edit"
-							onClick={ ( event ) => {
-								event.preventDefault();
-								openEditForm( row );
-							} }
-						>
-							{ row.name }
-						</a>
-						{ row.description ? <div className="desc">{ row.description }</div> : null }
-						<div className="vulocart-product-cell-tags">
-							<span className="admin-badge badge-info">
-								{ sprintf(
+					// A child is shown by its indent.
+					<div style={ { paddingLeft: `${ ( depths.get( row.id ) ?? 0 ) * 1.25 }rem` } }>
+						<EntityCellComponent
+							tile={ { icon: headerIcon } }
+							title={ row.name }
+							onTitleClick={ () => openEditForm( row ) }
+							badges={ kindBadge(
+								sprintf(
 									/* translators: %d: number of products. */
 									_n( '%d product', '%d products', row.product_count ?? 0, 'vulocart' ),
 									row.product_count ?? 0
-								) }
-							</span>
-							<span className="desc">{ row.slug }</span>
-							{ parent ? (
-								<span className="desc">
-									{ /* translators: %s: parent category name. */ sprintf( __( 'In %s', 'vulocart' ), parent ) }
-								</span>
-							) : null }
-						</div>
+								)
+							) }
+							separator="dots"
+							details={ detailsOf( row.description, row.slug, parent && sprintf( /* translators: %s: parent category name. */ __( 'In %s', 'vulocart' ), parent ) ) }
+						/>
 					</div>
 				);
 			},
@@ -286,6 +277,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 		actions: {
 			label: __( 'Actions', 'vulocart' ),
 			type: 'action',
+			flex: '0 0 7rem',
 			actions: [
 				{
 					label: __( 'Edit', 'vulocart' ),
@@ -386,9 +378,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 						<CardComponent>
 							<TableCard
 								showMenu={ false }
-								variant="transparent"
-								hideHeader={ true }
-								headerHide={ true }
+								variant="framed"
 								headers={ headers }
 								rows={ pageRows }
 								ids={ pageRows.map( ( row ) => row.id ) }

@@ -530,6 +530,17 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+// A payment method's share: the bar, then the figure.
+.vcr-share {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	.vcr-meter {
+		flex: 1;
+		max-width: 9rem;
+	}
+}
+// VuloCart Pro's reports (bundles, EU VAT) still draw this table.
 .vcr-scroll {
 	overflow-x: auto;
 }

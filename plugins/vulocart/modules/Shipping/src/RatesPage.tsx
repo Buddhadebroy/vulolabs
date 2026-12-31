@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { InformationItemComponent } from '@zyra/components';
+import { EntityCellComponent } from '@zyra/components';
+import { detailsOf, kindBadge } from '../../../src/components/TableCard/cells';
 import { ResourceList } from '../../../src/components/ResourceList/ResourceList';
 import { useFetch } from '../../../src/components/ResourceList/ListKit';
 import { client } from './client';
@@ -53,19 +54,24 @@ export function RatesPage() {
 				label: {
 					label: __( 'Rate', 'vulocart' ),
 					render: ( row, _reload, edit ) => (
-						<InformationItemComponent
+						<EntityCellComponent
+							tile={ { icon: 'shipping' } }
 							title={ row.label }
-							onClick={ edit }
-							badges={ [ { text: zoneName( row.zone_id ), className: 'badge-info' } ] }
-							descriptions={ [
-								{ icon: 'shipping', label: __( 'Weight', 'vulocart' ), value: `${ row.min_weight } – ${ row.max_weight ?? '∞' } kg` },
-								...( null !== row.free_shipping_threshold ? [ { icon: 'price', label: __( 'Free above', 'vulocart' ), value: String( row.free_shipping_threshold ) } ] : [] ),
-							] }
+							onTitleClick={ edit }
+							badges={ kindBadge( zoneName( row.zone_id ) ) }
+							separator="dots"
+							details={ detailsOf(
+								`${ __( 'Weight', 'vulocart' ) } ${ row.min_weight } – ${ row.max_weight ?? '∞' } kg`,
+								null !== row.free_shipping_threshold && `${ __( 'Free above', 'vulocart' ) } ${ row.free_shipping_threshold }`
+							) }
 						/>
 					),
 				},
 				cost: {
 					label: __( 'Cost', 'vulocart' ),
+					flex: '0 0 12rem',
+					strong: true,
+					align: 'end',
 					render: ( row ) => ( row.cost_per_weight_unit > 0 ? `${ row.base_cost } + ${ row.cost_per_weight_unit } / kg` : String( row.base_cost ) ),
 				},
 			} }

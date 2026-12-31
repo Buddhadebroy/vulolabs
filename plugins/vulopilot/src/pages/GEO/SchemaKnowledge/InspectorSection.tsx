@@ -1,40 +1,34 @@
 /* global vulopilotAppLocalizer */
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import {
+	BadgeComponent,
 	CardComponent,
 	ClipboardComponent,
 	ColumnComponent,
+	EntityCellComponent,
 	ModuleGuardComponent,
 	NoticeComponent,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 } from '@zyra/components';
-import { ButtonInput, ToggleInput } from '@zyra/inputs';
-import { TableCard } from '@zyra/table';
+import { ButtonInput } from '@zyra/inputs';
+import { QueryProps, TableCard } from '@zyra/table';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
 import { useEffect, useState } from 'react';
 import { useSchemaInspector } from './useSchemaInspector';
 import type { SchemaCoverageSnapshot, SchemaPageFilter } from './useSchemaCoverage';
 import { RobotsTxtEditor } from '../CrawlRobotsSitemapSection';
-import { columns } from '../../../services/tableColumns';
+import { columns, tableRows } from '../../../services/tableColumns';
 
-/**
- * Real per-`type` color + icon - the exact same 3 real post types `GET /schema/inspectable-pages`
- * ever actually queries (Schema.php's own `list_inspectable_pages()`: `post_type => ['post',
- * 'page', 'product']`).
- */
-const TYPE_COLOR: Record<string, string> = {
-	post: 'blue',
-	page: 'indigo',
-	product: 'purple',
-	homepage: 'green',
+/** What kind of page a row is, at first look: its own icon and colour. */
+const TYPE_LOOK: Record<string, { icon: string; color: string }> = {
+	homepage: { icon: 'home', color: 'blue' },
+	page: { icon: 'document', color: 'teal' },
+	post: { icon: 'edit', color: 'orange' },
+	product: { icon: 'product', color: 'purple' },
 };
-const TYPE_ICON: Record<string, string> = {
-	post: 'blog blue',
-	page: 'document indigo',
-	product: 'product purple',
-	homepage: 'home green',
-};
+
+const DEFAULT_PER_PAGE = 10;
 
 interface InspectablePage {
 	id: number;
@@ -92,6 +86,8 @@ const InspectorSection = ({
 	const [pages, setPages] = useState<InspectablePage[]>([]);
 	const [isLoadingPages, setIsLoadingPages] = useState(true);
 	const [selectedUrl, setSelectedUrl] = useState('');
+	const [paged, setPaged] = useState(1);
+	const [perPage, setPerPage] = useState(DEFAULT_PER_PAGE);
 	const { result, isInspecting, error, inspect } = useSchemaInspector();
 
 	useEffect(() => {
@@ -126,29 +122,7 @@ const InspectorSection = ({
 		return 'valid' === pageFilter ? true === hasSchema : false === hasSchema;
 	});
 	const validCount = [...schemaByUrl.values()].filter(Boolean).length;
-	const filterOptions = [
-		{
-			key: 'all',
-			value: 'all',
-			/* translators: %d: real total number of pages. */
-			label: sprintf(__('All (%d)', 'vulopilot'), pages.length),
-		},
-		{
-			key: 'valid',
-			value: 'valid',
-			/* translators: %d: real number of pages with schema. */
-			label: sprintf(__('With schema (%d)', 'vulopilot'), validCount),
-		},
-		{
-			key: 'attention',
-			value: 'attention',
-			label: sprintf(
-				/* translators: %d: real number of pages missing schema. */
-				__('Need attention (%d)', 'vulopilot'),
-				schemaByUrl.size - validCount
-			),
-		},
-	];
+	const pageRows = visiblePages.slice((paged - 1) * perPage, paged * perPage);
 
 	// Real page title - falls back to the URL path only if the selected page somehow isn't in that list, same as `pathOf()`'s own fallback on an unparseable URL.
 	const selectedPage = pages.find((page) => page.url === selectedUrl);
@@ -177,100 +151,89 @@ const InspectorSection = ({
 
 	return (
 		<>
-			<ColumnComponent grid={8}>
-				<CardComponent
-					id="schema-knowledge-inspector"
+			<ColumnComponent grid={8} id="schema-knowledge-inspector">
+				<TableCard
+					variant="framed"
+					showMenu={false}
 					title={__('Inspect a specific page', 'vulopilot')}
-					titleIcon="search"
-					desc={__(
+					description={__(
 						'See exactly what structured information search engines receive from any page or product.',
 						'vulopilot'
 					)}
-				>
-					{snapshot?.pages && (
-						<ToggleInput
-							options={filterOptions}
-							value={pageFilter}
-							onChange={(value) =>
-								onPageFilterChange(value as SchemaPageFilter)
-							}
-							modules={[]}
-							
-						/>
-					)}
-					<TableCard
-						showMenu={false}
-						hideHeader={true}
-						variant="transparent"
-						// Highlights the row whose inspection result is showing in the side panel.
-						activeRowId={selectedUrl}
-						onRowClick={(row: Record<string, unknown>) =>
-							handleSelectPage((row as unknown as InspectablePage).url)
-						}
-						headers={columns({
-							page: {
-								key: 'title',
-								type: 'info',
-								label: __('Page', 'vulopilot'),
-								width: '70%',
-								iconKey: 'typeIcon',
-								badgesKey: 'typeBadges',
-								// Real URL path under the title - the one honest per-row detail already available here.
-								descriptionKey: 'pageDesc',
+					labels={{
+						ofTotal: (total: number) =>
+							sprintf(
+								/* translators: %d: how many pages there are. */
+								_n('of %d page', 'of %d pages', total, 'vulopilot'),
+								total
+							),
+					}}
+					categoryCounts={
+						snapshot?.pages && [
+							{ value: 'all', label: __('All', 'vulopilot'), count: pages.length },
+							{ value: 'valid', label: __('With schema', 'vulopilot'), count: validCount },
+							{
+								value: 'attention',
+								label: __('Need attention', 'vulopilot'),
+								count: schemaByUrl.size - validCount,
+								dot: 'red',
 							},
-							action: {
-								label: __('Action', 'vulopilot'),
-								type: 'action',
-								actions: [
-									{
-										type: 'button',
-										label: (row) =>
-											(row as unknown as InspectablePage).url ===
-												selectedUrl
-												? __('Inspecting', 'vulopilot')
-												: __('Inspect', 'vulopilot'),
-										color: (row) =>
-											(row as unknown as InspectablePage).url ===
-												selectedUrl
-												? 'text-green'
-												: 'text-primary',
-										icon: (row) =>
-											(row as unknown as InspectablePage).url ===
-												selectedUrl
-												? 'eye'
-												: 'pagination-next-arrow',
-										onClick: (row) =>
-											handleSelectPage(
-												(row as unknown as InspectablePage).url
-											),
-									},
-								],
+						]
+					}
+					activeCategory={pageFilter}
+					// Highlights the row whose inspection result is showing in the side panel.
+					activeRowId={selectedUrl}
+					onRowClick={(row: Record<string, unknown>) =>
+						handleSelectPage((row as unknown as InspectablePage).url)
+					}
+					headers={columns<InspectablePage>({
+						page: {
+							label: __('Page', 'vulopilot'),
+							render: (row) => {
+								const look = TYPE_LOOK[row.type] ?? TYPE_LOOK.page;
+
+								return (
+									<EntityCellComponent
+										tile={look}
+										title={row.title}
+										badges={<BadgeComponent color={look.color} text={row.type_label} />}
+										details={[{ text: pathOf(row.url) }]}
+									/>
+								);
 							},
-						})}
-						rows={visiblePages.map((page) => ({
-							...page,
-							id: page.url,
-							// Real page/post/product type this row's own real `type_label` already carries.
-							typeBadges: [
+						},
+						action: {
+							label: __('Action', 'vulopilot'),
+							type: 'action',
+							align: 'end',
+							flex: '0 0 9rem',
+							actions: [
 								{
-									text: page.type_label,
-									color: TYPE_COLOR[page.type] ?? '',
+									type: 'button',
+									label: (row) =>
+										row.url === selectedUrl
+											? __('Inspecting', 'vulopilot')
+											: __('Inspect', 'vulopilot'),
+									color: (row) => (row.url === selectedUrl ? 'primary' : 'text-primary'),
+									onClick: (row) => handleSelectPage(row.url),
 								},
 							],
-							typeIcon: TYPE_ICON[page.type] ?? 'document',
-							// Real URL path - the info column's own description line under the title.
-							pageDesc: pathOf(page.url),
-						}))}
-						ids={visiblePages.map((page) => page.url)}
-						totalRows={visiblePages.length}
-						isLoading={isLoadingPages}
-						emptyMessage={__(
-							'No inspectable pages/products found on this site yet.',
-							'vulopilot'
-						)}
-						emptyState={{ icon: 'preview' }}
-					/>
-				</CardComponent>
+						},
+					})}
+					rows={tableRows(pageRows.map((page) => ({ ...page, id: page.url })))}
+					ids={pageRows.map((page) => page.url)}
+					totalRows={visiblePages.length}
+					isLoading={isLoadingPages}
+					onQueryUpdate={(query: QueryProps) => {
+						setPaged(Number(query.paged) || 1);
+						setPerPage(Number(query.per_page) || DEFAULT_PER_PAGE);
+						onPageFilterChange((query.categoryFilter as SchemaPageFilter) || 'all');
+					}}
+					emptyState={{
+						icon: 'preview',
+						title: __('No inspectable pages/products found on this site yet.', 'vulopilot'),
+					}}
+				/>
 			</ColumnComponent>
 
 			<ColumnComponent grid={4}>

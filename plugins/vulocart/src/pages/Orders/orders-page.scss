@@ -64,26 +64,6 @@
 		color: $theme-color;
 	}
 }
-.vulocart-order-items-table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 0.812rem;
-	th {
-		text-align: left;
-		background-color: $background-muted;
-		color: $sub-text-color;
-		font-weight: 600;
-		padding: 0.5rem 0.625rem;
-		border-bottom: 0.063rem solid $border-color;
-	}
-	td {
-		padding: 0.625rem;
-		border-bottom: 0.063rem solid $border-color-soft;
-	}
-	tr:last-child td {
-		border-bottom: none;
-	}
-}
 .vulocart-order-summary-rows {
 	margin-top: 1rem;
 	padding-top: 0.75rem;
@@ -117,14 +97,6 @@
 	p {
 		margin: 0 0 0.125rem;
 	}
-}
-// The Order cell in the orders list: avatar, then number + date, customer, and status badges.
-.vulocart-order-cell {
-	display: flex;
-	align-items: flex-start;
-	gap: 0.75rem;
-	min-width: 0;
-	padding: 0.25rem 0;
 }
 // Order statuses beyond the product page's draft/published/archived tag colours.
 .vulocart-status-tag {
@@ -285,17 +257,6 @@
 	.vulocart-product-edit-col {
 		gap: 0.875rem;
 	}
-	.vulocart-order-items-table {
-		th {
-			padding: 0.375rem 0.5rem;
-			font-size: 0.6875rem;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
-		}
-		td {
-			padding: 0.5rem;
-		}
-	}
 	.vulocart-order-summary-rows {
 		margin-top: 0.5rem;
 		padding-top: 0.5rem;
@@ -414,22 +375,14 @@
 	text-transform: uppercase;
 	color: $text-color-faint;
 }
-.vulocart-order-add-table {
-	margin-top: 0.75rem;
-}
-.vulocart-order-add-sku {
-	display: block;
-	font-size: 0.6875rem;
-	color: $text-color-faint;
-}
 .vulocart-order-add-stepper {
 	display: inline-flex;
 	align-items: center;
 	border: 0.063rem solid $border-color;
-	border-radius: $border-radius-sm;
+	border-radius: $border-radius-md;
 	button {
-		width: 1.5rem;
-		height: 1.5rem;
+		width: 2rem;
+		height: 2rem;
 		border: 0;
 		background: transparent;
 		cursor: pointer;
@@ -450,25 +403,12 @@
 	line-height: 1.5;
 	color: $sub-text-color;
 }
-// Items fill the whole left column: the card, its table and its totals all stretch to the edge.
+// Items fill the whole left column: the card and its totals stretch to the edge.
 .vulocart-product-edit-page.vulocart-order-edit-page {
 	.vulocart-product-edit-col--center {
 		width: 100%;
 		> .card-content {
 			width: 100%;
-		}
-	}
-	.vulocart-order-items-table {
-		width: 100%;
-		table-layout: auto;
-		th:first-child,
-		td:first-child {
-			width: 100%;
-		}
-		th:not(:first-child),
-		td:not(:first-child) {
-			width: 1%;
-			white-space: nowrap;
 		}
 	}
 	.vulocart-order-summary-rows {

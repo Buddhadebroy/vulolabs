@@ -1,14 +1,4 @@
 @use '../../styles/config.scss' as *;
-.vulocart-customer-orders-table {
-	width: 100%;
-	border-collapse: collapse;
-	th, td {
-		text-align: left;
-		padding: 0.5rem 0.625rem;
-		border-bottom: 0.063rem solid $border-color;
-		font-size: 0.812rem;
-	}
-}
 .vulocart-customer-notes {
 	list-style: none;
 	margin: 0.75rem 0 0;
@@ -30,14 +20,6 @@
 			color: $color-error;
 		}
 	}
-}
-// Customer cell in the customers list: avatar, then name, email and badges.
-.vulocart-cust-cell {
-	display: flex;
-	align-items: flex-start;
-	gap: 0.75rem;
-	min-width: 0;
-	padding: 0.25rem 0;
 }
 // Single customer page. The header is Products' own (breadcrumb, title, pills); under it one summary band
 // answers "how valuable is this customer" at a glance, then orders (main) beside profile, addresses, notes.
@@ -135,18 +117,6 @@
 .vulocart-cust-wide {
 	grid-column: 1 / -1;
 }
-.vulocart-customer-orders-table {
-	th {
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: $sub-text-color;
-	}
-	tbody tr:hover {
-		background: $background-muted;
-	}
-}
 .vulocart-customer-notes li {
 	margin-top: 0.5rem;
 	padding: 0.625rem 0.75rem;
@@ -206,34 +176,5 @@
 	.vulocart-cust-summary-hint {
 		font-size: 0.8125rem;
 		color: $sub-text-color;
-	}
-	.vulocart-customer-orders-table {
-		th,
-		td {
-			padding: 0.75rem 0.5rem;
-			border-bottom-color: $border-color-soft;
-			font-size: 0.875rem;
-			color: $text-color;
-		}
-		th {
-			padding-top: 0.25rem;
-			font-size: 0.6875rem;
-			letter-spacing: 0.06em;
-			color: $sub-text-color;
-		}
-		tbody tr:last-child td {
-			border-bottom: 0;
-		}
-		tbody tr:hover {
-			background: $background-muted;
-		}
-	}
-	.vulocart-cust-order-link {
-		font-weight: 600;
-		color: $theme-color;
-		text-decoration: none;
-		&:hover {
-			text-decoration: underline;
-		}
 	}
 }

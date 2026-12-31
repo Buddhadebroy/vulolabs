@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { BadgeComponent, ContainerComponent, NavigatorHeaderComponent, NoticeComponent, PopupComponent, ConfirmPopupComponent, CardComponent, EmptyStateComponent } from '@zyra/components';
+import { BadgeComponent, ContainerComponent, NavigatorHeaderComponent, NoticeComponent, PopupComponent, ConfirmPopupComponent, CardComponent, EmptyStateComponent, EntityCellComponent } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
 import { apiDelete, apiGet, apiPost } from '../services/api';
@@ -121,18 +121,32 @@ const filterParams = (query: TableQuery) => ({
 	order: query.order || 'desc',
 });
 
-const statusBadge = (row: Pick<LogRow, 'status' | 'used_fallback'>) => {
+const statusBadge = (
+	row: Pick<LogRow, 'status' | 'used_fallback'>,
+	variant?: 'dot'
+) => {
 	if ('failed' === row.status) {
-		return <BadgeComponent color="red" text={__('Failed', 'vulomail')} />;
+		return (
+			<BadgeComponent
+				variant={variant}
+				color="red"
+				text={__('Failed', 'vulomail')}
+			/>
+		);
 	}
 
 	return Number(row.used_fallback) ? (
 		<BadgeComponent
+			variant={variant}
 			color="yellow"
 			text={__('Sent via backup', 'vulomail')}
 		/>
 	) : (
-		<BadgeComponent color="green" text={__('Sent', 'vulomail')} />
+		<BadgeComponent
+			variant={variant}
+			color="green"
+			text={__('Sent', 'vulomail')}
+		/>
 	);
 };
 
@@ -420,6 +434,14 @@ const Logs = () => {
 									'vulomail'
 								),
 							}}
+							labels={{
+								ofTotal: (count: number) =>
+									sprintf(
+										/* translators: %d: how many messages there are. */
+										_n('of %d message', 'of %d messages', count, 'vulomail'),
+										count
+									),
+							}}
 							showMenu={false}
 							filters={[
 								{
@@ -464,117 +486,83 @@ const Logs = () => {
 								{
 									key: 'date',
 									type: 'date',
-									label: __('Date range', 'vulomail'),
+									label: __('Date', 'vulomail'),
 								},
 							]}
 							format={vulomailAppLocalizer.date_format_js}
 							headers={{
 								subject: {
 									label: __('Message', 'vulomail'),
-									flex: '2.6 0 0',
 									render: (row: LogRow) => (
-										<div className="log-message">
-											<span
-												className={`log-icon is-${row.channel}`}
-												aria-hidden="true"
-											>
-												<i
-													className={`adminfont-${'sms' === row.channel ? 'send' : 'mail'}`}
-												/>
-											</span>
-											<div className="vulomail-log-cell">
-												<ButtonInput color="none"
-													className="log-title"
-													onClick={() =>
-														openDetail(row)
-													}
-													text={'sms' === row.channel
-														? __(
-																'Text message',
-																'vulomail'
-															)
-														: row.subject ||
-															__(
-																'(no subject)',
-																'vulomail'
-															)}
-												/>
-												<span className="vulomail-log-secondary">
-													{sprintf(
+										<EntityCellComponent
+											tile={
+												'sms' === row.channel
+													? { icon: 'live-chat', color: 'teal' }
+													: { icon: 'mail' }
+											}
+											title={
+												'sms' === row.channel
+													? __('Text message', 'vulomail')
+													: row.subject || __('(no subject)', 'vulomail')
+											}
+											onTitleClick={() => openDetail(row)}
+											badges={
+												<>
+													{statusBadge(row, 'dot')}
+													{'yes' === row.opened && (
+														<BadgeComponent
+															variant="dot"
+															color="blue"
+															text={__('Opened', 'vulomail')}
+														/>
+													)}
+													{'yes' === row.clicked && (
+														<BadgeComponent
+															variant="dot"
+															color="blue"
+															text={__('Clicked', 'vulomail')}
+														/>
+													)}
+												</>
+											}
+											separator="dots"
+											details={[
+												{
+													text: sprintf(
 														/* translators: %s: recipient addresses or numbers. */
 														__('To %s', 'vulomail'),
 														row.recipients
-													)}
-												</span>
-												{'failed' === row.status &&
-													row.error_message && (
-														<span className="log-error">
-															{row.error_message}
-														</span>
-													)}
-											</div>
-										</div>
-									),
-								},
-								status: {
-									label: __('Status', 'vulomail'),
-									flex: '1.4 0 0',
-									render: (row: LogRow) => (
-										<div className="log-tags">
-											{statusBadge(row)}
-											{'yes' === row.opened && (
-												<BadgeComponent
-													color="blue"
-													text={__(
-														'Opened',
-														'vulomail'
-													)}
-												/>
-											)}
-											{'yes' === row.clicked && (
-												<BadgeComponent
-													color="primary"
-													text={__(
-														'Clicked',
-														'vulomail'
-													)}
-												/>
-											)}
-										</div>
+													),
+												},
+												...('failed' === row.status && row.error_message
+													? [{ text: row.error_message, color: 'red' }]
+													: []),
+											]}
+										/>
 									),
 								},
 								source: {
 									label: __('Sent with', 'vulomail'),
-									flex: '1 0 0',
+									flex: '0 0 18%',
 									render: (row: LogRow) => (
-										<div className="vulomail-log-cell">
-											<span className="vulomail-log-primary">
-												{providerLabel(row.provider) ||
-													'—'}
-											</span>
-											{row.source && (
-												<span className="vulomail-log-secondary">
-													{row.source}
-												</span>
-											)}
-										</div>
+										<EntityCellComponent
+											plain
+											title={providerLabel(row.provider) || '—'}
+											details={row.source ? [{ text: row.source }] : []}
+										/>
 									),
 								},
 								created_at: {
 									label: __('Date', 'vulomail'),
-									flex: '1.2 0 0',
+									flex: '0 0 12.5rem',
 									isSortable: true,
 									defaultSort: true,
 									defaultOrder: 'desc',
-									render: (row: LogRow) => (
-										<span className="log-date">
-											{displayDate(row)}
-										</span>
-									),
+									render: (row: LogRow) => displayDate(row),
 								},
 								actions: {
 									label: __('Actions', 'vulomail'),
-									flex: '0 0 8rem',
+									flex: '0 0 8.5rem',
 									type: 'action',
 									actions: [
 										{

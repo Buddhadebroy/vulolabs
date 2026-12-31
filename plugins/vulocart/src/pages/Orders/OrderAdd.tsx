@@ -3,8 +3,11 @@ import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, SearchComponent } from '@zyra/components';
+import { AvatarComponent, CardComponent, EntityCellComponent, FormGroupWrapperComponent, FormGroupComponent, SearchComponent } from '@zyra/components';
 import { TextInput, ButtonInput } from '@zyra/inputs';
+import { PlainTable } from '@zyra/table';
+import { RowActions } from '../../components/TableCard/RowActions';
+import { detailsOf } from '../../components/TableCard/cells';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatMoney } from '../../blocks/shared/money';
 import './orders-page.scss';
@@ -300,50 +303,62 @@ export function OrderAdd() {
 						) }
 
 						{ lines.length > 0 && (
-							<table className="vulocart-order-items-table vulocart-order-add-table">
-								<thead>
-									<tr>
-										<th>{ __( 'Item', 'vulocart' ) }</th>
-										<th>{ __( 'Price', 'vulocart' ) }</th>
-										<th>{ __( 'Qty', 'vulocart' ) }</th>
-										<th>{ __( 'Total', 'vulocart' ) }</th>
-										<th />
-									</tr>
-								</thead>
-								<tbody>
-									{ lines.map( ( line ) => (
-										<tr key={ line.product_id }>
-											<td>
-												<strong>{ line.title }</strong>
-												{ line.sku && <small className="vulocart-order-add-sku">{ line.sku }</small> }
-											</td>
-											<td>{ formatMoney( line.unit_price ?? 0, line.currency ) }</td>
-											<td>
-												<div className="vulocart-order-add-stepper">
-													<ButtonInput
-														color="none" aria-label={ __( 'Decrease quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity - 1 ) }
-														text="−"
-													/>
-													<span>{ line.quantity }</span>
-													<ButtonInput
-														color="none" aria-label={ __( 'Increase quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity + 1 ) }
-														text="+"
-													/>
-												</div>
-											</td>
-											<td>
-												{ formatMoney( ( line.unit_price ?? 0 ) * line.quantity, line.currency ) }
-											</td>
-											<td>
+							<PlainTable
+								rows={ lines }
+								rowKey={ ( line ) => line.product_id }
+								columns={ [
+									{
+										key: 'title',
+										label: __( 'Item', 'vulocart' ),
+										render: ( line ) => (
+											<EntityCellComponent
+												tile={ { icon: 'single-product' } }
+												title={ line.title }
+												separator="dots"
+												details={ detailsOf(
+													line.sku,
+													sprintf( /* translators: %s: price of one. */ __( 'Price %s', 'vulocart' ), formatMoney( line.unit_price ?? 0, line.currency ) )
+												) }
+											/>
+										),
+									},
+									{
+										key: 'quantity',
+										label: __( 'Qty', 'vulocart' ),
+										width: '8rem',
+										render: ( line ) => (
+											<div className="vulocart-order-add-stepper">
 												<ButtonInput
-													color="quiet-danger" className="vulocart-order-add-remove icon" aria-label={ __( 'Remove item', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, 0 ) }
-													text="×"
+													color="none" aria-label={ __( 'Decrease quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity - 1 ) }
+													text="−"
 												/>
-											</td>
-										</tr>
-									) ) }
-								</tbody>
-							</table>
+												<span>{ line.quantity }</span>
+												<ButtonInput
+													color="none" aria-label={ __( 'Increase quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity + 1 ) }
+													text="+"
+												/>
+											</div>
+										),
+									},
+									{
+										key: 'total',
+										label: __( 'Total', 'vulocart' ),
+										width: '8rem',
+										align: 'end',
+										isPrimary: true,
+										render: ( line ) => formatMoney( ( line.unit_price ?? 0 ) * line.quantity, line.currency ),
+									},
+									{
+										key: 'actions',
+										label: '',
+										width: '7rem',
+										align: 'end',
+										render: ( line ) => (
+											<RowActions row={ {} } actions={ [ { type: 'button', label: __( 'Remove', 'vulocart' ), onClick: () => setQuantity( line.product_id, 0 ) } ] } />
+										),
+									},
+								] }
+							/>
 						) }
 
 						{ lines.length > 0 && (

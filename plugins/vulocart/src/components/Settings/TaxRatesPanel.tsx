@@ -2,8 +2,10 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
-import { FilterComponent, NoticeManager, CardComponent } from '@zyra/components';
+import { FilterComponent, NoticeManager, CardComponent, SettingToggle } from '@zyra/components';
 import { SelectInput, ButtonInput } from '@zyra/inputs';
+import { PlainTable } from '@zyra/table';
+import { RowActions } from '../TableCard/RowActions';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { getCountries, getStates } from '../../blocks/shared/geo';
 import './tax-rates-panel.scss';
@@ -264,76 +266,84 @@ function TaxRatesEditor() {
 							) }
 					</>
 				) : (
-					<div className="vulocart-taxrates-scroll">
-						<table>
-							<thead>
-								<tr>
-									<th>{ __( 'Country', 'vulocart' ) }</th>
-									<th>{ __( 'State', 'vulocart' ) }</th>
-									<th>{ __( 'Postcode', 'vulocart' ) }</th>
-									<th>{ __( 'Rate %', 'vulocart' ) }</th>
-									<th>{ __( 'Name', 'vulocart' ) }</th>
-									<th>{ __( 'Priority', 'vulocart' ) }</th>
-									<th title={ __( 'Applies to shipping', 'vulocart' ) }>{ __( 'Ship', 'vulocart' ) }</th>
-									<th />
-								</tr>
-							</thead>
-							<tbody>
-								{ rates.map( ( row ) => (
-									<tr key={ row.id }>
-										<td>
+					<PlainTable
+						className="vulocart-taxrates-table"
+						variant="framed"
+						rows={ rates }
+						rowKey={ ( rate ) => rate.id }
+						columns={ [
+							{
+								key: 'place',
+								label: __( 'Country, state and postcode', 'vulocart' ),
+								render: ( rate ) => (
+									<div className="vulocart-taxrates-place">
+										<SelectInput
+											type="single-select"
+											value={ rate.country }
+											options={ [
+												{ value: '', label: __( 'Any country', 'vulocart' ) },
+												...countries.map( ( country ) => ( { value: country.value, label: country.label } ) ),
+											] }
+											onChange={ ( value ) => edit( rate.id, { country: String( value ), state: '' }, true ) }
+											placeholder={ __( 'Any country', 'vulocart' ) }
+										/>
+										{ getStates( rate.country ) ? (
 											<SelectInput
 												type="single-select"
-												value={ row.country }
+												value={ rate.state }
 												options={ [
-													{ value: '', label: __( 'Any country', 'vulocart' ) },
-													...countries.map( ( country ) => ( { value: country.value, label: country.label } ) ),
+													{ value: '', label: __( 'Any', 'vulocart' ) },
+													...( getStates( rate.country ) ?? [] ).map( ( state ) => ( { value: state.value, label: state.label } ) ),
 												] }
-												onChange={ ( value ) => edit( row.id, { country: String( value ), state: '' }, true ) }
-												placeholder={ __( 'Any country', 'vulocart' ) }
+												onChange={ ( value ) => edit( rate.id, { state: String( value ) }, true ) }
+												placeholder={ __( 'Any', 'vulocart' ) }
 											/>
-										</td>
-										<td>
-											{ getStates( row.country ) ? (
-												<SelectInput
-													type="single-select"
-													value={ row.state }
-													options={ [
-														{ value: '', label: __( 'Any', 'vulocart' ) },
-														...( getStates( row.country ) ?? [] ).map( ( state ) => ( { value: state.value, label: state.label } ) ),
-													] }
-													onChange={ ( value ) => edit( row.id, { state: String( value ) }, true ) }
-													placeholder={ __( 'Any', 'vulocart' ) }
-												/>
-											) : (
-												<input type="text" value={ row.state } placeholder="*" onChange={ ( event ) => edit( row.id, { state: event.target.value.toUpperCase() } ) } onBlur={ () => patch( row.id, { state: row.state } ) } aria-label={ __( 'State', 'vulocart' ) } />
-											) }
-										</td>
-										<td>
-											<input type="text" value={ row.postcode } placeholder="*" onChange={ ( event ) => edit( row.id, { postcode: event.target.value } ) } onBlur={ () => patch( row.id, { postcode: row.postcode } ) } aria-label={ __( 'Postcode', 'vulocart' ) } />
-										</td>
-										<td>
-											<input type="number" min="0" max="100" step="0.01" value={ row.rate } onChange={ ( event ) => edit( row.id, { rate: Number( event.target.value ) } ) } onBlur={ () => patch( row.id, { rate: row.rate } ) } aria-label={ __( 'Rate', 'vulocart' ) } />
-										</td>
-										<td>
-											<input type="text" value={ row.name } onChange={ ( event ) => edit( row.id, { name: event.target.value } ) } onBlur={ () => patch( row.id, { name: row.name } ) } aria-label={ __( 'Name', 'vulocart' ) } />
-										</td>
-										<td>
-											<input type="number" min="1" step="1" value={ row.priority } onChange={ ( event ) => edit( row.id, { priority: Number( event.target.value ) } ) } onBlur={ () => patch( row.id, { priority: row.priority } ) } aria-label={ __( 'Priority', 'vulocart' ) } />
-										</td>
-										<td>
-											<input type="checkbox" checked={ row.shipping } onChange={ ( event ) => edit( row.id, { shipping: event.target.checked }, true ) } aria-label={ __( 'Applies to shipping', 'vulocart' ) } />
-										</td>
-										<td>
-											<ButtonInput color="quiet-danger" className="vulocart-taxrates-remove icon" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
-												<i className="adminfont-delete" />
-											</ButtonInput>
-										</td>
-									</tr>
-								) ) }
-							</tbody>
-						</table>
-					</div>
+										) : (
+											<input type="text" value={ rate.state } placeholder="*" onChange={ ( event ) => edit( rate.id, { state: event.target.value.toUpperCase() } ) } onBlur={ () => patch( rate.id, { state: rate.state } ) } aria-label={ __( 'State', 'vulocart' ) } />
+										) }
+										<input type="text" value={ rate.postcode } placeholder="*" onChange={ ( event ) => edit( rate.id, { postcode: event.target.value } ) } onBlur={ () => patch( rate.id, { postcode: rate.postcode } ) } aria-label={ __( 'Postcode', 'vulocart' ) } />
+									</div>
+								),
+							},
+							{
+								key: 'name',
+								label: __( 'Name', 'vulocart' ),
+								width: '8rem',
+								render: ( rate ) => (
+									<input type="text" value={ rate.name } onChange={ ( event ) => edit( rate.id, { name: event.target.value } ) } onBlur={ () => patch( rate.id, { name: rate.name } ) } aria-label={ __( 'Name', 'vulocart' ) } />
+								),
+							},
+							{
+								key: 'rate',
+								label: __( 'Rate %', 'vulocart' ),
+								width: '6rem',
+								render: ( rate ) => (
+									<input type="number" min="0" max="100" step="0.01" value={ rate.rate } onChange={ ( event ) => edit( rate.id, { rate: Number( event.target.value ) } ) } onBlur={ () => patch( rate.id, { rate: rate.rate } ) } aria-label={ __( 'Rate', 'vulocart' ) } />
+								),
+							},
+							{
+								key: 'priority',
+								label: __( 'Priority', 'vulocart' ),
+								width: '5rem',
+								render: ( rate ) => (
+									<input type="number" min="1" step="1" value={ rate.priority } onChange={ ( event ) => edit( rate.id, { priority: Number( event.target.value ) } ) } onBlur={ () => patch( rate.id, { priority: rate.priority } ) } aria-label={ __( 'Priority', 'vulocart' ) } />
+								),
+							},
+							{
+								key: 'shipping',
+								label: __( 'On shipping', 'vulocart' ),
+								width: '7rem',
+								render: ( rate ) => <SettingToggle label={ false } checked={ rate.shipping } onChange={ ( shipping ) => edit( rate.id, { shipping }, true ) } ariaLabel={ __( 'Applies to shipping', 'vulocart' ) } />,
+							},
+							{
+								key: 'actions',
+								label: '',
+								width: '3.5rem',
+								align: 'end',
+								render: ( rate ) => <RowActions row={ {} } actions={ [ { icon: 'delete', label: __( 'Delete rate', 'vulocart' ), onClick: () => removeRate( rate.id ) } ] } />,
+							},
+						] }
+					/>
 				) }
 				</div>
 				</div>

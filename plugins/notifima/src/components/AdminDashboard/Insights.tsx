@@ -16,9 +16,12 @@ import {
 	SetupProgressComponent,
 	SetupStepsComponent,
 	StatComponent,
+	statusLook,
 	TrendStatComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
+import { TableCard } from '@zyra/table';
+import { formatMoney } from '../../services/money';
 import './insights.scss';
 
 /** GET notifima/v1/dashboard (classes/RestAPI/Controllers/Dashboard.php). */
@@ -133,13 +136,6 @@ const STOCK_LABEL: Record<string, string> = {
 	onbackorder: __('On backorder', 'woocommerce-product-stock-alert'),
 };
 
-/** Each stock's badge colour. */
-const STOCK_COLOR: Record<string, string> = {
-	instock: 'green',
-	outofstock: 'red',
-	onbackorder: 'gray',
-};
-
 const numberFormat = new Intl.NumberFormat();
 
 /** How many "needs your attention" items show before "Show all". */
@@ -147,24 +143,6 @@ const INSIGHTS_SHOWN = 3;
 
 /** An out-of-stock product with at least this many shoppers waiting is worth its own "restock it" item. */
 const HIGH_DEMAND = 5;
-
-/** "$1,240" in the store's currency (whole amounts in tiles, cents where they matter). */
-const formatMoney = (
-	amount: number,
-	currency = 'USD',
-	cents = false
-): string => {
-	try {
-		return new Intl.NumberFormat(undefined, {
-			style: 'currency',
-			currency,
-			minimumFractionDigits: cents ? 2 : 0,
-			maximumFractionDigits: cents ? 2 : 0,
-		}).format(amount);
-	} catch {
-		return numberFormat.format(Math.round(amount));
-	}
-};
 
 /** "+25%" / "−10%" against the previous period; null when there is nothing to compare with. */
 const percentChange = ({ current, previous }: PeriodCount): number | null =>
@@ -960,101 +938,72 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						}
 					>
 						{data.top_products.length > 0 ? (
-							<table className="insights-table">
-								<thead>
-									<tr>
-										<th scope="col">
-											{__(
-												'Product',
-												'woocommerce-product-stock-alert'
-											)}
-										</th>
-										<th scope="col">
-											{__(
-												'Waiting',
-												'woocommerce-product-stock-alert'
-											)}
-										</th>
-										<th scope="col" className="is-number">
-											{sprintf(
-												/* translators: %s: number of days. */
-												__(
-													'New, %sd',
-													'woocommerce-product-stock-alert'
-												),
-												periodDays
-											)}
-										</th>
-										<th scope="col">
-											{__(
-												'Stock',
-												'woocommerce-product-stock-alert'
-											)}
-										</th>
-										<th scope="col">
-											<span className="screen-reader-text">
-												{__(
-													'Edit product',
-													'woocommerce-product-stock-alert'
-												)}
-											</span>
-										</th>
-									</tr>
-								</thead>
-								<tbody>
-									{data.top_products.map((product) => (
-										<tr key={product.product_id}>
-											<td className="insights-table-title">
-												{product.name ||
-													__(
-														'Deleted product',
-														'woocommerce-product-stock-alert'
-													)}
-											</td>
-											<td>
-												<StatComponent
-													variant="meter"
-													value={product.waiting}
-													max={topMax}
-													label={numberFormat.format(
-														product.waiting
-													)}
-												/>
-											</td>
-											<td className="is-number">
-												{numberFormat.format(
-													product.new
-												)}
-											</td>
-											<td>
-												<BadgeComponent
-													variant="dot"
-													color={
-														STOCK_COLOR[
-															product.stock_status
-														] ?? 'gray'
-													}
-													text={
-														STOCK_LABEL[
-															product.stock_status
-														] ?? '—'
-													}
-												/>
-											</td>
-											<td className="insights-table-action">
-												{product.edit_url && (
-													<a href={product.edit_url}>
-														{__(
-															'Edit product',
-															'woocommerce-product-stock-alert'
-														)}
-													</a>
-												)}
-											</td>
-										</tr>
-									))}
-								</tbody>
-							</table>
+							<TableCard
+								headers={{
+									name: {
+										label: __('Product', 'woocommerce-product-stock-alert'),
+										type: 'record',
+										iconKey: 'info_icon',
+										badgesKey: 'info_badges',
+									},
+									waiting: {
+										label: __('Waiting', 'woocommerce-product-stock-alert'),
+										flex: '0 0 24%',
+										render: (row) => (
+											<StatComponent
+												variant="meter"
+												value={row.waiting}
+												max={topMax}
+												label={numberFormat.format(row.waiting)}
+											/>
+										),
+									},
+									new: {
+										label: sprintf(
+											/* translators: %s: number of days. */
+											__('New, %s days', 'woocommerce-product-stock-alert'),
+											periodDays
+										),
+										align: 'end',
+										flex: '0 0 8.5rem',
+										strong: true,
+										render: (row) => numberFormat.format(row.new),
+									},
+									action: {
+										type: 'action',
+										label: __('Actions', 'woocommerce-product-stock-alert'),
+										flex: '0 0 8rem',
+										actions: [
+											{
+												label: __('Edit product', 'woocommerce-product-stock-alert'),
+												type: 'button',
+												icon: '',
+												hidden: (row) => !row.edit_url,
+												onClick: (row) => {
+													window.location.href = row.edit_url;
+												},
+											},
+										],
+									},
+								}}
+								rows={data.top_products.map((product) => ({
+									...product,
+									id: product.product_id,
+									name:
+										product.name ||
+										__('Deleted product', 'woocommerce-product-stock-alert'),
+									info_icon: 'single-product',
+									info_badges: STOCK_LABEL[product.stock_status]
+										? [
+												{
+													text: STOCK_LABEL[product.stock_status],
+													...statusLook(product.stock_status),
+												},
+											]
+										: [],
+								}))}
+								showMenu={false}
+							/>
 						) : (
 							<EmptyStateComponent inline>
 								{__(

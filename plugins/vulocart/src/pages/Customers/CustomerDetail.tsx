@@ -5,8 +5,10 @@ import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, EmptyStateComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
+import { AvatarComponent, CardComponent, EmptyStateComponent, EntityCellComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
 import { TextInput, TextAreaInput, ButtonInput } from '@zyra/inputs';
+import { PlainTable } from '@zyra/table';
+import { detailsOf, statusBadge } from '../../components/TableCard/cells';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
@@ -73,8 +75,6 @@ const ADDRESS_FIELDS: { key: keyof typeof EMPTY_ADDRESS; label: string }[] = [
 	{ key: 'country', label: __( 'Country', 'vulocart' ) },
 ];
 
-const FULFILLMENT_BADGE: Record< string, string > = { draft: 'badge-pending', pending: 'badge-pending', processing: 'badge-info', shipped: 'badge-info', completed: 'badge-active', cancelled: 'badge-inactive' };
-const PAYMENT_BADGE: Record< string, string > = { pending: 'badge-pending', paid: 'badge-active', failed: 'badge-inactive', refunded: 'badge-info' };
 /** Upper-cases the first letter of a word. */
 const capitalize = ( value: string ) => value.charAt( 0 ).toUpperCase() + value.slice( 1 );
 
@@ -353,28 +353,27 @@ export function CustomerDetail( { id }: { id: number } ) {
 								{ __( 'Their orders show up here, newest first.', 'vulocart' ) }
 							</EmptyStateComponent>
 						) : (
-							<table className="vulocart-customer-orders-table">
-								<thead>
-									<tr>
-										<th>{ __( 'Order', 'vulocart' ) }</th>
-										<th>{ __( 'Total', 'vulocart' ) }</th>
-										<th>{ __( 'Payment', 'vulocart' ) }</th>
-										<th>{ __( 'Fulfillment', 'vulocart' ) }</th>
-										<th>{ __( 'Date', 'vulocart' ) }</th>
-									</tr>
-								</thead>
-								<tbody>
-									{ orders.map( ( order ) => (
-										<tr key={ order.id }>
-											<td><a className="vulocart-cust-order-link" href={ `admin.php?page=orders&action=edit&id=${ order.id }` }>#{ order.order_number }</a></td>
-											<td><strong>{ money( order.total, order.currency ) }</strong></td>
-											<td><span className={ `admin-badge ${ PAYMENT_BADGE[ order.payment_status ] ?? 'badge-info' }` }>{ capitalize( order.payment_status ) }</span></td>
-											<td><span className={ `admin-badge ${ FULFILLMENT_BADGE[ order.fulfillment_status ] ?? 'badge-info' }` }>{ capitalize( order.fulfillment_status ) }</span></td>
-											<td>{ formatWpDate( order.created_at ) }</td>
-										</tr>
-									) ) }
-								</tbody>
-							</table>
+							<PlainTable
+								rows={ orders }
+								rowKey={ ( order ) => order.id }
+								columns={ [
+									{
+										key: 'order',
+										label: __( 'Order', 'vulocart' ),
+										render: ( order ) => (
+											<EntityCellComponent
+												tile={ { icon: 'invoice' } }
+												title={ `#${ order.order_number }` }
+												href={ `admin.php?page=orders&action=edit&id=${ order.id }` }
+												details={ detailsOf( formatWpDate( order.created_at ) ) }
+											/>
+										),
+									},
+									{ key: 'payment', label: __( 'Payment', 'vulocart' ), width: '19%', render: ( order ) => statusBadge( order.payment_status, capitalize( order.payment_status ) ) },
+									{ key: 'fulfillment', label: __( 'Fulfillment', 'vulocart' ), width: '22%', render: ( order ) => statusBadge( order.fulfillment_status, capitalize( order.fulfillment_status ) ) },
+									{ key: 'total', label: __( 'Total', 'vulocart' ), width: '8.5rem', align: 'end', isPrimary: true, render: ( order ) => money( order.total, order.currency ) },
+								] }
+							/>
 						) }
 					</CardComponent>
 

@@ -1,12 +1,13 @@
 /* global vulocartLocalizer */
 import { useEffect, useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, StarRatingComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
+import { detailsOf, statusBadge } from '../../components/TableCard/cells';
 import { downloadCSV } from '../../services/utils';
 import { formatWpDate } from '../../services/formatWpDate';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
@@ -28,7 +29,6 @@ const STATUS_OPTIONS = [
 	{ label: __( 'Rejected', 'vulocart' ), value: 'rejected' },
 ];
 
-const STATUS_BADGE: Record< string, string > = { approved: 'badge-active', pending: 'badge-pending', rejected: 'badge-inactive' };
 
 const CSV_HEADERS = {
 	product_title: { label: __( 'Product', 'vulocart' ) },
@@ -171,16 +171,33 @@ function ReviewsQueue() {
 					return null;
 				}
 
-				const rating = ( row.rating as number ) || 0;
-				const from = ( row.customer_name as string ) || ( row.customer_email as string ) || __( 'Anonymous', 'vulocart' );
+				const rating = Number( row.rating ) || 0;
+				const text = ( row.content as string )?.slice( 0, 120 );
+				const media = ( row.media as ReviewMediaItem[] | undefined ) ?? [];
 
 				return (
-					<div className="vulocart-product-cell">
-						{ row.title ? <span className="vulocart-product-cell-title">{ row.title as string }</span> : null }
-						<div className="desc">{ ( row.content as string )?.slice( 0, 120 ) }</div>
-						{ ( row.media as ReviewMediaItem[] | undefined )?.length ? (
+					<>
+						<EntityCellComponent
+							tile={ { icon: 'star-o' } }
+							// A review without a title is named by what it says.
+							title={ ( row.title as string ) || text }
+							badges={
+								<>
+									<StarRatingComponent value={ rating } label={ sprintf( /* translators: %d: number of stars, 1 to 5. */ __( '%d out of 5 stars', 'vulocart' ), rating ) } />
+									{ statusBadge( String( row.status ), STATUS_OPTIONS.find( ( option ) => option.value === row.status )?.label ?? String( row.status ) ) }
+								</>
+							}
+							separator="dots"
+							details={ detailsOf(
+								row.title && text,
+								<a href={ `admin.php?page=products&action=edit&id=${ row.product_id }` }>{ ( row.product_title as string ) || __( '(deleted product)', 'vulocart' ) }</a>,
+								( row.customer_name as string ) || ( row.customer_email as string ) || __( 'Anonymous', 'vulocart' ),
+								row.created_at && formatWpDate( row.created_at as string )
+							) }
+						/>
+						{ media.length > 0 && (
 							<ul className="vulocart-review-media">
-								{ ( row.media as ReviewMediaItem[] ).map( ( item ) => (
+								{ media.map( ( item ) => (
 									<li key={ item.id }>
 										<a href={ item.url } target="_blank" rel="noopener noreferrer" title={ 'video' === item.type ? __( 'Open video', 'vulocart' ) : __( 'Open photo', 'vulocart' ) }>
 											{ 'video' === item.type ? <video src={ `${ item.url }#t=0.1` } preload="metadata" muted /> : <img src={ item.thumb } alt="" /> }
@@ -188,40 +205,28 @@ function ReviewsQueue() {
 									</li>
 								) ) }
 							</ul>
-						) : null }
-						<div className="desc">
-							<a href={ `admin.php?page=products&action=edit&id=${ row.product_id }` }>
-								{ ( row.product_title as string ) || __( '(deleted product)', 'vulocart' ) }
-							</a>
-							{ ' · ' }
-							{ from }
-						</div>
-						<div className="vulocart-product-cell-tags">
-							<span className="admin-badge badge-info">{ '★'.repeat( rating ) + '☆'.repeat( 5 - rating ) }</span>
-							<span className={ `admin-badge ${ STATUS_BADGE[ String( row.status ) ] ?? 'badge-info' }` }>{ STATUS_OPTIONS.find( ( option ) => option.value === row.status )?.label ?? String( row.status ) }</span>
-							{ row.created_at && <span className="desc">{ formatWpDate( row.created_at as string ) }</span> }
-						</div>
-					</div>
+						) }
+					</>
 				);
 			},
 		},
 		actions: {
 			label: __( 'Actions', 'vulocart' ),
 			type: 'action' as const,
+			flex: '0 0 14rem',
 			actions: [
 				{
-					label: __( 'Approve', 'vulocart' ),
-					icon: 'check',
-					type: 'button' as const,
-					color: 'text-primary',
-					hidden: ( row: Record< string, unknown > ) => 'approved' === row.status,
-					onClick: ( row: Record< string, unknown > ) => moderate( row.id as number, 'approved' ),
-				},
-				{
 					label: __( 'Reject', 'vulocart' ),
-					icon: 'close',
+					type: 'button' as const,
 					hidden: ( row: Record< string, unknown > ) => 'rejected' === row.status,
 					onClick: ( row: Record< string, unknown > ) => moderate( row.id as number, 'rejected' ),
+				},
+				{
+					label: __( 'Approve', 'vulocart' ),
+					type: 'button' as const,
+					color: 'primary',
+					hidden: ( row: Record< string, unknown > ) => 'approved' === row.status,
+					onClick: ( row: Record< string, unknown > ) => moderate( row.id as number, 'approved' ),
 				},
 				{
 					label: __( 'Delete', 'vulocart' ),

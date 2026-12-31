@@ -33,10 +33,10 @@ const DEFAULT_ORDER = 2;
 const resolve = < T, >( value: Value< T > | undefined, row: Row ) => ( 'function' === typeof value ? ( value as ( row: Row ) => T )( row ) : value );
 
 /**
- * A row's actions, in zyra's own markup (so the table styles in styles/admin.scss apply unchanged), with a different overflow
+ * A row's actions, in zyra's own markup (so its table styles apply unchanged), with a different overflow
  * rule: zyra always shows two icons and puts the rest behind "more"; here every icon shows while there are at most
- * four, and only a fifth one sends all but the first two into the menu. Worded actions (`type: 'button'`) come first,
- * and the icons follow in the order of ICON_ORDER, whatever order the page lists them in.
+ * four, and only a fifth one sends all but the first two into the menu. The icons stand in
+ * the order of ICON_ORDER, whatever order the page lists them in, and worded actions (`type: 'button'`) come last.
  */
 export function RowActions( { row, actions }: { row: Row; actions: RowAction[] } ) {
 	const [ open, setOpen ] = useState( false );
@@ -74,28 +74,6 @@ export function RowActions( { row, actions }: { row: Row; actions: RowAction[] }
 
 	return (
 		<div className="table-action" ref={ ref }>
-			{ worded.length > 0 && (
-				<div className="table-action-buttons">
-					{ worded.map( ( action, index ) => {
-						const icon = resolve( action.icon, row );
-
-						return (
-							<ButtonInput
-								key={ index }
-								buttons={ [
-									{
-										text: resolve( action.label, row ) ?? '',
-										rightIcon: 'string' === typeof icon ? icon : 'pagination-next-arrow',
-										color: resolve( action.color, row ) ?? 'text-primary',
-										className: action.className,
-										onClick: () => action.onClick( row ),
-									},
-								] }
-							/>
-						);
-					} ) }
-				</div>
-			) }
 			{ inline.length > 0 && (
 				<div className="inline-actions">
 					{ inline.map( ( action, index ) => (
@@ -133,6 +111,23 @@ export function RowActions( { row, actions }: { row: Row; actions: RowAction[] }
 							) ) }
 						</ul>
 					</div>
+				</div>
+			) }
+			{ worded.length > 0 && (
+				<div className="table-action-buttons">
+					{ worded.map( ( action, index ) => (
+						<ButtonInput
+							key={ index }
+							buttons={ [
+								{
+									text: resolve( action.label, row ) ?? '',
+									color: resolve( action.color, row ) ?? 'text-primary',
+									className: action.className,
+									onClick: () => action.onClick( row ),
+								},
+							] }
+						/>
+					) ) }
 				</div>
 			) }
 		</div>

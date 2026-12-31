@@ -1,13 +1,16 @@
 /* global notifimaAppLocalizer */
 import { MultiCheckboxInput } from '@zyra/inputs';
 import {
+    BadgeComponent,
     ColumnComponent,
     ContainerComponent,
-    InformationItemComponent,
+    EntityCellComponent,
     NavigatorHeaderComponent,
+    statusLook,
 } from '@zyra/components';
+import { formatPrice } from '../../services/money';
 import PreviewTable from '../Popup/PreviewTable';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { defaultCategoryCounts, dummyProducts } from './ManagestockUtil';
 
 
@@ -18,57 +21,46 @@ const noop = () => undefined;
 const SAMPLE_ROWS = dummyProducts.slice(0, 4);
 
 const Managestock = () => {
+    const backorderText: Record<string, string> = {
+        no: __('Backorders off', 'woocommerce-product-stock-alert'),
+        notify: __('Backorders on, tell the shopper', 'woocommerce-product-stock-alert'),
+        yes: __('Backorders on', 'woocommerce-product-stock-alert'),
+    };
+
+    // Same four columns as Notifima Pro's table (Headers.tsx), so the preview matches what Pro unlocks.
     const headers = {
         product: {
             label: __('Product', 'woocommerce-product-stock-alert'),
-            width: '35%',
             render: (row) => (
-                <InformationItemComponent
+                <EntityCellComponent
+                    tile={{ icon: 'single-product' }}
                     title={row.name}
-                    avatar={{
-                        iconClass: 'single-product',
-                    }}
-                    descriptions={[
-                        {
-                            label: __('SKU', 'woocommerce-product-stock-alert'),
-                            value: row.sku || '—',
-                        },
-                    ]}
-                    badges={[
-                        {
-                            text: row.type,
-                            className: `badge-${row.type?.toLowerCase()}`,
-                        },
-                        {
-                            className: 'blue',
-                            text: `${row.subscriber_no || 0} ${row.subscriber_no === 1 ? 'Subscriber' : 'Subscribers'
-                                }`,
-                        },
-                    ]}
+                    badges={<BadgeComponent color="gray" text={row.type} />}
+                    details={row.sku ? [{ text: row.sku }] : []}
                 />
             ),
         },
-
-        // Same four columns as Notifima Pro's table (Headers.tsx), so the preview matches what Pro unlocks.
         price: {
             label: __('Price', 'woocommerce-product-stock-alert'),
+            flex: '0 0 17%',
+            strong: true,
             render: (row) =>
                 row.sale_price ? (
                     <>
-                        <del>{row.regular_price}</del> <span>{row.sale_price}</span>
+                        {formatPrice(row.sale_price)}{' '}
+                        <del>{formatPrice(row.regular_price)}</del>
                     </>
                 ) : (
-                    <span>{row.regular_price || '—'}</span>
+                    formatPrice(row.regular_price)
                 ),
         },
         stock: {
             label: __('Stock', 'woocommerce-product-stock-alert'),
+            flex: '0 0 22%',
             render: (row) => (
-                <div className="cell-stack">
-                    <div className="cell-line">
-                        <span className="cell-label">
-                            {__('Track', 'woocommerce-product-stock-alert')}
-                        </span>
+                <EntityCellComponent
+                    plain
+                    control={
                         <MultiCheckboxInput
                             look="toggle"
                             modules={[]}
@@ -81,37 +73,52 @@ const Managestock = () => {
                             value={row.manage_stock ? ['enabled'] : []}
                             onChange={noop}
                         />
-                    </div>
-                    {row.manage_stock && (
-                        <>
-                            <div className="cell-line">
-                                <span className="cell-label">
-                                    {__('Qty', 'woocommerce-product-stock-alert')}
-                                </span>
-                                <span>{row.stock_quantity ?? 0}</span>
-                            </div>
-                            <div className="cell-line">
-                                <span className="cell-label">
-                                    {__('Backorders', 'woocommerce-product-stock-alert')}
-                                </span>
-                                <span>{row.backorders}</span>
-                            </div>
-                        </>
-                    )}
-                </div>
+                    }
+                    title={
+                        row.manage_stock
+                            ? sprintf(
+                                    /* translators: %s: how many are in stock. */
+                                    __('%s left', 'woocommerce-product-stock-alert'),
+                                    row.stock_quantity ?? 0
+                                )
+                            : __('Not tracked', 'woocommerce-product-stock-alert')
+                    }
+                    details={[
+                        {
+                            text: row.manage_stock
+                                ? backorderText[row.backorders]
+                                : __('Turn on to count stock', 'woocommerce-product-stock-alert'),
+                        },
+                    ]}
+                />
             ),
         },
         status: {
             label: __('Availability', 'woocommerce-product-stock-alert'),
-            type: 'status',
-            statusClass: (row) => `${row.status_class}`
+            flex: '0 0 18%',
+            render: (row) => (
+                <EntityCellComponent
+                    title={row.status}
+                    titleColor={statusLook(row.status_class).color}
+                />
+            ),
         },
+    };
+
+    const labels = {
+        ofTotal: (total: number) =>
+            sprintf(
+                /* translators: %d: how many products there are. */
+                _n('of %d product', 'of %d products', total, 'woocommerce-product-stock-alert'),
+                total
+            ),
     };
 
     const buttonActions = [
         {
             label: __('Download CSV', 'woocommerce-product-stock-alert'),
             icon: 'download',
+            color: 'secondary',
             onClickWithQuery: noop,
         },
     ];
@@ -119,7 +126,7 @@ const Managestock = () => {
     const filters = [
         {
             key: 'product_type',
-            label: __('Select Product Type', 'woocommerce-product-stock-alert'),
+            label: __('Product type', 'woocommerce-product-stock-alert'),
             type: 'select',
             options: [
                 {
@@ -136,6 +143,8 @@ const Managestock = () => {
 
     const defaultTableProps = {
         headers,
+        labels,
+        variant: 'framed',
         buttonActions,
         categoryCounts: defaultCategoryCounts,
         filters,
@@ -143,8 +152,7 @@ const Managestock = () => {
         expandText: __('View variations', 'woocommerce-product-stock-alert'),
         expandedText: __('Viewing', 'woocommerce-product-stock-alert'),
         search: {
-            placeholder: __('Search...', 'woocommerce-product-stock-alert'),
-            size: 8,
+            placeholder: __('Search products…', 'woocommerce-product-stock-alert'),
             options: [
                 {
                     label: __('Select', 'woocommerce-product-stock-alert'),

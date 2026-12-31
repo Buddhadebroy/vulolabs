@@ -6,15 +6,16 @@ import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
 import {
 	ColumnComponent,
 	ContainerComponent,
+	EntityCellComponent,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
-	InformationItemComponent,
 	NavigatorHeaderComponent,
 	NoticeManager,
 	PopupComponent,
 } from '@zyra/components';
 import { TableRow } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
+import { detailsOf, kindBadge } from '../../components/TableCard/cells';
 import { TextInput, ButtonInput } from '@zyra/inputs';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
 
@@ -161,41 +162,39 @@ export function AttributesPage() {
 	const pageRows = visibleAttributes.slice( ( paged - 1 ) * perPage, paged * perPage );
 	const managing = attributes.find( ( attribute ) => attribute.id === managingId ) ?? null;
 
+	const manageValues = ( attribute: Attribute ) => {
+		setNewValue( '' );
+		setManagingId( attribute.id );
+	};
+
 	const headers = {
 		name: {
 			label: __( 'Attribute', 'vulocart' ),
 			render: ( row: Attribute ) => (
-				<InformationItemComponent
+				<EntityCellComponent
+					tile={ { icon: 'product-options' } }
 					title={ row.name }
-					badges={ [
-						{
-							text: sprintf(
-								/* translators: %d: number of values. */
-								_n( '%d value', '%d values', row.values.length, 'vulocart' ),
-								row.values.length
-							),
-							className: 'badge-info',
-						},
-					] }
-					descriptions={
-						row.values.length
-							? [ { icon: 'pro-tag', label: __( 'Values', 'vulocart' ), value: row.values.map( ( value ) => value.value ).join( ', ' ) } ]
-							: []
-					}
+					onTitleClick={ () => manageValues( row ) }
+					badges={ kindBadge(
+						sprintf(
+							/* translators: %d: number of values. */
+							_n( '%d value', '%d values', row.values.length, 'vulocart' ),
+							row.values.length
+						)
+					) }
+					details={ detailsOf( row.values.map( ( value ) => value.value ).join( ', ' ) ) }
 				/>
 			),
 		},
 		actions: {
 			label: __( 'Actions', 'vulocart' ),
 			type: 'action',
+			flex: '0 0 7rem',
 			actions: [
 				{
 					label: __( 'Manage values', 'vulocart' ),
 					icon: 'edit',
-					onClick: ( row: Record< string, unknown > ) => {
-						setNewValue( '' );
-						setManagingId( ( row as unknown as Attribute ).id );
-					},
+					onClick: ( row: Record< string, unknown > ) => manageValues( row as unknown as Attribute ),
 				},
 				{
 					label: __( 'Delete', 'vulocart' ),

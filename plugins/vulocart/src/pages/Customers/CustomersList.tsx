@@ -3,10 +3,11 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { onKeyActivate, getApiLink } from '@zyra/core';
-import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
+import { detailsOf, kindBadge } from '../../components/TableCard/cells';
 import { downloadCSV } from '../../services/utils';
 import { formatWpDate } from '../../services/formatWpDate';
 import ConfirmPopup from '../../components/ConfirmPopup/ConfirmPopup';
@@ -345,32 +346,25 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 
 				const who = ( row.name as string ) || ( row.email as string );
 
-				// Avatar, then name and the kind of customer, then their email and when they joined.
+				// Their letter, then name and the kind of customer, then their email and when they joined.
 				return (
-					<div className="vulocart-cust-cell">
-						<AvatarComponent name={ who } />
-						<EntityCellComponent
-							title={ who }
-							href={ `admin.php?page=customers&action=view&id=${ row.id }` }
-							badges={
-								<span className={ `admin-badge ${ row.wp_user_id ? 'badge-active' : 'badge-inactive' }` }>
-									{ row.wp_user_id ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) }
-								</span>
-							}
-							details={ [
-								...( row.name && row.email ? [ { icon: 'mail', text: row.email as string } ] : [] ),
-								...( row.created_at
-									? [ { icon: 'calendar', text: sprintf( /* translators: %s: date. */ __( 'Since %s', 'vulocart' ), formatWpDate( row.created_at as string ) ) } ]
-									: [] ),
-							] }
-						/>
-					</div>
+					<EntityCellComponent
+						tile={ { text: who.trim().charAt( 0 ).toUpperCase(), round: true } }
+						title={ who }
+						href={ `admin.php?page=customers&action=view&id=${ row.id }` }
+						badges={ kindBadge( row.wp_user_id ? __( 'Registered', 'vulocart' ) : __( 'Guest', 'vulocart' ) ) }
+						separator="dots"
+						details={ detailsOf(
+							row.name && ( row.email as string ),
+							row.created_at && sprintf( /* translators: %s: date. */ __( 'Since %s', 'vulocart' ), formatWpDate( row.created_at as string ) )
+						) }
+					/>
 				);
 			},
 		},
 		total_spent: {
 			label: __( 'Spent', 'vulocart' ),
-			isNumeric: true,
+			flex: '0 0 18%',
 			render: ( row?: TableRow ) => {
 				if ( ! row ) {
 					return null;
@@ -379,22 +373,25 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 				const orders = Number( row.total_orders ) || 0;
 
 				return (
-					<div className="vulocart-product-cell">
-						{ /* Customer rows carry no currency: their total is in the store's. */ }
-						<span className="vulocart-product-cell-title">{ formatMoney( Number( row.total_spent ) || 0, ( row.currency as string | null ) || vulocartLocalizer.store_currency ) }</span>
-						<span className="desc">{ sprintf( /* translators: %d: number of orders. */ _n( '%d order', '%d orders', orders, 'vulocart' ), orders ) }</span>
-					</div>
+					<EntityCellComponent
+						plain
+						// Customer rows carry no currency: their total is in the store's.
+						title={ formatMoney( Number( row.total_spent ) || 0, ( row.currency as string | null ) || vulocartLocalizer.store_currency ) }
+						details={ detailsOf( sprintf( /* translators: %d: number of orders. */ _n( '%d order', '%d orders', orders, 'vulocart' ), orders ) ) }
+					/>
 				);
 			},
 		},
 		last_order_at: {
 			label: __( 'Last order', 'vulocart' ),
+			flex: '0 0 16%',
 			render: ( row?: TableRow ) =>
-				row?.last_order_at ? formatWpDate( row.last_order_at as string ) : <span className="desc">{ __( 'No orders yet', 'vulocart' ) }</span>,
+				row?.last_order_at ? formatWpDate( row.last_order_at as string ) : <span className="is-none">{ __( 'No orders yet', 'vulocart' ) }</span>,
 		},
 		actions: {
 			label: __( 'Actions', 'vulocart' ),
 			type: 'action' as const,
+			flex: '0 0 8.5rem',
 			actions: [
 				{
 					label: __( 'View', 'vulocart' ),

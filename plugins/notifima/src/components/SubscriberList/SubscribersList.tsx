@@ -2,13 +2,15 @@
 import { getApiLink } from '@zyra/core';
 
 import {
+    BadgeComponent,
     ColumnComponent,
     ContainerComponent,
-    InformationItemComponent,
+    EntityCellComponent,
     NavigatorHeaderComponent,
+    statusLook,
 } from '@zyra/components';
 import PreviewTable from '../Popup/PreviewTable';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { csvHeaders, defaultCategoryCounts, subscriptions } from './SubscribersListUtil';
 import axios from 'axios';
 import { downloadCSV } from '../../services/csv';
@@ -21,49 +23,45 @@ const SubscribersList = () => {
     const headers = {
         product: {
             label: __('Product', 'woocommerce-product-stock-alert'),
-            width: "70%",
             render: (row) => (
-                <InformationItemComponent
+                <EntityCellComponent
+                    tile={{ icon: 'single-product' }}
                     title={row.product}
-                    avatar={{
-                        iconClass: 'single-product',
-                    }}
-                    descriptions={[
-                        {
-                            label: __('SKU', 'woocommerce-product-stock-alert'),
-                            value: row.sku,
-                        },
-                        {
-                            label: __('Email', 'woocommerce-product-stock-alert'),
-                            value: row.email,
-                        },
-                        {
-                            label: __('Phone', 'woocommerce-product-stock-alert'),
-                            value: row.phone,
-                        },
-                    ]}
-                    badges={[
-                        {
-                            text: row.status,
-                            className: `badge-${row.status_key}`,
-                        },
-                    ]}
+                    badges={
+                        <BadgeComponent
+                            text={row.status}
+                            {...statusLook(row.status_key)}
+                        />
+                    }
+                    separator="dots"
+                    details={[
+                        row.sku,
+                        row.email,
+                        row.phone &&
+                            sprintf(
+                                /* translators: %s: phone number. */
+                                __('Phone %s', 'woocommerce-product-stock-alert'),
+                                row.phone
+                            ),
+                    ]
+                        .filter(Boolean)
+                        .map((text) => ({ text }))}
                 />
             ),
         },
         date: {
             label: __('Date', 'woocommerce-product-stock-alert'),
-            render: (row) => {
-                return (
-                    <>
-                        <div className='table-details'>
-                            <span className='label'>{__('Date:', 'woocommerce-product-stock-alert')}</span>
-                            {row.date || '-'}
-                        </div>
-                    </>
-                );
-            },
+            flex: '0 0 22%',
         },
+    };
+
+    const labels = {
+        ofTotal: (total: number) =>
+            sprintf(
+                /* translators: %d: how many subscribers there are. */
+                _n('of %d subscriber', 'of %d subscribers', total, 'woocommerce-product-stock-alert'),
+                total
+            ),
     };
 
     const downloadCSVByQuery = () => {
@@ -89,7 +87,7 @@ const SubscribersList = () => {
     const filters = [
         {
             key: 'created_at',
-            label: 'Created Date',
+            label: __('Created', 'woocommerce-product-stock-alert'),
             type: 'date',
         },
     ];
@@ -97,11 +95,11 @@ const SubscribersList = () => {
     const defaultTableProps = {
         headers,
         categoryCounts: defaultCategoryCounts,
-        hideHeader: true,
+        labels,
+        variant: 'framed',
         filters,
         search: {
-            placeholder: __('Search...', 'woocommerce-product-stock-alert'),
-            size: 8,
+            placeholder: __('Search subscribers…', 'woocommerce-product-stock-alert'),
             options: [
                 {
                     label: __('Select', 'woocommerce-product-stock-alert'),

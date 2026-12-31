@@ -4,8 +4,10 @@ import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { CardComponent, ContainerComponent, ColumnComponent, NavigatorHeaderComponent, TabsComponent } from '@zyra/components';
+import { CardComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, TabsComponent } from '@zyra/components';
 import { SelectInput, ButtonInput } from '@zyra/inputs';
+import { PlainTable } from '@zyra/table';
+import { detailsOf } from '../../components/TableCard/cells';
 import { downloadCsv } from '../../components/ResourceList/ListKit';
 import type { ReactNode } from 'react';
 import { DatesMenu, rangeText, type Range } from './DatesMenu';
@@ -167,7 +169,7 @@ function Products( { report }: { report: Report } ) {
 		const days = daysLeft( product, report );
 
 		if ( null === product.stock ) {
-			return '–';
+			return <span className="vcr-muted">{ __( 'No limit', 'vulocart' ) }</span>;
 		}
 
 		if ( 0 === product.stock ) {
@@ -177,6 +179,13 @@ function Products( { report }: { report: Report } ) {
 		return null !== days && days <= 14
 			? <span className="is-low">{ sprintf( /* translators: 1: units left, 2: days they last. */ __( '%1$d · ~%2$d days', 'vulocart' ), product.stock, Math.max( 1, days ) ) }</span>
 			: product.stock;
+	};
+
+	const changeOf = ( product: ProductRow ) => {
+		const badge = <Change now={ product.sales } before={ product.previous_sales } />;
+
+		// A product that did not sell before is "New": there is nothing to compare it with.
+		return null === change( product.sales, product.previous_sales ) ? badge : <span>{ badge } { __( 'on the last period', 'vulocart' ) }</span>;
 	};
 
 	return (
@@ -193,30 +202,32 @@ function Products( { report }: { report: Report } ) {
 				/>
 			) : undefined }
 		>
-			<div className="vcr-scroll">
-				<table className="vcr-table">
-					<thead>
-						<tr>
-							<th>{ __( 'Product', 'vulocart' ) }</th>
-							<th className="is-num is-extra">{ __( 'Sold', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Sales', 'vulocart' ) }</th>
-							{ compared && <th className="is-num">{ __( 'Change', 'vulocart' ) }</th> }
-							{ showStock && <th className="is-num">{ __( 'In stock', 'vulocart' ) }</th> }
-						</tr>
-					</thead>
-					<tbody>
-						{ products.slice( 0, all ? undefined : PRODUCTS_SHOWN ).map( ( product ) => (
-							<tr key={ product.product_id }>
-								<td className="is-name"><a href={ `admin.php?page=products&action=edit&id=${ product.product_id }` }>{ product.title }</a></td>
-								<td className="is-num is-extra">{ product.quantity }</td>
-								<td className="is-num">{ money( product.sales, currency ) }</td>
-								{ compared && <td className="is-num"><Change now={ product.sales } before={ product.previous_sales } /></td> }
-								{ showStock && <td className="is-num">{ stockCell( product ) }</td> }
-							</tr>
-						) ) }
-					</tbody>
-				</table>
-			</div>
+			<PlainTable
+				rows={ products.slice( 0, all ? undefined : PRODUCTS_SHOWN ) }
+				rowKey={ ( product ) => product.product_id }
+				columns={ [
+					{
+						key: 'product',
+						label: __( 'Product', 'vulocart' ),
+						render: ( product ) => (
+							<EntityCellComponent
+								tile={ { icon: 'single-product' } }
+								title={ product.title }
+								href={ `admin.php?page=products&action=edit&id=${ product.product_id }` }
+								details={ detailsOf( sprintf( /* translators: %d: number of units. */ __( '%d sold', 'vulocart' ), product.quantity ) ) }
+							/>
+						),
+					},
+					{
+						key: 'sales',
+						label: __( 'Sales', 'vulocart' ),
+						align: 'end' as const,
+						noWrap: true,
+						render: ( product ) => <EntityCellComponent title={ money( product.sales, currency ) } details={ compared ? detailsOf( changeOf( product ) ) : [] } />,
+					},
+					...( showStock ? [ { key: 'stock', label: __( 'In stock', 'vulocart' ), width: '8rem', noWrap: true, render: stockCell } ] : [] ),
+				] }
+			/>
 		</CardComponent>
 	);
 }
@@ -269,34 +280,35 @@ function NetSales( { report }: { report: Report } ) {
 	);
 }
 
+/** "14 orders", as the small line of a coupon, a payment method or a period. */
+const ordersText = ( orders: number ) => sprintf( /* translators: %d: number of orders. */ _n( '%d order', '%d orders', orders, 'vulocart' ), orders );
+
 /** Which codes were used, and what sold with them for the discount given. */
 function Coupons( { report }: { report: Report } ) {
 	const { coupons, currency } = report;
 
 	return (
 		<CardComponent title={ __( 'Coupons', 'vulocart' ) }>
-			<div className="vcr-scroll">
-				<table className="vcr-table">
-					<thead>
-						<tr>
-							<th>{ __( 'Code', 'vulocart' ) }</th>
-							<th className="is-num is-extra">{ __( 'Orders', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Sold with it', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Discount', 'vulocart' ) }</th>
-						</tr>
-					</thead>
-					<tbody>
-						{ coupons.map( ( row ) => (
-							<tr key={ row.code }>
-								<td className="is-name">{ row.code }</td>
-								<td className="is-num is-extra">{ row.orders }</td>
-								<td className="is-num">{ money( row.sales, currency ) }</td>
-								<td className="is-num">{ money( row.discount, currency ) } <span className="vcr-muted">{ `${ share( row.discount, row.sales ) }%` }</span></td>
-							</tr>
-						) ) }
-					</tbody>
-				</table>
-			</div>
+			<PlainTable
+				rows={ coupons }
+				rowKey={ ( row ) => row.code }
+				columns={ [
+					{
+						key: 'code',
+						label: __( 'Coupon', 'vulocart' ),
+						render: ( row ) => <EntityCellComponent tile={ { icon: 'coupon' } } title={ row.code } details={ detailsOf( ordersText( row.orders ) ) } />,
+					},
+					{ key: 'sales', label: __( 'Sold with it', 'vulocart' ), align: 'end', noWrap: true, isPrimary: true, render: ( row ) => money( row.sales, currency ) },
+					{
+						key: 'discount',
+						label: __( 'Discount', 'vulocart' ),
+						align: 'end',
+						noWrap: true,
+						isPrimary: true,
+						render: ( row ) => <>{ money( row.discount, currency ) } <span className="vcr-muted">{ `${ share( row.discount, row.sales ) }%` }</span></>,
+					},
+				] }
+			/>
 		</CardComponent>
 	);
 }
@@ -307,28 +319,31 @@ function Payments( { report }: { report: Report } ) {
 
 	return (
 		<CardComponent title={ __( 'Payment methods', 'vulocart' ) }>
-			<div className="vcr-scroll">
-				<table className="vcr-table">
-					<thead>
-						<tr>
-							<th>{ __( 'Method', 'vulocart' ) }</th>
-							<th className="is-num is-extra">{ __( 'Orders', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Sales', 'vulocart' ) }</th>
-							<th className="is-num">{ __( 'Share', 'vulocart' ) }</th>
-						</tr>
-					</thead>
-					<tbody>
-						{ methods.map( ( row ) => (
-							<tr key={ row.method }>
-								<td className="is-name">{ methodName( row.method ) }</td>
-								<td className="is-num is-extra">{ row.orders }</td>
-								<td className="is-num">{ money( row.total, currency ) }</td>
-								<td className="is-num">{ `${ share( row.total, totals.total ) }%` }</td>
-							</tr>
-						) ) }
-					</tbody>
-				</table>
-			</div>
+			<PlainTable
+				rows={ methods }
+				rowKey={ ( row ) => row.method }
+				columns={ [
+					{
+						key: 'method',
+						label: __( 'Payment method', 'vulocart' ),
+						render: ( row ) => <EntityCellComponent tile={ { icon: 'credit-card' } } title={ methodName( row.method ) } details={ detailsOf( ordersText( row.orders ) ) } />,
+					},
+					{ key: 'sales', label: __( 'Sales', 'vulocart' ), align: 'end', noWrap: true, isPrimary: true, render: ( row ) => money( row.total, currency ) },
+					{
+						key: 'share',
+						label: __( 'Share', 'vulocart' ),
+						width: '35%',
+						render: ( row ) => (
+							<span className="vcr-share">
+								<span className="vcr-meter" aria-hidden="true">
+									<i style={ { width: `${ share( row.total, totals.total ) }%` } } />
+								</span>
+								{ `${ share( row.total, totals.total ) }%` }
+							</span>
+						),
+					},
+				] }
+			/>
 		</CardComponent>
 	);
 }
@@ -342,38 +357,43 @@ function AllFigures( { report }: { report: Report } ) {
 			{ /* A <details>, not the card's own toggle icon: it opens from the keyboard too. */ }
 			<details>
 				<summary>{ 'month' === report.interval ? __( 'All figures by month', 'vulocart' ) : 'week' === report.interval ? __( 'All figures by week', 'vulocart' ) : __( 'All figures by day', 'vulocart' ) }</summary>
-				<div className="vcr-scroll">
-					<table className="vcr-table">
-						<thead>
-							<tr>
-								<th>{ __( 'Period', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Orders', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Items', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Product sales', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Discounts', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Shipping', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Tax', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Refunds', 'vulocart' ) }</th>
-								<th className="is-num">{ __( 'Net', 'vulocart' ) }</th>
-							</tr>
-						</thead>
-						<tbody>
-							{ [ ...report.series ].reverse().map( ( row ) => (
-								<tr key={ row.date } className={ row.orders ? '' : 'is-quiet' }>
-									<td>{ periodLabel( row.date, report.interval ) }</td>
-									<td className="is-num">{ row.orders }</td>
-									<td className="is-num">{ row.items }</td>
-									<td className="is-num">{ money( row.gross, currency ) }</td>
-									<td className="is-num">{ money( row.discounts, currency ) }</td>
-									<td className="is-num">{ money( row.shipping, currency ) }</td>
-									<td className="is-num">{ money( row.tax, currency ) }</td>
-									<td className="is-num">{ money( row.refunds, currency ) }</td>
-									<td className="is-num"><strong>{ money( row.net, currency ) }</strong></td>
-								</tr>
-							) ) }
-						</tbody>
-					</table>
-				</div>
+				<PlainTable
+					rows={ [ ...report.series ].reverse() }
+					rowKey={ ( row ) => row.date }
+					columns={ [
+						{
+							key: 'period',
+							label: __( 'Period', 'vulocart' ),
+							render: ( row ) => (
+								<EntityCellComponent
+									tile={ { icon: 'calendar', color: row.orders ? undefined : 'gray' } }
+									title={ periodLabel( row.date, report.interval ) }
+									separator="dots"
+									details={ detailsOf( ordersText( row.orders ), sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', row.items, 'vulocart' ), row.items ) ) }
+								/>
+							),
+						},
+						{
+							key: 'gross',
+							label: __( 'Product sales', 'vulocart' ),
+							align: 'end',
+							render: ( row ) => (
+								<EntityCellComponent
+									title={ money( row.gross, currency ) }
+									separator="dots"
+									details={ detailsOf( `${ __( 'Discounts', 'vulocart' ) } ${ money( row.discounts, currency ) }`, `${ __( 'Refunds', 'vulocart' ) } ${ money( row.refunds, currency ) }` ) }
+								/>
+							),
+						},
+						{
+							key: 'shipping',
+							label: __( 'Shipping and tax', 'vulocart' ),
+							align: 'end',
+							render: ( row ) => <EntityCellComponent title={ money( row.shipping, currency ) } details={ detailsOf( `${ __( 'Tax', 'vulocart' ) } ${ money( row.tax, currency ) }` ) } />,
+						},
+						{ key: 'net', label: __( 'Net', 'vulocart' ), align: 'end', noWrap: true, isPrimary: true, render: ( row ) => money( row.net, currency ) },
+					] }
+				/>
 				<p className="vcr-foot">
 					{ __( 'Sales are paid orders, counted on the day they were placed (store time). Refunds count against the order they belong to. Discounts include coupons and anything else that lowered an order total.', 'vulocart' ) }
 				</p>

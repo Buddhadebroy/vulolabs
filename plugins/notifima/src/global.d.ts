@@ -44,6 +44,8 @@ declare global {
         nonce: string;
         admin_url: string;
         is_data_populated: boolean;
+        /** The store's currency code, e.g. `USD`. */
+        currency?: string;
         settings_databases_value: any;
         pro_url: string;
         free_version: any;

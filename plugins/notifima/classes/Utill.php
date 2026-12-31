@@ -371,8 +371,8 @@ class Utill {
         $subscriber_items = array();
 
         $statuses = array(
-            'notification_sent'   => __( 'Notification Sent', 'woocommerce-product-stock-alert' ),
-            'notification_failed' => __( 'Notification Failed', 'woocommerce-product-stock-alert' ),
+            'notification_sent'   => __( 'Notification sent', 'woocommerce-product-stock-alert' ),
+            'notification_failed' => __( 'Notification failed', 'woocommerce-product-stock-alert' ),
             'subscribed'          => __( 'Subscribed', 'woocommerce-product-stock-alert' ),
             'unsubscribed'        => __( 'Unsubscribed', 'woocommerce-product-stock-alert' ),
         );

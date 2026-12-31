@@ -1,6 +1,5 @@
 @use '../../styles/config' as *;
-// components/TableCard: VuloCart's row look on zyra's table. The toolbar (search, filter pills), the bulk bar and the
-// pager are zyra's own.
+// components/TableCard: the card and the empty lists. Rows, toolbar, bulk bar and pager are zyra's own.
 // The extra wrapper takes no part in layout.
 .list-table-card {
 	display: contents;
@@ -12,59 +11,16 @@
 	border-radius: $border-radius-lg;
 	background: $background-white;
 }
-// ---- Rows ----
-.admin-main-wrapper.admin-main-wrapper .list-table-card .admin-table-wrapper .table-wrapper .admin-table {
-	.admin-table-header .header-row {
-		border-bottom: 0.063rem solid $background-color;
-		background: $background-muted;
-	}
-	.admin-table-header .header-col {
-		color: $text-color-faint;
-		font-size: 0.6875rem;
-		letter-spacing: 0.06em;
-	}
-	.admin-table-header .header-col:first-child,
-	.admin-table-body .admin-column:first-child {
-		padding-inline-start: 1.25rem;
-	}
-	.admin-table-header .header-col:last-child,
-	.admin-table-body .admin-column:last-child {
-		padding-inline-end: 1.25rem;
-	}
-	.admin-table-body .admin-row {
-		border-bottom-color: $background-color;
-		&:hover {
-			background: $background-muted;
-		}
-		// A ticked row reads as picked.
-		&:has(> .admin-column.select > input:checked) {
-			background: $background-muted;
-		}
-	}
-	.admin-table-body .admin-column {
-		color: $text-color;
-		overflow-wrap: anywhere;
-	}
-	// A tablet's columns are narrow: less room between them and statuses that may wrap, so nothing is cut off.
-	@media (max-width: 68.75rem) {
+// ---- Pro lists on a tablet ----
+// Their columns are narrow: less room between them and statuses that may wrap, so nothing is cut off.
+@media (max-width: 68.75rem) {
+	.admin-main-wrapper.admin-main-wrapper .list-table-card .admin-table-wrapper .table-wrapper .admin-table:has(.record-panel) {
 		&:not(#_) :is(.header-col, .admin-column):not(:first-child, :last-child) {
 			padding-inline: 0.375rem;
 		}
 		.record-head .status-chip {
 			white-space: normal;
 		}
-	}
-	input[type="checkbox"]:checked {
-		border-color: $theme-color;
-		background-color: $theme-color;
-	}
-	// Sortable headers: the arrows only while hovered or sorted, so the header row stays quiet.
-	.header-col.sortable .sort-icon {
-		opacity: 0.35;
-	}
-	.header-col.sortable:hover .sort-icon,
-	.header-col.sortable[aria-sort] .sort-icon {
-		opacity: 1;
 	}
 }
 // ---- Empty lists: what to do next ----

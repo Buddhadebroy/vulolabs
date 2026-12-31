@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
-import { InformationItemComponent } from '@zyra/components';
+import { EntityCellComponent } from '@zyra/components';
+import { detailsOf, kindBadge } from '../../../src/components/TableCard/cells';
 import { ResourceList } from '../../../src/components/ResourceList/ResourceList';
 import { countryName, getCountries, getStates } from '../../../src/blocks/shared/geo';
 import type { Form } from '../../../src/components/ResourceList/ResourceList';
@@ -57,17 +58,12 @@ export function ZonesPage() {
 				name: {
 					label: __( 'Zone', 'vulocart' ),
 					render: ( row, _reload, edit ) => (
-						<InformationItemComponent
+						<EntityCellComponent
+							tile={ { icon: 'geo-location' } }
 							title={ row.name }
-							onClick={ edit }
-							badges={ [ { text: `${ __( 'Priority', 'vulocart' ) } ${ row.priority }`, className: 'blue' } ] }
-							descriptions={ [
-								{
-									icon: 'shipping',
-									label: __( 'Countries', 'vulocart' ),
-									value: `${ row.countries.map( countryName ).join( ', ' ) }${ row.regions.length > 0 ? ` (${ row.regions.map( regionLabel ).join( '; ' ) })` : '' }`,
-								},
-							] }
+							onTitleClick={ edit }
+							badges={ kindBadge( `${ __( 'Priority', 'vulocart' ) } ${ row.priority }` ) }
+							details={ detailsOf( `${ row.countries.map( countryName ).join( ', ' ) }${ row.regions.length > 0 ? ` (${ row.regions.map( regionLabel ).join( '; ' ) })` : '' }` ) }
 						/>
 					),
 				},

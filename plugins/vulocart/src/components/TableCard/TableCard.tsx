@@ -35,7 +35,6 @@ const LABELS: TableLabels = {
 	csv: __( 'Export CSV', 'vulocart' ),
 	filter: __( 'Filter', 'vulocart' ),
 	reset: __( 'Clear filters', 'vulocart' ),
-	showing: ( start, end, total ) => sprintf( /* translators: 1: first row, 2: last row, 3: all rows. */ __( '%1$d–%2$d of %3$d', 'vulocart' ), start, end, total ),
 	previousPage: __( 'Previous page', 'vulocart' ),
 	nextPage: __( 'Next page', 'vulocart' ),
 	manageDisplay: __( 'Columns', 'vulocart' ),
@@ -58,7 +57,7 @@ const LABELS: TableLabels = {
 };
 
 /**
- * Every `type: 'action'` column is drawn by RowActions (up to four icon actions inline, more than four: two plus a
+ * Every `type: 'action'` column is drawn by RowActions (icons first, worded buttons last; up to four icon actions inline, more than four: two plus a
  * "more" menu). zyra calls a column's `render` before its action branch, and the column keeps `type: 'action'`, so the
  * cell keeps its `action` class and styles.
  */
@@ -92,8 +91,9 @@ const withGroups = ( actions: BulkAction[] ): ZyraProps[ 'bulkActions' ] => {
 	];
 };
 
-/** The bar above the rows: "All 10 products on this page are selected. Select all 48 products". */
-const selectionLabels = ( noun: string ): TableLabels => ( {
+/** What the rows are called: "1–20 of 48 products" under them, and in the bar above them "All 10 products on this page are selected. Select all 48 products". */
+const nounLabels = ( noun: string ): TableLabels => ( {
+	ofTotal: ( total ) => sprintf( /* translators: 1: number of rows, 2: what the list holds, plural, e.g. "products"; follows "1–20". */ __( 'of %1$d %2$s', 'vulocart' ), total, noun ),
 	pageSelected: ( count ) =>
 		sprintf( /* translators: 1: number of rows, 2: what the list holds, plural, e.g. "products". */ __( 'All %1$d %2$s on this page are selected.', 'vulocart' ), count, noun ),
 	selectAllMatching: ( total ) => sprintf( /* translators: 1: number of rows, 2: what the list holds, plural, e.g. "products". */ __( 'Select all %1$d %2$s', 'vulocart' ), total, noun ),
@@ -168,7 +168,7 @@ export function TableCard( {
 				labels={ {
 					...LABELS,
 					...( noun ? { noMatches: sprintf( /* translators: %s: what the list holds, plural, e.g. "products". */ __( 'No %s match', 'vulocart' ), noun ) } : {} ),
-					...selectionLabels( noun ?? __( 'items', 'vulocart' ) ),
+					...nounLabels( noun ?? __( 'items', 'vulocart' ) ),
 					...labels,
 				} }
 				bulkActions={ withGroups( bulkActions ) }

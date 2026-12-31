@@ -4,7 +4,9 @@ import { addFilter, removeFilter } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import type { ReactNode } from 'react';
+import { EntityCellComponent, SettingToggle } from '@zyra/components';
 import { ButtonInput, ToggleInput } from '@zyra/inputs';
+import { detailsOf, kindBadge } from '../../../src/components/TableCard/cells';
 import { notify } from '../../../src/components/ResourceList/ListKit';
 import { ImagePicker, type MediaItem } from './ImagePicker';
 import { Swatch } from './Swatch';
@@ -794,37 +796,35 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						<input type="checkbox" aria-label={ sprintf( /* translators: %s: variant. */ __( 'Select %s', 'vulocart' ), label ) } checked={ isSelected } onChange={ ( event ) => toggleSelected( [ key ], event.target.checked ) } />
 					</td>
 					<td>
-						<ButtonInput color="none" className={ `vthumb${ photo ? ' has' : '' }` } title={ photo ? __( 'Change photo', 'vulocart' ) : __( 'Add photo', 'vulocart' ) } onClick={ () => variantPhoto( combo ) }>
-							{ photo ? <img src={ photo } alt="" /> : '+' }
-						</ButtonInput>
-					</td>
-					<td className="vname">
-						<span className="sws">
-							{ shown.slice( 0, 2 ).map( ( part ) => (
-								<Swatch key={ part.v.id } option={ part.o } value={ part.v } url={ urlOf( part.v.imageId ) } size="xs" />
-							) ) }
-						</span>
-						{ shown.map( ( part ) => part.v.label ).join( ' / ' ) }
-						{ s.defaultKey === key && (
-							<>
-								{ ' ' }
-								<span className="tag def">{ __( 'Default', 'vulocart' ) }</span>
-							</>
-						) }
-						{ ! variant.enabled ? (
-							<span className="sub">{ __( 'Hidden from store', 'vulocart' ) }</span>
-						) : (
-							( '' !== variant.salePrice || variant.sku ) && (
-								<span className="sub">
-									{ '' !== variant.salePrice && (
-										<span className="mini sale">
-											{ sprintf( /* translators: %s: price. */ __( 'Sale %s', 'vulocart' ), money( variant.salePrice, currency ) ) }
+						<EntityCellComponent
+							control={
+								<ButtonInput color="none" className={ `vthumb${ photo ? ' has' : '' }` } title={ photo ? __( 'Change photo', 'vulocart' ) : __( 'Add photo', 'vulocart' ) } onClick={ () => variantPhoto( combo ) }>
+									{ photo ? <img src={ photo } alt="" /> : '+' }
+								</ButtonInput>
+							}
+							title={
+								<>
+									{ shown.slice( 0, 2 ).some( ( part ) => 'color' === part.o.showAs || 'image' === part.o.showAs ) && (
+										<span className="sws">
+											{ shown.slice( 0, 2 ).map( ( part ) => (
+												<Swatch key={ part.v.id } option={ part.o } value={ part.v } url={ urlOf( part.v.imageId ) } size="xs" />
+											) ) }
 										</span>
 									) }
-									{ variant.sku && <span className="mini">{ variant.sku }</span> }
-								</span>
-							)
-						) }
+									{ shown.map( ( part ) => part.v.label ).join( ' / ' ) }
+								</>
+							}
+							badges={ s.defaultKey === key && kindBadge( __( 'Default', 'vulocart' ) ) }
+							separator="dots"
+							details={
+								variant.enabled
+									? [
+											...( '' !== variant.salePrice ? [ { text: sprintf( /* translators: %s: price. */ __( 'Sale %s', 'vulocart' ), money( variant.salePrice, currency ) ), color: 'red' } ] : [] ),
+											...detailsOf( variant.sku ),
+									  ]
+									: detailsOf( __( 'Hidden from store', 'vulocart' ) )
+							}
+						/>
 					</td>
 					<td>
 						<div className={ `money-in${ priceError ? ' err' : '' }` }>
@@ -855,29 +855,27 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						/>
 					</td>
 					<td>
-						<label className="switch" title={ __( 'Available to buy', 'vulocart' ) }>
-							<input
-								type="checkbox"
-								aria-label={ sprintf( /* translators: %s: variant. */ __( '%s can be bought', 'vulocart' ), label ) }
-								checked={ variant.enabled }
-								onChange={ ( event ) => setEnabled( [ key ], event.target.checked ) }
-							/>
-							<i />
-						</label>
+						<SettingToggle
+							label={ false }
+							ariaLabel={ sprintf( /* translators: %s: variant. */ __( '%s can be bought', 'vulocart' ), label ) }
+							checked={ variant.enabled }
+							onChange={ ( enabled ) => setEnabled( [ key ], enabled ) }
+						/>
 					</td>
-					<td>
+					<td className="is-end">
 						<ButtonInput color="none"
 							className={ `chev${ isOpen ? ' open' : '' }` }
 							title={ __( 'Sale price, SKU & more', 'vulocart' ) }
 							aria-expanded={ isOpen }
 							onClick={ () => setState( { open: isOpen ? s.open.filter( ( k ) => k !== key ) : [ ...s.open, key ] } ) }
-							text="▾"
-						/>
+						>
+							<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
+						</ButtonInput>
 					</td>
 				</tr>
 				{ isOpen && (
 					<tr className="more">
-						<td colSpan={ 7 }>
+						<td colSpan={ 6 }>
 							<div className="more-grid">
 								<label className="fld">
 									<span>{ __( 'Sale price', 'vulocart' ) }</span>
@@ -1017,19 +1015,18 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 					<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( '⚙ Generate SKUs', 'vulocart' ), color: 'secondary', className: 'is-small', tooltip: __( 'Fill empty SKUs', 'vulocart' ), onClick: generateSkus } ] } />
 				</div>
 			) }
-			<div className="tbl-wrap">
-				<table className="vt">
+			<div className="plain-table-wrapper is-framed variants-table">
+				<table className="plain-table">
 					<thead>
 						<tr>
-							<th style={ { width: 30 } }>
+							<th className="is-check">
 								<input type="checkbox" aria-label={ __( 'Select all variants', 'vulocart' ) } checked={ s.selected.length === allKeys.length } onChange={ ( event ) => setState( { selected: event.target.checked ? allKeys : [] } ) } />
 							</th>
-							<th style={ { width: 52 } }>{ __( 'Photo', 'vulocart' ) }</th>
 							<th>{ __( 'Variant', 'vulocart' ) }</th>
-							<th style={ { width: 130 } }>{ __( 'Price', 'vulocart' ) }</th>
-							<th style={ { width: 120 } }>{ __( 'Stock', 'vulocart' ) }</th>
-							<th style={ { width: 44 } }>{ __( 'On', 'vulocart' ) }</th>
-							<th style={ { width: 34 } } aria-label={ __( 'More', 'vulocart' ) } />
+							<th className="is-price">{ __( 'Price', 'vulocart' ) }</th>
+							<th className="is-stock">{ __( 'Stock', 'vulocart' ) }</th>
+							<th className="is-switch">{ __( 'On sale', 'vulocart' ) }</th>
+							<th className="is-more" aria-label={ __( 'More', 'vulocart' ) } />
 						</tr>
 					</thead>
 					<tbody>
@@ -1041,6 +1038,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 									const missing = keys.filter( ( key ) => s.variants[ key ]?.enabled && '' === s.variants[ key ].price ).length;
 									const isOpen = ! s.collapsed.includes( value.id );
 									const range = priceRange( prices, currency );
+									const toggleGroup = () => setState( { collapsed: isOpen ? [ ...s.collapsed, value.id ] : s.collapsed.filter( ( id ) => id !== value.id ) } );
 
 									return (
 										<Fragment key={ value.id }>
@@ -1053,29 +1051,20 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 														onChange={ ( event ) => toggleSelected( keys, event.target.checked ) }
 													/>
 												</td>
-												<td colSpan={ 2 }>
-													<ButtonInput color="none"
-														className="gtog"
-														aria-expanded={ isOpen }
-														onClick={ () => setState( { collapsed: isOpen ? [ ...s.collapsed, value.id ] : s.collapsed.filter( ( id ) => id !== value.id ) } ) }
-													>
-														<span className={ `chev${ isOpen ? ' open' : '' }` } style={ { display: 'inline-block' } }>
-															▾
-														</span>
-														<Swatch option={ first } value={ value } url={ urlOf( value.imageId ) } />
-														<b>{ value.label }</b>{ ' ' }
-														<span className="muted">{ sprintf( /* translators: %d: number of variants. */ __( '· %d variants', 'vulocart' ), group.length ) }</span>
-														{ missing ? (
-															<>
-																{ ' ' }
-																<span className="mini need">{ sprintf( /* translators: %d: number of variants. */ __( '%d need a price', 'vulocart' ), missing ) }</span>
-															</>
-														) : (
-															range && <span className="muted"> · { range }</span>
-														) }
-													</ButtonInput>
+												<td>
+													<EntityCellComponent
+														control={ <Swatch option={ first } value={ value } url={ urlOf( value.imageId ) } /> }
+														title={ value.label }
+														onTitleClick={ toggleGroup }
+														badges={ kindBadge( sprintf( /* translators: %d: number of variants. */ _n( '%d variant', '%d variants', group.length, 'vulocart' ), group.length ) ) }
+														details={
+															missing
+																? [ { text: sprintf( /* translators: %d: number of variants. */ _n( '%d needs a price', '%d need a price', missing, 'vulocart' ), missing ), color: 'orange' } ]
+																: detailsOf( range )
+														}
+													/>
 												</td>
-												<td colSpan={ 4 }>
+												<td colSpan={ 3 }>
 													<div className="gprice">
 														<div className="money-in">
 															<span>{ symbol }</span>
@@ -1096,6 +1085,16 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 														</div>
 														<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Set', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: () => applyGroup( value.id, value.label ) } ] } />
 													</div>
+												</td>
+												<td className="is-end">
+													<ButtonInput color="none"
+														className={ `chev${ isOpen ? ' open' : '' }` }
+														title={ isOpen ? __( 'Hide variants', 'vulocart' ) : __( 'Show variants', 'vulocart' ) }
+														aria-expanded={ isOpen }
+														onClick={ toggleGroup }
+													>
+														<i className="adminfont-keyboard-arrow-down" aria-hidden="true" />
+													</ButtonInput>
 												</td>
 											</tr>
 											{ isOpen && group.map( variantRow ) }

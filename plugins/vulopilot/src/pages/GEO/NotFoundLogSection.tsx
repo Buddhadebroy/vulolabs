@@ -5,6 +5,8 @@ import { getApiLink, sendApiResponse } from '@zyra/core';
 import {
 	CardComponent,
 	ColumnComponent,
+	EntityCellComponent,
+	IconComponent,
 	ModuleGuardComponent,
 	NoticeManager,
 	PopupComponent,
@@ -39,6 +41,11 @@ interface NotFoundLogRow extends TableRow {
 /** See NotFoundLogRow.is_system's own comment. */
 const isSystemLog = (row: Pick<NotFoundLogRow, 'is_system'>): boolean =>
 	1 === Number(row.is_system);
+
+/** Only a missing page that has no redirect yet can get one; nobody redirects a broken theme file. */
+const canRedirect = (row: NotFoundLogRow): boolean => !isSystemLog(row) && !row.has_redirect;
+
+const isExternal = (url: string): boolean => !url.startsWith(vulopilotAppLocalizer.site_url);
 
 /** "404s" inner section of the merged "Crawl & URLs" tab. */
 const NotFoundLogSection = () => {
@@ -135,11 +142,6 @@ const NotFoundLogSection = () => {
 	};
 
 	const openConvertPopup = (row: NotFoundLogRow) => {
-		if (isSystemLog(row) || row.has_redirect) {
-			// Belt-and-braces - the row action itself is already disabled for a system row or one that already has a matching redirect.
-			return;
-		}
-
 		setConvertingLog(row);
 		setConvertTargetUrl('');
 	};
@@ -191,209 +193,189 @@ const NotFoundLogSection = () => {
 	return (
 		<ContainerComponent>
 			<ColumnComponent>
-				<CardComponent
-					title={__('404 Log', 'vulopilot')}
-					titleIcon="link"
-					desc={__(
-						'Every real 404 this site has seen, both missing content pages and theme/plugin/core-file/asset requests (a stale cached bundle, a removed theme asset, a browser probing a well-known path) - told apart by the "Type" column and filterable by the pills above the table. Only a content-page 404 can be turned into a redirect; nobody redirects a broken theme file.',
-						'vulopilot'
-					)}
-				>
-					{notFoundLogs.error ? (
+				{notFoundLogs.error ? (
+					<CardComponent title={__('404 Log', 'vulopilot')} titleIcon="link">
 						<ModuleGuardComponent
 							icon="error"
 							title={__('Could not load the 404 log', 'vulopilot')}
 							desc={notFoundLogs.error}
 						/>
-					) : (
-						<TableCard
-							search={{
-								placeholder: __('Search missing URLs…', 'vulopilot'),
-							}}
-							hideHeader={true}
-							filtersBeforeSearch
-							filters={[
-								{
-									key: 'sort_by',
-									label: __('Sort by', 'vulopilot'),
-									type: 'select',
-									size: 10,
-									options: [
-										{ label: __('Most hits', 'vulopilot'), value: 'hit_count' },
-										{ label: __('Most recent', 'vulopilot'), value: 'last_seen_at' },
-									],
-								},
-							]}
-							headers={columns({
-								requested_path: {
-									key: 'requested_path',
-									type: 'info',
-									label: __('Requested URL', 'vulopilot'),
-									iconKey: 'rowIcon',
-									descriptionKey: 'descriptionItems',
-									badgesKey: 'typeBadges',
-								},
-								inlink_count: {
-									label: __('No. of all inlinks', 'vulopilot'),
-									render: (row: Record<string, unknown>) => {
-										const count = Number(
-											(row as unknown as NotFoundLogRow).inlink_count || 0
-										);
-
-										return (
-											<span className={count ? undefined : 'desc'}>
-												{count}
-											</span>
-										);
-									},
-								},
-								first_found_at: {
-									label: __('First found at', 'vulopilot'),
-									render: (row: Record<string, unknown>) => {
-										const referrer = (row as unknown as NotFoundLogRow)
-											.first_referrer;
-
-										if (!referrer) {
-											return (
-												<span className="desc">
-													{__(
-														'No referrer found - likely a direct visit or a bookmark.',
-														'vulopilot'
-													)}
-												</span>
-											);
-										}
-
-										return (
-											<a
-												href={referrer}
-												target="_blank"
-												rel="noopener noreferrer"
-											>
-												{referrer}
-											</a>
-										);
-									},
-								},
-								actions: {
-									label: __('Actions', 'vulopilot'),
-									// Real labelled buttons, same `type: 'button'` convention every other table's own action column now uses.
-									type: 'action',
-									actions: [
-
-										{
-											type: 'button',
-											color: 'text-red',
-											label: __('Dismiss', 'vulopilot'),
-											icon: 'cross',
-											onClick: (row: Record<string, unknown>) =>
-												handleDismissLog(row as unknown as NotFoundLogRow),
-										},
-										{
-											type: 'button',
-											color: 'secondary',
-											label: (row: Record<string, unknown>) => {
-												const logRow = row as unknown as NotFoundLogRow;
-
-												if (isSystemLog(logRow)) {
-													return __(
-														"no redirect needed",
-														'vulopilot'
-													);
-												}
-
-												return logRow.has_redirect
-													? __('Redirect exists', 'vulopilot')
-													: __('Create redirect', 'vulopilot');
-											},
-											icon: (row: Record<string, unknown>) => {
-												const logRow = row as unknown as NotFoundLogRow;
-
-												return isSystemLog(logRow) || logRow.has_redirect
-													? 'lock'
-													: 'link';
-											},
-											onClick: (row: Record<string, unknown>) =>
-												openConvertPopup(row as unknown as NotFoundLogRow),
-										},
-									],
-								},
-							})}
-							rows={notFoundLogs.data.map((row) => ({
-								...row,
-								rowIcon:
-									isSystemLog(row) || row.has_redirect
-										? 'lock'
-										: 'link',
-								descriptionItems: [
-									{
-										icon: 'clock',
-										value: sprintf(
-											/* translators: %s: formatted date/time this URL was last requested. */
-											__('Last seen %s', 'vulopilot'),
-											formatWpDate(row.last_seen_at)
-										),
-									},
-								],
-								typeBadges: [
-									{
-										text: isSystemLog(row)
-											? __('System', 'vulopilot')
-											: __('Content', 'vulopilot'),
-										color: isSystemLog(row) ? 'yellow' : 'blue',
-									},
-									{
-										text: sprintf(
-											/* translators: %d: real number of hits. */
-											_n('%d hit', '%d hits', row.hit_count, 'vulopilot'),
-											row.hit_count
-										),
-										color: 'blue',
-									},
-								],
-							}))}
-							ids={notFoundLogs.data.map((row) => row.id)}
-							totalRows={notFoundLogs.total}
-							matchingIds={notFoundLogs.fetchMatchingIds}
-							// `is_system_counts` (NotFoundLogs.php) only ever reports real per- value buckets (0/1).
-							categoryCounts={notFoundLogs.categoryCounts.map((cat) =>
-								'all' === cat.value
-									? { ...cat, count: notFoundLogs.total }
-									: cat
-							)}
-							isLoading={notFoundLogs.isLoading || isBulkApplying}
-							onQueryUpdate={(query) => {
-								const nextSortBy = (query.filter as Record<string, string> | undefined)?.sort_by;
-
-								setSortBy('last_seen_at' === nextSortBy ? 'last_seen_at' : 'hit_count');
-								notFoundLogs.onQueryUpdate(query);
-							}}
-							bulkActions={[
-								{ label: __('Dismiss', 'vulopilot'), value: 'dismiss' },
-							]}
-							onBulkActionApply={handleBulkActionApply}
-							emptyState={{
-								icon: 'page',
-								title: __('No 404s logged yet', 'vulopilot'),
-								description: (
-									<>
-										{__('Turn on "Log 404s" in ', 'vulopilot')}
-										<a
-											href={`${vulopilotAppLocalizer.admin_url}#&tab=settings&subtab=seo-content`}
-											className="not-found-settings-link"
-										>
-											{__('Settings → Scanning → SEO', 'vulopilot')}
-										</a>
-										{__(
-											' to start tracking missing-page visits.',
-											'vulopilot'
-										)}
-									</>
+					</CardComponent>
+				) : (
+					<TableCard
+						variant="framed"
+						title={__('404 Log', 'vulopilot')}
+						description={__(
+							'Every address visitors asked for that does not exist: missing pages, and theme, plugin or system files. Only a missing page can be turned into a redirect.',
+							'vulopilot'
+						)}
+						labels={{
+							ofTotal: (total: number) =>
+								sprintf(
+									/* translators: %d: how many missing addresses there are. */
+									_n('of %d missing URL', 'of %d missing URLs', total, 'vulopilot'),
+									total
 								),
-							}}
-						/>
-					)}
-				</CardComponent>
+						}}
+						search={{
+							placeholder: __('Search missing URLs…', 'vulopilot'),
+						}}
+						filters={[
+							{
+								key: 'sort_by',
+								label: __('Sort by', 'vulopilot'),
+								type: 'select',
+								size: 10,
+								options: [
+									{ label: __('Most hits', 'vulopilot'), value: 'hit_count' },
+									{ label: __('Most recent', 'vulopilot'), value: 'last_seen_at' },
+								],
+							},
+						]}
+						headers={columns<NotFoundLogRow>({
+							requested_path: {
+								label: __('Requested URL', 'vulopilot'),
+								render: (row) => (
+									<EntityCellComponent
+										tile={
+											isSystemLog(row)
+												? { icon: 'setting', color: 'gray' }
+												: { icon: 'broken-link', color: 'red' }
+										}
+										title={<span title={row.requested_path}>{row.requested_path}</span>}
+										separator="dots"
+										details={[
+											{
+												text: isSystemLog(row)
+													? __('System', 'vulopilot')
+													: __('Content', 'vulopilot'),
+											},
+											{
+												text: sprintf(
+													/* translators: %d: real number of hits. */
+													_n('%d hit', '%d hits', Number(row.hit_count), 'vulopilot'),
+													Number(row.hit_count)
+												),
+											},
+											{
+												text: formatWpDate(row.last_seen_at),
+												title: __('Last seen', 'vulopilot'),
+											},
+										]}
+									/>
+								),
+							},
+							inlink_count: {
+								label: __('No. of all inlinks', 'vulopilot'),
+								align: 'end',
+								flex: '0 0 11rem',
+								strong: true,
+								render: (row) => {
+									const count = Number(row.inlink_count || 0);
+
+									return <span className={count ? undefined : 'is-none'}>{count}</span>;
+								},
+							},
+							first_found_at: {
+								label: __('First found at', 'vulopilot'),
+								flex: '0 0 20%',
+								render: ({ first_referrer: referrer }) =>
+									referrer ? (
+										<a
+											href={referrer}
+											className="link-item"
+											target="_blank"
+											rel="noopener noreferrer"
+											title={referrer}
+										>
+											{referrer.replace(/^https?:\/\//, '')}
+											{isExternal(referrer) && (
+												<>
+													{' '}
+													<IconComponent name="external" aria-hidden="true" />
+												</>
+											)}
+										</a>
+									) : (
+										<span className="is-none">
+											{__('No referrer, likely a direct visit', 'vulopilot')}
+										</span>
+									),
+							},
+							actions: {
+								label: __('Actions', 'vulopilot'),
+								type: 'action',
+								flex: '0 0 15.5rem',
+								actions: [
+									{
+										type: 'button',
+										color: 'text-primary',
+										label: __('Dismiss', 'vulopilot'),
+										onClick: handleDismissLog,
+									},
+									{
+										type: 'button',
+										color: 'secondary',
+										label: __('Create redirect', 'vulopilot'),
+										hidden: (row) => !canRedirect(row),
+										onClick: openConvertPopup,
+									},
+									{
+										type: 'note',
+										label: (row) =>
+											isSystemLog(row)
+												? __('No redirect needed', 'vulopilot')
+												: __('Redirect exists', 'vulopilot'),
+										hidden: canRedirect,
+									},
+								],
+							},
+						})}
+						rows={notFoundLogs.data}
+						ids={notFoundLogs.data.map((row) => row.id)}
+						totalRows={notFoundLogs.total}
+						matchingIds={notFoundLogs.fetchMatchingIds}
+						// The API counts content and system separately; "All" is both, whichever pill is chosen.
+						categoryCounts={notFoundLogs.categoryCounts.map((cat) =>
+							'all' === cat.value
+								? {
+									...cat,
+									count: notFoundLogs.categoryCounts.reduce((sum, { count }) => sum + Number(count), 0),
+								}
+								: cat
+						)}
+						isLoading={notFoundLogs.isLoading || isBulkApplying}
+						onQueryUpdate={(query) => {
+							const nextSortBy = (query.filter as Record<string, string> | undefined)?.sort_by;
+
+							setSortBy('last_seen_at' === nextSortBy ? 'last_seen_at' : 'hit_count');
+							notFoundLogs.onQueryUpdate(query);
+						}}
+						bulkActions={[
+							{ label: __('Dismiss', 'vulopilot'), value: 'dismiss' },
+						]}
+						onBulkActionApply={handleBulkActionApply}
+						emptyState={{
+							icon: 'page',
+							title: __('No 404s logged yet', 'vulopilot'),
+							description: (
+								<>
+									{__('Turn on "Log 404s" in ', 'vulopilot')}
+									<a
+										href={`${vulopilotAppLocalizer.admin_url}#&tab=settings&subtab=seo-content`}
+										className="not-found-settings-link"
+									>
+										{__('Settings → Scanning → SEO', 'vulopilot')}
+									</a>
+									{__(
+										' to start tracking missing-page visits.',
+										'vulopilot'
+									)}
+								</>
+							),
+						}}
+					/>
+				)}
 			</ColumnComponent>
 
 			<PopupComponent

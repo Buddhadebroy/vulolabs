@@ -4,10 +4,11 @@ import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent } from '@zyra/components';
 import { SelectInput, ButtonInput } from '@zyra/inputs';
 import { TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { TableCard } from '../../components/TableCard/TableCard';
+import { detailsOf, statusBadge } from '../../components/TableCard/cells';
 import { downloadCSV } from '../../services/utils';
 import './orders-page.scss';
 import '../Products/products-page.scss';
@@ -40,18 +41,6 @@ const PAYMENT_STATUS_OPTIONS = [
 	{ label: __( 'Failed', 'vulocart' ), value: 'failed' },
 	{ label: __( 'Refunded', 'vulocart' ), value: 'refunded' },
 ];
-
-
-const FULFILLMENT_BADGE: Record< string, string > = {
-	draft: 'badge-pending',
-	pending: 'badge-pending',
-	processing: 'badge-info',
-	shipped: 'badge-info',
-	completed: 'badge-active',
-	cancelled: 'badge-inactive',
-};
-
-const PAYMENT_BADGE: Record< string, string > = { pending: 'badge-pending', paid: 'badge-active', failed: 'badge-inactive', refunded: 'badge-info' };
 
 /** Returns the label of the option with the given value. */
 const optionLabel = ( options: { label: string; value: string }[], value: string ) => options.find( ( option ) => option.value === value )?.label ?? value;
@@ -355,50 +344,43 @@ export function OrdersList( { filter }: OrdersListProps ) {
 				const email = ( row.customer_email as string ) || '';
 				const who = name || email;
 
-				// Left: who the order is for, as an avatar. Right: order number and the badges - each says what it is,
-				// so "Pending" can't be mistaken - then the customer's name, email and the order date.
+				// Who the order is for, as a letter; then its number and both statuses ("Payment:" keeps the two apart).
 				return (
-					<div className="vulocart-order-cell">
-						<AvatarComponent name={ who } />
-						<EntityCellComponent
-							title={ `#${ row.order_number as string }` }
-							href={ `admin.php?page=orders&action=edit&id=${ row.id }` }
-							badges={
-								<>
-									<span className={ `admin-badge ${ FULFILLMENT_BADGE[ String( row.fulfillment_status ) ] ?? 'badge-info' }` }>
-										{ optionLabel( FULFILLMENT_STATUS_OPTIONS, String( row.fulfillment_status ) ) }
-									</span>
-									<span className={ `admin-badge ${ PAYMENT_BADGE[ String( row.payment_status ) ] ?? 'badge-info' }` }>
-										{ __( 'Payment:', 'vulocart' ) } { optionLabel( PAYMENT_STATUS_OPTIONS, String( row.payment_status ) ).toLowerCase() }
-									</span>
-								</>
-							}
-							details={ [
-								...( who ? [ { icon: 'person', text: who } ] : [] ),
-								...( name && email ? [ { icon: 'mail', text: email } ] : [] ),
-								...( row.created_at ? [ { icon: 'calendar', text: formatWpDate( row.created_at as string ) } ] : [] ),
-							] }
-						/>
-					</div>
+					<EntityCellComponent
+						tile={ { text: who.trim().charAt( 0 ).toUpperCase(), icon: who ? undefined : 'person', round: true } }
+						title={ `#${ row.order_number as string }` }
+						href={ `admin.php?page=orders&action=edit&id=${ row.id }` }
+						badges={
+							<>
+								{ statusBadge( String( row.fulfillment_status ), optionLabel( FULFILLMENT_STATUS_OPTIONS, String( row.fulfillment_status ) ) ) }
+								{ statusBadge(
+									String( row.payment_status ),
+									`${ __( 'Payment:', 'vulocart' ) } ${ optionLabel( PAYMENT_STATUS_OPTIONS, String( row.payment_status ) ).toLowerCase() }`
+								) }
+							</>
+						}
+						separator="dots"
+						details={ detailsOf( name, email, row.created_at && formatWpDate( row.created_at as string ) ) }
+					/>
 				);
 			},
 		},
 		total: {
 			label: __( 'Total', 'vulocart' ),
-			isNumeric: true,
+			flex: '0 0 20%',
 			render: ( row?: TableRow ) =>
 				row && (
-					<div className="vulocart-product-cell">
-						<span className="vulocart-product-cell-title">{ formatMoney( row ) }</span>
-						<span className="desc">
-							{ sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', Number( row.item_count ) || 0, 'vulocart' ), Number( row.item_count ) || 0 ) }
-						</span>
-					</div>
+					<EntityCellComponent
+						plain
+						title={ formatMoney( row ) }
+						details={ detailsOf( sprintf( /* translators: %d: number of items. */ _n( '%d item', '%d items', Number( row.item_count ) || 0, 'vulocart' ), Number( row.item_count ) || 0 ) ) }
+					/>
 				),
 		},
 		actions: {
 			label: __( 'Actions', 'vulocart' ),
 			type: 'action' as const,
+			flex: '0 0 8.5rem',
 			actions: [
 				{
 					label: __( 'View', 'vulocart' ),
@@ -495,7 +477,7 @@ export function OrdersList( { filter }: OrdersListProps ) {
 						},
 						{
 							key: 'created_at',
-							label: __( 'Created date', 'vulocart' ),
+							label: __( 'Created', 'vulocart' ),
 							type: 'date',
 							size: 4,
 						},

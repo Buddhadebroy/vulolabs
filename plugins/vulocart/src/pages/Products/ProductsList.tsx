@@ -5,10 +5,11 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, EntityCellComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle } from '@zyra/components';
 import { SelectInput, ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableToolbar, type TableRow, type QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
+import { detailsOf, kindBadge, statusBadge } from '../../components/TableCard/cells';
 import { useUndoableDelete } from '../../components/TableCard/useUndoableDelete';
 import { showErrorToast } from '../../services/rest-errors';
 import { downloadCSV } from '../../services/utils';
@@ -505,8 +506,8 @@ const PRODUCT_STATUSES = ['published', 'draft', 'archived'];
 
 const LAYOUT_KEY = 'vulocart_products_layout';
 
-/** Soft tile colours for products without a photo: one per product, from its id. */
-const TILES = ['var(--color-success-soft)', 'var(--color-orange-soft)', 'var(--color-warning-soft)', 'var(--color-info-soft)', 'var(--border-color)', 'var(--background-color)', 'var(--color-pink-soft)', 'var(--color-warning-soft)'];
+/** Tile colours for products without a photo: one per product, from its id. */
+const TILES = ['green', 'orange', 'yellow', 'blue', 'purple', 'pink'];
 
 type Pill = {
 	id: string;
@@ -546,53 +547,48 @@ type ProductRow = TableRow & { meta?: Record<string, unknown> };
 
 const metaOf = (row: ProductRow) => (row.meta || {}) as Record<string, unknown>;
 
-/** The product's photo, or a soft tile with its first letter. */
-function Thumb({ row, large = false }: { row: ProductRow; large?: boolean }) {
-	const image = (metaOf(row).featured_image as { url?: string } | null | undefined)?.url;
+const photoOf = (row: ProductRow) => (metaOf(row).featured_image as { url?: string } | null | undefined)?.url;
 
-	return (
-		<span className={`prod-thumb${large ? ' is-large' : ''}${image ? '' : ' is-empty'}`} style={image ? undefined : { background: TILES[Number(row.id) % TILES.length] }} aria-hidden="true">
-			{image ? (
-				<img src={image} alt="" loading="lazy" />
-			) : (
-				String(row.title || '?')
-					.trim()
-					.charAt(0)
-					.toUpperCase()
-			)}
-		</span>
-	);
-}
+/** The product's photo, or a coloured tile with its first letter. */
+const tileOf = (row: ProductRow) => ({
+	image: photoOf(row),
+	text: String(row.title || '?')
+		.trim()
+		.charAt(0)
+		.toUpperCase(),
+	color: photoOf(row) ? undefined : TILES[Number(row.id) % TILES.length],
+});
 
-/** Stock as a number, "3 · Low", "Out of stock", or "Not tracked". */
-function Stock({ row, compact = false }: { row: ProductRow; compact?: boolean }) {
+/** Stock in words, and whether that is bad news: a number, "3 · Low", "Out of stock", or "Not tracked". */
+function stockOf(row: ProductRow, compact = false): { text: string; tone: '' | 'low' | 'out' | 'muted' } {
 	const meta = metaOf(row);
 	const threshold = Number(vulocartLocalizer.low_stock_threshold ?? 5);
 	const tracked = !!meta.stock_management && null !== meta.stock_quantity && undefined !== meta.stock_quantity;
 	const quantity = Number(meta.stock_quantity);
 
 	if ('out_of_stock' === meta.stock_status || (tracked && quantity <= 0)) {
-		return <span className="stock-cell is-out">{__('Out of stock', 'vulocart')}</span>;
+		return { text: __('Out of stock', 'vulocart'), tone: 'out' };
 	}
 
 	if (tracked && quantity <= threshold) {
-		return (
-			<span className="stock-cell is-low">
-				{compact ? sprintf(/* translators: %d: units. */ __('%d left · Low', 'vulocart'), quantity) : sprintf(/* translators: %d: units. */ __('%d · Low', 'vulocart'), quantity)}
-			</span>
-		);
+		return {
+			text: compact ? sprintf(/* translators: %d: units. */ __('%d left · Low', 'vulocart'), quantity) : sprintf(/* translators: %d: units. */ __('%d · Low', 'vulocart'), quantity),
+			tone: 'low',
+		};
 	}
 
 	if (tracked) {
-		return <span className="stock-cell">{compact ? sprintf(/* translators: %d: units. */ __('%d in stock', 'vulocart'), quantity) : quantity}</span>;
+		return { text: compact ? sprintf(/* translators: %d: units. */ __('%d in stock', 'vulocart'), quantity) : String(quantity), tone: '' };
 	}
 
 	if ('backorder' === meta.stock_status) {
-		return <span className="stock-cell is-muted">{__('On backorder', 'vulocart')}</span>;
+		return { text: __('On backorder', 'vulocart'), tone: 'low' };
 	}
 
-	return <span className="stock-cell is-muted">{__('Not tracked', 'vulocart')}</span>;
+	return { text: __('Not tracked', 'vulocart'), tone: 'muted' };
 }
+
+const STOCK_COLORS = { '': undefined, low: 'orange', out: 'red', muted: 'gray' };
 
 export function ProductsList({ status: initialStatus = null }: { status?: string | null } = {}) {
 	// The status the list opens on, when a link asks for one (the Dashboard's "finish your drafts").
@@ -934,61 +930,53 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 
 				const product = row as ProductRow;
 
-				// The photo, the name (a star when featured), then SKU and type: enough to tell rows apart at a glance.
 				return (
-					<a className="prod" href={editLink(product)}>
-						<Thumb row={product} />
-						<span className="prod-text">
-							<span className="prod-title">
-								{String(product.title)}
-								{!!metaOf(product).featured && (
-									<span className="prod-star" title={__('Featured', 'vulocart')}>
-										★
-									</span>
-								)}
-							</span>
-							<span className="prod-sub">
-								{product.sku ? String(product.sku) : __('No SKU', 'vulocart')} · {typeLabel(product.type)}
-							</span>
-						</span>
-					</a>
+					<EntityCellComponent
+						tile={tileOf(product)}
+						title={String(product.title)}
+						href={editLink(product)}
+						badges={!!metaOf(product).featured && kindBadge(__('Featured', 'vulocart'))}
+						separator="dots"
+						details={detailsOf(product.sku ? String(product.sku) : __('No SKU', 'vulocart'), typeLabel(product.type), categoryNames(product).join(', '))}
+					/>
 				);
 			},
 		},
 		status: {
 			label: __('Status', 'vulocart'),
+			flex: '0 0 13%',
 			render: (row?: TableRow) => {
 				const status = String(row?.status ?? '');
 
-				return <span className={`status-chip is-${status}`}>{STATUS_LABELS[status] ?? status}</span>;
+				return statusBadge(status, STATUS_LABELS[status] ?? status);
 			},
 		},
 		stock: {
 			label: __('Stock', 'vulocart'),
-			render: (row?: TableRow) => (row ? <Stock row={row as ProductRow} /> : null),
-		},
-		category: {
-			label: __('Category', 'vulocart'),
+			flex: '0 0 15%',
 			render: (row?: TableRow) => {
-				const names = row ? categoryNames(row as ProductRow) : [];
+				if (!row) {
+					return null;
+				}
 
-				return names.length ? <span className="muted-cell">{names.join(', ')}</span> : <span className="muted-cell">—</span>;
+				const { text, tone } = stockOf(row as ProductRow);
+
+				return <EntityCellComponent plain title={text} titleColor={STOCK_COLORS[tone]} />;
 			},
 		},
 		price: {
 			label: __('Price', 'vulocart'),
 			isSortable: true,
-			isNumeric: true,
+			flex: '0 0 8.5rem',
+			strong: true,
+			align: 'end' as const,
 			render: (row?: TableRow) =>
-				row?.price !== null && row?.price !== undefined ? (
-					<strong className="price-cell">{formatMoney(Number(row.price), row.currency as string | null)}</strong>
-				) : (
-					<span className="muted-cell">{__('No price', 'vulocart')}</span>
-				),
+				row?.price !== null && row?.price !== undefined ? formatMoney(Number(row.price), row.currency as string | null) : <span className="is-none">{__('No price', 'vulocart')}</span>,
 		},
 		actions: {
 			label: __('Actions', 'vulocart'),
 			type: 'action' as const,
+			flex: '0 0 8.5rem',
 			actions: rowActions,
 		},
 	};
@@ -1218,10 +1206,16 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 						)}
 						{!isLoading && !visibleRows.length && gridSearch && <p className="prod-grid-more">{__('Nothing matches. Try another search.', 'vulocart')}</p>}
 						<ul className={`prod-grid${isLoading ? ' is-loading' : ''}`}>
-							{visibleRows.map((row) => (
+							{visibleRows.map((row) => {
+								const stock = stockOf(row, true);
+								const tile = tileOf(row);
+
+								return (
 								<li key={String(row.id)} className="prod-card">
 									<a className="prod-card-link" href={editLink(row)}>
-										<Thumb row={row} large />
+										<span className={`prod-photo${tile.color ? ` is-${tile.color}` : ''}`} aria-hidden="true">
+											{tile.image ? <img src={tile.image} alt="" loading="lazy" /> : tile.text}
+										</span>
 										<span className={`status-chip is-${String(row.status)} is-badge`}>{STATUS_LABELS[String(row.status)] ?? String(row.status)}</span>
 										{!!metaOf(row).featured && <span className="prod-featured">★ {__('Featured', 'vulocart')}</span>}
 										<span className="prod-card-body">
@@ -1230,7 +1224,7 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 												<strong className="price-cell">
 													{null !== row.price && undefined !== row.price ? formatMoney(Number(row.price), row.currency as string | null) : __('No price', 'vulocart')}
 												</strong>
-												<Stock row={row} compact />
+												<span className={`stock-cell${stock.tone ? ` is-${stock.tone}` : ''}`}>{stock.text}</span>
 											</span>
 										</span>
 									</a>
@@ -1247,7 +1241,8 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 										))}
 									</span>
 								</li>
-							))}
+								);
+							})}
 							<li className="prod-card is-add">
 								<a href="admin.php?page=products&action=add">
 									<span aria-hidden="true">+</span>

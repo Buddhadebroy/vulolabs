@@ -66,8 +66,8 @@ export interface ResourceListProps< T > {
 	emptyDesc: string;
 	searchPlaceholder?: string;
 	searchText: ( row: T ) => string;
-	/** `render` also receives `reload`, for a cell that changes the row (e.g. a status select), and `edit`, which opens the row's edit form (e.g. a clickable name). */
-	columns: Record< string, { label: string; render: ( row: T, reload: () => void, edit: () => void ) => ReactNode } >;
+	/** `flex`, `strong` and `align` are zyra's own column settings. `render` also receives `reload`, for a cell that changes the row (e.g. a status select), and `edit`, which opens the row's edit form (e.g. a clickable name). */
+	columns: Record< string, { label: string; flex?: string; strong?: boolean; align?: 'start' | 'end'; render: ( row: T, reload: () => void, edit: () => void ) => ReactNode } >;
 	fields: FieldDef[];
 	emptyForm: Form;
 	toForm?: ( row: T ) => Form;
@@ -426,7 +426,7 @@ export function ResourceList< T extends ResourceRow >( props: ResourceListProps<
 				},
 			] )
 		),
-		...( actions.length ? { actions: { label: __( 'Actions', 'vulocart' ), type: 'action', actions } } : {} ),
+		...( actions.length ? { actions: { label: __( 'Actions', 'vulocart' ), type: 'action', actions, ...( rowActions.length ? {} : { flex: '0 0 7rem' } ) } } : {} ),
 	};
 
 	const isRequired = ( field: FieldDef ) => 'toggle' !== field.type && ( field.required || field.key === fields[ 0 ].key );

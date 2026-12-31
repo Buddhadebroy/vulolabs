@@ -290,6 +290,8 @@ class FrontendScripts {
 						'is_data_populated' => Utill::notifima_is_data_populated(),
 						'pro_url'       => esc_url( NOTIFIMA_PRO_SHOP_URL ),
 						'free_version'  => Notifima()->version,
+						// Prices in the product tables are shown in the store's currency.
+						'currency'      => get_woocommerce_currency(),
 						// The dashboard greets the admin by name ("Good morning, Ana"); empty when no one is logged in.
 						'user_first_name' => $first_name,
                         'pro_data'      => apply_filters(

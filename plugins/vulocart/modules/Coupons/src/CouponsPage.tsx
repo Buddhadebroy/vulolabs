@@ -1,7 +1,8 @@
 /* global vulocartLocalizer */
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { InformationItemComponent } from '@zyra/components';
+import { EntityCellComponent } from '@zyra/components';
+import { detailsOf, statusBadge } from '../../../src/components/TableCard/cells';
 import { ResourceList } from '../../../src/components/ResourceList/ResourceList';
 import { fetchAll } from '../../../src/components/ResourceList/ListKit';
 import { formatWpLocalDateTime } from '../../../src/services/formatWpDate';
@@ -36,7 +37,7 @@ function statusOf( row: Coupon ): string {
 		return 'inactive';
 	}
 
-	return isExpired( row ) || isUsedUp( row ) ? 'ended' : 'active';
+	return isExpired( row ) || isUsedUp( row ) ? 'expired' : 'active';
 }
 
 /** Marketing → Coupons: discount codes a shopper enters at checkout (the Coupons module). */
@@ -75,7 +76,7 @@ export function CouponsPage() {
 			deleteMessage={ __( 'Delete this coupon? Orders that used it keep their discount.', 'vulocart' ) }
 			searchText={ ( row ) => row.code }
 			statusOf={ statusOf }
-			statusLabels={ { active: __( 'Active', 'vulocart' ), ended: __( 'Expired or used up', 'vulocart' ), inactive: __( 'Inactive', 'vulocart' ) } }
+			statusLabels={ { active: __( 'Active', 'vulocart' ), expired: __( 'Expired or used up', 'vulocart' ), inactive: __( 'Inactive', 'vulocart' ) } }
 			exportable
 			columns={ {
 				code: {
@@ -83,35 +84,40 @@ export function CouponsPage() {
 					render: ( row, _reload, edit ) => {
 						const status = statusOf( row );
 						const badge = {
-							active: { text: __( 'Active', 'vulocart' ), className: 'badge-active' },
-							ended: { text: isExpired( row ) ? __( 'Expired', 'vulocart' ) : __( 'Used up', 'vulocart' ), className: 'badge-inactive' },
-							inactive: { text: __( 'Inactive', 'vulocart' ), className: 'badge-inactive' },
+							active: statusBadge( 'active', __( 'Active', 'vulocart' ) ),
+							expired: isExpired( row ) ? statusBadge( 'expired', __( 'Expired', 'vulocart' ) ) : statusBadge( 'ended', __( 'Used up', 'vulocart' ) ),
+							inactive: statusBadge( 'inactive', __( 'Inactive', 'vulocart' ) ),
 						}[ status ];
 
 						return (
-							<InformationItemComponent
+							<EntityCellComponent
+								tile={ { icon: 'coupon' } }
 								title={ row.code }
-								onClick={ edit }
-								badges={ badge ? [ badge ] : [] }
-								descriptions={ row.expires_at ? [ { icon: 'calendar', label: __( 'Expires', 'vulocart' ), value: formatWpLocalDateTime( row.expires_at ) } ] : [] }
+								onTitleClick={ edit }
+								badges={ badge }
+								separator="dots"
+								details={ detailsOf(
+									row.expires_at && `${ __( 'Expires', 'vulocart' ) } ${ formatWpLocalDateTime( row.expires_at ) }`,
+									`${ __( 'Applies to', 'vulocart' ) } ${ limitText( row ) }`
+								) }
 							/>
 						);
 					},
 				},
 				discount: {
 					label: __( 'Discount', 'vulocart' ),
-					render: ( row ) => ( 'percentage' === row.amount_type ? `${ row.amount }%` : String( row.amount ) ),
-				},
-				applies: {
-					label: __( 'Applies to', 'vulocart' ),
-					render: ( row ) => limitText( row ),
-				},
-				minimum: {
-					label: __( 'Minimum order', 'vulocart' ),
-					render: ( row ) => ( null !== row.min_subtotal ? String( row.min_subtotal ) : '—' ),
+					flex: '0 0 16%',
+					render: ( row ) => (
+						<EntityCellComponent
+							plain
+							title={ 'percentage' === row.amount_type ? `${ row.amount }%` : String( row.amount ) }
+							details={ detailsOf( null !== row.min_subtotal && `${ __( 'Min. order', 'vulocart' ) } ${ row.min_subtotal }` ) }
+						/>
+					),
 				},
 				used: {
 					label: __( 'Used', 'vulocart' ),
+					flex: '0 0 14%',
 					render: ( row ) => ( null !== row.usage_limit ? sprintf( /* translators: 1: times used, 2: usage limit. */ __( '%1$d of %2$d', 'vulocart' ), row.times_used, row.usage_limit ) : String( row.times_used ) ),
 				},
 			} }
