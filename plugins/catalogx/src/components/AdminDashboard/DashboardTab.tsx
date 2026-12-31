@@ -289,7 +289,6 @@ const DashboardTab: React.FC<object> = () => {
 						{__('15-day money-back guarantee', 'woocommerce-catalog-enquiry')}
 					</span>
 					<ButtonInput
-						type="button"
 						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>

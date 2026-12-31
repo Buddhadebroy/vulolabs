@@ -117,8 +117,6 @@ const SecurityTrendCard = () => {
 				days
 			)}
 			action={<ToggleInput
-				variant="filled"
-				size="sm"
 				ariaLabel={__('Period', 'vulopilot')}
 				value={period}
 				onChange={(next) => setPeriod(String(next))}

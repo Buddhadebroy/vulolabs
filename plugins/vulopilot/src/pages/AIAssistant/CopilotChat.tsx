@@ -194,9 +194,8 @@ const CopilotChat = ({
 				choices = (
 					<div className="chat-choices">
 						{findings.map((group) => (
-							<ButtonInput unstyled
+							<ButtonInput color="none"
 								key={group.scanner_id}
-								type="button"
 								onClick={() => guided.answerFinding(group)}
 							>
 								<i
@@ -230,9 +229,8 @@ const CopilotChat = ({
 					{options.length > 0 && (
 						<div className="chat-choices">
 							{options.map((option) => (
-								<ButtonInput unstyled
+								<ButtonInput color="none"
 									key={option.value}
-									type="button"
 									onClick={() => guided.answerStep(option)}
 								>
 									{option.label}
@@ -267,7 +265,7 @@ const CopilotChat = ({
 								)}
 								aria-label={__('Your answer', 'vulopilot')}
 							/>
-							<ButtonInput unstyled
+							<ButtonInput color="none"
 								type="submit"
 								disabled={'' === otherAnswer.trim()}
 							>
@@ -292,8 +290,7 @@ const CopilotChat = ({
 				))}
 				<div className="chat-guided-actions">
 					{choices}
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="chat-cancel"
 						onClick={guided.cancelFlow}
 					>
@@ -316,8 +313,7 @@ const CopilotChat = ({
 			)}
 			action={
 				(turns.length > 0 || isSending) && (
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="widget-tool"
 						onClick={chat.startNewConversation}
 					>
@@ -347,9 +343,8 @@ const CopilotChat = ({
 							</p>
 							<div className="prompts">
 								{prompts.map((prompt) => (
-									<ButtonInput unstyled
+									<ButtonInput color="none"
 										key={prompt.id}
-										type="button"
 										onClick={() => onSelectPrompt(prompt)}
 									>
 										<i
@@ -413,8 +408,7 @@ const CopilotChat = ({
 										aria-hidden="true"
 									/>
 									<span>{attachment.name}</span>
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										aria-label={__(
 											'Remove attachment',
 											'vulopilot'
@@ -481,8 +475,7 @@ const CopilotChat = ({
 							}
 						/>
 						<div className="composer-bar">
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								className={`composer-tool${isAttachOpen ? ' is-active' : ''}`}
 								aria-pressed={isAttachOpen}
 								onClick={() => setIsAttachOpen((open) => !open)}
@@ -529,8 +522,7 @@ const CopilotChat = ({
 									'vulopilot'
 								)}
 							</span>
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								className="composer-send"
 								disabled={!canSend}
 								onClick={handleSend}

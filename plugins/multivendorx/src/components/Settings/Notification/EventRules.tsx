@@ -450,7 +450,7 @@ const EventRules: React.FC = () => {
 			data-variant="default"
 		>
 			{/* View Toggle + Category Filter */}
-			<div className="choice-toggle-wrapper view-toggle">
+			<div className="view-toggle">
 				<div className="category-filter">
 					{uniqueTags.map((tag) => (
 						<div
@@ -476,8 +476,8 @@ const EventRules: React.FC = () => {
 				<ToggleInput
 					ariaLabel={__('Choose list or grid view', 'dc-woocommerce-multi-vendor')}
 					options={[
-						{ value: 'list', icon: 'editor-list' },
-						{ value: 'grid', icon: 'module' },
+						{ value: 'list', icon: 'editor-list', title: __('List', 'dc-woocommerce-multi-vendor') },
+						{ value: 'grid', icon: 'module', title: __('Grid', 'dc-woocommerce-multi-vendor') },
 					]}
 					value={viewMode}
 					onChange={(val) => setViewMode(val as 'list' | 'grid')}

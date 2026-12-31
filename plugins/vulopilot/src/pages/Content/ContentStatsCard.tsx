@@ -75,8 +75,6 @@ const ContentStatsCard = () => {
 			)}
 			action={
 				<ToggleInput
-					variant="filled"
-					size="sm"
 					ariaLabel={__('Period', 'vulopilot')}
 					value={period}
 					onChange={(next) => setPeriod(String(next))}
@@ -101,8 +99,7 @@ const ContentStatsCard = () => {
 				</div>
 			</dl>
 
-			<ButtonInput unstyled
-				type="button"
+			<ButtonInput color="none"
 				className={`cstats-issues${issues ? ' is-open' : ''}`}
 				disabled={!issues}
 				onClick={() => scrollToId('content-audit-section')}

@@ -188,7 +188,7 @@ const Overview: React.FC<OverviewProps> = ({ id, storeData, onUpdate }) => {
 		onClick: () => void,
 		label: string = __('View all', 'dc-woocommerce-multi-vendor')
 	) => (
-		<ButtonInput unstyled type="button" className="store-more" onClick={onClick}>
+		<ButtonInput color="none" className="store-more" onClick={onClick}>
 			{label}
 			<i className="adminfont-arrow-right" aria-hidden="true" />
 		</ButtonInput>

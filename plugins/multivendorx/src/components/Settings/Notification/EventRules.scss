@@ -112,15 +112,11 @@
     }
     .view-toggle {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
+        gap: 0.5rem;
         margin: 1.5rem 0;
         align-items: center;
-        .tabs-wrapper{
-            display: flex;
-        }
-    }
-    .tabs-wrapper {
-        margin: 0 !important;
     }
 }
 .drawer-add-recipient {
@@ -148,13 +144,6 @@
     .admin-badge{
         font-size: 0.95rem;
         padding: 0.5rem;
-    }
-}
-.buttons-wrapper.view-toggle {
-    width: 100%;
-    justify-content: space-between;
-    .tabs-wrapper {
-        padding: 0 !important;
     }
 }
 .tag-list {

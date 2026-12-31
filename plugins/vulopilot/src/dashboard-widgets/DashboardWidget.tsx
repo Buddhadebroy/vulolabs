@@ -45,7 +45,7 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
 		action={
 			isCustomizing ? (
 				<div className="widget-tools">
-					<ButtonInput unstyled type="button" className="widget-tool" onClick={onHide}>
+					<ButtonInput color="none" className="widget-tool" onClick={onHide}>
 						<i className="adminfont-eye-blocked" aria-hidden="true" />
 						{__('Hide', 'vulopilot')}
 					</ButtonInput>

@@ -325,7 +325,7 @@ function TaxRatesEditor() {
 											<input type="checkbox" checked={ row.shipping } onChange={ ( event ) => edit( row.id, { shipping: event.target.checked }, true ) } aria-label={ __( 'Applies to shipping', 'vulocart' ) } />
 										</td>
 										<td>
-											<ButtonInput type="button" color="quiet-danger" className="vulocart-taxrates-remove icon" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
+											<ButtonInput color="quiet-danger" className="vulocart-taxrates-remove icon" onClick={ () => removeRate( row.id ) } aria-label={ __( 'Delete rate', 'vulocart' ) }>
 												<i className="adminfont-delete" />
 											</ButtonInput>
 										</td>

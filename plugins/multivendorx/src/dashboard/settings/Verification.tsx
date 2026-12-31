@@ -255,7 +255,7 @@ const Verification = () => {
 							<div className="name">{social.name}</div>
 						</div>
 						<div className="right">
-							<ButtonInput unstyled type="button"
+							<ButtonInput color="none"
 								className={buttonConfig.class}
 								onClick={buttonConfig.action}
 								disabled={buttonConfig.disabled}
@@ -278,7 +278,7 @@ const Verification = () => {
 					}`}
 				>
 					{statusMessage.text}
-					<ButtonInput unstyled type="button"
+					<ButtonInput color="none"
 						className="alert-close"
 						onClick={() => setStatusMessage(null)}
 					>

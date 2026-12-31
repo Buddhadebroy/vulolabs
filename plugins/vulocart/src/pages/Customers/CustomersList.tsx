@@ -182,7 +182,7 @@ function CustomerAdd( { onClose }: { onClose: () => void } ) {
 						{ existingId && <a href={ `admin.php?page=customers&action=view&id=${ existingId }` }>{ __( 'Open their profile', 'vulocart' ) }</a> }
 					</p>
 				) }
-				<ButtonInput unstyled type="submit" hidden />
+				<ButtonInput color="none" type="submit" hidden />
 			</form>
 		</PopupComponent>
 	);
@@ -468,14 +468,14 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 						<>
 					{ savedViews.map( ( view ) => (
 						<span key={ view.name } className={ `vulocart-saved-view-chip${ activeSaved === view.name ? ' is-active' : '' }` }>
-							<ButtonInput unstyled type="button" onClick={ () => chooseView( view.params.view, view ) }>
+							<ButtonInput color="none" onClick={ () => chooseView( view.params.view, view ) }>
 								{ view.name }
 							</ButtonInput>
 							<i role="button" tabIndex={0} onKeyDown={onKeyActivate} className="adminfont-close-delete" aria-label={ __( 'Delete saved view', 'vulocart' ) } onClick={ () => deleteSavedView( view.name ) } />
 						</span>
 					) ) }
 					{ hasCriteria && ! activeSaved && (
-						<ButtonInput type="button" color="dashed" className="pill" onClick={ () => setIsNamingView( true ) }>
+						<ButtonInput color="dashed" className="pill" onClick={ () => setIsNamingView( true ) }>
 							+ { __( 'Save current filters as a view', 'vulocart' ) }
 						</ButtonInput>
 					) }

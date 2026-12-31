@@ -11,8 +11,6 @@ interface PriorityFilterProps {
 /** Every issue list's "Any priority / High / Medium / Low" switch. */
 const PriorityFilter = ({ value, onChange }: PriorityFilterProps) => (
 	<ToggleInput
-		variant="filled"
-		size="sm"
 		ariaLabel={__('Priority', 'vulopilot')}
 		value={value}
 		onChange={(next) => onChange(next as Priority)}

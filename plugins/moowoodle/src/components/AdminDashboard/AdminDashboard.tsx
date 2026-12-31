@@ -85,8 +85,7 @@ const AdminDashboard = () => {
 			{__('View courses', 'moowoodle')}
 		</a>
 	) : (
-		<ButtonInput unstyled
-			type="button"
+		<ButtonInput color="none"
 			className="admin-btn upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>

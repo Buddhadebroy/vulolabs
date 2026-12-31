@@ -124,7 +124,7 @@ const ToolTile = ({ icon, tone, title, onClick }: { icon: string; tone: Tone; ti
 	);
 
 	return onClick ? (
-		<ButtonInput unstyled type="button" className="wtool" onClick={onClick}>
+		<ButtonInput color="none" className="wtool" onClick={onClick}>
 			{inner}
 		</ButtonInput>
 	) : (
@@ -169,7 +169,7 @@ export const QuickStartCard = () => {
 			<ul className="quick">
 				{FREE_TOOLS.map((tool) => (
 					<li key={tool.id}>
-						<ButtonInput unstyled type="button" onClick={() => open(tool)}>
+						<ButtonInput color="none" onClick={() => open(tool)}>
 							<IconComponent variant="tile" name={tool.icon} tone={TONE[tool.color] ?? 'neutral'} tileSize="sm" />
 							<span className="quick-text">
 								<strong>{tool.title}</strong>

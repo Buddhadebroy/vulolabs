@@ -99,9 +99,8 @@ export function EmbedCodeSection( { productId }: { productId: number } ) {
 
 				<div className="vulocart-embed-code-modes">
 					{ availableModes.map( ( key ) => (
-						<ButtonInput unstyled
+						<ButtonInput color="none"
 							key={ key }
-							type="button"
 							className={ key === activeMode ? 'is-active' : '' }
 							onClick={ () => setMode( key ) }
 						>
@@ -113,7 +112,7 @@ export function EmbedCodeSection( { productId }: { productId: number } ) {
 				<div className="vulocart-embed-code-block">
 					<div className="vulocart-embed-code-block-header">
 						<span>{ __( 'Plain HTML / any site', 'vulocart' ) }</span>
-						<ButtonInput unstyled type="button" onClick={ () => copy( 'html', active.html ) }>
+						<ButtonInput color="none" onClick={ () => copy( 'html', active.html ) }>
 							{ 'html' === copied ? __( 'Copied!', 'vulocart' ) : __( 'Copy', 'vulocart' ) }
 						</ButtonInput>
 					</div>
@@ -123,7 +122,7 @@ export function EmbedCodeSection( { productId }: { productId: number } ) {
 				<div className="vulocart-embed-code-block">
 					<div className="vulocart-embed-code-block-header">
 						<span>{ __( 'React / Next.js (@vulocart/react)', 'vulocart' ) }</span>
-						<ButtonInput unstyled type="button" onClick={ () => copy( 'react', active.react ) }>
+						<ButtonInput color="none" onClick={ () => copy( 'react', active.react ) }>
 							{ 'react' === copied ? __( 'Copied!', 'vulocart' ) : __( 'Copy', 'vulocart' ) }
 						</ButtonInput>
 					</div>

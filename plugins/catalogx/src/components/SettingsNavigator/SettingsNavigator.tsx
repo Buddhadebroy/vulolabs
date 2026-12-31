@@ -12,7 +12,6 @@ import {
 } from '@zyra/core';
 import {
 	NavigatorComponent,
-	useCollapsibleMenu,
 	type SaveStatus,
 	ProPopupComponent,
 } from '@zyra/components';
@@ -240,11 +239,6 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 	title,
 }) => {
 	const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
-	const { menuClassName, menuToggle } = useCollapsibleMenu({
-		storageKey: 'catalogx_settings_menu_collapsed',
-		collapseLabel: __('Collapse menu', 'woocommerce-catalog-enquiry'),
-		expandLabel: __('Expand menu', 'woocommerce-catalog-enquiry'),
-	});
 	const settingsArray = expandSubTabs(
 		getAvailableSettings(
 			getTemplateData(type),
@@ -288,9 +282,12 @@ const SettingsNavigator: React.FC<SettingsNavigatorProps> = ({
 				settingName={title}
 				// `admin-settings` is the class zyra draws the settings layout under (section menu, one card per section);
 				// `catalogx-settings` scopes this plugin's own settings tweaks in styles/design-system.scss.
-				className={`admin-settings catalogx-settings ${menuClassName}`}
-				customContent={menuToggle}
+				className="admin-settings catalogx-settings"
 				menuIcon
+				collapsibleMenuLabels={{
+					collapse: __('Collapse menu', 'woocommerce-catalog-enquiry'),
+					expand: __('Expand menu', 'woocommerce-catalog-enquiry'),
+				}}
 				saveStatus={isPanelTab ? undefined : saveStatus}
 			/>
 		</SettingProvider>

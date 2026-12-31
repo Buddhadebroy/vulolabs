@@ -361,8 +361,6 @@ const BuiltinAutomationCard = ({
 					{__('How often', 'vulopilot')}
 				</span>
 				<ToggleInput
-					variant="filled"
-					size="sm"
 					ariaLabel={__('How often', 'vulopilot')}
 					value={frequency}
 					onChange={(next) => setFrequency(String(next))}
@@ -370,8 +368,6 @@ const BuiltinAutomationCard = ({
 				/>
 				{'weekly' === frequency && (
 					<ToggleInput
-						variant="filled"
-						size="sm"
 						ariaLabel={__('Day of the week', 'vulopilot')}
 						value={String(config.day_of_week ?? 1)}
 						onChange={(next) => setDay(String(next))}

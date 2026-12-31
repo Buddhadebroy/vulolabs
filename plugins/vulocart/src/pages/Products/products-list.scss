@@ -99,31 +99,6 @@
 			color: $color-on-accent;
 		}
 	}
-	// ---- List / Grid ----
-	.layout-toggle {
-		display: inline-flex;
-		flex: none;
-		gap: 2px;
-		padding: 3px;
-		border-radius: 999px;
-		background: $background-color;
-		button {
-			height: 1.75rem;
-			padding: 0 0.875rem;
-			border: 0;
-			border-radius: 999px;
-			background: transparent;
-			font: inherit;
-			font-size: 0.8125rem;
-			font-weight: 600;
-			color: $sub-text-color;
-			cursor: pointer;
-			&.is-on {
-				background: $text-color;
-				color: $color-on-accent;
-			}
-		}
-	}
 	// ---- Cells ----
 	.prod {
 		display: flex;

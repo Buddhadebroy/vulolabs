@@ -311,7 +311,7 @@ const HistoryTab = () => {
 					titleIcon="recent"
 					desc={__('Every scan, AI change, conversation and automation run, newest first.', 'vulopilot')}
 					action={
-						<ButtonInput unstyled type="button" className="widget-tool" onClick={handleExport} disabled={0 === rows.length}>
+						<ButtonInput color="none" className="widget-tool" onClick={handleExport} disabled={0 === rows.length}>
 							<i className="adminfont-download" aria-hidden="true" />
 							{__('Export CSV', 'vulopilot')}
 						</ButtonInput>
@@ -321,9 +321,8 @@ const HistoryTab = () => {
 						<div className="history-filter-bar">
 							<div className="page-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
 								{shownTabs.map((tab) => (
-									<ButtonInput unstyled
+									<ButtonInput color="none"
 										key={tab.id}
-										type="button"
 										className={tab.id === activeFilter ? 'is-active' : ''}
 										aria-pressed={tab.id === activeFilter}
 										onClick={() => setActiveFilter(tab.id)}

@@ -20,7 +20,7 @@ export function UpgradeToPro( { className = 'admin-btn btn-primary', label = __(
 
 	return (
 		<>
-			<ButtonInput unstyled type="button" className={ className } onClick={ () => setOpen( true ) }>
+			<ButtonInput color="none" className={ className } onClick={ () => setOpen( true ) }>
 				{ icon && <i className={ `adminfont-${ icon }` } aria-hidden="true" /> }
 				{ label }
 			</ButtonInput>

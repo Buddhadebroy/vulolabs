@@ -95,7 +95,7 @@ export function SpecsEditor( { rows, onChange }: { rows: SpecRow[]; onChange: ( 
 						value={ row.value }
 						onChange={ ( value ) => onChange( rows.map( ( current, at ) => ( at === index ? { ...current, value: String( value ) } : current ) ) ) }
 					/>
-					<ButtonInput type="button" color="quiet-danger" className="vulocart-row-remove icon" aria-label={ __( 'Remove row', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
+					<ButtonInput color="quiet-danger" className="vulocart-row-remove icon" aria-label={ __( 'Remove row', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
 						<i className="adminfont-close" aria-hidden="true" />
 					</ButtonInput>
 				</div>
@@ -124,7 +124,7 @@ export function FaqEditor( { rows, onChange }: { rows: FaqRow[]; onChange: ( row
 							onChange={ ( value ) => onChange( rows.map( ( current, at ) => ( at === index ? { ...current, answer: value } : current ) ) ) }
 						/>
 					</div>
-					<ButtonInput type="button" color="quiet-danger" className="vulocart-row-remove icon" aria-label={ __( 'Remove question', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
+					<ButtonInput color="quiet-danger" className="vulocart-row-remove icon" aria-label={ __( 'Remove question', 'vulocart' ) } onClick={ () => onChange( rows.filter( ( _, at ) => at !== index ) ) }>
 						<i className="adminfont-close" aria-hidden="true" />
 					</ButtonInput>
 				</div>
@@ -155,12 +155,11 @@ export function TranslationsEditor( {
 			<ul>
 				{ locales.map( ( locale ) => (
 					<li key={ locale } className={ openLocale === locale ? 'is-open' : '' }>
-						<ButtonInput unstyled type="button" onClick={ () => setOpenLocale( openLocale === locale ? null : locale ) } aria-expanded={ openLocale === locale }>
+						<ButtonInput color="none" onClick={ () => setOpenLocale( openLocale === locale ? null : locale ) } aria-expanded={ openLocale === locale }>
 							<b>{ locale.toUpperCase() }</b>
 							<span>{ translations[ locale ].title || __( '(no title)', 'vulocart' ) }</span>
 						</ButtonInput>
 						<ButtonInput
-							type="button"
 							color="quiet-danger" className="vulocart-row-remove icon"
 							aria-label={ sprintf( /* translators: %s: language code. */ __( 'Remove %s translation', 'vulocart' ), locale.toUpperCase() ) }
 							onClick={ () => {

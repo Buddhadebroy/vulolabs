@@ -267,8 +267,7 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 						actions: (
 							<>
 								{onAddStore && (
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										className="zyra-locked-button"
 										onClick={onAddStore}
 									>

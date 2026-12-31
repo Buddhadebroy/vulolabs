@@ -290,7 +290,6 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 				<span className="dash-pro-cta">
 					<span>{__('Starting at $299/year', 'dc-woocommerce-multi-vendor')}</span>
 					<ButtonInput
-						type="button"
 						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>

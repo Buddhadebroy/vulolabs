@@ -3,13 +3,12 @@ import {
 	ContainerComponent,
 	ColumnComponent,
 	NavigatorHeaderComponent,
-	ButtonInput,
 } from '@zyra/components';
 import ListGate from '../Popup/ListGate';
 import './inbox.scss';
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
-import { TextAreaInput } from '@zyra/inputs';
+import { TextAreaInput, ToggleInput } from '@zyra/inputs';
 
 /** Sample conversations for the preview: name, product asked about, last message, when, unread replies. */
 const SAMPLE_CONVERSATIONS = [
@@ -130,15 +129,14 @@ const SampleInbox = () => (
 					<input type="search" readOnly tabIndex={-1} placeholder={__('Search name, email, product…', 'woocommerce-catalog-enquiry')} />
 				</span>
 				<div className="inbox-filter-row">
-					<div className="inbox-tabs">
-						<ButtonInput unstyled type="button" tabIndex={-1} className="is-active">
-							{__('All', 'woocommerce-catalog-enquiry')}
-						</ButtonInput>
-						<ButtonInput unstyled type="button" tabIndex={-1}>
-							{__('Unread', 'woocommerce-catalog-enquiry')}
-							<span className="inbox-tab-badge">2</span>
-						</ButtonInput>
-					</div>
+					<ToggleInput
+						options={[
+							{ value: 'all', label: __('All', 'woocommerce-catalog-enquiry') },
+							{ value: 'unread', label: __('Unread', 'woocommerce-catalog-enquiry'), badgeColor: 'purple', badgeText: '2' },
+						]}
+						value="all"
+						onChange={() => {}}
+					/>
 				</div>
 			</div>
 			<ul className="inbox-conversations">

@@ -421,8 +421,7 @@ const Submissions = () => {
 				const isNew = 'unread' === row.status;
 
 				return (
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className={`vuloform-sub${isNew ? ' is-new' : ''}`}
 						onClick={() => openDetail(row.id)}
 					>
@@ -856,8 +855,7 @@ const Submissions = () => {
 										<span className="vuloform-answer-value">
 											{field.files.length > 0 &&
 												field.files.map((file) => (
-													<ButtonInput unstyled
-														type="button"
+													<ButtonInput color="none"
 														key={file.index}
 														className="vuloform-answer-file"
 														onClick={() =>

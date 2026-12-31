@@ -209,7 +209,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 						<section key={status} className={`pa-group is-${status}`}>
 							<header>
 								{'pass' === status ? (
-									<ButtonInput unstyled type="button" onClick={() => setShowPassing((open) => !open)} aria-expanded={!folded}>
+									<ButtonInput color="none" onClick={() => setShowPassing((open) => !open)} aria-expanded={!folded}>
 										{title}
 										<span className="pa-n">{rows.length}</span>
 										<i className={`pa-fold adminfont-keyboard-arrow-down${folded ? '' : ' is-open'}`} aria-hidden="true" />
@@ -270,8 +270,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 				  )
 				: __('Checking this page’s SEO and AI-search signals…', 'vulopilot')}
 			action={
-				<ButtonInput unstyled
-					type="button"
+				<ButtonInput color="none"
 					className="pa-recheck"
 					onClick={() => setReloadToken((n) => n + 1)}
 					disabled={isLoading}

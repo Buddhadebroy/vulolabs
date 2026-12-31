@@ -116,7 +116,6 @@ const GeoAeoPageAnalysisPanel = ({
 			action={
 				<div className="page-analysis-panel-actions">
 					<ButtonInput
-						type="button"
 						color="quiet-danger" className="icon"
 						onClick={onClose}
 						aria-label={__('Close', 'vulopilot')}

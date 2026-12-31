@@ -90,7 +90,6 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 		<div className="vcr-dates" ref={ ref }>
 			<ButtonInput
 				ref={ button }
-				type="button"
 				color="secondary"
 				aria-haspopup="dialog"
 				aria-expanded={ open }
@@ -110,8 +109,7 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 					<ul>
 						{ PRESETS.map( ( preset ) => (
 							<li key={ preset.value }>
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									aria-pressed={ preset === current }
 									onClick={ () => {
 										setPicked( preset.value );
@@ -139,12 +137,10 @@ export function DatesMenu( { value, today, onChange }: { value: Range; today: st
 							<input type="date" required value={ own.to } min={ own.from } max={ today } onChange={ ( event ) => setOwn( { ...own, to: event.target.value } ) } />
 						</label>
 						<ButtonInput
+							type="submit"
 							wrapperClass="is-inline"
-							buttons={ [ {
-								text: __( 'Show these dates', 'vulocart' ),
-								disabled: ! own.from || ! own.to || own.from > own.to || own.to > today,
-								onClick: () => choose( own ),
-							} ] }
+							text={ __( 'Show these dates', 'vulocart' ) }
+							disabled={ ! own.from || ! own.to || own.from > own.to || own.to > today }
 						/>
 					</form>
 				</div>

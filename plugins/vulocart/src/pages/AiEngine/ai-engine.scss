@@ -300,35 +300,6 @@
 			resize: none;
 		}
 	}
-	.vulocart-ai-mode {
-		display: inline-flex;
-		padding: 0.1875rem;
-		border: 1px solid $border-color;
-		border-radius: $border-radius-md;
-		background: $background-muted;
-		button {
-			min-height: 0;
-			margin: 0;
-			padding: 0.3125rem 0.75rem;
-			border: 0;
-			border-radius: $border-radius-sm;
-			background: transparent;
-			font-size: 0.75rem;
-			font-weight: 600;
-			color: $sub-text-color;
-			cursor: pointer;
-			&:hover:not(:disabled) {
-				background: transparent;
-				color: $text-color;
-			}
-			&.is-active,
-			&.is-active:hover:not(:disabled) {
-				background: $background-white;
-				color: $theme-color;
-				box-shadow: 0 1px 3px color-mix(in srgb, $color-shadow 12%, transparent);
-			}
-		}
-	}
 }
 @keyframes vulocart-ai-blink {
 	0%,

@@ -797,7 +797,7 @@ const AddProduct = () => {
 													</strong>
 												</div>
 
-												<ButtonInput unstyled type="button"
+												<ButtonInput color="none"
 													className="admin-btn btn-small btn-secondary"
 													onClick={() =>
 														handleTranslationClick(

@@ -383,8 +383,7 @@ const InspectorSection = ({
 									)}
 
 									{result.problems.length > 0 && (
-										<ButtonInput unstyled
-											type="button"
+										<ButtonInput color="none"
 											className="schema-view-pages-link schema-inspector-view-problems"
 											onClick={() => scrollToId('schema-knowledge-issues')}
 										>

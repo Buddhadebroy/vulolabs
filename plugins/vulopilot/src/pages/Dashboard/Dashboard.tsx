@@ -350,7 +350,7 @@ const Dashboard = () => {
 									]}
 								/>
 							) : (
-								<ButtonInput unstyled type="button" className="widget-tool" onClick={() => setIsCustomizing(true)}>
+								<ButtonInput color="none" className="widget-tool" onClick={() => setIsCustomizing(true)}>
 									<i className="adminfont-edit" aria-hidden="true" />
 									{__('Customize', 'vulopilot')}
 								</ButtonInput>

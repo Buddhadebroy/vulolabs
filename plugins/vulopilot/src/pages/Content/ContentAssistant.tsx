@@ -236,7 +236,7 @@ const ContentAssistant = () => {
 			desc={__('Drafts posts, product copy, FAQs and meta titles in your site’s voice.', 'vulopilot')}
 			action={
 				(turns.length > 0 || isSending) && (
-					<ButtonInput unstyled type="button" className="widget-tool" onClick={startOver}>
+					<ButtonInput color="none" className="widget-tool" onClick={startOver}>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{__('New chat', 'vulopilot')}
 					</ButtonInput>
@@ -257,7 +257,7 @@ const ContentAssistant = () => {
 						<p>{__('Pick a starting point, or describe what you need.', 'vulopilot')}</p>
 						<div className="prompts">
 							{PROMPT_CHIPS.map((chip) => (
-								<ButtonInput unstyled key={chip.id} type="button" onClick={() => pickChip(chip)}>
+								<ButtonInput color="none" key={chip.id} onClick={() => pickChip(chip)}>
 									<i className={`adminfont-${chip.icon}`} aria-hidden="true" />
 									<span>{chip.title}</span>
 								</ButtonInput>
@@ -308,7 +308,7 @@ const ContentAssistant = () => {
 							placeholder={isLoadingPages ? __('Loading pages…', 'vulopilot') : __('Search for a page…', 'vulopilot')}
 							disabled={isSending || isLoadingPages}
 						/>
-						<ButtonInput unstyled type="button" className="chat-cancel" onClick={startOver}>
+						<ButtonInput color="none" className="chat-cancel" onClick={startOver}>
 							{__('Cancel', 'vulopilot')}
 						</ButtonInput>
 					</div>
@@ -331,8 +331,7 @@ const ContentAssistant = () => {
 								{__('History', 'vulopilot')}
 							</a>
 							<span className="composer-hint">{__('Enter to send · Shift+Enter for a new line', 'vulopilot')}</span>
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								className="composer-send"
 								disabled={isSending || '' === message.trim()}
 								onClick={() => submit(message.trim())}

@@ -775,7 +775,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					</span>
 				</p>
 				<ToggleInput
-					variant="outline"
 					ariaLabel={__('Reporting period', 'moowoodle')}
 					value={String(periodDays)}
 					disabled={isRefreshing}
@@ -986,7 +985,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						}
 						action={
 							<ToggleInput
-								variant="outline"
 								ariaLabel={__('Chart', 'moowoodle')}
 								value={chartMetric}
 								onChange={(next) =>

@@ -100,7 +100,7 @@ const AccessibilityChecksGrid = ({ onReview }: AccessibilityChecksGridProps) => 
 						return (
 							<li key={check.key}>
 								{total > 0 ? (
-									<ButtonInput unstyled type="button" className="a11y-check is-open" onClick={() => onReview(check.key)}>
+									<ButtonInput color="none" className="a11y-check is-open" onClick={() => onReview(check.key)}>
 										{body}
 										<i className="adminfont-pagination-right-arrow a11y-check-go" aria-hidden="true" />
 									</ButtonInput>

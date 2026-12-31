@@ -46,8 +46,7 @@ const AiCreditsIndicator = () => {
 
 	return (
 		<div className="ai-credits-indicator">
-			<ButtonInput unstyled
-				type="button"
+			<ButtonInput color="none"
 				className={`credits is-${state}`}
 				disabled={isConnecting}
 				aria-haspopup={status.connected ? 'dialog' : undefined}
@@ -193,8 +192,7 @@ const AiCreditsBalancePanel = ({
 				]}
 			/>
 
-			<ButtonInput unstyled
-				type="button"
+			<ButtonInput color="none"
 				className="ai-credits-balance-panel-refresh"
 				onClick={onRefresh}
 			>

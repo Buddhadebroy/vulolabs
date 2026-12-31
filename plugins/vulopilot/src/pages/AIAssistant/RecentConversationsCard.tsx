@@ -116,8 +116,7 @@ const RecentConversationsCard: React.FC<{
 						current: activeId === row.id,
 						action: (
 							<ButtonInput
-								unstyled
-								type="button"
+								color="none"
 								className="icon-btn"
 								onClick={() => openPreview(row)}
 								aria-label={sprintf(

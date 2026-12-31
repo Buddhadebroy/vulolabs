@@ -4,7 +4,7 @@ import { addFilter, removeFilter } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import axios from 'axios';
 import type { ReactNode } from 'react';
-import { ButtonInput } from '@zyra/inputs';
+import { ButtonInput, ToggleInput } from '@zyra/inputs';
 import { notify } from '../../../src/components/ResourceList/ListKit';
 import { ImagePicker, type MediaItem } from './ImagePicker';
 import { Swatch } from './Swatch';
@@ -650,30 +650,25 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 			</label>
 			<div className="showas">
 				<span>{ __( 'Show as', 'vulocart' ) }</span>
-				<div className="seg" role="group" aria-label={ __( 'Show as', 'vulocart' ) }>
-					{ ( Object.keys( TYPE_LABEL ) as ShowAs[] ).map( ( type ) => (
-						<ButtonInput unstyled key={ type } type="button" className={ option.showAs === type ? 'on' : '' } aria-pressed={ option.showAs === type } onClick={ () => setShowAs( option, type ) }>
-							{ SHORT_TYPE[ type ] }
-						</ButtonInput>
-					) ) }
-				</div>
+				<ToggleInput
+					ariaLabel={ __( 'Show as', 'vulocart' ) }
+					options={ Object.entries( SHORT_TYPE ).map( ( [ value, label ] ) => ( { value, label } ) ) }
+					value={ option.showAs }
+					onChange={ ( type ) => setShowAs( option, type as ShowAs ) }
+				/>
 				{ ( 'color' === option.showAs || 'image' === option.showAs ) && (
-					<div className="seg" role="group" aria-label={ __( 'Swatch shape', 'vulocart' ) }>
-						{ ( [ 'round', 'square' ] as const ).map( ( shape ) => (
-							<ButtonInput unstyled
-								key={ shape }
-								type="button"
-								className={ s.swatchShape === shape ? 'on' : '' }
-								aria-pressed={ s.swatchShape === shape }
-								onClick={ () => {
-									setState( { swatchShape: shape } );
-									dirty();
-								} }
-							>
-								{ 'round' === shape ? __( '● Round', 'vulocart' ) : __( '■ Square', 'vulocart' ) }
-							</ButtonInput>
-						) ) }
-					</div>
+					<ToggleInput
+						ariaLabel={ __( 'Swatch shape', 'vulocart' ) }
+						options={ [
+							{ value: 'round', label: __( '● Round', 'vulocart' ) },
+							{ value: 'square', label: __( '■ Square', 'vulocart' ) },
+						] }
+						value={ s.swatchShape }
+						onChange={ ( shape ) => {
+							setState( { swatchShape: shape as 'round' | 'square' } );
+							dirty();
+						} }
+					/>
 				) }
 			</div>
 			<div className="vlist">
@@ -716,8 +711,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							/>
 						) }
 						{ 'image' === option.showAs && (
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								className={ `vimgbtn${ urlOf( value.imageId ) ? ' has' : '' }` }
 								title={ __( 'Swatch image', 'vulocart' ) }
 								aria-label={ sprintf( /* translators: %s: value. */ __( 'Swatch image for %s', 'vulocart' ), value.label ) }
@@ -740,8 +734,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							value={ value.label }
 							onChange={ ( event ) => updateOption( option.id, ( o ) => ( { ...o, values: o.values.map( ( v ) => ( v.id === value.id ? { ...v, label: event.target.value } : v ) ) } ), false ) }
 						/>
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className="x"
 							title={ __( 'Remove value', 'vulocart' ) }
 							aria-label={ sprintf( /* translators: %s: value. */ __( 'Remove %s', 'vulocart' ), value.label ) }
@@ -803,7 +796,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						<input type="checkbox" aria-label={ sprintf( /* translators: %s: variant. */ __( 'Select %s', 'vulocart' ), label ) } checked={ isSelected } onChange={ ( event ) => toggleSelected( [ key ], event.target.checked ) } />
 					</td>
 					<td>
-						<ButtonInput unstyled type="button" className={ `vthumb${ photo ? ' has' : '' }` } title={ photo ? __( 'Change photo', 'vulocart' ) : __( 'Add photo', 'vulocart' ) } onClick={ () => variantPhoto( combo ) }>
+						<ButtonInput color="none" className={ `vthumb${ photo ? ' has' : '' }` } title={ photo ? __( 'Change photo', 'vulocart' ) : __( 'Add photo', 'vulocart' ) } onClick={ () => variantPhoto( combo ) }>
 							{ photo ? <img src={ photo } alt="" /> : '+' }
 						</ButtonInput>
 					</td>
@@ -875,8 +868,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 						</label>
 					</td>
 					<td>
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className={ `chev${ isOpen ? ' open' : '' }` }
 							title={ __( 'Sale price, SKU & more', 'vulocart' ) }
 							aria-expanded={ isOpen }
@@ -1065,8 +1057,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 													/>
 												</td>
 												<td colSpan={ 2 }>
-													<ButtonInput unstyled
-														type="button"
+													<ButtonInput color="none"
 														className="gtog"
 														aria-expanded={ isOpen }
 														onClick={ () => setState( { collapsed: isOpen ? [ ...s.collapsed, value.id ] : s.collapsed.filter( ( id ) => id !== value.id ) } ) }
@@ -1160,7 +1151,7 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							{ __( 'Quick add:', 'vulocart' ) }
 						</span>
 						{ presets.map( ( preset ) => (
-							<ButtonInput key={ preset.name } type="button" color="secondary" className="pill" onClick={ () => addOption( preset ) }>
+							<ButtonInput key={ preset.name } color="secondary" className="pill" onClick={ () => addOption( preset ) }>
 								{ preset.label }
 							</ButtonInput>
 						) ) }

@@ -257,8 +257,7 @@ const Rules = () => {
                                 'woocommerce-catalog-enquiry'
                             ),
                             actions: tableProps?.setAddingNewRule ? (
-                                <ButtonInput unstyled
-                                    type="button"
+                                <ButtonInput color="none"
                                     className="zyra-locked-button"
                                     onClick={() =>
                                         tableProps.setAddingNewRule(true)

@@ -740,7 +740,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 					</span>
 				</p>
 				<ToggleInput
-					variant="outline"
 					ariaLabel={__(
 						'Reporting period',
 						'woocommerce-catalog-enquiry'
@@ -924,7 +923,6 @@ const Insights: React.FC<InsightsProps> = ({ pro, learn, help, team }) => {
 						action={
 							quotes.enabled ? (
 								<ToggleInput
-									variant="outline"
 									ariaLabel={__(
 										'Chart',
 										'woocommerce-catalog-enquiry'

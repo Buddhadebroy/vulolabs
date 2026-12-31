@@ -573,30 +573,6 @@
 		font-weight: 600;
 	}
 }
-.vcd-seg {
-	display: inline-flex;
-	gap: 2px;
-	margin-left: auto;
-	padding: 3px;
-	border-radius: 0.625rem;
-	background: $background-color;
-	button {
-		padding: 0.375rem 0.75rem;
-		border: 0;
-		border-radius: 0.5rem;
-		background: transparent;
-		font: inherit;
-		font-size: 0.8125rem;
-		font-weight: 600;
-		color: $sub-text-color;
-		cursor: pointer;
-		&.is-on {
-			background: $background-white;
-			color: $text-color;
-			box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 8%, transparent);
-		}
-	}
-}
 .vcd-kpis {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));

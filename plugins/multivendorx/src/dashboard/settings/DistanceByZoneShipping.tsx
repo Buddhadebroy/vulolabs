@@ -341,7 +341,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 			return (
 				<div>
 					<div>No shipping methods</div>
-					<ButtonInput type="button"
+					<ButtonInput
 						color="secondary"
 						onClick={() => handleAdd(zone)}
 					>
@@ -374,7 +374,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 					</div>
 				))}
 
-				<ButtonInput type="button"
+				<ButtonInput
 					color="secondary"
 					onClick={() => handleAdd(zone)}
 					style={{ marginTop: '10px' }}

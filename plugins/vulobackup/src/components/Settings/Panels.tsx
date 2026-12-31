@@ -74,7 +74,6 @@ const SchedulePanel = ({ values, set }: PanelProps) => {
 			>
 				<SettingsFieldComponent label={__('Database', 'vulobackup')} desc={__('Posts, pages, users, orders and settings. It changes most often and is small, so back it up most often.', 'vulobackup')}>
 					<ToggleInput
-						variant="filled"
 						ariaLabel={__('Database schedule', 'vulobackup')}
 						value={values.schedule_database}
 						options={FREQUENCIES}
@@ -83,7 +82,6 @@ const SchedulePanel = ({ values, set }: PanelProps) => {
 				</SettingsFieldComponent>
 				<SettingsFieldComponent label={__('Files', 'vulobackup')} desc={__('Plugins, themes, uploads and the other folders chosen under "What to back up".', 'vulobackup')}>
 					<ToggleInput
-						variant="filled"
 						ariaLabel={__('Files schedule', 'vulobackup')}
 						value={values.schedule_files}
 						options={FREQUENCIES}
@@ -228,7 +226,6 @@ const ContentsPanel = ({ values, set }: PanelProps) => (
 		<SettingsSectionComponent icon="database" title={__('Database', 'vulobackup')} desc={__('Which tables a database backup includes.', 'vulobackup')}>
 			<SettingsFieldComponent label={__('Tables', 'vulobackup')} desc={__('"Every table" also backs up tables of other software sharing this database. A restore only ever replaces the tables that are in the backup.', 'vulobackup')}>
 				<ToggleInput
-					variant="filled"
 					ariaLabel={__('Tables', 'vulobackup')}
 					value={values.db_scope}
 					options={[
@@ -389,7 +386,6 @@ const AdvancedPanel = ({ values, set }: PanelProps) => (
 		<SettingsSectionComponent icon="delete" title={__('When VuloBackup is deleted', 'vulobackup')} desc={__('Your backups are never deleted with the plugin. This is about its settings only.', 'vulobackup')}>
 			<SettingsFieldComponent label={__('Settings', 'vulobackup')} desc={__('The backup folder and everything in it always stays on the server; delete it yourself if you no longer want it.', 'vulobackup')}>
 				<ToggleInput
-					variant="filled"
 					ariaLabel={__('Settings on uninstall', 'vulobackup')}
 					value={values.keep_data_uninstall}
 					options={[

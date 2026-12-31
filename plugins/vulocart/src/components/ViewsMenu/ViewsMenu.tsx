@@ -90,8 +90,7 @@ export function ViewsMenu( {
 
 	return (
 		<div className="vulocart-views-menu" ref={ ref }>
-			<ButtonInput unstyled
-				type="button"
+			<ButtonInput color="none"
 				className="vulocart-views-menu-button"
 				aria-haspopup="menu"
 				aria-expanded={ open }
@@ -127,8 +126,7 @@ export function ViewsMenu( {
 						</label>
 					) ) }
 
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="vulocart-views-menu-restore"
 						disabled={ isDefault }
 						onClick={ () => {

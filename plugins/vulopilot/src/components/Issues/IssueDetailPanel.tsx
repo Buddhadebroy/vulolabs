@@ -578,7 +578,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<h3>{group.label}</h3>
 					{headerDesc && <p>{headerDesc}</p>}
 					{onAsk && (
-						<ButtonInput type="button" color="secondary" className="issue-ask pill" onClick={() => onAsk(group)}>
+						<ButtonInput color="secondary" className="issue-ask pill" onClick={() => onAsk(group)}>
 							<i className="adminfont-ai" aria-hidden="true" />
 							{__('Ask Copilot about this', 'vulopilot')}
 						</ButtonInput>
@@ -696,8 +696,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					<footer className="issue-detail-actions">
 						{fixNotice}
 						<div className="issue-detail-buttons">
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								className="text-btn is-danger"
 								disabled={isBusy}
 								onClick={() => handleBulkStatus('ignored', __('All findings in this group ignored.', 'vulopilot'))}

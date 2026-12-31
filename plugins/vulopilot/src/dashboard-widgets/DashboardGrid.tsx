@@ -194,9 +194,8 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 							return null;
 						}
 						return (
-							<ButtonInput unstyled
+							<ButtonInput color="none"
 								key={widget.id}
-								type="button"
 								className="zyra-chip-link"
 								onClick={() => handleRestore(widget.id)}
 							>

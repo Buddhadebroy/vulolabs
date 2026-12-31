@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { CardComponent, ButtonInput, SearchComponent } from '@zyra/components';
-import { TextAreaInput } from '@zyra/inputs';
+import { TextAreaInput, ToggleInput } from '@zyra/inputs';
 
 /**
  * Sample versions of the AI Copilot cards, shown while the module behind a card is not there. Each one uses the same
@@ -27,14 +27,14 @@ function SampleChat() {
 			title={ __( 'Chat with VuloCart AI', 'vulocart' ) }
 			desc={ __( 'Ask about your products, orders and customers - answers come from your store data.', 'vulocart' ) }
 			actions={
-				<div className="vulocart-ai-mode" role="presentation">
-					<ButtonInput unstyled type="button" className="is-active" tabIndex={ -1 }>
-						{ __( 'Your store', 'vulocart' ) }
-					</ButtonInput>
-					<ButtonInput unstyled type="button" tabIndex={ -1 }>
-						{ __( 'As a shopper', 'vulocart' ) }
-					</ButtonInput>
-				</div>
+				<ToggleInput
+					options={ [
+						{ value: 'merchant', label: __( 'Your store', 'vulocart' ) },
+						{ value: 'customer', label: __( 'As a shopper', 'vulocart' ) },
+					] }
+					value="merchant"
+					onChange={ () => {} }
+				/>
 			}
 		>
 			<div className="vulocart-ai-messages">
@@ -55,7 +55,7 @@ function SampleChat() {
 					value={ '' }
 					readOnly
 				/>
-				<ButtonInput type="button" color="primary" tabIndex={ -1 }>
+				<ButtonInput color="primary" tabIndex={ -1 }>
 					<i className="adminfont-send" aria-hidden="true" /> { __( 'Send', 'vulocart' ) }
 				</ButtonInput>
 			</div>
@@ -73,7 +73,7 @@ function SampleCatalog() {
 				value={ __( 'A 500ml insulated stainless steel water bottle, matte blue, keeps drinks cold for 24 hours', 'vulocart' ) }
 				readOnly
 			/>
-			<ButtonInput type="button" color="primary" tabIndex={ -1 }>
+			<ButtonInput color="primary" tabIndex={ -1 }>
 				<i className="adminfont-ai" aria-hidden="true" /> { __( 'Draft product', 'vulocart' ) }
 			</ButtonInput>
 			<div className="vulocart-ai-result is-success">
@@ -98,7 +98,7 @@ function SampleCheckout() {
 			title={ __( 'Checkout protection', 'vulocart' ) }
 			desc={ __( 'Every order is scored for fraud risk as it is placed.', 'vulocart' ) }
 			actions={
-				<ButtonInput type="button" color="text-primary" tabIndex={ -1 }>
+				<ButtonInput color="text-primary" tabIndex={ -1 }>
 					{ __( 'Review all', 'vulocart' ) }
 				</ButtonInput>
 			}
@@ -148,7 +148,7 @@ function SampleSearch() {
 			title={ __( 'Smart search', 'vulocart' ) }
 			desc={ __( 'Shoppers find products by what they mean, not just the exact words.', 'vulocart' ) }
 			actions={
-				<ButtonInput type="button" color="text-primary" tabIndex={ -1 }>
+				<ButtonInput color="text-primary" tabIndex={ -1 }>
 					<i className="adminfont-refresh" aria-hidden="true" /> { __( 'Update', 'vulocart' ) }
 				</ButtonInput>
 			}
@@ -156,7 +156,7 @@ function SampleSearch() {
 			<span className="vulocart-ai-note">{ __( '128 products searchable by meaning.', 'vulocart' ) }</span>
 			<div className="vulocart-ai-row">
 				<SearchComponent variant="full" readOnly tabIndex={ -1 } label={ __( 'Smart search', 'vulocart' ) } value={ __( 'something to keep coffee hot on a hike', 'vulocart' ) } />
-				<ButtonInput type="button" color="secondary" tabIndex={ -1 }>
+				<ButtonInput color="secondary" tabIndex={ -1 }>
 					{ __( 'Try', 'vulocart' ) }
 				</ButtonInput>
 			</div>

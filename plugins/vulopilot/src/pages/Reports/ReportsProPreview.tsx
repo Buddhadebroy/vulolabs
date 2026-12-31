@@ -136,7 +136,7 @@ const ReportsProPreview = () => {
 						))}
 					</ul>
 					<div className="rp-actions">
-						<ButtonInput unstyled type="button" className="rp-btn is-primary" onClick={openPro}>
+						<ButtonInput color="none" className="rp-btn is-primary" onClick={openPro}>
 							<i className="adminfont-pro-tag" aria-hidden="true" />
 							{__('Unlock reports', 'vulopilot')}
 						</ButtonInput>
@@ -156,7 +156,7 @@ const ReportsProPreview = () => {
 			>
 				<div className="rp-types">
 					{REPORT_TYPES.map((type) => (
-						<ButtonInput unstyled type="button" key={type.title} className="rp-type" onClick={openPro}>
+						<ButtonInput color="none" key={type.title} className="rp-type" onClick={openPro}>
 							<span className="rp-type-head">
 								<IconComponent variant="tile" name={type.icon} tone={type.tone} />
 								<span className="rp-lock">

@@ -373,7 +373,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 									] }
 								/>
 								{ editingId && (
-									<ButtonInput unstyled type="button" className="vulocart-term-more" onClick={ closeForm }>
+									<ButtonInput color="none" className="vulocart-term-more" onClick={ closeForm }>
 										{ __( 'Cancel', 'vulocart' ) }
 									</ButtonInput>
 								) }

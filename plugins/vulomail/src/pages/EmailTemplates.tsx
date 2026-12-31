@@ -667,7 +667,6 @@ const EmailTemplates = () => {
 					clearAllLabel={__('Clear all', 'vulomail')}
 					secondary={
 						<ToggleInput
-							variant="chips"
 							value={audienceFilter}
 							onChange={(value) =>
 								setAudienceFilter(
@@ -725,8 +724,7 @@ const EmailTemplates = () => {
 										)}
 									</span>
 								</h3>
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									onClick={() =>
 										setEnabled(items, 0 === onCount)
 									}
@@ -775,8 +773,7 @@ const EmailTemplates = () => {
 											>
 												{audienceLabel[audience]}
 											</span>
-											<ButtonInput unstyled
-												type="button"
+											<ButtonInput color="none"
 												className="vulomail-emails-edit"
 												onClick={() => openEditor(row)}
 											>

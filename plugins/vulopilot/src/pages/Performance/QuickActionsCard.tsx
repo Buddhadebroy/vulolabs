@@ -231,8 +231,7 @@ const QuickActionsCard = ({ groups, efficiency }: QuickActionsCardProps) => {
 	const others = ALL_FIXES.filter((fix) => !recommended.some((item) => item.fix.id === fix.id));
 
 	const button = (fix: Fix, result?: Result) => (
-		<ButtonInput unstyled
-			type="button"
+		<ButtonInput color="none"
 			className={`fix-btn${fix.confirm ? ' is-careful' : ''}`}
 			disabled={Boolean(runningId)}
 			onClick={() => (fix.confirm ? setConfirming(fix) : run(fix))}

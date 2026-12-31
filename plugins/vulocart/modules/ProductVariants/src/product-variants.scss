@@ -625,24 +625,6 @@
 		color: $color-warning;
 		font-size: 0.719rem;
 	}
-	.seg {
-		display: inline-flex;
-		overflow: hidden;
-		border: 1px solid $border-color;
-		border-radius: 7px;
-		button {
-			padding: 4px 9px;
-			border: 0;
-			background: $background-white;
-			color: $sub-text-color;
-			font-size: 0.719rem;
-			&.on {
-				background: color-mix(in srgb, $theme-color 6%, $background-white);
-				color: $theme-color;
-				font-weight: 600;
-			}
-		}
-	}
 	// ---------- image picker ----------
 	.vx-modal {
 		position: fixed;

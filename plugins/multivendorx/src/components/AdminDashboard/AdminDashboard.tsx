@@ -135,7 +135,6 @@ const AdminDashboard = () => {
 	// 7, 30 or 90 days: what the tiles, the chart and the top stores cover.
 	const periodSwitch = (
 		<ToggleInput
-			variant="outline"
 			ariaLabel={__('Reporting period', 'dc-woocommerce-multi-vendor')}
 			value={String(days)}
 			onChange={(next) => setDays(Number(next))}
@@ -228,8 +227,7 @@ const AdminDashboard = () => {
 					)}
 					{/* The Free vs Pro tab has its own upgrade panel right under this. */}
 					{!isPro && 0 === activeIndex && (
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className="admin-btn upgrade-btn is-outline"
 							onClick={() => setProPopupOpen(true)}
 						>

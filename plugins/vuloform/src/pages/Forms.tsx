@@ -485,8 +485,7 @@ const Forms = () => {
 			render: (row: FormRow) => (
 				<span className="shortcode">
 					<code>{`[vuloform id="${row.id}"]`}</code>
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						onClick={() => copyShortcode(row.id)}
 						aria-label={__('Copy shortcode', 'vuloform')}
 						title={__('Copy', 'vuloform')}
@@ -812,8 +811,7 @@ const Forms = () => {
 				<div className="vuloform-popup-body">
 					<div className="vuloform-template-picker">
 						<div className="vuloform-template-categories">
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								className={
 									'all' === templateCategory
 										? 'vuloform-template-category is-active'
@@ -827,8 +825,7 @@ const Forms = () => {
 								</span>
 							</ButtonInput>
 							{templateCategories.map((category) => (
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									key={category.id}
 									className={
 										category.id === templateCategory
@@ -845,8 +842,7 @@ const Forms = () => {
 							))}
 						</div>
 						<div className="vuloform-templates">
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								className="vuloform-template"
 								disabled={isBusy}
 								onClick={() => create({})}
@@ -864,8 +860,7 @@ const Forms = () => {
 								</span>
 							</ButtonInput>
 							{visibleTemplates.map((template) => (
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									className="vuloform-template"
 									key={template.id}
 									disabled={isBusy}

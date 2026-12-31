@@ -357,7 +357,6 @@ const EditStore = () => {
 				</span>
 				<span className="upload-actions">
 					<ButtonInput
-						type="button"
 						color="secondary"
 						onClick={() => runUploader(key)}
 					>
@@ -366,8 +365,7 @@ const EditStore = () => {
 							: __('Upload', 'dc-woocommerce-multi-vendor')}
 					</ButtonInput>
 					{data?.[key] && (
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className="store-more is-danger"
 							onClick={() => removeImage(key)}
 						>
@@ -648,6 +646,8 @@ const EditStore = () => {
 				prepareUrl={prepareUrl}
 				multivendorxAppLocalizer={multivendorxAppLocalizer}
 				className="without-border store-page"
+				// store-page.scss lays these tabs out in a row, not as a side menu: nothing to fold.
+				collapsibleMenu={false}
 				settingTitleSection={
 					<>
 						{/* The page's own breadcrumb: back to the store list, then this store. */}
@@ -677,8 +677,7 @@ const EditStore = () => {
 										: undefined
 								}
 							>
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									className="store-cover-edit"
 									onClick={() => runUploader('banner')}
 								>
@@ -702,8 +701,7 @@ const EditStore = () => {
 												.toUpperCase()}
 										</span>
 									)}
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										className="store-logo-edit"
 										onClick={() => runUploader('image')}
 										aria-label={
@@ -805,8 +803,7 @@ const EditStore = () => {
 														'Owned by',
 														'dc-woocommerce-multi-vendor'
 													)}{' '}
-													<ButtonInput unstyled
-														type="button"
+													<ButtonInput color="none"
 														className="store-hero-link"
 														onClick={() =>
 															navigate(
@@ -915,8 +912,7 @@ const EditStore = () => {
 													)}
 													{!figure.href &&
 														figure.onClick && (
-															<ButtonInput unstyled
-																type="button"
+															<ButtonInput color="none"
 																className="figure is-link"
 																onClick={
 																	figure.onClick

@@ -87,7 +87,7 @@ function SampleSlot( { tool }: { tool: AiTool } ) {
 			</div>
 			<div className="vulocart-ai-sample-cta">
 				<span className="vulocart-ai-sample-tag">{ __( 'Sample data', 'vulocart' ) }</span>
-				<ButtonInput type="button" color="primary" disabled={ busy } onClick={ activate }>
+				<ButtonInput color="primary" disabled={ busy } onClick={ activate }>
 					<i className="adminfont-ai" aria-hidden="true" />{ ' ' }
 					{ busy
 						? __( 'Turning on…', 'vulocart' )

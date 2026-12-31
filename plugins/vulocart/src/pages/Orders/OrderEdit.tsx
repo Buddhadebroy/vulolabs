@@ -337,7 +337,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			} }
 		>
 			{ prefill && (
-				<ButtonInput type="button" color="link" className="addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
+				<ButtonInput color="link" className="addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
 					<i className="adminfont-copy" aria-hidden="true" />
 					{ prefillLabel }
 				</ButtonInput>
@@ -397,7 +397,7 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 				<ButtonInput type="submit" color="primary" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
 				</ButtonInput>
-				<ButtonInput type="button" color="secondary" onClick={ close }>
+				<ButtonInput color="secondary" onClick={ close }>
 					{ __( 'Cancel', 'vulocart' ) }
 				</ButtonInput>
 			</div>
@@ -438,7 +438,7 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 				<ButtonInput type="submit" color="primary" disabled={ saving }>
 					{ saving ? __( 'Saving…', 'vulocart' ) : submitLabel }
 				</ButtonInput>
-				<ButtonInput type="button" color="secondary" onClick={ onCancel } disabled={ saving }>
+				<ButtonInput color="secondary" onClick={ onCancel } disabled={ saving }>
 					{ __( 'Cancel', 'vulocart' ) }
 				</ButtonInput>
 			</div>
@@ -493,8 +493,7 @@ function StatusPicker( { caption, value, options, onSelect, locked }: { caption:
 					{ nameOf( value ) }
 				</span>
 			) : (
-				<ButtonInput unstyled
-					type="button"
+				<ButtonInput color="none"
 					className={ `vulocart-status-trigger vulocart-status-tag ${ STATUS_TAG_CLASS[ value ] ?? '' }` }
 					aria-haspopup="menu"
 					aria-expanded={ open }
@@ -511,8 +510,7 @@ function StatusPicker( { caption, value, options, onSelect, locked }: { caption:
 				<ul className="vulocart-status-menu" role="menu">
 					{ options.map( ( option ) => (
 						<li key={ option.value }>
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								role="menuitemradio"
 								aria-checked={ option.value === value }
 								className={ option.value === value ? 'is-active' : '' }
@@ -1235,7 +1233,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<div className="cust-row">
 									<i className="adminfont-mail" aria-hidden="true" />
 									<a href={ `mailto:${ order.customer_email }` } title={ __( 'Send an email', 'vulocart' ) }>{ order.customer_email }</a>
-									<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.customer_email as string ) } aria-label={ __( 'Copy email address', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonInput color="none" className="cust-copy" onClick={ () => copy( order.customer_email as string ) } aria-label={ __( 'Copy email address', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
 									</ButtonInput>
 								</div>
@@ -1246,7 +1244,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<div className="cust-row">
 									<i className="adminfont-form-phone" aria-hidden="true" />
 									<a href={ `tel:${ order.customer_phone }` } title={ __( 'Call', 'vulocart' ) }>{ order.customer_phone }</a>
-									<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.customer_phone as string ) } aria-label={ __( 'Copy phone number', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonInput color="none" className="cust-copy" onClick={ () => copy( order.customer_phone as string ) } aria-label={ __( 'Copy phone number', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
 									</ButtonInput>
 								</div>
@@ -1262,7 +1260,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								<div className="cust-row">
 									<i className="adminfont-lock" aria-hidden="true" />
 									<code className="cust-token" title={ __( 'Access token', 'vulocart' ) }>{ order.access_token }</code>
-									<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.access_token as string ) } aria-label={ __( 'Copy access token', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+									<ButtonInput color="none" className="cust-copy" onClick={ () => copy( order.access_token as string ) } aria-label={ __( 'Copy access token', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 										<i className="adminfont-copy" aria-hidden="true" />
 									</ButtonInput>
 								</div>
@@ -1270,7 +1268,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 									<div className="cust-row">
 										<i className="adminfont-link" aria-hidden="true" />
 										<a href={ order.account_url } target="_blank" rel="noopener noreferrer">{ __( 'Customer’s order page', 'vulocart' ) }</a>
-										<ButtonInput unstyled type="button" className="cust-copy" onClick={ () => copy( order.account_url as string ) } aria-label={ __( 'Copy link to the order', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
+										<ButtonInput color="none" className="cust-copy" onClick={ () => copy( order.account_url as string ) } aria-label={ __( 'Copy link to the order', 'vulocart' ) } title={ __( 'Copy', 'vulocart' ) }>
 											<i className="adminfont-copy" aria-hidden="true" />
 										</ButtonInput>
 									</div>
@@ -1313,7 +1311,7 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								{ order.tags.map( ( tag ) => (
 									<span key={ tag } className="vulocart-order-tag">
 										{ tag }
-										<ButtonInput unstyled type="button" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => saveTags( order.tags.filter( ( t ) => t !== tag ) ) }>
+										<ButtonInput color="none" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => saveTags( order.tags.filter( ( t ) => t !== tag ) ) }>
 											×
 										</ButtonInput>
 									</span>

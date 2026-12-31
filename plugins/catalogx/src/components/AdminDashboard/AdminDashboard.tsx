@@ -83,8 +83,7 @@ const AdminDashboard = () => {
 			{__('View quote requests', 'woocommerce-catalog-enquiry')}
 		</a>
 	) : (
-		<ButtonInput unstyled
-			type="button"
+		<ButtonInput color="none"
 			className="admin-btn upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>

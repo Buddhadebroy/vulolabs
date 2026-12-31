@@ -58,7 +58,6 @@ const IssueStartersCard: React.FC<{
 						onClick: () => onShow(group),
 						action: (
 							<ButtonInput
-								type="button"
 								color="secondary"
 								className="ask pill"
 								disabled={disabled}
@@ -78,7 +77,7 @@ const IssueStartersCard: React.FC<{
 			)}
 
 			{total > data.length && (
-				<ButtonInput unstyled type="button" className="zyra-card-link rail-more" onClick={() => onShow()}>
+				<ButtonInput color="none" className="zyra-card-link rail-more" onClick={() => onShow()}>
 					{sprintf(
 						/* translators: %d: number of open issues. */
 						_n('See %d open issue', 'See all %d open issues', total, 'vulopilot'),

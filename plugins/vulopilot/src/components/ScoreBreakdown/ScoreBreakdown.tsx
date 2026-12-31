@@ -111,7 +111,7 @@ const ScoreBreakdown = ({ score, ratingLabel, summary, rows, stats }: ScoreBreak
 					return (
 						<li key={row.key}>
 							{row.onClick ? (
-								<ButtonInput unstyled type="button" className="breakdown-row" onClick={row.onClick}>
+								<ButtonInput color="none" className="breakdown-row" onClick={row.onClick}>
 									{body}
 								</ButtonInput>
 							) : (

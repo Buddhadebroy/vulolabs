@@ -483,8 +483,7 @@ const Logs = () => {
 												/>
 											</span>
 											<div className="vulomail-log-cell">
-												<ButtonInput unstyled
-													type="button"
+												<ButtonInput color="none"
 													className="log-title"
 													onClick={() =>
 														openDetail(row)
@@ -956,8 +955,7 @@ const Logs = () => {
 													>
 														{detail.message_id}
 													</code>
-													<ButtonInput unstyled
-														type="button"
+													<ButtonInput color="none"
 														className="log-copy"
 														onClick={copyMessageId}
 														aria-label={__(

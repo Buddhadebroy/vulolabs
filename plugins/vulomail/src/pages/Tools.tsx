@@ -114,8 +114,7 @@ const CheckRow = ({ check }: { check: Check }) => (
 				<span className="check-line">{check.message}</span>
 			</span>
 			{check.action && (
-				<ButtonInput unstyled
-					type="button"
+				<ButtonInput color="none"
 					className="zyra-chip-link"
 					onClick={(event) => {
 						event.preventDefault();
@@ -233,7 +232,6 @@ const TestPanel = ({
 			)}
 		>
 			<ToggleInput
-				variant="filled"
 				stretch
 				ariaLabel={__('Channel', 'vulomail')}
 				value={channel}

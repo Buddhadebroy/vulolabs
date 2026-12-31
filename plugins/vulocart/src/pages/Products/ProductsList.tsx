@@ -6,7 +6,7 @@ import { applyFilters } from '@wordpress/hooks';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
 import { ContainerComponent, ColumnComponent, NavigatorHeaderComponent, PopupComponent, SettingToggle } from '@zyra/components';
-import { SelectInput, ButtonInput } from '@zyra/inputs';
+import { SelectInput, ButtonInput, ToggleInput } from '@zyra/inputs';
 import { TableToolbar, type TableRow, type QueryProps } from '@zyra/table';
 import { TableCard, type EmptyAction } from '../../components/TableCard/TableCard';
 import { useUndoableDelete } from '../../components/TableCard/useUndoableDelete';
@@ -243,20 +243,12 @@ function ProductQuickEdit({ row, onClose, onSaved }: { row: QuickEditRow; onClos
 
 				<div className="vulocart-qe-field">
 					<span>{__('Status', 'vulocart')}</span>
-					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
-						{STATUS_OPTIONS.map((option) => (
-							<ButtonInput unstyled
-								key={option.value}
-								type="button"
-								role="radio"
-								aria-checked={status === option.value}
-								className={status === option.value ? `is-active is-${option.value}` : ''}
-								onClick={() => setStatus(option.value)}
-							>
-								{option.label}
-							</ButtonInput>
-						))}
-					</div>
+					<ToggleInput
+						ariaLabel={__('Status', 'vulocart')}
+						options={STATUS_OPTIONS}
+						value={status}
+						onChange={(next) => setStatus(String(next))}
+					/>
 				</div>
 
 				<div className="vulocart-qe-grid">
@@ -439,20 +431,12 @@ function ProductBulkEdit({ ids, onClose, onDone }: { ids: number[]; onClose: () 
 			<div className="vulocart-qe">
 				<div className="vulocart-qe-field">
 					<span>{__('Status', 'vulocart')}</span>
-					<div className="vulocart-qe-segment" role="radiogroup" aria-label={__('Status', 'vulocart')}>
-						{[{ label: __('No change', 'vulocart'), value: '' }, ...STATUS_OPTIONS].map((option) => (
-							<ButtonInput unstyled
-								key={option.value || 'none'}
-								type="button"
-								role="radio"
-								aria-checked={status === option.value}
-								className={status === option.value ? `is-active${option.value ? ` is-${option.value}` : ''}` : ''}
-								onClick={() => setStatus(option.value)}
-							>
-								{option.label}
-							</ButtonInput>
-						))}
-					</div>
+					<ToggleInput
+						ariaLabel={__('Status', 'vulocart')}
+						options={[{ label: __('No change', 'vulocart'), value: '' }, ...STATUS_OPTIONS]}
+						value={status}
+						onChange={(next) => setStatus(String(next))}
+					/>
 				</div>
 
 				<div className="vulocart-qe-grid">
@@ -1143,14 +1127,13 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 								.filter((pill) => pill.id === activeView || (pill.always ? 0 !== counts[pill.id] : (counts[pill.id] ?? 0) > 0))
 								.map((pill) => (
 									<span key={pill.id} className={`view-pill${pill.id === activeView ? ' is-active' : ''}`}>
-										<ButtonInput unstyled type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
+										<ButtonInput color="none" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
 											{pill.dot && <i className={`pill-dot is-${pill.dot}`} aria-hidden="true" />}
 											{pill.label}
 											{undefined !== counts[pill.id] && <span className="pill-count">{counts[pill.id]}</span>}
 										</ButtonInput>
 										{pill.saved && (
-											<ButtonInput unstyled
-												type="button"
+											<ButtonInput color="none"
 												className="view-pill-remove"
 												aria-label={sprintf(/* translators: %s: view name. */ __('Delete the saved view %s', 'vulocart'), pill.label)}
 												onClick={() => deleteSavedView(pill.label)}
@@ -1161,20 +1144,21 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									</span>
 								))}
 							{canSaveView && (
-								<ButtonInput type="button" color="dashed" className="pill" onClick={() => setIsNamingView(true)}>
+								<ButtonInput color="dashed" className="pill" onClick={() => setIsNamingView(true)}>
 									+ {__('Save view', 'vulocart')}
 								</ButtonInput>
 							)}
 						</div>
 
-						<div className="layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
-							<ButtonInput unstyled type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
-								{__('List', 'vulocart')}
-							</ButtonInput>
-							<ButtonInput unstyled type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
-								{__('Grid', 'vulocart')}
-							</ButtonInput>
-						</div>
+						<ToggleInput
+							ariaLabel={__('Layout', 'vulocart')}
+							options={[
+								{ value: 'list', label: __('List', 'vulocart') },
+								{ value: 'grid', label: __('Grid', 'vulocart') },
+							]}
+							value={layout}
+							onChange={(next) => setLayout(next as 'list' | 'grid')}
+						/>
 					</div>
 				)}
 
@@ -1252,9 +1236,8 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 									</a>
 									<span className="prod-card-actions">
 										{rowActions.map((action) => (
-											<ButtonInput unstyled
+											<ButtonInput color="none"
 												key={action.label}
-												type="button"
 												title={action.label}
 												aria-label={`${action.label}: ${String(row.title)}`}
 												onClick={() => action.onClick(row as Record<string, unknown>)}

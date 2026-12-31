@@ -133,7 +133,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 		<div className="vulocart-price-add">
 			{ types.length > 1 ? (
 				<>
-					<ButtonInput type="button" color="text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
+					<ButtonInput color="text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
 						<i className="adminfont-plus" aria-hidden="true" />
 						{ label }
 					</ButtonInput>
@@ -141,7 +141,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 						<ul className="vulocart-status-menu vulocart-price-menu vulocart-price-add-menu" role="menu">
 							{ types.map( ( type ) => (
 								<li key={ type.value }>
-									<ButtonInput unstyled type="button" role="menuitem" onClick={ () => add( type ) }>
+									<ButtonInput color="none" role="menuitem" onClick={ () => add( type ) }>
 										<span className={ `vulocart-price-tag ${ type.tone }` }>{ type.label }</span>
 										<small>{ type.description }</small>
 									</ButtonInput>
@@ -305,8 +305,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 							className={ `vulocart-price-row${ isOpen ? ' is-open' : '' }${ price.active ? '' : ' is-off' }${ problem ? ' has-problem' : '' }` }
 						>
 							<div className="vulocart-price-row-head">
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									className="vulocart-price-row-toggle"
 									aria-expanded={ isOpen }
 									onClick={ () => setOpenId( isOpen ? null : price.id ) }
@@ -329,8 +328,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 								</span>
 
 								<div className="vulocart-price-row-actions">
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										className="vulocart-price-icon"
 										aria-haspopup="menu"
 										aria-expanded={ menuId === price.id }
@@ -339,8 +337,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 									>
 										<i className="adminfont-more-vertical" aria-hidden="true" />
 									</ButtonInput>
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										className="vulocart-price-icon"
 										aria-label={ isOpen ? __( 'Collapse price', 'vulocart' ) : __( 'Edit price', 'vulocart' ) }
 										onClick={ () => setOpenId( isOpen ? null : price.id ) }
@@ -352,23 +349,23 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 										<ul className="vulocart-status-menu vulocart-price-menu" role="menu">
 											{ ! price.is_default && (
 												<li>
-													<ButtonInput unstyled type="button" role="menuitem" onClick={ () => makeDefault( price.id ) }>
+													<ButtonInput color="none" role="menuitem" onClick={ () => makeDefault( price.id ) }>
 														{ __( 'Make default', 'vulocart' ) }
 													</ButtonInput>
 												</li>
 											) }
 											<li>
-												<ButtonInput unstyled type="button" role="menuitem" onClick={ () => duplicate( price.id ) }>
+												<ButtonInput color="none" role="menuitem" onClick={ () => duplicate( price.id ) }>
 													{ __( 'Duplicate', 'vulocart' ) }
 												</ButtonInput>
 											</li>
 											<li>
-												<ButtonInput unstyled type="button" role="menuitem" onClick={ () => toggleActive( price.id ) }>
+												<ButtonInput color="none" role="menuitem" onClick={ () => toggleActive( price.id ) }>
 													{ price.active ? __( 'Deactivate', 'vulocart' ) : __( 'Activate', 'vulocart' ) }
 												</ButtonInput>
 											</li>
 											<li>
-												<ButtonInput unstyled type="button" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }>
+												<ButtonInput color="none" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }>
 													{ __( 'Delete', 'vulocart' ) }
 												</ButtonInput>
 											</li>

@@ -308,8 +308,7 @@ const StoreTabLayout = ({
 							<ul>
 								{sections.map((section, index) => (
 									<li key={section.title}>
-										<ButtonInput unstyled
-											type="button"
+										<ButtonInput color="none"
 											className={
 												index === activeSection
 													? 'is-active'
@@ -375,8 +374,7 @@ const StoreTabLayout = ({
 							const done = isDone(step.key);
 							return (
 								<li key={step.key}>
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										className={done ? 'is-done' : ''}
 										onClick={() => goToStep(step)}
 									>

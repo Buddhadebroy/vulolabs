@@ -276,7 +276,6 @@ const DashboardTab: React.FC<object> = () => {
 						{__('15-day money-back guarantee', 'moowoodle')}
 					</span>
 					<ButtonInput
-						type="button"
 						color="primary"
 						onClick={() => setProPopupOpen(true)}
 					>

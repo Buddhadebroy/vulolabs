@@ -105,7 +105,7 @@ const AccessibilityHeroCard = ({ onReviewIssues }: AccessibilityHeroCardProps) =
 								: __("You're all caught up - no open accessibility issues right now.", 'vulopilot')}
 						</p>
 						{total > 0 && (
-							<ButtonInput unstyled type="button" className="a11y-btn" onClick={() => onReviewIssues('all')}>
+							<ButtonInput color="none" className="a11y-btn" onClick={() => onReviewIssues('all')}>
 								{__('Review important issues', 'vulopilot')}
 								<i className="adminfont-pagination-right-arrow" aria-hidden="true" />
 							</ButtonInput>

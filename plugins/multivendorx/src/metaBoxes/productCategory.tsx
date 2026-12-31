@@ -316,7 +316,7 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 						<div className="category-breadcrumb">{printPath()}</div>
 
 						{(selectedCat || selectedSub || selectedChild) && (
-							<ButtonInput type="button"
+							<ButtonInput
 								onClick={resetSelection}
 								color="danger"
 							>

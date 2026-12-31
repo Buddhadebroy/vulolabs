@@ -85,8 +85,7 @@ const AdminDashboard = () => {
 			{__('View subscribers', 'woocommerce-product-stock-alert')}
 		</a>
 	) : (
-		<ButtonInput unstyled
-			type="button"
+		<ButtonInput color="none"
 			className="admin-btn upgrade-btn"
 			onClick={() => setProPopupOpen(true)}
 		>

@@ -394,9 +394,8 @@ const IssuesList: React.FC<IssuesListProps> = ({
 						<header className="issue-toolbar">
 							<div className="page-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
 								{tabs.map((tab) => (
-									<ButtonInput unstyled
+									<ButtonInput color="none"
 										key={tab.id}
-										type="button"
 										className={tab.id === currentTabId ? 'is-active' : ''}
 										aria-pressed={tab.id === currentTabId}
 										onClick={() => changeTab(tab.id)}
@@ -424,8 +423,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 								)}
 							</span>
 							<span className="pager-nav">
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									disabled={paged <= 1 || loading}
 									onClick={() => setPaged((page) => page - 1)}
 									aria-label={__('Previous page', 'vulopilot')}
@@ -440,8 +438,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 										pages
 									)}
 								</span>
-								<ButtonInput unstyled
-									type="button"
+								<ButtonInput color="none"
 									disabled={paged >= pages || loading}
 									onClick={() => setPaged((page) => page + 1)}
 									aria-label={__('Next page', 'vulopilot')}

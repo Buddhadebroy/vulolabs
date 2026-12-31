@@ -138,8 +138,7 @@ const GoogleServiceCard = ( {
 					] }
 				/>
 				<div className="gsc-service-menu">
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="gsc-icon-button"
 						onClick={ onToggleMenu }
 						aria-label={ __( 'More actions', 'vulopilot' ) }
@@ -149,11 +148,11 @@ const GoogleServiceCard = ( {
 					</ButtonInput>
 					{ isMenuOpen && (
 						<div className="gsc-service-menu-dropdown">
-							<ButtonInput unstyled type="button" onClick={ onTest }>
+							<ButtonInput color="none" onClick={ onTest }>
 								{ __( 'Test connection', 'vulopilot' ) }
 							</ButtonInput>
 							{ isConnected && (
-								<ButtonInput unstyled type="button" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
+								<ButtonInput color="none" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
 									{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
 								</ButtonInput>
 							) }
@@ -656,16 +655,15 @@ const GoogleServicesPanel = () => {
 					) }
 				</div>
 				<div className="gsc-account-actions">
-					<ButtonInput unstyled type="button" className="gsc-text-button" onClick={ () => handleTestConnections() }>
+					<ButtonInput color="none" className="gsc-text-button" onClick={ () => handleTestConnections() }>
 						<i className="adminfont-refresh" />
 						{ __( 'Test all', 'vulopilot' ) }
 					</ButtonInput>
-					<ButtonInput unstyled type="button" className="gsc-text-button" onClick={ handleConnect } disabled={ isConnecting }>
+					<ButtonInput color="none" className="gsc-text-button" onClick={ handleConnect } disabled={ isConnecting }>
 						<i className="adminfont-google" />
 						{ isConnecting ? __( 'Redirecting…', 'vulopilot' ) : __( 'Reconnect', 'vulopilot' ) }
 					</ButtonInput>
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="gsc-text-button is-destructive"
 						onClick={ disconnectAndResetPickers }
 						disabled={ isDisconnecting }

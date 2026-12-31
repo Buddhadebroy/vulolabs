@@ -868,7 +868,6 @@ const Insights: React.FC<InsightsProps> = ({
 						)}
 						action={
 							<ToggleInput
-								variant="outline"
 								ariaLabel={__(
 									'Chart',
 									'dc-woocommerce-multi-vendor'

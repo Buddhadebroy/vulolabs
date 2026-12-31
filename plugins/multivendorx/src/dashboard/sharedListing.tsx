@@ -308,7 +308,7 @@ const SpmvProducts: React.FC = () => {
 
 							<div className="pagination">
 								{Array.from({ length: pageCount }, (_, i) => (
-									<ButtonInput unstyled type="button"
+									<ButtonInput color="none"
 										key={i}
 										className={`number-btn ${
 											pageIndex === i ? 'active' : ''

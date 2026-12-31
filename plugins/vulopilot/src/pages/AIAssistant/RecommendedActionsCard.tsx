@@ -71,8 +71,7 @@ const RecommendedActionsFreeCard: FC<RecommendedActionsCardProps> = () => {
 					const urgent = isUrgent(rec.severity);
 
 					return (
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							key={rec.bucket}
 							className={`suggest-tile is-${urgent ? 'red' : meta.tone}`}
 							onClick={() => setIsProPopupOpen(true)}

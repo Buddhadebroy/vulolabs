@@ -145,8 +145,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 		const isSelected = String(selectedRow?.id) === String(row.id);
 
 		return (
-			<ButtonInput unstyled
-				type="button"
+			<ButtonInput color="none"
 				id={`vulopilot-history-row-${row.id}`}
 				className={`hist-row${isSelected ? ' is-selected' : ''}`}
 				aria-pressed={isSelected}
@@ -175,7 +174,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 
 		return (
 			<div className={`hist-run${isOpen ? ' is-open' : ''}${holdsSelected ? ' has-selected' : ''}`}>
-				<ButtonInput unstyled type="button" className="hist-row" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
+				<ButtonInput color="none" className="hist-row" aria-expanded={isOpen} onClick={() => toggleRun(run.key, isOpen)}>
 					<span className="hist-time">{rowTime(run.at)}</span>
 					<IconComponent variant="tile" name="scan" tone="blue" tileSize="sm" />
 					<span className="hist-main">
@@ -238,8 +237,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 
 								return (
 									<li key={check.id}>
-										<ButtonInput unstyled
-											type="button"
+										<ButtonInput color="none"
 											id={`vulopilot-history-row-${check.id}`}
 											className={isSelected ? 'is-selected' : ''}
 											aria-pressed={isSelected}
@@ -254,7 +252,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 							})}
 						{run.checks.length > withIssues.length && !showClear.includes(run.key) && (
 							<li className="hist-checks-more">
-								<ButtonInput unstyled type="button" onClick={() => setShowClear((current) => [...current, run.key])}>
+								<ButtonInput color="none" onClick={() => setShowClear((current) => [...current, run.key])}>
 									{sprintf(
 										/* translators: %d: number of checks that found nothing. */
 										_n('Show %d clear check', 'Show %d clear checks', run.checks.length - withIssues.length, 'vulopilot'),
@@ -283,7 +281,7 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			))}
 
 			{rows.length < total && (
-				<ButtonInput type="button" color="secondary" className="hist-more pill" onClick={onLoadMore} disabled={isLoadingMore}>
+				<ButtonInput color="secondary" className="hist-more pill" onClick={onLoadMore} disabled={isLoadingMore}>
 					{isLoadingMore ? __('Loading…', 'vulopilot') : __('Show older', 'vulopilot')}
 				</ButtonInput>
 			)}

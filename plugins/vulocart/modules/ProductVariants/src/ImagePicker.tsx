@@ -64,16 +64,15 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 			<div className="mbox" role="dialog" aria-modal="true" aria-label={ title } tabIndex={ -1 } ref={ box }>
 				<div className="mhead">
 					<b>{ title }</b>
-					<ButtonInput unstyled type="button" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }>
+					<ButtonInput color="none" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }>
 						×
 					</ButtonInput>
 				</div>
 				<div className="mbody">
 					<div className="pick-grid">
 						{ images.map( ( image ) => (
-							<ButtonInput unstyled
+							<ButtonInput color="none"
 								key={ image.id }
-								type="button"
 								className={ `pick${ image.id === chosen ? ' on' : '' }` }
 								aria-pressed={ image.id === chosen }
 								onClick={ () => setChosen( image.id ) }
@@ -96,7 +95,7 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<ButtonInput type="button" color="secondary" className="is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
+						<ButtonInput color="secondary" className="is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
 							{ __( 'Remove image', 'vulocart' ) }
 						</ButtonInput>
 					) }

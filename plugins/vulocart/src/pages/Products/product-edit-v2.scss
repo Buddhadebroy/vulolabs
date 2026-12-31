@@ -205,32 +205,6 @@
 			color: $sub-text-color;
 		}
 	}
-	.vulocart-preview-tabs {
-		display: inline-flex;
-		gap: 0.125rem;
-		padding: 0.1875rem;
-		border-radius: 999px;
-		background: $background-color;
-		button {
-			height: 1.625rem;
-			padding: 0 0.75rem;
-			border: 0;
-			border-radius: 999px;
-			background: none;
-			font: inherit;
-			font-size: 0.75rem;
-			font-weight: 600;
-			color: $sub-text-color;
-			cursor: pointer;
-			&:hover {
-				color: $text-color;
-			}
-			&.is-on {
-				background: $text-color;
-				color: $color-on-accent;
-			}
-		}
-	}
 	.vulocart-preview-stage {
 		display: flex;
 		justify-content: center;

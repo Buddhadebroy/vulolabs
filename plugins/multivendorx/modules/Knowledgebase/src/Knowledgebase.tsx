@@ -551,8 +551,7 @@ export const KnowledgeBase: React.FC = () => {
 							),
 							actions: (
 								<>
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										className="zyra-locked-button"
 										onClick={() => {
 											setValidationErrors({});

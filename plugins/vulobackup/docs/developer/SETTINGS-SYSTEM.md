@@ -63,7 +63,7 @@ To add a setting: add it to `DEFAULTS`, add a `sanitize()` case unless it is a b
 | `notifications` | `Notifications` | `components/Settings/Panels.tsx` |
 | `advanced` | `Advanced` | `components/Settings/Panels.tsx` |
 
-Panels are drawn with `components/Section.tsx` (`Sections`, `Section`, `Row`, `Wide`, `Segmented`) and `components/Switch.tsx`, which use zyra's own settings class names, so they look like the generated forms of the other plugins.
+Panels are drawn with `components/Section.tsx` (`Sections`, `Section`, `Row`, `Wide`), `components/Switch.tsx` and zyra's `ToggleInput`, which use zyra's own settings class names, so they look like the generated forms of the other plugins.
 
 ### Autosave
 

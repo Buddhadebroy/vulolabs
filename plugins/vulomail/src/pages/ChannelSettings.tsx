@@ -570,8 +570,7 @@ const ChannelSettings = ({
 				</div>
 				<div className="set-conn-roles">
 					{incomplete && (
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className="zyra-chip-link is-accent"
 							onClick={() => setEditing({ connection: item })}
 						>
@@ -579,8 +578,7 @@ const ChannelSettings = ({
 						</ButtonInput>
 					)}
 					{usable && !isPrimary && (
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className={`zyra-chip-link${primaryWorks ? '' : ' is-accent'}`}
 							onClick={() => makePrimary(item)}
 						>
@@ -588,8 +586,7 @@ const ChannelSettings = ({
 						</ButtonInput>
 					)}
 					{usable && !isPrimary && !isBackup && primaryWorks && (
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className="zyra-chip-link"
 							onClick={() => useAsBackup(item)}
 						>
@@ -597,8 +594,7 @@ const ChannelSettings = ({
 						</ButtonInput>
 					)}
 					{isBackup && (
-						<ButtonInput unstyled
-							type="button"
+						<ButtonInput color="none"
 							className="zyra-chip-link"
 							onClick={() => {
 								save({ [backupKey]: '' });
@@ -639,8 +635,7 @@ const ChannelSettings = ({
 							)}
 						</span>
 					</a>
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="set-icon-btn"
 						title={__('Edit', 'vulomail')}
 						onClick={() => setEditing({ connection: item })}
@@ -654,8 +649,7 @@ const ChannelSettings = ({
 							)}
 						</span>
 					</ButtonInput>
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="set-icon-btn is-danger"
 						title={__('Delete', 'vulomail')}
 						onClick={() => setPendingDelete(item)}
@@ -923,8 +917,7 @@ const ChannelSettings = ({
 									</span>
 								</div>
 								<div className="set-conn-roles">
-									<ButtonInput unstyled
-										type="button"
+									<ButtonInput color="none"
 										className="zyra-chip-link is-accent"
 										onClick={() => setEditing({})}
 									>

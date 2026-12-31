@@ -117,7 +117,7 @@ function EmptyButtons( { actions }: { actions: EmptyAction[] } ) {
 						{ content }
 					</a>
 				) : (
-					<ButtonInput unstyled key={ action.label } type="button" className={ className } onClick={ action.onClick }>
+					<ButtonInput color="none" key={ action.label } className={ className } onClick={ action.onClick }>
 						{ content }
 					</ButtonInput>
 				);

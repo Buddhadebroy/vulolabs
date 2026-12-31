@@ -394,7 +394,7 @@ const BusinessProfileCard = () => {
 												{'na' === state && __('N/A', 'vulopilot')}
 											</span>
 											{action && (
-												<ButtonInput type="button" color="link" className="profile-check-action" onClick={action.onClick}>
+												<ButtonInput color="link" className="profile-check-action" onClick={action.onClick}>
 													{action.label}
 												</ButtonInput>
 											)}

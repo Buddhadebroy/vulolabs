@@ -129,9 +129,7 @@ const NextSteps: React.FC<{
 				: __('Most urgent first.', 'vulopilot')}
 			action={
 				<ToggleInput
-					variant="filled"
 					ariaLabel={__('Show', 'vulopilot')}
-					size="sm"
 					value={filter}
 					onChange={(next) => onFilterChange(next as StepFilter)}
 					options={[

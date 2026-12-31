@@ -217,8 +217,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 		return (
 			<li key={ key }>
 				{ isPro ? (
-					<ButtonInput unstyled
-						type="button"
+					<ButtonInput color="none"
 						className="type-tile"
 						aria-label={ sprintf( /* translators: 1: product type, 2: what it is. */ __( '%1$s is in VuloCart Pro. %2$s', 'vulocart' ), profile.label, profile.hint ) }
 						onClick={ () => setProType( profile ) }
@@ -254,7 +253,7 @@ export function TypeChooser( { onChoose }: { onChoose: ( type: string, subtype?:
 				<ul className={ `type-big${ available.length > 2 ? ' is-many' : '' }` }>
 					{ available.map( ( { key, kind: startKind, profile } ) => (
 						<li key={ key }>
-							<ButtonInput unstyled type="button" className="type-card" onClick={ () => onChoose( profile.value, startKind ) }>
+							<ButtonInput color="none" className="type-card" onClick={ () => onChoose( profile.value, startKind ) }>
 								<span className="type-card-icon" aria-hidden="true">
 									<i className={ `adminfont-${ profile.icon }` } />
 								</span>

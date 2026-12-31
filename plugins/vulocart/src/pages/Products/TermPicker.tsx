@@ -130,8 +130,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					{ selected.map( ( option ) => (
 						<span className="vulocart-term-chip" key={ option.value }>
 							{ plain( option.label ) }
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								aria-label={ sprintf( /* translators: %s: term name. */ __( 'Remove %s', 'vulocart' ), plain( option.label ) ) }
 								onClick={ () => onChange( value.filter( ( slug ) => slug !== option.value ) ) }
 							>
@@ -173,7 +172,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>
 						{ matches.map( ( option ) => (
 							<li key={ option.value }>
-								<ButtonInput unstyled type="button" onClick={ () => choose( option.value ) }>
+								<ButtonInput color="none" onClick={ () => choose( option.value ) }>
 									{ plain( option.label ) }
 								</ButtonInput>
 							</li>
@@ -181,7 +180,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 
 						{ onCreate && typed && ! exact && (
 							<li className="is-create">
-								<ButtonInput unstyled type="button" disabled={ isCreating } onClick={ create }>
+								<ButtonInput color="none" disabled={ isCreating } onClick={ create }>
 									<i className="adminfont-plus" aria-hidden="true" />
 									{ isCreating ? __( 'Adding…', 'vulocart' ) : sprintf( /* translators: %s: typed name. */ __( 'Create “%s”', 'vulocart' ), typed ) }
 								</ButtonInput>

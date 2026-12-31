@@ -48,8 +48,7 @@ export function HeaderPicker( { caption, ariaLabel, options, value, onSelect }: 
 	return (
 		<div className="vulocart-type-picker" ref={ rootRef }>
 			<span className="vulocart-type-caption">{ caption }</span>
-			<ButtonInput unstyled
-				type="button"
+			<ButtonInput color="none"
 				className={ `vulocart-type-button${ isOpen ? ' is-open' : '' }` }
 				aria-haspopup="listbox"
 				aria-expanded={ isOpen }
@@ -62,8 +61,7 @@ export function HeaderPicker( { caption, ariaLabel, options, value, onSelect }: 
 				<ul className="vulocart-status-menu vulocart-type-menu vulocart-type-menu--described" role="listbox" aria-label={ ariaLabel }>
 					{ options.map( ( option ) => (
 						<li key={ option.value }>
-							<ButtonInput unstyled
-								type="button"
+							<ButtonInput color="none"
 								role="option"
 								aria-selected={ option.value === value }
 								className={ option.value === value ? 'is-active' : '' }
