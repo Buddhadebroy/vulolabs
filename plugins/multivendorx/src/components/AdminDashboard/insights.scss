@@ -370,40 +370,6 @@
 		filter: none;
 	}
 }
-// ---- Tabs and period on one line ----
-// The tabs sit on the page, not in a card of their own: an underline under the active tab, one hairline under the
-// row, and the period switch at its right. With Pro (no tabs) the switch keeps that row by itself.
-#admin-main-wrapper.admin-main-wrapper .dash-tabs.tabs-wrapper {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	// The column's own gap spaces it from the tiles, as it spaces the cards.
-	margin: 0;
-	padding: 0;
-	border: 0;
-	border-bottom: 1px solid $border-color;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-	.tabs-item {
-		gap: 0.25rem;
-		border: 0;
-	}
-	.tab {
-		margin-bottom: -1px;
-		padding: 0.625rem 0.75rem;
-		border-bottom: 2px solid transparent;
-		background: transparent;
-	}
-	.tab.active-tab {
-		border-bottom-color: $theme-color;
-	}
-	.tabs-header-extra {
-		margin-left: auto;
-		padding-bottom: 0.375rem;
-	}
-}
 #admin-main-wrapper.admin-main-wrapper .dash-tabs-row {
 	display: flex;
 	justify-content: flex-end;

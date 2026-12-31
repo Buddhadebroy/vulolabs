@@ -1,39 +1,17 @@
-import { onKeyActivate } from '@zyra/core';
-import React from 'react';
 import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { CardComponent, ChartComponent, ContainerComponent, InformationItemComponent, ModuleGuardComponent, SectionComponent } from '@zyra/components';
-import { TableCard, type RealtimeFilterConfig } from '@zyra/table';
-import { SEO_ISSUE_QUERY_PARAM, FINDING_ID_QUERY_PARAM, getEditorTargetForScanner } from '../../services/seoIssueEditorTarget';
-import { formatWpDate } from '../../services/formatWpDate';
-import { ratingColor } from './seoRating';
 import {
-	FindingSeverity,
-	PRIORITY_SEVERITIES,
-	Priority,
-	PageRow,
-	RawFinding,
-	VisibilityCell,
-} from './seoIssuesShared';
+	BadgeComponent,
+	CardComponent,
+	EntityCellComponent,
+	ModuleGuardComponent,
+	SectionComponent,
+} from '@zyra/components';
+import { TableCard, type RealtimeFilterConfig } from '@zyra/table';
+import { formatWpDate } from '../../services/formatWpDate';
+import { ChangeCell, ScoreCell } from '../../services/tableCells';
+import { PRIORITY_SEVERITIES, Priority, PageRow } from './seoIssuesShared';
 import { columns, tableRows } from '../../services/tableColumns';
-
-/** One inline sub-row under a page's row. */
-interface FindingRow {
-	id: number;
-	isFinding: true;
-	title: string;
-	severity: FindingSeverity;
-	status: FindingSeverity;
-	scanner_id: string;
-	scannerLabel: string;
-	editLink: string;
-	fixWithAiLink: string;
-	viewLink: string | null;
-}
-
-type TableRow = PageRow | FindingRow;
-
-const isFindingRow = (row: TableRow): row is FindingRow => true === row.isFinding;
 
 /**
  * The fields of zyra TableCard's own internal query state this table reads back out of its `onQueryUpdate` callback.
@@ -45,47 +23,16 @@ interface TableCardQuery {
 	filter?: Record<string, unknown>;
 }
 
-/** Same navigate-and-highlight deep link `post-editor/index.tsx` reads. */
-const buildFixWithAiLink = (editLink: string, finding: RawFinding): string =>
-	// Scanner ids with no `SEO_ISSUE_EDITOR_TARGETS` entry fall back to the finding's own id so the editor's Page Analysis tab can still highlight it.
-	getEditorTargetForScanner(finding.scanner_id)
-		? `${editLink}&${SEO_ISSUE_QUERY_PARAM}=${encodeURIComponent(finding.scanner_id)}`
-		: `${editLink}&${FINDING_ID_QUERY_PARAM}=${finding.id}`;
+const isPublished = (status: string): boolean => 'publish' === status.toLowerCase();
 
-/**
- * Same real "no real number, no arrow" honesty `PagesNeedingAttentionTable.tsx`'s own identical cell already established.
- */
-const ChangeCell = ({ change }: { change: number }) => {
-	if (0 === change) {
-		return <span className="fix-first-change is-steady">{__('No change', 'vulopilot')}</span>;
-	}
-
-	const improved = change > 0;
-
-	return (
-		<span className={`fix-first-change ${improved ? 'is-good' : 'is-attention'}`}>
-			<i className={`adminfont-arrow-${improved ? 'up' : 'down'}`} />
-			{Math.abs(change)}
-		</span>
-	);
-};
-
-/** Zyra `Table.tsx`'s own expand/collapse state (`expandedRows`) is fully internal. */
-const toggleRowExpansion = (event: React.MouseEvent<HTMLElement>) => {
-	const rowEl = event.currentTarget.closest('tr.admin-row');
-	const expandIcon = rowEl?.querySelector<HTMLElement>(':scope > td.admin-column.expand > i');
-	expandIcon?.click();
-};
-
-/**
- * Same Title Case formatting the old standalone "Status" column used for both a page's own `status` and a finding's `severity`.
- */
-const formatStatusLabel = (value: string): string =>
-	String(value)
-		.toLowerCase()
-		.split(/[-_]/)
-		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-		.join(' ');
+const formatStatusLabel = (status: string): string =>
+	isPublished(status)
+		? __('Published', 'vulopilot')
+		: status
+				.toLowerCase()
+				.split(/[-_]/)
+				.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+				.join(' ');
 
 interface SeoIssuesByPageTableProps {
 	rows: PageRow[];
@@ -163,19 +110,34 @@ const SeoIssuesByPageTable = ({
 	const getRowFindings = (row: PageRow) =>
 		isAnyFilterActive ? row.findings.filter(findingMatchesActiveFilters) : row.findings;
 
-	const buildVariationRows = (row: PageRow): FindingRow[] =>
-		getRowFindings(row).map((finding) => ({
-			id: finding.id,
-			isFinding: true,
-			title: finding.title,
-			severity: finding.severity,
-			status: finding.severity,
-			scanner_id: finding.scanner_id,
-			scannerLabel: scannerLabelMap.get(finding.scanner_id) || finding.scanner_id,
-			editLink: row.editLink,
-			fixWithAiLink: buildFixWithAiLink(row.editLink, finding),
-			viewLink: row.viewLink,
-		}));
+	/** "2 issues: Meta Descriptions, SEO": which checks flagged this page, the first two by name. */
+	const describeIssues = (row: PageRow): string | null => {
+		const findings = getRowFindings(row);
+
+		if (0 === findings.length) {
+			return null;
+		}
+
+		const labels = Array.from(new Set(findings.map((finding) => finding.scanner_id))).map(
+			(scannerId) => scannerLabelMap.get(scannerId) || scannerId
+		);
+		const shown = labels.slice(0, 2).join(', ');
+		const remaining = labels.length - 2;
+
+		return sprintf(
+			/* translators: 1: number of open findings on this page; 2: names of the checks that flagged it. */
+			_n('%1$d issue: %2$s', '%1$d issues: %2$s', findings.length, 'vulopilot'),
+			findings.length,
+			remaining > 0
+				? sprintf(
+						/* translators: 1: the first two check names; 2: how many more there are. */
+						__('%1$s +%2$d', 'vulopilot'),
+						shown,
+						remaining
+					)
+				: shown
+		);
+	};
 
 	const rowMatchesFilter = (row: PageRow): boolean =>
 		!isAnyFilterActive || getRowFindings(row).length > 0;
@@ -245,14 +207,16 @@ const SeoIssuesByPageTable = ({
 		);
 	}
 
-	return (
-		<ContainerComponent>
-			<SectionComponent
-				title={__('Pages & Posts', 'vulopilot')}
-				desc={__('Findings from your most recent scans, grouped by check.', 'vulopilot')}
-			/>
-			{/* * The "nice work, nothing to fix" empty state only replaces the * whole card when there's truly nothing to show *and* no active * search. */}
-			{isEmptyForTab ? (
+	const heading = {
+		title: __('Pages & Posts', 'vulopilot'),
+		description: __('Findings from your most recent scans, grouped by check.', 'vulopilot'),
+	};
+
+	// The "nice work, nothing to fix" state only replaces the table when there is nothing to show and no search is on.
+	if (isEmptyForTab) {
+		return (
+			<>
+				<SectionComponent variant="list" title={heading.title} desc={heading.description} />
 				<ModuleGuardComponent
 					icon="check"
 					title={__('Nothing here right now', 'vulopilot')}
@@ -266,321 +230,169 @@ const SeoIssuesByPageTable = ({
 									),
 									issuesColumnLabel.replace(/ Issues$/, '')
 								)
-							: __(
-									'No pages or posts currently have this specific issue.',
-									'vulopilot'
-								)
+							: __('No pages or posts currently have this specific issue.', 'vulopilot')
 					}
 				/>
-			) : (
-				<TableCard
-					showMenu={false}
-					hideHeader
-					variant="transparent"
-					activeRowId={activePostId ?? undefined}
-					search={{ placeholder: __('Search pages…', 'vulopilot') }}
-					filters={filters}
-					buttonActions={
-						onExportCsv
-							? [
-									{
-										label: __('Export CSV', 'vulopilot'),
-										icon: 'download',
-										onClick: onExportCsv,
-									},
-								]
-							: undefined
-					}
-					onQueryUpdate={(query: TableCardQuery) => {
-						setSearchValue(query.searchValue ?? '');
-						setSortBy(query.orderby || null);
-						setSortOrder('asc' === query.order ? 'asc' : 'desc');
-						setIsFiltered(Object.keys(query.filter ?? {}).length > 0);
-						onQuery?.(query);
-					}}
-					headers={columns({
-						title: {
-							label: __('Page', 'vulopilot'),
-							width: '65%',
-							/** Status and Issues used to be their own columns. */
-							render: (row: TableRow) =>
-								isFindingRow(row) ? (
-									<div className="seo-issues-finding-title">
-										<span className="seo-issues-finding-arrow">
-											↳
-										</span>
-										<InformationItemComponent
-											title={row.title}
-											badges={[
-												{
-													text: formatStatusLabel(row.severity),
-													className: `badge-${row.severity}`,
-												},
-												{
-													text: row.scannerLabel,
-													className: 'badge-info',
-												},
-											]}
-										/>
-									</div>
-								) : (
-									<div
-										role="button"
-										tabIndex={0}
-										onKeyDown={onKeyActivate}
-										className="seo-issues-row-expand-trigger"
-										onClick={toggleRowExpansion}
-									>
-										<InformationItemComponent
-											title={row.title || __('(no title)', 'vulopilot')}
-											titleLink={row.editLink}
-											badges={[
-												{
-													text: formatStatusLabel(row.status),
-													className: `badge-${String(row.status).toLowerCase()}`,
-												},
-												{
-													text: formatWpDate(row.date),
-													className: `yellow`,
-												},
-												...(row.categoryLabel
-													? [{ text: row.categoryLabel, className: 'badge-info' }]
-													: []),
-											]}
-											descriptions={[
-												...(undefined !== row.wordCount
-													? [
-															{
-																icon: 'text-fields',
-																label: __('Words', 'vulopilot'),
-																value: row.wordCount.toLocaleString(),
-															},
-														]
-													: []),
-												// Which real checks actually flagged this page.
-												...(getRowFindings(row).length > 0
-													? [
-															{
-																value: ((): string => {
-																	const total = getRowFindings(row).length;
-																	const labels = Array.from(
-																		new Set(
-																			getRowFindings(row).map(
-																				(finding) => finding.scanner_id
-																			)
-																		)
-																	).map(
-																		(scannerId) =>
-																			scannerLabelMap.get(scannerId) || scannerId
-																	);
-																	const shown = labels.slice(0, 2).join(', ');
-																	const remaining = labels.length - 2;
-																	const labelsText =
-																		remaining > 0
-																			? sprintf(
-																					/* translators: 1: first 2 real scanner labels that flagged this page, comma-joined; 2: how many more real ones beyond those. */
-																					__('%1$s +%2$d', 'vulopilot'),
-																					shown,
-																					remaining
-																				)
-																			: shown;
+			</>
+		);
+	}
 
-																	return sprintf(
-																		/* translators: 1: real total number of open findings on this page; 2: real scanner labels (capped, "+N" suffixed) that flagged them. */
-																		_n(
-																			'%1$d issue: %2$s',
-																			'%1$d issues: %2$s',
-																			total,
-																			'vulopilot'
-																		),
-																		total,
-																		labelsText
-																	);
-																})(),
-															},
-														]
-													: []),
-											]}
-										/>
-									</div>
-								),
-						},
-						...(visibilityColumnLabel
-							? {
-									visibility_score: {
-										label: visibilityColumnLabel,
-										width: '3rem',
-										isSortable: true,
-										// Same real ring `showScoreChange`'s own `seo_score` column below renders.
-										render: (row: TableRow) =>
-											isFindingRow(row) ? null : (
-												<span
-													role="button"
-													tabIndex={0}
-													onKeyDown={onKeyActivate}
-													className="seo-issues-row-expand-trigger"
-													onClick={toggleRowExpansion}
-												>
-													{row.visibilityScore == null ? (
-														<VisibilityCell
-															score={row.visibilityScore}
-														/>
-													) : (
-														<ChartComponent
-															type="ring"
-															height={40}
-															color={ratingColor(row.visibilityScore)}
-															dataKey="score"
-															data={[{ score: row.visibilityScore }]}
-															centerLabel={row.visibilityScore}
-														/>
-													)}
-												</span>
-											),
-									},
-								}
-							: {}),
-						// Real per-page SEO score/week-over-week change.
-						...(showScoreChange
-							? {
-									seo_score: {
-										label: __('SEO Score', 'vulopilot'),
-										render: (row: TableRow) =>
-											isFindingRow(row) ||
-											row.seoScore === undefined ? null : (
-												<span
-													role="button"
-													tabIndex={0}
-													onKeyDown={onKeyActivate}
-													className="seo-issues-row-expand-trigger"
-													onClick={toggleRowExpansion}
-												>
-													<ChartComponent
-														type="ring"
-														height={40}
-														color={ratingColor(row.seoScore)}
-														dataKey="score"
-														data={[{ score: row.seoScore }]}
-														centerLabel={row.seoScore}
-													/>
-												</span>
-											),
-									},
-									seo_score_change: {
-										label: __('Change', 'vulopilot'),
-										render: (row: TableRow) =>
-											isFindingRow(row) ||
-											row.seoScoreChange === undefined ? null : (
-												<span
-													role="button"
-													tabIndex={0}
-													onKeyDown={onKeyActivate}
-													className="seo-issues-row-expand-trigger"
-													onClick={toggleRowExpansion}
-												>
-													<ChangeCell change={row.seoScoreChange} />
-												</span>
-											),
-									},
-								}
-							: {}),
-						// `content` mode's own real per-page readability score.
-						...(showContentScore
-							? {
-									content_quality_score: {
-										label: __('Score', 'vulopilot'),
-										render: (row: TableRow) =>
-											isFindingRow(row) ||
-											row.contentQualityScore === undefined ? null : (
-												<span
-													role="button"
-													tabIndex={0}
-													onKeyDown={onKeyActivate}
-													className="seo-issues-row-expand-trigger"
-													onClick={toggleRowExpansion}
-												>
-													<ChartComponent
-														type="ring"
-														height={40}
-														color={ratingColor(row.contentQualityScore)}
-														dataKey="score"
-														data={[{ score: row.contentQualityScore }]}
-														centerLabel={row.contentQualityScore}
-													/>
-												</span>
-											),
-									},
-								}
-							: {}),
-						action: {
-							label: __('Action', 'vulopilot'),
-							type: 'action',
-							actions: [
-								{
-									type: 'button',
-									// Same "More Details"/"Showing" toggle wording as the other issues tables.
-									label: (row) =>
-										(row as unknown as PageRow).id === activePostId
-											? __('Showing', 'vulopilot')
-											: __('More Details', 'vulopilot'),
-									color: (row) =>
-										(row as unknown as PageRow).id === activePostId
-											? 'text-green'
-											: 'text-primary',
-									icon: (row) =>
-										(row as unknown as PageRow).id === activePostId
-											? 'eye'
-											: 'pagination-next-arrow',
-									hidden: (row) =>
-										!onAnalyze ||
-										isFindingRow(row as unknown as TableRow),
-									onClick: (row) =>
-										onAnalyze?.(
-											(row as unknown as PageRow).id
-										),
-								},
-								{
-									type: 'button',
-									label: (row) =>
-										deletingId === (row as unknown as PageRow).id
-											? __('Deleting…', 'vulopilot')
-											: __('Delete', 'vulopilot'),
-									color: 'text-red',
-									icon: 'delete',
-									hidden: (row) =>
-										!onDelete || isFindingRow(row as unknown as TableRow),
-									onClick: (row) => {
-										const pageRow = row as unknown as PageRow;
+	return (
+		<TableCard
+			{...heading}
+			variant="framed"
+			showMenu={false}
+			activeRowId={activePostId ?? undefined}
+			search={{ placeholder: __('Search pages…', 'vulopilot') }}
+			filters={filters}
+			labels={{
+				ofTotal: (total: number) =>
+					sprintf(
+						/* translators: %d: how many pages are listed. */
+						_n('of %d page', 'of %d pages', total, 'vulopilot'),
+						total
+					),
+			}}
+			buttonActions={
+				onExportCsv
+					? [
+							{
+								label: __('Export CSV', 'vulopilot'),
+								icon: 'export',
+								color: 'secondary',
+								onClick: onExportCsv,
+							},
+						]
+					: undefined
+			}
+			onQueryUpdate={(query: TableCardQuery) => {
+				setSearchValue(query.searchValue ?? '');
+				setSortBy(query.orderby || null);
+				setSortOrder('asc' === query.order ? 'asc' : 'desc');
+				setIsFiltered(Object.keys(query.filter ?? {}).length > 0);
+				onQuery?.(query);
+			}}
+			headers={columns<PageRow>({
+				title: {
+					label: __('Page', 'vulopilot'),
+					render: (row) => {
+						const issues = describeIssues(row);
 
-										if (deletingId === pageRow.id) {
-											return;
+						return (
+							<EntityCellComponent
+								title={row.title || __('(no title)', 'vulopilot')}
+								href={row.editLink}
+								tile={row.categoryIcon ? { icon: row.categoryIcon } : undefined}
+								badges={
+									<BadgeComponent
+										color={isPublished(row.status) ? 'green' : 'gray'}
+										text={formatStatusLabel(row.status)}
+									/>
+								}
+								separator="dots"
+								details={[
+									...(row.categoryLabel ? [{ text: row.categoryLabel }] : []),
+									{ text: formatWpDate(row.date) },
+									...(undefined !== row.wordCount
+										? [
+												{
+													text: sprintf(
+														/* translators: %s: number of words in the page. */
+														_n('%s word', '%s words', row.wordCount, 'vulopilot'),
+														row.wordCount.toLocaleString()
+													),
+												},
+											]
+										: []),
+									...(issues ? [{ text: issues }] : []),
+								]}
+							/>
+						);
+					},
+				},
+				...(visibilityColumnLabel
+					? {
+							visibility_score: {
+								label: visibilityColumnLabel,
+								flex: '0 0 10rem',
+								isSortable: true,
+								render: (row: PageRow) => <ScoreCell score={row.visibilityScore} />,
+							},
+						}
+					: {}),
+				...(showScoreChange
+					? {
+							seo_score: {
+								label: __('SEO Score', 'vulopilot'),
+								flex: '0 0 7rem',
+								render: (row: PageRow) => <ScoreCell score={row.seoScore} />,
+							},
+							seo_score_change: {
+								label: __('Change', 'vulopilot'),
+								flex: '0 0 7rem',
+								render: (row: PageRow) => (
+									<ChangeCell
+										change={row.seoScoreChange}
+										steady={
+											undefined === row.seoScoreChange ? '–' : __('No change', 'vulopilot')
 										}
-
-										onDelete?.(pageRow);
-									},
-								},
-							],
+									/>
+								),
+							},
+						}
+					: {}),
+				...(showContentScore
+					? {
+							content_quality_score: {
+								label: __('Score', 'vulopilot'),
+								flex: '0 0 6rem',
+								render: (row: PageRow) => <ScoreCell score={row.contentQualityScore} />,
+							},
+						}
+					: {}),
+				action: {
+					label: __('Action', 'vulopilot'),
+					type: 'action',
+					flex: onDelete ? '0 0 11rem' : '0 0 9.25rem',
+					actions: [
+						{
+							label: (row) =>
+								deletingId === row.id ? __('Deleting…', 'vulopilot') : __('Delete', 'vulopilot'),
+							icon: 'delete',
+							hidden: () => !onDelete,
+							onClick: (row) => {
+								if (deletingId !== row.id) {
+									onDelete?.(row);
+								}
+							},
 						},
-					})}
-					rows={tableRows(visibleRows.map((row) => ({
-						...row,
-						variation: buildVariationRows(row),
-					})))}
-					ids={visibleRows.map((row) => row.id)}
-					totalRows={visibleRows.length}
-					isLoading={isLoading}
-					emptyMessage={
-						'' !== searchValue.trim()
-							? sprintf(
-									/* translators: %s: the search text typed into the "Search pages…" box above. */
-									__('No pages or posts match "%s".', 'vulopilot'),
-									searchValue.trim()
-								)
-							: __('No pages or posts match this filter.', 'vulopilot')
-					}
-				/>
-			)}
-		</ContainerComponent>
+						{
+							type: 'button',
+							label: (row) =>
+								row.id === activePostId
+									? __('Showing', 'vulopilot')
+									: __('More Details', 'vulopilot'),
+							color: (row) => (row.id === activePostId ? 'primary' : 'text-primary'),
+							hidden: () => !onAnalyze,
+							onClick: (row) => onAnalyze?.(row.id),
+						},
+					],
+				},
+			})}
+			rows={tableRows(visibleRows)}
+			ids={visibleRows.map((row) => row.id)}
+			totalRows={visibleRows.length}
+			isLoading={isLoading}
+			emptyMessage={
+				'' !== searchValue.trim()
+					? sprintf(
+							/* translators: %s: the search text typed into the "Search pages…" box above. */
+							__('No pages or posts match "%s".', 'vulopilot'),
+							searchValue.trim()
+						)
+					: __('No pages or posts match this filter.', 'vulopilot')
+			}
+		/>
 	);
 };
 

@@ -1,9 +1,15 @@
 /* global vulopilotAppLocalizer */
 import { useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import type { ComponentType } from 'react';
-import { BadgeComponent, CardComponent, ColumnComponent, ModuleGuardComponent } from '@zyra/components';
+import {
+	BadgeComponent,
+	CardComponent,
+	ColumnComponent,
+	EntityCellComponent,
+	ModuleGuardComponent,
+} from '@zyra/components';
 import { TableCard, TableRow } from '@zyra/table';
 import { useApiList } from '../../services/useApiList';
 import CrawlerAnalyticsSection from './CrawlerAnalyticsSection';
@@ -133,57 +139,61 @@ const CrawlOverviewSection = () => {
 					)}
 
 					<div id="recent-crawl-requests">
-						<CardComponent
+						<TableCard
+							variant="framed"
 							title={__('Recent Crawl Requests', 'vulopilot')}
-							titleIcon="request-send"
-							desc={__('Every real crawler visit to your site, searchable and filterable.', 'vulopilot')}
-						>
-							<TableCard
-								search={{
-									placeholder: __(
-										'Search requested URLs…',
-										'vulopilot'
+							description={__('Every real crawler visit to your site, searchable and filterable.', 'vulopilot')}
+							search={{
+								placeholder: __('Search requested URLs…', 'vulopilot'),
+							}}
+							showMenu={false}
+							format={vulopilotAppLocalizer.date_format_js}
+							labels={{
+								ofTotal: (count: number) =>
+									sprintf(
+										/* translators: %d: how many crawl requests there are. */
+										_n('of %d request', 'of %d requests', count, 'vulopilot'),
+										count
 									),
-								}}
-								showMenu={false}
-								hideHeader={true}
-								format={vulopilotAppLocalizer.date_format_js}
-								headers={columns({
-									bot_name: {
-										label: __('Bot', 'vulopilot'),
-									},
-									requested_url: {
-										label: __('Requested URL', 'vulopilot'),
-									},
-									is_404: {
-										label: __('Status', 'vulopilot'),
-										render: (row: CrawlerVisitRow) =>
-											Number(row.is_404) ? (
-												<BadgeComponent color="red" text={__('Not Found', 'vulopilot')} />
-											) : (
-												<BadgeComponent color="green" text={__('Success', 'vulopilot')} />
-											),
-									},
-									created_at: {
-										label: __('When', 'vulopilot'),
-										type: 'date',
-										isSortable: true,
-										defaultSort: true,
-										defaultOrder: 'desc',
-									},
-								})}
-								rows={data}
-								ids={data.map((row) => row.id)}
-								totalRows={total}
-								categoryCounts={categoryCounts}
-								isLoading={isLoading}
-								onQueryUpdate={onQueryUpdate}
-								emptyMessage={__(
-									'No AI crawler visits detected yet.',
-									'vulopilot'
-								)}
-							/>
-						</CardComponent>
+							}}
+							headers={columns<CrawlerVisitRow>({
+								bot_name: {
+									label: __('Bot', 'vulopilot'),
+									render: (row) => (
+										<EntityCellComponent title={row.bot_name} tile={{ icon: 'intelligence' }} />
+									),
+								},
+								requested_url: {
+									label: __('Requested URL', 'vulopilot'),
+									flex: '1.4 1 0',
+								},
+								is_404: {
+									label: __('Status', 'vulopilot'),
+									flex: '0 0 9rem',
+									render: (row) =>
+										Number(row.is_404) ? (
+											<BadgeComponent variant="dot" color="red" text={__('Not Found', 'vulopilot')} />
+										) : (
+											<BadgeComponent variant="dot" color="green" text={__('Success', 'vulopilot')} />
+										),
+								},
+								created_at: {
+									label: __('When', 'vulopilot'),
+									type: 'date',
+									flex: '0 0 11.5rem',
+									isSortable: true,
+									defaultSort: true,
+									defaultOrder: 'desc',
+								},
+							})}
+							rows={data}
+							ids={data.map((row) => row.id)}
+							totalRows={total}
+							categoryCounts={categoryCounts}
+							isLoading={isLoading}
+							onQueryUpdate={onQueryUpdate}
+							emptyMessage={__('No AI crawler visits detected yet.', 'vulopilot')}
+						/>
 					</div>
 				</>
 			)}

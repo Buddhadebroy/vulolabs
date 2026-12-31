@@ -1,6 +1,13 @@
 import { __ } from '@wordpress/i18n';
-import { BadgeComponent } from '@zyra/components';
+import {
+	BadgeComponent,
+	ChartComponent,
+	TrendIndicatorComponent,
+	TypographyComponent,
+} from '@zyra/components';
+import { COLOR_PALETTE } from '@zyra/core';
 import type { EntityCellTile } from '@zyra/components';
+import type { ReactNode } from 'react';
 import type { FindingSeverity } from './getSeverityClass';
 
 /**
@@ -41,3 +48,51 @@ const PAGE_KINDS: Record<string, EntityCellTile> = {
 };
 
 export const pageKindTile = (kind: string): EntityCellTile => PAGE_KINDS[kind] ?? PAGE_KINDS.page;
+
+/** A 0-100 score as a small ring, green from `good` and orange from `fair` up. */
+export const ScoreCell = ({
+	score,
+	good = 70,
+	fair = 40,
+}: {
+	score?: number | null;
+	good?: number;
+	fair?: number;
+}) => {
+	if (null === score || undefined === score) {
+		return <QuietText>–</QuietText>;
+	}
+
+	return (
+		<ChartComponent
+			type="ring"
+			height={42}
+			color={COLOR_PALETTE[score >= good ? 'green' : score >= fair ? 'orange' : 'red']}
+			dataKey="score"
+			data={[{ score }]}
+			centerLabel={score}
+		/>
+	);
+};
+
+/** How much a number went up or down; `steady` is shown for "it did not move" and for "nothing to compare with". */
+export const ChangeCell = ({
+	change,
+	suffix = '',
+	steady = '–',
+}: {
+	change?: number | null;
+	suffix?: string;
+	steady?: ReactNode;
+}) =>
+	change ? (
+		<TrendIndicatorComponent value={change} suffix={suffix} decimals={0} showSign={false} />
+	) : (
+		<QuietText>{steady}</QuietText>
+	);
+
+export const QuietText = ({ children }: { children: ReactNode }) => (
+	<TypographyComponent as="span" variant="body-md" color="gray">
+		{children}
+	</TypographyComponent>
+);

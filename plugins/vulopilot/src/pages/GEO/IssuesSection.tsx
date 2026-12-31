@@ -1,9 +1,9 @@
 /* global vulopilotAppLocalizer */
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { TabsComponent, CardComponent, optionsWithItems } from '@zyra/components';
+import { TabsComponent, SectionComponent, optionsWithItems } from '@zyra/components';
 import type { Priority } from '../../components/Issues/issuesTypes';
 import {
 	FindingSeverity,
@@ -107,7 +107,6 @@ interface IssuesSectionProps {
 	pageScore?: boolean;
 	/** Defaults to "All SEO Findings". */
 	title?: string;
-	titleIcon?: string;
 	desc?: string;
 	/** `CardComponent`'s own header `action` slot - `undefined` for SEO/AEO/GEO. */
 	headerAction?: ReactNode;
@@ -129,7 +128,6 @@ const IssuesSection = ({
 	onAnalyzeClose,
 	pageScore,
 	title = __('All SEO Findings', 'vulopilot'),
-	titleIcon = 'search',
 	desc = __('Every open SEO finding, filterable by priority.', 'vulopilot'),
 	headerAction,
 	content,
@@ -651,23 +649,17 @@ const IssuesSection = ({
 
 	return (
 		<div ref={sectionRef} id={id}>
-		<CardComponent
-			title={title}
-			titleIcon={titleIcon}
-			desc={desc}
-			action={headerAction}
-		>
+			<SectionComponent variant="list" title={title} desc={desc} rightContent={headerAction} />
 			{!content?.toolbarFilters && shownTabs.length > 0 && (
 				<TabsComponent
-					className="seo-issues-filter-tabs"
+					variant="line"
+					moreLabel={__('More', 'vulopilot')}
 					activeIndex={Math.max(
 						shownTabs.findIndex((tab) => tab.id === activeTab),
 						0
 					)}
 					onTabChange={(index: number) => setActiveTab(shownTabs[index].id)}
-					tabs={shownTabs.map((tab) => ({
-						label: sprintf('%1$s (%2$d)', tab.label, tab.count),
-					}))}
+					tabs={shownTabs.map(({ label, count }) => ({ label, count }))}
 				/>
 			)}
 			<SeoIssuesByPageTable
@@ -724,7 +716,6 @@ const IssuesSection = ({
 					hasError={hasError}
 				/>
 			)}
-		</CardComponent>
 		</div>
 	);
 };

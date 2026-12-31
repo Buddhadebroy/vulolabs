@@ -173,8 +173,8 @@ const SeoSiteWideIssuesTable = ({
 			/>
 			{fixNotice}
 			<TableCard
+				variant="framed"
 				showMenu={false}
-				variant="transparent"
 				hideHeader={true}
 				headers={columns({
 					title: {
@@ -222,7 +222,8 @@ const SeoSiteWideIssuesTable = ({
 										? __('Fixing…', 'vulopilot')
 										: __('Fix with AI', 'vulopilot'),
 								icon: 'ai',
-								color: 'orange-bg',
+								showIcon: true,
+								color: 'ai',
 								onClick: (row) => {
 									const finding = row as unknown as RawFinding;
 									// Was `onClick: undefined` on the raw `BadgeComponent` badge to disable the click while a fix is already running.

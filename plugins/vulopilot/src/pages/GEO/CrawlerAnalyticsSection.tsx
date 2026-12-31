@@ -11,11 +11,13 @@ import {
 	ModuleGuardComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
+import { PlainTable } from '@zyra/table';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
 import type { CrawlerAnalytics } from './useCrawlerAnalytics';
 import ScoreBreakdown from '../../components/ScoreBreakdown/ScoreBreakdown';
 import ScoreTrendArea, { TrendHead } from '../../components/ScoreTrendArea/ScoreTrendArea';
-import { formatWpDate } from '../../services/formatWpDate';
+import { formatWpShortDate } from '../../services/formatWpDate';
+import { ChangeCell, QuietText } from '../../services/tableCells';
 
 const PIE_COLORS = ['var(--color-primary)', 'var(--color-info)', 'var(--color-teal)', 'var(--color-orange)', 'var(--color-pink)', 'var(--color-success)'];
 
@@ -359,35 +361,42 @@ const CrawlerAnalyticsSection = ({
 							/>
 						) : (
 							<>
-								<table className="crawler-table">
-									<thead>
-										<tr>
-											<th>{__('Crawler', 'vulopilot')}</th>
-											<th>{__('Requests', 'vulopilot')}</th>
-											<th>{__('Change', 'vulopilot')}</th>
-											<th>{__('Last seen', 'vulopilot')}</th>
-										</tr>
-									</thead>
-									<tbody>
-										{analytics.top_crawlers.slice(0, 8).map((crawler) => (
-											<tr key={crawler.bot_name}>
-												<td>{crawler.bot_name}</td>
-												<td>{crawler.total.toLocaleString()}</td>
-												<td>
-													<ChangeBadge
-														current={crawler.total}
-														previous={crawler.previous_total}
-													/>
-												</td>
-												<td>
-													{crawler.last_seen_at
-														? formatWpDate(crawler.last_seen_at)
-														: '-'}
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
+								<PlainTable
+									variant="compact"
+									rows={analytics.top_crawlers.slice(0, 8)}
+									rowKey={(crawler) => crawler.bot_name}
+									columns={[
+										{
+											key: 'bot_name',
+											label: __('Crawler', 'vulopilot'),
+											isPrimary: true,
+										},
+										{
+											key: 'total',
+											label: __('Requests', 'vulopilot'),
+											align: 'end',
+											render: ({ total }) => total.toLocaleString(),
+										},
+										{
+											key: 'change',
+											label: __('Change', 'vulopilot'),
+											align: 'end',
+											noWrap: true,
+											render: ({ total, previous_total: previous }) => (
+												<ChangeCell change={pctChange(total, previous)} suffix="%" />
+											),
+										},
+										{
+											key: 'last_seen_at',
+											label: __('Last seen', 'vulopilot'),
+											align: 'end',
+											noWrap: true,
+											render: ({ last_seen_at: lastSeen }) => (
+												<QuietText>{lastSeen ? formatWpShortDate(lastSeen) : '–'}</QuietText>
+											),
+										},
+									]}
+								/>
 								<a
 									className="crawler-view-all-link"
 									href="#recent-crawl-requests"
@@ -425,31 +434,33 @@ const CrawlerAnalyticsSection = ({
 							/>
 						) : (
 							<>
-								<table className="crawler-table">
-									<thead>
-										<tr>
-											<th>{__('Page', 'vulopilot')}</th>
-											<th>{__('Requests', 'vulopilot')}</th>
-											<th>{__('Change', 'vulopilot')}</th>
-										</tr>
-									</thead>
-									<tbody>
-										{analytics.most_crawled_pages.slice(0, 8).map((page) => (
-											<tr key={page.requested_url}>
-												<td className="crawler-table-url">
-													{page.requested_url}
-												</td>
-												<td>{page.total.toLocaleString()}</td>
-												<td>
-													<ChangeBadge
-														current={page.total}
-														previous={page.previous_total}
-													/>
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
+								<PlainTable
+									variant="compact"
+									rows={analytics.most_crawled_pages.slice(0, 8)}
+									rowKey={(page) => page.requested_url}
+									columns={[
+										{
+											key: 'requested_url',
+											label: __('Page', 'vulopilot'),
+											isPrimary: true,
+										},
+										{
+											key: 'total',
+											label: __('Requests', 'vulopilot'),
+											align: 'end',
+											render: ({ total }) => total.toLocaleString(),
+										},
+										{
+											key: 'change',
+											label: __('Change', 'vulopilot'),
+											align: 'end',
+											noWrap: true,
+											render: ({ total, previous_total: previous }) => (
+												<ChangeCell change={pctChange(total, previous)} suffix="%" />
+											),
+										},
+									]}
+								/>
 								<a
 									className="crawler-view-all-link"
 									href="#recent-crawl-requests"

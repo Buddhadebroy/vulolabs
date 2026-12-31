@@ -125,7 +125,6 @@ const AdminDashboard = () => {
 							tabs={tabs}
 							activeIndex={activeIndex}
 							onTabChange={openTab}
-							className="background"
 						/>
 					)}
 				</ColumnComponent>

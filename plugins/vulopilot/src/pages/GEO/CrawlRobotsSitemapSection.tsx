@@ -12,7 +12,6 @@ import {
 	ModuleGuardComponent,
 	NoticeManager,
 	PopupComponent,
-	SectionComponent,
 	TypographyComponent,
 	ProPopupComponent,
 } from '@zyra/components';
@@ -768,11 +767,12 @@ const CrawlRobotsSitemapSection = () => {
 							{blockedFixNotice}
 							<TableCard
 								{...blockedPagesProps}
+								variant="framed"
 								title={__('Blocked pages', 'vulopilot')}
 								description={
 									<>
 										{__('Real pages an AI bot is blocked from crawling right now.', 'vulopilot')}{' '}
-										<TypographyComponent as="strong" variant="desc" color="yellow">
+										<TypographyComponent as="strong" variant="body-md" color="yellow">
 											{sprintf(
 												/* translators: %d: number of blocked URLs. */
 												_n(

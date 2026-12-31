@@ -92,7 +92,6 @@ const GeoTab = () => {
 					categories={GEO_TOPICS}
 					categoryFocus={categoryFocus}
 					title={__('All GEO Findings', 'vulopilot')}
-					titleIcon="tools"
 					desc={__('Every open GEO finding, filterable by priority.', 'vulopilot')}
 					issuesColumnLabel={__('GEO Issues', 'vulopilot')}
 					pageAnalysis={{

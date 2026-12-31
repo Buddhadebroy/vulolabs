@@ -34,7 +34,7 @@ type TableCardQuery = QueryProps;
 /** A status-like categorical dimension a list page wants surfaced as a TableCard status-count pill bar. */
 export interface CategoryFilterConfig {
 	key: string;
-	options: { label: string; value: string }[];
+	options: { label: string; value: string; dot?: string }[];
 }
 
 type ListResponse<T> = T[] | { data?: T[]; total?: number; [key: string]: unknown };
@@ -158,6 +158,7 @@ export const useApiList = <T = Record<string, unknown>>(
 						categoryFilter.options.map((option) => ({
 							value: option.value,
 							label: option.label,
+							dot: option.dot,
 							count: counts[option.value] ?? 0,
 						}))
 					);

@@ -78,7 +78,6 @@ const RecentContentCard = () => {
 					id="content-audit-section"
 					scannerIds={CONTENT_SCANNER_IDS}
 					title={__('Recent Content', 'vulopilot')}
-					titleIcon="edit"
 					desc={__('Your most recently published or updated content.', 'vulopilot')}
 					issuesColumnLabel={__('Content Issues', 'vulopilot')}
 					content={content}

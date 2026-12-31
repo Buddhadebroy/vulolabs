@@ -527,7 +527,7 @@ const RedirectsSection = () => {
 		},
 		created_at: {
 			label: __('Created', 'vulopilot'),
-			flex: '0 0 9.5rem',
+			flex: '0 0 11.5rem',
 			render: (row) => formatWpDate(row.created_at),
 		},
 		actions: {
@@ -710,6 +710,7 @@ const RedirectsSection = () => {
 			<ColumnComponent>
 				<TableCard
 					showMenu={false}
+					variant="framed"
 					title={__('Redirects', 'vulopilot')}
 					description={__('Every real redirect rule you\'ve set up, searchable and filterable.', 'vulopilot')}
 					labels={{
@@ -765,7 +766,7 @@ const RedirectsSection = () => {
 						{
 							label: __('Export CSV', 'vulopilot'),
 							icon: 'export',
-							color: 'border-primary',
+							color: 'secondary',
 							onClick: handleExportCsv,
 						},
 						{

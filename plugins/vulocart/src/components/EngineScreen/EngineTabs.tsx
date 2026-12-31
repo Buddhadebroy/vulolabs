@@ -2,7 +2,7 @@ import { applyFilters } from '@wordpress/hooks';
 import { useEffect, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { EngineScreen, ModuleRequired, type EngineView } from './EngineScreen';
-import { ButtonInput } from '@zyra/components';
+import { TabsComponent } from '@zyra/components';
 
 interface EngineTabsProps {
 	/** The page's own header; the tabs sit under it. */
@@ -54,14 +54,12 @@ export function EngineTabs( { header, views, filterName, view, own = {} }: Engin
 
 	return (
 		<EngineScreen view={ header }>
-			<div className="zyra-tabs vulocart-engine-tabs" role="tablist">
-				{ Object.entries( views ).map( ( [ key, tab ] ) => (
-					<ButtonInput
-						color="tab" key={ key } role="tab" aria-selected={ active === key } className={ active === key ? 'is-active' : '' } onClick={ () => select( key ) }
-						text={ tab.title }
-					/>
-				) ) }
-			</div>
+			<TabsComponent
+				variant="line"
+				tabs={ Object.values( views ).map( ( tab ) => ( { label: tab.title } ) ) }
+				activeIndex={ Object.keys( views ).indexOf( active ) }
+				onTabChange={ ( index ) => select( Object.keys( views )[ index ] ) }
+			/>
 
 			{ /* Remount per tab so one feature's state never leaks into the next. */ }
 			<div key={ active }>{ content || <ModuleRequired view={ views[ active ] } previewKey={ active } /> }</div>

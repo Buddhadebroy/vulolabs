@@ -261,7 +261,7 @@ const AdminDashboard = () => {
 							tabs={tabs}
 							activeIndex={activeIndex}
 							onTabChange={openTab}
-							className="dash-tabs"
+							variant="line"
 							headerExtra={
 								0 === activeIndex && isRunning && periodSwitch
 							}

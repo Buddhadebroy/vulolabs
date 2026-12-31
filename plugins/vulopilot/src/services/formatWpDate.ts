@@ -73,6 +73,10 @@ export const formatWpDay = (value?: string | null): string => {
 	);
 };
 
+/** "Dec 31": month and day only, for a narrow column of recent dates. */
+export const formatWpShortDate = (value?: string | null): string =>
+	value ? formatWithTokens(value, 'MMM D') : '';
+
 /** WordPress time format (`time_format_js`), converted server-side like `date_format_js`. */
 export const formatWpTime = (value?: string | null): string => {
 	if (!value) {

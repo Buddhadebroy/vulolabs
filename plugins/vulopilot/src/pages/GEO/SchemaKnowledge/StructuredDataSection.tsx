@@ -4,7 +4,7 @@ import { scrollToId } from '@zyra/core';
 import {
 	CardComponent,
 	ColumnComponent,
-	ModuleGuardComponent,
+	EntityCellComponent,
 	BadgeComponent,
 	ListComponent,
 } from '@zyra/components';
@@ -74,17 +74,8 @@ const STATUS_CONFIG: Record<
 	{ color: string; icon: string; label: string }
 > = {
 	good: { color: 'green', icon: 'check', label: __('Good', 'vulopilot') },
-	check: { color: 'yellow', icon: 'alarm', label: __('Check', 'vulopilot') },
+	check: { color: 'warning', icon: 'alarm', label: __('Check', 'vulopilot') },
 	problems: { color: 'red', icon: 'error', label: __('Problems', 'vulopilot') },
-};
-
-/**
- * Maps this table's own 3-tier status to the real `badge-{severity}` CSS classes zyra's Table.scss actually defines.
- */
-const STATUS_SEVERITY_CLASS: Record<CoverageStatus, string> = {
-	good: 'resolved',
-	check: 'medium',
-	problems: 'critical',
 };
 
 /** "Structured Data" section of the merged "Schema & Knowledge" tab. */
@@ -155,116 +146,101 @@ const StructuredDataSection = ({ coverage }: StructuredDataSectionProps) => {
 		[selectedRow, schemaFindings]
 	);
 
+	const coverageRows = snapshot?.coverage ?? [];
+
 	return (
 		<>
 			<ColumnComponent grid={8}>
-				<CardComponent
+				<TableCard
 					title={__('Schema Coverage', 'vulopilot')}
-					titleIcon="attachment"
-					id="schema-knowledge-structured-data"
-					desc={__(
+					description={__(
 						'The schema types found on a sample of your live pages, and whether each one has problems.',
 						'vulopilot'
 					)}
-					isLoading={isLoading || undefined}
-				>
-					{!isLoading && !snapshot && (
-						<ModuleGuardComponent
-							icon="info"
-							title={__('Not analyzed yet', 'vulopilot')}
-							desc={__(
-								'Run a scan (the “Run scan” button at the top of the page) and this table fills in with what structured data your real pages output.',
-								'vulopilot'
-							)}
-						/>
-					)}
+					variant="framed"
+					showMenu={false}
+					headers={columns<SchemaCoverageRow>({
+						type: {
+							key: 'type',
+							label: __('Schema type', 'vulopilot'),
+							render: (row) => {
+								const status = STATUS_CONFIG[getRowStatus(withRealProblems(row))];
 
-					{snapshot && (
-						<>
-							{0 === snapshot.coverage.length ? (
-								<div className="desc">
-									{__(
-										'No structured data (JSON-LD) was found on any sampled page.',
-										'vulopilot'
-									)}
-								</div>
-							) : (
-								<TableCard
-									showMenu={false}
-									hideHeader={true}
-									variant="transparent"
-									headers={columns({
-										type: {
-											key: 'type',
-											type: 'info',
-											label: __('Schema type', 'vulopilot'),
-											width: '65%',
-											iconKey: 'typeIcon',
-											descriptionKey: 'meaning',
-											badgesKey: 'statusBadges',
-										},
-										found_on: {
-											label: __('Found on', 'vulopilot'),
-											render: (row: SchemaCoverageRow) =>
-												sprintf(
-													/* translators: %d is how many of the real sampled pages carried this schema type. */
-													_n('%d page', '%d pages', row.found_on, 'vulopilot'),
-													row.found_on
-												),
-										},
-										action: {
-											label: __('Action', 'vulopilot'),
-											// `type: 'more-action'` no longer exists in @zyra/table.
-											type: 'action',
-											actions: [
-												{
-													type: 'button',
-													label: (row: SchemaCoverageRow) =>
-														row.type === selectedRow?.type
-															? __('Showing', 'vulopilot')
-															: __('More Details', 'vulopilot'),
-													color: (row: SchemaCoverageRow) =>
-														row.type === selectedRow?.type
-															? 'text-green'
-															: 'text-primary',
-													icon: (row: SchemaCoverageRow) =>
-														row.type === selectedRow?.type
-															? 'eye'
-															: 'pagination-next-arrow',
-													// The panel is never closed - clicking the row already showing just keeps it open.
-													onClick: handleSelectRow,
-												},
-											],
-										},
-									})}
-									rows={tableRows(snapshot.coverage.map((row) => ({
-										...row,
-										typeIcon: getTypeIcon(row.type),
-										statusBadges: [
-											{
-												text: STATUS_CONFIG[getRowStatus(withRealProblems(row))].label,
-												color: `badge-${STATUS_SEVERITY_CLASS[getRowStatus(withRealProblems(row))]}`,
-											},
-										],
-									})))}
-									ids={snapshot.coverage.map((row) => row.type)}
-									totalRows={snapshot.coverage.length}
-									isLoading={isLoading}
-									activeRowId={selectedRow?.type}
-									// A click anywhere on the row now opens the detail panel too, not just the action cell's own small "More Details" button.
-									onRowClick={(row: Record<string, unknown>) =>
-										handleSelectRow(row as unknown as SchemaCoverageRow)
-									}
-									emptyMessage={__(
-										'No structured data (JSON-LD) was found on any sampled page.',
-										'vulopilot'
-									)}
-								/>
-							)}
-
-						</>
-					)}
-				</CardComponent>
+								return (
+									<EntityCellComponent
+										tile={{ icon: getTypeIcon(row.type) }}
+										title={row.type}
+										badges={
+											<BadgeComponent
+												variant="dot"
+												color={status.color}
+												text={status.label}
+											/>
+										}
+										details={[{ text: row.meaning }]}
+									/>
+								);
+							},
+						},
+						found_on: {
+							label: __('Found on', 'vulopilot'),
+							flex: '0 0 6.5rem',
+							render: (row) =>
+								sprintf(
+									/* translators: %d is how many of the real sampled pages carried this schema type. */
+									_n('%d page', '%d pages', row.found_on, 'vulopilot'),
+									row.found_on
+								),
+						},
+						action: {
+							label: __('Action', 'vulopilot'),
+							type: 'action',
+							align: 'end',
+							flex: '0 0 9rem',
+							actions: [
+								{
+									type: 'button',
+									label: (row) =>
+										row.type === selectedRow?.type
+											? __('Showing', 'vulopilot')
+											: __('More Details', 'vulopilot'),
+									color: (row) =>
+										row.type === selectedRow?.type ? 'primary' : '',
+									// The panel is never closed - clicking the row already showing just keeps it open.
+									onClick: handleSelectRow,
+								},
+							],
+						},
+					})}
+					rows={tableRows(coverageRows)}
+					ids={coverageRows.map((row) => row.type)}
+					totalRows={coverageRows.length}
+					labels={{
+						ofTotal: (total: number) =>
+							sprintf(
+								/* translators: %d: number of schema types. */
+								_n('of %d schema type', 'of %d schema types', total, 'vulopilot'),
+								total
+							),
+					}}
+					isLoading={isLoading}
+					activeRowId={selectedRow?.type}
+					// A click anywhere on the row opens the detail panel too, not just its own button.
+					onRowClick={(row: Record<string, unknown>) =>
+						handleSelectRow(row as unknown as SchemaCoverageRow)
+					}
+					emptyMessage={
+						snapshot
+							? __(
+									'No structured data (JSON-LD) was found on any sampled page.',
+									'vulopilot'
+								)
+							: __(
+									'Not analyzed yet. Run a scan (the “Run scan” button at the top of the page) and this table fills in with what structured data your real pages output.',
+									'vulopilot'
+								)
+					}
+				/>
 			</ColumnComponent>
 
 			<ColumnComponent grid={4}>

@@ -106,10 +106,10 @@ export const useFindingsTable = ({
 
 	/** Every finding status, in display order, for the status-count pill bar. */
 	const statusOptions = [
-		{ label: __('Open', 'vulopilot'), value: 'open' },
-		{ label: __('Resolved', 'vulopilot'), value: 'resolved' },
-		{ label: __('Ignored', 'vulopilot'), value: 'ignored' },
-		{ label: __('Snoozed', 'vulopilot'), value: 'snoozed' },
+		{ label: __('Open', 'vulopilot'), value: 'open', dot: 'red' },
+		{ label: __('Resolved', 'vulopilot'), value: 'resolved', dot: 'green' },
+		{ label: __('Ignored', 'vulopilot'), value: 'ignored', dot: 'gray' },
+		{ label: __('Snoozed', 'vulopilot'), value: 'snoozed', dot: 'yellow' },
 	];
 
 	/** Display labels for the high/medium/low priority buckets. */
