@@ -38,6 +38,8 @@ export interface RawFinding {
 	object_ref: string;
 	/** Real column, already returned by `find_all()`'s own `SELECT *`. */
 	created_at: string;
+	/** Whether this finding's fix is written by AI and spends credits. Missing (an older Pro) counts as AI. */
+	fix_uses_ai?: boolean;
 }
 
 interface FindingsResponse {

@@ -153,7 +153,7 @@ const QUICK_LINKS: { tab: string; icon: string; title: string; desc: string }[] 
 	},
 	{
 		tab: 'aeo',
-		icon: 'ai orange',
+		icon: 'question orange',
 		title: __('AEO', 'vulopilot'),
 		desc: __('Answer-engine readiness checks.', 'vulopilot'),
 	},

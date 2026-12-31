@@ -54,7 +54,7 @@ export interface Finding extends TableRow {
 	/** The real post's own title (`get_the_title()`), added alongside `page` by the same `add_page_field()`. */
 	page_title?: string | null;
 	fix_action_id?: string | null;
-	/** Whether that fix is written by AI and spends credits. */
+	/** Whether that fix is written by AI and spends credits. Missing (an older Pro) counts as AI. */
 	fix_uses_ai?: boolean;
 }
 
@@ -330,11 +330,11 @@ export const useFindingsTable = ({
 				// Always visible, even with no fix handler registered.
 				{
 					label: (row?: Record<string, unknown>) =>
-						row?.fix_uses_ai
+						false !== row?.fix_uses_ai
 							? __('Fix with AI', 'vulopilot')
 							: __('Fix', 'vulopilot'),
 					icon: (row?: Record<string, unknown>) =>
-						row?.fix_uses_ai ? 'ai' : 'tools',
+						false !== row?.fix_uses_ai ? 'ai' : 'tools',
 					onClick: handleFix,
 				},
 			] as any[],

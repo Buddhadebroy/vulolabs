@@ -220,12 +220,12 @@ const SeoSiteWideIssuesTable = ({
 									fixingFindingId ===
 									(row as unknown as RawFinding)?.id
 										? __('Fixing…', 'vulopilot')
-										: row?.fix_uses_ai
+										: false !== (row as unknown as RawFinding)?.fix_uses_ai
 											? __('Fix with AI', 'vulopilot')
 											: __('Fix', 'vulopilot'),
-								icon: (row) => (row?.fix_uses_ai ? 'ai' : 'tools'),
+								icon: (row) => (false !== (row as unknown as RawFinding)?.fix_uses_ai ? 'ai' : 'tools'),
 								showIcon: true,
-								color: (row) => (row?.fix_uses_ai ? 'ai' : 'secondary'),
+								color: (row) => (false !== (row as unknown as RawFinding)?.fix_uses_ai ? 'ai' : 'secondary'),
 								onClick: (row) => {
 									const finding = row as unknown as RawFinding;
 									// Was `onClick: undefined` on the raw `BadgeComponent` badge to disable the click while a fix is already running.

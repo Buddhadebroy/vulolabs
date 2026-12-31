@@ -48,7 +48,7 @@ const tagFor = (group: FindingGroup) => {
 		return undefined;
 	}
 
-	return group.fix_uses_ai
+	return false !== group.fix_uses_ai
 		? { label: __('AI fix', 'vulopilot'), icon: 'ai', tone: 'ai' as const }
 		: { label: __('Auto fix', 'vulopilot'), icon: 'tools' };
 };

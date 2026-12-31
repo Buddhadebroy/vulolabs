@@ -716,11 +716,11 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 									...(hasFix
 										? [
 												{
-													text: group.fix_uses_ai
+													text: false !== group.fix_uses_ai
 														? __('Fix with AI', 'vulopilot')
 														: __('Fix automatically', 'vulopilot'),
-													icon: group.fix_uses_ai ? 'ai' : 'tools',
-													color: group.fix_uses_ai ? 'ai-bg' : 'primary',
+													icon: false !== group.fix_uses_ai ? 'ai' : 'tools',
+													color: false !== group.fix_uses_ai ? 'ai-bg' : 'primary',
 													disabled: isBusy,
 													onClick: handleFix,
 												},

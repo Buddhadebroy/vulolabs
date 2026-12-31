@@ -89,7 +89,7 @@ const NextSteps: React.FC<{
 	};
 
 	const urgent = groups.data.filter(isUrgent);
-	const aiFixable = groups.data.filter((group) => Boolean(group.fix_action_id && group.fix_uses_ai));
+	const aiFixable = groups.data.filter((group) => Boolean(group.fix_action_id && false !== group.fix_uses_ai));
 
 	const showApprovals = 'all' === filter || 'approvals' === filter;
 	let issues: FindingGroup[] = [];
@@ -223,7 +223,7 @@ const NextSteps: React.FC<{
 								),
 								href,
 								link:
-									group.fix_action_id && group.fix_uses_ai
+									group.fix_action_id && false !== group.fix_uses_ai
 										? { label: __('Fix with AI', 'vulopilot'), href, icon: 'ai', primary: true, tone: 'ai' as const }
 										: { label: group.fix_action_id ? __('Fix', 'vulopilot') : __('Review', 'vulopilot'), href },
 							};
