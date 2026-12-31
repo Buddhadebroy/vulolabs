@@ -259,9 +259,8 @@ const Verification = () => {
 								className={buttonConfig.class}
 								onClick={buttonConfig.action}
 								disabled={buttonConfig.disabled}
-							>
-								{buttonConfig.text}
-							</ButtonInput>
+								text={buttonConfig.text}
+							/>
 						</div>
 					</div>
 				);
@@ -281,9 +280,8 @@ const Verification = () => {
 					<ButtonInput color="none"
 						className="alert-close"
 						onClick={() => setStatusMessage(null)}
-					>
-						×
-					</ButtonInput>
+						text="×"
+					/>
 				</div>
 			)}
 

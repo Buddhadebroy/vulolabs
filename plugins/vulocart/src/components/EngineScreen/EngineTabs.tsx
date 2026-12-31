@@ -56,9 +56,10 @@ export function EngineTabs( { header, views, filterName, view, own = {} }: Engin
 		<EngineScreen view={ header }>
 			<div className="vulocart-engine-tabs" role="tablist">
 				{ Object.entries( views ).map( ( [ key, tab ] ) => (
-					<ButtonInput color="none" key={ key } role="tab" aria-selected={ active === key } className={ active === key ? 'is-active' : '' } onClick={ () => select( key ) }>
-						{ tab.title }
-					</ButtonInput>
+					<ButtonInput
+						color="none" key={ key } role="tab" aria-selected={ active === key } className={ active === key ? 'is-active' : '' } onClick={ () => select( key ) }
+						text={ tab.title }
+					/>
 				) ) }
 			</div>
 

@@ -124,9 +124,7 @@ const ToolTile = ({ icon, tone, title, onClick }: { icon: string; tone: Tone; ti
 	);
 
 	return onClick ? (
-		<ButtonInput color="none" className="wtool" onClick={onClick}>
-			{inner}
-		</ButtonInput>
+		<ButtonInput color="none" className="wtool" onClick={onClick} text={inner} />
 	) : (
 		<div className="wtool">{inner}</div>
 	);

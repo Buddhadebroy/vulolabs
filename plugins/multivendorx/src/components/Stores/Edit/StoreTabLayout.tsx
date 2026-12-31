@@ -320,9 +320,8 @@ const StoreTabLayout = ({
 													: undefined
 											}
 											onClick={() => jumpTo(index)}
-										>
-											{section.title}
-										</ButtonInput>
+											text={section.title}
+										/>
 									</li>
 								))}
 							</ul>

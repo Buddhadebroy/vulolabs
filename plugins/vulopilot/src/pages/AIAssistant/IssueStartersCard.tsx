@@ -67,10 +67,9 @@ const IssueStartersCard: React.FC<{
 									__('Ask AI about %s', 'vulopilot'),
 									group.label
 								)}
-							>
-								<i className="adminfont-ai" aria-hidden="true" />
-								{__('Ask', 'vulopilot')}
-							</ButtonInput>
+								icon="ai"
+								text={__('Ask', 'vulopilot')}
+							/>
 						),
 					}))}
 				/>

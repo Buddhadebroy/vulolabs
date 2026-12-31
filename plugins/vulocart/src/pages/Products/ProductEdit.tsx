@@ -1528,9 +1528,8 @@ export function ProductEdit( { id }: ProductEditProps ) {
 											setShowTypeMenu( false );
 											bringBackTypeStep();
 										} }
-									>
-										{ __( 'Back to "What are you selling?"', 'vulocart' ) }
-									</ButtonInput>
+										text={ __( 'Back to "What are you selling?"', 'vulocart' ) }
+									/>
 								) }
 							</section>
 						) }

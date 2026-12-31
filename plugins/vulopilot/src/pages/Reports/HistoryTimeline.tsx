@@ -252,13 +252,14 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 							})}
 						{run.checks.length > withIssues.length && !showClear.includes(run.key) && (
 							<li className="hist-checks-more">
-								<ButtonInput color="none" onClick={() => setShowClear((current) => [...current, run.key])}>
-									{sprintf(
+								<ButtonInput
+									color="none" onClick={() => setShowClear((current) => [...current, run.key])}
+									text={sprintf(
 										/* translators: %d: number of checks that found nothing. */
 										_n('Show %d clear check', 'Show %d clear checks', run.checks.length - withIssues.length, 'vulopilot'),
 										run.checks.length - withIssues.length
 									)}
-								</ButtonInput>
+								/>
 							</li>
 						)}
 					</ul>
@@ -281,9 +282,10 @@ const HistoryTimeline = ({ rows, total, selectedRow, onSelectRow, isLoadingMore,
 			))}
 
 			{rows.length < total && (
-				<ButtonInput color="secondary" className="hist-more pill" onClick={onLoadMore} disabled={isLoadingMore}>
-					{isLoadingMore ? __('Loading…', 'vulopilot') : __('Show older', 'vulopilot')}
-				</ButtonInput>
+				<ButtonInput
+					color="secondary" className="hist-more pill" onClick={onLoadMore} disabled={isLoadingMore}
+					text={isLoadingMore ? __('Loading…', 'vulopilot') : __('Show older', 'vulopilot')}
+				/>
 			)}
 		</div>
 	);

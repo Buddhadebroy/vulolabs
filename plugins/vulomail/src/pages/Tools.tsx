@@ -120,9 +120,8 @@ const CheckRow = ({ check }: { check: Check }) => (
 						event.preventDefault();
 						follow(check.action);
 					}}
-				>
-					{check.action.label}
-				</ButtonInput>
+					text={check.action.label}
+				/>
 			)}
 			<span className="check-chevron" aria-hidden="true" />
 		</summary>

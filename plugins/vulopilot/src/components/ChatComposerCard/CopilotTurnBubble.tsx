@@ -63,9 +63,7 @@ const CopilotTurnBubble: React.FC<CopilotTurnBubbleProps> = ({
 		{quickReplies && quickReplies.length > 0 && onQuickReply && (
 			<div className="chat-choices">
 				{quickReplies.map((option) => (
-					<ButtonInput color="none" key={option} onClick={() => onQuickReply(option)}>
-						{option}
-					</ButtonInput>
+					<ButtonInput color="none" key={option} onClick={() => onQuickReply(option)} text={option} />
 				))}
 			</div>
 		)}

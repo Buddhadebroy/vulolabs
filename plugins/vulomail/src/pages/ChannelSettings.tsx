@@ -573,25 +573,22 @@ const ChannelSettings = ({
 						<ButtonInput color="none"
 							className="zyra-chip-link is-accent"
 							onClick={() => setEditing({ connection: item })}
-						>
-							{__('Finish setup', 'vulomail')}
-						</ButtonInput>
+							text={__('Finish setup', 'vulomail')}
+						/>
 					)}
 					{usable && !isPrimary && (
 						<ButtonInput color="none"
 							className={`zyra-chip-link${primaryWorks ? '' : ' is-accent'}`}
 							onClick={() => makePrimary(item)}
-						>
-							{__('Make primary', 'vulomail')}
-						</ButtonInput>
+							text={__('Make primary', 'vulomail')}
+						/>
 					)}
 					{usable && !isPrimary && !isBackup && primaryWorks && (
 						<ButtonInput color="none"
 							className="zyra-chip-link"
 							onClick={() => useAsBackup(item)}
-						>
-							{__('Use as backup', 'vulomail')}
-						</ButtonInput>
+							text={__('Use as backup', 'vulomail')}
+						/>
 					)}
 					{isBackup && (
 						<ButtonInput color="none"
@@ -610,9 +607,8 @@ const ChannelSettings = ({
 									)
 								);
 							}}
-						>
-							{__('Remove backup', 'vulomail')}
-						</ButtonInput>
+							text={__('Remove backup', 'vulomail')}
+						/>
 					)}
 				</div>
 				<div className="set-conn-actions">
@@ -920,8 +916,7 @@ const ChannelSettings = ({
 									<ButtonInput color="none"
 										className="zyra-chip-link is-accent"
 										onClick={() => setEditing({})}
-									>
-										{isEmail
+										text={isEmail
 											? __(
 													'Add backup connection',
 													'vulomail'
@@ -930,7 +925,7 @@ const ChannelSettings = ({
 													'Add backup gateway',
 													'vulomail'
 												)}
-									</ButtonInput>
+									/>
 								</div>
 							</li>
 						)}

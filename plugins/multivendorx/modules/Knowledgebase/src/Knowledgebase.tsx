@@ -557,9 +557,8 @@ export const KnowledgeBase: React.FC = () => {
 											setValidationErrors({});
 											setAddEntry(true);
 										}}
-									>
-										{__('Add an article', 'dc-woocommerce-multi-vendor')}
-									</ButtonInput>
+										text={__('Add an article', 'dc-woocommerce-multi-vendor')}
+									/>
 								</>
 							),
 							note: __(

@@ -723,12 +723,11 @@ export const Announcements: React.FC = () => {
 											setValidationErrors({});
 											setAddAnnouncements(true);
 										}}
-									>
-										{__(
+										text={__(
 											'Add an announcement',
 											'dc-woocommerce-multi-vendor'
 										)}
-									</ButtonInput>
+									/>
 								</>
 							),
 							note: __(

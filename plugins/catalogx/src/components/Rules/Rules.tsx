@@ -262,9 +262,8 @@ const Rules = () => {
                                     onClick={() =>
                                         tableProps.setAddingNewRule(true)
                                     }
-                                >
-                                    {__('Add the first rule', 'woocommerce-catalog-enquiry')}
-                                </ButtonInput>
+                                    text={__('Add the first rule', 'woocommerce-catalog-enquiry')}
+                                />
                             ) : null,
                             note: __(
                                 'A preview with sample rules. Yours show here once you add them.',

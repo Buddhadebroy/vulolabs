@@ -314,9 +314,8 @@ const SpmvProducts: React.FC = () => {
 											pageIndex === i ? 'active' : ''
 										}`}
 										onClick={() => setPageIndex(i)}
-									>
-										{i + 1}
-									</ButtonInput>
+										text={i + 1}
+									/>
 								))}
 							</div>
 

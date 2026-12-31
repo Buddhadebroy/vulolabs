@@ -226,10 +226,9 @@ const DashboardTab: React.FC<object> = () => {
 					<ButtonInput
 						color="primary"
 						onClick={() => setProPopupOpen(true)}
-					>
-						<i className="adminfont-pro-tag" aria-hidden="true" />
-						{__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
-					</ButtonInput>
+						icon="pro-tag"
+						text={__('Upgrade to Pro', 'woocommerce-product-stock-alert')}
+					/>
 				</span>
 			}
 		>

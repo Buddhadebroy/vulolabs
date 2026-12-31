@@ -172,9 +172,7 @@ export function TermPicker( { label, noun, plural, options, value, onChange, onC
 					<ul className="vulocart-term-list" role="listbox" aria-label={ sprintf( /* translators: %s: noun. */ __( 'Available %s', 'vulocart' ), noun ) }>
 						{ matches.map( ( option ) => (
 							<li key={ option.value }>
-								<ButtonInput color="none" onClick={ () => choose( option.value ) }>
-									{ plain( option.label ) }
-								</ButtonInput>
+								<ButtonInput color="none" onClick={ () => choose( option.value ) } text={ plain( option.label ) } />
 							</li>
 						) ) }
 

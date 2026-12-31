@@ -133,10 +133,10 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 		<div className="vulocart-price-add">
 			{ types.length > 1 ? (
 				<>
-					<ButtonInput color="text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) }>
-						<i className="adminfont-plus" aria-hidden="true" />
-						{ label }
-					</ButtonInput>
+					<ButtonInput
+						color="text-primary" aria-haspopup="menu" aria-expanded={ addOpen } onClick={ () => setAddOpen( ! addOpen ) } icon="plus" iconPosition="left"
+						text={ label }
+					/>
 					{ addOpen && (
 						<ul className="vulocart-status-menu vulocart-price-menu vulocart-price-add-menu" role="menu">
 							{ types.map( ( type ) => (
@@ -349,25 +349,29 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 										<ul className="vulocart-status-menu vulocart-price-menu" role="menu">
 											{ ! price.is_default && (
 												<li>
-													<ButtonInput color="none" role="menuitem" onClick={ () => makeDefault( price.id ) }>
-														{ __( 'Make default', 'vulocart' ) }
-													</ButtonInput>
+													<ButtonInput
+														color="none" role="menuitem" onClick={ () => makeDefault( price.id ) }
+														text={ __( 'Make default', 'vulocart' ) }
+													/>
 												</li>
 											) }
 											<li>
-												<ButtonInput color="none" role="menuitem" onClick={ () => duplicate( price.id ) }>
-													{ __( 'Duplicate', 'vulocart' ) }
-												</ButtonInput>
+												<ButtonInput
+													color="none" role="menuitem" onClick={ () => duplicate( price.id ) }
+													text={ __( 'Duplicate', 'vulocart' ) }
+												/>
 											</li>
 											<li>
-												<ButtonInput color="none" role="menuitem" onClick={ () => toggleActive( price.id ) }>
-													{ price.active ? __( 'Deactivate', 'vulocart' ) : __( 'Activate', 'vulocart' ) }
-												</ButtonInput>
+												<ButtonInput
+													color="none" role="menuitem" onClick={ () => toggleActive( price.id ) }
+													text={ price.active ? __( 'Deactivate', 'vulocart' ) : __( 'Activate', 'vulocart' ) }
+												/>
 											</li>
 											<li>
-												<ButtonInput color="none" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }>
-													{ __( 'Delete', 'vulocart' ) }
-												</ButtonInput>
+												<ButtonInput
+													color="none" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }
+													text={ __( 'Delete', 'vulocart' ) }
+												/>
 											</li>
 										</ul>
 									) }

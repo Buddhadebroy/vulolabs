@@ -320,22 +320,25 @@ export function OrderAdd() {
 											<td>{ formatMoney( line.unit_price ?? 0, line.currency ) }</td>
 											<td>
 												<div className="vulocart-order-add-stepper">
-													<ButtonInput color="none" aria-label={ __( 'Decrease quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity - 1 ) }>
-														−
-													</ButtonInput>
+													<ButtonInput
+														color="none" aria-label={ __( 'Decrease quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity - 1 ) }
+														text="−"
+													/>
 													<span>{ line.quantity }</span>
-													<ButtonInput color="none" aria-label={ __( 'Increase quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity + 1 ) }>
-														+
-													</ButtonInput>
+													<ButtonInput
+														color="none" aria-label={ __( 'Increase quantity', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, line.quantity + 1 ) }
+														text="+"
+													/>
 												</div>
 											</td>
 											<td>
 												{ formatMoney( ( line.unit_price ?? 0 ) * line.quantity, line.currency ) }
 											</td>
 											<td>
-												<ButtonInput color="quiet-danger" className="vulocart-order-add-remove icon" aria-label={ __( 'Remove item', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, 0 ) }>
-													×
-												</ButtonInput>
+												<ButtonInput
+													color="quiet-danger" className="vulocart-order-add-remove icon" aria-label={ __( 'Remove item', 'vulocart' ) } onClick={ () => setQuantity( line.product_id, 0 ) }
+													text="×"
+												/>
 											</td>
 										</tr>
 									) ) }
@@ -366,9 +369,10 @@ export function OrderAdd() {
 									<p className="vulocart-order-customer-name">{ linkedCustomer.name || linkedCustomer.email }</p>
 									<span className="vulocart-order-customer-email">{ linkedCustomer.email }</span>
 								</div>
-								<ButtonInput color="quiet-danger" className="vulocart-order-add-remove icon" aria-label={ __( 'Use a different customer', 'vulocart' ) } onClick={ clearCustomer }>
-									×
-								</ButtonInput>
+								<ButtonInput
+									color="quiet-danger" className="vulocart-order-add-remove icon" aria-label={ __( 'Use a different customer', 'vulocart' ) } onClick={ clearCustomer }
+									text="×"
+								/>
 							</div>
 						) : (
 							<>
@@ -423,9 +427,10 @@ export function OrderAdd() {
 							{ tags.map( ( tag ) => (
 								<span key={ tag } className="vulocart-order-tag">
 									{ tag }
-									<ButtonInput color="none" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => setTags( tags.filter( ( t ) => t !== tag ) ) }>
-										×
-									</ButtonInput>
+									<ButtonInput
+										color="none" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => setTags( tags.filter( ( t ) => t !== tag ) ) }
+										text="×"
+									/>
 								</span>
 							) ) }
 						</div>

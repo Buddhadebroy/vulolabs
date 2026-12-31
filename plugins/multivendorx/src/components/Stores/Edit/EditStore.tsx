@@ -359,18 +359,16 @@ const EditStore = () => {
 					<ButtonInput
 						color="secondary"
 						onClick={() => runUploader(key)}
-					>
-						{data?.[key]
+						text={data?.[key]
 							? __('Replace', 'dc-woocommerce-multi-vendor')
 							: __('Upload', 'dc-woocommerce-multi-vendor')}
-					</ButtonInput>
+					/>
 					{data?.[key] && (
 						<ButtonInput color="none"
 							className="store-more is-danger"
 							onClick={() => removeImage(key)}
-						>
-							{__('Remove', 'dc-woocommerce-multi-vendor')}
-						</ButtonInput>
+							text={__('Remove', 'dc-woocommerce-multi-vendor')}
+						/>
 					)}
 				</span>
 			</div>
@@ -812,13 +810,12 @@ const EditStore = () => {
 																)
 															)
 														}
-													>
-														{
+														text={
 															data
 																.primary_owner_info
 																.display_name
 														}
-													</ButtonInput>
+													/>
 												</span>
 											</li>
 										)}
@@ -917,9 +914,8 @@ const EditStore = () => {
 																onClick={
 																	figure.onClick
 																}
-															>
-																{inner}
-															</ButtonInput>
+																text={inner}
+															/>
 														)}
 													{!figure.href &&
 														!figure.onClick && (

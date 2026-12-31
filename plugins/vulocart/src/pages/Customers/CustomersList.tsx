@@ -468,9 +468,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 						<>
 					{ savedViews.map( ( view ) => (
 						<span key={ view.name } className={ `vulocart-saved-view-chip${ activeSaved === view.name ? ' is-active' : '' }` }>
-							<ButtonInput color="none" onClick={ () => chooseView( view.params.view, view ) }>
-								{ view.name }
-							</ButtonInput>
+							<ButtonInput color="none" onClick={ () => chooseView( view.params.view, view ) } text={ view.name } />
 							<i role="button" tabIndex={0} onKeyDown={onKeyActivate} className="adminfont-close-delete" aria-label={ __( 'Delete saved view', 'vulocart' ) } onClick={ () => deleteSavedView( view.name ) } />
 						</span>
 					) ) }

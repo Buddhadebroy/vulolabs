@@ -98,9 +98,7 @@ function SampleCheckout() {
 			title={ __( 'Checkout protection', 'vulocart' ) }
 			desc={ __( 'Every order is scored for fraud risk as it is placed.', 'vulocart' ) }
 			actions={
-				<ButtonInput color="text-primary" tabIndex={ -1 }>
-					{ __( 'Review all', 'vulocart' ) }
-				</ButtonInput>
+				<ButtonInput color="text-primary" tabIndex={ -1 } text={ __( 'Review all', 'vulocart' ) } />
 			}
 		>
 			<div className="vulocart-ai-stats">
@@ -156,9 +154,7 @@ function SampleSearch() {
 			<span className="vulocart-ai-note">{ __( '128 products searchable by meaning.', 'vulocart' ) }</span>
 			<div className="vulocart-ai-row">
 				<SearchComponent variant="full" readOnly tabIndex={ -1 } label={ __( 'Smart search', 'vulocart' ) } value={ __( 'something to keep coffee hot on a hike', 'vulocart' ) } />
-				<ButtonInput color="secondary" tabIndex={ -1 }>
-					{ __( 'Try', 'vulocart' ) }
-				</ButtonInput>
+				<ButtonInput color="secondary" tabIndex={ -1 } text={ __( 'Try', 'vulocart' ) } />
 			</div>
 			<ul className="vulocart-ai-list">
 				{ results.map( ( [ title, price, match ] ) => (

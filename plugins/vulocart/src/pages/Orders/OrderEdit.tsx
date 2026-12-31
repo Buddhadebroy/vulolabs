@@ -337,10 +337,10 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			} }
 		>
 			{ prefill && (
-				<ButtonInput color="link" className="addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) }>
-					<i className="adminfont-copy" aria-hidden="true" />
-					{ prefillLabel }
-				</ButtonInput>
+				<ButtonInput
+					color="link" className="addr-copy" onClick={ () => setAddress( { ...empty, ...prefill } ) } icon="copy"
+					text={ prefillLabel }
+				/>
 			) }
 
 			<div className="addr-grid">
@@ -394,12 +394,11 @@ function InlineAddress( { label, prefill, prefillLabel, onSave }: { label: strin
 			) }
 
 			<div className="addr-actions">
-				<ButtonInput type="submit" color="primary" disabled={ saving }>
-					{ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
-				</ButtonInput>
-				<ButtonInput color="secondary" onClick={ close }>
-					{ __( 'Cancel', 'vulocart' ) }
-				</ButtonInput>
+				<ButtonInput
+					type="submit" color="primary" disabled={ saving }
+					text={ saving ? __( 'Saving…', 'vulocart' ) : __( 'Save address', 'vulocart' ) }
+				/>
+				<ButtonInput color="secondary" onClick={ close } text={ __( 'Cancel', 'vulocart' ) } />
 			</div>
 		</form>
 	);
@@ -435,12 +434,14 @@ function TrackingForm( { initial, submitLabel, hint, onSave, onCancel }: { initi
 				{ field( 'url', __( 'Tracking link', 'vulocart' ), { placeholder: 'https://', type: 'url', wide: true } ) }
 			</div>
 			<div className="addr-actions">
-				<ButtonInput type="submit" color="primary" disabled={ saving }>
-					{ saving ? __( 'Saving…', 'vulocart' ) : submitLabel }
-				</ButtonInput>
-				<ButtonInput color="secondary" onClick={ onCancel } disabled={ saving }>
-					{ __( 'Cancel', 'vulocart' ) }
-				</ButtonInput>
+				<ButtonInput
+					type="submit" color="primary" disabled={ saving }
+					text={ saving ? __( 'Saving…', 'vulocart' ) : submitLabel }
+				/>
+				<ButtonInput
+					color="secondary" onClick={ onCancel } disabled={ saving }
+					text={ __( 'Cancel', 'vulocart' ) }
+				/>
 			</div>
 		</form>
 	);
@@ -1311,9 +1312,10 @@ export function OrderEdit( { id }: OrderEditProps ) {
 								{ order.tags.map( ( tag ) => (
 									<span key={ tag } className="vulocart-order-tag">
 										{ tag }
-										<ButtonInput color="none" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => saveTags( order.tags.filter( ( t ) => t !== tag ) ) }>
-											×
-										</ButtonInput>
+										<ButtonInput
+											color="none" aria-label={ sprintf( /* translators: %s: tag. */ __( 'Remove %s', 'vulocart' ), tag ) } onClick={ () => saveTags( order.tags.filter( ( t ) => t !== tag ) ) }
+											text="×"
+										/>
 									</span>
 								) ) }
 							</div>

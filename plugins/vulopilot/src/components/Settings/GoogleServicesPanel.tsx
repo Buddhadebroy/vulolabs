@@ -148,13 +148,12 @@ const GoogleServiceCard = ( {
 					</ButtonInput>
 					{ isMenuOpen && (
 						<div className="gsc-service-menu-dropdown">
-							<ButtonInput color="none" onClick={ onTest }>
-								{ __( 'Test connection', 'vulopilot' ) }
-							</ButtonInput>
+							<ButtonInput color="none" onClick={ onTest } text={ __( 'Test connection', 'vulopilot' ) } />
 							{ isConnected && (
-								<ButtonInput color="none" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }>
-									{ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
-								</ButtonInput>
+								<ButtonInput
+									color="none" className="is-destructive" onClick={ onDisconnect } disabled={ isDisconnecting }
+									text={ isDisconnecting ? __( 'Disconnecting…', 'vulopilot' ) : __( 'Disconnect', 'vulopilot' ) }
+								/>
 							) }
 						</div>
 					) }

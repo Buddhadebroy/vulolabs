@@ -319,9 +319,8 @@ const ProductCategorysection = ({ product, setProduct, setErrorMsg }) => {
 							<ButtonInput
 								onClick={resetSelection}
 								color="danger"
-							>
-								{__('Reset', 'dc-woocommerce-multi-vendor')}
-							</ButtonInput>
+								text={__('Reset', 'dc-woocommerce-multi-vendor')}
+							/>
 						)}
 					</div>
 

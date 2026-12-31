@@ -64,9 +64,10 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 			<div className="mbox" role="dialog" aria-modal="true" aria-label={ title } tabIndex={ -1 } ref={ box }>
 				<div className="mhead">
 					<b>{ title }</b>
-					<ButtonInput color="none" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }>
-						×
-					</ButtonInput>
+					<ButtonInput
+						color="none" className="x" aria-label={ __( 'Close', 'vulocart' ) } onClick={ onClose }
+						text="×"
+					/>
 				</div>
 				<div className="mbody">
 					<div className="pick-grid">
@@ -95,9 +96,10 @@ export function ImagePicker( { title, images, current, extra, upload, onPick, on
 				</div>
 				<div className="mfoot">
 					{ null !== current && (
-						<ButtonInput color="secondary" className="is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }>
-							{ __( 'Remove image', 'vulocart' ) }
-						</ButtonInput>
+						<ButtonInput
+							color="secondary" className="is-small" style={ { marginRight: 'auto' } } onClick={ () => onPick( null, false ) }
+							text={ __( 'Remove image', 'vulocart' ) }
+						/>
 					) }
 					<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Cancel', 'vulocart' ), color: 'secondary', className: 'is-small', onClick: onClose } ] } />
 					<ButtonInput wrapperClass="is-inline" buttons={ [ { text: __( 'Use image', 'vulocart' ), className: 'is-small', onClick: () => onPick( chosen, !! extra && all ), disabled: null === chosen } ] } />

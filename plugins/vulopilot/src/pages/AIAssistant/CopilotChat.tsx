@@ -232,9 +232,8 @@ const CopilotChat = ({
 								<ButtonInput color="none"
 									key={option.value}
 									onClick={() => guided.answerStep(option)}
-								>
-									{option.label}
-								</ButtonInput>
+									text={option.label}
+								/>
 							))}
 						</div>
 					)}
@@ -268,9 +267,8 @@ const CopilotChat = ({
 							<ButtonInput color="none"
 								type="submit"
 								disabled={'' === otherAnswer.trim()}
-							>
-								{__('Answer', 'vulopilot')}
-							</ButtonInput>
+								text={__('Answer', 'vulopilot')}
+							/>
 						</form>
 					)}
 				</>
@@ -293,9 +291,8 @@ const CopilotChat = ({
 					<ButtonInput color="none"
 						className="chat-cancel"
 						onClick={guided.cancelFlow}
-					>
-						{__('Cancel', 'vulopilot')}
-					</ButtonInput>
+						text={__('Cancel', 'vulopilot')}
+					/>
 				</div>
 			</div>
 		);

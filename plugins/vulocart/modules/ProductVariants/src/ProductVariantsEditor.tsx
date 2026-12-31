@@ -724,9 +724,8 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 										onPick: ( id ) => updateOption( option.id, ( o ) => ( { ...o, values: o.values.map( ( v ) => ( v.id === value.id ? { ...v, imageId: id } : v ) ) } ), false ),
 									} )
 								}
-							>
-								+
-							</ButtonInput>
+								text="+"
+							/>
 						) }
 						<input
 							className="vlabel"
@@ -742,9 +741,8 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 								updateOption( option.id, ( o ) => ( { ...o, values: o.values.filter( ( v ) => v.id !== value.id ) } ) );
 								focusSoon( `#vadd-${ option.id }` );
 							} }
-						>
-							×
-						</ButtonInput>
+							text="×"
+						/>
 					</div>
 				) ) }
 			</div>
@@ -873,9 +871,8 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							title={ __( 'Sale price, SKU & more', 'vulocart' ) }
 							aria-expanded={ isOpen }
 							onClick={ () => setState( { open: isOpen ? s.open.filter( ( k ) => k !== key ) : [ ...s.open, key ] } ) }
-						>
-							▾
-						</ButtonInput>
+							text="▾"
+						/>
 					</td>
 				</tr>
 				{ isOpen && (
@@ -1151,9 +1148,10 @@ export function ProductVariantsEditor( { context }: { context: EditorContext } )
 							{ __( 'Quick add:', 'vulocart' ) }
 						</span>
 						{ presets.map( ( preset ) => (
-							<ButtonInput key={ preset.name } color="secondary" className="pill" onClick={ () => addOption( preset ) }>
-								{ preset.label }
-							</ButtonInput>
+							<ButtonInput
+								key={ preset.name } color="secondary" className="pill" onClick={ () => addOption( preset ) }
+								text={ preset.label }
+							/>
 						) ) }
 					</div>
 				</div>

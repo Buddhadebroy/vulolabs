@@ -373,9 +373,10 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 									] }
 								/>
 								{ editingId && (
-									<ButtonInput color="none" className="vulocart-term-more" onClick={ closeForm }>
-										{ __( 'Cancel', 'vulocart' ) }
-									</ButtonInput>
+									<ButtonInput
+										color="none" className="vulocart-term-more" onClick={ closeForm }
+										text={ __( 'Cancel', 'vulocart' ) }
+									/>
 								) }
 							</div>
 						</CardComponent>

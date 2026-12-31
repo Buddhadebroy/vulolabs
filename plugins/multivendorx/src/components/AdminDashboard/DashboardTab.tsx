@@ -292,10 +292,9 @@ const DashboardTab: React.FC<DashboardTabProps> = ({ days, onStage }) => {
 					<ButtonInput
 						color="primary"
 						onClick={() => setProPopupOpen(true)}
-					>
-						<i className="adminfont-pro-tag" aria-hidden="true" />
-						{__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
-					</ButtonInput>
+						icon="pro-tag"
+						text={__('Upgrade to Pro', 'dc-woocommerce-multi-vendor')}
+					/>
 				</span>
 			}
 		>

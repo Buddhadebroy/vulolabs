@@ -728,11 +728,10 @@ const EmailTemplates = () => {
 									onClick={() =>
 										setEnabled(items, 0 === onCount)
 									}
-								>
-									{0 === onCount
+									text={0 === onCount
 										? __('Turn all on', 'vulomail')
 										: __('Turn all off', 'vulomail')}
-								</ButtonInput>
+								/>
 							</header>
 							<ul>
 								{items.map((row: EmailTemplateRow) => {
@@ -776,9 +775,8 @@ const EmailTemplates = () => {
 											<ButtonInput color="none"
 												className="vulomail-emails-edit"
 												onClick={() => openEditor(row)}
-											>
-												{__('Customise', 'vulomail')}
-											</ButtonInput>
+												text={__('Customise', 'vulomail')}
+											/>
 										</li>
 									);
 								})}

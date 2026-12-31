@@ -308,9 +308,10 @@ const ContentAssistant = () => {
 							placeholder={isLoadingPages ? __('Loading pages…', 'vulopilot') : __('Search for a page…', 'vulopilot')}
 							disabled={isSending || isLoadingPages}
 						/>
-						<ButtonInput color="none" className="chat-cancel" onClick={startOver}>
-							{__('Cancel', 'vulopilot')}
-						</ButtonInput>
+						<ButtonInput
+							color="none" className="chat-cancel" onClick={startOver}
+							text={__('Cancel', 'vulopilot')}
+						/>
 					</div>
 				) : (
 					<div className={`composer-box${isSending ? ' is-locked' : ''}`}>

@@ -488,8 +488,7 @@ const Logs = () => {
 													onClick={() =>
 														openDetail(row)
 													}
-												>
-													{'sms' === row.channel
+													text={'sms' === row.channel
 														? __(
 																'Text message',
 																'vulomail'
@@ -499,7 +498,7 @@ const Logs = () => {
 																'(no subject)',
 																'vulomail'
 															)}
-												</ButtonInput>
+												/>
 												<span className="vulomail-log-secondary">
 													{sprintf(
 														/* translators: %s: recipient addresses or numbers. */

@@ -270,9 +270,8 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 									<ButtonInput color="none"
 										className="zyra-locked-button"
 										onClick={onAddStore}
-									>
-										{__('Add a store', 'dc-woocommerce-multi-vendor')}
-									</ButtonInput>
+										text={__('Add a store', 'dc-woocommerce-multi-vendor')}
+									/>
 								)}
 								<a
 									className="zyra-locked-link"

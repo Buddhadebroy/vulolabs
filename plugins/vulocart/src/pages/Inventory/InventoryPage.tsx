@@ -167,13 +167,15 @@ export function StockAdjust( { item, onClose, onSaved }: { item: InventoryItem; 
 				<div className="vulocart-qe-field">
 					<span>{ __( 'Units in stock', 'vulocart' ) }</span>
 					<div className="vulocart-inv-stepper">
-						<ButtonInput color="none" aria-label={ __( 'Decrease', 'vulocart' ) } onClick={ () => step( -1 ) } disabled={ '' === quantity || Number( quantity ) <= 0 }>
-							−
-						</ButtonInput>
+						<ButtonInput
+							color="none" aria-label={ __( 'Decrease', 'vulocart' ) } onClick={ () => step( -1 ) } disabled={ '' === quantity || Number( quantity ) <= 0 }
+							text="−"
+						/>
 						<input aria-label={ __( 'Quantity', 'vulocart' ) } type="number" min={ 0 } value={ quantity } placeholder="0" onChange={ ( event ) => setQuantity( event.target.value ) } />
-						<ButtonInput color="none" aria-label={ __( 'Increase', 'vulocart' ) } onClick={ () => step( 1 ) }>
-							+
-						</ButtonInput>
+						<ButtonInput
+							color="none" aria-label={ __( 'Increase', 'vulocart' ) } onClick={ () => step( 1 ) }
+							text="+"
+						/>
 					</div>
 				</div>
 

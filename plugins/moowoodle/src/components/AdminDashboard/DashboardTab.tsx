@@ -278,10 +278,9 @@ const DashboardTab: React.FC<object> = () => {
 					<ButtonInput
 						color="primary"
 						onClick={() => setProPopupOpen(true)}
-					>
-						<i className="adminfont-pro-tag" aria-hidden="true" />
-						{__('Upgrade to Pro', 'moowoodle')}
-					</ButtonInput>
+						icon="pro-tag"
+						text={__('Upgrade to Pro', 'moowoodle')}
+					/>
 				</span>
 			}
 		>

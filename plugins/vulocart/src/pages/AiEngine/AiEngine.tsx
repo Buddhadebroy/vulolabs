@@ -87,14 +87,14 @@ function SampleSlot( { tool }: { tool: AiTool } ) {
 			</div>
 			<div className="vulocart-ai-sample-cta">
 				<span className="vulocart-ai-sample-tag">{ __( 'Sample data', 'vulocart' ) }</span>
-				<ButtonInput color="primary" disabled={ busy } onClick={ activate }>
-					<i className="adminfont-ai" aria-hidden="true" />{ ' ' }
-					{ busy
+				<ButtonInput
+					color="primary" disabled={ busy } onClick={ activate } icon="ai"
+					text={ busy
 						? __( 'Turning on…', 'vulocart' )
 						: moduleName
 						? sprintf( /* translators: %s: module name. */ __( 'Turn on %s', 'vulocart' ), moduleName )
 						: __( 'Turn on', 'vulocart' ) }
-				</ButtonInput>
+				/>
 				{ failed && <span className="vulocart-ai-sample-error">{ __( 'Could not turn this on. Try again from Settings → Modules.', 'vulocart' ) }</span> }
 			</div>
 		</section>
