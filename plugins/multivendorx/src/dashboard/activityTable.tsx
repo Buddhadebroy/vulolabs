@@ -66,6 +66,10 @@ const ActivitiesTable = (React.FC = () => {
 			isLoading={isLoading}
 			onQueryUpdate={doRefreshTableData}
 			showMenu={false}
+			emptyState={{
+				icon: 'recent',
+				title: __('No activity yet', 'dc-woocommerce-multi-vendor'),
+			}}
 		/>
 	);
 });

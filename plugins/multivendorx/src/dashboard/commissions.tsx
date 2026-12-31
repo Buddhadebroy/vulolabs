@@ -390,6 +390,10 @@ const StoreCommission: React.FC = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'commission',
+					title: __('No commissions yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 
 			{modalCommission && (

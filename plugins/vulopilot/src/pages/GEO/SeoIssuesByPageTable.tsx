@@ -218,7 +218,9 @@ const SeoIssuesByPageTable = ({
 			<>
 				<SectionComponent variant="list" title={heading.title} desc={heading.description} />
 				<ModuleGuardComponent
-					icon="check"
+					variant="cards"
+					tone="success"
+					icon="page1"
 					title={__('Nothing here right now', 'vulopilot')}
 					desc={
 						!isAnyFilterActive
@@ -392,6 +394,7 @@ const SeoIssuesByPageTable = ({
 						)
 					: __('No pages or posts match this filter.', 'vulopilot')
 			}
+			emptyState={{ icon: 'page1' }}
 		/>
 	);
 };

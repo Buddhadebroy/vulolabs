@@ -355,6 +355,10 @@ const Transactions: React.FC = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'wallet',
+					title: __('No transactions yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 
 			{modalTransaction && (

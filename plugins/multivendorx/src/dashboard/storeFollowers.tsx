@@ -82,6 +82,10 @@ const StoreFollower: React.FC = () => {
 				showMenu={false}
 				onQueryUpdate={doRefreshTableData}
 				format={multivendorxAppLocalizer.date_format}
+				emptyState={{
+					icon: 'follow-store',
+					title: __('No followers yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</>
 	);

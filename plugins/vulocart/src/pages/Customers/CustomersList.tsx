@@ -503,7 +503,7 @@ export function CustomersList( { adding = false }: { adding?: boolean } ) {
 					emptyState={
 						0 === categoryCounts.find( ( count ) => 'all' === count.value )?.count
 							? {
-									icon: 'customer-service',
+									icon: 'user-circle',
 									title: __( 'No customers yet', 'vulocart' ),
 									description: __( 'Everyone who buys from you gets a profile here, with their orders and addresses.', 'vulocart' ),
 									actions: [ { label: __( 'Add customer', 'vulocart' ), icon: 'plus', onClick: () => setIsAdding( true ), primary: true } ],

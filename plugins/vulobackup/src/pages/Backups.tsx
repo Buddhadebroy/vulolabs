@@ -322,7 +322,11 @@ const Backups = () => {
 								]}
 								isLoading={isLoading}
 								onQueryUpdate={onQueryUpdate}
-								emptyMessage={__('There are no backups yet. Select "Back up now" to make the first one.', 'vulobackup')}
+								emptyState={{
+									icon: 'database',
+									title: __('No backups yet', 'vulobackup'),
+									description: __('Select "Back up now" to make the first one.', 'vulobackup'),
+								}}
 							/>
 						)}
 					</CardComponent>

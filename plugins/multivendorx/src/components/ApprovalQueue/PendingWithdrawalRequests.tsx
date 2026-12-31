@@ -225,6 +225,10 @@ const PendingWithdrawal: React.FC<object> = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'withdraw',
+					title: __('No withdrawals waiting for approval', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</ListGate>
 	);

@@ -268,6 +268,7 @@ const InspectorSection = ({
 							'No inspectable pages/products found on this site yet.',
 							'vulopilot'
 						)}
+						emptyState={{ icon: 'preview' }}
 					/>
 				</CardComponent>
 			</ColumnComponent>

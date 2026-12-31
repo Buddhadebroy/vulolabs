@@ -271,7 +271,7 @@ const Rules = () => {
                             ),
                         }}
                     >
-                        <TableCard {...tableProps} />
+                        <TableCard {...tableProps} emptyState={{ icon: 'rules', title: __('No rules yet', 'woocommerce-catalog-enquiry') }} />
                         {tableProps.popup}
                     </ListGate>
                 </ColumnComponent>

@@ -603,6 +603,10 @@ const ProductReport: React.FC = () => {
 							thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 							currencyPosition: multivendorxAppLocalizer.currency_position,
 						}}
+						emptyState={{
+							icon: 'bar-chart',
+							title: __('No products to report yet', 'dc-woocommerce-multi-vendor'),
+						}}
 					/>
 				</CardComponent>
 			</ContainerComponent>

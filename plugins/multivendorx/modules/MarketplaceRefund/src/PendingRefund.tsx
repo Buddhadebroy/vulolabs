@@ -400,6 +400,10 @@ const PendingRefund: React.FC<object> = () => {
 						thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 						currencyPosition: multivendorxAppLocalizer.currency_position,
 					}}
+					emptyState={{
+						icon: 'marketplace-refund',
+						title: __('No refund requests yet', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ListGate>
 			<PopupComponent

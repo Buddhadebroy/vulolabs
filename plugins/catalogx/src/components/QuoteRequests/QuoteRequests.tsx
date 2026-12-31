@@ -229,7 +229,7 @@ const QuoteRequests = () => {
                             ),
                         }}
                     >
-                        <TableCard {...tableProps} />
+                        <TableCard {...tableProps} emptyState={{ icon: 'quote', title: __('No quotes yet', 'woocommerce-catalog-enquiry') }} />
                         {tableProps.openMailPopup && tableProps.sendMail}
                     </ListGate>
                 </ColumnComponent>

@@ -229,6 +229,10 @@ const OrderReport: React.FC = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'report',
+					title: __('No orders to report yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</>
 	);

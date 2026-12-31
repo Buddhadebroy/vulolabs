@@ -1059,10 +1059,11 @@ const BrokenLinksSection = () => {
 											(query.filter?.status as StatusFilter) ?? 'all'
 										);
 									}}
-									emptyMessage={__(
-										'No broken links or images found yet. Turn on these checks under Settings > Scanning > SEO and Content > Images . After this "Run a scan" from Dashboard page to find any issues.',
-										'vulopilot'
-									)}
+									emptyState={{
+										icon: 'broken-link',
+										title: __('No broken links or images found yet', 'vulopilot'),
+										description: __('Turn on these checks under Settings > Scanning > SEO and Content > Images, then run a scan from the Dashboard page.', 'vulopilot'),
+									}}
 								/>
 							)}
 						</CardComponent>

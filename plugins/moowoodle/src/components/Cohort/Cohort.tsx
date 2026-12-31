@@ -178,7 +178,7 @@ const Cohort: React.FC = () => {
 								{sampleTable}
 							</LockedPreview>
 						) : (
-							<TableCard {...tableProps} />
+							<TableCard {...tableProps} emptyState={{ icon: 'cohort', title: __('No cohorts yet', 'moowoodle') }} />
 						)
 					) : (
 						<LockedPreview

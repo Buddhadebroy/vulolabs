@@ -229,17 +229,21 @@ const StructuredDataSection = ({ coverage }: StructuredDataSectionProps) => {
 					onRowClick={(row: Record<string, unknown>) =>
 						handleSelectRow(row as unknown as SchemaCoverageRow)
 					}
-					emptyMessage={
-						snapshot
+					emptyState={{
+						icon: 'coding',
+						title: snapshot
+							? __('No structured data found', 'vulopilot')
+							: __('Not analyzed yet', 'vulopilot'),
+						description: snapshot
 							? __(
-									'No structured data (JSON-LD) was found on any sampled page.',
+									'None of the sampled pages output structured data (JSON-LD).',
 									'vulopilot'
 								)
 							: __(
-									'Not analyzed yet. Run a scan (the “Run scan” button at the top of the page) and this table fills in with what structured data your real pages output.',
+									'Run a scan (the “Run scan” button at the top of the page) and this table fills in with what structured data your real pages output.',
 									'vulopilot'
-								)
-					}
+								),
+					}}
 				/>
 			</ColumnComponent>
 

@@ -49,7 +49,7 @@ export function ZonesPage() {
 			path="/shipping/zones"
 			singular={ __( 'Zone', 'vulocart' ) }
 			plural={ __( 'Zones', 'vulocart' ) }
-			icon="shipping"
+			icon="geo-location"
 			emptyDesc={ __( 'Add a shipping zone (the countries and regions you ship to), then give it rates under Shipping rates.', 'vulocart' ) }
 			deleteMessage={ __( 'Delete this zone? Every rate under it is removed too.', 'vulocart' ) }
 			searchText={ ( row ) => `${ row.name } ${ row.countries.join( ' ' ) } ${ row.countries.map( countryName ).join( ' ' ) } ${ row.regions.map( regionLabel ).join( ' ' ) }` }

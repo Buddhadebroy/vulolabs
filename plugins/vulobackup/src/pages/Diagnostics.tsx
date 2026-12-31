@@ -165,6 +165,7 @@ const Diagnostics = () => {
 							isLoading={isLoading}
 							onQueryUpdate={onQueryUpdate}
 							emptyMessage={__('Nothing has been recorded yet.', 'vulobackup')}
+							emptyState={{ icon: 'monitoring' }}
 						/>
 					</CardComponent>
 				</ColumnComponent>

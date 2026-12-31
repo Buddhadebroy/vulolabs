@@ -452,6 +452,7 @@ export function ResourceList< T extends ResourceRow >( props: ResourceListProps<
 				<CardComponent>
 					{ /* The page header already has the Add button; only a list inside a Settings tab needs its own. */ }
 					<ModuleGuardComponent
+						variant="cards"
 						icon={ icon }
 						title={ `${ __( 'No', 'vulocart' ) } ${ plural.toLowerCase() } ${ __( 'yet', 'vulocart' ) }` }
 						desc={ emptyDesc }

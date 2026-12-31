@@ -343,6 +343,10 @@ const PendingProducts: React.FC<object> = () => {
 						thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 						currencyPosition: multivendorxAppLocalizer.currency_position,
 					}}
+					emptyState={{
+						icon: 'add-product',
+						title: __('No products waiting for review', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ListGate>
 			{/* Reject Product Popup */}

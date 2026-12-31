@@ -240,6 +240,10 @@ const MCPConnection = () => {
 						hideHeader={false}
 						rows={appPasswords}
 						totalRows={appPasswords.length}
+						emptyState={{
+							icon: 'vpn-key',
+							title: __('No application passwords yet', 'dc-woocommerce-multi-vendor'),
+						}}
 					/>
 				)}
 			</FormGroupWrapperComponent>

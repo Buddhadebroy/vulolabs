@@ -240,6 +240,10 @@ const RefundedOrderReport: React.FC = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'refund',
+					title: __('No refunded orders', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</>
 	);

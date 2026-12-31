@@ -83,6 +83,10 @@ const AnnouncementsTable = (React.FC = () => {
 				onQueryUpdate={doRefreshTableData}
 				format={multivendorxAppLocalizer.date_format}
 				showMenu={false}
+				emptyState={{
+					icon: 'announcement',
+					title: __('No announcements yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</>
 	);

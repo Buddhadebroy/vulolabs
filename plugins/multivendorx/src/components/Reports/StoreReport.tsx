@@ -375,6 +375,10 @@ const StoreReport: React.FC = () => {
 							thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 							currencyPosition: multivendorxAppLocalizer.currency_position,
 						}}
+						emptyState={{
+							icon: 'store-analytics',
+							title: __('No stores to report yet', 'dc-woocommerce-multi-vendor'),
+						}}
 					/>
 				</CardComponent>
 			</ContainerComponent>

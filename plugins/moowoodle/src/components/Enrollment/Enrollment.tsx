@@ -218,7 +218,7 @@ const Enrollment: React.FC = () => {
 							</LockedPreview>
 						) : (
 							<>
-								<TableCard {...tableProps} />
+								<TableCard {...tableProps} emptyState={{ icon: 'classroom-enrollment', title: __('No enrollments yet', 'moowoodle') }} />
 								{tableProps.popup}
 							</>
 						)

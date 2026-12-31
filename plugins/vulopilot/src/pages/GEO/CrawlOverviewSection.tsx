@@ -193,6 +193,7 @@ const CrawlOverviewSection = () => {
 							isLoading={isLoading}
 							onQueryUpdate={onQueryUpdate}
 							emptyMessage={__('No AI crawler visits detected yet.', 'vulopilot')}
+							emptyState={{ icon: 'monitoring' }}
 						/>
 					</div>
 				</>

@@ -1,5 +1,10 @@
 import { __ } from '@wordpress/i18n';
-import { CardComponent, ListComponent, BadgeComponent } from '@zyra/components';
+import {
+	CardComponent,
+	ListComponent,
+	BadgeComponent,
+	EmptyStateComponent,
+} from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import AiCopilotGuard from '../../components/AiCopilotGuard';
 import { formatAffected } from '../../components/Issues/issuesTypes';
@@ -74,13 +79,18 @@ const GeoFixTheseFirstCard = ({
 			}
 		>
 			{!isLoading && 0 === topRows.length ? (
-				<div className="desc">
-					{emptyMessage ||
+				<EmptyStateComponent
+					variant="cards"
+					tone="success"
+					icon="resolve"
+					title={
+						emptyMessage ||
 						__(
 							'No open GEO findings right now - nothing to fix.',
 							'vulopilot'
-						)}
-				</div>
+						)
+					}
+				/>
 			) : (
 				<ListComponent
 					className="mini-card report geo-fix-first-list"

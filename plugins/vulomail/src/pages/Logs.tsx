@@ -655,6 +655,7 @@ const Logs = () => {
 											'vulomail'
 										)
 							}
+							emptyState={{ icon: 'mail' }}
 						/>
 					)}
 				</div>

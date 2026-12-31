@@ -447,7 +447,7 @@ const SeoTitlesPanel = () => {
 										SEPARATOR_OPTIONS.find((option) => option.char === separator)?.value ??
 										'pipe'
 									}
-									size={10}
+									size={8}
 									options={SEPARATOR_OPTIONS}
 									isClearable={false}
 									onChange={(value) => {

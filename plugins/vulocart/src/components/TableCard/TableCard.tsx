@@ -16,7 +16,15 @@ type BulkAction = NonNullable< ZyraProps[ 'bulkActions' ] >[ number ] & { group?
 export type EmptyAction = { label: string; href?: string; onClick?: () => void; primary?: boolean; icon?: string };
 
 /** What a list shows when it has nothing at all yet (not when a search or filter hides everything). */
-export type EmptyState = { title: string; description?: string; icon?: string; actions?: EmptyAction[] };
+export type EmptyState = {
+	/** Left out: the list's `emptyMessage`. */
+	title?: string;
+	description?: string;
+	icon?: string;
+	/** `success` when an empty list is good news. */
+	tone?: 'neutral' | 'success';
+	actions?: EmptyAction[];
+};
 
 /** Wording for every list: short, sentence case, translatable. */
 const LABELS: TableLabels = {
@@ -169,7 +177,8 @@ export function TableCard( {
 				emptyState={
 					empty && {
 						icon: empty.icon,
-						title: empty.title,
+						tone: empty.tone,
+						title: empty.title ?? emptyMessage,
 						description: empty.description,
 						action: empty.actions?.length ? <EmptyButtons actions={ empty.actions } /> : undefined,
 					}

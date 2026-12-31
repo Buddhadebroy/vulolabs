@@ -253,6 +253,7 @@ const SeoSiteWideIssuesTable = ({
 				totalRows={visibleFindings.length}
 				isLoading={isLoading}
 				emptyMessage={__('No site-wide issues match this filter.', 'vulopilot')}
+				emptyState={{ icon: 'website' }}
 			/>
 
 			<PopupComponent

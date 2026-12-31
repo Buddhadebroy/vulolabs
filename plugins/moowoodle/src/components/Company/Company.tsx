@@ -179,7 +179,7 @@ const Company: React.FC = () => {
 								{sampleTable}
 							</LockedPreview>
 						) : (
-							<TableCard {...tableProps} />
+							<TableCard {...tableProps} emptyState={{ icon: 'user-network-icon', title: __('No companies yet', 'moowoodle') }} />
 						)
 					) : (
 						<LockedPreview

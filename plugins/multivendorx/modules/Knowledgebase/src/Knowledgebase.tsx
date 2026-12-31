@@ -586,6 +586,10 @@ export const KnowledgeBase: React.FC = () => {
 								handleBulkAction(action, selectedIds);
 							}}
 							format={multivendorxAppLocalizer.date_format}
+							emptyState={{
+								icon: 'knowledgebase',
+								title: __('No articles yet', 'dc-woocommerce-multi-vendor'),
+							}}
 						/>
 					</ListGate>
 				</ColumnComponent>

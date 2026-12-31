@@ -337,7 +337,7 @@ const Course: React.FC = () => {
 							/>
 						</LockedPreview>
 					) : (
-						<TableCard {...tableProps} />
+						<TableCard {...tableProps} emptyState={{ icon: 'knowledgebase', title: __('No courses yet', 'moowoodle') }} />
 					)}
 				</ColumnComponent>
 			</ContainerComponent>

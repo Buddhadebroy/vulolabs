@@ -673,7 +673,8 @@ const SlowPagesTab = () => {
 
 				{0 === filteredRows.length ? (
 					<ModuleGuardComponent
-						icon="document"
+						variant="cards"
+						icon="speed"
 						title={__('No pages found', 'vulopilot')}
 						desc={
 							0 === rows.length
@@ -834,6 +835,7 @@ const SlowPagesTab = () => {
 							setSearchTerm(query.searchValue ?? '');
 							setPageTypeFilter(query.filter?.page_type ?? '');
 						}}
+						emptyState={{ icon: 'speed' }}
 					/>
 				)}
 			</ColumnComponent>

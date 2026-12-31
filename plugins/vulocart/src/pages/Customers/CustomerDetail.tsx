@@ -5,7 +5,7 @@ import { applyFilters } from '@wordpress/hooks';
 import type { ReactNode } from 'react';
 import axios from 'axios';
 import { getApiLink } from '@zyra/core';
-import { AvatarComponent, CardComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
+import { AvatarComponent, CardComponent, EmptyStateComponent, FormGroupWrapperComponent, FormGroupComponent, PopupComponent } from '@zyra/components';
 import { TextInput, TextAreaInput, ButtonInput } from '@zyra/inputs';
 import { showErrorToast, errorMessageOf } from '../../services/rest-errors';
 import { formatWpDate, formatWpDateTime } from '../../services/formatWpDate';
@@ -349,13 +349,9 @@ export function CustomerDetail( { id }: { id: number } ) {
 						desc={ sprintf( /* translators: %d: number of orders. */ __( '%d orders placed.', 'vulocart' ), orders.length ) }
 					>
 						{ 0 === orders.length ? (
-							<div className="table-empty is-compact">
-								<span className="table-empty-icon" aria-hidden="true">
-									<i className="adminfont-cart" />
-								</span>
-								<p className="table-empty-title">{ __( 'No orders yet', 'vulocart' ) }</p>
-								<p className="table-empty-desc">{ __( 'Their orders show up here, newest first.', 'vulocart' ) }</p>
-							</div>
+							<EmptyStateComponent variant="cards" icon="order" title={ __( 'No orders yet', 'vulocart' ) }>
+								{ __( 'Their orders show up here, newest first.', 'vulocart' ) }
+							</EmptyStateComponent>
 						) : (
 							<table className="vulocart-customer-orders-table">
 								<thead>

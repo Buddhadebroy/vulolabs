@@ -850,6 +850,10 @@ const AddOrder = () => {
 										headers={tableHeaders}
 										rows={tableRows}
 										showMenu={false}
+										emptyState={{
+											icon: 'product-addon',
+											title: __('No products added yet', 'dc-woocommerce-multi-vendor'),
+										}}
 									/>
 
 									<div className="total-summary">
@@ -980,6 +984,10 @@ const AddOrder = () => {
 											rows={taxRateRows}
 											ids={rowIds}
 											showMenu={false}
+											emptyState={{
+												icon: 'dollar',
+												title: __('No tax rates found', 'dc-woocommerce-multi-vendor'),
+											}}
 										/>
 
 										<ButtonInput

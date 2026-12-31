@@ -792,6 +792,7 @@ const Forms = () => {
 								isLoading={isLoading}
 								onQueryUpdate={onQueryUpdate}
 								emptyMessage={__('No forms match.', 'vuloform')}
+								emptyState={{ icon: 'form' }}
 							/>
 						)}
 					</div>

@@ -6,7 +6,6 @@ import { AnalyticsComponent, CardComponent, ModuleGuardComponent } from '@zyra/c
 import { ToggleInput } from '@zyra/inputs';
 import ScoreTrendArea, { TrendHead } from '../../components/ScoreTrendArea/ScoreTrendArea';
 import { nonceHeaders } from './seoIssuesShared';
-import './WhatShouldIFixFirst.scss';
 import type { PeriodDays } from './types';
 
 interface TrendPoint {

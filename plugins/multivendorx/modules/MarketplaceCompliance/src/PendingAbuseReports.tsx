@@ -274,6 +274,10 @@ const PendingReportAbuse: React.FC<object> = () => {
 					ids={rowIds}
 					filters={filters}
 					format={multivendorxAppLocalizer.date_format}
+					emptyState={{
+						icon: 'report-abuse',
+						title: __('No abuse reports', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ListGate>
 			<PopupComponent

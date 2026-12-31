@@ -173,7 +173,9 @@ const CommerceIssuesTable = ({
 			<ColumnComponent grid={8}>
 				{0 === tabGroups.length ? (
 					<ModuleGuardComponent
-						icon="check"
+						variant="cards"
+						tone="success"
+						icon="woocommerce"
 						title={__('Nothing here right now', 'vulopilot')}
 						desc={__(
 							'No WooCommerce findings in this tab right now.',
@@ -253,6 +255,7 @@ const CommerceIssuesTable = ({
 							'No WooCommerce findings in this tab right now.',
 							'vulopilot'
 						)}
+						emptyState={{ icon: 'woocommerce' }}
 					/>
 				)}
 			</ColumnComponent>

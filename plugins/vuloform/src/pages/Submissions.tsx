@@ -803,6 +803,7 @@ const Submissions = () => {
 									'No submissions match. Try another tab, filter or search.',
 									'vuloform'
 								)}
+								emptyState={{ icon: 'file-submission' }}
 							/>
 						)}
 					</div>

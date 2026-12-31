@@ -9,6 +9,7 @@ import {
 	ColumnComponent,
 	ContainerComponent,
 	ModuleGuardComponent,
+	TrendIndicatorComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
 import { PlainTable } from '@zyra/table';
@@ -42,13 +43,9 @@ const pctChange = (current: number, previous: number): number | null => {
 
 const ChangeBadge = ({ current, previous }: { current: number; previous: number }) => {
 	const change = pctChange(current, previous);
-	if (null === change) {
-		return;
-	}
-	return (
-		<span className={`crawler-change ${change >= 0 ? 'is-up' : 'is-down'}`}>
-			{change >= 0 ? '↑' : '↓'} {Math.abs(change)}%
-		</span>
+
+	return null === change ? null : (
+		<TrendIndicatorComponent value={change} decimals={0} showSign={false} />
 	);
 };
 
@@ -352,7 +349,8 @@ const CrawlerAnalyticsSection = ({
 					>
 						{0 === analytics.top_crawlers.length ? (
 							<ModuleGuardComponent
-								icon="info"
+								variant="cards"
+								icon="user-network-icon"
 								title={__('No AI crawler visits yet', 'vulopilot')}
 								desc={__(
 									'AI crawler activity will show up here once detected.',
@@ -425,7 +423,8 @@ const CrawlerAnalyticsSection = ({
 					>
 						{0 === analytics.most_crawled_pages.length ? (
 							<ModuleGuardComponent
-								icon="info"
+								variant="cards"
+								icon="web-page-website"
 								title={__('No AI crawler visits yet', 'vulopilot')}
 								desc={__(
 									'AI crawler activity will show up here once detected.',

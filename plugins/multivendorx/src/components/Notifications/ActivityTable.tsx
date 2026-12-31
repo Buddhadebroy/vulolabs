@@ -82,6 +82,10 @@ const ActivityTable = (React.FC = () => {
 					onQueryUpdate={doRefreshTableData}
 					format={multivendorxAppLocalizer.date_format}
 					showMenu={false}
+					emptyState={{
+						icon: 'recent',
+						title: __('No activity yet', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ColumnComponent>
 		</ContainerComponent>

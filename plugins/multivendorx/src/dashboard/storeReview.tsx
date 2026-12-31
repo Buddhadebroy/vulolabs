@@ -264,6 +264,10 @@ const StoreReview: React.FC = () => {
 				search={{}}
 				filters={filters}
 				format={multivendorxAppLocalizer.date_format}
+				emptyState={{
+					icon: 'store-review',
+					title: __('No store reviews yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 			{selectedReview && (
 				<PopupComponent

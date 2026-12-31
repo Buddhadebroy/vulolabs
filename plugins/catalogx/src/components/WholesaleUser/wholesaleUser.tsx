@@ -182,7 +182,7 @@ const WholesaleUser = () => {
 							),
 						}}
 					>
-						<TableCard {...tableProps} />
+						<TableCard {...tableProps} emptyState={{ icon: 'wholesale', title: __('No wholesale users yet', 'woocommerce-catalog-enquiry') }} />
 						{tableProps.selectedRow && tableProps.viewWholesaleDetails}
 					</ListGate>
 				</ColumnComponent>

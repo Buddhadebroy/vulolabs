@@ -80,6 +80,10 @@ const LatestReview: React.FC<LatestReviewProps> = ({ store_id }) => {
 			onQueryUpdate={doRefreshTableData}
 			showMenu={false}
 			format={multivendorxAppLocalizer.date_format}
+			emptyState={{
+				icon: 'store-review',
+				title: __('No store reviews yet', 'dc-woocommerce-multi-vendor'),
+			}}
 		/>
 	);
 };

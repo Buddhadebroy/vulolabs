@@ -66,48 +66,8 @@
 	.header-col.sortable[aria-sort] .sort-icon {
 		opacity: 1;
 	}
-	// Empty and no-results: centred, with room to breathe.
-	.admin-column.empty-table {
-		padding: 3rem 1rem;
-	}
 }
 // ---- Empty lists: what to do next ----
-.table-empty {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	max-width: 30rem;
-	margin: 0 auto;
-	padding: 1.5rem 1rem;
-	text-align: center;
-	font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-	white-space: normal;
-}
-.table-empty-icon {
-	display: grid;
-	place-items: center;
-	width: 3rem;
-	height: 3rem;
-	margin-bottom: 0.875rem;
-	border-radius: $border-radius-lg;
-	background: color-mix(in srgb, $theme-color 6%, $background-white);
-	color: $theme-color;
-	font-size: 1.25rem;
-}
-.table-empty .table-empty-title {
-	margin: 0;
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.4;
-	color: $text-color;
-	overflow-wrap: anywhere;
-}
-.table-empty .table-empty-desc {
-	margin: 0.25rem 0 0;
-	font-size: 0.875rem;
-	line-height: 1.5;
-	color: $sub-text-color;
-}
 .table-empty-buttons {
 	display: flex;
 	flex-wrap: wrap;

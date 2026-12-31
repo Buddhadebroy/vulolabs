@@ -789,10 +789,11 @@ const RedirectsSection = () => {
 							(query.filter?.status as StatusFilter) ?? 'all'
 						);
 					}}
-					emptyMessage={__(
-						'No redirects yet - add one, or convert an entry from the 404s tab.',
-						'vulopilot'
-					)}
+					emptyState={{
+						icon: 'redirect-url',
+						title: __('No redirects yet', 'vulopilot'),
+						description: __('Add one, or convert an entry from the 404s tab.', 'vulopilot'),
+					}}
 				/>
 
 				<PopupComponent

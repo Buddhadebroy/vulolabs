@@ -563,6 +563,10 @@ const Commission: React.FC = () => {
 							buttonActions={buttonActions}
 							bulkActions={[]}
 							onSelectCsvDownloadApply={downloadCommissionsCSV}
+							emptyState={{
+								icon: 'commission',
+								title: __('No commissions yet', 'dc-woocommerce-multi-vendor'),
+							}}
 						/>
 					</ListGate>
 				</ColumnComponent>

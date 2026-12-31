@@ -290,6 +290,10 @@ const CustomerQuestions: React.FC = () => {
 				filters={filters}
 				format={multivendorxAppLocalizer.date_format}
 				showMenu={false}
+				emptyState={{
+					icon: 'customer-queries',
+					title: __('No questions yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 			{selectedQueries && (
 				<PopupComponent

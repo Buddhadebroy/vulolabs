@@ -510,6 +510,7 @@ const Orders: React.FC = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{ icon: 'order', title: __('No orders yet', 'dc-woocommerce-multi-vendor') }}
 			/>
 
 			<PopupComponent

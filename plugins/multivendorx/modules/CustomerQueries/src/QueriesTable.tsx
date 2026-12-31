@@ -434,6 +434,10 @@ const Queries: React.FC = () => {
 					categoryCounts={categoryCounts}
 					filters={filters}
 					format={multivendorxAppLocalizer.date_format}
+					emptyState={{
+						icon: 'customer-queries',
+						title: __('No questions yet', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ListGate>
 			{selectedQueries && (

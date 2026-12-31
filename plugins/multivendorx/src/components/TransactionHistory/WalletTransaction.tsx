@@ -570,6 +570,10 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 				categoryCounts={categoryCounts}
 				bulkActions={[]}
 				onSelectCsvDownloadApply={downloadTransactionCSV}
+				emptyState={{
+					icon: 'wallet',
+					title: __('No transactions yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</ListGate>
 	);

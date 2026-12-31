@@ -416,7 +416,7 @@ export function TermsPage( { routeSegment, headerTitle, headerDescription, heade
 									terms.length
 										? undefined
 										: {
-												icon: 'category',
+												icon: headerIcon,
 												title: sprintf(
 													/* translators: %s: plural title, e.g. Categories. */
 													__( 'No %s yet', 'vulocart' ),

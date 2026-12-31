@@ -372,24 +372,25 @@ const NotFoundLogSection = () => {
 								{ label: __('Dismiss', 'vulopilot'), value: 'dismiss' },
 							]}
 							onBulkActionApply={handleBulkActionApply}
-							emptyMessage={
-								<>
-									{__(
-										'No 404s logged yet - turn on "Log 404s" in ',
-										'vulopilot'
-									)}
-									<a
-										href={`${vulopilotAppLocalizer.admin_url}#&tab=settings&subtab=seo-content`}
-										className="not-found-settings-link"
-									>
-										{__('Settings → Scanning → SEO', 'vulopilot')}
-									</a>
-									{__(
-										' to start tracking missing-page visits.',
-										'vulopilot'
-									)}
-								</>
-							}
+							emptyState={{
+								icon: 'page',
+								title: __('No 404s logged yet', 'vulopilot'),
+								description: (
+									<>
+										{__('Turn on "Log 404s" in ', 'vulopilot')}
+										<a
+											href={`${vulopilotAppLocalizer.admin_url}#&tab=settings&subtab=seo-content`}
+											className="not-found-settings-link"
+										>
+											{__('Settings → Scanning → SEO', 'vulopilot')}
+										</a>
+										{__(
+											' to start tracking missing-page visits.',
+											'vulopilot'
+										)}
+									</>
+								),
+							}}
 						/>
 					)}
 				</CardComponent>

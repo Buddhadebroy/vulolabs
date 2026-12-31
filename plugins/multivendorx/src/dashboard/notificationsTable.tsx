@@ -74,6 +74,10 @@ const NotificationsTable = (React.FC = () => {
 			isLoading={isLoading}
 			onQueryUpdate={doRefreshTableData}
 			showMenu={false}
+			emptyState={{
+				icon: 'notification',
+				title: __('No notifications yet', 'dc-woocommerce-multi-vendor'),
+			}}
 		/>
 	);
 });

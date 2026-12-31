@@ -779,6 +779,8 @@ const Dashboard: React.FC = () => {
 							/>
 						) : (
 							<ModuleGuardComponent
+								variant="cards"
+								icon="order"
 								title={__(
 									'Ready to receive your first order!',
 									'dc-woocommerce-multi-vendor'
@@ -814,6 +816,8 @@ const Dashboard: React.FC = () => {
 							/>
 						) : (
 							<ModuleGuardComponent
+								variant="cards"
+								icon="progress"
 								title={__(
 									'Start selling to discover your top products!',
 									'dc-woocommerce-multi-vendor'

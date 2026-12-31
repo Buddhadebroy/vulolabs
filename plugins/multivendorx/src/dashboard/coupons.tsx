@@ -980,6 +980,10 @@ const AllCoupon: React.FC = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'coupon',
+					title: __('No coupons yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</>
 	);

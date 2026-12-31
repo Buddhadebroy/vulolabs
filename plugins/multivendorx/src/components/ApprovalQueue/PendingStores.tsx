@@ -273,6 +273,10 @@ const PendingStores: React.FC<object> = () => {
 					}}
 					filters={filters}
 					format={multivendorxAppLocalizer.date_format}
+					emptyState={{
+						icon: 'approval',
+						title: __('No stores waiting for approval', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ListGate>
 

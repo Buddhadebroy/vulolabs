@@ -755,6 +755,10 @@ export const Announcements: React.FC = () => {
 								handleBulkAction(action, selectedIds);
 							}}
 							format={multivendorxAppLocalizer.date_format}
+							emptyState={{
+								icon: 'announcement',
+								title: __('No announcements yet', 'dc-woocommerce-multi-vendor'),
+							}}
 						/>
 					</ListGate>
 				</ColumnComponent>

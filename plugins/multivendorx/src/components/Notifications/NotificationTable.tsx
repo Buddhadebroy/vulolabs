@@ -92,6 +92,10 @@ const NotificationTable = (React.FC = () => {
 					onQueryUpdate={doRefreshTableData}
 					format={multivendorxAppLocalizer.date_format}
 					showMenu={false}
+					emptyState={{
+						icon: 'notification',
+						title: __('No notifications yet', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ColumnComponent>
 		</ContainerComponent>

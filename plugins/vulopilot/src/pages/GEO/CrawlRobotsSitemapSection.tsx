@@ -576,6 +576,7 @@ const CrawlRobotsSitemapSection = () => {
 											title={__('Robots.txt Issues', 'vulopilot')}
 											description={__('Whether robots.txt is reachable and not accidentally blocking every crawler.', 'vulopilot')}
 											bulkActions={[]}
+											emptyState={{ icon: 'document' }}
 										/>
 									</>
 								)}
@@ -656,6 +657,7 @@ const CrawlRobotsSitemapSection = () => {
 												'vulopilot'
 											)}
 											bulkActions={[]}
+											emptyState={{ icon: 'txt' }}
 										/>
 									</>
 								)}
@@ -786,6 +788,7 @@ const CrawlRobotsSitemapSection = () => {
 										</TypographyComponent>
 									</>
 								}
+								emptyState={{ icon: 'eye-blocked' }}
 							/>
 						</>
 					)}

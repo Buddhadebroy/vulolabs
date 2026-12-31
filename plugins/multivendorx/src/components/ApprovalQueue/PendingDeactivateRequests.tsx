@@ -192,6 +192,10 @@ const PendingDeactivateRequests: React.FC<object> = () => {
 				onQueryUpdate={gatedProps.onQueryUpdate}
 				ids={rowIds}
 				format={multivendorxAppLocalizer.date_format}
+				emptyState={{
+					icon: 'store-reject',
+					title: __('No stores are asking to close', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 		</ListGate>
 	);

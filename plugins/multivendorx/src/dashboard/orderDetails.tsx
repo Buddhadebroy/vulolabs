@@ -461,6 +461,10 @@ const OrderDetails: React.FC = () => {
 										headers={tableHeaders}
 										rows={tableRows}
 										showMenu={false}
+										emptyState={{
+											icon: 'cart',
+											title: __('No products in this order', 'dc-woocommerce-multi-vendor'),
+										}}
 									/>
 								) : (
 									<div>

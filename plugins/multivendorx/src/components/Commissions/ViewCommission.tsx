@@ -380,6 +380,10 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'cart',
+					title: __('No products in this order', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 
 			{Array.isArray(shippingItems) &&
@@ -399,6 +403,10 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 								multivendorxAppLocalizer.thousand_separator,
 							currencyPosition:
 								multivendorxAppLocalizer.currency_position,
+						}}
+						emptyState={{
+							icon: 'shipping',
+							title: __('No shipping for this order', 'dc-woocommerce-multi-vendor'),
 						}}
 					/>
 				)}	

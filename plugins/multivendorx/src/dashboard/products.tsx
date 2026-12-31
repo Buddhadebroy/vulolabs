@@ -575,6 +575,10 @@ const AllProduct: React.FC = () => {
 					thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 					currencyPosition: multivendorxAppLocalizer.currency_position,
 				}}
+				emptyState={{
+					icon: 'single-product',
+					title: __('No products yet', 'dc-woocommerce-multi-vendor'),
+				}}
 			/>
 			{bulkActionContent}
 		</>

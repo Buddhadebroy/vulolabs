@@ -339,6 +339,10 @@ const PendingCoupons: React.FC<object> = () => {
 						thousandSeparator: multivendorxAppLocalizer.thousand_separator,
 						currencyPosition: multivendorxAppLocalizer.currency_position,
 					}}
+					emptyState={{
+						icon: 'coupon',
+						title: __('No coupons waiting for review', 'dc-woocommerce-multi-vendor'),
+					}}
 				/>
 			</ListGate>
 			{/* Reject Coupon Popup */}

@@ -499,6 +499,10 @@ const EventRules: React.FC = () => {
 							setEditingNotification(row.id);
 							setNotificationId(row.id);
 						}}
+						emptyState={{
+							icon: 'alarm',
+							title: __('No notification events found', 'dc-woocommerce-multi-vendor'),
+						}}
 					/>
 				</ColumnComponent>
 			)}

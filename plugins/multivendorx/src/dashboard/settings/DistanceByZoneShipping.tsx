@@ -416,6 +416,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 							showMenu={false}
 							onQueryUpdate={() => { }}
 							emptyMessage={__('No shipping zones found', 'dc-woocommerce-multi-vendor')}
+							emptyState={{ icon: 'zone-wise-shipping' }}
 						/>
 					</FormGroupComponent>
 					{addShipping && selectedZone && (

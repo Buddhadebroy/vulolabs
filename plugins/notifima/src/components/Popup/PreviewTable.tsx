@@ -70,7 +70,17 @@ const PreviewTable = ({
 		);
 	}
 
-	return <TableCard {...tableProps} />;
+	return (
+		<TableCard
+			{...tableProps}
+			emptyState={
+				tableProps.emptyState ?? {
+					icon: empty.feature.icon,
+					title: empty.heading,
+				}
+			}
+		/>
+	);
 };
 
 export default PreviewTable;

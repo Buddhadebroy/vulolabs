@@ -365,7 +365,8 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 					desc={BACKUPS_DESC}
 				>
 					<ModuleGuardComponent
-						icon="cloud-upload"
+						variant="cards"
+						icon="database"
 						title={__('No backups yet', 'vulopilot')}
 						desc={__('Create one to get started.', 'vulopilot')}
 						buttonText={
@@ -536,6 +537,7 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 					totalRows={filteredData.length}
 					isLoading={isLoading}
 					emptyMessage={__('No backups match these filters.', 'vulopilot')}
+					emptyState={{ icon: 'database' }}
 				/>
 			)}
 

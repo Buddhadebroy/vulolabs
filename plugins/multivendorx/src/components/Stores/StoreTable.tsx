@@ -302,6 +302,10 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 						) => {
 							handleBulkAction(action, selectedIds);
 						}}
+						emptyState={{
+							icon: 'marketplace',
+							title: __('No stores yet', 'dc-woocommerce-multi-vendor'),
+						}}
 					/>
 				</ListGate>
 			</ColumnComponent>
