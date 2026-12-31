@@ -8,7 +8,7 @@ export const VuloCloudPopup = () => {
 	const { isConnecting, handleConnect } = useConnectVuloCloud();
 
 	return (
-		<div className="popup-wrapper zyra-pro-popup-dialog">
+		<div className="popup-wrapper zyra-pro-popup-dialog is-ai">
 			<div className="popup-header">
 				<i className="adminfont-cloud-upload" aria-hidden="true" />
 			</div>
@@ -27,6 +27,7 @@ export const VuloCloudPopup = () => {
 					buttons={[
 						{
 							icon: 'link',
+							color: 'ai-bg',
 							text: isConnecting
 								? __('Connecting…', 'vulopilot')
 								: __('Claim 100 free credits', 'vulopilot'),
@@ -49,7 +50,7 @@ export const VuloCloudInlineNotice = () => {
 	return (
 		<NoticeComponent
 			displayPosition="inline-notice"
-			type="info"
+			type="ai"
 			title={__('Connect to VuloCloud', 'vulopilot')}
 			message={__(
 				'Claim 100 Free AI Credits - no credit card required - to use this feature.',

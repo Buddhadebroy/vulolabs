@@ -89,33 +89,24 @@ const FREE_TOOLS: ContentTool[] = [
 ];
 
 /** Pictures of Pro's tools for free's sample - names and icons only, nothing runs. */
-const SAMPLE_PRO_TOOLS: { icon: string; tone: Tone; title: string }[] = [
-	{ icon: 'web-page-website', tone: 'blue', title: __('Landing Pages', 'vulopilot') },
-	{ icon: 'cart', tone: 'amber', title: __('Product Descriptions', 'vulopilot') },
-	{ icon: 'question', tone: 'red', title: __('FAQ Generator', 'vulopilot') },
-	{ icon: 'shortcode', tone: 'primary', title: __('Schema Generator', 'vulopilot') },
-	{ icon: 'image', tone: 'green', title: __('Image Alt Text', 'vulopilot') },
-	{ icon: 'price', tone: 'amber', title: __('Meta Generator', 'vulopilot') },
-	{ icon: 'bar-chart', tone: 'green', title: __('Content Optimizer', 'vulopilot') },
-	{ icon: 'refresh', tone: 'blue', title: __('Content Refresh', 'vulopilot') },
-	{ icon: 'search', tone: 'primary', title: __('Keyword Research', 'vulopilot') },
-	{ icon: 'calendar', tone: 'blue', title: __('Content Planner', 'vulopilot') },
+const SAMPLE_PRO_TOOLS: { icon: string; title: string }[] = [
+	{ icon: 'web-page-website', title: __('Landing Pages', 'vulopilot') },
+	{ icon: 'cart', title: __('Product Descriptions', 'vulopilot') },
+	{ icon: 'question', title: __('FAQ Generator', 'vulopilot') },
+	{ icon: 'shortcode', title: __('Schema Generator', 'vulopilot') },
+	{ icon: 'image', title: __('Image Alt Text', 'vulopilot') },
+	{ icon: 'price', title: __('Meta Generator', 'vulopilot') },
+	{ icon: 'bar-chart', title: __('Content Optimizer', 'vulopilot') },
+	{ icon: 'refresh', title: __('Content Refresh', 'vulopilot') },
+	{ icon: 'search', title: __('Keyword Research', 'vulopilot') },
+	{ icon: 'calendar', title: __('Content Planner', 'vulopilot') },
 ];
 
-const TONE: Record<string, Tone> = {
-	purple: 'primary',
-	indigo: 'primary',
-	pink: 'primary',
-	green: 'green',
-	teal: 'green',
-	blue: 'blue',
-	orange: 'amber',
-	yellow: 'amber',
-	red: 'red',
-};
-
-/** One of Pro's tools as a small tile: a button, or a plain tile inside the sample. */
-const ToolTile = ({ icon, tone, title, onClick }: { icon: string; tone: Tone; title: string; onClick?: () => void }) => {
+/**
+ * One of Pro's tools as a small tile: a button, or a plain tile inside the sample. In the AI colour, as every tool
+ * spends credits, unless `tone` says otherwise.
+ */
+const ToolTile = ({ icon, tone = 'ai', title, onClick }: { icon: string; tone?: Tone; title: string; onClick?: () => void }) => {
 	const inner = (
 		<>
 			<IconComponent variant="tile" name={icon} tone={tone} tileSize="sm" />
@@ -168,7 +159,7 @@ export const QuickStartCard = () => {
 				{FREE_TOOLS.map((tool) => (
 					<li key={tool.id}>
 						<ButtonInput color="none" onClick={() => open(tool)}>
-							<IconComponent variant="tile" name={tool.icon} tone={TONE[tool.color] ?? 'neutral'} tileSize="sm" />
+							<IconComponent variant="tile" name={tool.icon} tone="ai" tileSize="sm" />
 							<span className="quick-text">
 								<strong>{tool.title}</strong>
 								<span>{tool.desc}</span>
@@ -203,7 +194,7 @@ export const MoreToolsCard = () => {
 		body = (
 			<div className="wtools">
 				{proTools.map((tool) => (
-					<ToolTile key={tool.id} icon={tool.icon} tone={TONE[tool.color] ?? 'neutral'} title={tool.title} onClick={() => open(tool)} />
+					<ToolTile key={tool.id} icon={tool.icon} title={tool.title} onClick={() => open(tool)} />
 				))}
 				{hasPlanner && (
 					<ToolTile
@@ -244,7 +235,7 @@ export const MoreToolsCard = () => {
 			>
 				<div className="wtools">
 					{SAMPLE_PRO_TOOLS.map((tool) => (
-						<ToolTile key={tool.title} icon={tool.icon} tone={tool.tone} title={tool.title} />
+						<ToolTile key={tool.title} icon={tool.icon} title={tool.title} />
 					))}
 				</div>
 			</ProSample>

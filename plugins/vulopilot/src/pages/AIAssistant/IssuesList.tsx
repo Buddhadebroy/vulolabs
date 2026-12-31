@@ -38,13 +38,19 @@ const summarize = (text?: string | null): string => {
 /** `issueIconFor()` returns "glyph colour"; rows use only the glyph, the severity carries the colour. */
 const glyphFor = (group: FindingGroup): string => issueIconFor(group.category, group.scanner_id).split(' ')[0];
 
-/** Fixed (while its fix can be undone), or that AI can fix it. */
+/** Fixed (while its fix can be undone), or how it can be fixed: by AI (spends credits) or automatically. */
 const tagFor = (group: FindingGroup) => {
 	if (group.fixed) {
 		return { label: __('Fixed', 'vulopilot'), icon: 'check' };
 	}
 
-	return group.fix_action_id ? { label: __('AI fix', 'vulopilot'), icon: 'ai' } : undefined;
+	if (!group.fix_action_id) {
+		return undefined;
+	}
+
+	return group.fix_uses_ai
+		? { label: __('AI fix', 'vulopilot'), icon: 'ai', tone: 'ai' as const }
+		: { label: __('Auto fix', 'vulopilot'), icon: 'tools' };
 };
 
 /** The details sit beside the list on wide screens and under it on narrow ones. */

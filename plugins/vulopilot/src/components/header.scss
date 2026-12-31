@@ -100,12 +100,13 @@
 	}
 }
 // ---- AI credits chip (AiCredits/AiCreditsIndicator.tsx) ----
-// A state's colours; hovering keeps the chip's usual purple edge.
+// The bolt is always in the AI colour, so the chip and every button that spends credits read as one thing.
+// A state's colours; hovering keeps the chip's usual edge.
 @mixin credits-tone($color, $edge) {
 	border-color: $edge;
 	color: $color;
 	&:hover {
-		border-color: color-mix(in srgb, $theme-color 35%, $background-white);
+		border-color: color-mix(in srgb, $color-ai 35%, $background-white);
 	}
 }
 .credits {
@@ -125,7 +126,7 @@
 	cursor: pointer;
 	transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 	&:hover {
-		border-color: color-mix(in srgb, $theme-color 35%, $background-white);
+		border-color: color-mix(in srgb, $color-ai 35%, $background-white);
 		box-shadow: 0 0.25rem 0.75rem -0.375rem color-mix(in srgb, $color-shadow 25%, transparent);
 	}
 	&:focus-visible {
@@ -140,14 +141,14 @@
 		font-size: 0.75rem;
 		color: $text-color-faint;
 	}
-	// Before connecting: a warm offer.
+	// Before connecting: an offer.
 	&.is-claim,
 	&.is-busy {
-		border-color: color-mix(in srgb, $color-warning 35%, $background-white);
-		background: linear-gradient(90deg, $color-warning-soft, $background-muted);
-		color: $color-orange;
+		border-color: color-mix(in srgb, $color-ai 35%, $background-white);
+		background: $color-ai-soft;
+		color: $color-ai;
 		&:hover {
-			border-color: color-mix(in srgb, $color-orange 35%, $background-white);
+			border-color: $color-ai;
 			box-shadow: 0 0.25rem 0.75rem -0.375rem color-mix(in srgb, $color-shadow 35%, transparent);
 		}
 	}
@@ -156,9 +157,6 @@
 	}
 	&.is-empty {
 		@include credits-tone($color-error, $color-error-soft);
-		.credits-bolt {
-			background: $color-error;
-		}
 	}
 }
 .credits-bolt {
@@ -168,6 +166,6 @@
 	width: 1.5rem;
 	height: 1.5rem;
 	border-radius: $border-radius-circle;
-	background: $color-warning;
-	color: $background-white;
+	background: $color-ai;
+	color: $color-on-accent;
 }

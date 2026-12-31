@@ -210,7 +210,7 @@ const GeoAeoPageAnalysisPanel = ({
 							},
 							{
 								icon: 'ai',
-								color: 'orange-bg',
+								color: 'ai-bg',
 								text: __('Fix with AI', 'vulopilot'),
 								disabled: !primaryFinding,
 								onClick: () => {

@@ -18,5 +18,7 @@ $color-error-soft: #fdeaea;
 $color-info: #1d6fd6;
 $color-info-soft: #e8f1fd;
 $color-on-accent: #fff;
+// Anything AI does or that spends AI credits; the same as Zyra's --color-ai.
+$color-ai: #a21caf;
 $color-pink: #c0286f;
 $color-pink-soft: color-mix(in srgb, #c0286f 10%, var(--wp--preset--color--base, #fff));

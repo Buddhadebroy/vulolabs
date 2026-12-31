@@ -132,7 +132,7 @@ const VuloCloudAiConnectionPanel = () => {
 					<div className="desc">{__('Loading…', 'vulopilot')}</div>
 				) : (
 					<CardComponent
-						titleIcon="ai orange"
+						titleIcon="ai ai"
 						title={
 							<>
 								{__('VuloCloud AI', 'vulopilot')}
@@ -174,7 +174,7 @@ const VuloCloudAiConnectionPanel = () => {
 												? __('Connecting…', 'vulopilot')
 												: __('Connect to VuloCloud', 'vulopilot'),
 												icon: 'link',
-												color: 'orange-bg',
+												color: 'ai-bg',
 											disabled: isConnectingToVulocloud,
 											onClick: handleConnectToVulocloud,
 										},

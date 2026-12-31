@@ -58,7 +58,7 @@ const IssueStartersCard: React.FC<{
 						onClick: () => onShow(group),
 						action: (
 							<ButtonInput
-								color="secondary"
+								color="ai"
 								className="ask pill"
 								disabled={disabled}
 								onClick={() => onAsk(group)}

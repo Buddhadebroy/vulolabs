@@ -422,7 +422,7 @@ const ContentToolPopup: React.FC<ContentToolPopupProps> = ({
 								{
 									text: __('Generate', 'vulopilot'),
 									icon: 'ai',
-									color: 'orange-bg',
+									color: 'ai-bg',
 									onClick: handleSubmit,
 									disabled: !isReadyToSubmit,
 								},

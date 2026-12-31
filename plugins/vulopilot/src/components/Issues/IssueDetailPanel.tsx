@@ -579,7 +579,7 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 					{headerDesc && <p>{headerDesc}</p>}
 					{onAsk && (
 						<ButtonInput
-							color="secondary" className="issue-ask pill" onClick={() => onAsk(group)} icon="ai"
+							color="ai" className="issue-ask pill" onClick={() => onAsk(group)} icon="ai"
 							text={__('Ask Copilot about this', 'vulopilot')}
 						/>
 					)}
@@ -716,9 +716,11 @@ const IssueDetailPanel: React.FC<IssueDetailPanelProps> = ({
 									...(hasFix
 										? [
 												{
-													text: __('Fix with AI', 'vulopilot'),
-													icon: 'ai',
-													color: 'primary',
+													text: group.fix_uses_ai
+														? __('Fix with AI', 'vulopilot')
+														: __('Fix automatically', 'vulopilot'),
+													icon: group.fix_uses_ai ? 'ai' : 'tools',
+													color: group.fix_uses_ai ? 'ai-bg' : 'primary',
 													disabled: isBusy,
 													onClick: handleFix,
 												},

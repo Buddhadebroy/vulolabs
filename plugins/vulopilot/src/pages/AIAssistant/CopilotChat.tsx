@@ -328,7 +328,7 @@ const CopilotChat = ({
 				>
 					{isEmpty ? (
 						<div className="chat-welcome">
-							<IconComponent variant="tile" name="ai" tone="primary" tileSize="lg" />
+							<IconComponent variant="tile" name="ai" tone="ai" tileSize="lg" />
 							<h4>
 								{__('How can I help you today?', 'vulopilot')}
 							</h4>

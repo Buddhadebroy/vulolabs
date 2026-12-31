@@ -169,7 +169,7 @@ const AIAssistant = () => {
 											{
 												text: __('Connect VuloCloud', 'vulopilot'),
 												icon: 'link',
-												color: 'primary',
+												color: 'ai-bg',
 												onClick: () => {
 													window.location.href = CONNECT_URL;
 												},

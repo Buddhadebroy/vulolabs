@@ -246,7 +246,7 @@ const ContentAssistant = () => {
 			<div className="chat-stream" ref={streamRef} aria-live="polite">
 				{isEmpty ? (
 					<div className="chat-welcome">
-						<IconComponent variant="tile" name="edit" tone="primary" tileSize="lg" />
+						<IconComponent variant="tile" name="edit" tone="ai" tileSize="lg" />
 						<h4>
 							{sprintf(
 								/* translators: %s: the user's display name. */

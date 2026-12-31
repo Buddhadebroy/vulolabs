@@ -108,6 +108,9 @@ const SEVERITY_TO_STATUS: Record< RawFinding[ 'severity' ], PageAnalysisCheck[ '
 /** What "Fix with AI" runs for a row: an AI action on this post, or the fix for one finding. */
 type RowFix = { kind: 'post'; actionId: string } | { kind: 'finding'; findingId: number };
 
+/** Whether a fix is written by AI, and so spends credits. */
+const isAiFix = ( fix: RowFix ): boolean => ! ( 'post' === fix.kind && MECHANICAL_FIX_ACTIONS.includes( fix.actionId ) );
+
 /** One shared row shape the live checks, the saved SEO checks and GEO's/AEO's open findings all resolve into. */
 interface IssueRow {
 	id: string;
@@ -292,13 +295,14 @@ function IssueList( { idPrefix, rows, pulsingId, onNavigate, fixControls }: Issu
 												<Button
 													variant="tertiary"
 													size="small"
+													className={ row.fix && isAiFix( row.fix ) ? 'ai-button' : undefined }
 													onClick={ ( event: { stopPropagation: () => void } ) => {
 														event.stopPropagation();
 														onClose();
 														fixControls.onFix( row );
 													} }
 												>
-													{ __( 'Fix automatically', 'vulopilot' ) }
+													{ row.fix && isAiFix( row.fix ) ? __( 'Fix with AI', 'vulopilot' ) : __( 'Fix automatically', 'vulopilot' ) }
 												</Button>
 												<Button
 													variant="tertiary"
@@ -318,6 +322,7 @@ function IssueList( { idPrefix, rows, pulsingId, onNavigate, fixControls }: Issu
 									<Button
 										variant="secondary"
 										size="small"
+										className={ isAiFix( row.fix ) ? 'ai-button' : undefined }
 										isBusy={ fixControls.fixingId === row.id }
 										disabled={ null !== fixControls.fixingId }
 										onClick={ ( event: { stopPropagation: () => void } ) => {
@@ -327,10 +332,10 @@ function IssueList( { idPrefix, rows, pulsingId, onNavigate, fixControls }: Issu
 									>
 										{ fixControls.fixingId === row.id ? (
 											<Spinner />
-										) : 'post' === row.fix.kind && MECHANICAL_FIX_ACTIONS.includes( row.fix.actionId ) ? (
-											__( 'Fix', 'vulopilot' )
-										) : (
+										) : isAiFix( row.fix ) ? (
 											__( 'Fix with AI', 'vulopilot' )
+										) : (
+											__( 'Fix', 'vulopilot' )
 										) }
 									</Button>
 								)

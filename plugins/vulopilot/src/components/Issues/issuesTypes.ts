@@ -32,6 +32,8 @@ export interface FindingGroup {
 	undo_ids?: number[];
 	/** Set when this scanner has a mapped fix. */
 	fix_action_id?: string | null;
+	/** Whether that fix is written by AI and spends credits; false for a plain automatic fix. */
+	fix_uses_ai?: boolean;
 	/** Set when fix_action_id is null. */
 	no_fix_reason?: string | null;
 	/** The real admin screen no_fix_reason points at, when one exists. */

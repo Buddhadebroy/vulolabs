@@ -290,7 +290,7 @@ const PageAnalysisPanel = ({ postId }: PageAnalysisPanelProps) => {
 						buttons={[
 							{
 								icon: 'ai',
-								color: 'primary',
+								color: 'ai-bg',
 								text: firstToFix
 									? sprintf(
 											/* translators: %d: number of checks to fix. */

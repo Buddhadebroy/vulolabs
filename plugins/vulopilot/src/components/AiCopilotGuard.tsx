@@ -19,6 +19,7 @@ const AiCopilotGuard = ({ title, desc, children }: AiCopilotGuardProps) => {
 
 	return (
 		<ModuleGuardComponent
+			tone="ai"
 			icon="ai"
 			title={title ?? __('AI Copilot is turned off', 'vulopilot')}
 			desc={

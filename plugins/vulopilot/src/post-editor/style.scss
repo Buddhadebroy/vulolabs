@@ -1,4 +1,27 @@
 @use '../storefront-config.scss' as *;
+// Buttons that ask AI, and so spend credits: free's and Pro's panels both use this class.
+.components-button.ai-button {
+	&.is-primary {
+		background: $color-ai;
+		color: $color-on-accent;
+		&:hover:not(:disabled),
+		&:focus:not(:disabled) {
+			background: color-mix(in srgb, $color-ai 80%, $color-black);
+			color: $color-on-accent;
+		}
+	}
+	&.is-secondary,
+	&.is-tertiary {
+		color: $color-ai;
+		&:hover:not(:disabled) {
+			background: color-mix(in srgb, $color-ai 8%, $background-white);
+			color: $color-ai;
+		}
+	}
+	&.is-secondary {
+		box-shadow: inset 0 0 0 0.063rem $color-ai;
+	}
+}
 .vulopilot-seo-panel {
 	padding: 0.5rem 0.25rem
 }

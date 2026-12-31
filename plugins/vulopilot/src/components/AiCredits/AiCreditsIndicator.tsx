@@ -132,7 +132,7 @@ const AiCreditsBalancePanel = ({
 			{exhausted ? (
 				<NoticeComponent
 					displayPosition="inline-notice"
-					type="warning"
+					type="ai"
 					title={__(
 						"You've used all your available AI credits.",
 						'vulopilot'
@@ -175,7 +175,7 @@ const AiCreditsBalancePanel = ({
 							: __('Buy More Credits', 'vulopilot'),
 						leftIcon: 'cart',
 						rightIcon: 'arrow-right',
-						color: 'primary',
+						color: 'ai-bg',
 						onClick: () => {
 							window.open(vulopilotAppLocalizer.shop_url, '_blank', 'noopener,noreferrer');
 						},

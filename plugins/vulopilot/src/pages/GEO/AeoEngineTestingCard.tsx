@@ -33,7 +33,7 @@ const AeoEngineTestingCard = ({ isActive, pages }: AeoEngineTestingCardProps) =>
 				disabled
 			/>
 			<ButtonInput
-				buttons={[{ text: __('Test this page', 'vulopilot'), icon: 'search-discovery', disabled: true, onClick: () => {} }]}
+				buttons={[{ text: __('Test this page', 'vulopilot'), icon: 'ai', color: 'ai-bg', disabled: true, onClick: () => {} }]}
 			/>
 		</div>
 	);

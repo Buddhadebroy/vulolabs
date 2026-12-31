@@ -82,7 +82,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 		<ColumnComponent fullHeight grid={6}>
 			<DummyCard
 				title={__('Bulk AI optimization', 'vulopilot')}
-				titleIcon="ai"
+				titleIcon="ai ai"
 				desc={__('Select an AI action and a batch of products - each product gets its own proposal to review.', 'vulopilot')}
 				contentClassName="commerce-dummy-bulk"
 				onClick={onClick}
@@ -92,7 +92,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 				<div className="commerce-dummy-field">{__('Search products by name…', 'vulopilot')}</div>
 				<ButtonInput
 					position="left"
-					buttons={[{ text: __('Run bulk optimization', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }]}
+					buttons={[{ text: __('Run bulk optimization', 'vulopilot'), icon: 'ai', color: 'ai-bg', disabled: true, onClick: () => {} }]}
 				/>
 			</DummyCard>
 		</ColumnComponent>
@@ -147,7 +147,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 		<ColumnComponent fullHeight grid={4}>
 			<DummyCard
 				title={__('AI Sales Optimizer', 'vulopilot')}
-				titleIcon="ai"
+				titleIcon="ai ai"
 				desc={__('Real cross-sell, upsell, and bundle opportunities across your store.', 'vulopilot')}
 				contentClassName="commerce-dummy-optimizer"
 				onClick={onClick}
@@ -188,7 +188,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 		<ColumnComponent fullHeight grid={4}>
 			<DummyCard
 				title={__('AI Sales Assistant', 'vulopilot')}
-				titleIcon="ai"
+				titleIcon="ai ai"
 				desc={__('Real open WooCommerce findings, summarized.', 'vulopilot')}
 				contentClassName="commerce-dummy-assistant"
 				onClick={onClick}
@@ -199,7 +199,7 @@ const CommerceProDummies = ({ onClick, isModuleGate }: CommerceProDummiesProps) 
 				</div>
 				<ButtonInput
 					position="left"
-					buttons={[{ text: __('Let AI Optimize My Store', 'vulopilot'), icon: 'ai', disabled: true, onClick: () => {} }]}
+					buttons={[{ text: __('Let AI Optimize My Store', 'vulopilot'), icon: 'ai', color: 'ai-bg', disabled: true, onClick: () => {} }]}
 				/>
 			</DummyCard>
 		</ColumnComponent>

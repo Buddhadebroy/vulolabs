@@ -29,7 +29,7 @@ const AiSalesAssistantCard = ({
 			<CardComponent
 				id="ai-sales-assistant-card"
 				title={__('AI Sales Assistant', 'vulopilot')}
-				titleIcon="ai"
+				titleIcon="ai ai"
 				desc={__('Real open WooCommerce findings, summarized.', 'vulopilot')}
 				isLoading={isLoading || undefined}
 			>
@@ -59,7 +59,7 @@ const AiSalesAssistantCard = ({
 							{
 								text: __('Let AI Optimize My Store', 'vulopilot'),
 								icon: 'ai',
-								color: 'orange-bg',
+								color: 'ai-bg',
 								onClick: onOptimizeStore,
 							},
 							{

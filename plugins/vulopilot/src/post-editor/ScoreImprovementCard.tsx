@@ -116,7 +116,7 @@ export default function ScoreImprovementCard( { score, rules, postId, onScoreUpd
 					</ul>
 
 					{ window.vulopilotPostSeo.isPro ? (
-						<Button variant="primary" onClick={ runAutoFix } disabled={ isFixing }>
+						<Button variant="primary" className="ai-button" onClick={ runAutoFix } disabled={ isFixing }>
 							{ isFixing ? <Spinner /> : __( 'Auto-Fix All Issues', 'vulopilot' ) }
 						</Button>
 					) : (

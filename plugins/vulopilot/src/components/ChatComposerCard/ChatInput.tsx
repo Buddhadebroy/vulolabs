@@ -46,7 +46,7 @@ const ChatInput: React.FC<ChatInputProps> = ({
 					// Icon-only: zyra renders the (empty) text next to the icon.
 					text: '',
 					icon: 'send',
-					color: 'secondary',
+					color: 'ai',
 					className: 'chat-input-send',
 					disabled: disabled || (!sendDisabledReason && !value.trim()),
 					onClick: handleSend,

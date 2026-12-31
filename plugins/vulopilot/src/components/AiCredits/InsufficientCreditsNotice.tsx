@@ -35,7 +35,7 @@ const InsufficientCreditsNotice = () => {
 		>
 			<NoticeComponent
 				displayPosition="inline-notice"
-				type="warning"
+				type="ai"
 				title={__('You don’t have enough credits to complete this request.', 'vulopilot')}
 				message={sprintf(
 					/* translators: %s: remaining AI credits, e.g. "0.000". */
@@ -49,7 +49,7 @@ const InsufficientCreditsNotice = () => {
 					{
 						text: __('Buy Credits', 'vulopilot'),
 						leftIcon: 'cart',
-						color: 'primary',
+						color: 'ai-bg',
 						onClick: () => {
 							window.open(
 								detail.buyCreditsUrl || vulopilotAppLocalizer.shop_url,
