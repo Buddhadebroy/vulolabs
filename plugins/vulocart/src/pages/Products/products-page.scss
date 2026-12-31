@@ -1,19 +1,19 @@
 @use '../../styles/config.scss' as *;
 .vulocart-back-link {
 	display: inline-block;
-	margin-bottom: 8px;
+	margin-bottom: 0.5rem;
 	font-size: 0.812rem;
 	text-decoration: none;
 }
 .vulocart-edit-page-title {
 	font-size: 1.375rem;
-	margin: 0 0 4px;
+	margin: 0 0 0.25rem;
 }
 .vulocart-saved-notice {
 	background-color: $color-success-soft;
-	border: 1px solid $color-success;
+	border: 0.063rem solid $color-success;
 	color: color-mix(in srgb, $color-success 75%, $color-black);
-	border-radius: 6px;
+	border-radius: $border-radius-sm;
 	padding: 0.625rem 0.875rem;
 	margin-bottom: 1rem;
 	font-size: 0.812rem;
@@ -44,14 +44,14 @@
 	min-width: 0;
 }
 .vulocart-field-hint {
-	margin: 4px 0 0;
+	margin: 0.25rem 0 0;
 	font-size: 0.75rem;
 	color: $sub-text-color;
 }
 .vulocart-subsection-title {
 	font-size: 0.812rem;
 	font-weight: 600;
-	margin: 1rem 0 2px;
+	margin: 1rem 0 0.125rem;
 }
 .vulocart-two-col-fields {
 	display: grid;
@@ -71,14 +71,14 @@
 	padding: 0;
 	li {
 		display: flex;
-		gap: 8px;
-		padding: 8px 0;
-		border-bottom: 1px solid $border-color-soft;
+		gap: 0.5rem;
+		padding: 0.5rem 0;
+		border-bottom: 0.063rem solid $border-color-soft;
 		&:last-child {
 			border-bottom: none;
 		}
 		i {
-			margin-top: 2px;
+			margin-top: 0.125rem;
 			color: $text-color-faint;
 		}
 		strong {
@@ -86,7 +86,7 @@
 			font-size: 0.812rem;
 		}
 		p {
-			margin: 2px 0 0;
+			margin: 0.125rem 0 0;
 			font-size: 0.688rem;
 			color: $text-color-faint;
 		}
@@ -124,7 +124,7 @@
 			color: $text-color-2;
 			em {
 				padding: 0 0.4375rem;
-				border-radius: 999px;
+				border-radius: $border-radius-pill;
 				background: $color-success-soft;
 				font-size: 0.6875rem;
 				font-style: normal;
@@ -138,14 +138,14 @@
 			max-width: none;
 			min-height: 2.5rem;
 			padding: 0 0.75rem;
-			border: 1px solid $border-color;
+			border: 0.063rem solid $border-color;
 			border-radius: $border-radius-sm;
 			background: $background-white;
 			font-size: 0.875rem;
 			box-shadow: none;
 			&:focus {
 				border-color: $theme-color;
-				box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
+				box-shadow: 0 0 0 0.188rem color-mix(in srgb, $color-shadow 12%, transparent);
 				outline: 0;
 			}
 			&.has-error {
@@ -182,7 +182,7 @@
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.75rem 1rem;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-md;
 		background: $background-muted;
 		div {
@@ -220,7 +220,7 @@
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: 8px;
+	gap: 0.5rem;
 	margin-bottom: 0.75rem;
 	font-size: 0.75rem;
 }
@@ -230,10 +230,10 @@
 .vulocart-saved-view-chip {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	border: 1px solid $border-color-strong;
-	border-radius: 999px;
-	padding: 3px 6px 3px 0.625rem;
+	gap: 0.375rem;
+	border: 0.063rem solid $border-color-strong;
+	border-radius: $border-radius-pill;
+	padding: 0.188rem 0.375rem 0.188rem 0.625rem;
 	button {
 		border: none;
 		background: none;
@@ -258,13 +258,13 @@
 .vulocart-embed-code-modes {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
+	gap: 0.375rem;
 	margin: 0.75rem 0;
 }
 .vulocart-embed-code-block {
 	margin-bottom: 1rem;
-	border: 1px solid $border-color;
-	border-radius: 6px;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius-sm;
 	overflow: hidden;
 	pre {
 		margin: 0;
@@ -281,15 +281,15 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 8px 0.75rem;
+	padding: 0.5rem 0.75rem;
 	background: $background-muted;
-	border-bottom: 1px solid $border-color;
+	border-bottom: 0.063rem solid $border-color;
 	font-size: 0.75rem;
 	button {
-		border: 1px solid $border-color-strong;
+		border: 0.063rem solid $border-color-strong;
 		background: $background-white;
-		border-radius: 4px;
-		padding: 2px 0.625rem;
+		border-radius: $border-radius-small;
+		padding: 0.125rem 0.625rem;
 		cursor: pointer;
 	}
 }
@@ -311,7 +311,7 @@
 		}
 	}
 }
-@media (max-width: 1100px) {
+@media (max-width: 68.75rem) {
 	.vulocart-product-edit-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -349,7 +349,7 @@
 		box-sizing: border-box;
 		min-height: 2.25rem;
 		padding: 0.375rem 0.75rem;
-		border: 1px solid $border-color-strong;
+		border: 0.063rem solid $border-color-strong;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		font-size: 0.875rem;
@@ -364,7 +364,7 @@
 	button {
 		min-height: 2.25rem;
 		padding: 0 1rem;
-		border: 1px solid $theme-color;
+		border: 0.063rem solid $theme-color;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		color: $theme-color;
@@ -381,7 +381,7 @@
 		th,
 		td {
 			padding: 0.5rem 0.625rem;
-			border-bottom: 1px solid $border-color-soft;
+			border-bottom: 0.063rem solid $border-color-soft;
 			text-align: left;
 		}
 	}
@@ -412,8 +412,8 @@
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.4375rem 0.875rem 0.4375rem 0.5rem;
-	border: 1px solid $color-info-soft;
-	border-radius: 999px;
+	border: 0.063rem solid $color-info-soft;
+	border-radius: $border-radius-pill;
 	background: $background-white;
 	color: $text-color-2;
 	font-size: 0.8125rem;
@@ -423,7 +423,7 @@
 	&:hover,
 	&.is-open {
 		border-color: $theme-color;
-		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 8%, transparent);
+		box-shadow: 0 0 0 0.188rem color-mix(in srgb, $color-shadow 8%, transparent);
 	}
 	.adminfont-keyboard-arrow-down {
 		font-size: 0.75rem;
@@ -441,13 +441,13 @@
 	position: relative;
 	width: 1.5rem;
 	height: 1.5rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: conic-gradient($theme-color var(--progress, 0%), $background-color 0);
 	&::after {
 		content: '';
 		position: absolute;
 		inset: 0.25rem;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		background: $background-white;
 	}
 }
@@ -478,10 +478,10 @@
 	z-index: 50;
 	width: 22rem;
 	padding: 1rem;
-	border: 1px solid $color-info-soft;
-	border-radius: 0.875rem;
+	border: 0.063rem solid $color-info-soft;
+	border-radius: $border-radius-lg;
 	background: $background-white;
-	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 16%, transparent), 0 2px 6px color-mix(in srgb, $color-shadow 6%, transparent);
+	box-shadow: 0 0.75rem 2rem color-mix(in srgb, $color-shadow 16%, transparent), 0 0.125rem 0.375rem color-mix(in srgb, $color-shadow 6%, transparent);
 	animation: vulocart-progress-in 0.15s ease-out;
 	header {
 		display: flex;
@@ -489,7 +489,7 @@
 		gap: 0.75rem;
 		margin-bottom: 0.75rem;
 		padding-bottom: 0.75rem;
-		border-bottom: 1px solid $border-color-soft;
+		border-bottom: 0.063rem solid $border-color-soft;
 		> div {
 			flex: 1;
 			min-width: 0;
@@ -543,7 +543,7 @@
 				place-items: center;
 				width: 1.25rem;
 				height: 1.25rem;
-				border-radius: 50%;
+				border-radius: $border-radius-circle;
 				background: $border-color-soft;
 				font-size: 0.625rem;
 				color: $text-color-faint;
@@ -580,18 +580,18 @@
 		top: 2rem;
 		margin: 0 -1rem 1.5rem;
 		padding: 0.875rem 1rem;
-		border-bottom: 1px solid $border-color;
+		border-bottom: 0.063rem solid $border-color;
 		background: color-mix(in srgb, $color-on-accent 88%, transparent);
-		backdrop-filter: blur(10px) saturate(1.2);
+		backdrop-filter: blur(0.625rem) saturate(1.2);
 	}
 	.vulocart-back-link {
 		display: inline-flex;
 		align-items: center;
 		margin-bottom: 0.375rem;
 		padding: 0.1875rem 0.625rem;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		background: $background-white;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		color: $sub-text-color;
 		font-size: 0.75rem;
 		font-weight: 500;
@@ -621,7 +621,7 @@
 	input[type='url'],
 	textarea,
 	select {
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
@@ -631,7 +631,7 @@
 		&:focus {
 			border-color: $theme-color;
 			background: $background-white;
-			box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
+			box-shadow: 0 0 0 0.188rem color-mix(in srgb, $theme-color 14%, transparent);
 			outline: 0;
 		}
 	}
@@ -672,7 +672,7 @@
 		&::after {
 			content: '';
 			flex: 1;
-			height: 1px;
+			height: 0.063rem;
 			background: $border-color;
 		}
 		&:first-child {
@@ -699,13 +699,13 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		border: 1px solid color-mix(in srgb, $color-success 35%, $background-white);
+		border: 0.063rem solid color-mix(in srgb, $color-success 35%, $background-white);
 		border-radius: $border-radius-medium;
 		background: $color-success-soft;
 		font-weight: 500;
 	}
 }
-@media (max-width: 1100px) {
+@media (max-width: 68.75rem) {
 	.vulocart-product-edit-page {
 		.vulocart-product-edit-grid {
 			grid-template-columns: minmax(0, 1fr);
@@ -735,7 +735,7 @@
 		box-sizing: border-box;
 		width: 0.375rem;
 		height: 0.375rem;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		background: currentColor;
 	}
 	&.is-published {
@@ -744,7 +744,7 @@
 	&.is-draft {
 		color: $color-warning;
 		> i {
-			border: 1.5px solid currentColor;
+			border: 0.094rem solid currentColor;
 			background: transparent;
 		}
 	}
@@ -758,10 +758,10 @@
 	margin: 0;
 	padding: 0.375rem;
 	list-style: none;
-	border: 1px solid $color-info-soft;
+	border: 0.063rem solid $color-info-soft;
 	border-radius: $border-radius-medium;
 	background: $background-white;
-	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 16%, transparent), 0 2px 6px color-mix(in srgb, $color-shadow 6%, transparent);
+	box-shadow: 0 0.75rem 2rem color-mix(in srgb, $color-shadow 16%, transparent), 0 0.125rem 0.375rem color-mix(in srgb, $color-shadow 6%, transparent);
 	animation: vulocart-progress-in 0.15s ease-out;
 }
 // --- Product editor, pass 3: written against zyra's real markup (verified in the browser) ---
@@ -811,7 +811,7 @@
 	.input-wrapper,
 	.setting-form-input {
 		padding: 0;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.15s;
@@ -820,7 +820,7 @@
 		}
 		&:focus-within {
 			border-color: $theme-color;
-			box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
+			box-shadow: 0 0 0 0.188rem color-mix(in srgb, $theme-color 14%, transparent);
 		}
 	}
 	.basic-input,
@@ -847,7 +847,7 @@
 	// ---- Selects (react-select) match the inputs ----
 	.select-prefix__control {
 		min-height: 2.5rem;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		box-shadow: none;
@@ -857,7 +857,7 @@
 		}
 		&.select-prefix__control--is-focused {
 			border-color: $theme-color;
-			box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
+			box-shadow: 0 0 0 0.188rem color-mix(in srgb, $theme-color 14%, transparent);
 		}
 	}
 	.select-prefix__single-value,
@@ -866,9 +866,9 @@
 	}
 	.select-prefix__menu {
 		overflow: hidden;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-medium;
-		box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 14%, transparent);
+		box-shadow: 0 0.75rem 2rem color-mix(in srgb, $color-shadow 14%, transparent);
 	}
 	// ---- Category / tag / collection chips (hidden checkbox + styled label) ----
 	// Each option renders its own .toggle-checkbox-header, so the chips flow in .simple-checkbox.
@@ -904,7 +904,7 @@
 	align-items: center;
 	gap: 0.4375rem;
 	padding: 0.3125rem 0.75rem;
-	border-radius: 999px;
+	border-radius: $border-radius-pill;
 	background: $color-warning-soft;
 	color: $color-orange;
 	font-size: 0.75rem;
@@ -913,22 +913,22 @@
 	i {
 		width: 0.5rem;
 		height: 0.5rem;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		background: $color-orange;
 		animation: vulocart-pulse 1.6s ease-in-out infinite;
 	}
 }
 @keyframes vulocart-pulse {
 	50% {
-		box-shadow: 0 0 0 5px color-mix(in srgb, $color-shadow 18%, transparent);
+		box-shadow: 0 0 0 0.313rem color-mix(in srgb, $color-shadow 18%, transparent);
 	}
 }
 .vulocart-preview {
 	overflow: hidden;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-md;
 	background: $background-white;
-	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent), 0 14px 30px -14px color-mix(in srgb, $color-shadow 28%, transparent);
+	box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 4%, transparent), 0 0.875rem 1.875rem -0.875rem color-mix(in srgb, $color-shadow 28%, transparent);
 }
 .vulocart-preview-media {
 	position: relative;
@@ -961,9 +961,9 @@
 	align-items: center;
 	gap: 0.25rem;
 	padding: 0.1875rem 0.625rem;
-	border-radius: 999px;
+	border-radius: $border-radius-pill;
 	background: color-mix(in srgb, $color-on-accent 92%, transparent);
-	backdrop-filter: blur(6px);
+	backdrop-filter: blur(0.375rem);
 	color: $text-color;
 	font-size: 0.6875rem;
 	font-weight: 700;
@@ -979,12 +979,12 @@
 	top: 0.75rem;
 	right: 0.75rem;
 	padding: 0.25rem 0.625rem;
-	border-radius: 999px;
+	border-radius: $border-radius-pill;
 	background: $color-error;
 	color: $color-on-accent;
 	font-size: 0.75rem;
 	font-weight: 700;
-	box-shadow: 0 4px 10px color-mix(in srgb, $color-shadow 35%, transparent);
+	box-shadow: 0 0.25rem 0.625rem color-mix(in srgb, $color-shadow 35%, transparent);
 }
 .vulocart-preview-body {
 	display: flex;
@@ -1040,7 +1040,7 @@
 	i {
 		width: 0.5rem;
 		height: 0.5rem;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		background: $color-success;
 	}
 	&.is-out_of_stock {
@@ -1061,7 +1061,7 @@
 	align-items: center;
 	gap: 0.4375rem;
 	padding: 0.625rem 1.125rem;
-	border-top: 1px solid $border-color-soft;
+	border-top: 0.063rem solid $border-color-soft;
 	background: $background-muted;
 	font-size: 0.6875rem;
 	color: $sub-text-color;
@@ -1125,7 +1125,7 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.15s;
@@ -1134,11 +1134,11 @@
 		}
 		&:focus-within {
 			border-color: $theme-color;
-			box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
+			box-shadow: 0 0 0 0.188rem color-mix(in srgb, $theme-color 14%, transparent);
 		}
 		&.has-error {
 			border-color: $color-warning;
-			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 15%, transparent);
+			box-shadow: 0 0 0 0.188rem color-mix(in srgb, $color-shadow 15%, transparent);
 		}
 		> span {
 			display: grid;
@@ -1146,8 +1146,8 @@
 			place-items: center;
 			align-self: stretch;
 			min-width: 2.5rem;
-			border-right: 1px solid $border-color-soft;
-			border-radius: 0.375rem 0 0 0.375rem;
+			border-right: 0.063rem solid $border-color-soft;
+			border-radius: $border-radius-sm 0 0 $border-radius-sm;
 			background: $background-muted;
 			font-size: 0.9375rem;
 			font-weight: 600;
@@ -1171,7 +1171,7 @@
 		flex: none;
 		margin-right: 0.5rem;
 		padding: 0.125rem 0.5rem;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		background: $color-success-soft;
 		font-size: 0.6875rem;
 		font-weight: 700;
@@ -1213,7 +1213,7 @@
 		list-style: none;
 	}
 	.vulocart-price-row {
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-md;
 		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.2s;
@@ -1222,7 +1222,7 @@
 		}
 		&.is-open {
 			border-color: color-mix(in srgb, $theme-color 35%, $background-white);
-			box-shadow: 0 6px 18px -10px color-mix(in srgb, $color-shadow 25%, transparent);
+			box-shadow: 0 0.375rem 1.125rem -0.625rem color-mix(in srgb, $color-shadow 25%, transparent);
 		}
 		&.has-problem {
 			border-color: $color-warning;
@@ -1254,7 +1254,7 @@
 		display: inline-block;
 		flex: none;
 		padding: 0.1875rem 0.5rem;
-		border-radius: 0.25rem;
+		border-radius: $border-radius-small;
 		background: $color-info-soft;
 		font-size: 0.6875rem;
 		font-weight: 600;
@@ -1311,7 +1311,7 @@
 	.vulocart-price-default,
 	.vulocart-price-inactive {
 		padding: 0.125rem 0.5rem;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		font-size: 0.6875rem;
 		font-weight: 700;
 	}
@@ -1378,7 +1378,7 @@
 	}
 	.vulocart-price-row-body {
 		padding: 0.25rem 1rem 1rem;
-		border-top: 1px solid $border-color-soft;
+		border-top: 0.063rem solid $border-color-soft;
 		animation: vulocart-progress-in 0.15s ease-out;
 	}
 	.vulocart-price-edit-grid {
@@ -1416,7 +1416,7 @@
 		width: 2.5rem;
 		height: 2.5rem;
 		padding: 0;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		color: $text-color-2;
@@ -1426,7 +1426,7 @@
 		&[aria-expanded='true'] {
 			border-color: $theme-color;
 			color: $theme-color;
-			box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 10%, transparent);
+			box-shadow: 0 0 0 0.188rem color-mix(in srgb, $color-shadow 10%, transparent);
 		}
 		i {
 			font-size: 1.125rem;
@@ -1454,7 +1454,7 @@
 		& + & {
 			margin-top: 0.875rem;
 			padding-top: 0.875rem;
-			border-top: 1px solid $border-color;
+			border-top: 0.063rem solid $border-color;
 		}
 	}
 	.vulocart-term-head {
@@ -1476,7 +1476,7 @@
 		align-items: center;
 		gap: 0.125rem;
 		padding: 0.125rem 0.125rem 0.125rem 0.625rem;
-		border-radius: 0.25rem;
+		border-radius: $border-radius-small;
 		background: color-mix(in srgb, $theme-color 8%, $background-white);
 		font-size: 0.8125rem;
 		font-weight: 600;
@@ -1488,7 +1488,7 @@
 			height: 1.25rem;
 			padding: 0;
 			border: 0;
-			border-radius: 0.1875rem;
+			border-radius: $border-radius-xs;
 			background: transparent;
 			font-size: 0.5rem;
 			color: inherit;
@@ -1503,10 +1503,10 @@
 	// The input and its list, opened under the line.
 	.vulocart-term-pop {
 		margin-top: 0.5rem;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-sm;
 		background: $background-white;
-		box-shadow: 0 6px 18px color-mix(in srgb, $color-shadow 8%, transparent);
+		box-shadow: 0 0.375rem 1.125rem color-mix(in srgb, $color-shadow 8%, transparent);
 		overflow: hidden;
 	}
 	.vulocart-term-search {
@@ -1514,7 +1514,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0 0.5rem 0 0.75rem;
-		border-bottom: 1px solid $border-color;
+		border-bottom: 0.063rem solid $border-color;
 		> i {
 			font-size: 0.875rem;
 			color: $text-color-faint;
@@ -1551,7 +1551,7 @@
 			width: 100%;
 			padding: 0.4375rem 0.625rem;
 			border: 0;
-			border-radius: 0.25rem;
+			border-radius: $border-radius-small;
 			background: transparent;
 			font-size: 0.8125rem;
 			text-align: left;
@@ -1610,7 +1610,7 @@
 		& + & {
 			margin-top: 1.5rem;
 			padding-top: 1.25rem;
-			border-top: 1px dashed $border-color;
+			border-top: 0.063rem dashed $border-color;
 		}
 		> header {
 			display: flex;
@@ -1647,7 +1647,7 @@
 	// A search-result lookalike so the title and description are judged as a visitor will see them.
 	.vulocart-serp {
 		padding: 0.875rem 1rem;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-md;
 		background: $background-white;
 		> span {
@@ -1691,7 +1691,7 @@
 		&.is-faq {
 			grid-template-columns: minmax(0, 1fr) 2rem;
 			padding: 0.75rem;
-			border: 1px solid $border-color;
+			border: 0.063rem solid $border-color;
 			border-radius: $border-radius-md;
 			background: $background-muted;
 			> div {
@@ -1707,7 +1707,7 @@
 	.vulocart-content-empty {
 		margin: 0;
 		padding: 0.75rem 1rem;
-		border: 1px dashed $border-color;
+		border: 0.063rem dashed $border-color;
 		border-radius: $border-radius-md;
 		background: $background-muted;
 		font-size: 0.8125rem;
@@ -1725,8 +1725,8 @@
 		li {
 			display: inline-flex;
 			align-items: center;
-			border: 1px solid $border-color;
-			border-radius: 999px;
+			border: 0.063rem solid $border-color;
+			border-radius: $border-radius-pill;
 			background: $background-white;
 			&.is-open {
 				border-color: $theme-color;
@@ -1744,7 +1744,7 @@
 				cursor: pointer;
 				b {
 					padding: 0.0625rem 0.375rem;
-					border-radius: 0.25rem;
+					border-radius: $border-radius-small;
 					background: $theme-color;
 					font-size: 0.6875rem;
 					color: $color-on-accent;
@@ -1758,7 +1758,7 @@
 	.vulocart-translation-edit {
 		margin-top: 1rem;
 		padding: 1rem;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-md;
 		background: $background-muted;
 	}
@@ -1783,8 +1783,8 @@
 	.select-prefix__control {
 		box-sizing: border-box;
 		// zyra pins `.basic-input` to 2rem with !important, so the text inputs render 2rem + 1px borders; match that.
-		height: calc(2rem + 2px);
-		min-height: calc(2rem + 2px);
+		height: calc(2rem + 0.125rem);
+		min-height: calc(2rem + 0.125rem);
 	}
 	.select-prefix__value-container {
 		padding-top: 0;
@@ -1827,9 +1827,9 @@
 				display: flex;
 				align-items: center;
 				padding: 0 0.75rem;
-				border: 1px solid $border-color;
+				border: 0.063rem solid $border-color;
 				border-left: 0;
-				border-radius: 0 0.375rem 0.375rem 0;
+				border-radius: 0 $border-radius-sm $border-radius-sm 0;
 				background: $background-color;
 				color: $sub-text-color;
 				font-size: 0.8125rem;
@@ -1858,9 +1858,9 @@
 				min-height: 2.5rem;
 				margin: 0;
 				padding: 0 1.75rem 0 0.75rem;
-				border: 1px solid $border-color;
+				border: 0.063rem solid $border-color;
 				border-left: 0;
-				border-radius: 0 0.375rem 0.375rem 0;
+				border-radius: 0 $border-radius-sm $border-radius-sm 0;
 				background-color: $background-color;
 				color: $sub-text-color;
 				font-size: 0.8125rem;
@@ -1868,8 +1868,8 @@
 				&:focus {
 					border-color: $border-color;
 					box-shadow: none;
-					outline: 2px solid $theme-color;
-					outline-offset: -2px;
+					outline: 0.125rem solid $theme-color;
+					outline-offset: -0.125rem;
 				}
 			}
 		}
@@ -1878,7 +1878,7 @@
 .vulocart-product-edit-page .vulocart-field-warning {
 	margin: 0.5rem 0 0.75rem;
 	padding: 0.5rem 0.75rem;
-	border: 1px solid $color-warning;
+	border: 0.063rem solid $color-warning;
 	border-radius: $border-radius-sm;
 	background: $color-warning-soft;
 	color: color-mix(in srgb, $color-warning 75%, $color-black);
@@ -1893,7 +1893,7 @@
 .vulocart-product-edit-page .basic-input.has-error,
 .vulocart-product-edit-page .input-wrapper:has(.has-error) {
 	border-color: $color-error;
-	box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 12%, transparent);
+	box-shadow: 0 0 0 0.188rem color-mix(in srgb, $color-shadow 12%, transparent);
 }
 // Quick-start bar above a new product: one slim row (AI draft, saved preset).
 .vulocart-product-edit-page .vulocart-start-bar {
@@ -1903,7 +1903,7 @@
 	gap: 0.75rem 1.25rem;
 	margin: 0 0 1.25rem;
 	padding: 0.75rem 0.75rem 0.75rem 1rem;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-md;
 	background: $background-white;
 	.vulocart-start-item {
@@ -1923,7 +1923,7 @@
 			min-height: 2.5rem;
 			margin: 0;
 			padding: 0 0.75rem;
-			border: 1px solid transparent;
+			border: 0.063rem solid transparent;
 			border-radius: $border-radius-sm;
 			background: $background-color;
 			font-size: 0.8125rem;
@@ -1947,7 +1947,7 @@
 	.vulocart-pro-template-picker {
 		margin-left: auto;
 		padding-left: 1rem;
-		border-left: 1px solid $border-color;
+		border-left: 0.063rem solid $border-color;
 		select {
 			min-width: 9rem;
 		}
@@ -1966,7 +1966,7 @@
 		align-items: center;
 		gap: 0.375rem;
 		padding: 0.25rem 0.625rem;
-		border-radius: 0.25rem;
+		border-radius: $border-radius-small;
 		background: color-mix(in srgb, $theme-color 8%, $background-white);
 		font-size: 0.75rem;
 		font-weight: 600;
@@ -1986,8 +1986,8 @@
 		height: 1.5rem;
 		min-height: 0;
 		padding: 0 0.625rem 0 0.4375rem;
-		border: 1px solid $border-color;
-		border-radius: 999px;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius-pill;
 		background: $background-white;
 		color: $sub-text-color;
 		font-family: inherit;
@@ -2018,8 +2018,8 @@
 			}
 		}
 		&:focus-visible {
-			outline: 2px solid $theme-color;
-			outline-offset: 2px;
+			outline: 0.125rem solid $theme-color;
+			outline-offset: 0.125rem;
 		}
 		&.is-on {
 			border-color: $color-warning;
@@ -2097,7 +2097,7 @@
 	}
 }
 // --- Phones and small tablets: one column, controls wrap under titles ---
-@media (max-width: 782px) {
+@media (max-width: 48.875rem) {
 	.vulocart-product-edit-page.vulocart-product-edit-page {
 		.vulocart-product-edit-topbar {
 			position: static;
@@ -2203,7 +2203,7 @@
 		gap: 0.375rem;
 		height: 1.5rem;
 		padding: 0 0.625rem;
-		border: 1px solid transparent;
+		border: 0.063rem solid transparent;
 		border-radius: $border-radius-sm;
 		font-size: 0.75rem;
 		font-weight: 600;
@@ -2263,7 +2263,7 @@
 	gap: 0.75rem;
 	margin-top: 1rem;
 	padding: 0.75rem 1rem;
-	border: 1px dashed color-mix(in srgb, $theme-color 35%, $background-white);
+	border: 0.063rem dashed color-mix(in srgb, $theme-color 35%, $background-white);
 	border-radius: $border-radius-md;
 	background: $background-muted;
 	> i {
@@ -2302,15 +2302,15 @@
 		position: relative;
 		margin: 0;
 		overflow: hidden;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		aspect-ratio: 1 / 1;
 		background: $background-color;
 		&.is-featured {
 			grid-column: span 2;
 			grid-row: span 2;
 			border-color: $theme-color;
-			box-shadow: 0 0 0 1px $theme-color;
+			box-shadow: 0 0 0 0.063rem $theme-color;
 		}
 		img {
 			display: block;
@@ -2328,7 +2328,7 @@
 	align-items: center;
 	gap: 0.25rem;
 	padding: 0.125rem 0.5rem;
-	border-radius: 999px;
+	border-radius: $border-radius-pill;
 	background: $color-warning-soft;
 	color: $color-orange;
 	font-size: 0.6875rem;
@@ -2350,7 +2350,7 @@
 		gap: 0.25rem;
 		padding: 0.1875rem 0.5rem;
 		border: 0;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		background: $background-white;
 		color: $text-color;
 		font-size: 0.6875rem;
@@ -2382,15 +2382,15 @@
 	input[type="number"] {
 		min-height: 2.25rem;
 		padding: 0 0.625rem;
-		border: 1px solid $border-color-strong;
-		border-radius: 6px;
+		border: 0.063rem solid $border-color-strong;
+		border-radius: $border-radius-sm;
 		background: $background-white;
 		font: inherit;
 	}
 	&.is-sample {
 		padding: 1.25rem 1rem;
 		// Room for the "Sample data" label above the first question.
-		@media (max-width: 600px) {
+		@media (max-width: 37.5rem) {
 			padding-top: 2.5rem;
 		}
 	}
@@ -2405,7 +2405,7 @@
 	align-items: flex-start;
 	margin: 0;
 	padding: 0.75rem 1rem;
-	border-radius: 8px;
+	border-radius: $border-radius-md;
 	background: color-mix(in srgb, $theme-color 4%, $background-white);
 	color: color-mix(in srgb, $theme-color 75%, $color-black);
 	line-height: 1.5;
@@ -2418,7 +2418,7 @@
 	display: grid;
 	gap: 0.625rem;
 	padding-top: 1.25rem;
-	border-top: 1px solid $border-color-soft;
+	border-top: 0.063rem solid $border-color-soft;
 	&:first-of-type {
 		padding-top: 0;
 		border-top: 0;
@@ -2443,7 +2443,7 @@
 	place-items: center;
 	width: 1.5rem;
 	height: 1.5rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: $theme-color;
 	color: $color-on-accent;
 	font-size: 0.75rem;
@@ -2451,7 +2451,7 @@
 }
 .vulocart-booking-step > :not(.vulocart-booking-step__head) {
 	margin-left: 2.25rem;
-	@media (max-width: 600px) {
+	@media (max-width: 37.5rem) {
 		margin-left: 0;
 	}
 }
@@ -2464,8 +2464,8 @@
 .vulocart-booking-choice {
 	position: relative;
 	padding: 0.4rem 0.875rem;
-	border: 1px solid $border-color-strong;
-	border-radius: 999px;
+	border: 0.063rem solid $border-color-strong;
+	border-radius: $border-radius-pill;
 	background: $background-white;
 	cursor: pointer;
 	&:hover {
@@ -2477,8 +2477,8 @@
 		color: $color-on-accent;
 	}
 	&:focus-within {
-		outline: 2px solid $theme-color;
-		outline-offset: 2px;
+		outline: 0.125rem solid $theme-color;
+		outline-offset: 0.125rem;
 	}
 }
 .vulocart-booking-inline {
@@ -2510,8 +2510,8 @@
 	display: grid;
 	gap: 0.25rem;
 	padding: 0.875rem 1rem;
-	border: 1px solid $border-color-strong;
-	border-radius: 8px;
+	border: 0.063rem solid $border-color-strong;
+	border-radius: $border-radius-md;
 	background: $background-white;
 	cursor: pointer;
 	span {
@@ -2524,19 +2524,19 @@
 	}
 	&.is-selected {
 		border-color: $theme-color;
-		box-shadow: 0 0 0 1px $theme-color;
+		box-shadow: 0 0 0 0.063rem $theme-color;
 		background: $background-muted;
 	}
 	&:focus-within {
-		outline: 2px solid $theme-color;
-		outline-offset: 2px;
+		outline: 0.125rem solid $theme-color;
+		outline-offset: 0.125rem;
 	}
 }
 .vulocart-booking-row {
 	display: grid;
 	grid-template-columns: minmax(10rem, 14rem) 1fr;
 	gap: 0.75rem;
-	@media (max-width: 600px) {
+	@media (max-width: 37.5rem) {
 		grid-template-columns: 1fr;
 	}
 }
@@ -2549,7 +2549,7 @@
 }
 .vulocart-booking-more {
 	padding-top: 1rem;
-	border-top: 1px solid $border-color-soft;
+	border-top: 0.063rem solid $border-color-soft;
 }
 .vulocart-booking-more__toggle {
 	display: inline-flex;
@@ -2576,7 +2576,7 @@
 	align-items: flex-start;
 	margin: 0;
 	padding: 0.875rem 1rem;
-	border-radius: 8px;
+	border-radius: $border-radius-md;
 	background: color-mix(in srgb, $theme-color 4%, $background-white);
 	color: $text-color-2;
 	line-height: 1.5;
@@ -2591,7 +2591,7 @@
 }
 // While the Variants card is on screen the preview is pinned below the admin bar (ProductEdit.tsx `pinPreview`).
 // The column stretches to the row's full height so sticky has room; the cards under the preview slide behind it.
-@media (min-width: 1101px) {
+@media (min-width: 68.813rem) {
 	.vulocart-product-edit-col--right.is-preview-pinned {
 		align-self: stretch;
 		.vulocart-preview {
@@ -2610,7 +2610,7 @@
 	// ---- Top bar: breadcrumb, title and meta on the left, status and actions on the right ----
 	.vulocart-product-edit-topbar {
 		margin-bottom: 1.5rem;
-		border-bottom: 1px solid $border-color;
+		border-bottom: 0.063rem solid $border-color;
 		background: color-mix(in srgb, $color-on-accent 94%, transparent);
 	}
 	.vulocart-edit-page-title {
@@ -2627,8 +2627,8 @@
 		gap: 0.375rem;
 		height: 1.75rem;
 		padding: 0 0.625rem;
-		border: 1px solid $border-color;
-		border-radius: 999px;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius-pill;
 		background: $background-muted;
 		color: $text-color;
 		font-size: 0.8125rem;
@@ -2663,7 +2663,7 @@
 	.vulocart-embed-code-block-header button {
 		height: 2rem;
 		padding: 0 0.75rem;
-		border: 1px solid $border-color-strong;
+		border: 0.063rem solid $border-color-strong;
 		border-radius: $border-radius-sm;
 		background: $background-white;
 		color: $text-color-2;
@@ -2772,8 +2772,8 @@
 			background: $track-color;
 		}
 		&:focus-visible {
-			outline: 2px solid $theme-color;
-			outline-offset: 1px;
+			outline: 0.125rem solid $theme-color;
+			outline-offset: 0.063rem;
 		}
 	}
 	.vulocart-topbar-status .vulocart-status-menu {
@@ -2808,8 +2808,8 @@
 		cursor: pointer;
 		user-select: none;
 		&:focus-visible {
-			outline: 2px solid $theme-color;
-			outline-offset: -2px;
+			outline: 0.125rem solid $theme-color;
+			outline-offset: -0.125rem;
 		}
 	}
 	// zyra shows "›" on an open card; turned up, it reads as "collapse" next to the closed card's "⌄".
@@ -2860,9 +2860,9 @@
 	// Inputs: the bordered wrapper is 36px; text inside is 14px regular (prices included). zyra pins every input to
 	// 2rem with `min-height` / `max-height !important` (.admin-main-wrapper .basic-input); only !important lifts it.
 	.setting-form-input .basic-input.basic-input {
-		height: calc(2.25rem - 2px);
-		min-height: calc(2.25rem - 2px) !important;
-		max-height: calc(2.25rem - 2px) !important;
+		height: calc(2.25rem - 0.125rem);
+		min-height: calc(2.25rem - 0.125rem) !important;
+		max-height: calc(2.25rem - 0.125rem) !important;
 		font-size: 0.875rem;
 		font-weight: 400;
 	}
@@ -2914,8 +2914,8 @@
 	gap: 0.5rem;
 	margin-top: 0.625rem;
 	padding: 0.25rem 0.375rem 0.25rem 0.25rem;
-	border: 1px solid $border-color;
-	border-radius: 999px;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius-pill;
 	background: $background-white;
 	font: inherit;
 	font-size: 0.8125rem;
@@ -2927,11 +2927,11 @@
 		box-shadow 0.15s ease;
 	&:hover {
 		border-color: $border-color-strong;
-		box-shadow: 0 1px 3px color-mix(in srgb, $color-shadow 8%, transparent);
+		box-shadow: 0 0.063rem 0.188rem color-mix(in srgb, $color-shadow 8%, transparent);
 	}
 	&:focus-visible {
-		outline: 2px solid $theme-color;
-		outline-offset: 2px;
+		outline: 0.125rem solid $theme-color;
+		outline-offset: 0.125rem;
 	}
 }
 .vulocart-product-edit-page .vulocart-type-chip-icon {
@@ -2939,7 +2939,7 @@
 	place-items: center;
 	width: 1.5rem;
 	height: 1.5rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 	i {

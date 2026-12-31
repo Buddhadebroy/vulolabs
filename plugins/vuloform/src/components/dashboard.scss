@@ -9,7 +9,7 @@
 	justify-content: space-between;
 	gap: 1rem;
 	padding: 1rem 1.5rem;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-lg;
 	background: $background-muted;
 	> div {
@@ -41,8 +41,8 @@
 			align-items: center;
 			gap: 0.5rem;
 			padding: 0.4375rem 0.875rem;
-			border: 1px solid $border-color;
-			border-radius: 999px;
+			border: 0.063rem solid $border-color;
+			border-radius: $border-radius-pill;
 			background: $background-white;
 			font-size: 0.8125rem;
 			font-weight: 500;
@@ -87,8 +87,8 @@
 }
 .chart-plot {
 	position: relative;
-	border-bottom: 1px solid $border-color;
-	background: repeating-linear-gradient(to bottom, $background-color 0, $background-color 1px, transparent 1px, transparent 50%);
+	border-bottom: 0.063rem solid $border-color;
+	background: repeating-linear-gradient(to bottom, $background-color 0, $background-color 0.063rem, transparent 0.063rem, transparent 50%);
 	svg {
 		display: block;
 		width: 100%;
@@ -113,17 +113,17 @@
 	top: 0;
 	bottom: 0;
 	&.is-hover {
-		background: linear-gradient(to right, transparent calc(50% - 0.5px), color-mix(in srgb, $theme-color 25%, transparent) calc(50% - 0.5px), color-mix(in srgb, $theme-color 25%, transparent) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+		background: linear-gradient(to right, transparent calc(50% - 0.031rem), color-mix(in srgb, $theme-color 25%, transparent) calc(50% - 0.031rem), color-mix(in srgb, $theme-color 25%, transparent) calc(50% + 0.031rem), transparent calc(50% + 0.031rem));
 	}
 	i {
 		position: absolute;
 		left: 50%;
 		width: 0.625rem;
 		height: 0.625rem;
-		border: 2px solid $background-white;
-		border-radius: 50%;
+		border: 0.125rem solid $background-white;
+		border-radius: $border-radius-circle;
 		background: $theme-color;
-		box-shadow: 0 1px 4px color-mix(in srgb, $color-shadow 45%, transparent);
+		box-shadow: 0 0.063rem 0.25rem color-mix(in srgb, $color-shadow 45%, transparent);
 		transform: translate(-50%, -50%);
 	}
 }

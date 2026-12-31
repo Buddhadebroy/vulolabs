@@ -17,7 +17,7 @@
 }
 // Once the page header stacks (phones), the scan button and its time line up under the title on the left,
 // not centred under a left-aligned greeting.
-@media (width <= 782px) {
+@media (width <= 48.875rem) {
 	.run-scan-header-extra {
 		align-items: flex-start;
 		.buttons-wrapper {

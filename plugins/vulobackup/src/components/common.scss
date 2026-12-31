@@ -70,7 +70,7 @@
 	margin-bottom: 1rem;
 	padding: 1rem 1.25rem;
 	border: 0.063rem solid color-mix(in srgb, $theme-color 35%, $border-color);
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $background-white;
 }
 .vulobackup-job-head {
@@ -88,7 +88,7 @@
 }
 .vulobackup-bar {
 	height: 0.5rem;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-small;
 	background: color-mix(in srgb, $text-color 8%, transparent);
 	overflow: hidden;
 	> span {
@@ -124,7 +124,7 @@
 	margin: 0;
 	padding: 0.75rem;
 	border: 0.063rem solid $border-color;
-	border-radius: 0.45rem;
+	border-radius: $border-radius-md;
 	background: $background-color;
 	font-size: 0.8125rem;
 	list-style: none;
@@ -160,7 +160,7 @@
 		gap: 0.625rem;
 		padding: 0.625rem 0.75rem;
 		border: 0.063rem solid $border-color;
-		border-radius: 0.5rem;
+		border-radius: $border-radius-md;
 		background: $background-white;
 		cursor: pointer;
 	}
@@ -218,7 +218,7 @@
 // One notification or webhook in the form settings: a line that opens to edit.
 .vulobackup-item {
 	border: 0.063rem solid $border-color;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $background-white;
 	&.is-open {
 		border-color: color-mix(in srgb, $theme-color 45%, $border-color);
@@ -237,7 +237,7 @@
 	height: 2.5rem;
 	margin-left: 0.5rem;
 	border: 0;
-	border-radius: 0.375rem;
+	border-radius: $border-radius-sm;
 	background: none;
 	cursor: pointer;
 	place-items: center;
@@ -267,7 +267,7 @@
 	margin: 0 0 0 -0.25rem;
 	padding: 0 0.25rem;
 	border: 0.063rem solid transparent;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-small;
 	background: none;
 	box-shadow: none;
 	color: $text-color;
@@ -308,7 +308,7 @@
 }
 .vulobackup-item-body {
 	border-top: 0.063rem solid $border-color;
-	border-radius: 0 0 0.5rem 0.5rem;
+	border-radius: 0 0 $border-radius-md $border-radius-md;
 	overflow: hidden;
 }
 // Nothing in a list yet.
@@ -319,7 +319,7 @@
 	gap: 0.25rem;
 	padding: 2.5rem 1rem;
 	border: 0.063rem dashed $border-color;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $background-white;
 	color: $sub-text-color;
 	text-align: center;
@@ -366,7 +366,7 @@
 	margin: 0;
 	padding: 0.75rem 1rem;
 	border: 0.063rem solid $color-warning;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	background: $color-warning-soft;
 	color: color-mix(in srgb, $color-warning 75%, $color-black);
 	a {

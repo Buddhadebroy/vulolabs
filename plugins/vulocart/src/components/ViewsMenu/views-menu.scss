@@ -17,8 +17,8 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	padding: 0;
-	border: 1px solid $border-color;
-	border-radius: 50%;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius-circle;
 	background: $background-white;
 	color: $sub-text-color;
 	cursor: pointer;
@@ -35,10 +35,10 @@
 	z-index: 40;
 	min-width: 13rem;
 	padding: 0.375rem;
-	border: 1px solid $color-info-soft;
+	border: 0.063rem solid $color-info-soft;
 	border-radius: $border-radius-medium;
 	background: $background-white;
-	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 16%, transparent), 0 2px 6px color-mix(in srgb, $color-shadow 6%, transparent);
+	box-shadow: 0 0.75rem 2rem color-mix(in srgb, $color-shadow 16%, transparent), 0 0.125rem 0.375rem color-mix(in srgb, $color-shadow 6%, transparent);
 }
 .vulocart-views-menu-label {
 	padding: 0.5rem 0.5rem 0.125rem;
@@ -75,7 +75,7 @@
 	margin-top: 0.375rem;
 	padding: 0.4375rem 0.5rem;
 	border: 0;
-	border-top: 1px solid $border-color-soft;
+	border-top: 0.063rem solid $border-color-soft;
 	background: transparent;
 	font-size: 0.8125rem;
 	font-weight: 600;

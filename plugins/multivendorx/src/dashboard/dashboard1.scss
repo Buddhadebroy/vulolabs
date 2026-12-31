@@ -237,7 +237,7 @@ a {
                     position: relative;
                     .avatar-wrapper {
                         background: $theme-color;
-                        border-radius: 50%;
+                        border-radius: var(--border-radius-circle, 50%);
                         width: 2rem;
                         height: 2rem;
                         display: flex;
@@ -307,7 +307,7 @@ a {
         top: -0.45rem;
         padding: 0.125rem;
         background: $color-error;
-        border-radius: 50%;
+        border-radius: var(--border-radius-circle, 50%);
         width: 0.75rem;
         height: 0.75rem;
         display: flex;
@@ -347,7 +347,7 @@ a {
                 letter-spacing: .06em;
                 flex-shrink: 0;
                 position: relative;
-                border-radius: 50%;
+                border-radius: var(--border-radius-circle, 50%);
                 span {
                     color: $color-on-accent;
                     font-size: 0.875rem;
@@ -355,7 +355,7 @@ a {
                     letter-spacing: .06em;
                 }
                 img {
-                    border-radius: 50%;
+                    border-radius: var(--border-radius-circle, 50%);
                 }
             }
             .user-info {
@@ -446,7 +446,7 @@ a {
                 }
                 .icon {
                     padding: 0.313rem;
-                    border-radius: 50%;
+                    border-radius: var(--border-radius-circle, 50%);
                     display: flex;
                     justify-content: center;
                     align-items: center;
@@ -496,7 +496,7 @@ a {
                     background: $theme-color;
                     font-size: 1.25rem;
                     color: $color-on-accent;
-                    border-radius: 50%;
+                    border-radius: var(--border-radius-circle, 50%);
                 }
             }
             .name {
@@ -615,7 +615,7 @@ a {
     background: $theme-color;
     color: $color-on-accent;
     padding: 0.313rem;
-    border-radius: 50%;
+    border-radius: var(--border-radius-circle, 50%);
     width: 1rem;
     height: 1rem;
     display: flex;

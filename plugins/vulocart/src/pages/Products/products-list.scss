@@ -19,8 +19,8 @@
 	.view-pill {
 		display: inline-flex;
 		align-items: center;
-		border: 1px solid $border-color;
-		border-radius: 999px;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius-pill;
 		background: $background-white;
 		transition: border-color 0.15s, background 0.15s;
 		&:hover {
@@ -33,7 +33,7 @@
 			height: 2.125rem;
 			padding: 0 0.875rem;
 			border: 0;
-			border-radius: 999px;
+			border-radius: $border-radius-pill;
 			background: transparent;
 			font: inherit;
 			font-size: 0.8125rem;
@@ -52,8 +52,8 @@
 			}
 		}
 		button:focus-visible {
-			outline: 2px solid $theme-color;
-			outline-offset: 2px;
+			outline: 0.125rem solid $theme-color;
+			outline-offset: 0.125rem;
 		}
 	}
 	.pill-count {
@@ -64,7 +64,7 @@
 	.pill-dot {
 		width: 0.375rem;
 		height: 0.375rem;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		&.is-bad {
 			background: $color-error;
 		}
@@ -80,7 +80,7 @@
 		margin: 0 0.375rem 0 -0.375rem;
 		padding: 0;
 		border: 0;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		background: transparent;
 		color: $text-color-faint;
 		cursor: pointer;
@@ -118,7 +118,7 @@
 		width: 2.75rem;
 		height: 2.75rem;
 		overflow: hidden;
-		border-radius: 0.5625rem;
+		border-radius: $border-radius;
 		font-size: 1rem;
 		font-weight: 600;
 		color: color-mix(in srgb, $color-shadow 35%, transparent);
@@ -167,7 +167,7 @@
 		&::before {
 			width: 0.375rem;
 			height: 0.375rem;
-			border-radius: 50%;
+			border-radius: $border-radius-circle;
 			background: currentColor;
 			content: "";
 		}
@@ -178,7 +178,7 @@
 			color: $color-warning;
 			&::before {
 				box-sizing: border-box;
-				border: 1.5px solid currentColor;
+				border: 0.094rem solid currentColor;
 				background: transparent;
 			}
 		}
@@ -198,7 +198,7 @@
 		&.is-low,
 		&.is-out {
 			padding: 0.125rem 0.5rem;
-			border-radius: 999px;
+			border-radius: $border-radius-pill;
 			font-size: 0.75rem;
 			font-weight: 600;
 		}
@@ -239,20 +239,20 @@
 		position: relative;
 		margin: 0;
 		overflow: hidden;
-		border: 1px solid $border-color;
-		border-radius: 0.875rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius-lg;
 		background: $background-white;
 		transition: border-color 0.15s, box-shadow 0.15s;
 		&:hover {
 			border-color: color-mix(in srgb, $theme-color 35%, $background-white);
-			box-shadow: 0 8px 24px color-mix(in srgb, $color-shadow 6%, transparent);
+			box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, $color-shadow 6%, transparent);
 		}
 		.status-chip.is-badge {
 			position: absolute;
 			top: 0.625rem;
 			left: 0.625rem;
 			padding: 0.125rem 0.5rem;
-			border-radius: 999px;
+			border-radius: $border-radius-pill;
 			background: color-mix(in srgb, $color-on-accent 92%, transparent);
 			font-size: 0.6875rem;
 		}
@@ -276,7 +276,7 @@
 					place-items: center;
 					width: 2.75rem;
 					height: 2.75rem;
-					border-radius: 50%;
+					border-radius: $border-radius-circle;
 					background: color-mix(in srgb, $theme-color 7%, $background-white);
 					font-size: 1.25rem;
 				}
@@ -293,7 +293,7 @@
 		top: 0.625rem;
 		right: 0.625rem;
 		padding: 0.125rem 0.5rem;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		background: $color-warning-soft;
 		font-size: 0.6875rem;
 		font-weight: 600;
@@ -304,7 +304,7 @@
 		flex-direction: column;
 		gap: 0.25rem;
 		padding: 0.75rem 0.875rem 0.875rem;
-		border-top: 1px solid $background-color;
+		border-top: 0.063rem solid $background-color;
 	}
 	.prod-card-line {
 		display: flex;
@@ -329,10 +329,10 @@
 		display: flex;
 		gap: 0.125rem;
 		padding: 0.25rem;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		background: $background-white;
-		box-shadow: 0 6px 18px color-mix(in srgb, $color-shadow 12%, transparent);
+		box-shadow: 0 0.375rem 1.125rem color-mix(in srgb, $color-shadow 12%, transparent);
 		opacity: 0;
 		transform: translateX(-50%);
 		transition: opacity 0.15s;
@@ -343,7 +343,7 @@
 			height: 2rem;
 			padding: 0;
 			border: 0;
-			border-radius: 0.4375rem;
+			border-radius: $border-radius-md;
 			background: transparent;
 			color: $text-color-2;
 			cursor: pointer;

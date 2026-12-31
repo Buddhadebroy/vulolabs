@@ -58,7 +58,7 @@
 		border-collapse: separate;
 		border-spacing: 0;
 		background: $background-white;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-radius: $border-radius-md;
 		margin-bottom: 1.25rem;
 		overflow: hidden;
@@ -66,7 +66,7 @@
 		td {
 			text-align: left;
 			padding: 0.75rem 1rem;
-			border-bottom: 1px solid $border-color;
+			border-bottom: 0.063rem solid $border-color;
 			vertical-align: middle;
 		}
 		th {
@@ -109,15 +109,15 @@
 		min-height: 2.25rem;
 		padding: 0.375rem 0.75rem;
 		margin: 0 0 0.75rem;
-		border: 1px solid $border-color-strong;
-		border-radius: 0.25rem;
+		border: 0.063rem solid $border-color-strong;
+		border-radius: $border-radius-small;
 		background: $background-white;
 		font-size: 0.875rem;
 		box-shadow: none;
 		&:focus {
 			border-color: $theme-color;
 			outline: 0;
-			box-shadow: 0 0 0 1px $theme-color;
+			box-shadow: 0 0 0 0.063rem $theme-color;
 		}
 	}
 	input[type='checkbox'],
@@ -132,8 +132,8 @@
 		gap: 0.375rem;
 		min-height: 2.25rem;
 		padding: 0 0.875rem;
-		border: 1px solid $theme-color;
-		border-radius: 9px;
+		border: 0.063rem solid $theme-color;
+		border-radius: $border-radius;
 		background: $theme-color;
 		color: $color-on-accent;
 		font-size: 0.875rem;
@@ -179,7 +179,7 @@
 		align-items: center;
 		margin-left: 0.5rem;
 		padding: 0.0625rem 0.5rem;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		background: $background-color;
 		color: $text-color-2;
 		font-size: 0.6875rem;
@@ -206,7 +206,7 @@
 }
 .vulocart-engine-required {
 	background: $background-white;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-md;
 	padding: 3rem 1.5rem;
 	text-align: center;
@@ -247,12 +247,12 @@
 .vulocart-engine-page .input-wrapper:where(:not(.admin-table-wrapper *)) {
 	width: 100%;
 	margin: 0 0 0.75rem;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-sm;
 	background: $background-white;
 	&:focus-within {
 		border-color: $theme-color;
-		box-shadow: 0 0 0 3px color-mix(in srgb, $theme-color 14%, transparent);
+		box-shadow: 0 0 0 0.188rem color-mix(in srgb, $theme-color 14%, transparent);
 	}
 	input,
 	textarea {
@@ -272,7 +272,7 @@
 	width: 100%;
 	margin: 0 0 0.75rem;
 	.select-prefix__control {
-		min-height: calc(2rem + 2px);
+		min-height: calc(2rem + 0.125rem);
 	}
 	.select-prefix__input-container input,
 	.select-prefix__input {
@@ -335,8 +335,8 @@
 	flex-direction: column;
 	gap: 0.375rem;
 	padding: 1rem 1.25rem;
-	border: 1px solid $border-color;
-	border-radius: 0.625rem;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius;
 	background: $background-white;
 	strong {
 		color: $text-color;
@@ -379,8 +379,8 @@
 	max-width: 30rem;
 	padding: 2rem 2rem 1.75rem;
 	border-color: $border-color;
-	border-radius: 0.875rem;
-	box-shadow: 0 1.5rem 3rem -0.75rem color-mix(in srgb, $color-shadow 22%, transparent), 0 0 0 1px color-mix(in srgb, $color-shadow 2%, transparent);
+	border-radius: $border-radius-lg;
+	box-shadow: 0 1.5rem 3rem -0.75rem color-mix(in srgb, $color-shadow 22%, transparent), 0 0 0 0.063rem color-mix(in srgb, $color-shadow 2%, transparent);
 	h2 {
 		margin: 0.75rem 0 0.5rem;
 		color: $text-color;
@@ -410,7 +410,7 @@
 	align-items: center;
 	gap: 0.375rem;
 	padding: 0.3125rem 0.75rem;
-	border-radius: 999px;
+	border-radius: $border-radius-pill;
 	background: linear-gradient(135deg, $theme-color, $theme-color);
 	color: $color-on-accent;
 	font-size: 0.75rem;
@@ -428,8 +428,8 @@
 	gap: 0.375rem;
 	margin: 1.25rem -2rem -1.75rem !important;
 	padding: 0.75rem 1.5rem;
-	border-top: 1px solid $border-color-soft;
-	border-radius: 0 0 0.875rem 0.875rem;
+	border-top: 0.063rem solid $border-color-soft;
+	border-radius: 0 0 $border-radius-lg $border-radius-lg;
 	background: $background-muted;
 	color: $sub-text-color !important;
 	font-size: 0.75rem !important;

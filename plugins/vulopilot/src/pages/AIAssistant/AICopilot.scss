@@ -24,7 +24,7 @@
 		min-width: 12rem;
 		display: flex;
 		flex-direction: column;
-		border-radius: 0.313rem;
+		border-radius: $border-radius-small;
 		&.tone-red {
 			@include recommended-tone($color-error);
 		}
@@ -94,7 +94,7 @@
 		code {
 			background: $theme-background-color;
 			padding: 0.25rem 0.5rem;
-			border-radius: 0.313rem;
+			border-radius: $border-radius-small;
 			font-size: 0.813rem;
 			overflow-wrap: anywhere;
 		}
@@ -156,7 +156,7 @@
 	font-size: 0.8rem;
 	font-weight: 500;
 	background: $theme-background-color;
-	border-radius: 999px;
+	border-radius: $border-radius-pill;
 	padding: 0.3rem 0.7rem;
 }
 .copilot-created-link {

@@ -4,8 +4,8 @@
 	border-collapse: collapse;
 	th, td {
 		text-align: left;
-		padding: 8px 0.625rem;
-		border-bottom: 1px solid $border-color;
+		padding: 0.5rem 0.625rem;
+		border-bottom: 0.063rem solid $border-color;
 		font-size: 0.812rem;
 	}
 }
@@ -14,16 +14,16 @@
 	margin: 0.75rem 0 0;
 	padding: 0;
 	li {
-		padding: 8px 0;
-		border-top: 1px solid $border-color-soft;
+		padding: 0.5rem 0;
+		border-top: 0.063rem solid $border-color-soft;
 		font-size: 0.812rem;
 		p {
-			margin: 0 0 4px;
+			margin: 0 0 0.25rem;
 		}
 		span {
 			color: $text-color-faint;
 			font-size: 0.688rem;
-			margin-right: 8px;
+			margin-right: 0.5rem;
 		}
 		a {
 			font-size: 0.688rem;
@@ -45,11 +45,11 @@
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	margin-bottom: 1.25rem;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-medium;
 	background: $background-white;
-	box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
-	@media (max-width: 960px) {
+	box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 4%, transparent);
+	@media (max-width: 60rem) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
@@ -58,16 +58,16 @@
 	flex-direction: column;
 	gap: 0.25rem;
 	padding: 1rem 1.5rem;
-	border-left: 1px solid $border-color-soft;
+	border-left: 0.063rem solid $border-color-soft;
 	&:first-child {
 		border-left: 0;
 	}
-	@media (max-width: 960px) {
+	@media (max-width: 60rem) {
 		&:nth-child(odd) {
 			border-left: 0;
 		}
 		&:nth-child(n + 3) {
-			border-top: 1px solid $border-color-soft;
+			border-top: 0.063rem solid $border-color-soft;
 		}
 	}
 }
@@ -98,7 +98,7 @@
 	flex-direction: column;
 	gap: 0.375rem;
 	padding: 0.875rem 1rem;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-md;
 	background: $background-muted;
 	p {
@@ -150,7 +150,7 @@
 .vulocart-customer-notes li {
 	margin-top: 0.5rem;
 	padding: 0.625rem 0.75rem;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-md;
 	background: $background-muted;
 	p {
@@ -172,7 +172,7 @@
 		flex: 0 0 auto;
 		width: 3.25rem;
 		height: 3.25rem;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		font-size: 1.0625rem;
 	}
 	.vulocart-cust-since {
@@ -181,8 +181,8 @@
 	}
 	.vulocart-cust-summary {
 		border-color: $border-color;
-		border-radius: 14px;
-		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 3%, transparent);
+		border-radius: $border-radius-lg;
+		box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 3%, transparent);
 	}
 	.vulocart-cust-summary-item {
 		gap: 0.125rem;

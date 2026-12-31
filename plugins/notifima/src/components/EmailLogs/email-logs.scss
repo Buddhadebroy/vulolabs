@@ -30,12 +30,12 @@
 	gap: 2rem;
 	box-sizing: border-box;
 	padding: 2.5rem 2.5rem;
-	border: 1px solid color-mix(in srgb, $theme-color 13%, $background-white);
-	border-radius: 0.875rem;
+	border: 0.063rem solid color-mix(in srgb, $theme-color 13%, $background-white);
+	border-radius: $border-radius-lg;
 	background:
 		radial-gradient(circle at 100% 0%, color-mix(in srgb, $theme-color 14%, transparent) 0, transparent 45%),
 		linear-gradient(135deg, color-mix(in srgb, $theme-color 6%, $background-white) 0%, $background-muted 55%, $background-white 100%);
-	@media (width <= 782px) {
+	@media (width <= 48.875rem) {
 		padding: 1.75rem 1.5rem;
 	}
 }
@@ -52,7 +52,7 @@
 	align-items: center;
 	gap: 0.375rem;
 	padding: 0.1875rem 0.625rem;
-	border-radius: 999px;
+	border-radius: $border-radius-pill;
 	background: linear-gradient(135deg, $theme-color, $theme-color);
 	color: $color-on-accent;
 	font-size: 0.6875rem;
@@ -142,7 +142,7 @@
 	justify-content: center;
 	width: 6.5rem;
 	height: 6.5rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: $background-white;
 	box-shadow: 0 0.75rem 1.5rem -0.75rem color-mix(in srgb, $color-shadow 30%, transparent);
 	color: $theme-color;
@@ -153,7 +153,7 @@
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 1rem;
-	@media (width <= 782px) {
+	@media (width <= 48.875rem) {
 		grid-template-columns: 1fr;
 	}
 }
@@ -162,8 +162,8 @@
 	gap: 0.875rem;
 	box-sizing: border-box;
 	padding: 1.25rem 1.5rem;
-	border: 1px solid $border-color;
-	border-radius: 0.875rem;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius-lg;
 	background: $background-white;
 }
 .el-feature-icon {
@@ -173,7 +173,7 @@
 	justify-content: center;
 	width: 2.5rem;
 	height: 2.5rem;
-	border-radius: 0.625rem;
+	border-radius: $border-radius;
 	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 	font-size: 1.25rem;
@@ -203,7 +203,7 @@
 	gap: 1.25rem;
 	box-sizing: border-box;
 	padding: 1.75rem 2rem;
-	border-radius: 0.875rem;
+	border-radius: $border-radius-lg;
 	background: linear-gradient(135deg, color-mix(in srgb, $theme-color 75%, $color-shadow) 0%, $theme-color 45%, $theme-color 100%);
 	color: $color-on-accent;
 	> div {
@@ -222,7 +222,7 @@
 		font-size: 0.875rem;
 		line-height: 1.5;
 	}
-	@media (width <= 782px) {
+	@media (width <= 48.875rem) {
 		padding: 1.5rem 1.25rem;
 	}
 }

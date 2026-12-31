@@ -24,7 +24,7 @@
 			font-size: 1.813rem;
 		}
 		.chat-input {
-			border-radius: 0.313rem;
+			border-radius: $border-radius-small;
 			padding: 0.625rem 0.75rem;
 			position: absolute;
 			width: 100%;
@@ -60,7 +60,7 @@
 	flex-shrink: 0;
 	width: 2.5rem;
 	height: 2.5rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -108,7 +108,7 @@
 	}
 }
 .chat-input-send {
-	border-radius: 50% !important;
+	border-radius: $border-radius-circle !important;
 	padding: 0.625rem !important;
 	&:disabled,
 	&[aria-disabled='true'] {

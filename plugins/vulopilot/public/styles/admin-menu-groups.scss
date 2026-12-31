@@ -2,7 +2,7 @@
 #adminmenu .wp-submenu li > a {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	gap: 0.375rem;
 }
 #adminmenu .wp-submenu .vulopilot-menu-item-icon {
 	font-size: 1rem;
@@ -29,7 +29,7 @@
 	display: none;
 }
 #adminmenu .wp-submenu .vulopilot-menu-divider-before {
-	margin-top: 8px;
-	border-top: 1px solid color-mix(in srgb, $color-on-accent 15%, transparent);
-	padding-top: 8px;
+	margin-top: 0.5rem;
+	border-top: 0.063rem solid color-mix(in srgb, $color-on-accent 15%, transparent);
+	padding-top: 0.5rem;
 }

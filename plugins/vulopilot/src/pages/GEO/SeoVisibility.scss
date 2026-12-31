@@ -68,13 +68,13 @@
 .geo-page-visibility-track {
 	flex: 1;
 	height: 0.5rem;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-small;
 	background: $border-color;
 	overflow: hidden;
 }
 .geo-page-visibility-fill {
 	height: 100%;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-small;
 }
 .geo-page-visibility-bar.is-good .geo-page-visibility-fill {
 	background: $color-success;
@@ -197,7 +197,7 @@
 .crawler-vendor-dot {
 	width: 0.625rem;
 	height: 0.625rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	flex-shrink: 0;
 }
 .crawler-vendor-name {
@@ -251,7 +251,7 @@ $sample-source-colors: (
 .visibility-source-dummy-dot {
 	width: 0.625rem;
 	height: 0.625rem;
-	border-radius: 0.1875rem;
+	border-radius: $border-radius-xs;
 }
 .visibility-source-dummy-name {
 	width: 7rem;
@@ -260,7 +260,7 @@ $sample-source-colors: (
 	flex: 1;
 	height: 0.5rem;
 	background: $background-color;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-small;
 	overflow: hidden;
 	span {
 		display: block;
@@ -439,7 +439,7 @@ $sample-source-colors: (
 .aeo-engine-testing-answer {
 	margin: 0.25rem 0 0;
 	padding: 0.625rem 0.875rem;
-	border-left: 3px solid $border-color;
+	border-left: 0.188rem solid $border-color;
 	background: var(--theme-background-color, $background-muted);
 	font-size: 0.8125rem;
 	font-style: italic;
@@ -529,7 +529,7 @@ $sample-source-colors: (
 	td {
 		text-align: left;
 		padding: 0.625rem 0;
-		border-bottom: 1px solid $border-color;
+		border-bottom: 0.063rem solid $border-color;
 		font-size: 0.8125rem;
 	}
 	th {
@@ -573,7 +573,7 @@ $sample-source-colors: (
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: color-mix(in srgb, $theme-color 6%, $background-white);
 	color: $theme-color;
 	font-size: 1rem;
@@ -739,7 +739,7 @@ $sample-source-colors: (
 	justify-content: center;
 	width: 1.75rem;
 	height: 1.75rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: $color-white;
 	color: $theme-color;
 	font-size: 0.8125rem;
@@ -775,7 +775,7 @@ $sample-source-colors: (
 	gap: 0.125rem;
 	&.is-missing {
 		background: $color-warning-soft;
-		border: 1.5px dashed $color-warning;
+		border: 0.094rem dashed $color-warning;
 	}
 	&.is-na {
 		background: $theme-background-color;
@@ -850,7 +850,7 @@ $sample-source-colors: (
 	justify-content: center;
 	width: 2rem;
 	height: 2rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: color-mix(in srgb, $color-warning 14%, transparent);
 	color: $color-warning;
 	i {
@@ -899,7 +899,7 @@ $sample-source-colors: (
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1rem;
-	@media (width <= 1100px) {
+	@media (width <= 68.75rem) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.brand-score {
@@ -908,8 +908,8 @@ $sample-source-colors: (
 		gap: 1rem;
 		box-sizing: border-box;
 		padding: 1.125rem 1.25rem;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		background: $background-white;
 		box-shadow: $shadow-small;
 		&:nth-child(1) .brand-score-icon {
@@ -953,7 +953,7 @@ $sample-source-colors: (
 		flex: 0 0 auto;
 		width: 6rem;
 		height: 6rem;
-		border-radius: 50%;
+		border-radius: $border-radius-circle;
 		background: $background-color;
 	}
 }
@@ -983,7 +983,7 @@ $sample-source-colors: (
 	justify-content: center;
 	width: 1.75rem;
 	height: 1.75rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: color-mix(in srgb, $theme-color 10%, $background-white);
 	font-size: 0.8125rem;
 	font-weight: 700;
@@ -995,7 +995,7 @@ $sample-source-colors: (
 	grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr);
 	gap: 2rem;
 	align-items: start;
-	@media (width <= 1000px) {
+	@media (width <= 62.5rem) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
@@ -1005,7 +1005,7 @@ $sample-source-colors: (
 	align-items: center;
 	gap: 1rem;
 	padding: 1.25rem;
-	border-radius: 0.625rem;
+	border-radius: $border-radius;
 	background: linear-gradient(180deg, $background-muted, $background-white);
 	text-align: center;
 	> p {
@@ -1030,7 +1030,7 @@ $sample-source-colors: (
 	height: 0.4375rem;
 	margin-top: 0.5rem;
 	overflow: hidden;
-	border-radius: 1rem;
+	border-radius: $border-radius-xl;
 	background: $border-color-soft;
 	i {
 		display: block;
@@ -1063,7 +1063,7 @@ $sample-source-colors: (
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	@media (width <= 700px) {
+	@media (width <= 43.75rem) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 	li {
@@ -1074,7 +1074,7 @@ $sample-source-colors: (
 		align-items: center;
 		margin: 0;
 		padding: 0.75rem 0.875rem;
-		border: 1px solid $border-color-soft;
+		border: 0.063rem solid $border-color-soft;
 		border-radius: $border-radius-md;
 		background: $background-white;
 		&.is-missing {
@@ -1127,7 +1127,7 @@ $sample-source-colors: (
 .admin-main-wrapper.admin-main-wrapper .profile-check-state {
 	justify-self: end;
 	padding: 0.0625rem 0.5rem;
-	border-radius: 1rem;
+	border-radius: $border-radius-xl;
 	font-size: 0.6875rem;
 	font-weight: 600;
 	&.is-found {

@@ -20,7 +20,7 @@
     .store-avatar {
         width: 5rem;
         height: 5rem;
-        border-radius: 50%;
+        border-radius: var(--border-radius-circle, 50%);
         overflow: hidden;
         margin-right: 0.938rem;
         border: 0.063rem solid var(--theme-border-color);
@@ -73,7 +73,7 @@
 .multivendorx-policies-accordion {
     .accordion-item {
         border: 0.063rem solid var(--theme-border-color);
-        border-radius: 0.313rem;
+        border-radius: var(--border-radius-small, 0.313rem);
         margin-bottom: 0.625rem;
         overflow: hidden;
         .accordion-header {
@@ -115,7 +115,7 @@
         list-style-type: none;
         margin: 0;
         padding: 0.5rem;
-        border-radius: 0.313rem;
+        border-radius: var(--border-radius-small, 0.313rem);
         background: var(--theme-background);
         li {
             cursor: pointer;
@@ -125,7 +125,7 @@
             }
             &.active {
                 background: $background-white;
-                border-radius: 0.313rem;
+                border-radius: var(--border-radius-small, 0.313rem);
                 a {
                     color: var(--theme-primary-color);
                 }
@@ -154,7 +154,7 @@
         margin-bottom: 2rem;
         .store {
             border: 0.063rem solid var(--theme-border-color);
-            border-radius: 0.313rem;
+            border-radius: var(--border-radius-small, 0.313rem);
             padding: 1rem;
             display: flex;
             flex-direction: column;
@@ -169,7 +169,7 @@
                 justify-content: center;
                 align-items: center;
                 font-size: 1.813rem;
-                border-radius: 0.313rem;
+                border-radius: var(--border-radius-small, 0.313rem);
                 color: var(--theme-primary-color);
             }
             .avatar {
@@ -180,7 +180,7 @@
                 align-items: center;
                 font-size: 1.5rem;
                 background: var(--theme-background);
-                border-radius: 0.313rem;
+                border-radius: var(--border-radius-small, 0.313rem);
                 color: var(--theme-primary-color);
             }
             .store-details {
@@ -274,7 +274,7 @@
     .coupon-card {
         padding: 1rem;
         border: 0.063rem dashed var(--theme-border-color);
-        border-radius: 0.313rem;
+        border-radius: var(--border-radius-small, 0.313rem);
         margin-bottom: 0.813rem;
         width: fit-content;
         p,

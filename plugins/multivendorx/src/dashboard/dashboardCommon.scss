@@ -105,7 +105,7 @@ a:focus {
             top: 0.5rem;
             padding: 0.313rem;
             font-size: 1.125rem;
-            border-radius: 50%;
+            border-radius: var(--border-radius-circle, 50%);
             display: block !important;
         }
         &.show {

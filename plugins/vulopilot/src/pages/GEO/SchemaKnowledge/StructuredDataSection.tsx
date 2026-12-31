@@ -51,7 +51,7 @@ const normalizeUrl = (url: string): string => url.replace(/\/+$/, '');
 /** Per schema.org @type: only how the row looks. */
 const TYPE_ICONS: Record<string, string> = {
 	Organization: 'category',
-	WebSite: 'global-community',
+	WebSite: 'web-page-website',
 	Product: 'bundle',
 	LocalBusiness: 'location',
 	BreadcrumbList: 'folder-open',

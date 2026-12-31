@@ -20,7 +20,7 @@
 		margin: 0;
 		padding: 0.5rem;
 		border: 0;
-		border-radius: 0.625rem;
+		border-radius: $border-radius;
 		background: none;
 		font: inherit;
 		text-align: left;
@@ -55,7 +55,7 @@
 				color: $theme-color;
 			}
 			> i {
-				transform: translateX(2px);
+				transform: translateX(0.125rem);
 			}
 		}
 		&:disabled {
@@ -78,7 +78,7 @@
 }
 // zyra's tabbed page header (NavigatorComponent): on a phone its right side (scan button, "Last scan") wraps
 // instead of pushing the page wider than the screen.
-@media (width <= 600px) {
+@media (width <= 37.5rem) {
 	.admin-main-wrapper .right-section {
 		flex-wrap: wrap;
 		min-width: 0;
@@ -91,7 +91,7 @@
 // selectors match zyra's own table rules, which would otherwise win.
 .admin-main-wrapper.admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table .admin-table-body .admin-row.is-selected {
 	background: color-mix(in srgb, $theme-color 4%, $background-white);
-	box-shadow: inset 3px 0 0 $theme-color;
+	box-shadow: inset 0.188rem 0 0 $theme-color;
 }
 body .admin-main-wrapper .admin-table-wrapper .table-wrapper .admin-table .admin-row.is-selected .admin-column.action .table-action .table-action-buttons .admin-btn {
 	border-color: $theme-color;

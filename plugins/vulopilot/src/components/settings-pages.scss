@@ -64,13 +64,13 @@
 	.tab-content:has(> .divider-section + .form-group-wrapper) {
 		box-sizing: border-box;
 		padding: 1.25rem 1.375rem 0.25rem;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		background: $background-white;
-		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
+		box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 4%, transparent);
 		> .divider-section {
 			padding-bottom: 0.875rem;
-			border-bottom: 1px solid $border-color-soft;
+			border-bottom: 0.063rem solid $border-color-soft;
 		}
 		> .form-group-wrapper .form-group {
 			margin: 0;
@@ -95,7 +95,7 @@
 			&:not(:has(> .settings-form-label)) {
 				grid-template-columns: minmax(0, 1fr);
 			}
-			@media (width <= 782px) {
+			@media (width <= 48.875rem) {
 				grid-template-columns: minmax(0, 1fr);
 			}
 		}
@@ -120,10 +120,10 @@
 		box-sizing: border-box;
 		margin: 0 0 1rem;
 		padding: 1.125rem 1.375rem;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		background: $background-white;
-		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
+		box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 4%, transparent);
 	}
 	// A tab with no header at all, its settings rows first (Instant Indexing): the rows get a card of their own too.
 	// Only real labelled rows - a tab that is one full-width component (Modules) keeps its own layout.
@@ -131,10 +131,10 @@
 		box-sizing: border-box;
 		margin: 0 0 1rem;
 		padding: 1.25rem 1.375rem;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		background: $background-white;
-		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
+		box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 4%, transparent);
 	}
 	// Feature rows (Developer Tools, Integrations, Security's Protection...): their titles at the card-title size,
 	// not 18px - larger than the card they sit in.
@@ -178,7 +178,7 @@
 			grid-column: 2;
 			grid-row: 1 / span 2;
 		}
-		@media (width <= 900px) {
+		@media (width <= 56.25rem) {
 			grid-template-columns: minmax(0, 1fr);
 			> .form-group.api-key-form {
 				grid-column: 1;

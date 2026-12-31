@@ -23,7 +23,7 @@
             padding: 0.5rem;
             background: $theme-background-color;
             color: $theme-color;
-            border-radius: 0.313rem;
+            border-radius: $border-radius-small;
             font-size: 1.125rem;
         }
     }
@@ -40,7 +40,7 @@
             gap: 0.25rem;
             padding: 0.25rem 0.5rem;
             border-radius: $border-radius-md;
-            border: 1px solid color-mix(in srgb, $color-on-accent 10%, transparent);
+            border: 0.063rem solid color-mix(in srgb, $color-on-accent 10%, transparent);
             font-size: 0.75rem;
             opacity: 0.5;
             transition: all 0.3s;
@@ -48,7 +48,7 @@
             .toggle-recipient {
                 width: 1rem;
                 height: 0.5rem;
-                border-radius: 1rem;
+                border-radius: $border-radius-xl;
                 background-color: color-mix(in srgb, $color-on-accent 20%, transparent);
                 position: relative;
                 border: none;
@@ -60,7 +60,7 @@
                     left: 0.0625rem;
                     width: 0.375rem;
                     height: 0.375rem;
-                    border-radius: 50%;
+                    border-radius: $border-radius-circle;
                     transition: transform 0.3s;
                 }
                 .recipient-item.enabled &::after {
@@ -81,7 +81,7 @@
             input {
                 padding: 0.25rem 0.5rem;
                 border-radius: $border-radius-md;
-                border: 1px solid color-mix(in srgb, $color-on-accent 20%, transparent);
+                border: 0.063rem solid color-mix(in srgb, $color-on-accent 20%, transparent);
                 background-color: color-mix(in srgb, $color-on-accent 5%, transparent);
                 outline: none;
             }
@@ -89,7 +89,7 @@
         .add-recipient-button {
             padding: 0.25rem 0.5rem;
             border-radius: $border-radius-md;
-            border: 1px dashed color-mix(in srgb, $color-on-accent 20%, transparent);
+            border: 0.063rem dashed color-mix(in srgb, $color-on-accent 20%, transparent);
             background: none;
             cursor: pointer;
             font-size: 0.75rem;

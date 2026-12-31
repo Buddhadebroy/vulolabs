@@ -32,7 +32,7 @@
 	// zyra pins text inputs to 2rem (!important), so dropdowns match: 2rem + the 1px borders of the input wrapper.
 	.select-prefix__control {
 		box-sizing: border-box;
-		min-height: calc(2rem + 2px);
+		min-height: calc(2rem + 0.125rem);
 	}
 	.select-prefix__value-container {
 		padding-top: 0;
@@ -127,7 +127,7 @@
 			min-height: 0;
 			padding: 0 0.75rem !important; // zyra's .btn-text-* zero the padding with !important.
 			gap: 0;
-			border: 1px solid $border-color;
+			border: 0.063rem solid $border-color;
 			border-radius: $border-radius-md;
 			background: $background-white;
 			color: $text-color;
@@ -171,8 +171,8 @@
 		left: auto;
 		width: auto;
 		min-width: 11rem;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, $color-shadow 12%, transparent);
 		z-index: 20;
 		ul {
@@ -213,7 +213,7 @@
 						top: -0.25rem;
 						left: -0.3125rem;
 						right: -0.3125rem;
-						border-top: 1px solid $border-color-soft;
+						border-top: 0.063rem solid $border-color-soft;
 					}
 				}
 				i {

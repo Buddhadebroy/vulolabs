@@ -18,8 +18,8 @@
 }
 .vulocart-checkout-notice {
 	padding: 1.25rem 1.5rem;
-	border: 1px solid var(--vc-line);
-	border-radius: 1rem;
+	border: 0.063rem solid var(--vc-line);
+	border-radius: var(--border-radius-xl, 1rem);
 	p {
 		margin: 0 0 0.5rem;
 	}
@@ -35,8 +35,8 @@
 	justify-items: center;
 	gap: 0.5rem;
 	padding: clamp(2.5rem, 8vw, 5rem) 1rem;
-	border: 1px dashed var(--vc-line);
-	border-radius: 1rem;
+	border: 0.063rem dashed var(--vc-line);
+	border-radius: var(--border-radius-xl, 1rem);
 	text-align: center;
 	h2 {
 		margin: 0;
@@ -47,7 +47,7 @@
 		color: var(--vc-muted);
 	}
 	.wp-element-button {
-		border-radius: 999px;
+		border-radius: var(--border-radius-pill, 62.5rem);
 		text-decoration: none;
 	}
 }
@@ -75,7 +75,7 @@ body:not(.vulocart-theme-buttons) .vulocart-checkout-empty__button {
 	margin-block: 1.5rem;
 	span {
 		height: 5.5rem;
-		border-radius: 1rem;
+		border-radius: var(--border-radius-xl, 1rem);
 		background: linear-gradient(90deg, var(--vc-soft), color-mix(in srgb, currentColor 9%, transparent), var(--vc-soft));
 		background-size: 200% 100%;
 		animation: vulocart-checkout-shimmer 1.2s linear infinite;

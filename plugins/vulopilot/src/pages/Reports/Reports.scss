@@ -18,7 +18,7 @@
 		border-bottom: none;
 		padding-bottom: 0;
 	}
-	@media (max-width: 782px) {
+	@media (max-width: 48.875rem) {
 		grid-template-columns: 1fr;
 		justify-items: flex-start;
 	}
@@ -28,7 +28,7 @@
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	justify-content: flex-end;
-	@media (max-width: 782px) {
+	@media (max-width: 48.875rem) {
 		justify-content: flex-start;
 	}
 }
@@ -62,7 +62,7 @@
 		border-bottom: none;
 		padding-bottom: 0;
 	}
-	@media (max-width: 782px) {
+	@media (max-width: 48.875rem) {
 		grid-template-columns: 1fr;
 		justify-items: flex-start;
 	}

@@ -34,7 +34,7 @@
 		code {
 			background: $theme-background-color;
 			padding: 0.25rem 0.5rem;
-			border-radius: 0.313rem;
+			border-radius: $border-radius-small;
 			font-size: 0.813rem;
 			overflow-wrap: anywhere;
 		}
@@ -76,6 +76,6 @@
 		box-shadow: 0 0 0 0 transparent;
 	}
 	40% {
-		box-shadow: 0 0 0 4px color-mix(in srgb, $color-shadow 35%, transparent);
+		box-shadow: 0 0 0 0.25rem color-mix(in srgb, $color-shadow 35%, transparent);
 	}
 }

@@ -17,7 +17,7 @@
 	}
 	&.is-invalid .input-wrapper {
 		border-color: $color-error;
-		box-shadow: 0 0 0 3px color-mix(in srgb, $color-shadow 10%, transparent);
+		box-shadow: 0 0 0 0.188rem color-mix(in srgb, $color-shadow 10%, transparent);
 	}
 }
 .field-error {
@@ -38,8 +38,8 @@
 	// A whole card's error: a soft box rather than a bare line.
 	&.is-block {
 		padding: 0.625rem 0.875rem;
-		border: 1px solid $color-error-soft;
-		border-radius: 0.5rem;
+		border: 0.063rem solid $color-error-soft;
+		border-radius: $border-radius-md;
 		background: $color-error-soft;
 	}
 }

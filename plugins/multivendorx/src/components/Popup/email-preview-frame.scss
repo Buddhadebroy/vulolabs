@@ -2,7 +2,7 @@
 // EmailTemplateField.tsx's plain (not dimmed/locked) preview, shown once VuloMail is active.
 .email-preview-frame {
 	margin-bottom: 1rem;
-	border: 1px solid $border-color;
+	border: 0.063rem solid $border-color;
 	border-radius: $border-radius-md;
 	overflow: hidden;
 }

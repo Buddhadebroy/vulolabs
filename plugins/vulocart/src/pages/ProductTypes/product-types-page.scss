@@ -11,8 +11,8 @@
 	flex-direction: column;
 	gap: 0.625rem;
 	padding: 1rem 1.125rem;
-	border: 1px solid $border-color;
-	border-radius: 0.625rem;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius;
 	background: $background-white;
 	transition: border-color 0.15s, opacity 0.15s;
 	&:hover {
@@ -64,7 +64,7 @@
 		flex-direction: column;
 		gap: 0.5rem;
 		padding-top: 0.75rem;
-		border-top: 1px solid $border-color-soft;
+		border-top: 0.063rem solid $border-color-soft;
 		font-size: 0.8125rem;
 		a {
 			font-weight: 500;
@@ -106,7 +106,7 @@
 		align-items: center;
 		gap: 0.25rem;
 		padding: 0.125rem 0.5rem;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		background: color-mix(in srgb, $theme-color 7%, $background-white);
 		font-size: 0.6875rem;
 		font-weight: 700;

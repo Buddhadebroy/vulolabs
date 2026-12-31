@@ -14,7 +14,7 @@
 .vulocart-collection .vulocart-add .vulocart-add__button,
 .vulocart-product-details .vulocart-add .vulocart-add__button,
 .vulocart-product-details .vulocart-purchase .vulocart-buy__button {
-	padding: calc(0.667em + 2px) calc(1.333em + 2px);
+	padding: calc(0.667em + 0.125rem) calc(1.333em + 0.125rem);
 	border: 0;
 	border-radius: var(--vc-radius);
 	background: var(--vc-accent);

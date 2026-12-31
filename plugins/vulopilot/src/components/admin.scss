@@ -12,7 +12,7 @@
 .admin-main-wrapper.admin-main-wrapper .settings-wrapper.vulopilot-settings.vulopilot-settings[data-template] {
 	.settings-left-section {
 		margin-bottom: 0.25rem;
-		border-bottom: 1px solid $border-color-soft;
+		border-bottom: 0.063rem solid $border-color-soft;
 	}
 	.settings-right-section .form-group {
 		padding: 0.875rem 0;
@@ -45,8 +45,8 @@
 /* stylelint-enable selector-class-pattern */
 // ---- "Nothing added yet" inside a repeater (e.g. Competitors): a quiet dashed placeholder, not a blue alert ----
 .admin-main-wrapper.admin-main-wrapper .repeater-field-wrapper > .ui-notice.display-inline-notice {
-	border: 1px dashed $border-color;
-	border-radius: 0.625rem;
+	border: 0.063rem dashed $border-color;
+	border-radius: $border-radius;
 	background: $background-muted;
 	box-shadow: none;
 	color: $sub-text-color;

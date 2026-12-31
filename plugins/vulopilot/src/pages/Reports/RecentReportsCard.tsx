@@ -4,6 +4,7 @@ import { __ } from '@wordpress/i18n';
 import { scrollToId } from '@zyra/core';
 import {
 	CardComponent,
+	ColumnComponent,
 	PopupComponent,
 	ProPopupComponent,
 	SectionComponent,
@@ -29,7 +30,7 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 
 	if (RealPanel) {
 		return (
-			<div>
+			<ColumnComponent>
 				<SectionComponent
 					variant="list"
 					title={title}
@@ -48,7 +49,7 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 					}
 				/>
 				<RealPanel days={days} refreshSignal={refreshSignal} />
-			</div>
+			</ColumnComponent>
 		);
 	}
 

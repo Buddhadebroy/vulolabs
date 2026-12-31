@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import { __ } from '@wordpress/i18n';
 import {
 	CardComponent,
+	ColumnComponent,
 	PopupComponent,
 	ProPopupComponent,
 	SectionComponent,
@@ -26,10 +27,12 @@ const ReportHistoryTable = ({ refreshSignal }: ReportHistoryTableProps) => {
 
 	if (RealPanel) {
 		return (
-			<div id="reports-history">
-				<SectionComponent variant="list" title={title} desc={desc} />
-				<RealPanel refreshSignal={refreshSignal} />
-			</div>
+			<ColumnComponent>
+				<div id="reports-history">
+					<SectionComponent variant="list" title={title} desc={desc} />
+					<RealPanel refreshSignal={refreshSignal} />
+				</div>
+			</ColumnComponent>
 		);
 	}
 

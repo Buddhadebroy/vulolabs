@@ -4,7 +4,7 @@
     font-size: 0.813rem;
     padding: 0.125rem .5rem;
     line-height: 1;
-    border-radius: 0.313rem;
+    border-radius: var(--border-radius-small, 0.313rem);
     border: 0.063rem solid;
     font-weight: 500;
     &.red-badge,
@@ -44,13 +44,13 @@
     line-height: inherit;
     &-text {
         height: 1em;
-        border-radius: 0.313rem;
+        border-radius: var(--border-radius-small, 0.313rem);
     }
     &-rectangular {
-        border-radius: 0.313rem;
+        border-radius: var(--border-radius-small, 0.313rem);
     }
     &-circular {
-        border-radius: 50%;
+        border-radius: var(--border-radius-circle, 50%);
     }
 }
 @keyframes skeleton-loading {
@@ -105,7 +105,7 @@
     text-align: center;
     padding: 2rem;
     border: 0.063rem solid color-mix(in srgb, $color-shadow 19%, transparent);
-    border-radius: 0.313rem;
+    border-radius: var(--border-radius-small, 0.313rem);
     h2 {
         margin: 0;
     }
@@ -123,7 +123,7 @@
         border: 0.063rem solid;
         width: 20rem;
         padding: 0.625rem;
-        border-radius: 0.313rem;
+        border-radius: var(--border-radius-small, 0.313rem);
         z-index: 99;
         bottom: -100%;
         display: none; // for hide rule dropdown on page load
@@ -154,7 +154,7 @@
             min-width: 9.375rem;
             border: 0.063rem solid $border-color;
             padding: 0.625rem;
-            border-radius: 0.313rem;
+            border-radius: var(--border-radius-small, 0.313rem);
             text-align: center;
             box-shadow: 0 0.125rem 0.25rem color-mix(in srgb, $color-shadow 10%, transparent);
             position: relative;

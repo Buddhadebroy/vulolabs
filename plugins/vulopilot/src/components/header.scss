@@ -8,7 +8,7 @@
 	min-height: 3.5rem;
 	box-sizing: border-box;
 	padding: 0.5rem 1.25rem;
-	border-bottom: 1px solid $border-color-soft;
+	border-bottom: 0.063rem solid $border-color-soft;
 	background: $background-white;
 	box-shadow: none;
 	.left-section {
@@ -27,7 +27,7 @@
 	.search-field {
 		height: 2.375rem;
 		border-color: $border-color;
-		border-radius: 0.625rem;
+		border-radius: $border-radius;
 		background: $background-color;
 		&:hover {
 			border-color: $border-color-strong;
@@ -76,8 +76,8 @@
 		width: 2.375rem;
 		height: 2.375rem;
 		padding: 0;
-		border: 1px solid $border-color;
-		border-radius: 50%;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius-circle;
 		background: $background-white;
 		font-size: 1.125rem;
 		color: $text-color-2;
@@ -115,8 +115,8 @@
 	height: 2.375rem;
 	margin: 0;
 	padding: 0 0.875rem 0 0.375rem;
-	border: 1px solid $border-color;
-	border-radius: 999px;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius-pill;
 	background: $background-white;
 	font-size: 0.8125rem;
 	font-weight: 600;
@@ -126,11 +126,11 @@
 	transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 	&:hover {
 		border-color: color-mix(in srgb, $theme-color 35%, $background-white);
-		box-shadow: 0 4px 12px -6px color-mix(in srgb, $color-shadow 25%, transparent);
+		box-shadow: 0 0.25rem 0.75rem -0.375rem color-mix(in srgb, $color-shadow 25%, transparent);
 	}
 	&:focus-visible {
-		outline: 2px solid $theme-color;
-		outline-offset: 2px;
+		outline: 0.125rem solid $theme-color;
+		outline-offset: 0.125rem;
 	}
 	&:disabled {
 		cursor: progress;
@@ -148,7 +148,7 @@
 		color: $color-orange;
 		&:hover {
 			border-color: color-mix(in srgb, $color-orange 35%, $background-white);
-			box-shadow: 0 4px 12px -6px color-mix(in srgb, $color-shadow 35%, transparent);
+			box-shadow: 0 0.25rem 0.75rem -0.375rem color-mix(in srgb, $color-shadow 35%, transparent);
 		}
 	}
 	&.is-low {
@@ -167,7 +167,7 @@
 	place-items: center;
 	width: 1.5rem;
 	height: 1.5rem;
-	border-radius: 50%;
+	border-radius: $border-radius-circle;
 	background: $color-warning;
 	color: $background-white;
 }

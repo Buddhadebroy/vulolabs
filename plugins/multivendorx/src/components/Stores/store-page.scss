@@ -38,11 +38,11 @@
 		position: relative;
 		margin: 0 1.25rem;
 		overflow: hidden;
-		border: 1px solid $border-color;
+		border: 0.063rem solid $border-color;
 		border-bottom: 0;
-		border-radius: 0.875rem 0.875rem 0 0;
+		border-radius: $border-radius-lg $border-radius-lg 0 0;
 		background: $background-white;
-		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
+		box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 4%, transparent);
 	}
 	.store-cover {
 		position: relative;
@@ -72,9 +72,9 @@
 		color: $text-color;
 		font-size: 0.8125rem;
 		font-weight: 600;
-		box-shadow: 0 1px 3px color-mix(in srgb, $color-shadow 18%, transparent);
+		box-shadow: 0 0.063rem 0.188rem color-mix(in srgb, $color-shadow 18%, transparent);
 		cursor: pointer;
-		backdrop-filter: blur(4px);
+		backdrop-filter: blur(0.25rem);
 		&:hover {
 			background: $background-white;
 		}
@@ -95,17 +95,17 @@
 		width: 6rem;
 		height: 6rem;
 		margin-top: -3rem;
-		border: 4px solid $background-white;
-		border-radius: 1.125rem;
+		border: 0.25rem solid $background-white;
+		border-radius: $border-radius-xl;
 		background: linear-gradient(135deg, color-mix(in srgb, $theme-color 7%, $background-white), $background-muted);
 		color: $theme-color;
 		font-size: 2.25rem;
 		font-weight: 700;
-		box-shadow: 0 4px 14px color-mix(in srgb, $color-shadow 14%, transparent);
+		box-shadow: 0 0.25rem 0.875rem color-mix(in srgb, $color-shadow 14%, transparent);
 		img {
 			width: 100%;
 			height: 100%;
-			border-radius: 0.875rem;
+			border-radius: $border-radius-lg;
 			object-fit: cover;
 		}
 	}
@@ -119,13 +119,13 @@
 		width: 1.875rem;
 		height: 1.875rem;
 		padding: 0;
-		border: 2px solid $background-white;
-		border-radius: 50%;
+		border: 0.125rem solid $background-white;
+		border-radius: $border-radius-circle;
 		background: $theme-color;
 		color: $color-on-accent;
 		font-size: 0.8125rem;
 		cursor: pointer;
-		box-shadow: 0 1px 3px color-mix(in srgb, $color-shadow 25%, transparent);
+		box-shadow: 0 0.063rem 0.188rem color-mix(in srgb, $color-shadow 25%, transparent);
 	}
 	.store-hero-text {
 		flex: 1;
@@ -202,7 +202,7 @@
 		align-items: center;
 		gap: 0.375rem;
 		padding: 0.1875rem 0.625rem;
-		border-radius: 999px;
+		border-radius: $border-radius-pill;
 		background: $background-color;
 		color: $text-color-2;
 		font-size: 0.75rem;
@@ -211,7 +211,7 @@
 		&::before {
 			width: 0.4375rem;
 			height: 0.4375rem;
-			border-radius: 50%;
+			border-radius: $border-radius-circle;
 			background: currentcolor;
 			content: "";
 		}
@@ -257,7 +257,7 @@
 			display: flex;
 			margin: 0;
 			+ li {
-				border-left: 1px solid $border-color-soft;
+				border-left: 0.063rem solid $border-color-soft;
 			}
 		}
 	}
@@ -292,8 +292,8 @@
 			}
 			&:focus-visible {
 				border-radius: $border-radius-sm;
-				outline: 2px solid $theme-color;
-				outline-offset: 2px;
+				outline: 0.125rem solid $theme-color;
+				outline-offset: 0.125rem;
 			}
 		}
 	}
@@ -342,9 +342,9 @@
 			text-decoration: underline;
 		}
 		&:focus-visible {
-			border-radius: 0.25rem;
-			outline: 2px solid $theme-color;
-			outline-offset: 2px;
+			border-radius: $border-radius-small;
+			outline: 0.125rem solid $theme-color;
+			outline-offset: 0.125rem;
 		}
 	}
 	// ---- Tabs: along the bottom edge of the profile card ----
@@ -356,11 +356,11 @@
 		// The column's own gap spaces the content below, as it spaces the cards.
 		margin: 0 1.25rem;
 		padding: 0 1.75rem;
-		border: 1px solid $border-color;
-		border-top: 1px solid $border-color-soft;
-		border-radius: 0 0 0.875rem 0.875rem;
+		border: 0.063rem solid $border-color;
+		border-top: 0.063rem solid $border-color-soft;
+		border-radius: 0 0 $border-radius-lg $border-radius-lg;
 		background: $background-white;
-		box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 4%, transparent);
+		box-shadow: 0 0.063rem 0.125rem color-mix(in srgb, $color-shadow 4%, transparent);
 		.tabs-item {
 			display: flex;
 			flex-wrap: wrap;
@@ -371,10 +371,10 @@
 		}
 		.tab {
 			position: relative;
-			margin: 0 0 -1px;
+			margin: 0 0 -0.063rem;
 			padding: 0.875rem 0.875rem 0.8125rem;
 			border: 0;
-			border-bottom: 2px solid transparent;
+			border-bottom: 0.125rem solid transparent;
 			border-radius: 0;
 			background: transparent;
 			color: $sub-text-color;
@@ -414,8 +414,8 @@
 		width: 3.5rem;
 		height: 3.5rem;
 		overflow: hidden;
-		border: 1px solid $border-color;
-		border-radius: 0.625rem;
+		border: 0.063rem solid $border-color;
+		border-radius: $border-radius;
 		background: $background-color;
 		color: $sub-text-color;
 		font-size: 1.25rem;
@@ -479,7 +479,7 @@
 			gap: 1rem;
 			padding: 0.75rem 0;
 			+ div {
-				border-top: 1px solid $border-color-soft;
+				border-top: 0.063rem solid $border-color-soft;
 			}
 		}
 		dt {
@@ -558,15 +558,15 @@
 	// The tab's sections: a slim rail; the one being read is marked in brand purple.
 	.aside-sections {
 		ul {
-			border-left: 2px solid $border-color-soft;
+			border-left: 0.125rem solid $border-color-soft;
 		}
 		button {
 			display: block;
 			width: 100%;
-			margin-left: -2px;
+			margin-left: -0.125rem;
 			padding: 0.375rem 0 0.375rem 0.875rem;
 			border: 0;
-			border-left: 2px solid transparent;
+			border-left: 0.125rem solid transparent;
 			background: none;
 			color: $sub-text-color;
 			font: inherit;
@@ -585,9 +585,9 @@
 				font-weight: 600;
 			}
 			&:focus-visible {
-				outline: 2px solid $theme-color;
-				outline-offset: 2px;
-				border-radius: 0.25rem;
+				outline: 0.125rem solid $theme-color;
+				outline-offset: 0.125rem;
+				border-radius: $border-radius-small;
 			}
 		}
 	}
@@ -601,7 +601,7 @@
 		height: 0.375rem;
 		margin: 0.75rem 0 0.625rem;
 		overflow: hidden;
-		border-radius: 1rem;
+		border-radius: $border-radius-xl;
 		background: $border-color-soft;
 		> span {
 			display: block;
@@ -651,7 +651,7 @@
 			}
 		}
 		&:focus-visible {
-			outline: 2px solid $theme-color;
+			outline: 0.125rem solid $theme-color;
 			outline-offset: 0;
 		}
 		&.is-done .aside-step-label {
@@ -667,8 +667,8 @@
 		justify-content: center;
 		width: 1.125rem;
 		height: 1.125rem;
-		border: 1.5px solid $border-color;
-		border-radius: 50%;
+		border: 0.094rem solid $border-color;
+		border-radius: $border-radius-circle;
 		box-sizing: border-box;
 		font-size: 0.6875rem;
 	}
@@ -710,7 +710,7 @@
 	@media (prefers-reduced-motion: reduce) {
 		.field-flash {
 			animation-duration: 0.01s;
-			outline: 2px solid $theme-color;
+			outline: 0.125rem solid $theme-color;
 			outline-offset: 0.25rem;
 		}
 		.aside-progress > span,
@@ -720,7 +720,7 @@
 	}
 	// Narrower screens: one column; the checklist follows the form and the section rail (no room to stay in view)
 	// is left out.
-	@media (width <= 1180px) {
+	@media (width <= 73.75rem) {
 		.store-layout {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -831,7 +831,7 @@
 			max-width: none;
 			margin: 0;
 			padding: 1.125rem 0;
-			border-top: 1px solid $border-color-soft;
+			border-top: 0.063rem solid $border-color-soft;
 			// zyra's half-width fields (city beside zip) become rows of their own.
 			&[data-cols] {
 				flex: 1 1 100%;
@@ -872,7 +872,7 @@
 			}
 		}
 	}
-	@media (width <= 782px) {
+	@media (width <= 48.875rem) {
 		.store-hero-main {
 			flex-wrap: wrap;
 			padding-inline: 1.25rem;

@@ -34,7 +34,7 @@
       border: none;
       background: color-mix(in srgb, $color-error 14%, transparent);
       font-size: 1.125rem;
-      border-radius: 50%
+      border-radius: var(--border-radius-circle, 50%)
     }
   }
 }

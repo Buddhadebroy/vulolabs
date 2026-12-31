@@ -16,7 +16,7 @@ body.admin-bar .popup.popup-drawer .popup-content[data-position^="slide-"] {
     height: calc(100vh - 2rem) !important;
     max-height: calc(100vh - 2rem) !important;
     // #wpadminbar grows to 46px below WP core's own 782px admin-bar breakpoint.
-    @media screen and (max-width: 782px) {
+    @media screen and (max-width: 48.875rem) {
         top: 2.875rem !important;
         height: calc(100vh - 2.875rem) !important;
         max-height: calc(100vh - 2.875rem) !important;

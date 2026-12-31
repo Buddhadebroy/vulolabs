@@ -23,7 +23,7 @@
 			color: $color-on-accent;
 			background-color: $color-error;
 			padding: 0.125rem 0.5rem;
-			border-radius: 0.313rem;
+			border-radius: var(--border-radius-small, 0.313rem);
 			margin-top: -2rem;
 			margin-left: -0.5rem;
 			z-index: 1;

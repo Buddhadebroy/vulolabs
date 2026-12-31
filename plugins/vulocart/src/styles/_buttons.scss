@@ -21,8 +21,8 @@
 	min-height: 0;
 	margin: 0;
 	padding: 0 0.875rem;
-	border: 1px solid $border-color;
-	border-radius: 9px;
+	border: 0.063rem solid $border-color;
+	border-radius: $border-radius;
 	background: $background-white;
 	box-shadow: none;
 	color: $text-color-2;
@@ -50,8 +50,8 @@
 		text-decoration: none;
 	}
 	&:focus-visible {
-		outline: 2px solid $theme-color;
-		outline-offset: 2px;
+		outline: 0.125rem solid $theme-color;
+		outline-offset: 0.125rem;
 	}
 	&:disabled {
 		opacity: 0.55;
@@ -91,7 +91,7 @@
 @mixin button-small {
 	height: 2rem;
 	padding: 0 0.75rem;
-	border-radius: 0.5rem;
+	border-radius: $border-radius-md;
 	font-size: 0.8125rem;
 	i,
 	svg {
@@ -109,7 +109,7 @@
 	min-height: 0;
 	padding: 0 !important; // zyra pads its text buttons with `!important`.
 	border: 0;
-	border-radius: 0.25rem;
+	border-radius: $border-radius-small;
 	background: none;
 	box-shadow: none;
 	color: $theme-color;
@@ -132,8 +132,8 @@
 		text-decoration: underline;
 	}
 	&:focus-visible {
-		outline: 2px solid $theme-color;
-		outline-offset: 2px;
+		outline: 0.125rem solid $theme-color;
+		outline-offset: 0.125rem;
 	}
 	&:disabled {
 		opacity: 0.5;

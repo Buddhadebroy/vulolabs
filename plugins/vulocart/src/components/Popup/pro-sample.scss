@@ -7,7 +7,7 @@
 .sample-view .zyra-locked-preview {
 	overflow: hidden;
 	border: 0.063rem solid $border-color;
-	border-radius: 0.625rem;
+	border-radius: $border-radius;
 	background: $background-white;
 
 	th {

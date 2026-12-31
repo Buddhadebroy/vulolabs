@@ -2,5 +2,5 @@
 a:has(.upgrade-to-pro) {
 	background: linear-gradient(-28deg, color-mix(in srgb, $theme-color 35%, $background-white), $theme-color, $theme-color) !important;
 	color: $color-on-accent !important;
-	padding: 5px 0;
+	padding: 0.313rem 0;
 }

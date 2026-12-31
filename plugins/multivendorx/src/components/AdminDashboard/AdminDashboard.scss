@@ -267,7 +267,7 @@
                 &::before {
                     padding: 0.313rem;
                     background: $background-white;
-                    border-radius: 50%;
+                    border-radius: $border-radius-circle;
                 }
             }
         }
