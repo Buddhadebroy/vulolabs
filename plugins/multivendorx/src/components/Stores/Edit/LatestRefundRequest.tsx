@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { __ } from '@wordpress/i18n';
+import { statusLook } from '@zyra/components';
 import { getApiLink } from '@zyra/core';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
 import {
@@ -54,7 +55,7 @@ const LatestRefundRequest: React.FC<LatestRefundRequestProps> = ({
 	const headers = {
 		order_title: {
 			label: __('Order', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
@@ -64,30 +65,25 @@ const LatestRefundRequest: React.FC<LatestRefundRequestProps> = ({
 	const infoRows = rows.map((row: any) => ({
 		...row,
 		order_title: `#${row.order_id}`,
-		info_icon: 'marketplace-refund',
+		info_icon: 'undo',
 		info_descriptions: [
 			{
-				label: __('Customer', 'dc-woocommerce-multi-vendor'),
-				icon: 'person',
-				value: row.customer_name || '—',
+				value: row.customer_name,
 			},
 			{
-				label: __('Refund Amount', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
+				label: __('Refund amount', 'dc-woocommerce-multi-vendor'),
 				value: formatCurrency(row.amount),
 			},
 			{
-				label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
-				icon: 'question',
-				value: truncateText(row.reason, 20) || '—',
+				value: truncateText(row.reason, 20),
 			},
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.date_created), color: 'blue' },
 		],
 	}));
 
@@ -95,7 +91,7 @@ const LatestRefundRequest: React.FC<LatestRefundRequestProps> = ({
 		<>
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				variant="framed"
 				rows={infoRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}

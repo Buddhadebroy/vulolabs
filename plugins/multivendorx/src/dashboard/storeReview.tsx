@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
@@ -11,6 +11,7 @@ import {
 	FormGroupComponent,
 	PopupComponent,
 	NavigatorHeaderComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 
@@ -106,16 +107,27 @@ const StoreReview: React.FC = () => {
 			});
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many reviews there are. */
+				_n('of %d review', 'of %d reviews', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		review_title: {
 			label: __('Review', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
+			ratingKey: 'overall_rating',
 			badgesKey: 'info_badges',
 		},
 		action: {
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 6.5rem',
 			type: 'action',
 			actions: [
 				{
@@ -128,20 +140,17 @@ const StoreReview: React.FC = () => {
 	};
 
 	const infoRows = rows.map((row: any) => {
-		const rating = Math.round(row.overall_rating || 0);
 		return {
 			...row,
-			info_icon: 'person',
-			info_descriptions: row.review_content || '—',
+			info_icon: 'star-o',
+			info_descriptions: [
+				{ value: row.review_content },
+				{ value: formatDate(row.date_created) },
+			],
 			info_badges: [
 				{
 					text: formatStatusLabel(row.status),
-					color: `badge-${row.status}`,
-				},
-				{ text: formatDate(row.date_created), color: 'blue' },
-				{
-					text: `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}`,
-					color: 'primary',
+					...statusLook(row.status),
 				},
 			],
 		};
@@ -150,7 +159,7 @@ const StoreReview: React.FC = () => {
 	const filters = [
 		{
 			key: 'rating',
-			label: __('Select Rating', 'dc-woocommerce-multi-vendor'),
+			label: __('Rating', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: [
 				{ label: __('All', 'dc-woocommerce-multi-vendor'), value: '' },
@@ -163,7 +172,7 @@ const StoreReview: React.FC = () => {
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -254,14 +263,15 @@ const StoreReview: React.FC = () => {
 
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
 				ids={rowIds}
 				categoryCounts={categoryCounts}
-				search={{}}
+				search={{ placeholder: __('Search reviews…', 'dc-woocommerce-multi-vendor') }}
 				filters={filters}
 				format={multivendorxAppLocalizer.date_format}
 				emptyState={{

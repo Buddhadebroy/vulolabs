@@ -19,6 +19,7 @@ import {
 	TrendStatComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
+import { TableCard } from '@zyra/table';
 import './insights.scss';
 import { DOCS_URL } from '../../services/links';
 import { getModuleData } from '../../services/templateService';
@@ -973,78 +974,82 @@ const Insights: React.FC<InsightsProps> = ({
 						)}
 					>
 						{data.top_stores.length > 0 ? (
-							<table className="insights-table">
-								<thead>
-									<tr>
-										<th scope="col">
-											{__(
-												'Store',
-												'dc-woocommerce-multi-vendor'
-											)}
-										</th>
-										<th scope="col">
-											{__(
-												'Sales',
-												'dc-woocommerce-multi-vendor'
-											)}
-										</th>
-										<th scope="col" className="is-number">
-											{__(
-												'Orders',
-												'dc-woocommerce-multi-vendor'
-											)}
-										</th>
-										<th scope="col">
-											<span className="screen-reader-text">
-												{__(
-													'View',
+							<TableCard
+								headers={{
+									name: {
+										label: __(
+											'Store',
+											'dc-woocommerce-multi-vendor'
+										),
+										type: 'record',
+										iconKey: 'info_icon',
+										titleLinkKey: 'info_link',
+									},
+									sales: {
+										label: __(
+											'Sales',
+											'dc-woocommerce-multi-vendor'
+										),
+										flex: '0 0 30%',
+										render: (row) => (
+											<StatComponent
+												variant="meter"
+												value={row.sales}
+												max={topMax}
+												label={money(row.sales)}
+											/>
+										),
+									},
+									orders: {
+										label: __(
+											'Orders',
+											'dc-woocommerce-multi-vendor'
+										),
+										align: 'end',
+										flex: '0 0 6rem',
+										strong: true,
+										render: (row) =>
+											numberFormat.format(row.orders),
+									},
+									action: {
+										type: 'action',
+										label: __(
+											'Actions',
+											'dc-woocommerce-multi-vendor'
+										),
+										flex: '0 0 7.5rem',
+										actions: [
+											{
+												label: __(
+													'View store',
 													'dc-woocommerce-multi-vendor'
-												)}
-											</span>
-										</th>
-									</tr>
-								</thead>
-								<tbody>
-									{data.top_stores.map((store) => (
-										<tr key={store.id}>
-											<td className="insights-table-title">
-												{store.name ||
-													__(
-														'Deleted store',
-														'dc-woocommerce-multi-vendor'
-													)}
-											</td>
-											<td>
-												<StatComponent
-													variant="meter"
-													value={store.sales}
-													max={topMax}
-													label={money(store.sales)}
-												/>
-											</td>
-											<td className="is-number">
-												{numberFormat.format(
-													store.orders
-												)}
-											</td>
-											<td className="insights-table-action">
-												{store.name && (
-													<a
-														href={TAB.store(
-															store.id
-														)}
-													>
-														{__(
-															'View store',
-															'dc-woocommerce-multi-vendor'
-														)}
-													</a>
-												)}
-											</td>
-										</tr>
-									))}
-								</tbody>
-							</table>
+												),
+												type: 'button',
+												icon: '',
+												hidden: (row) => !row.info_link,
+												onClick: (row) => {
+													window.location.href =
+														row.info_link;
+												},
+											},
+										],
+									},
+								}}
+								rows={data.top_stores.map((store) => ({
+									...store,
+									name:
+										store.name ||
+										__(
+											'Deleted store',
+											'dc-woocommerce-multi-vendor'
+										),
+									info_icon: 'storefront',
+									info_link: store.name
+										? TAB.store(store.id)
+										: '',
+								}))}
+								showMenu={false}
+							/>
 						) : (
 							<EmptyStateComponent inline>
 								{__(

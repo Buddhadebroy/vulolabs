@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { NoticeManager } from '@zyra/components';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
@@ -11,19 +11,28 @@ const ActivitiesTable = (React.FC = () => {
 	const [rows, setRows] = useState<TableRow[][]>([]);
 	const [totalRows, setTotalRows] = useState(0);
 	const [isLoading, setIsLoading] = useState(false);
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many activities there are. */
+				_n('of %d activity', 'of %d activities', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		title: {
-			label: __('Title', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Activity', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
-			badgesKey: 'info_badges',
+			descriptionKey: 'info_descriptions',
 		},
 	};
 
 	const infoRows = rows.map((row: any) => ({
 		...row,
 		info_icon: 'notification',
-		info_badges: [{ text: formatDate(row.date), color: 'blue' }],
+		info_descriptions: [{ value: formatDate(row.date) }],
 	}));
 
 	const doRefreshTableData = (query: QueryProps) => {
@@ -60,7 +69,8 @@ const ActivitiesTable = (React.FC = () => {
 	return (
 		<TableCard
 			headers={headers}
-			variant="transparent"
+			labels={labels}
+			variant="framed"
 			rows={infoRows}
 			totalRows={totalRows}
 			isLoading={isLoading}

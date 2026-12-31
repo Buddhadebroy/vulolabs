@@ -9,9 +9,10 @@ import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	NoticeComponent,
+	ActionChipComponent,
 } from '@zyra/components';
 import { TextInput, ButtonInput, ToggleInput } from '@zyra/inputs';
-import { onKeyActivate, getApiLink, useModules } from '@zyra/core';
+import { getApiLink, useModules } from '@zyra/core';
 import { TableCard, TableRow } from '@zyra/table';
 import { __, sprintf } from '@wordpress/i18n';
 import { applyFilters, doAction } from '@wordpress/hooks';
@@ -320,84 +321,73 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 
 	const headers = {
 		zone_name: {
-			label: __('Zone Name', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Zone', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 		},
-		// Own key so the zone's raw `shipping_methods` stays untouched on
-		// the row; with no `valueType`, the labeled cell renders the node
-		// as-is under the column label.
-		shipping_methods_cell: {
-			label: __('Shipping Method(s)', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-		},
-	};
+		shipping_methods: {
+			label: __('Shipping methods', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 42%',
+			render: (zone: Zone) => {
+				const methods: ShippingMethod[] = Object.values(
+					zone.shipping_methods || {}
+				);
 
-	const renderShippingMethods = (zone: Zone) => {
-		const methodsArray = Object.values(zone.shipping_methods || {});
-
-		if (methodsArray.length === 0) {
-			return (
-				<div>
-					<div>No shipping methods</div>
-					<ButtonInput
-						color="secondary"
-						onClick={() => handleAdd(zone)}
-					>
-						<i className="adminfont-plus"></i>{' '}
-						{__('Add Shipping Method', 'dc-woocommerce-multi-vendor')}
-					</ButtonInput>
-				</div>
-			);
-		}
-
-		return (
-			<div className="shipping-method-wrapper">
-				{methodsArray.map((method: ShippingMethod) => (
-					<div key={method.instance_id} className="shipping-method">
-						<div className="admin-badge yellow">{method.title}</div>
-						<i
-							role="button"
-							tabIndex={0}
-							onKeyDown={onKeyActivate}
-							onClick={() => handleEdit(method, zone)}
-							className="admin-badge blue adminfont-edit"
-						></i>
-						<i
-							role="button"
-							tabIndex={0}
-							onKeyDown={onKeyActivate}
-							onClick={() => setPendingDelete({ method, zone })}
-							className="admin-badge red adminfont-delete"
-						></i>
+				return methods.length ? (
+					<div>
+						{methods.map((method) => (
+							<ActionChipComponent
+								key={method.instance_id}
+								text={method.title}
+								actions={[
+									{
+										label: __('Edit', 'dc-woocommerce-multi-vendor'),
+										icon: 'edit',
+										onClick: () => handleEdit(method, zone),
+									},
+									{
+										label: __('Delete', 'dc-woocommerce-multi-vendor'),
+										icon: 'delete',
+										onClick: () =>
+											setPendingDelete({ method, zone }),
+									},
+								]}
+							/>
+						))}
 					</div>
-				))}
-
-				<ButtonInput
-					color="secondary"
-					onClick={() => handleAdd(zone)}
-					style={{ marginTop: '10px' }}
-				>
-					<i className="adminfont-plus"></i>{' '}
-					{__('Add New Method', 'dc-woocommerce-multi-vendor')}
-				</ButtonInput>
-			</div>
-		);
+				) : (
+					<span className="is-missing">
+						{__('No methods yet', 'dc-woocommerce-multi-vendor')}
+					</span>
+				);
+			},
+		},
+		action: {
+			type: 'action',
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 12rem',
+			actions: [
+				{
+					label: (zone: Zone) =>
+						Object.keys(zone.shipping_methods || {}).length
+							? __('Add New Method', 'dc-woocommerce-multi-vendor')
+							: __('Add Shipping Method', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					onClick: (zone: Zone) => handleAdd(zone),
+				},
+			],
+		},
 	};
 
 	const rows: TableRow[] = data.map((zone) => ({
 		...zone,
 		zone_name: zone.zone_name || '—',
-		info_icon: 'zone-wise-shipping',
+		info_icon: 'location',
 		info_descriptions: [
-			{
-				label: __('Region(s)', 'dc-woocommerce-multi-vendor'),
-				icon: 'global-community',
-				value: zone.formatted_zone_location || '—',
-			},
+			{ value: zone.formatted_zone_location },
 		],
-		shipping_methods_cell: renderShippingMethods(zone),
 	}));
 
 	return (
@@ -410,7 +400,7 @@ const DistanceByZoneShipping: React.FC<DistanceByZoneShippingProps> = ({
 					<FormGroupComponent>
 						<TableCard
 							headers={headers}
-							variant="transparent"
+							variant="framed"
 							rows={rows}
 							isLoading={false}
 							showMenu={false}

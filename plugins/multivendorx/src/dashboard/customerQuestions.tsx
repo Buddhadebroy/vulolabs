@@ -11,7 +11,7 @@ import {
 	FormGroupComponent,
 	PopupComponent,
 	NavigatorHeaderComponent,
-	BadgeComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import {
@@ -108,45 +108,38 @@ const CustomerQuestions: React.FC = () => {
 			});
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many questions there are. */
+				_n('of %d question', 'of %d questions', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
-		product_name: {
-			label: __('Product', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+		question_text: {
+			label: __('Question', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
-		question_text: {
-			label: __('Question', 'dc-woocommerce-multi-vendor'),
-			render: (row: any) => (
-				<div className="question-wrapper">
-					<div className="question">
-						{__('Q:', 'dc-woocommerce-multi-vendor')} {row.question_text}{' '}
-						<BadgeComponent
-							color="blue"
-							text={sprintf(
-								/* translators: %d: number of votes. */
-								_n('%d vote', '%d votes', Number(row.total_votes) || 0, 'dc-woocommerce-multi-vendor'),
-								Number(row.total_votes) || 0
-							)}
-						/>
-					</div>
-					{row.answer_text && (
-						<div className="answer">
-							{__('A:', 'dc-woocommerce-multi-vendor')} {row.answer_text}
-						</div>
-					)}
-					<div className="desc">
-						{__('Asked by', 'dc-woocommerce-multi-vendor')} {row.author_name || '—'}
-					</div>
-				</div>
-			),
-			width: '40%',
+		answer_text: {
+			label: __('Answer', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 30%',
+			render: (row: any) =>
+				row.answer_text || (
+					<span className="is-missing">
+						{__('No answer yet', 'dc-woocommerce-multi-vendor')}
+					</span>
+				),
 		},
 		action: {
 			key: 'action',
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 7rem',
 			actions: [
 				{
 					label: __('Answer', 'dc-woocommerce-multi-vendor'),
@@ -160,7 +153,7 @@ const CustomerQuestions: React.FC = () => {
 						dashNavigate(navigate, [
 							'products',
 							'edit',
-							String(row.id),
+							String(row.product_id),
 						]),
 				},
 			],
@@ -169,26 +162,40 @@ const CustomerQuestions: React.FC = () => {
 
 	const infoRows = rows.map((row: any) => ({
 		...row,
-		info_icon: 'single-product',
+		info_icon: 'live-chat',
 		info_descriptions: [
+			{ value: row.store_name },
+			{ value: row.product_name },
 			{
-				label: __('By', 'dc-woocommerce-multi-vendor'),
-				icon: 'storefront',
-				value: row.store_name || '—',
+				label: __('Asked by', 'dc-woocommerce-multi-vendor'),
+				value: row.author_name,
 			},
+			{ value: formatDate(row.question_date) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.question_visibility),
-				color: `badge-${String(row.question_visibility || '').toLowerCase()}`,
+				...statusLook(row.question_visibility),
 			},
-			{ text: formatDate(row.question_date), color: 'blue' },
+			{
+				text: sprintf(
+					/* translators: %d: number of votes. */
+					_n(
+						'%d vote',
+						'%d votes',
+						Number(row.total_votes) || 0,
+						'dc-woocommerce-multi-vendor'
+					),
+					Number(row.total_votes) || 0
+				),
+				color: 'gray',
+			},
 		],
 	}));
 	const filters = [
 		{
 			key: 'questionVisibility',
-			label: __('Select Status', 'dc-woocommerce-multi-vendor'),
+			label: __('Status', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: [
 				{ label: __('All', 'dc-woocommerce-multi-vendor'), value: '' },
@@ -198,7 +205,7 @@ const CustomerQuestions: React.FC = () => {
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -280,7 +287,8 @@ const CustomerQuestions: React.FC = () => {
 
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}

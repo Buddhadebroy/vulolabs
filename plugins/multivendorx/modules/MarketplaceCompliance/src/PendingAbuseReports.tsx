@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { NoticeManager, PopupComponent, ConfirmPopupComponent } from '@zyra/components';
 import { TableCard, TableRow, QueryProps } from '@zyra/table';
@@ -98,18 +98,27 @@ const PendingReportAbuse: React.FC<object> = () => {
 			});
 	}, []);
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many reports there are. */
+				_n('of %d report', 'of %d reports', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		product_name: {
-			label: __('Product', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Report', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
 			descriptionKey: 'info_descriptions',
-			badgesKey: 'info_badges',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 6.5rem',
 			actions: [
 				{
 					label: __('Delete', 'dc-woocommerce-multi-vendor'),
@@ -127,44 +136,37 @@ const PendingReportAbuse: React.FC<object> = () => {
 	const toInfoRow = (row: any) => ({
 		...row,
 		product_name: row.product?.name || '—',
-		info_icon: 'single-product',
+		info_icon: 'attention',
 		info_link: getUrl(row.product?.id, 'product'),
 		info_descriptions: [
 			{
-				label: __('SKU', 'dc-woocommerce-multi-vendor'),
-				icon: 'single-product',
-				value: row.product?.sku || '—',
+				value: row.product?.sku,
 			},
 			{
-				label: __('By', 'dc-woocommerce-multi-vendor'),
-				icon: 'storefront',
-				value: row.store?.name || '—',
+				value: row.store?.name,
 			},
 			{
-				label: __('Reported By', 'dc-woocommerce-multi-vendor'),
-				icon: 'mail',
+				label: __('Reported by', 'dc-woocommerce-multi-vendor'),
 				value: row.email || '—',
 			},
 			{
-				label: __('Reason', 'dc-woocommerce-multi-vendor'),
-				icon: 'question',
-				value: truncateText(row.reason, 20) || '—',
+				value: truncateText(row.reason, 20),
 			},
+			{ value: formatDate(row.created_at) },
 		],
-		info_badges: [{ text: formatDate(row.created_at), color: 'blue' }],
 	});
 	const infoRows = rows.map(toInfoRow);
 
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
+			label: __('Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -232,7 +234,8 @@ const PendingReportAbuse: React.FC<object> = () => {
 				sample={
 					<TableCard
 						headers={headers}
-						variant="transparent"
+						variant="framed"
+						labels={labels}
 						filters={filters}
 						format={multivendorxAppLocalizer.date_format}
 						rows={sampleRowsData.map(toInfoRow)}
@@ -266,7 +269,8 @@ const PendingReportAbuse: React.FC<object> = () => {
 			>
 				<TableCard
 					headers={headers}
-					variant="transparent"
+					variant="framed"
+					labels={labels}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}

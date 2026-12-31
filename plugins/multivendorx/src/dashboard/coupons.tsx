@@ -1,6 +1,6 @@
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 
 import {
@@ -21,6 +21,7 @@ import {
 	NavigatorHeaderComponent,
 	TabsComponent,
 	ConfirmPopupComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 
@@ -647,29 +648,37 @@ const AllCoupon: React.FC = () => {
 
 	const bulkActions = [{ label: 'Delete', value: 'delete' }];
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many coupons there are. */
+				_n('of %d coupon', 'of %d coupons', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		code: {
-			label: __('Code', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Coupon', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
-			width: '45%'
 		},
 		amount_display: {
 			label: __('Amount', 'dc-woocommerce-multi-vendor'),
-			labelKey: 'amount_label',
-			type: 'labeled',
-			valueType: 'text',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
 		},
 		created_expiry: {
 			label: __('Created / Expiry', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-			valueType: 'text',
+			flex: '0 0 15rem',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 7rem',
 			actions: [
 				{
 					label: __('Edit', 'dc-woocommerce-multi-vendor'),
@@ -695,47 +704,26 @@ const AllCoupon: React.FC = () => {
 		fixed_product: __('Fixed Product Discount', 'dc-woocommerce-multi-vendor'),
 	};
 
-	const discountTypeColors: Record<string, string> = {
-		percent: 'purple',
-		fixed_cart: 'blue',
-		fixed_product: 'yellow',
-	};
 
 	const infoRows = rows.map((row: any) => ({
 		...row,
 		info_icon: 'coupon',
 		info_descriptions: [
-			{
-				label: __('By', 'dc-woocommerce-multi-vendor'),
-				icon: 'storefront',
-				value: row.store_name || '—',
-			},
-			...(row.description
-				? [
-						{
-							label: __('Description', 'dc-woocommerce-multi-vendor'),
-							icon: 'text',
-							value: truncateText(row.description, 20),
-						},
-					]
-				: []),
+			{ value: row.store_name },
+			{ value: truncateText(row.description, 20) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
 			{
 				text:
 					discountTypeLabels[row.discount_type] ||
 					formatStatusLabel(row.discount_type || ''),
-				color: discountTypeColors[row.discount_type] || 'teal',
+				color: 'gray',
 			},
 		],
-		amount_label:
-			row.discount_type === 'percent'
-				? __('Percentage', 'dc-woocommerce-multi-vendor')
-				: __('Amount', 'dc-woocommerce-multi-vendor'),
 		amount_display:
 			row.discount_type === 'percent'
 				? `${row.amount}%`
@@ -792,7 +780,7 @@ const AllCoupon: React.FC = () => {
 	const filters = [
 		{
 			key: 'couponType',
-			label: __('Select Coupon Type', 'dc-woocommerce-multi-vendor'),
+			label: __('Coupon type', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			size: 18,
 			options: [
@@ -812,7 +800,7 @@ const AllCoupon: React.FC = () => {
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -959,14 +947,15 @@ const AllCoupon: React.FC = () => {
 			)}
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
 				ids={rowIds}
 				categoryCounts={categoryCounts}
-				search={{}}
+				search={{ placeholder: __('Search coupons…', 'dc-woocommerce-multi-vendor') }}
 				filters={filters}
 				bulkActions={bulkActions}
 				onBulkActionApply={(action: string, selectedIds: []) => {

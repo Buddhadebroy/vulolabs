@@ -17,6 +17,7 @@ import {
 	FormGroupWrapperComponent,
 	InformationItemComponent,
 	NavigatorHeaderComponent,
+	EntityCellComponent,
 } from '@zyra/components';
 import { TableRow, TableCard } from '@zyra/table';
 import axios from 'axios';
@@ -455,81 +456,60 @@ const AddOrder = () => {
 	const tableHeaders = {
 		item: {
 			label: __('Item', 'dc-woocommerce-multi-vendor'),
-			render: (row) => {
-				if (row.rowType === 'product') {
-					return (
-						<div className="item-details">
-							<div className="image">
-								<img
-									src={row?.images?.[0]?.src}
-									width={40}
-									alt={row.name}
-								/>
-							</div>
-							<div className="detail">
-								<div className="name">{row.name}</div>
-								{row?.sku && (
-									<div className="sku">
-										{__('SKU:', 'dc-woocommerce-multi-vendor')} {row.sku}
-									</div>
-								)}
-							</div>
-						</div>
-					);
-				} else {
-					return (
-						<div className="item-details">
-							<div className="icon">
-								<i className="adminfont-cart green"></i>
-							</div>
-							<div className="detail">
-								<div className="name">
-									{__('Shipping', 'dc-woocommerce-multi-vendor')}
-								</div>
-								<SelectInput
-									name="shipping_method"
-									type="single-select"
-									options={availableShippingMethods}
-									value={availableShippingMethods.find(
-										(o) => o.value === row.method_id
-									)}
-									onChange={(value) => {
-										const selectedOption =
-											availableShippingMethods.find(
-												(o) => o.value === value
-											);
-										const method_title =
-											selectedOption?.label || '';
-										setShippingLines((prev) =>
-											prev.map((s) =>
-												s.id === row.id
-													? {
-														...s,
-														method_id: value,
-														name: method_title,
-													}
-													: s
-											)
+			render: (row) =>
+				row.rowType === 'product' ? (
+					<EntityCellComponent
+						tile={{
+							image: row.images?.[0]?.src,
+							icon: 'single-product',
+						}}
+						title={row.name}
+						separator="dots"
+						details={[
+							...(row.sku ? [{ text: row.sku }] : []),
+							{
+								text: `${__('Price', 'dc-woocommerce-multi-vendor')} ${formatCurrency(row.price)}`,
+							},
+						]}
+					/>
+				) : (
+					<EntityCellComponent
+						tile={{ icon: 'shipping' }}
+						title={__('Shipping', 'dc-woocommerce-multi-vendor')}
+						summary={
+							<SelectInput
+								name="shipping_method"
+								type="single-select"
+								options={availableShippingMethods}
+								value={row.method_id}
+								onChange={(value) => {
+									const selectedOption =
+										availableShippingMethods.find(
+											(o) => o.value === value
 										);
-									}}
-								/>
-							</div>
-						</div>
-					);
-				}
-			},
-		},
-		price: {
-			label: __('Price', 'dc-woocommerce-multi-vendor'),
-			render: (row) => {
-				if (row.rowType === 'product') {
-					return formatCurrency(row.price);
-				}
-				return '';
-			},
+									const method_title =
+										selectedOption?.label || '';
+									setShippingLines((prev) =>
+										prev.map((s) =>
+											`shipping-${s.id}` === row.id
+												? {
+													...s,
+													method_id: value,
+													name: method_title,
+												}
+												: s
+										)
+									);
+								}}
+							/>
+						}
+					/>
+				),
 		},
 		qty: {
 			label: __('Qty', 'dc-woocommerce-multi-vendor'),
+			align: 'end',
+			flex: '0 0 7rem',
 			render: (row) => {
 				if (row.rowType === 'product') {
 					return (
@@ -541,18 +521,21 @@ const AddOrder = () => {
 								const qty = +value;
 								setAddedProducts((prev) =>
 									prev.map((p) =>
-										p.id === row.id ? { ...p, qty } : p
+										`product-${p.id}` === row.id ? { ...p, qty } : p
 									)
 								);
 							}}
 						/>
 					);
 				}
-				return '';
+				return '–';
 			},
 		},
 		total: {
 			label: __('Total', 'dc-woocommerce-multi-vendor'),
+			align: 'end',
+			flex: '0 0 9rem',
+			strong: true,
 			render: (row) => {
 				if (row.rowType === 'product') {
 					return formatCurrency(row.price * (row.qty || 1));
@@ -566,7 +549,7 @@ const AddOrder = () => {
 								const cost = parseFloat(value) || 0;
 								setShippingLines((prev) =>
 									prev.map((s) =>
-										s.id === row.id ? { ...s, cost } : s
+										`shipping-${s.id}` === row.id ? { ...s, cost } : s
 									)
 								);
 							}}

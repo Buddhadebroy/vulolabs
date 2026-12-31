@@ -34,51 +34,6 @@
 		box-shadow: none;
 	}
 }
-// ---- Top courses ----
-#admin-main-wrapper.admin-main-wrapper .insights-table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 0.875rem;
-	th {
-		padding: 0 0 0.5rem;
-		border-bottom: 0.063rem solid $border-color;
-		color: $sub-text-color;
-		font-size: 0.75rem;
-		font-weight: 500;
-		text-align: left;
-	}
-	td {
-		padding: 0.75rem 0;
-		color: $text-color-2;
-		vertical-align: middle;
-	}
-	tr + tr td {
-		border-top: 0.063rem solid $border-color-soft;
-	}
-	th:nth-child(2),
-	td:nth-child(2) {
-		width: 40%;
-		padding-left: 1rem;
-	}
-}
-#admin-main-wrapper.admin-main-wrapper .insights-table-title {
-	color: $text-color;
-	font-weight: 600;
-}
-#admin-main-wrapper.admin-main-wrapper .insights-table td.insights-table-action {
-	width: 1%;
-	padding-left: 1.5rem;
-	white-space: nowrap;
-	text-align: right;
-	a {
-		color: $theme-color;
-		font-size: 0.8125rem;
-		text-decoration: none;
-		&:hover {
-			text-decoration: underline;
-		}
-	}
-}
 // "All courses →" in a card's header.
 #admin-main-wrapper.admin-main-wrapper .insights-more {
 	display: inline-flex;
@@ -258,13 +213,6 @@
 	opacity: 0.55;
 	transition: opacity 0.15s;
 	pointer-events: none;
-}
-// Scoped like the table's own `td` rule, so this padding wins over its `padding: 0.75rem 0`.
-#admin-main-wrapper.admin-main-wrapper .insights-table :is(th, td).is-number {
-	padding-left: 1rem;
-	text-align: right;
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
 }
 // The setup row: "Get MultiVendorX ready" 60%, the team's plugins 40%. Between zyra's 12 columns (7/5 is 58/42), so
 // set here; on a phone zyra's own full-width rule (!important) still stacks them.

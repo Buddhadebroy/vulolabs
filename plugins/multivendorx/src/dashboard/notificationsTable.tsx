@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { NoticeManager } from '@zyra/components';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
@@ -45,11 +45,21 @@ const NotificationsTable = (React.FC = () => {
 			});
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many notifications there are. */
+				_n('of %d notification', 'of %d notifications', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		title: {
-			label: __('Title', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Notification', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
+			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 	};
@@ -57,18 +67,19 @@ const NotificationsTable = (React.FC = () => {
 	const infoRows = rows.map((row: any) => ({
 		...row,
 		info_icon: 'notification',
+		info_descriptions: [{ value: formatDate(row.date) }],
 		info_badges: [
 			...(row.type
-				? [{ text: formatStatusLabel(row.type), color: 'blue' }]
+				? [{ text: formatStatusLabel(row.type), color: 'gray' }]
 				: []),
-			{ text: formatDate(row.date), color: 'blue' },
 		],
 	}));
 
 	return (
 		<TableCard
 			headers={headers}
-			variant="transparent"
+			labels={labels}
+			variant="framed"
 			rows={infoRows}
 			totalRows={totalRows}
 			isLoading={isLoading}

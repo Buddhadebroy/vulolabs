@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { ContainerComponent, ColumnComponent, NoticeManager } from '@zyra/components';
 import { TableCard, TableRow, QueryProps } from '@zyra/table';
@@ -49,12 +49,20 @@ const NotificationTable = (React.FC = () => {
 			});
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many notifications there are. */
+				_n('of %d notification', 'of %d notifications', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
-		store_name: {
-			label: __('Store', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+		title: {
+			label: __('Notification', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
-			titleLinkKey: 'info_link',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
@@ -62,21 +70,25 @@ const NotificationTable = (React.FC = () => {
 
 	const infoRows = rows.map((row: any) => ({
 		...row,
-		info_icon: 'store-inventory',
-		info_link: getUrl(row.store_id, 'store', 'edit'),
+		info_icon: 'notification',
 		info_descriptions: [
 			{
-				label: __('Title', 'dc-woocommerce-multi-vendor'),
-				icon: 'notification',
-				value: row.title || '—',
+				value: (
+					<a
+						href={getUrl(row.store_id, 'store', 'edit')}
+						className="link-item"
+					>
+						{row.store_name}
+					</a>
+				),
 			},
+			{ value: formatDate(row.created_at) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.type),
-				color: `badge-${row.status}`,
+				color: 'gray',
 			},
-			{ text: formatDate(row.created_at), color: 'blue' },
 		],
 	}));
 
@@ -85,7 +97,8 @@ const NotificationTable = (React.FC = () => {
 			<ColumnComponent>
 				<TableCard
 					headers={headers}
-					variant="transparent"
+					variant="framed"
+					labels={labels}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}

@@ -22,6 +22,7 @@ import {
 	PopupComponent,
 	ModuleGuardComponent,
 	NavigatorHeaderComponent,
+	EntityCellComponent,
 } from '@zyra/components';
 import { TableCard, TableRow } from '@zyra/table';
 import axios from 'axios';
@@ -235,6 +236,7 @@ const OrderDetails: React.FC = () => {
 					...item,
 					rowType: 'line_item',
 					id: `line-${item.id}`,
+					item_id: item.id,
 				});
 			});
 		}
@@ -246,6 +248,7 @@ const OrderDetails: React.FC = () => {
 					...item,
 					rowType: 'shipping',
 					id: `shipping-${item.id}`,
+					item_id: item.id,
 				});
 			});
 		}
@@ -269,134 +272,92 @@ const OrderDetails: React.FC = () => {
 		item: {
 			label: __('Item', 'dc-woocommerce-multi-vendor'),
 			render: (row) => {
-				if (row.rowType === 'line_item') {
+				const refund = refundMap[row.item_id] ?? {};
+				const refunded = [
+					{
+						label: __('Refunded', 'dc-woocommerce-multi-vendor'),
+						amount:
+							row.rowType === 'shipping'
+								? refund.refunded_shipping
+								: refund.refunded_line_total,
+					},
+					{
+						label: __('Refunded tax', 'dc-woocommerce-multi-vendor'),
+						amount:
+							row.rowType === 'shipping'
+								? refund.refunded_shipping_tax
+								: refund.refunded_tax,
+					},
+				]
+					.filter((item) => Number(item.amount))
+					.map((item) => ({
+						text: `${item.label} ${formatCurrency(Math.abs(item.amount))}`,
+						color: 'red',
+					}));
+
+				if (row.rowType === 'shipping') {
 					return (
-						<div className="item-details">
-							<div className="image">
-								<img
-									src={row?.image?.src}
-									alt={row?.name}
-									width={40}
-								/>
-							</div>
-							<div className="detail">
-								<div className="name">{row.name}</div>
-								{row?.sku && (
-									<div className="sku">SKU: {row.sku}</div>
-								)}
-							</div>
-						</div>
-					);
-				} else if (row.rowType === 'shipping') {
-					return (
-						<div className="item-details">
-							<div className="icon">
-								<i className="adminfont-cart green"></i>
-							</div>
-							<div className="detail">
-								<div className="name">{row.method_title}</div>
-							</div>
-						</div>
-					);
-				} else {
-					return (
-						<div className="item-details">
-							<div className="icon">
-								<i className="adminfont-cart green"></i>
-							</div>
-							<div>
-								{row.label}
-								{row.reason && (
-									<div className="sub-text">{row.reason}</div>
-								)}
-							</div>
-						</div>
+						<EntityCellComponent
+							tile={{ icon: 'shipping' }}
+							title={row.method_title}
+							separator="dots"
+							details={refunded}
+						/>
 					);
 				}
-			},
-		},
-		cost: {
-			label: __('Cost', 'dc-woocommerce-multi-vendor'),
-			render: (row) => {
-				if (row.rowType === 'line_item') {
-					return formatCurrency(row.price);
-				}
-				return '';
-			},
-		},
-		qty: {
-			label: __('Qty', 'dc-woocommerce-multi-vendor'),
-			render: (row) => {
-				if (row.rowType === 'line_item') {
+
+				if (row.rowType === 'refund') {
 					return (
-						<div>
-							<div className="price">x {row.quantity}</div>
-							{refundMap[row.id]?.refunded_line_total !== 0 && (
-								<div>
-									{refundMap[row.id]?.refunded_line_total}
-								</div>
-							)}
-						</div>
+						<EntityCellComponent
+							tile={{ icon: 'undo' }}
+							title={row.label}
+							summary={row.reason}
+						/>
 					);
 				}
-				return '';
+
+				return (
+					<EntityCellComponent
+						tile={{ image: row.image?.src, icon: 'single-product' }}
+						title={row.name}
+						separator="dots"
+						details={[
+							...(row.sku ? [{ text: row.sku }] : []),
+							{
+								text: `${__('Cost', 'dc-woocommerce-multi-vendor')} ${formatCurrency(row.price)}`,
+							},
+							{
+								text: `${__('Qty', 'dc-woocommerce-multi-vendor')} × ${row.quantity}`,
+							},
+							...refunded,
+						]}
+					/>
+				);
 			},
 		},
 		total: {
 			label: __('Total', 'dc-woocommerce-multi-vendor'),
-			render: (row) => {
-				if (row.rowType === 'line_item') {
-					return (
-						<div>
-							<div className="price">
-								{formatCurrency(row.subtotal)}
-							</div>
-						</div>
-					);
-				} else if (row.rowType === 'shipping') {
-					return (
-						<div>
-							{row.total}
-							{refundMap[row.id]?.refunded_shipping !== 0 && (
-								<div>
-									{refundMap[row.id]?.refunded_shipping}
-								</div>
-							)}
-						</div>
-					);
-				} else {
-					return row.total;
-				}
-			},
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
+			render: (row) =>
+				formatCurrency(
+					row.rowType === 'line_item' ? row.subtotal : row.total
+				),
 		},
 		tax: {
 			label: __('Tax', 'dc-woocommerce-multi-vendor'),
-			render: (row) => {
-				if (row.rowType === 'line_item') {
-					return (
-						<div>
-							<div className="price">
-								{formatCurrency(row.subtotal_tax)}
-							</div>
-							{refundMap[row.id]?.refunded_tax !== 0 && (
-								<div>{refundMap[row.id]?.refunded_tax}</div>
-							)}
-						</div>
-					);
-				} else if (row.rowType === 'shipping') {
-					return (
-						<div>
-							{row.total_tax}
-							{refundMap[row.id]?.refunded_shipping_tax !== 0 && (
-								<div>
-									{refundMap[row.id]?.refunded_shipping_tax}
-								</div>
-							)}
-						</div>
-					);
-				}
-				return '';
-			},
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
+			render: (row) =>
+				row.rowType === 'refund'
+					? ''
+					: formatCurrency(
+							row.rowType === 'line_item'
+								? row.subtotal_tax
+								: row.total_tax
+						),
 		},
 	};
 	return (

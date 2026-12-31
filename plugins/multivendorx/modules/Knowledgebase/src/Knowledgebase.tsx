@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 
 import {
@@ -18,6 +18,7 @@ import {
 	PopupComponent,
 	NavigatorHeaderComponent,
 	ConfirmPopupComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import {
@@ -202,17 +203,27 @@ export const KnowledgeBase: React.FC = () => {
 			});
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many articles there are. */
+				_n('of %d article', 'of %d articles', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		title: {
-			label: __('Name your article', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Article', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 7rem',
 			actions: [
 				{
 					label: __('Edit', 'dc-woocommerce-multi-vendor'),
@@ -236,17 +247,15 @@ export const KnowledgeBase: React.FC = () => {
 	/** A record as a table row; the sample rows go through it too, so they look like real ones. */
 	const toInfoRow = (row: any) => ({
 		...row,
-		title: truncateChars(row.title, 15),
 		info_icon: 'knowledgebase',
 		info_descriptions: [
 			{
-				icon: 'text',
-				value: truncateChars(row.content, 30) || '—',
+				value: truncateChars(row.content, 30),
 			},
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
-			{ text: row.status_label, color: `badge-${row.status}` },
-			{ text: formatDate(row.date_created), color: 'blue' },
+			{ text: row.status_label, ...statusLook(row.status) },
 		],
 	});
 	const infoRows = rows.map(toInfoRow);
@@ -323,7 +332,7 @@ export const KnowledgeBase: React.FC = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -516,8 +525,9 @@ export const KnowledgeBase: React.FC = () => {
 						sample={
 							<TableCard
 								headers={headers}
-								variant="transparent"
-								search={{}}
+								variant="framed"
+								labels={labels}
+								search={{ placeholder: __('Search articles…', 'dc-woocommerce-multi-vendor') }}
 								filters={filters}
 								onBulkActionApply={(
 									action: string,
@@ -569,14 +579,15 @@ export const KnowledgeBase: React.FC = () => {
 					>
 						<TableCard
 							headers={headers}
-							variant="transparent"
+							variant="framed"
+							labels={labels}
 							rows={infoRows}
 							totalRows={totalRows}
 							isLoading={isLoading}
 							onQueryUpdate={gatedProps.onQueryUpdate}
 							ids={rowIds}
 							categoryCounts={categoryCounts}
-							search={{}}
+							search={{ placeholder: __('Search articles…', 'dc-woocommerce-multi-vendor') }}
 							filters={filters}
 							bulkActions={bulkActions}
 							onBulkActionApply={(

@@ -1,12 +1,11 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import { statusLook } from '@zyra/components';
 import { getApiLink } from '@zyra/core';
-import { ButtonInput } from '@zyra/inputs';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
 import {
-	formatCurrency,
 	formatStatusLabel,
 	getUrl,
 } from '@/services/commonFunction';
@@ -42,40 +41,50 @@ const PendingWithdrawal: React.FC<object> = () => {
 			.catch(console.error);
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many requests there are. */
+				_n('of %d request', 'of %d requests', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		store_name: {
 			label: __('Store', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
-			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
+		},
+		withdraw_amount: {
+			label: __('Withdraw amount', 'dc-woocommerce-multi-vendor'),
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 12rem',
+			strong: true,
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
-			render: (row: any) => {
-				return (
-					<ButtonInput
-						buttons={[
-							{
-								icon: 'check',
-								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'secondary',
-								onClick: () =>
-									handleSingleAction('approve', row),
-							},
-							{
-								icon: 'close',
-								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'danger',
-								onClick: () =>
-									handleSingleAction('reject', row),
-							},
-						]}
-					/>
-				);
-			},
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 11.5rem',
+			actions: [
+				{
+					label: __('Reject', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'text-primary',
+					onClick: (row: any) => handleSingleAction('reject', row),
+				},
+				{
+					label: __('Approve', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'primary',
+					onClick: (row: any) => handleSingleAction('approve', row),
+				},
+			],
 		},
 	};
 
@@ -114,19 +123,12 @@ const PendingWithdrawal: React.FC<object> = () => {
 	/** A record as a table row; the sample rows go through it too, so they look like real ones. */
 	const toInfoRow = (row: any) => ({
 		...row,
-		info_icon: 'wallet',
+		info_icon: 'storefront',
 		info_link: getUrl(row.store_id, 'store', 'edit'),
-		info_descriptions: [
-			{
-				label: __('Withdraw Amount', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
-				value: formatCurrency(row.withdraw_amount),
-			},
-		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
 		],
 	});
@@ -157,8 +159,9 @@ const PendingWithdrawal: React.FC<object> = () => {
 						'dc-woocommerce-multi-vendor'
 					)}
 					headers={headers}
-					variant="transparent"
-					hideHeader={false}
+					variant="framed"
+					labels={labels}
+					showMenu={false}
 					format={multivendorxAppLocalizer.date_format}
 					currency={{
 						currencySymbol: multivendorxAppLocalizer.currency_symbol,
@@ -210,8 +213,9 @@ const PendingWithdrawal: React.FC<object> = () => {
 					'dc-woocommerce-multi-vendor'
 				)}
 				headers={headers}
-				variant="transparent"
-				hideHeader={false}
+				variant="framed"
+				labels={labels}
+				showMenu={false}
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}

@@ -1,6 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import { statusLook } from '@zyra/components';
 import { getApiLink } from '@zyra/core';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
 import axios from 'axios';
@@ -40,25 +41,34 @@ const RefundedOrderReport: React.FC = () => {
 			});
 	}, []);
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many refunds there are. */
+				_n('of %d refund', 'of %d refunds', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		order_title: {
 			label: __('Order', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
-			width: '50%',
-		},
-		amount: {
-			label: __('Refund Amount', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-			valueType: 'currency',
 		},
 		customer_reason: {
-			label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-			valueType: 'text',
+			label: __('Reason', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 24%',
+		},
+		amount: {
+			label: __('Refund amount', 'dc-woocommerce-multi-vendor'),
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 9rem',
+			strong: true,
 		},
 	};
 
@@ -77,12 +87,10 @@ const RefundedOrderReport: React.FC = () => {
 	const infoRows = rows.map((row: any) => ({
 		...row,
 		order_title: `#${row.order_id}`,
-		info_icon: 'marketplace-refund',
+		info_icon: 'undo',
 		info_link: getUrl(row.order_id, 'order'),
 		info_descriptions: [
 			{
-				label: __('Store', 'dc-woocommerce-multi-vendor'),
-				icon: 'storefront',
 				value: (
 					<a
 						href={getUrl(row.store_id, 'store', 'edit')}
@@ -93,17 +101,15 @@ const RefundedOrderReport: React.FC = () => {
 				),
 			},
 			{
-				label: __('Customer', 'dc-woocommerce-multi-vendor'),
-				icon: 'person',
-				value: row.customer_name || '—',
+				value: row.customer_name,
 			},
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.date_created), color: 'blue' },
 		],
 	}));
 
@@ -116,7 +122,7 @@ const RefundedOrderReport: React.FC = () => {
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -147,6 +153,7 @@ const RefundedOrderReport: React.FC = () => {
 		{
 			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
+			color: 'secondary',
 			onClickWithQuery: downloadCSVByQuery,
 		},
 	];
@@ -210,13 +217,14 @@ const RefundedOrderReport: React.FC = () => {
 		<>
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				variant="framed"
+				labels={labels}
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
 				search={{
-					placeholder: 'Search Products...',
+					placeholder: __('Search refunds…', 'dc-woocommerce-multi-vendor'),
 					size: 8,
 					options: [
 						{

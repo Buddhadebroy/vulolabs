@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { FormGroupWrapperComponent, PopupComponent } from '@zyra/components';
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
@@ -79,24 +79,33 @@ const PendingStores: React.FC<object> = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many stores there are. */
+				_n('of %d store', 'of %d stores', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		store_name: {
 			label: __('Store', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
 			descriptionKey: 'info_descriptions',
-			badgesKey: 'info_badges',
 		},
 		action: {
 			key: 'action',
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 14rem',
 			actions: [
 				{
 					label: __('View', 'dc-woocommerce-multi-vendor'),
@@ -106,18 +115,18 @@ const PendingStores: React.FC<object> = () => {
 					},
 				},
 				{
-					label: __('Approve', 'dc-woocommerce-multi-vendor'),
-					icon: 'check',
-					onClick: (row) => {
-						handleSingleAction('active', row.id);
-					},
+					label: __('Reject', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'text-primary',
+					onClick: (row) => handleSingleAction('declined', row.id),
 				},
 				{
-					label: __('Reject', 'dc-woocommerce-multi-vendor'),
-					icon: 'close',
-					onClick: (row) => {
-						handleSingleAction('declined', row.id);
-					},
+					label: __('Approve', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'primary',
+					onClick: (row) => handleSingleAction('active', row.id),
 				},
 			],
 		},
@@ -165,20 +174,19 @@ const PendingStores: React.FC<object> = () => {
 	/** A record as a table row; the sample rows go through it too, so they look like real ones. */
 	const toInfoRow = (row: any) => ({
 		...row,
-		info_icon: 'store-inventory',
+		info_icon: 'storefront',
 		info_link: getUrl(row.id, 'store', 'edit'),
-		info_descriptions: row.description
-			? [
-					{
-						label: __('About', 'dc-woocommerce-multi-vendor'),
-						icon: 'text',
-						value: stripHtmlTags(String(row.description))
-							.trim()
-							.slice(0, 60),
-					},
-				]
-			: [],
-		info_badges: [{ text: formatDate(row.applied_on), color: 'blue' }],
+		info_descriptions: [
+			{
+				value: stripHtmlTags(String(row.description || ''))
+					.trim()
+					.slice(0, 60),
+			},
+			{
+				label: __('Applied', 'dc-woocommerce-multi-vendor'),
+				value: formatDate(row.applied_on),
+			},
+		],
 	});
 	const infoRows = rows.map(toInfoRow);
 
@@ -208,8 +216,8 @@ const PendingStores: React.FC<object> = () => {
 							'dc-woocommerce-multi-vendor'
 						)}
 						headers={headers}
-						variant="transparent"
-						hideHeader={false}
+						variant="framed"
+						labels={labels}
 						search={{
 							placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor'),
 						}}
@@ -261,8 +269,8 @@ const PendingStores: React.FC<object> = () => {
 						'dc-woocommerce-multi-vendor'
 					)}
 					headers={headers}
-					variant="transparent"
-					hideHeader={false}
+					variant="framed"
+					labels={labels}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}

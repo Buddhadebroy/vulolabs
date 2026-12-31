@@ -28,6 +28,7 @@ import {
 	ModuleGuardComponent,
 	ListComponent,
 	NavigatorHeaderComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow } from '@zyra/table';
 import axios from 'axios';
@@ -97,15 +98,23 @@ const Dashboard: React.FC = () => {
 	// Table headers
 	const recentOrderHeaders = {
 		order_title: {
-			label: __('Order ID', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
+		total: {
+			label: __('Total', 'dc-woocommerce-multi-vendor'),
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
+		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 6.5rem',
 			actions: [
 				{
 					label: __('View', 'dc-woocommerce-multi-vendor'),
@@ -124,41 +133,33 @@ const Dashboard: React.FC = () => {
 	const recentOrderInfoRows = recentOrderRows.map((row: any) => ({
 		...row,
 		order_title: `#${row.id}`,
-		info_icon: 'order',
+		info_icon: 'invoice',
 		info_descriptions: [
 			{
-				label: __('Product Name', 'dc-woocommerce-multi-vendor'),
-				icon: 'single-product',
-				value: row.line_items?.length
-					? row.line_items
-							.map((item) => `${item.name} × ${item.quantity}`)
-							.join(', ')
-					: '—',
+				value: (row.line_items || [])
+					.map((item) => `${item.name} × ${item.quantity}`)
+					.join(', '),
 			},
-			{
-				label: __('Total', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
-				value: formatCurrency(row.total),
-			},
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.date_created), color: 'blue' },
 		],
 	}));
 	const topProductHeaders = {
 		name: {
-			label: __('Product Name', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Product', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 6.5rem',
 			actions: [
 				{
 					label: __('Edit', 'dc-woocommerce-multi-vendor'),
@@ -178,14 +179,9 @@ const Dashboard: React.FC = () => {
 		...row,
 		info_icon: 'single-product',
 		info_descriptions: [
-			{
-				label: __('SKU', 'dc-woocommerce-multi-vendor'),
-				icon: 'single-product',
-				value: row.sku || '—',
-			},
+			{ value: row.sku },
 			{
 				label: __('Sales', 'dc-woocommerce-multi-vendor'),
-				icon: 'cart',
 				value: row.total_sales ?? 0,
 			},
 		],
@@ -758,7 +754,6 @@ const Dashboard: React.FC = () => {
 						{recentOrderRows.length > 0 ? (
 							<TableCard
 								headers={recentOrderHeaders}
-								variant="transparent"
 								rows={recentOrderInfoRows}
 								isLoading={isLoading}
 								ids={recentOrderIds}
@@ -807,7 +802,6 @@ const Dashboard: React.FC = () => {
 						{topProductRows.length > 0 ? (
 							<TableCard
 								headers={topProductHeaders}
-								variant="transparent"
 								rows={topProductInfoRows}
 								isLoading={isLoading}
 								ids={topProductIds}

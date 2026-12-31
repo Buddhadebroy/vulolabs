@@ -1,9 +1,9 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
-import { ContainerComponent, ColumnComponent, ButtonInput } from '@zyra/components';
+import { ContainerComponent, ColumnComponent, ButtonInput, statusLook } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import {
 	formatDate,
@@ -111,24 +111,36 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 			});
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many stores there are. */
+				_n('of %d store', 'of %d stores', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		store_name: {
 			label: __('Store', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 		lifetime_earning: {
-			label: __('Lifetime Earning', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-			valueType: 'currency',
+			label: __('Lifetime earning', 'dc-woocommerce-multi-vendor'),
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 10rem',
+			strong: true,
 		},
 		action: {
 			key: 'action',
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 7rem',
 			actions: [
 				{
 					label: __('Settings', 'dc-woocommerce-multi-vendor'),
@@ -153,7 +165,7 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: 'Created Date',
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -185,26 +197,21 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 	const toInfoRow = (row: any) => ({
 		...row,
 		lifetime_earning: row.commission?.commission_total,
-		info_icon: 'store-inventory',
+		info_icon: 'storefront',
 		info_link: getUrl(row.id, 'store', 'edit'),
 		info_descriptions: [
+			{ value: row.email },
+			{ value: row.primary_owner?.display_name },
 			{
-				label: __('Contact', 'dc-woocommerce-multi-vendor'),
-				icon: 'mail',
-				value: row.email || '—',
-			},
-			{
-				label: __('Primary Owner', 'dc-woocommerce-multi-vendor'),
-				icon: 'person',
-				value: row.primary_owner?.display_name || '—',
+				label: __('Created', 'dc-woocommerce-multi-vendor'),
+				value: formatDate(row.create_time),
 			},
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.create_time), color: 'blue' },
 		],
 	});
 	const infoRows = rows.map(toInfoRow);
@@ -217,8 +224,9 @@ const StoreTable: React.FC<StoreTableProps> = ({ onAddStore }) => {
 
 	const tableProps = {
 		headers,
-		variant: 'transparent',
-		search: {},
+		labels,
+		variant: 'framed',
+		search: { placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor') },
 		filters,
 		format: multivendorxAppLocalizer.date_format,
 		currency: {

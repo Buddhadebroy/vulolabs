@@ -17,7 +17,7 @@ const INSIGHT_WIDGETS: WidgetDefinition[] = [
 		title: __('Health trend', 'vulopilot'),
 		desc: __('How your overall score has moved over time.', 'vulopilot'),
 		icon: 'analytics',
-		grid: 7,
+		grid: 6,
 		// A sample of a Pro feature; VuloPilot Pro replaces it with the real card through `vulopilot_dashboard_widgets`.
 		component: HealthTrendSample,
 	},
@@ -26,7 +26,7 @@ const INSIGHT_WIDGETS: WidgetDefinition[] = [
 		title: __('AI crawler traffic', 'vulopilot'),
 		desc: __('Which AI crawlers visit your site, and when they last came.', 'vulopilot'),
 		icon: 'global-community',
-		grid: 5,
+		grid: 6,
 		component: CrawlerTrafficWidget,
 	},
 	{

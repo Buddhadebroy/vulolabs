@@ -3,16 +3,11 @@
 // Laid out like VuloCart's, VuloForm's and VuloMail's dashboards: setup strip, key figures, then cards.
 // ---- Widget grid: 12 columns, each widget spans its `grid` (DashboardGrid.tsx) ----
 .dash-grid {
-	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
+	display: flex;
+	flex-wrap: wrap;
 	gap: 1.25rem;
 	// Cards side by side share one height, so a short card never leaves a hole beside a tall one.
 	align-items: stretch;
-	@media (width <= 68.75rem) {
-		> .dash-cell {
-			grid-column: 1 / -1 !important;
-		}
-	}
 }
 // A widget may draw more than one card (Website Health Scores + Health timeline); they stack.
 .dash-cell {
@@ -20,6 +15,18 @@
 	flex-direction: column;
 	gap: 1.25rem;
 	min-width: 0;
+	flex: 1 1 100%;
+	// Two equal cards in a row; one left on its own takes the whole row, so no gap stays beside it.
+	&.is-half {
+		flex-basis: calc(50% - 0.625rem);
+		@media (width <= 68.75rem) {
+			flex-basis: 100%;
+		}
+	}
+	// A widget with nothing to show draws nothing.
+	&:empty {
+		display: none;
+	}
 	&.is-customizing .card-content.card-content {
 		border-style: dashed;
 		border-color: color-mix(in srgb, $theme-color 35%, $background-white);

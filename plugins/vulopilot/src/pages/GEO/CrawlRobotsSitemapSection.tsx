@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
 import {
+	AnalyticsComponent,
 	BadgeComponent,
 	CardComponent,
 	ColumnComponent,
@@ -10,6 +11,7 @@ import {
 	IconComponent,
 	ListComponent,
 	ModuleGuardComponent,
+	NoticeComponent,
 	NoticeManager,
 	PopupComponent,
 	TypographyComponent,
@@ -18,6 +20,7 @@ import {
 import { TextAreaInput, ButtonInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
 import { useFindingsTable } from '../../services/useFindingsTable';
+import { useLastScanTime } from '../../services/useLastScanTime';
 import './SeoVisibility.scss';
 
 const nonceHeaders = { headers: { 'X-WP-Nonce': vulopilotAppLocalizer.nonce } };
@@ -162,7 +165,15 @@ const CrawlRobotsSitemapSection = () => {
 	/** `useFindingsTable`'s own `tableCardProps.totalRows` counts every status. */
 	const [blockedPagesOpenCount, setBlockedPagesOpenCount] = useState(0);
 
+	/** Every robots.txt finding, whatever the table's own filters show; `null` until it is known. */
+	const [robotsIssueCount, setRobotsIssueCount] = useState<number | null>(null);
+	const { lastScanAt, isLoading: isLoadingLastScan } = useLastScanTime(['robots-txt']);
+
 	const loadOpenCounts = () => {
+		getApiResponse<{ total: number }>(
+			getApiLink(vulopilotAppLocalizer, 'findings?scanner_id=robots-txt&per_page=1'),
+			nonceHeaders
+		).then((response) => setRobotsIssueCount(response?.total ?? null));
 		getApiResponse<{ total: number }>(
 			getApiLink(vulopilotAppLocalizer, 'findings?scanner_id=ai-crawler-blocked-pages&status=open&per_page=1'),
 			nonceHeaders
@@ -386,6 +397,45 @@ const CrawlRobotsSitemapSection = () => {
 
 
 
+	/** One line while robots.txt has no findings; the list only when there is something in it. */
+	let robotsIssues = null;
+
+	if (robotsTxtError) {
+		robotsIssues = (
+			<ModuleGuardComponent
+				icon="error"
+				title={__('Could not load issues', 'vulopilot')}
+				desc={robotsTxtError}
+			/>
+		);
+	} else if (robotsIssueCount) {
+		robotsIssues = (
+			<>
+				{robotsFixNotice}
+				<TableCard
+					{...robotsTxtProps}
+					variant="framed"
+					title={__('Robots.txt Issues', 'vulopilot')}
+					description={__('Whether robots.txt is reachable and not accidentally blocking every crawler.', 'vulopilot')}
+					bulkActions={[]}
+					emptyState={{ icon: 'document' }}
+				/>
+			</>
+		);
+	} else if (0 === robotsIssueCount && robots?.reachable && !isLoadingLastScan) {
+		robotsIssues = (
+			<NoticeComponent
+				displayPosition="inline-notice"
+				type={lastScanAt ? 'success' : 'info'}
+				message={
+					lastScanAt
+						? __('No problems found in robots.txt', 'vulopilot')
+						: __('Not checked yet. Run a scan to check robots.txt.', 'vulopilot')
+				}
+			/>
+		);
+	}
+
 	if (!isSeoModuleActive()) {
 		return (
 			<ColumnComponent>
@@ -412,175 +462,68 @@ const CrawlRobotsSitemapSection = () => {
 			<ContainerComponent>
 				<ColumnComponent>
 					<CardComponent
-						title={__('Robots.txt Analysis', 'vulopilot')}
-						titleIcon="txt"
-						desc={__(
-							'Your live robots.txt, fetched right now (not a cached copy). Edit it below - saving takes effect immediately, and /robots.txt serves your version from the next request. Other active plugins (e.g. WooCommerce) may still add their own rules on top. If a physical robots.txt file exists in your site’s root folder, the web server serves that file instead and these edits won’t apply.',
-							'vulopilot'
-						)}
+						title={__('Robots.txt', 'vulopilot')}
+						titleIcon="document"
+						desc={__('Tells search engines which pages they may visit.', 'vulopilot')}
 						isLoading={isLoadingRobots || undefined}
-					>
-						<div className="robots-overview-wrapper">
-							<div className="left-section">
-								{robots?.reachable ? (
-									<>
-										<ButtonInput
-											buttons={[
+						action={
+							<ButtonInput
+								buttons={[
+									...(robots?.reachable && robots.is_custom
+										? [
 												{
-													text: __('Test robots.txt', 'vulopilot'),
-													icon: 'refresh',
-													// Explicit click → refresh the editor content too.
-													onClick: () => loadRobots(true),
+													text: __('Reset', 'vulopilot'),
+													color: 'secondary',
+													tooltip: __('Reset to WordPress default', 'vulopilot'),
+													onClick: handleResetRobotsToDefault,
 												},
-											]}
-										/>
-										<div className='broken-link-section'>
-											<div className="rt-editor-wrap">
-												<RobotsTxtEditor
-													value={robotsEditContent}
-													onChange={handleRobotsContentChange}
-													placeholder={__(
-														'User-agent: *\nDisallow: /wp-admin/',
-														'vulopilot'
-													)}
-												/>
-												{robots.is_custom && (
-													<ButtonInput
-														buttons={[
-															{
-																text: __(
-																	'Reset to WordPress default',
-																	'vulopilot'
-																),
-																icon: 'refresh',
-																color: 'border-primary',
-																onClick: handleResetRobotsToDefault,
-															},
-														]}
-													/>
-												)}
-											</div>
-											<div className='list-wrapper'>
-												<ListComponent
-													className="mini-card report"
-													items={[
-														{
-															id: 'total',
-															desc: __('Total Rules', 'vulopilot'),
-															tags: (
-																<TypographyComponent
-																	variant="h5"
-																	weight="bold"
-																	className="seo-health-score-row-value"
-																>
-																	{robots.rules.total}
-																</TypographyComponent>
-															),
-														},
-														{
-															id: 'allowed',
-															desc: __('Allowed', 'vulopilot'),
-															tags: (
-																<TypographyComponent
-																	variant="h5"
-																	weight="bold"
-																	className="seo-health-score-row-value"
-																>
-																	{robots.rules.allowed}
-																</TypographyComponent>
-															),
-														},
-														{
-															id: 'disallowed',
-															desc: __('Disallowed', 'vulopilot'),
-															tags: (
-																<TypographyComponent
-																	variant="h5"
-																	weight="bold"
-																	className="seo-health-score-row-value"
-																>
-																	{robots.rules.disallowed}
-																</TypographyComponent>
-															),
-														},
-													]}
-												/>
-												<ListComponent
-													className="mini-card report"
-													items={[
-
-														{
-															id: 'sitemaps',
-															desc: __('Sitemaps', 'vulopilot'),
-															tags: (
-																<TypographyComponent
-																	variant="h5"
-																	weight="bold"
-																	className="seo-health-score-row-value"
-																>
-																	{robots.rules.sitemaps}
-																</TypographyComponent>
-															),
-														},
-														{
-															id: 'user-agent',
-															desc: __('User-agent', 'vulopilot'),
-															tags: (
-																<>
-																	<TypographyComponent
-																		variant="h5"
-																		weight="bold"
-																		className="seo-health-score-row-value"
-																	>
-																		{String(robots.directives.user_agents.length)}
-																	</TypographyComponent>
-																</>
-															),
-														},
-														{
-															id: 'crawl-delay',
-															desc: __('Crawl-delay', 'vulopilot'),
-															tags: (
-																<>
-																	<div className='small'>{robots.directives.crawl_delay ??
-																		__('Not set', 'vulopilot')}</div>
-																</>
-															),
-														},
-													]}
-												/>
-											</div>
-										</div>
-									</>
-								) : (
-									<ModuleGuardComponent
-										icon="error"
-										title={__('robots.txt is not reachable', 'vulopilot')}
-										desc={__('This site did not return a working /robots.txt just now.', 'vulopilot')}
+											]
+										: []),
+									{
+										text: __('Test robots.txt', 'vulopilot'),
+										// Explicit click → refresh the editor content too.
+										onClick: () => loadRobots(true),
+									},
+								]}
+							/>
+						}
+					>
+						<div className="robots-card">
+							{robots?.reachable ? (
+								<>
+									<RobotsTxtEditor
+										value={robotsEditContent}
+										onChange={handleRobotsContentChange}
+										placeholder={__('User-agent: *\nDisallow: /wp-admin/', 'vulopilot')}
 									/>
-								)}
-							</div>
-							<div className="right-section">
-								{robotsTxtError ? (
-									<ModuleGuardComponent
-										icon="error"
-										title={__('Could not load issues', 'vulopilot')}
-										desc={robotsTxtError}
+									<p className="desc">
+										{__(
+											'Changes save by themselves. If your site’s folder has its own robots.txt file, that file is used instead.',
+											'vulopilot'
+										)}
+									</p>
+									<AnalyticsComponent
+										variant="small"
+										cols={4}
+										data={[
+											{ number: robots.rules.total, text: __('Rules', 'vulopilot') },
+											{ number: robots.rules.allowed, text: __('Allowed', 'vulopilot') },
+											{ number: robots.rules.disallowed, text: __('Blocked', 'vulopilot') },
+											{
+												number: robots.rules.sitemaps,
+												text: _n('Sitemap', 'Sitemaps', robots.rules.sitemaps, 'vulopilot'),
+											},
+										]}
 									/>
-								) : (
-									<>
-										{robotsFixNotice}
-										<TableCard
-											{...robotsTxtProps}
-											variant="framed"
-											title={__('Robots.txt Issues', 'vulopilot')}
-											description={__('Whether robots.txt is reachable and not accidentally blocking every crawler.', 'vulopilot')}
-											bulkActions={[]}
-											emptyState={{ icon: 'document' }}
-										/>
-									</>
-								)}
-							</div>
+								</>
+							) : (
+								<ModuleGuardComponent
+									icon="error"
+									title={__('robots.txt is not reachable', 'vulopilot')}
+									desc={__('This site did not return a working /robots.txt just now.', 'vulopilot')}
+								/>
+							)}
+							{robotsIssues}
 						</div>
 					</CardComponent>
 				</ColumnComponent>
@@ -594,34 +537,36 @@ const CrawlRobotsSitemapSection = () => {
 							'vulopilot'
 						)}
 						isLoading={isLoadingLlmsTxt || undefined}
+						action={
+							isLlmsTxtEnabled ? (
+								<ButtonInput
+									buttons={[
+										{
+											text: isRegeneratingLlmsTxt
+												? __('Regenerating…', 'vulopilot')
+												: __('Regenerate', 'vulopilot'),
+											icon: 'refresh',
+											color: 'secondary',
+											onClick: handleRegenerateLlmsTxt,
+											disabled: isRegeneratingLlmsTxt,
+										},
+									]}
+								/>
+							) : undefined
+						}
 					>
 						<div className="robots-overview-wrapper">
 							<div className="left-section">
 								{isLlmsTxtEnabled ? (
 									<div className="llms-txt-card-field">
-										<div className="rt-editor-wrap">
-											<RobotsTxtEditor
-												value={llmsTxtContent}
-												onChange={handleLlmsTxtChange}
-												placeholder={__(
-													'# Site Name\n\n> A short summary of the site.',
-													'vulopilot'
-												)}
-											/>
-											<ButtonInput
-												buttons={[
-													{
-														text: isRegeneratingLlmsTxt
-															? __('Regenerating…', 'vulopilot')
-															: __('Regenerate', 'vulopilot'),
-														icon: 'refresh',
-														color: 'border-primary',
-														onClick: handleRegenerateLlmsTxt,
-														disabled: isRegeneratingLlmsTxt,
-													},
-												]}
-											/>
-										</div>
+										<RobotsTxtEditor
+											value={llmsTxtContent}
+											onChange={handleLlmsTxtChange}
+											placeholder={__(
+												'# Site Name\n\n> A short summary of the site.',
+												'vulopilot'
+											)}
+										/>
 									</div>
 								) : (
 									<ModuleGuardComponent

@@ -1,9 +1,10 @@
 /* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { _n, sprintf } from '@wordpress/i18n';
+import { _n, sprintf, __ } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { ComposableMap, Geographies, Geography } from 'react-simple-maps';
+import { TableCard } from '@zyra/table';
 import { formatLocalDate } from '@/services/commonFunction';
 
 const GEO_URL = multivendorxAppLocalizer.world_atlas_url;
@@ -24,6 +25,17 @@ type VisitorsMapProps = {
 		startDate: string;
 		endDate: string;
 	};
+};
+
+/** The country's name in the site's language; the code itself when it is not a country. */
+const getCountryName = (code: string) => {
+	try {
+		return new Intl.DisplayNames([document.documentElement.lang || 'en'], {
+			type: 'region',
+		}).of(code.toUpperCase());
+	} catch {
+		return code.toUpperCase();
+	}
 };
 
 const VisitorsMap: React.FC<VisitorsMapProps> = ({ dateRange }) => {
@@ -77,7 +89,9 @@ const VisitorsMap: React.FC<VisitorsMapProps> = ({ dateRange }) => {
 	const tableRows = data
 		? Object.entries(data.map_stats)
 				.map(([code, value]) => ({
-					countryCode: code.toUpperCase(),
+					country: getCountryName(code),
+					info_icon: 'geo-location',
+					info_descriptions: [{ value: code.toUpperCase() }],
 					visitors: value.hits_count,
 				}))
 				.sort((a, b) => b.visitors - a.visitors)
@@ -140,31 +154,31 @@ const VisitorsMap: React.FC<VisitorsMapProps> = ({ dateRange }) => {
 					</ComposableMap>
 
 					{tableRows.length > 0 && (
-						<div className="table-wrapper">
-							<table className="admin-table">
-								<thead className="admin-table-header">
-									<tr className="header-row">
-										<td className="header-col">Country</td>
-										<td className="header-col">Visitors</td>
-									</tr>
-								</thead>
-								<tbody className="admin-table-body">
-									{tableRows.map((row) => (
-										<tr
-											className="admin-row"
-											key={row.countryCode}
-										>
-											<td className="admin-column">
-												{row.countryCode}
-											</td>
-											<td className="admin-column">
-												{row.visitors}
-											</td>
-										</tr>
-									))}
-								</tbody>
-							</table>
-						</div>
+						<TableCard
+							variant="framed"
+							showMenu={false}
+							headers={{
+								country: {
+									label: __(
+										'Country',
+										'dc-woocommerce-multi-vendor'
+									),
+									type: 'record',
+									iconKey: 'info_icon',
+									descriptionKey: 'info_descriptions',
+								},
+								visitors: {
+									label: __(
+										'Visitors',
+										'dc-woocommerce-multi-vendor'
+									),
+									align: 'end',
+									flex: '0 0 7rem',
+									strong: true,
+								},
+							}}
+							rows={tableRows}
+						/>
 					)}
 				</div>
 			)}

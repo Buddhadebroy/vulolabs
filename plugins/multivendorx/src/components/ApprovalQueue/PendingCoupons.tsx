@@ -1,7 +1,7 @@
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { PopupComponent } from '@zyra/components';
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
@@ -104,53 +104,67 @@ const PendingCoupons: React.FC<object> = () => {
 			.finally(() => setIsSubmitting(false));
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many coupons there are. */
+				_n('of %d coupon', 'of %d coupons', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		code: {
-			label: __('Code', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Coupon', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
+		amount: {
+			label: __('Amount', 'dc-woocommerce-multi-vendor'),
+			render: (row) =>
+				row.discount_type === 'percent'
+					? `${Number(row.amount)}%`
+					: formatCurrency(row.amount),
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
+		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
-			render: (row) => {
-				return (
-					<ButtonInput
-						buttons={[
-							{
-								icon: 'check',
-								text: __('Approve', 'dc-woocommerce-multi-vendor'),
-								color: 'secondary',
-								onClick: () =>
-									handleSingleAction('publish', row.id),
-							},
-							{
-								icon: 'close',
-								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'danger',
-								onClick: () =>
-									handleSingleAction('reject', row.id),
-							},
-						]}
-					/>
-				);
-			},
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 11.5rem',
+			actions: [
+				{
+					label: __('Reject', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'text-primary',
+					onClick: (row) => handleSingleAction('reject', row.id),
+				},
+				{
+					label: __('Approve', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'primary',
+					onClick: (row) => handleSingleAction('publish', row.id),
+				},
+			],
 		},
 	};
 
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
+			label: __('Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -214,22 +228,15 @@ const PendingCoupons: React.FC<object> = () => {
 		info_link: getUrl(row.id, 'coupon') || '',
 		info_descriptions: [
 			{
-				label: __('By', 'dc-woocommerce-multi-vendor'),
-				icon: 'storefront',
-				value: row.store_name || '—',
+				value: row.store_name,
 			},
-			{
-				label: __('Amount', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
-				value: formatCurrency(row.amount),
-			},
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.discount_type),
-				color: `badge-${row.status}`,
+				color: 'gray',
 			},
-			{ text: formatDate(row.date_created), color: 'blue' },
 		],
 	});
 	const infoRows = rows.map(toInfoRow);
@@ -260,8 +267,8 @@ const PendingCoupons: React.FC<object> = () => {
 							'dc-woocommerce-multi-vendor'
 						)}
 						headers={headers}
-						variant="transparent"
-						hideHeader={false}
+						variant="framed"
+						labels={labels}
 						search={{
 							placeholder: __('Search coupons…', 'dc-woocommerce-multi-vendor'),
 						}}
@@ -320,8 +327,8 @@ const PendingCoupons: React.FC<object> = () => {
 						'dc-woocommerce-multi-vendor'
 					)}
 					headers={headers}
-					variant="transparent"
-					hideHeader={false}
+					variant="framed"
+					labels={labels}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}

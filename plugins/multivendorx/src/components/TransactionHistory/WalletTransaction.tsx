@@ -1,15 +1,17 @@
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { __, sprintf } from '@wordpress/i18n';
-import { getApiLink } from '@zyra/core';
+import { __, sprintf, _n } from '@wordpress/i18n';
+import { getApiLink, onKeyActivate } from '@zyra/core';
 import {
 	ColumnComponent,
 	ContainerComponent,
 	FormGroupWrapperComponent,
 	FormGroupComponent,
 	PopupComponent,
-	InformationItemComponent,
+	BadgeComponent,
+	EntityCellComponent,
+	statusLook,
 } from '@zyra/components';
 import {
 	TextInput,
@@ -24,7 +26,8 @@ import {
 	formatCurrency,
 	formatLocalDate,
 	formatStatusLabel,
-	normalizeText
+	normalizeText,
+	formatDate,
 } from '../../services/commonFunction';
 import ViewCommission from '../Commissions/ViewCommission';
 import WalletSummary, { type StoreWallet } from './WalletSummary';
@@ -199,49 +202,73 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 	// Explicit palette colors per status, rather than relying on the
 	// semantic `badge-${status}` classes (those statuses aren't all
 	// covered by that convention, e.g. `upcoming`/`processed`).
-	const transactionStatusColors: Record<string, string> = {
-		completed: 'green',
-		processed: 'blue',
-		upcoming: 'yellow',
-		failed: 'red',
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many transactions there are. */
+				_n('of %d transaction', 'of %d transactions', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
+	/** An amount; nothing is quiet, and money that came in is green. */
+	const amountCell = (amount: number | string, isIncome = false) => {
+		const look = isIncome ? 'is-gain' : '';
+
+		return (
+			<span className={Number(amount) ? look : 'is-none'}>
+				{formatCurrency(amount || 0)}
+			</span>
+		);
 	};
 
 	const headers = {
 		transaction_title: {
 			label: __('Transaction', 'dc-woocommerce-multi-vendor'),
-			// 60 left the three amount columns too little room: Balance ran past the card's edge.
-			width: 46,
 			render: (row: any) => {
 				const isCommissionLink =
 					row.transaction_type?.toLowerCase() === 'commission' &&
 					row.commission_id;
 
 				return (
-					<InformationItemComponent
+					<EntityCellComponent
 						title={
-							isCommissionLink
-								? `Commission #${row.commission_id}`
-								: normalizeText(row.narration)
-						}
-						avatar={{ iconClass: 'wallet' }}
-						onClick={
-							isCommissionLink
-								? () => {
+							isCommissionLink ? (
+								<span
+									role="button"
+									tabIndex={0}
+									className="link-item"
+									onKeyDown={onKeyActivate}
+									onClick={() => {
 										setSelectedCommissionId(
 											row.commission_id
 										);
 										setViewCommission(true);
-									}
-								: undefined
+									}}
+								>
+									{sprintf(
+										/* translators: %s: the commission's number. */
+										__('Commission #%s', 'dc-woocommerce-multi-vendor'),
+										row.commission_id
+									)}
+								</span>
+							) : (
+								normalizeText(row.narration)
+							)
 						}
-						badges={[
-							{
-								text: formatStatusLabel(row.status),
-								className:
-									transactionStatusColors[
-										row.status?.toLowerCase()
-									] ?? 'blue',
-							},
+						tile={{ icon: 'wallet' }}
+						separator="dots"
+						badges={
+							<BadgeComponent
+								text={formatStatusLabel(row.status)}
+								{...statusLook(row.status)}
+							/>
+						}
+						details={[
+							...(isCommissionLink || !row.transaction_type
+								? []
+								: [{ text: row.transaction_type }]),
+							{ text: formatDate(row.created_at) },
 						]}
 					/>
 				);
@@ -250,17 +277,26 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 		credit: {
 			label: __('Credit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
-			type: 'currency',
+			align: 'end',
+			flex: '0 0 9rem',
+			strong: true,
+			render: (row: any) => amountCell(row.credit, true),
 		},
 		debit: {
 			label: __('Debit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
-			type: 'currency',
+			align: 'end',
+			flex: '0 0 9rem',
+			strong: true,
+			render: (row: any) => amountCell(row.debit),
 		},
 		balance: {
 			label: __('Balance', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
 			type: 'currency',
+			align: 'end',
+			flex: '0 0 9rem',
+			strong: true,
 		},
 	};
 
@@ -342,7 +378,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 	const filters = [
 		{
 			key: 'transactionType',
-			label: __('Select Transaction Type', 'dc-woocommerce-multi-vendor'),
+			label: __('Type', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			size: 13,
 			options: [
@@ -365,7 +401,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 		},
 		{
 			key: 'transactionStatus',
-			label: 'Financial Transactions',
+			label: __('Credit or debit', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			size: 15,
 			options: [
@@ -379,7 +415,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 		},
 		{
 			key: 'created_at',
-			label: 'Created Date',
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -459,6 +495,7 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 		{
 			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
+			color: 'secondary',
 			onClickWithQuery: downloadTransactionCSVByQuery,
 		},
 	];
@@ -488,8 +525,9 @@ const WalletTransaction: React.FC<WalletTransactionProps> = ({ storeId }) => {
 
 	const tableProps = {
 		headers,
-		variant: 'transparent',
-		search: { placeholder: 'Search...' },
+		labels,
+		variant: 'framed',
+		search: { placeholder: __('Search transactions…', 'dc-woocommerce-multi-vendor') },
 		filters,
 		format: multivendorxAppLocalizer.date_format,
 		currency: {

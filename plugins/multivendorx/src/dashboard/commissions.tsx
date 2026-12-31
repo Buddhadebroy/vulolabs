@@ -1,11 +1,11 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 
 
 import { onKeyActivate, getApiLink, useModules } from '@zyra/core';
-import { ListComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { ListComponent, NavigatorHeaderComponent, statusLook } from '@zyra/components';
 import { CategoryCount, QueryProps, TableCard, TableRow } from '@zyra/table';
 
 import ViewCommission from './viewCommission';
@@ -43,34 +43,40 @@ const StoreCommission: React.FC = () => {
 	const navigate = useNavigate();
 	const { modules } = useModules();
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many commissions there are. */
+				_n('of %d commission', 'of %d commissions', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const rawHeaders = {
 		// Everything below folds into this one info column; the plain
 		// `tableDisplay: false` columns stay only for the CSV export.
 		commission_title: {
 			label: __('Commission', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
-			width: '50%',
 			csvDisplay: false,
 		},
 		commission_amounts: {
-			label: __('Amounts', 'dc-woocommerce-multi-vendor'),
-			width: '20%',
+			label: __('Commission summary', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 32%',
 			csvDisplay: false,
 			render: (row: any) => (
 				<ListComponent
-					className="price-list"
+					variant="summary"
 					items={[
 						{
-							id: 'order-amount',
-							title: __('Order Amount', 'dc-woocommerce-multi-vendor'),
+							label: __('Order amount', 'dc-woocommerce-multi-vendor'),
 							value: formatCurrency(row.total_order_amount),
 						},
 						{
-							id: 'total-earned',
-							title: __('Total Earned', 'dc-woocommerce-multi-vendor'),
+							label: __('Total earned', 'dc-woocommerce-multi-vendor'),
 							value: formatCurrency(row.store_payable),
 						},
 					]}
@@ -132,8 +138,9 @@ const StoreCommission: React.FC = () => {
 			tableDisplay: false,
 		},
 		action: {
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
 			type: 'action',
+			flex: '0 0 6.5rem',
 			actions: [
 				{
 					label: __('View Commission', 'dc-woocommerce-multi-vendor'),
@@ -227,7 +234,7 @@ const StoreCommission: React.FC = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -306,6 +313,7 @@ const StoreCommission: React.FC = () => {
 		{
 			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
+			color: 'secondary',
 			onClickWithQuery: downloadCommissionsCSVByQuery,
 		},
 	];
@@ -313,11 +321,9 @@ const StoreCommission: React.FC = () => {
 	const infoRows = rows.map((row: any) => ({
 		...row,
 		commission_title: `#${row.id}`,
-		info_icon: 'commission',
+		info_icon: 'invoice',
 		info_descriptions: [
 			{
-				label: __('Order', 'dc-woocommerce-multi-vendor'),
-				icon: 'order',
 				value: (
 					<span
 						role="button"
@@ -336,13 +342,13 @@ const StoreCommission: React.FC = () => {
 					</span>
 				),
 			},
+			{ value: formatDate(row.created_at) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.created_at), color: 'blue' },
 		],
 	}));
 
@@ -358,7 +364,8 @@ const StoreCommission: React.FC = () => {
 
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}
@@ -366,7 +373,7 @@ const StoreCommission: React.FC = () => {
 				ids={rowIds}
 				categoryCounts={categoryCounts}
 				search={{
-					placeholder: __('Search...', 'dc-woocommerce-multi-vendor'),
+					placeholder: __('Search commissions…', 'dc-woocommerce-multi-vendor'),
 					options: [
 						{
 							label: __('Commission Id', 'dc-woocommerce-multi-vendor'),

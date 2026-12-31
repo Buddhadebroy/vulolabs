@@ -1,15 +1,14 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 
-import { NavigatorHeaderComponent } from '@zyra/components';
+import { NavigatorHeaderComponent, statusLook } from '@zyra/components';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
 
 import {
 	dashNavigate,
-	formatCurrency,
 	formatDate,
 	formatLocalDate,
 	formatStatusLabel,
@@ -29,17 +28,34 @@ const Refund: React.FC = () => {
 		];
 	const showCustomer = Boolean(privacy?.includes('name'));
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many refunds there are. */
+				_n('of %d refund', 'of %d refunds', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		order_title: {
 			label: __('Order', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
+		amount: {
+			label: __('Refund amount', 'dc-woocommerce-multi-vendor'),
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 10rem',
+			strong: true,
+		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 6.5rem',
 			actions: [
 				{
 					label: __('View Order', 'dc-woocommerce-multi-vendor'),
@@ -58,45 +74,25 @@ const Refund: React.FC = () => {
 	const infoRows = rows.map((row: any) => ({
 		...row,
 		order_title: `#${row.order_id}`,
-		info_icon: 'marketplace-refund',
+		info_icon: 'undo',
 		info_descriptions: [
 			...(showCustomer
-				? [
-						{
-							label: __('Customer', 'dc-woocommerce-multi-vendor'),
-							icon: 'person',
-							value: row.customer_name || '—',
-						},
-						{
-							label: __('Email', 'dc-woocommerce-multi-vendor'),
-							icon: 'mail',
-							value: row.email || '—',
-						},
-					]
+				? [{ value: row.customer_name }, { value: row.email }]
 				: []),
-			{
-				label: __('Refund Amount', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
-				value: formatCurrency(row.amount),
-			},
-			{
-				label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
-				icon: 'question',
-				value: truncateText(row.customer_reason, 20) || '—',
-			},
+			{ value: truncateText(row.customer_reason, 20) },
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.date_created), color: 'blue' },
 		],
 	}));
 	const filters = [
 		{
 			key: 'created_at',
-			label: 'Created Date',
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -154,14 +150,15 @@ const Refund: React.FC = () => {
 			/>
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
 				ids={rowIds}
 				search={{
-					placeholder: 'Search...',
+					placeholder: __('Search refunds…', 'dc-woocommerce-multi-vendor'),
 					size: 8,
 					options: [
 						{

@@ -1,10 +1,10 @@
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 
 
 import { getApiLink, useModules } from '@zyra/core';
-import { NoticeComponent, NavigatorHeaderComponent } from '@zyra/components';
+import { NoticeComponent, NavigatorHeaderComponent, statusLook } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -336,7 +336,7 @@ const AllProduct: React.FC = () => {
 		{
 			key: 'category',
 			type: 'select',
-			label: __('Select Category', 'dc-woocommerce-multi-vendor'),
+			label: __('Category', 'dc-woocommerce-multi-vendor'),
 			options: categoriesList.map((cat) => ({
 				value: cat.id,
 				label: cat.name,
@@ -345,7 +345,7 @@ const AllProduct: React.FC = () => {
 		{
 			key: 'productType',
 			type: 'select',
-			label: __('Select Product Type', 'dc-woocommerce-multi-vendor'),
+			label: __('Product type', 'dc-woocommerce-multi-vendor'),
 			options: [
 				{
 					value: 'simple',
@@ -368,7 +368,7 @@ const AllProduct: React.FC = () => {
 		{
 			key: 'stockStatus',
 			type: 'select',
-			label: __('Select Stock Status', 'dc-woocommerce-multi-vendor'),
+			label: __('Stock status', 'dc-woocommerce-multi-vendor'),
 			options: [
 				{ value: 'instock', label: __('In Stock', 'dc-woocommerce-multi-vendor') },
 				{
@@ -383,29 +383,40 @@ const AllProduct: React.FC = () => {
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many products there are. */
+				_n('of %d product', 'of %d products', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		name: {
-			label: __('Product Name', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Product', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			imageKey: 'info_image',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
-			width: '50%',
 		},
 		price: {
 			label: __('Price', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-			valueType: 'currency',
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
 		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 10.5rem',
 			actions: applyFilters(
 				'multivendorx_products_table_actions',
 				[
@@ -453,34 +464,23 @@ const AllProduct: React.FC = () => {
 			info_image: row.images?.[0]?.src || '',
 			info_descriptions: [
 				...(badge ? [{ value: badge }] : []),
-				{
-					label: __('SKU', 'dc-woocommerce-multi-vendor'),
-					icon: 'single-product',
-					value: row.sku || '—',
-				},
-				{
-					label: __('Categories', 'dc-woocommerce-multi-vendor'),
-					icon: 'category',
-					value:
-						Array.isArray(row.categories) && row.categories.length
-							? row.categories.map((c) => c.name).join(', ')
-							: '—',
-				},
+				{ value: row.sku },
+				{ value: (row.categories || []).map((c) => c.name).join(', ') },
+				{ value: formatDate(row.date_created) },
 			],
 			info_badges: [
 				{
 					text: formatStatusLabel(row.status),
-					color: `badge-${row.status}`,
+					...statusLook(row.status),
 				},
 				...(row.stock_status
 					? [
 						{
 							text: formatStatusLabel(row.stock_status),
-							color: `badge-${row.stock_status}`,
+							...statusLook(row.stock_status),
 						},
 					]
 					: []),
-				{ text: formatDate(row.date_created), color: 'blue' },
 			],
 		};
 	});
@@ -552,7 +552,8 @@ const AllProduct: React.FC = () => {
 			)}
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				cardColumns={3}
 				rows={infoRows}
 				totalRows={totalRows}
@@ -561,7 +562,7 @@ const AllProduct: React.FC = () => {
 				ids={rowIds}
 				categoryCounts={categoryCounts}
 				languageFilterCounts={languageCounts}
-				search={{}}
+				search={{ placeholder: __('Search products…', 'dc-woocommerce-multi-vendor') }}
 				filters={filters}
 				bulkActions={bulkActions}
 				onBulkActionApply={(action: string, selectedIds: []) =>

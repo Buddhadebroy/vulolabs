@@ -1,11 +1,13 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
-import { getApiLink } from '@zyra/core';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import { getApiLink, onKeyActivate } from '@zyra/core';
 import {
-	InformationItemComponent,
 	NavigatorHeaderComponent,
+	BadgeComponent,
+	EntityCellComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import TransactionDetailsModal from './TransactionDetailsModal';
@@ -44,51 +46,53 @@ const Transactions: React.FC = () => {
 		useState<TransactionRow | null>(null);
 	const [modalCommission, setModalCommission] =
 		useState<TransactionRow | null>(null);
-	const transactionStatusColors: Record<string, string> = {
-		completed: 'green',
-		processed: 'blue',
-		upcoming: 'yellow',
-		failed: 'red',
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many transactions there are. */
+				_n('of %d transaction', 'of %d transactions', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
 	};
 
 	const headers = {
 		transaction_title: {
 			label: __('Transaction', 'dc-woocommerce-multi-vendor'),
-			width: 60,
 			render: (row: any) => {
 				const isCommissionLink =
 					row.transaction_type?.toLowerCase() === 'commission' &&
 					row.commission_id;
 
 				return (
-					<InformationItemComponent
+					<EntityCellComponent
 						title={
-							isCommissionLink
-								? `Commission #${row.commission_id}`
-								: normalizeText(row.narration)
+							isCommissionLink ? (
+								<span
+									role="button"
+									tabIndex={0}
+									className="link-item"
+									onKeyDown={onKeyActivate}
+									onClick={() => setModalCommission(row)}
+								>
+									{sprintf(
+										/* translators: %s: the commission's number. */
+										__('Commission #%s', 'dc-woocommerce-multi-vendor'),
+										row.commission_id
+									)}
+								</span>
+							) : (
+								normalizeText(row.narration)
+							)
 						}
-						avatar={{ iconClass: 'wallet' }}
-						descriptions={[
-							{
-								label: __('ID', 'dc-woocommerce-multi-vendor'),
-								icon: 'wallet',
-								value: `#${row.id}`,
-							},
-						]}
-						onClick={
-							isCommissionLink
-								? () => setModalCommission(row)
-								: undefined
+						tile={{ icon: 'wallet' }}
+						separator="dots"
+						badges={
+							<BadgeComponent
+								text={formatStatusLabel(row.status)}
+								{...statusLook(row.status)}
+							/>
 						}
-						badges={[
-							{
-								text: formatStatusLabel(row.status),
-								className:
-									transactionStatusColors[
-										row.status?.toLowerCase()
-									] ?? 'blue',
-							},
-						]}
+						details={[{ text: `#${row.id}` }]}
 					/>
 				);
 			},
@@ -96,24 +100,31 @@ const Transactions: React.FC = () => {
 		credit: {
 			label: __('Credit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
-			type: 'labeled',
-			valueType: 'currency',
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
 		},
 		debit: {
 			label: __('Debit', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
-			type: 'labeled',
-			valueType: 'currency',
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
 		},
 		balance: {
 			label: __('Balance', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
-			type: 'labeled',
-			valueType: 'currency',
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
 		},
 		action: {
 			type: 'action',
-			label: 'Action',
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 6.5rem',
 			actions: [
 				{
 					label: __('View', 'dc-woocommerce-multi-vendor'),
@@ -141,7 +152,7 @@ const Transactions: React.FC = () => {
 	const filters = [
 		{
 			key: 'transactionType',
-			label: __('Select Transaction Type', 'dc-woocommerce-multi-vendor'),
+			label: __('Transaction type', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: [
 				{
@@ -162,7 +173,7 @@ const Transactions: React.FC = () => {
 		},
 		{
 			key: 'transactionStatus',
-			label: 'Financial Transactions',
+			label: __('Financial transactions', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: [
 				{
@@ -175,7 +186,7 @@ const Transactions: React.FC = () => {
 		},
 		{
 			key: 'created_at',
-			label: 'Created Date',
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -320,6 +331,7 @@ const Transactions: React.FC = () => {
 		{
 			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
+			color: 'secondary',
 			onClickWithQuery: downloadTransactionCSVByQuery,
 		},
 	];
@@ -335,12 +347,13 @@ const Transactions: React.FC = () => {
 
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={rows}
 				totalRows={totalRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
-				search={{ placeholder: 'Search...' }}
+				search={{ placeholder: __('Search transactions…', 'dc-woocommerce-multi-vendor') }}
 				filters={filters}
 				buttonActions={buttonActions}
 				ids={rowIds}

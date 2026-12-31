@@ -10,7 +10,7 @@ import {
 	Bar,
 	Tooltip,
 } from 'recharts';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
 	AnalyticsComponent,
@@ -27,6 +27,7 @@ import {
 	formatLocalDate,
 	getUrl,
 	toWcIsoDate,
+	formatDate,
 } from '../../services/commonFunction';
 import Counter from '@/services/Counter';
 
@@ -249,47 +250,44 @@ const ProductReport: React.FC = () => {
 		},
 	];
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many products there are. */
+				_n('of %d product', 'of %d products', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		name: {
 			label: __('Product', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
-			width: '40%',
 		},
 		store_name: {
 			label: __('Store', 'dc-woocommerce-multi-vendor'),
-			width: '25%',
-			render: (row) => {
-				if (!row.store_name) {
-					return <span>—</span>;
-				}
-
-				return (
-					<InformationItemComponent
-						title={row.store_name}
-						titleLink={
-							row.store_id
-								? getUrl(row.store_id, 'store', 'edit')
-								: undefined
-						}
-						avatar={{
-							iconClass: 'store-inventory',
-						}}
-						isLoading={isTableLoading}
-					/>
-				);
-			},
+			flex: '0 0 25%',
+			render: (row) =>
+				row.store_name ? (
+					<a
+						href={getUrl(row.store_id, 'store', 'edit')}
+						className="link-item"
+					>
+						{row.store_name}
+					</a>
+				) : (
+					'—'
+				),
 		},
 		price: {
 			label: __('Net sales', 'dc-woocommerce-multi-vendor'),
 			type: 'currency',
-		},
-		date_created: {
-			label: __('Date Created', 'dc-woocommerce-multi-vendor'),
-			isSortable: true,
-			type: 'date',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
 		},
 	};
 
@@ -325,13 +323,13 @@ const ProductReport: React.FC = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
+			label: __('Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -379,6 +377,7 @@ const ProductReport: React.FC = () => {
 		{
 			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
+			color: 'secondary',
 			onClickWithQuery: downloadCSVByQuery,
 		},
 	];
@@ -414,8 +413,12 @@ const ProductReport: React.FC = () => {
 		const soldCount = Number(row.total_sales) || 0;
 
 		const soldBadge = {
-			text: `${soldCount} ${__('item sold', 'dc-woocommerce-multi-vendor')}`,
-			color: soldCount === 0 ? 'red' : 'blue',
+			text: sprintf(
+				/* translators: %d: how many items were sold. */
+				_n('%d item sold', '%d items sold', soldCount, 'dc-woocommerce-multi-vendor'),
+				soldCount
+			),
+			color: soldCount === 0 ? 'red' : 'gray',
 		};
 
 		const categories = row.categories || [];
@@ -426,12 +429,12 @@ const ProductReport: React.FC = () => {
 			categories.length > 0
 				? categories.map((cat: { id: number; name: string }) => ({
 						text: cat.name,
-						color: 'green',
+						color: 'gray',
 					}))
 				: [
 						{
 							text: __('Uncategorized', 'dc-woocommerce-multi-vendor'),
-							color: 'grey',
+							color: 'gray',
 						},
 					];
 
@@ -439,11 +442,8 @@ const ProductReport: React.FC = () => {
 			...row,
 			info_icon: 'single-product',
 			info_descriptions: [
-				{
-					label: __('SKU', 'dc-woocommerce-multi-vendor'),
-					icon: 'info',
-					value: row.sku || '—',
-				},
+				{ value: row.sku },
+				{ value: formatDate(row.date_created) },
 			],
 			info_badges: [soldBadge, ...categoryBadges],
 		};
@@ -587,11 +587,12 @@ const ProductReport: React.FC = () => {
 				>
 					<TableCard
 						headers={headers}
+						labels={labels}
 						rows={infoRows}
 						totalRows={totalRows}
 						isLoading={isTableLoading}
 						onQueryUpdate={doRefreshTableData}
-						search={{ placeholder: 'Search Products...' }}
+						search={{ placeholder: __('Search products…', 'dc-woocommerce-multi-vendor') }}
 						filters={filters}
 						buttonActions={buttonActions}
 						rowIds={rowIds}

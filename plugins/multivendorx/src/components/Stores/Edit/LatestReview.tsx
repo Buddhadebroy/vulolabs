@@ -46,35 +46,27 @@ const LatestReview: React.FC<LatestReviewProps> = ({ store_id }) => {
 	const headers = {
 		customer_name: {
 			label: __('Customer', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
-			iconKey: 'info_icon',
+			type: 'record',
+			avatarTextKey: 'customer_name',
+			ratingKey: 'overall_rating',
 			descriptionKey: 'info_descriptions',
-			badgesKey: 'info_badges',
 		},
 	};
 
 	const infoRows = rows.map((row: any) => ({
 		...row,
-		info_icon: 'person',
 		info_descriptions: [
 			{
-				label: __('Rating', 'dc-woocommerce-multi-vendor'),
-				icon: 'store-review',
-				value: row.overall_rating ?? '—',
+				value: truncateText(row.review_content, 20),
 			},
-			{
-				label: __('Content', 'dc-woocommerce-multi-vendor'),
-				icon: 'text',
-				value: truncateText(row.review_content, 20) || '—',
-			},
+			{ value: formatDate(row.date_created) },
 		],
-		info_badges: [{ text: formatDate(row.date_created), color: 'blue' }],
 	}));
 
 	return (
 		<TableCard
 			headers={headers}
-			variant="transparent"
+			variant="framed"
 			rows={infoRows}
 			isLoading={isLoading}
 			onQueryUpdate={doRefreshTableData}

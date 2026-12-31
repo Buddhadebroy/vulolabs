@@ -117,13 +117,27 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 	const popupColumns = {
 		name: {
 			label: __('Product', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 		},
+		quantity: {
+			label: __('Qty', 'dc-woocommerce-multi-vendor'),
+			align: 'end',
+			flex: '0 0 4rem',
+			strong: true,
+		},
+		total: {
+			label: __('Total', 'dc-woocommerce-multi-vendor'),
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 6rem',
+			strong: true,
+		},
 		action: {
 			type: 'action',
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 5.5rem',
 			actions: [
 				{
 					label: __('Edit Product', 'dc-woocommerce-multi-vendor'),
@@ -144,28 +158,14 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 		info_icon: 'single-product',
 		info_descriptions: [
 			{
-				label: __('SKU', 'dc-woocommerce-multi-vendor'),
-				icon: 'single-product',
-				value: row.sku || '—',
+				value: row.sku,
 			},
 			{
 				label: __('Cost', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
 				value: formatCurrency(row.price),
 			},
 			{
-				label: __('Qty', 'dc-woocommerce-multi-vendor'),
-				icon: 'cart',
-				value: row.quantity ?? '—',
-			},
-			{
-				label: __('Total', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
-				value: formatCurrency(row.total),
-			},
-			{
 				label: __('Tax', 'dc-woocommerce-multi-vendor'),
-				icon: 'tax-compliance',
 				value: formatCurrency(row.total_tax),
 			},
 		],
@@ -173,8 +173,8 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 
 	const shippingColumns = {
 		method_title: {
-			label: __('Method', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Shipping method', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 		},
@@ -186,12 +186,10 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 		info_descriptions: [
 			{
 				label: __('Amount', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
 				value: formatCurrency(row.total),
 			},
 			{
 				label: __('Tax', 'dc-woocommerce-multi-vendor'),
-				icon: 'tax-compliance',
 				value: formatCurrency(row.total_tax),
 			},
 		],
@@ -332,7 +330,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 					<SectionComponent title={__('Order Details', 'dc-woocommerce-multi-vendor')} />
 					<TableCard
 						headers={popupColumns}
-						variant="transparent"
+						variant="framed"
 						rows={orderItemRows}
 						isLoading={loading}
 						currency={{
@@ -354,7 +352,7 @@ const ViewCommission: React.FC<ViewCommissionProps> = ({
 						<TableCard
 							title={__('Shipping', 'dc-woocommerce-multi-vendor')}
 							headers={shippingColumns}
-							variant="transparent"
+							variant="framed"
 							rows={shippingRows}
 							isLoading={loading}
 							currency={{

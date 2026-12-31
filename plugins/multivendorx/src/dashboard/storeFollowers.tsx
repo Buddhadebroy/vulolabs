@@ -1,7 +1,7 @@
 /*global  multivendorxAppLocalizer*/
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import { NavigatorHeaderComponent } from '@zyra/components';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
@@ -12,28 +12,34 @@ const StoreFollower: React.FC = () => {
 	const [isLoading, setIsLoading] = useState(false);
 	const [totalRows, setTotalRows] = useState<number>(0);
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many followers there are. */
+				_n('of %d follower', 'of %d followers', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		name: {
-			label: __('Name', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
-			iconKey: 'info_icon',
+			label: __('Follower', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
+			avatarTextKey: 'name',
 			descriptionKey: 'info_descriptions',
-			badgesKey: 'info_badges',
 		},
 	};
 
 	const infoRows = rows.map((row: any) => ({
 		...row,
-		info_icon: 'person',
 		info_descriptions: [
 			{
-				label: __('Email', 'dc-woocommerce-multi-vendor'),
-				icon: 'mail',
-				value: row.email || '—',
+				value: row.email,
 			},
-		],
-		info_badges: [
-			{ text: formatDate(row.date_followed), color: 'blue' },
+			{
+				label: __('Follows since', 'dc-woocommerce-multi-vendor'),
+				value: formatDate(row.date_followed),
+			},
 		],
 	}));
 
@@ -75,7 +81,8 @@ const StoreFollower: React.FC = () => {
 
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}

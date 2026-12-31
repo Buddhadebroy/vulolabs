@@ -1,14 +1,15 @@
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 
-import { getApiLink, useModules } from '@zyra/core';
+import { getApiLink, useModules, onKeyActivate } from '@zyra/core';
 import {
 	ContainerComponent,
 	ColumnComponent,
 	ListComponent,
 	NavigatorHeaderComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import ViewCommission from './ViewCommission';
@@ -100,81 +101,96 @@ const Commission: React.FC = () => {
 			});
 	}, []);
 
-	const rawHeaders = {
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many commissions there are. */
+				_n('of %d commission', 'of %d commissions', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
+	const headers = {
 		order_info: {
 			label: __('Order', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
-			width: 40,
+			type: 'record',
+			iconKey: 'order_icon',
 			titleLinkKey: 'order_link',
 			descriptionKey: 'order_descriptions',
 			badgesKey: 'order_badges',
 		},
 		commission_summary: {
-			label: __('Commission Summary', 'dc-woocommerce-multi-vendor'),
-			width: 20,
+			label: __('Commission summary', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 24%',
 			render: (row) => {
 				const earningItems = [
 					{
-						title: 'Store Earning',
+						label: __('Store gets', 'dc-woocommerce-multi-vendor'),
+						value: formatCurrency(row.store_payable),
+					},
+					{
+						label: __('Marketplace gets', 'dc-woocommerce-multi-vendor'),
+						value: formatCurrency(row.marketplace_payable),
+					},
+					{
+						label: __('Store earning', 'dc-woocommerce-multi-vendor'),
 						display: true,
 						value: formatCurrency(row.store_earning),
 					},
 					{
-						title: 'Shipping Amount',
+						label: __('Shipping', 'dc-woocommerce-multi-vendor'),
 						display: modules.includes('store-shipping'),
 						value: '+' + formatCurrency(row.shipping_amount),
 					},
 					{
-						title: 'Tax Amount',
+						label: __('Tax', 'dc-woocommerce-multi-vendor'),
 						display: multivendorxAppLocalizer.taxes_enabled === 'yes',
 						value: '+' + formatCurrency(row.tax_amount),
 					},
 					{
-						title: 'Gateway Fee',
+						label: __('Gateway fee', 'dc-woocommerce-multi-vendor'),
 						display: modules.includes('payment-gateway-charge'),
 						value: '-' + formatCurrency(row.gateway_fee),
 					},
 					{
-						title: 'Marketplace Commission',
+						label: __('Marketplace commission', 'dc-woocommerce-multi-vendor'),
 						display: true,
 						value: '-' + formatCurrency(row.marketplace_commission),
 					},
 					{
-						title: 'Store Discount',
+						label: __('Store discount', 'dc-woocommerce-multi-vendor'),
 						display: Number(row.store_discount) !== 0,
 						value: '-' + formatCurrency(row.store_discount),
 					},
 					{
-						title: 'Admin Discount',
+						label: __('Admin discount', 'dc-woocommerce-multi-vendor'),
 						display: Number(row.admin_discount) !== 0,
 						value: formatCurrency(row.admin_discount),
 					},
 				].filter((item) => item.display !== false);
 
 				return (
-					// Same markup zyra's `type: 'labeled'` cell renders, for a
-					// value that needs a custom component.
-					<div className="admin-labeled-cell">
-						<span className="admin-labeled-cell-label">
-							{__('Commission Summary', 'dc-woocommerce-multi-vendor')}
-						</span>
-						<ListComponent
-							className="price-list"
-							items={earningItems}
-						/>
-					</div>
+					<ListComponent
+						variant="summary"
+						items={earningItems}
+						moreLabel={__('More', 'dc-woocommerce-multi-vendor')}
+						lessLabel={__('Less', 'dc-woocommerce-multi-vendor')}
+					/>
 				);
 			},
 		},
 		total_order_amount: {
-			label: __('Order Amount', 'dc-woocommerce-multi-vendor'),
+			label: __('Order amount', 'dc-woocommerce-multi-vendor'),
 			isSortable: true,
-			type: 'labeled',
-			valueType: 'currency',
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 11rem',
+			strong: true,
 		},
 		action: {
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
 			type: 'action',
+			flex: '0 0 7rem',
 			actions: [
 				{
 					label: __('View Commission', 'dc-woocommerce-multi-vendor'),
@@ -194,12 +210,6 @@ const Commission: React.FC = () => {
 			],
 		},
 	};
-
-	const headers = Object.fromEntries(
-		Object.entries(rawHeaders).filter(
-			([_, config]) => config.condition !== false
-		)
-	);
 
 	// The table folds most fields into the `order_info`/`commission_summary`
 	// info columns, so CSV export lists its columns explicitly instead of
@@ -326,13 +336,13 @@ const Commission: React.FC = () => {
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
+			label: __('Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -411,6 +421,7 @@ const Commission: React.FC = () => {
 		{
 			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
+			color: 'secondary',
 			onClickWithQuery: downloadCommissionsCSVByQuery,
 		},
 	];
@@ -418,34 +429,39 @@ const Commission: React.FC = () => {
 	/** A `/commissions` record as a table row; the sample commissions go through it too. */
 	const toInfoRow = (row: any) => ({
 		...row,
-		order_info: `#${row.order_id} - ${row.store_name || '-'}`,
+		order_info: [`#${row.order_id}`, row.store_name]
+			.filter(Boolean)
+			.join(' · '),
+		order_icon: 'invoice',
 		order_link: getUrl(row.order_id, 'order'),
 		order_badges: [
 			{
-				text: `#${row.id}`,
-				color: 'blue',
-				onClick: () => {
-					setSelectedCommissionId(row.id ?? null);
-					setViewCommission(true);
-				},
-			},
-			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.created_at), color: 'blue' },
 		],
 		order_descriptions: [
 			{
-				label: __('Store Earning', 'dc-woocommerce-multi-vendor'),
-				icon: 'wallet-in',
-				value: formatCurrency(row.store_payable),
+				value: (
+					<span
+						role="button"
+						tabIndex={0}
+						className="link-item"
+						onKeyDown={onKeyActivate}
+						onClick={() => {
+							setSelectedCommissionId(row.id ?? null);
+							setViewCommission(true);
+						}}
+					>
+						{sprintf(
+							/* translators: %s: the commission's number. */
+							__('Commission #%s', 'dc-woocommerce-multi-vendor'),
+							row.id
+						)}
+					</span>
+				),
 			},
-			{
-				label: __('Marketplace Earning', 'dc-woocommerce-multi-vendor'),
-				icon: 'commission',
-				value: formatCurrency(row.marketplace_payable),
-			},
+			{ value: formatDate(row.created_at) },
 		],
 	});
 	const infoRows = rows.map(toInfoRow);
@@ -458,9 +474,10 @@ const Commission: React.FC = () => {
 
 	const tableProps = {
 		headers,
-		hideHeader: true,
+		labels,
+		variant: 'framed',
 		search: {
-			placeholder: __('Search...', 'dc-woocommerce-multi-vendor'),
+			placeholder: __('Search commissions…', 'dc-woocommerce-multi-vendor'),
 			options: [
 				{
 					label: __('Commission Id', 'dc-woocommerce-multi-vendor'),

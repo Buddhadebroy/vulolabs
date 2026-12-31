@@ -1,44 +1,4 @@
 @use './dashboardConfig.scss' as *;
-.table-wrapper {
-    .item-details {
-        display: flex;
-        gap: 0.625rem;
-        .name {
-            font-size: 1.063rem;
-            margin-bottom: 0.625rem;
-            font-weight: 600;
-        }
-        .sku {
-            font-size: 0.813rem;
-        }
-        .sub-text {
-            font-size: 0.95rem;
-            margin-bottom: 0.45rem;
-            span {
-                width: 4rem;
-                font-weight: 600;
-            }
-        }
-        .icon {
-            width: 3.125rem;
-            display: flex;
-            align-items: start;
-            i {
-                width: 3.125rem;
-                height: 3.125rem;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                font-size: 2rem;
-            }
-        }
-    }
-    // .admin-column {
-    //     input {
-    //         width: 5rem;
-    //     }
-    // }
-}
 .address-wrapper {
     display: flex;
     align-items: center;

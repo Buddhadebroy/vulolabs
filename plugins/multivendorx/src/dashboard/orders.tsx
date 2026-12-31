@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 
 
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
@@ -12,6 +12,7 @@ import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	NavigatorHeaderComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import {
@@ -128,23 +129,34 @@ const Orders: React.FC = () => {
 
 	const showCustomer = Boolean(privacy?.includes('name'));
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many orders there are. */
+				_n('of %d order', 'of %d orders', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		order_title: {
-			label: __('Order ID', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Order', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 		total: {
 			label: __('Total', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-			valueType: 'currency',
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 8rem',
+			strong: true,
 		},
-
 		action: {
 			type: 'action',
-			label: 'Action',
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 8.5rem',
 			actions: applyFilters('multivendorx_store_order_actions', [
 				...(multivendorxAppLocalizer.edit_order_capability
 					? [
@@ -193,27 +205,25 @@ const Orders: React.FC = () => {
 		return {
 			...row,
 			order_title: `#${row.id}`,
-			info_icon: 'order',
+			info_icon: 'invoice',
 			info_descriptions: [
 				...(orderBadge ? [{ value: orderBadge }] : []),
 				...(showCustomer
 					? [
 							{
-								label: __('Customer', 'dc-woocommerce-multi-vendor'),
-								icon: 'person',
 								value: row.billing?.first_name
 									? `${row.billing.first_name} ${row.billing.last_name || ''}`
 									: __('Guest', 'dc-woocommerce-multi-vendor'),
 							},
 						]
 					: []),
+				{ value: formatDate(row.date_created) },
 			],
 			info_badges: [
 				{
 					text: formatStatusLabel(row.status),
-					color: `badge-${row.status}`,
+					...statusLook(row.status),
 				},
-				{ text: formatDate(row.date_created), color: 'blue' },
 			],
 		};
 	});
@@ -222,7 +232,7 @@ const Orders: React.FC = () => {
 		{
 			key: 'status',
 			type: 'select',
-			label: __('Select Status', 'dc-woocommerce-multi-vendor'),
+			label: __('Status', 'dc-woocommerce-multi-vendor'),
 			options: [
 				'pending',
 				'processing',
@@ -238,7 +248,7 @@ const Orders: React.FC = () => {
 		},
 		{
 			key: 'created_at',
-			label: 'Created Date',
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -437,6 +447,7 @@ const Orders: React.FC = () => {
 		{
 			label: __('Download CSV', 'dc-woocommerce-multi-vendor'),
 			icon: 'download',
+			color: 'secondary',
 			onClickWithQuery: downloadCSVByQuery,
 		},
 	];
@@ -466,13 +477,14 @@ const Orders: React.FC = () => {
 			/>
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}
 				onQueryUpdate={doRefreshTableData}
 				search={{
-					placeholder: __('Search...', 'dc-woocommerce-multi-vendor'),
+					placeholder: __('Search orders…', 'dc-woocommerce-multi-vendor'),
 					size: 10,
 					options: [
 						{ label: __('All', 'dc-woocommerce-multi-vendor'), value: 'all' },

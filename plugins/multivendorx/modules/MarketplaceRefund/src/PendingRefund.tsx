@@ -1,12 +1,13 @@
 /* global multivendorxAppLocalizer */
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	PopupComponent,
+	statusLook,
 } from '@zyra/components';
 import { ButtonInput, TextAreaInput } from '@zyra/inputs';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
@@ -149,63 +150,71 @@ const PendingRefund: React.FC<object> = () => {
 		}
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many requests there are. */
+				_n('of %d request', 'of %d requests', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		order_title: {
 			label: __('Order', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			titleLinkKey: 'info_link',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
 		},
 		refund_reason: {
-			label: __('Refund Reason', 'dc-woocommerce-multi-vendor'),
-			type: 'labeled',
-			valueType: 'text',
+			label: __('Reason', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 26%',
+		},
+		total: {
+			label: __('Amount', 'dc-woocommerce-multi-vendor'),
+			type: 'currency',
+			align: 'end',
+			flex: '0 0 7rem',
+			strong: true,
 		},
 		action: {
-			label: __('Action', 'dc-woocommerce-multi-vendor'),
-			render: (row: any) => {
-				return (
-					<ButtonInput
-						buttons={[
-							{
-								icon: 'preview',
-								text: __('View Details', 'dc-woocommerce-multi-vendor'),
-								color: 'secondary',
-								onClick: () => {
-									window.open(
-										getUrl(row.id, 'order'),
-										'_blank'
-									);
-								},
-							},
-							{
-								icon: 'close',
-								text: __('Reject', 'dc-woocommerce-multi-vendor'),
-								color: 'danger',
-								onClick: () => {
-									setViewOrder(row);
-									setPopupOpen(true);
-								},
-							},
-						]}
-					/>
-				);
-			},
+			type: 'action',
+			label: __('Actions', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 13.5rem',
+			actions: [
+				{
+					label: __('View Details', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'secondary',
+					onClick: (row: any) => window.open(getUrl(row.id, 'order'), '_blank'),
+				},
+				{
+					label: __('Reject', 'dc-woocommerce-multi-vendor'),
+					type: 'button',
+					icon: '',
+					color: 'text-primary',
+					onClick: (row: any) => {
+						setViewOrder(row);
+						setPopupOpen(true);
+					},
+				},
+			],
 		},
 	};
 
 	const filters = [
 		{
 			key: 'store_id',
-			label: __('Select Stores', 'dc-woocommerce-multi-vendor'),
+			label: __('Stores', 'dc-woocommerce-multi-vendor'),
 			type: 'select',
 			options: store,
 		},
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -276,12 +285,10 @@ const PendingRefund: React.FC<object> = () => {
 				row.meta_data,
 				multivendorxAppLocalizer.order_meta.customer_refund_reason
 			) || '—',
-		info_icon: 'marketplace-refund',
+		info_icon: 'undo',
 		info_link: getUrl(row.id, 'order'),
 		info_descriptions: [
 			{
-				label: __('Store', 'dc-woocommerce-multi-vendor'),
-				icon: 'storefront',
 				value: (
 					<a
 						href={getUrl(row.store_id, 'store', 'edit')}
@@ -294,22 +301,16 @@ const PendingRefund: React.FC<object> = () => {
 				),
 			},
 			{
-				label: __('Amount', 'dc-woocommerce-multi-vendor'),
-				icon: 'dollar',
-				value: formatCurrency(row.total),
-			},
-			{
 				label: __('Commission', 'dc-woocommerce-multi-vendor'),
-				icon: 'commission',
 				value: formatCurrency(row.commission_amount),
 			},
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.date_created), color: 'blue' },
 		],
 	});
 	const infoRows = rows.map(toInfoRow);
@@ -339,8 +340,9 @@ const PendingRefund: React.FC<object> = () => {
 							'dc-woocommerce-multi-vendor'
 						)}
 						headers={headers}
-						variant="transparent"
-						search={{}}
+						variant="framed"
+						labels={labels}
+						search={{ placeholder: __('Search requests…', 'dc-woocommerce-multi-vendor') }}
 						filters={filters}
 						format={multivendorxAppLocalizer.date_format}
 						currency={{
@@ -384,13 +386,14 @@ const PendingRefund: React.FC<object> = () => {
 						'dc-woocommerce-multi-vendor'
 					)}
 					headers={headers}
-					variant="transparent"
+					variant="framed"
+					labels={labels}
 					rows={infoRows}
 					totalRows={totalRows}
 					isLoading={isLoading}
 					onQueryUpdate={gatedProps.onQueryUpdate}
 					ids={rowIds}
-					search={{}}
+					search={{ placeholder: __('Search requests…', 'dc-woocommerce-multi-vendor') }}
 					filters={filters}
 					format={multivendorxAppLocalizer.date_format}
 					currency={{

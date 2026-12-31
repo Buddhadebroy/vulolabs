@@ -1,14 +1,14 @@
 /* global multivendorxAppLocalizer */
 import React, { useEffect, useState } from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink } from '@zyra/core';
 import {
 	AnalyticsComponent,
 	CardComponent,
 	ColumnComponent,
-	InformationItemComponent,
 	ListComponent,
-	ContainerComponent
+	ContainerComponent,
+	statusLook,
 } from '@zyra/components';
 import { TableCard, TableRow, QueryProps, CategoryCount } from '@zyra/table';
 import {
@@ -24,6 +24,7 @@ import {
 	formatCurrency,
 	formatLocalDate,
 	getUrl,
+	formatDate,
 } from '../../services/commonFunction';
 import Counter from '@/services/Counter';
 
@@ -201,67 +202,61 @@ const StoreReport: React.FC = () => {
 			});
 	};
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many stores there are. */
+				_n('of %d store', 'of %d stores', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		store_name: {
 			label: __('Store', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
-			width: '30%',
-		},
-		primary_owner: {
-			key: 'primary_owner',
-			label: __('Primary Owner', 'dc-woocommerce-multi-vendor'),
-			render: (row) => (
-				<InformationItemComponent
-					title={row.primary_owner?.display_name}
-					titleLink={getUrl(row.primary_owner?.ID, 'user')}
-					avatar={{
-						image: row.primary_owner_image,
-						iconClass: 'person',
-					}}
-					descriptions={[
-						{
-							label: __('Email', 'dc-woocommerce-multi-vendor'),
-							value: row.primary_owner?.user_email || '—',
-						},
-					]}
-				/>
-			),
 		},
 		commission_summary: {
-			label: __('Commission Summary', 'dc-woocommerce-multi-vendor'),
+			label: __('Commission summary', 'dc-woocommerce-multi-vendor'),
+			flex: '0 0 31%',
 			render: (row) => {
 				const earningItems = [
 					{
-						title: __('Order Total', 'dc-woocommerce-multi-vendor'),
+						label: __('Order total', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.total_order_amount),
 					},
 					{
-						title: __('Shipping', 'dc-woocommerce-multi-vendor'),
+						label: __('Shipping', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.shipping_amount),
 					},
 					{
-						title: __('Tax', 'dc-woocommerce-multi-vendor'),
+						label: __('Tax', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.tax_amount),
 					},
 					{
-						title: __('Store Commission', 'dc-woocommerce-multi-vendor'),
+						label: __('Store commission', 'dc-woocommerce-multi-vendor'),
 						value: formatCurrency(row.commission?.commission_total),
 					},
 				];
 
 				return (
 					<ListComponent
-						className="price-list"
+						variant="summary"
 						items={earningItems}
+						moreLabel={__('More', 'dc-woocommerce-multi-vendor')}
+						lessLabel={__('Less', 'dc-woocommerce-multi-vendor')}
 					/>
 				);
 			},
 		},
 		admin_earning: {
-			label: __('Admin Earnings', 'dc-woocommerce-multi-vendor'),
+			label: __('Admin earnings', 'dc-woocommerce-multi-vendor'),
+			align: 'end',
+			flex: '0 0 10rem',
+			strong: true,
 			render: (row) =>
 				formatCurrency(
 					Number(row.commission?.total_order_amount || 0) -
@@ -273,7 +268,7 @@ const StoreReport: React.FC = () => {
 	const filters = [
 		{
 			key: 'created_at',
-			label: __('Created Date', 'dc-woocommerce-multi-vendor'),
+			label: __('Created', 'dc-woocommerce-multi-vendor'),
 			type: 'date',
 		},
 	];
@@ -281,23 +276,31 @@ const StoreReport: React.FC = () => {
 	// Build info rows for the info-type first column
 	const infoRows = rows.map((row: any) => ({
 		...row,
-		info_icon: 'store-inventory',
+		info_icon: 'storefront',
 		info_descriptions: [
 			{
 				label: __('Since', 'dc-woocommerce-multi-vendor'),
-				icon: 'calendar',
-				value: row.date || '—',
+				value: formatDate(row.date),
 			},
 			{
-				label: __('Contact', 'dc-woocommerce-multi-vendor'),
-				icon: 'email',
-				value: row.email || row.primary_owner?.user_email || '—',
+				value: row.email,
 			},
+			{
+				value: row.primary_owner?.display_name && (
+					<a
+						href={getUrl(row.primary_owner.ID, 'user')}
+						className="link-item"
+					>
+						{row.primary_owner.display_name}
+					</a>
+				),
+			},
+			{ value: row.primary_owner?.user_email },
 		],
 		info_badges: [
 			{
 				text: row.status_label || row.status || '—',
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
 		],
 	}));
@@ -359,13 +362,14 @@ const StoreReport: React.FC = () => {
 				>
 					<TableCard
 						headers={headers}
+						labels={labels}
 						rows={infoRows}
 						totalRows={totalRows}
 						isLoading={isLoading}
 						onQueryUpdate={doRefreshTableData}
 						ids={rowIds}
 						categoryCounts={categoryCounts}
-						search={{}}
+						search={{ placeholder: __('Search stores…', 'dc-woocommerce-multi-vendor') }}
 						filters={filters}
 						format={multivendorxAppLocalizer.date_format}
 						currency={{

@@ -11,7 +11,7 @@ import {
 } from '@zyra/components';
 import { TextInput, ButtonInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 
 import { formatDate } from '../../services/commonFunction';
 
@@ -128,36 +128,43 @@ const MCPConnection = () => {
 			});
 	}, [loadAppPasswords]);
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many keys there are. */
+				_n('of %d key', 'of %d keys', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const tableHeaders = useMemo(
 		() => ({
 			name: {
 				label: __('Name', 'dc-woocommerce-multi-vendor'),
-			},
-			created: {
-				label: __('Created', 'dc-woocommerce-multi-vendor'),
-				render: (row: AppPassword) => formatDate(row.created),
+				type: 'record',
+				iconKey: 'info_icon',
+				descriptionKey: 'info_descriptions',
 			},
 			last_used: {
 				label: __('Last used', 'dc-woocommerce-multi-vendor'),
+				flex: '0 0 24%',
 				render: (row: AppPassword) =>
 					row.last_used
 						? formatDate(row.last_used)
 						: __('Never', 'dc-woocommerce-multi-vendor'),
 			},
-			actions: {
-				label: '',
-				render: (row: AppPassword) => (
-					<ButtonInput
-						position="right"
-						buttons={[
-							{
-								icon: 'trash',
-								text: __('Revoke', 'dc-woocommerce-multi-vendor'),
-								onClick: () => revokeConnection(row.uuid),
-							},
-						]}
-					/>
-				),
+			action: {
+				type: 'action',
+				label: __('Actions', 'dc-woocommerce-multi-vendor'),
+				flex: '0 0 7rem',
+				actions: [
+					{
+						label: __('Revoke', 'dc-woocommerce-multi-vendor'),
+						type: 'button',
+						icon: '',
+						onClick: (row: AppPassword) => revokeConnection(row.uuid),
+					},
+				],
 			},
 		}),
 		[revokeConnection]
@@ -237,8 +244,18 @@ const MCPConnection = () => {
 					<TableCard
 						showMenu={false}
 						headers={tableHeaders}
-						hideHeader={false}
-						rows={appPasswords}
+						labels={labels}
+						variant="framed"
+						rows={appPasswords.map((row) => ({
+							...row,
+							info_icon: 'vpn-key',
+							info_descriptions: [
+								{
+									label: __('Created', 'dc-woocommerce-multi-vendor'),
+									value: formatDate(row.created),
+								},
+							],
+						}))}
 						totalRows={appPasswords.length}
 						emptyState={{
 							icon: 'vpn-key',

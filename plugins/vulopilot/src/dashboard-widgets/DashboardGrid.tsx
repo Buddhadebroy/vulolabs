@@ -24,9 +24,9 @@ interface SortableEntry extends WidgetLayoutEntry {
 	key: string;
 }
 
-/** Columns (of 12) a widget spans: its `grid`, else Pro's `size: 'small'` as half width, else the full row. */
-const spanOf = (widget: WidgetDefinition): number =>
-	widget.grid ?? ('small' === widget.size ? 6 : 12);
+/** Half a row for a widget narrower than 12 columns (`grid`, or Pro's `size: 'small'`), else the full row. */
+const isHalf = (widget: WidgetDefinition): boolean =>
+	(widget.grid ?? ('small' === widget.size ? 6 : 12)) < 12;
 
 
 /** Drag-and-drop widget grid. */
@@ -120,8 +120,7 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 					return (
 						<div
 							key={widget.id}
-							className="dash-cell"
-							style={{ gridColumn: `span ${spanOf(widget)}` }}
+							className={`dash-cell${isHalf(widget) ? ' is-half' : ''}`}
 						>
 							<Widget
 								summary={summary}
@@ -154,8 +153,7 @@ const DashboardGrid: React.FC<DashboardGridProps> = ({
 		return (
 			<div
 				key={widget.id}
-				className={`dash-cell${isCustomizing ? ' is-customizing' : ''}`}
-				style={{ gridColumn: `span ${spanOf(widget)}` }}
+				className={`dash-cell${isHalf(widget) ? ' is-half' : ''}${isCustomizing ? ' is-customizing' : ''}`}
 			>
 				<Widget
 					summary={summary}

@@ -1,7 +1,8 @@
 /* global multivendorxAppLocalizer */
 import React, { useState } from 'react';
 import axios from 'axios';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
+import { statusLook } from '@zyra/components';
 import { getApiLink } from '@zyra/core';
 import { QueryProps, TableCard, TableRow } from '@zyra/table';
 import {
@@ -15,10 +16,19 @@ const AnnouncementsTable = (React.FC = () => {
 	const [totalRows, setTotalRows] = useState<number>(0);
 	const [isLoading, setIsLoading] = useState(false);
 
+	const labels = {
+		ofTotal: (total: number) =>
+			sprintf(
+				/* translators: %d: how many announcements there are. */
+				_n('of %d announcement', 'of %d announcements', total, 'dc-woocommerce-multi-vendor'),
+				total
+			),
+	};
+
 	const headers = {
 		title: {
-			label: __('Title', 'dc-woocommerce-multi-vendor'),
-			type: 'info',
+			label: __('Announcement', 'dc-woocommerce-multi-vendor'),
+			type: 'record',
 			iconKey: 'info_icon',
 			descriptionKey: 'info_descriptions',
 			badgesKey: 'info_badges',
@@ -30,17 +40,15 @@ const AnnouncementsTable = (React.FC = () => {
 		info_icon: 'announcement',
 		info_descriptions: [
 			{
-				label: __('Content', 'dc-woocommerce-multi-vendor'),
-				icon: 'text',
-				value: truncateText(row.content, 20) || '—',
+				value: truncateText(row.content, 20),
 			},
+			{ value: formatDate(row.date_created) },
 		],
 		info_badges: [
 			{
 				text: formatStatusLabel(row.status),
-				color: `badge-${row.status}`,
+				...statusLook(row.status),
 			},
-			{ text: formatDate(row.date_created), color: 'blue' },
 		],
 	}));
 	const doRefreshTableData = (query: QueryProps) => {
@@ -76,7 +84,8 @@ const AnnouncementsTable = (React.FC = () => {
 		<>
 			<TableCard
 				headers={headers}
-				variant="transparent"
+				labels={labels}
+				variant="framed"
 				rows={infoRows}
 				totalRows={totalRows}
 				isLoading={isLoading}
