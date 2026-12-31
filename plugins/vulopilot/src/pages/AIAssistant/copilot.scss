@@ -757,44 +757,6 @@
 	flex-wrap: wrap;
 	gap: 0.375rem;
 	min-width: 0;
-	button {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		min-height: 1.875rem;
-		margin: 0;
-		padding: 0 0.75rem;
-		border: 1px solid $border-color;
-		border-radius: 999px;
-		background: $background-white;
-		font-size: 0.8125rem;
-		font-weight: 500;
-		color: $text-color-2;
-		white-space: nowrap;
-		cursor: pointer;
-		transition: border-color 0.15s, background 0.15s, color 0.15s;
-		b {
-			font-size: 0.75rem;
-			font-weight: 600;
-			color: $text-color-faint;
-		}
-		&:hover {
-			border-color: $border-color;
-			color: $text-color;
-		}
-		&:focus-visible {
-			outline: 2px solid $theme-color;
-			outline-offset: 1px;
-		}
-		&.is-active {
-			border-color: $text-color;
-			background: $color-shadow;
-			color: $color-on-accent;
-			b {
-				color: color-mix(in srgb, $color-on-accent 70%, transparent);
-			}
-		}
-	}
 }
 .pager {
 	flex-wrap: wrap;

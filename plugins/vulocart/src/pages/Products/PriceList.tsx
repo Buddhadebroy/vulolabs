@@ -141,7 +141,7 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 						<ul className="vulocart-status-menu vulocart-price-menu vulocart-price-add-menu" role="menu">
 							{ types.map( ( type ) => (
 								<li key={ type.value }>
-									<ButtonInput color="none" role="menuitem" onClick={ () => add( type ) }>
+									<ButtonInput color="menu-item" role="menuitem" onClick={ () => add( type ) }>
 										<span className={ `vulocart-price-tag ${ type.tone }` }>{ type.label }</span>
 										<small>{ type.description }</small>
 									</ButtonInput>
@@ -350,26 +350,26 @@ export function PriceList( { prices, onChange, symbol, money, withActivations = 
 											{ ! price.is_default && (
 												<li>
 													<ButtonInput
-														color="none" role="menuitem" onClick={ () => makeDefault( price.id ) }
+														color="menu-item" role="menuitem" onClick={ () => makeDefault( price.id ) }
 														text={ __( 'Make default', 'vulocart' ) }
 													/>
 												</li>
 											) }
 											<li>
 												<ButtonInput
-													color="none" role="menuitem" onClick={ () => duplicate( price.id ) }
+													color="menu-item" role="menuitem" onClick={ () => duplicate( price.id ) }
 													text={ __( 'Duplicate', 'vulocart' ) }
 												/>
 											</li>
 											<li>
 												<ButtonInput
-													color="none" role="menuitem" onClick={ () => toggleActive( price.id ) }
+													color="menu-item" role="menuitem" onClick={ () => toggleActive( price.id ) }
 													text={ price.active ? __( 'Deactivate', 'vulocart' ) : __( 'Activate', 'vulocart' ) }
 												/>
 											</li>
 											<li>
 												<ButtonInput
-													color="none" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }
+													color="menu-item" role="menuitem" className="is-danger" disabled={ prices.length < 2 } onClick={ () => remove( price.id ) }
 													text={ __( 'Delete', 'vulocart' ) }
 												/>
 											</li>

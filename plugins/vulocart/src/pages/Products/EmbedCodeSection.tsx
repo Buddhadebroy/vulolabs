@@ -99,7 +99,7 @@ export function EmbedCodeSection( { productId }: { productId: number } ) {
 
 				<div className="vulocart-embed-code-modes">
 					{ availableModes.map( ( key ) => (
-						<ButtonInput color="none"
+						<ButtonInput color="segment"
 							key={ key }
 							className={ key === activeMode ? 'is-active' : '' }
 							onClick={ () => setMode( key ) }

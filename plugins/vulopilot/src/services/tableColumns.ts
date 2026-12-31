@@ -17,7 +17,7 @@ export type RowAction<Row> = Omit<
 > & {
 	label?: string | ((row: Row) => string);
 	icon?: ReactNode | ((row: Row) => string);
-	onClick: (row: Row) => void;
+	onClick?: (row: Row) => void;
 	color?: string | ((row: Row) => string);
 	hidden?: (row: Row) => boolean;
 };

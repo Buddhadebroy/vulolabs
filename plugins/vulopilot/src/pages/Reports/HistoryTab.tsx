@@ -321,7 +321,7 @@ const HistoryTab = () => {
 						<div className="history-filter-bar">
 							<div className="page-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
 								{shownTabs.map((tab) => (
-									<ButtonInput color="none"
+									<ButtonInput color="segment"
 										key={tab.id}
 										className={tab.id === activeFilter ? 'is-active' : ''}
 										aria-pressed={tab.id === activeFilter}

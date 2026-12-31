@@ -394,7 +394,7 @@ const IssuesList: React.FC<IssuesListProps> = ({
 						<header className="issue-toolbar">
 							<div className="page-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
 								{tabs.map((tab) => (
-									<ButtonInput color="none"
+									<ButtonInput color="segment"
 										key={tab.id}
 										className={tab.id === currentTabId ? 'is-active' : ''}
 										aria-pressed={tab.id === currentTabId}

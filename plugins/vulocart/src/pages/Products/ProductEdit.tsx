@@ -1553,7 +1553,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							<ul className="vulocart-status-menu" role="menu">
 								{ PRODUCT_STATUS_OPTIONS.map( ( option ) => (
 									<li key={ option.value }>
-										<ButtonInput color="none"
+										<ButtonInput color="menu-item"
 										role="menuitemradio"
 										aria-checked={ option.value === formData.status }
 										className={ option.value === formData.status ? 'is-active' : '' }
@@ -1675,7 +1675,7 @@ export function ProductEdit( { id }: ProductEditProps ) {
 							<ul className="vulocart-status-menu vulocart-more-menu" role="menu">
 								{ moreActions.map( ( action ) => (
 									<li key={ action.key }>
-										<ButtonInput color="none"
+										<ButtonInput color="menu-item"
 											role="menuitem"
 											onClick={ () => {
 												setShowMoreMenu( false );

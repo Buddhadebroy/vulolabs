@@ -811,7 +811,7 @@ const Forms = () => {
 				<div className="vuloform-popup-body">
 					<div className="vuloform-template-picker">
 						<div className="vuloform-template-categories">
-							<ButtonInput color="none"
+							<ButtonInput color="menu-item"
 								className={
 									'all' === templateCategory
 										? 'vuloform-template-category is-active'
@@ -825,7 +825,7 @@ const Forms = () => {
 								</span>
 							</ButtonInput>
 							{templateCategories.map((category) => (
-								<ButtonInput color="none"
+								<ButtonInput color="menu-item"
 									key={category.id}
 									className={
 										category.id === templateCategory

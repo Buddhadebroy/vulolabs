@@ -288,36 +288,6 @@
 		outline: 0;
 	}
 }
-// Tab bar for an engine page that holds several features (the AI page).
-.vulocart-engine-tabs {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem;
-	margin: 0 0 1.25rem;
-	border-bottom: 1px solid $border-color;
-	button {
-		margin: 0 0 -1px;
-		padding: 0.625rem 1.125rem;
-		border: 0;
-		border-bottom: 2px solid transparent;
-		background: transparent;
-		font-size: 0.875rem;
-		font-weight: 600;
-		color: $sub-text-color;
-		cursor: pointer;
-		// A tab, not a button: the generic engine button's hover fill must not apply.
-		&:hover:not(:disabled) {
-			background: transparent;
-			color: $theme-color;
-		}
-		&.is-active,
-		&.is-active:hover:not(:disabled) {
-			border-bottom-color: $theme-color;
-			background: transparent;
-			color: $theme-color;
-		}
-	}
-}
 // Detail-page header (`DetailHeader` in vulocart-pro): the product edit topbar, filling the frame's width. A page with
 // its own header (`bare`) has no frame padding above it, so the topbar's own top padding is the only space.
 .vulocart-engine-page .vulocart-detail-header.vulocart-product-edit-page {

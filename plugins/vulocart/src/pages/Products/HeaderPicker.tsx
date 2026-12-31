@@ -61,7 +61,7 @@ export function HeaderPicker( { caption, ariaLabel, options, value, onSelect }: 
 				<ul className="vulocart-status-menu vulocart-type-menu vulocart-type-menu--described" role="listbox" aria-label={ ariaLabel }>
 					{ options.map( ( option ) => (
 						<li key={ option.value }>
-							<ButtonInput color="none"
+							<ButtonInput color="menu-item"
 								role="option"
 								aria-selected={ option.value === value }
 								className={ option.value === value ? 'is-active' : '' }

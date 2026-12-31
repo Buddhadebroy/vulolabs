@@ -426,10 +426,10 @@ function ViewSwitch( { views, current, onChange }: { views: ReportView[]; curren
 	}
 
 	return (
-		<div className="vulocart-engine-tabs" role="tablist">
+		<div className="zyra-tabs vulocart-engine-tabs" role="tablist">
 			{ [ { id: '', label: __( 'Sales', 'vulocart' ) }, ...views ].map( ( view ) => (
 				<ButtonInput
-					color="none" key={ view.id } role="tab" aria-selected={ view.id === current } className={ view.id === current ? 'is-active' : '' } onClick={ () => onChange( view.id ) }
+					color="tab" key={ view.id } role="tab" aria-selected={ view.id === current } className={ view.id === current ? 'is-active' : '' } onClick={ () => onChange( view.id ) }
 					text={ view.label }
 				/>
 			) ) }

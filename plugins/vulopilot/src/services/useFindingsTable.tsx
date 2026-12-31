@@ -3,14 +3,20 @@ import { FixOutcome } from './showFixOutcome';
 import { useFixNotice } from './useFixNotice';
 import { useState } from 'react';
 import type { ReactElement, ReactNode } from 'react';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import { getApiLink, sendApiResponse } from '@zyra/core';
-import { BadgeComponent, NoticeManager, PopupComponent, TypographyComponent } from '@zyra/components';
+import {
+	BadgeComponent,
+	EntityCellComponent,
+	NoticeManager,
+	PopupComponent,
+	TypographyComponent,
+} from '@zyra/components';
 import type { TableCardProps, TableRow } from '@zyra/table';
 import { useApiList } from './useApiList';
 import { formatWpDate } from './formatWpDate';
-import { getSeverityColor } from './getSeverityClass';
+import { SeverityPill, severityTile } from './tableCells';
 import { columns } from './tableColumns';
 import './useFindingsTable.scss';
 
@@ -64,8 +70,8 @@ export interface UseFindingsTableProps {
 	category?: string;
 	/** Further restricts the list to a specific set of scanner ids within `category`. */
 	scannerIds?: string[];
-	/** Compact layout: each row is one InformationItemComponent with title, page and detected date. */
-	layout?: 'default' | 'compact';
+	/** The coloured severity square in front of each finding; off where the list is narrow. */
+	withTile?: boolean;
 	/** Empty-state message - shown by TableCard's own `emptyMessage` when there's nothing to list. */
 	description?: string;
 	/** Which categorical dimension drives the pill bar above the table. */
@@ -91,7 +97,7 @@ export interface UseFindingsTableResult {
 export const useFindingsTable = ({
 	category,
 	scannerIds,
-	layout = 'default',
+	withTile = true,
 	description,
 	pillDimension = 'status',
 }: UseFindingsTableProps): UseFindingsTableResult => {
@@ -244,19 +250,46 @@ export const useFindingsTable = ({
 		setIsProPopupOpen(true);
 	};
 
-	const defaultHeaders = columns<Record<string, unknown>>({
+	const headers = columns<Record<string, unknown>>({
 		title: {
 			key: 'title',
-			type: 'info',
 			label: __('Finding', 'vulopilot'),
-			iconKey: 'defaultTitleIcon',
-			descriptionKey: 'descriptionText',
-			badgesKey: 'defaultTitleBadges',
-			width: '75%',
+			render: (row) => {
+				const finding = row as Finding;
+
+				return (
+					<EntityCellComponent
+						title={finding.title}
+						tile={withTile ? severityTile(finding.severity) : undefined}
+						badges={<SeverityPill severity={finding.severity} />}
+						summary={finding.description || undefined}
+						separator="dots"
+						details={[
+							{
+								text: (
+									<strong>
+										{statusOptions.find(({ value }) => value === finding.status)?.label ??
+											finding.status}
+									</strong>
+								),
+							},
+							...(category ? [] : [{ text: humanizeCategory(finding.category) }]),
+							...(finding.description
+								? []
+								: [{ text: finding.page || __('Site-wide', 'vulopilot') }]),
+							{
+								text: formatWpDate(finding.created_at),
+								title: __('Detected', 'vulopilot'),
+							},
+						]}
+					/>
+				);
+			},
 		},
 		actions: {
 			label: __('Actions', 'vulopilot'),
 			type: 'action',
+			flex: '0 0 8.25rem',
 			actions: [
 				{
 					label: __('View', 'vulopilot'),
@@ -302,97 +335,19 @@ export const useFindingsTable = ({
 		},
 	});
 
-	const compactHeaders = columns<Record<string, unknown>>({
-		title: {
-			key: 'title',
-			type: 'info',
-			label: __('issue', 'vulopilot'),
-			iconKey: 'compactTitleIcon',
-			iconColorKey: 'compactTitleIconColor',
-			descriptionKey: 'descriptionText',
-			badgesKey: 'compactTitleBadges',
-		},
-		action: {
-			label: __('Action', 'vulopilot'),
-			type: 'action',
-			actions: [
-				{
-					type: 'button',
-					label: __('Fix', 'vulopilot'),
-					hidden: (row) => 'open' !== (row as Finding | undefined)?.status,
-					onClick: (row) => handleFix(row),
-				},
-				{
-					type: 'button',
-					label: __('Mark as Fixed', 'vulopilot'),
-					hidden: (row) => 'open' !== (row as Finding | undefined)?.status,
-					onClick: (row) => handleResolve(row),
-				},
-				{
-					type: 'button',
-					label: __('Ignore Issue', 'vulopilot'),
-					hidden: (row) => 'open' !== (row as Finding | undefined)?.status,
-					onClick: (row) => handleIgnore(row),
-				},
-				{
-					type: 'button',
-					label: __('Reopen', 'vulopilot'),
-					hidden: (row) => 'open' === (row as Finding | undefined)?.status,
-					onClick: (row) => handleReopen(row),
-				},
-			],
-		},
-	});
-
 	const tableCardProps: Omit<TableCardProps, 'title'> = {
-		headers: layout === 'compact' ? compactHeaders : defaultHeaders,
-		hideHeader: true,
+		headers,
 		format: vulopilotAppLocalizer.date_format_js,
 		showMenu: false,
-		variant: 'transparent',
-		rows: data.map((row) => {
-			const descriptionText =
-				row.description ||
+		labels: {
+			ofTotal: (count) =>
 				sprintf(
-					/* translators: 1: page path or "Site-wide", 2: formatted date */
-					__('%1$s · Detected %2$s', 'vulopilot'),
-					row.page || __('Site-wide', 'vulopilot'),
-					formatWpDate(row.created_at)
-				);
-
-			return {
-				...row,
-				descriptionText,
-				// Color is baked into the icon string (zyra `$color-palette` utility class convention).
-				defaultTitleIcon:
-					row.severity === 'low' || row.severity === 'info'
-						? 'info blue'
-						: 'error red',
-				defaultTitleBadges: [
-					...(category
-						? []
-						: [
-								{
-									text: humanizeCategory(row.category),
-									color: `badge-${row.category}`,
-								},
-							]),
-					{ text: row.status, color: `badge-${row.status}` },
-					{ text: row.severity, color: `blue` },
-					{ text: formatWpDate(row.created_at), color: '' },
-				],
-				// Same icon as defaultTitleIcon, tinted via iconColorKey instead of a baked-in class word.
-				compactTitleIcon:
-					row.severity === 'low' || row.severity === 'info'
-						? 'info'
-						: 'error',
-				compactTitleIconColor: getSeverityColor(row.severity),
-				compactTitleBadges: [
-					{ text: humanizeCategory(row.category), color: '' },
-					{ text: row.severity, color: `badge-${row.severity}` },
-				],
-			};
-		}),
+					/* translators: %d: how many findings there are. */
+					_n('of %d finding', 'of %d findings', count, 'vulopilot'),
+					count
+				),
+		},
+		rows: data,
 		ids: data.map((row) => row.id),
 		totalRows: total,
 		categoryCounts,

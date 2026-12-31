@@ -3,11 +3,12 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
 import {
+	BadgeComponent,
 	CardComponent,
 	ColumnComponent,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
-	InformationItemComponent,
+	EntityCellComponent,
 	ListComponent,
 	ModuleGuardComponent,
 	NoticeManager,
@@ -53,12 +54,6 @@ const FETCH_PAGE_SIZE = 100;
 const MAX_REDIRECTS = 1000;
 const DEFAULT_PER_PAGE = 10;
 
-
-const TYPE_BADGE_CLASS: Record<number, string> = {
-	301: 'badge-active',
-	302: 'badge-pending',
-	307: 'badge-locked',
-};
 
 /** Same real 3-tier 0-100 band SeoTab.tsx's own `getRating()`/`ratingColor()` already establish. */
 const getRating = (score: number): string => {
@@ -481,103 +476,80 @@ const RedirectsSection = () => {
 		URL.revokeObjectURL(url);
 	};
 
-	const headers = columns({
-		// Same real `InformationItemComponent` "title + badges" shape BrokenLinksSection.tsx's own row cell already uses.
+	const redirectStatus = (row: RedirectRow) => {
+		if (isBroken(row)) {
+			return <BadgeComponent variant="dot" color="red" text={__('Broken', 'vulopilot')} />;
+		}
+
+		return row.is_active ? (
+			<BadgeComponent variant="dot" color="green" text={__('Active', 'vulopilot')} />
+		) : (
+			<BadgeComponent variant="ring" color="gray" text={__('Inactive', 'vulopilot')} />
+		);
+	};
+
+	const headers = columns<RedirectRow>({
 		source_path: {
 			label: __('From (Old URL)', 'vulopilot'),
-			width: "65%",
-			render: (row: RedirectRow) => {
-				const pageUrl = `${vulopilotAppLocalizer.site_url}${row.source_path}`;
-
-				return (
-					<InformationItemComponent
-						title={row.source_path}
-						titleLink={pageUrl}
-						badges={[
-							{
-								text: String(row.redirect_type),
-								className: TYPE_BADGE_CLASS[row.redirect_type] ?? 'badge-info',
-							},
-							isBroken(row)
-								? { text: __('Broken', 'vulopilot'), className: 'badge-failed' }
-								: {
-									text: row.is_active
-										? __('Active', 'vulopilot')
-										: __('Inactive', 'vulopilot'),
-									className: row.is_active ? 'badge-active' : 'badge-inactive',
-								},
-							{
-								text: sprintf(
-									/* translators: 1: real hit count label, 2: real last-accessed date or "Never". */
-									__('%1$s · %2$s', 'vulopilot'),
-									sprintf(
-										/* translators: %d: real number of hits. */
-										_n('%d Hit', '%d Hits', row.hit_count, 'vulopilot'),
-										row.hit_count
-									),
-									row.last_accessed_at
-										? formatWpDate(row.last_accessed_at)
-										: __('Never', 'vulopilot')
-								),
-								className: 'blue',
-							},
-
-						]}
-						descriptions={[
-							{
-								icon: 'link',
-								label: __('New URL', 'vulopilot'),
-								value: row.target_url,
-							},
-						]}
-					/>
-				);
-			},
+			render: (row) => (
+				<EntityCellComponent
+					title={row.source_path}
+					href={`${vulopilotAppLocalizer.site_url}${row.source_path}`}
+					tile={{ icon: 'link', color: isBroken(row) ? 'red' : undefined }}
+					badges={
+						<>
+							<BadgeComponent color="gray" text={String(row.redirect_type)} />
+							{redirectStatus(row)}
+						</>
+					}
+					separator="dots"
+					details={[
+						{ icon: 'arrow-right', text: row.target_url, title: __('New URL', 'vulopilot') },
+						{
+							text: sprintf(
+								/* translators: %d: how many times the redirect was used. */
+								_n('%d hit', '%d hits', row.hit_count, 'vulopilot'),
+								row.hit_count
+							),
+						},
+						{
+							text: row.last_accessed_at
+								? sprintf(
+									/* translators: %s: date the redirect was last used. */
+									__('last used %s', 'vulopilot'),
+									formatWpDate(row.last_accessed_at)
+								)
+								: __('never used', 'vulopilot'),
+						},
+					]}
+				/>
+			),
 		},
 		created_at: {
 			label: __('Created', 'vulopilot'),
-			render: (row: RedirectRow) => (
-				<>
-					{__('Created', 'vulopilot')} {formatWpDate(row.created_at)}
-				</>
-			),
+			flex: '0 0 9.5rem',
+			render: (row) => formatWpDate(row.created_at),
 		},
 		actions: {
 			label: __('Actions', 'vulopilot'),
 			type: 'action',
+			flex: '0 0 9.5rem',
 			actions: [
 				{
 					label: __('Edit', 'vulopilot'),
 					icon: 'edit',
-					type: 'button',
-					color: 'text-blue',
-					onClick: (row: Record<string, unknown>) => {
-						openEditForm(row as unknown as RedirectRow);
-					},
+					onClick: openEditForm,
+				},
+				{
+					label: (row) =>
+						row.is_active ? __('Deactivate', 'vulopilot') : __('Activate', 'vulopilot'),
+					icon: (row) => (row.is_active ? 'rejecte' : 'media-library'),
+					onClick: handleToggleActive,
 				},
 				{
 					label: __('Delete', 'vulopilot'),
 					icon: 'delete',
-					type: 'button',
-					color: 'text-red',
-					onClick: (row: Record<string, unknown>) => {
-						handleDeleteRedirect(row as unknown as RedirectRow);
-					},
-				},
-				{
-					label: (row: Record<string, unknown>) =>
-						(row as unknown as RedirectRow).is_active
-							? __('Deactivate', 'vulopilot')
-							: __('Activate', 'vulopilot'),
-					color: (row: Record<string, unknown>) =>
-						(row as unknown as RedirectRow).is_active
-							? __('text-pink', 'vulopilot')
-							: __('text-green', 'vulopilot'),
-					icon: 'toggle',
-					type: 'button',
-					onClick: (row: Record<string, unknown>) => {
-						handleToggleActive(row as unknown as RedirectRow);
-					},
+					onClick: handleDeleteRedirect,
 				},
 			],
 		},
@@ -736,90 +708,91 @@ const RedirectsSection = () => {
 				</CardComponent>
 			</ColumnComponent>
 			<ColumnComponent>
-				<CardComponent
+				<TableCard
+					showMenu={false}
 					title={__('Redirects', 'vulopilot')}
-					titleIcon="link"
-					desc={__('Every real redirect rule you\'ve set up, searchable and filterable.', 'vulopilot')}
-				>
-					<TableCard
-						showMenu={false}
-						variant="transparent"
-						className="redirect-table"
-						hideHeader={true}
-						headers={headers}
-						rows={pageRows}
-						ids={pageRows.map((row) => row.id)}
-						totalRows={visibleRedirects.length}
-						matchingIds={visibleRedirects.map((row) => row.id)}
-						isLoading={isLoading || isBulkApplying}
-						bulkActions={[
-							{ label: __('Activate', 'vulopilot'), value: 'activate' },
-							{ label: __('Deactivate', 'vulopilot'), value: 'deactivate' },
-							{ label: __('Delete', 'vulopilot'), value: 'delete' },
-						]}
-						onBulkActionApply={handleBulkActionApply}
-						search={{
-							placeholder: __('Search by URL or redirect…', 'vulopilot'),
-						}}
-						filters={[
-							{
-								key: 'type',
-								label: __('Type', 'vulopilot'),
-								type: 'select',
-								size: 9,
-								options: [
-									{ label: __('All types', 'vulopilot'), value: 'all' },
-									{ label: '301', value: '301' },
-									{ label: '302', value: '302' },
-									{ label: '307', value: '307' },
-								],
-							},
-							{
-								key: 'status',
-								label: __('Status', 'vulopilot'),
-								type: 'select',
-								size: 9,
-								options: [
-									{ label: __('All status', 'vulopilot'), value: 'all' },
-									{ label: __('Active', 'vulopilot'), value: 'active' },
-									{ label: __('Inactive', 'vulopilot'), value: 'inactive' },
-									{ label: __('Broken', 'vulopilot'), value: 'broken' },
-								],
-							},
-						]}
-						buttonActions={[
-							{
-								label: __('Export CSV', 'vulopilot'),
-								icon: 'export',
-								color: 'border-primary',
-								onClick: handleExportCsv,
-							},
-							{
-								label: __('Add redirect', 'vulopilot'),
-								icon: 'plus',
-								onClick: openAddForm,
-							},
-						]}
-						onQueryUpdate={(query: QueryProps) => {
-							setPaged(Number(query.paged) || 1);
-							setPerPage(Number(query.per_page) || DEFAULT_PER_PAGE);
-							setSearchTerm(query.searchValue ?? '');
-							const typeValue = query.filter?.type;
-							setTypeFilter(
-								!typeValue || 'all' === typeValue
-									? 'all'
-									: (Number(typeValue) as TypeFilter)
-							);
-							setStatusFilter(
-								(query.filter?.status as StatusFilter) ?? 'all'
-							);
-						}}
-						emptyMessage={__(
-							'No redirects yet - add one, or convert an entry from the 404s tab.',
-							'vulopilot'
-						)}
-					/>
-				</CardComponent>
+					description={__('Every real redirect rule you\'ve set up, searchable and filterable.', 'vulopilot')}
+					labels={{
+						ofTotal: (total: number) =>
+							sprintf(
+								/* translators: %d: how many redirects there are. */
+								_n('of %d redirect', 'of %d redirects', total, 'vulopilot'),
+								total
+							),
+					}}
+					headers={headers}
+					rows={pageRows}
+					ids={pageRows.map((row) => row.id)}
+					totalRows={visibleRedirects.length}
+					matchingIds={visibleRedirects.map((row) => row.id)}
+					isLoading={isLoading || isBulkApplying}
+					bulkActions={[
+						{ label: __('Activate', 'vulopilot'), value: 'activate' },
+						{ label: __('Deactivate', 'vulopilot'), value: 'deactivate' },
+						{ label: __('Delete', 'vulopilot'), value: 'delete' },
+					]}
+					onBulkActionApply={handleBulkActionApply}
+					search={{
+						placeholder: __('Search by URL or redirect…', 'vulopilot'),
+					}}
+					filters={[
+						{
+							key: 'type',
+							label: __('Type', 'vulopilot'),
+							type: 'select',
+							size: 9,
+							options: [
+								{ label: __('All types', 'vulopilot'), value: 'all' },
+								{ label: '301', value: '301' },
+								{ label: '302', value: '302' },
+								{ label: '307', value: '307' },
+							],
+						},
+						{
+							key: 'status',
+							label: __('Status', 'vulopilot'),
+							type: 'select',
+							size: 9,
+							options: [
+								{ label: __('All status', 'vulopilot'), value: 'all' },
+								{ label: __('Active', 'vulopilot'), value: 'active' },
+								{ label: __('Inactive', 'vulopilot'), value: 'inactive' },
+								{ label: __('Broken', 'vulopilot'), value: 'broken' },
+							],
+						},
+					]}
+					buttonActions={[
+						{
+							label: __('Export CSV', 'vulopilot'),
+							icon: 'export',
+							color: 'border-primary',
+							onClick: handleExportCsv,
+						},
+						{
+							label: __('Add redirect', 'vulopilot'),
+							icon: 'plus',
+							onClick: openAddForm,
+						},
+					]}
+					onQueryUpdate={(query: QueryProps) => {
+						setPaged(Number(query.paged) || 1);
+						setPerPage(Number(query.per_page) || DEFAULT_PER_PAGE);
+						setSearchTerm(query.searchValue ?? '');
+						const typeValue = query.filter?.type;
+						setTypeFilter(
+							!typeValue || 'all' === typeValue
+								? 'all'
+								: (Number(typeValue) as TypeFilter)
+						);
+						setStatusFilter(
+							(query.filter?.status as StatusFilter) ?? 'all'
+						);
+					}}
+					emptyMessage={__(
+						'No redirects yet - add one, or convert an entry from the 404s tab.',
+						'vulopilot'
+					)}
+				/>
 
 				<PopupComponent
 					open={isFormOpen}

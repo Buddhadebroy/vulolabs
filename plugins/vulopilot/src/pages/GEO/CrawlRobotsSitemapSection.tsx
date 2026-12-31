@@ -339,6 +339,7 @@ const CrawlRobotsSitemapSection = () => {
 			'vulopilot'
 		),
 		scannerIds: ['ai-crawler-blocked-pages'],
+		withTile: false,
 	});
 
 	const {
@@ -569,14 +570,14 @@ const CrawlRobotsSitemapSection = () => {
 									/>
 								) : (
 									<>
-										<SectionComponent
+										{robotsFixNotice}
+										<TableCard
+											{...robotsTxtProps}
+											variant="framed"
 											title={__('Robots.txt Issues', 'vulopilot')}
-											desc={__('Whether robots.txt is reachable and not accidentally blocking every crawler.', 'vulopilot')}
+											description={__('Whether robots.txt is reachable and not accidentally blocking every crawler.', 'vulopilot')}
+											bulkActions={[]}
 										/>
-										<>
-											{robotsFixNotice}
-											<TableCard {...robotsTxtProps} bulkActions={[]} />
-										</>
 									</>
 								)}
 							</div>
@@ -638,12 +639,6 @@ const CrawlRobotsSitemapSection = () => {
 								)}
 							</div>
 							<div className="right-section">
-								<SectionComponent
-									title={__('llms.txt Issues', 'vulopilot')}
-									desc={__(
-										'Whether robots.txt is reachable and not accidentally blocking every crawler.',
-										'vulopilot'
-									)} />
 								{llmsTxtFindingsError ? (
 									<ModuleGuardComponent
 										icon="error"
@@ -653,7 +648,16 @@ const CrawlRobotsSitemapSection = () => {
 								) : (
 									<>
 										{llmsTxtFixNotice}
-										<TableCard {...llmsTxtFindingsProps} bulkActions={[]} />
+										<TableCard
+											{...llmsTxtFindingsProps}
+											variant="framed"
+											title={__('llms.txt Issues', 'vulopilot')}
+											description={__(
+												'Whether llms.txt exists and lists the pages AI crawlers should read.',
+												'vulopilot'
+											)}
+											bulkActions={[]}
+										/>
 									</>
 								)}
 							</div>
@@ -747,38 +751,44 @@ const CrawlRobotsSitemapSection = () => {
 
 
 				<ColumnComponent grid={6} fullHeight>
-					<CardComponent
-						title={__('Blocked pages', 'vulopilot')}
-						titleIcon="eye-blocked"
-						desc={__('Real pages an AI bot is blocked from crawling right now.', 'vulopilot')}
-					>
-						{blockedPagesError ? (
+					{blockedPagesError ? (
+						<CardComponent
+							title={__('Blocked pages', 'vulopilot')}
+							titleIcon="eye-blocked"
+							desc={__('Real pages an AI bot is blocked from crawling right now.', 'vulopilot')}
+						>
 							<ModuleGuardComponent
 								icon="error"
 								title={__('Could not load findings', 'vulopilot')}
 								desc={blockedPagesError}
 							/>
-						) : (
-							<>
-								<div className="robots-blocked-count">
-									<TypographyComponent as="span" variant="h3" className="redirect-stat-value is-attention">
-										{blockedPagesOpenCount}
-									</TypographyComponent>
-									<TypographyComponent as="span" variant="desc">
-										{sprintf(
-											/* translators: %d: number of blocked URLs. */
-											__('%d URL(s) currently blocked', 'vulopilot'),
-											blockedPagesOpenCount
-										)}
-									</TypographyComponent>
-								</div>
-								<>
-								{blockedFixNotice}
-								<TableCard {...blockedPagesProps} />
-							</>
-							</>
-						)}
-					</CardComponent>
+						</CardComponent>
+					) : (
+						<>
+							{blockedFixNotice}
+							<TableCard
+								{...blockedPagesProps}
+								title={__('Blocked pages', 'vulopilot')}
+								description={
+									<>
+										{__('Real pages an AI bot is blocked from crawling right now.', 'vulopilot')}{' '}
+										<TypographyComponent as="strong" variant="desc" color="yellow">
+											{sprintf(
+												/* translators: %d: number of blocked URLs. */
+												_n(
+													'%d URL currently blocked',
+													'%d URLs currently blocked',
+													blockedPagesOpenCount,
+													'vulopilot'
+												),
+												blockedPagesOpenCount
+											)}
+										</TypographyComponent>
+									</>
+								}
+							/>
+						</>
+					)}
 				</ColumnComponent>
 			</ContainerComponent>
 

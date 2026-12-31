@@ -72,35 +72,6 @@
 	flex: 0 0 11rem;
 	gap: 0.125rem;
 }
-.vuloform-template-category {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem;
-	padding: 0.5rem 0.75rem;
-	border: none;
-	border-radius: $border-radius-sm;
-	background: none;
-	color: $text-color;
-	font-size: 0.8125rem;
-	text-align: left;
-	cursor: pointer;
-	span {
-		color: $sub-text-color;
-	}
-	&:hover,
-	&:focus-visible {
-		background: $theme-background-color;
-		outline: none;
-	}
-	&.is-active {
-		background: $theme-color;
-		color: $background-white;
-		span {
-			color: inherit;
-		}
-	}
-}
 // A form's submission count, linking to them, with how many are unread.
 .vuloform-cell-count {
 	display: inline-flex;

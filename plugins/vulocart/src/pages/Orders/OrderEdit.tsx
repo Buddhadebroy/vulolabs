@@ -511,7 +511,7 @@ function StatusPicker( { caption, value, options, onSelect, locked }: { caption:
 				<ul className="vulocart-status-menu" role="menu">
 					{ options.map( ( option ) => (
 						<li key={ option.value }>
-							<ButtonInput color="none"
+							<ButtonInput color="menu-item"
 								role="menuitemradio"
 								aria-checked={ option.value === value }
 								className={ option.value === value ? 'is-active' : '' }

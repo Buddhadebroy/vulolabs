@@ -260,19 +260,6 @@
 	flex-wrap: wrap;
 	gap: 6px;
 	margin: 0.75rem 0;
-	button {
-		border: 1px solid $border-color-strong;
-		background: $background-white;
-		border-radius: 999px;
-		padding: 4px 0.75rem;
-		font-size: 0.75rem;
-		cursor: pointer;
-		&.is-active {
-			border-color: $text-color-2;
-			background-color: $background-color;
-			font-weight: 600;
-		}
-	}
 }
 .vulocart-embed-code-block {
 	margin-bottom: 1rem;
@@ -776,25 +763,6 @@
 	background: $background-white;
 	box-shadow: 0 12px 32px color-mix(in srgb, $color-shadow 16%, transparent), 0 2px 6px color-mix(in srgb, $color-shadow 6%, transparent);
 	animation: vulocart-progress-in 0.15s ease-out;
-	button {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
-		width: 100%;
-		padding: 0.375rem 0.5rem;
-		border: 0;
-		border-radius: $border-radius-md;
-		background: transparent;
-		cursor: pointer;
-		&:hover,
-		&.is-active {
-			background: $background-muted;
-		}
-		> i {
-			color: $theme-color;
-		}
-	}
 }
 // --- Product editor, pass 3: written against zyra's real markup (verified in the browser) ---
 // Card: .card-content > .card-header (.left > i + .details-wrapper > .typography-title + .des) + .card-body
@@ -1129,21 +1097,6 @@
 	min-width: 12rem;
 	max-height: min(30rem, 70vh);
 	overflow-y: auto;
-	li button {
-		padding: 0.4375rem 0.75rem;
-		font-size: 0.875rem;
-		font-weight: 500;
-		color: $text-color-2;
-		text-align: left;
-		span {
-			text-transform: capitalize;
-		}
-		&.is-active {
-			background: color-mix(in srgb, $theme-color 8%, $background-white);
-			font-weight: 700;
-			color: $theme-color;
-		}
-	}
 }
 // The Type menu hangs below the card header and must not be clipped by the card's rounded-corner clipping.
 .vulocart-product-edit-page.vulocart-product-edit-page .card-content {
@@ -1405,22 +1358,6 @@
 		right: 0;
 		left: auto;
 		min-width: 11rem;
-		button {
-			padding: 0.5rem 0.75rem;
-			font-size: 0.8125rem;
-			font-weight: 500;
-			color: $text-color-2;
-			&.is-danger {
-				color: $color-error;
-				&:hover:not(:disabled) {
-					background: $color-error-soft;
-				}
-			}
-			&:disabled {
-				opacity: 0.4;
-				cursor: not-allowed;
-			}
-		}
 	}
 	.vulocart-price-add-menu {
 		top: calc(100% + 0.25rem);
@@ -1499,17 +1436,6 @@
 		right: 0;
 		left: auto;
 		min-width: 13rem;
-		button {
-			justify-content: flex-start;
-			gap: 0.625rem;
-			padding: 0.5rem 0.75rem;
-			font-size: 0.875rem;
-			font-weight: 500;
-			color: $text-color-2;
-			i {
-				color: $theme-color;
-			}
-		}
 	}
 }
 // A line of guidance under the price list for types whose amounts are a list (gift card denominations, donation amounts).
@@ -2733,31 +2659,6 @@
 		display: inline-flex;
 		flex-wrap: wrap;
 		gap: 0.25rem;
-		padding: 0.25rem;
-		border: 1px solid $border-color;
-		border-radius: $border-radius-md;
-		background: $background-muted;
-		button {
-			height: 2rem;
-			padding: 0 0.875rem;
-			border: 1px solid transparent;
-			border-radius: $border-radius-sm;
-			background: transparent;
-			color: $text-color-2;
-			font-size: 0.8125rem;
-			font-weight: 500;
-			cursor: pointer;
-			&:hover {
-				color: $text-color;
-			}
-			&.is-active {
-				border-color: $border-color;
-				background: $background-white;
-				color: $text-color;
-				font-weight: 600;
-				box-shadow: 0 1px 2px color-mix(in srgb, $color-shadow 6%, transparent);
-			}
-		}
 	}
 	.vulocart-embed-code-block-header button {
 		height: 2rem;
