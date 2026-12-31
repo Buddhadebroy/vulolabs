@@ -354,6 +354,7 @@ const NotFoundLogSection = () => {
 							}))}
 							ids={notFoundLogs.data.map((row) => row.id)}
 							totalRows={notFoundLogs.total}
+							matchingIds={notFoundLogs.fetchMatchingIds}
 							// `is_system_counts` (NotFoundLogs.php) only ever reports real per- value buckets (0/1).
 							categoryCounts={notFoundLogs.categoryCounts.map((cat) =>
 								'all' === cat.value

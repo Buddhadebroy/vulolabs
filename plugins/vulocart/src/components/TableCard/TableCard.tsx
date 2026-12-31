@@ -84,6 +84,21 @@ const withGroups = ( actions: BulkAction[] ): ZyraProps[ 'bulkActions' ] => {
 	];
 };
 
+/** The bar above the rows: "All 10 products on this page are selected. Select all 48 products". */
+const selectionLabels = ( noun: string ): TableLabels => ( {
+	pageSelected: ( count ) =>
+		sprintf( /* translators: 1: number of rows, 2: what the list holds, plural, e.g. "products". */ __( 'All %1$d %2$s on this page are selected.', 'vulocart' ), count, noun ),
+	selectAllMatching: ( total ) => sprintf( /* translators: 1: number of rows, 2: what the list holds, plural, e.g. "products". */ __( 'Select all %1$d %2$s', 'vulocart' ), total, noun ),
+	allMatchingSelected: ( total ) =>
+		1 === total
+			? __( '1 selected.', 'vulocart' )
+			: sprintf( /* translators: 1: number of rows, 2: what the list holds, plural, e.g. "products". */ __( 'All %1$d %2$s are selected.', 'vulocart' ), total, noun ),
+	showAll: ( total ) =>
+		undefined === total || total < 2
+			? sprintf( /* translators: %s: what the list holds, plural, e.g. "products". */ __( 'Show all %s', 'vulocart' ), noun )
+			: sprintf( /* translators: 1: number of rows, 2: what the list holds, plural, e.g. "products". */ __( 'Show all %1$d %2$s', 'vulocart' ), total, noun ),
+} );
+
 /** The first-run panel's buttons. */
 function EmptyButtons( { actions }: { actions: EmptyAction[] } ) {
 	return (
@@ -144,6 +159,7 @@ export function TableCard( {
 				labels={ {
 					...LABELS,
 					...( noun ? { noMatches: sprintf( /* translators: %s: what the list holds, plural, e.g. "products". */ __( 'No %s match', 'vulocart' ), noun ) } : {} ),
+					...selectionLabels( noun ?? __( 'items', 'vulocart' ) ),
 					...labels,
 				} }
 				bulkActions={ withGroups( bulkActions ) }

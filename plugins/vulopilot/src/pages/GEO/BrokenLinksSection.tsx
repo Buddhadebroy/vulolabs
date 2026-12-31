@@ -968,6 +968,7 @@ const BrokenLinksSection = () => {
 									rows={pageRows}
 									ids={pageRows.map((row: BrokenLinkFinding) => row.id)}
 									totalRows={visibleFindings.length}
+									matchingIds={visibleFindings.map((row: BrokenLinkFinding) => row.id)}
 									isLoading={isLoadingFindings}
 									search={{
 										placeholder: __(

@@ -81,9 +81,12 @@ const RunScanHeaderExtra = ({
 									{
 										text: '',
 										icon: 'setting',
-										color: 'text-primary',
+										color: 'secondary',
 										className: 'icon',
+										ariaLabel: __('Scan settings', 'vulopilot'),
 										tooltip: __('Scan settings', 'vulopilot'),
+										// The button sits at the screen's right edge, where a centred tooltip is cut off.
+										tooltipPosition: 'top-right' as const,
 										onClick: () => {
 											window.location.hash = `#&tab=settings&subtab=${settingsSubtab}`;
 										},

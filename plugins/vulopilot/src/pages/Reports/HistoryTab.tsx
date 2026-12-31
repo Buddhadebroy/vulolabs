@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, scrollToId } from '@zyra/core';
-import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonInput, EmptyStateComponent } from '@zyra/components';
+import { ColumnComponent, ContainerComponent, CardComponent, SkeletonComponent, ButtonInput, EmptyStateComponent, optionsWithItems } from '@zyra/components';
 import HistoryEmptySample from './HistoryEmptySample';
 import HistoryDetailPanel from './HistoryDetailPanel';
 import HistoryTimeline from './HistoryTimeline';
@@ -295,6 +295,12 @@ const HistoryTab = () => {
 	const isEmpty = !error && !isLoading && 0 === rows.length;
 	// Only a search counts: the period is always set (30 days by default).
 	const isFiltered = Boolean(search);
+	// The counts cover all activity, whatever the search and period: with none, there is nothing to narrow down.
+	const hasActivity = isLoading || isFiltered || typeCounts.all > 0;
+	const shownTabs = optionsWithItems(
+		FILTER_TABS.map((tab) => ({ ...tab, value: tab.id, count: typeCounts[tab.id] ?? 0 })),
+		activeFilter
+	);
 
 	return (
 		<ContainerComponent>
@@ -311,39 +317,41 @@ const HistoryTab = () => {
 						</ButtonInput>
 					}
 				>
-					<div className="history-filter-bar">
-						<div className="page-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
-							{FILTER_TABS.map((tab) => (
-								<ButtonInput unstyled
-									key={tab.id}
-									type="button"
-									className={tab.id === activeFilter ? 'is-active' : ''}
-									aria-pressed={tab.id === activeFilter}
-									onClick={() => setActiveFilter(tab.id)}
-								>
-									{tab.label}
-									<b>{typeCounts[tab.id] ?? 0}</b>
-								</ButtonInput>
-							))}
+					{hasActivity && (
+						<div className="history-filter-bar">
+							<div className="page-tabs" role="group" aria-label={__('Show', 'vulopilot')}>
+								{shownTabs.map((tab) => (
+									<ButtonInput unstyled
+										key={tab.id}
+										type="button"
+										className={tab.id === activeFilter ? 'is-active' : ''}
+										aria-pressed={tab.id === activeFilter}
+										onClick={() => setActiveFilter(tab.id)}
+									>
+										{tab.label}
+										<b>{tab.count}</b>
+									</ButtonInput>
+								))}
+							</div>
+							<TableToolbar
+								search={{
+									value: search,
+									onChange: (value) => setSearch(value),
+									placeholder: __('Search activity…', 'vulopilot'),
+								}}
+								filters={[
+									{
+										key: 'period',
+										label: __('Period', 'vulopilot'),
+										type: 'select',
+										options: DATE_RANGE_OPTIONS,
+									},
+								]}
+								values={{ period: dateRange }}
+								onFilterChange={(_key, value) => setDateRange((value as DateRangePreset) ?? 'all')}
+							/>
 						</div>
-						<TableToolbar
-							search={{
-								value: search,
-								onChange: (value) => setSearch(value),
-								placeholder: __('Search activity…', 'vulopilot'),
-							}}
-							filters={[
-								{
-									key: 'period',
-									label: __('Period', 'vulopilot'),
-									type: 'select',
-									options: DATE_RANGE_OPTIONS,
-								},
-							]}
-							values={{ period: dateRange }}
-							onFilterChange={(_key, value) => setDateRange((value as DateRangePreset) ?? 'all')}
-						/>
-					</div>
+					)}
 
 					<div className="history-body">
 						{error && (

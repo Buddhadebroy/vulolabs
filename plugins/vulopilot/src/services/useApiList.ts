@@ -1,6 +1,7 @@
 /* global vulopilotAppLocalizer */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getApiResponse, getApiLink } from '@zyra/core';
+import { NoticeManager } from '@zyra/components';
 import { __ } from '@wordpress/i18n';
 import type { CategoryCount, QueryProps } from '@zyra/table';
 
@@ -20,7 +21,12 @@ export interface ApiListResult<T> {
 	 
 	// eslint-disable-next-line no-unused-vars
 	onQueryUpdate: (query: TableCardQuery) => void;
+	/** The id of every row the current search and filters match, on all pages. For TableCard's `matchingIds`. */
+	fetchMatchingIds: () => Promise<Array<number | string>>;
 }
+
+/** The most rows the REST lists return per page. */
+const MAX_PER_PAGE = 100;
 
 /** zyra TableCard's query state, which this hook forwards to the REST request. */
 type TableCardQuery = QueryProps;
@@ -79,12 +85,21 @@ export const useApiList = <T = Record<string, unknown>>(
 		...tableQuery.filter,
 	};
 
-	const query = Object.entries(mergedParams)
-		.filter(([, value]) => value !== undefined && value !== '')
-		.map(
-			([key, value]) => `${key}=${encodeURIComponent(String(value))}`
-		)
-		.join('&');
+	const buildUrl = (queryParams: Record<string, unknown>) => {
+		const query = Object.entries(queryParams)
+			.filter(([, value]) => value !== undefined && value !== '')
+			.map(
+				([key, value]) => `${key}=${encodeURIComponent(String(value))}`
+			)
+			.join('&');
+		// getApiLink() already returns a URL containing its own `?` on sites with plain permalinks (rest_url() resolves to `index.php?rest_route=/…`).
+		const baseUrl = getApiLink(vulopilotAppLocalizer, endpoint);
+		const separator = baseUrl.includes('?') ? '&' : '?';
+
+		return baseUrl + (query ? `${separator}${query}` : '');
+	};
+
+	const url = buildUrl(mergedParams);
 
 	useEffect(() => {
 		if (!enabled) {
@@ -100,11 +115,6 @@ export const useApiList = <T = Record<string, unknown>>(
 			setIsLoading(true);
 		}
 		setError(null);
-
-		// getApiLink() already returns a URL containing its own `?` on sites with plain permalinks (rest_url() resolves to `index.php?rest_route=/…`).
-		const baseUrl = getApiLink(vulopilotAppLocalizer, endpoint);
-		const separator = baseUrl.includes('?') ? '&' : '?';
-		const url = baseUrl + (query ? `${separator}${query}` : '');
 
 		getApiResponse<ListResponse<T>>(url, {
 			headers: { 'X-WP-Nonce': vulopilotAppLocalizer.nonce },
@@ -162,12 +172,44 @@ export const useApiList = <T = Record<string, unknown>>(
 		return () => {
 			cancelled = true;
 		};
-	}, [endpoint, query, reloadToken, enabled]);
+	}, [url, reloadToken, enabled]);
 
 	const refetch = useCallback((options?: { silent?: boolean }) => {
 		silentRef.current = Boolean(options?.silent);
 		setReloadToken((n) => n + 1);
 	}, []);
+
+	const fetchMatchingIds = async () => {
+		const ids = new Set<number | string>();
+
+		for (let page = 1; ; page++) {
+			const response = await getApiResponse<ListResponse<T>>(
+				buildUrl({ ...mergedParams, page, per_page: MAX_PER_PAGE }),
+				{ headers: { 'X-WP-Nonce': vulopilotAppLocalizer.nonce } }
+			);
+
+			// Part of the list would look like all of it, so nothing is selected.
+			if (!response) {
+				NoticeManager.add({
+					uniqueKey: `select-all-failed-${endpoint}`,
+					type: 'error',
+					position: 'float',
+					message: __('Could not select every item. Please try again.', 'vulopilot'),
+				});
+				return [];
+			}
+
+			const rows = Array.isArray(response) ? response : (response.data ?? []);
+			const countBefore = ids.size;
+
+			rows.forEach((row) => ids.add((row as { id: number | string }).id));
+
+			// The last page, or a list that isn't paged and sent the same rows again.
+			if (rows.length < MAX_PER_PAGE || ids.size === countBefore) {
+				return [...ids];
+			}
+		}
+	};
 
 	return {
 		data,
@@ -177,5 +219,6 @@ export const useApiList = <T = Record<string, unknown>>(
 		error,
 		refetch,
 		onQueryUpdate,
+		fetchMatchingIds,
 	};
 };

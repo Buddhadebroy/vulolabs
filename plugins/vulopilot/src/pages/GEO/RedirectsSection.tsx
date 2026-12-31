@@ -19,6 +19,7 @@ import {
 import { ButtonInput, SelectInput, TextInput } from '@zyra/inputs';
 import { TableCard, TableRow } from '@zyra/table';
 import { formatWpDate } from '../../services/formatWpDate';
+import { inBatches } from '../../services/inBatches';
 import './SeoVisibility.scss';
 import type { QueryProps } from '@zyra/table';
 import { columns } from '../../services/tableColumns';
@@ -340,13 +341,11 @@ const RedirectsSection = () => {
 
 		setIsBulkApplying(true);
 
-		Promise.all(
-			selectedIds.map((id) =>
-				sendApiResponse(
-					vulopilotAppLocalizer,
-					getApiLink(vulopilotAppLocalizer, `redirects/${id}`),
-					{ is_active: 'activate' === action ? 1 : 0 }
-				)
+		inBatches(selectedIds, (id) =>
+			sendApiResponse(
+				vulopilotAppLocalizer,
+				getApiLink(vulopilotAppLocalizer, `redirects/${id}`),
+				{ is_active: 'activate' === action ? 1 : 0 }
 			)
 		)
 			.then((results) => {
@@ -381,13 +380,11 @@ const RedirectsSection = () => {
 		setBulkDeleteIds(null);
 		setIsBulkApplying(true);
 
-		Promise.all(
-			ids.map((id) =>
-				sendApiResponse(
-					vulopilotAppLocalizer,
-					getApiLink(vulopilotAppLocalizer, `redirects/${id}/delete`),
-					{}
-				)
+		inBatches(ids, (id) =>
+			sendApiResponse(
+				vulopilotAppLocalizer,
+				getApiLink(vulopilotAppLocalizer, `redirects/${id}/delete`),
+				{}
 			)
 		)
 			.then((results) => {
@@ -753,6 +750,7 @@ const RedirectsSection = () => {
 						rows={pageRows}
 						ids={pageRows.map((row) => row.id)}
 						totalRows={visibleRedirects.length}
+						matchingIds={visibleRedirects.map((row) => row.id)}
 						isLoading={isLoading || isBulkApplying}
 						bulkActions={[
 							{ label: __('Activate', 'vulopilot'), value: 'activate' },

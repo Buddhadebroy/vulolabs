@@ -530,6 +530,7 @@ type Pill = {
 	hint?: string;
 	dot?: 'bad' | 'warn';
 	params: Partial<SavedView['params']>;
+	/** Shown before its count has loaded. Once the count is in, a view with 0 products is hidden. */
 	always?: boolean;
 	saved?: SavedView;
 };
@@ -1134,45 +1135,48 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 				/>
 
 				{/* Statuses and views in one row; a saved view keeps its own filters (TableCard can't show them in its pills). */}
-				<div className="pills-row">
-					<div className="pills" role="tablist" aria-label={__('Views', 'vulocart')}>
-						{pills
-							.filter((pill) => pill.always || pill.id === activeView || (counts[pill.id] ?? 0) > 0)
-							.map((pill) => (
-								<span key={pill.id} className={`view-pill${pill.id === activeView ? ' is-active' : ''}`}>
-									<ButtonInput unstyled type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
-										{pill.dot && <i className={`pill-dot is-${pill.dot}`} aria-hidden="true" />}
-										{pill.label}
-										{undefined !== counts[pill.id] && <span className="pill-count">{counts[pill.id]}</span>}
-									</ButtonInput>
-									{pill.saved && (
-										<ButtonInput unstyled
-											type="button"
-											className="view-pill-remove"
-											aria-label={sprintf(/* translators: %s: view name. */ __('Delete the saved view %s', 'vulocart'), pill.label)}
-											onClick={() => deleteSavedView(pill.label)}
-										>
-											<i className="adminfont-close" aria-hidden="true" />
+				{0 !== total && (
+					<div className="pills-row">
+						<div className="pills" role="tablist" aria-label={__('Views', 'vulocart')}>
+							{pills
+								// `always` only means "before its count is in": a view with nothing in it is left out.
+								.filter((pill) => pill.id === activeView || (pill.always ? 0 !== counts[pill.id] : (counts[pill.id] ?? 0) > 0))
+								.map((pill) => (
+									<span key={pill.id} className={`view-pill${pill.id === activeView ? ' is-active' : ''}`}>
+										<ButtonInput unstyled type="button" role="tab" aria-selected={pill.id === activeView} title={pill.hint} onClick={() => pickView(pill.id)}>
+											{pill.dot && <i className={`pill-dot is-${pill.dot}`} aria-hidden="true" />}
+											{pill.label}
+											{undefined !== counts[pill.id] && <span className="pill-count">{counts[pill.id]}</span>}
 										</ButtonInput>
-									)}
-								</span>
-							))}
-						{canSaveView && (
-							<ButtonInput type="button" color="dashed" className="pill" onClick={() => setIsNamingView(true)}>
-								+ {__('Save view', 'vulocart')}
-							</ButtonInput>
-						)}
-					</div>
+										{pill.saved && (
+											<ButtonInput unstyled
+												type="button"
+												className="view-pill-remove"
+												aria-label={sprintf(/* translators: %s: view name. */ __('Delete the saved view %s', 'vulocart'), pill.label)}
+												onClick={() => deleteSavedView(pill.label)}
+											>
+												<i className="adminfont-close" aria-hidden="true" />
+											</ButtonInput>
+										)}
+									</span>
+								))}
+							{canSaveView && (
+								<ButtonInput type="button" color="dashed" className="pill" onClick={() => setIsNamingView(true)}>
+									+ {__('Save view', 'vulocart')}
+								</ButtonInput>
+							)}
+						</div>
 
-					<div className="layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
-						<ButtonInput unstyled type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
-							{__('List', 'vulocart')}
-						</ButtonInput>
-						<ButtonInput unstyled type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
-							{__('Grid', 'vulocart')}
-						</ButtonInput>
+						<div className="layout-toggle" role="group" aria-label={__('Layout', 'vulocart')}>
+							<ButtonInput unstyled type="button" aria-pressed={'list' === layout} className={'list' === layout ? 'is-on' : ''} onClick={() => setLayout('list')}>
+								{__('List', 'vulocart')}
+							</ButtonInput>
+							<ButtonInput unstyled type="button" aria-pressed={'grid' === layout} className={'grid' === layout ? 'is-on' : ''} onClick={() => setLayout('grid')}>
+								{__('Grid', 'vulocart')}
+							</ButtonInput>
+						</div>
 					</div>
-				</div>
+				)}
 
 				{'list' === layout ? (
 					<TableCard
@@ -1219,13 +1223,15 @@ export function ProductsList({ status: initialStatus = null }: { status?: string
 					/>
 				) : (
 					<>
-						<TableToolbar
-							search={{
-								value: gridSearch,
-								onChange: (value: string) => searchGrid(value),
-								placeholder: __('Search name or SKU', 'vulocart'),
-							}}
-						/>
+						{0 !== total && (
+							<TableToolbar
+								search={{
+									value: gridSearch,
+									onChange: (value: string) => searchGrid(value),
+									placeholder: __('Search name or SKU', 'vulocart'),
+								}}
+							/>
+						)}
 						{!isLoading && !visibleRows.length && gridSearch && <p className="prod-grid-more">{__('Nothing matches. Try another search.', 'vulocart')}</p>}
 						<ul className={`prod-grid${isLoading ? ' is-loading' : ''}`}>
 							{visibleRows.map((row) => (

@@ -295,6 +295,8 @@ const IssuesList: React.FC<IssuesListProps> = ({
 	]).filter((tab) => 'all' === tab.id || tab.count > 0 || tab.id === currentTabId);
 
 	const isFiltered = 'all' !== activePriority || 'all' !== currentTabId;
+	// Nothing open anywhere: no "All 0" and priorities to pick from.
+	const hasToolbar = loading || isFiltered || tabs.some((tab) => tab.count > 0);
 	const pages = Math.max(1, Math.ceil(rowCount / PER_PAGE));
 	const first = rowCount ? (paged - 1) * PER_PAGE + 1 : 0;
 	const last = Math.min(rowCount, paged * PER_PAGE);
@@ -388,23 +390,25 @@ const IssuesList: React.FC<IssuesListProps> = ({
 
 			<div className={`issues-layout${showDetail ? '' : ' is-single'}`}>
 				<CardComponent className="issue-browser">
-					<header className="issue-toolbar">
-						<div className="page-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
-							{tabs.map((tab) => (
-								<ButtonInput unstyled
-									key={tab.id}
-									type="button"
-									className={tab.id === currentTabId ? 'is-active' : ''}
-									aria-pressed={tab.id === currentTabId}
-									onClick={() => changeTab(tab.id)}
-								>
-									{tab.label}
-									<b>{tab.count}</b>
-								</ButtonInput>
-							))}
-						</div>
-						<PriorityFilter value={activePriority} onChange={changePriority} />
-					</header>
+					{hasToolbar && (
+						<header className="issue-toolbar">
+							<div className="page-tabs" role="group" aria-label={__('Area', 'vulopilot')}>
+								{tabs.map((tab) => (
+									<ButtonInput unstyled
+										key={tab.id}
+										type="button"
+										className={tab.id === currentTabId ? 'is-active' : ''}
+										aria-pressed={tab.id === currentTabId}
+										onClick={() => changeTab(tab.id)}
+									>
+										{tab.label}
+										<b>{tab.count}</b>
+									</ButtonInput>
+								))}
+							</div>
+							<PriorityFilter value={activePriority} onChange={changePriority} />
+						</header>
+					)}
 
 					{body}
 

@@ -106,10 +106,12 @@ const Documentation: React.FC = () => {
 			/>
 
 			<CardComponent>
-				<SearchComponent
-					placeholder={__('Search…', 'dc-woocommerce-multi-vendor')}
-					onChange={(value) => setSearchText(value)}
-				/>
+				{data.length > 0 && (
+					<SearchComponent
+						placeholder={__('Search…', 'dc-woocommerce-multi-vendor')}
+						onChange={(value) => setSearchText(value)}
+					/>
+				)}
 				{filteredDocuments.length === 0 && (
 					<ModuleGuardComponent
 						title={__('No documents found.', 'dc-woocommerce-multi-vendor')}

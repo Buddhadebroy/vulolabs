@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse } from '@zyra/core';
-import { TabsComponent, CardComponent } from '@zyra/components';
+import { TabsComponent, CardComponent, optionsWithItems } from '@zyra/components';
 import type { Priority } from '../../components/Issues/issuesTypes';
 import {
 	FindingSeverity,
@@ -579,6 +579,11 @@ const IssuesSection = ({
 				})),
 			];
 
+	const shownTabs = optionsWithItems(
+		tabs.map((tab) => ({ ...tab, value: tab.id })),
+		activeTab
+	);
+
 	const scannerIdsForTab: Record<string, string[]> = {
 		all: scannerIds,
 		important: importantScannerIds,
@@ -652,15 +657,15 @@ const IssuesSection = ({
 			desc={desc}
 			action={headerAction}
 		>
-			{!content?.toolbarFilters && (
+			{!content?.toolbarFilters && shownTabs.length > 0 && (
 				<TabsComponent
 					className="seo-issues-filter-tabs"
 					activeIndex={Math.max(
-						tabs.findIndex((tab) => tab.id === activeTab),
+						shownTabs.findIndex((tab) => tab.id === activeTab),
 						0
 					)}
-					onTabChange={(index: number) => setActiveTab(tabs[index].id)}
-					tabs={tabs.map((tab) => ({
+					onTabChange={(index: number) => setActiveTab(shownTabs[index].id)}
+					tabs={shownTabs.map((tab) => ({
 						label: sprintf('%1$s (%2$d)', tab.label, tab.count),
 					}))}
 				/>

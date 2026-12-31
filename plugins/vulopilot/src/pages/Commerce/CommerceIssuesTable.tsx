@@ -6,6 +6,7 @@ import {
 	ModuleGuardComponent,
 	SectionComponent,
 	TabsComponent,
+	optionsWithItems,
 } from '@zyra/components';
 import { TableCard } from '@zyra/table';
 import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
@@ -90,7 +91,11 @@ const CommerceIssuesTable = ({
 		checkout: CHECKOUT_SCANNER_IDS,
 		store: STORE_SCANNER_IDS,
 	};
-	const activeIndex = tabs.findIndex((tab) => tab.id === activeTab);
+	const shownTabs = optionsWithItems(
+		tabs.map((tab) => ({ ...tab, value: tab.id })),
+		activeTab
+	);
+	const activeIndex = shownTabs.findIndex((tab) => tab.id === activeTab);
 
 	const activeScannerIds = scannerIdsForTab[activeTab];
 	const tabGroups = activeScannerIds
@@ -138,16 +143,18 @@ const CommerceIssuesTable = ({
 			<ColumnComponent>
 				<div id="woocommerce-issues-table" className="woocommerce-issues-table">
 					<SectionComponent title={__('All WooCommerce Issues', 'vulopilot')} />
-					<TabsComponent
-						activeIndex={Math.max(activeIndex, 0)}
-						onTabChange={(index: number) => {
-							onTabChange(tabs[index].id);
-							setPaged(1);
-						}}
-						tabs={tabs.map((tab) => ({
-							label: sprintf('%1$s (%2$d)', tab.label, tab.count),
-						}))}
-					/>
+					{shownTabs.length > 0 && (
+						<TabsComponent
+							activeIndex={Math.max(activeIndex, 0)}
+							onTabChange={(index: number) => {
+								onTabChange(shownTabs[index].id);
+								setPaged(1);
+							}}
+							tabs={shownTabs.map((tab) => ({
+								label: sprintf('%1$s (%2$d)', tab.label, tab.count),
+							}))}
+						/>
+					)}
 				</div>
 			</ColumnComponent>
 
