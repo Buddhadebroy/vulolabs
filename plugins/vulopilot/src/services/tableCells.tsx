@@ -49,28 +49,35 @@ const PAGE_KINDS: Record<string, EntityCellTile> = {
 
 export const pageKindTile = (kind: string): EntityCellTile => PAGE_KINDS[kind] ?? PAGE_KINDS.page;
 
-/** A 0-100 score as a small ring, green from `good` and orange from `fair` up. */
+/** A 0-100 score as a small ring, green from `good` and orange from `fair` up; `caption` names it under the ring. */
 export const ScoreCell = ({
 	score,
 	good = 70,
 	fair = 40,
+	caption,
 }: {
 	score?: number | null;
 	good?: number;
 	fair?: number;
+	caption?: ReactNode;
 }) => {
-	if (null === score || undefined === score) {
+	const isMissing = null === score || undefined === score;
+
+	if (isMissing && !caption) {
 		return <QuietText>–</QuietText>;
 	}
+
+	const color = isMissing ? 'gray' : score >= good ? 'green' : score >= fair ? 'orange' : 'red';
 
 	return (
 		<ChartComponent
 			type="ring"
 			height={42}
-			color={COLOR_PALETTE[score >= good ? 'green' : score >= fair ? 'orange' : 'red']}
+			color={COLOR_PALETTE[color]}
 			dataKey="score"
-			data={[{ score }]}
-			centerLabel={score}
+			data={[{ score: score ?? 0 }]}
+			centerLabel={isMissing ? '–' : score}
+			caption={caption}
 		/>
 	);
 };

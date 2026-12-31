@@ -1,12 +1,14 @@
 /* global vulopilotAppLocalizer */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { __, sprintf } from '@wordpress/i18n';
+import type { ReactNode } from 'react';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, scrollToId, sendApiResponse } from '@zyra/core';
 import {
 	BadgeComponent,
 	CardComponent,
 	ColumnComponent,
 	ContainerComponent,
+	EntityCellComponent,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
 	NoticeManager,
@@ -16,6 +18,7 @@ import { MultiCheckboxInput, SelectInput, TextInput } from '@zyra/inputs';
 import { TableCard } from '@zyra/table';
 import { useSetting } from '../../../contexts/SettingContext';
 import './SeoTitlesPanel.scss';
+import { pageKindTile } from '../../../services/tableCells';
 import { columns, tableRows } from '../../../services/tableColumns';
 
 type BadgeClass = 'green' | 'info' | 'red';
@@ -27,7 +30,6 @@ interface ContextConfig {
 	icon: string;
 	label: string;
 	/** Real zyra palette color name for this row's own content-type badge. */
-	badgeColor: string;
 	/** Real, one-line explanation of which real frontend pages this template applies to. */
 	description: string;
 	urlExample: string;
@@ -62,6 +64,26 @@ const VARIABLES: Array<{ token: string; label: string }> = [
 	{ token: '%author_name%', label: __('Author name', 'vulopilot') },
 	{ token: '%sep%', label: __('Separator (e.g. | – -)', 'vulopilot') },
 ];
+
+/** The short names the table uses; the site's own two are longer in the picker above. */
+const VARIABLE_NAMES: Record<string, string> = {
+	...Object.fromEntries(VARIABLES.map(({ token, label }) => [token, label])),
+	'%site_title%': __('Site title', 'vulopilot'),
+	'%site_description%': __('Site description', 'vulopilot'),
+};
+
+/** A format as its parts: every piece of text or variable is a chip, with the separator between them. */
+const formatParts = (template: string, separator: string): { text: ReactNode }[] =>
+	template
+		.split('%sep%')
+		.map((part) =>
+			part.trim().replace(/%([a-z_]+)%/g, (token) => VARIABLE_NAMES[token] ?? token)
+		)
+		.filter(Boolean)
+		.flatMap((text, index) => [
+			...(index > 0 ? [{ text: separator }] : []),
+			{ text: <BadgeComponent color="gray" text={text} /> },
+		]);
 
 /** Real, fixed separator characters this field offers. */
 const SEPARATOR_OPTIONS: Array<{ value: string; label: string; char: string }> = [
@@ -159,7 +181,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_home',
 				icon: 'web-page-website pink',
 				label: __('Homepage', 'vulopilot'),
-				badgeColor: 'pink',
 				description: __('Used on your site\'s front page.', 'vulopilot'),
 				urlExample: `${siteUrl}/`,
 				vars: { site_title: siteTitle, site_description: siteDescription },
@@ -171,7 +192,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_post',
 				icon: 'document blue',
 				label: __('Blog Post', 'vulopilot'),
-				badgeColor: 'blue',
 				description: __('Used on individual blog post pages.', 'vulopilot'),
 				urlExample: `${siteUrl}/blog/sample-post`,
 				vars: { site_title: siteTitle, site_description: siteDescription, post_title: __('Sample Post Title', 'vulopilot') },
@@ -183,7 +203,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_page',
 				icon: 'document violet',
 				label: __('Page', 'vulopilot'),
-				badgeColor: 'violet',
 				description: __('Used on standard (non-post) pages.', 'vulopilot'),
 				urlExample: `${siteUrl}/sample-page`,
 				vars: { site_title: siteTitle, site_description: siteDescription, page_title: __('Sample Page Title', 'vulopilot') },
@@ -195,7 +214,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_category',
 				icon: 'module orange',
 				label: __('Category', 'vulopilot'),
-				badgeColor: 'orange',
 				description: __('Used on category archive pages.', 'vulopilot'),
 				urlExample: `${siteUrl}/category/sample`,
 				vars: { site_title: siteTitle, site_description: siteDescription, category_title: __('Sample Category', 'vulopilot') },
@@ -207,7 +225,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_tag',
 				icon: 'link teal',
 				label: __('Tag', 'vulopilot'),
-				badgeColor: 'teal',
 				description: __('Used on tag archive pages.', 'vulopilot'),
 				urlExample: `${siteUrl}/tag/sample`,
 				vars: { site_title: siteTitle, site_description: siteDescription, tag_title: __('Sample Tag', 'vulopilot') },
@@ -219,7 +236,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_search',
 				icon: 'search cyan',
 				label: __('Search Results', 'vulopilot'),
-				badgeColor: 'cyan',
 				description: __('Used on internal site search results pages.', 'vulopilot'),
 				urlExample: `${siteUrl}/?s=sample+search`,
 				vars: { site_title: siteTitle, site_description: siteDescription, search_term: __('sample search', 'vulopilot') },
@@ -231,7 +247,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_archive',
 				icon: 'analytics green',
 				label: __('Archive', 'vulopilot'),
-				badgeColor: 'green',
 				description: __('Used on date-based and other archive pages.', 'vulopilot'),
 				urlExample: `${siteUrl}/${archiveDatePath}`,
 				vars: { site_title: siteTitle, site_description: siteDescription, archive_title: archiveLabel },
@@ -243,7 +258,6 @@ const SeoTitlesPanel = () => {
 				descriptionTemplateKey: 'description_format_author',
 				icon: 'users yellow',
 				label: __('Author Archive', 'vulopilot'),
-				badgeColor: 'yellow',
 				description: __('Used on author archive pages.', 'vulopilot'),
 				urlExample: `${siteUrl}/author/sample-author`,
 				vars: { site_title: siteTitle, site_description: siteDescription, author_name: __('Sample Author', 'vulopilot') },
@@ -414,15 +428,15 @@ const SeoTitlesPanel = () => {
 			{'enabled' === enabled && (
 			<ContainerComponent>
 				<ColumnComponent grid={8}>
-					<CardComponent
+					<TableCard
+						variant="framed"
 						title={__('Title & Description Format Templates', 'vulopilot')}
-						titleIcon="setting"
-						desc={__(
+						description={__(
 							'Customize title and description formats using the dynamic variables below.',
 							'vulopilot'
 						)}
-						action={
-							<div className="site-identity-separator-action">
+						headerAction={
+							<>
 								<label htmlFor="title-separator-input">
 									{__('Separator', 'vulopilot')}
 								</label>
@@ -433,7 +447,7 @@ const SeoTitlesPanel = () => {
 										SEPARATOR_OPTIONS.find((option) => option.char === separator)?.value ??
 										'pipe'
 									}
-									size={15}
+									size={10}
 									options={SEPARATOR_OPTIONS}
 									isClearable={false}
 									onChange={(value) => {
@@ -443,74 +457,63 @@ const SeoTitlesPanel = () => {
 										handleSeparatorChange(char);
 									}}
 								/>
-							</div>
+							</>
 						}
-					>
-						{/* One real row per context - just this row's own content-type icon/label. */}
-						<TableCard
-							showMenu={false}
-							hideHeader={true}
-							variant="transparent"
-							headers={columns({
-								preview: {
-									label: __('Format', 'vulopilot'),
-									width: '80%',
-									render: (row: PreviewRow) => (
-										<div className="info-item-wrapper">
-											<div className='info-item '>
-												<div className="details-wrapper">
-													<div className="avatar"><i className={`adminfont-${row.icon}`}></i></div>
-													<div className='details'>
-														<div className='name'>
-															{toBreadcrumb(row.urlExample)}
-															<BadgeComponent color={row.badgeColor} text={row.label} />
-														</div>
-														<div className="desc">
-															{row.resolvedTitle || __('(Empty - add a title format)', 'vulopilot')}
-														</div>
-														<div className="desc">
-															{templateValues[row.templateKey] || ''}
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									),
-								},
-								action: {
-									label: __('Action', 'vulopilot'),
-									type: 'action',
-									actions: [
-										{
-											type: 'button',
-											label: (row) =>
-												(row as unknown as PreviewRow).key === editingKey
-													? __('Editing', 'vulopilot')
-													: __('Edit', 'vulopilot'),
-											color: (row) =>
-												(row as unknown as PreviewRow).key === editingKey
-													? 'text-green'
-													: 'text-primary',
-											icon: (row) =>
-												(row as unknown as PreviewRow).key === editingKey
-													? 'eye'
-													: 'edit',
-											onClick: (row) =>
-												handleEditRow((row as unknown as PreviewRow).key),
-										},
-									],
-								},
-							})}
-							rows={tableRows(previewRows)}
-							ids={previewRows.map((row) => row.key)}
-							totalRows={previewRows.length}
-							isLoading={false}
-							activeRowId={editingKey ?? undefined}
-							onRowClick={(row: Record<string, unknown>) =>
-								handleEditRow((row as unknown as PreviewRow).key)
-							}
-						/>
-					</CardComponent>
+						showMenu={false}
+						labels={{
+							ofTotal: (total: number) =>
+								sprintf(
+									/* translators: %d: number of title formats. */
+									_n('of %d format', 'of %d formats', total, 'vulopilot'),
+									total
+								),
+						}}
+						headers={columns<PreviewRow>({
+							preview: {
+								label: __('Format', 'vulopilot'),
+								render: (row) => (
+									<EntityCellComponent
+										tile={pageKindTile('home' === row.key ? 'homepage' : row.key)}
+										title={row.label}
+										note={toBreadcrumb(row.urlExample)}
+										summary={
+											row.resolvedTitle ||
+											__('(Empty - add a title format)', 'vulopilot')
+										}
+										details={formatParts(
+											templateValues[row.templateKey] ?? '',
+											separator
+										)}
+									/>
+								),
+							},
+							action: {
+								label: __('Action', 'vulopilot'),
+								type: 'action',
+								align: 'end',
+								flex: '0 0 7rem',
+								actions: [
+									{
+										type: 'button',
+										label: (row) =>
+											row.key === editingKey
+												? __('Editing', 'vulopilot')
+												: __('Edit', 'vulopilot'),
+										color: (row) => (row.key === editingKey ? 'primary' : 'text-primary'),
+										onClick: (row) => handleEditRow(row.key),
+									},
+								],
+							},
+						})}
+						rows={tableRows(previewRows)}
+						ids={previewRows.map((row) => row.key)}
+						totalRows={previewRows.length}
+						isLoading={false}
+						activeRowId={editingKey ?? undefined}
+						onRowClick={(row: Record<string, unknown>) =>
+							handleEditRow((row as unknown as PreviewRow).key)
+						}
+					/>
 				</ColumnComponent>
 
 				<ColumnComponent grid={4}>

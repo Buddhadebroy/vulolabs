@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { scrollToId } from '@zyra/core';
 import {
 	ColumnComponent,
+	EntityCellComponent,
 	ModuleGuardComponent,
 	SectionComponent,
 	TabsComponent,
@@ -13,7 +14,6 @@ import IssueDetailPanel from '../../components/Issues/IssueDetailPanel';
 import {
 	CATEGORY_LABELS,
 	formatAffected,
-	issueIconFor,
 } from '../../components/Issues/issuesTypes';
 import type { FindingGroup } from '../../components/Issues/issuesTypes';
 import {
@@ -21,6 +21,7 @@ import {
 	CHECKOUT_SCANNER_IDS,
 	STORE_SCANNER_IDS,
 } from './CommerceTab.constants';
+import { SeverityPill, isSevere } from '../../services/tableCells';
 import { columns, tableRows } from '../../services/tableColumns';
 
 const PER_PAGE = 10;
@@ -29,6 +30,17 @@ const sumGroupCounts = (groups: FindingGroup[], scannerIds: string[]): number =>
 	groups
 		.filter((group) => scannerIds.includes(group.scanner_id))
 		.reduce((total, group) => total + group.count, 0);
+
+/** What part of the shop the issue is about: the checkout, the store itself or its products. */
+const issueTileIcon = (scannerId: string): string => {
+	if (CHECKOUT_SCANNER_IDS.includes(scannerId)) {
+		return 'credit-card';
+	}
+
+	return STORE_SCANNER_IDS.includes(scannerId) ? 'storefront' : 'bundle';
+};
+
+const shorten = (text: string): string => (text.length > 80 ? `${text.slice(0, 80)}…` : text);
 
 export type CommerceIssueTab =
 	| 'all'
@@ -141,18 +153,18 @@ const CommerceIssuesTable = ({
 	return (
 		<>
 			<ColumnComponent>
-				<div id="woocommerce-issues-table" className="woocommerce-issues-table">
-					<SectionComponent title={__('All WooCommerce Issues', 'vulopilot')} />
+				<div id="woocommerce-issues-table">
+					<SectionComponent variant="list" title={__('All WooCommerce Issues', 'vulopilot')} />
 					{shownTabs.length > 0 && (
 						<TabsComponent
+							variant="line"
+							moreLabel={__('More', 'vulopilot')}
 							activeIndex={Math.max(activeIndex, 0)}
 							onTabChange={(index: number) => {
 								onTabChange(shownTabs[index].id);
 								setPaged(1);
 							}}
-							tabs={shownTabs.map((tab) => ({
-								label: sprintf('%1$s (%2$d)', tab.label, tab.count),
-							}))}
+							tabs={shownTabs.map(({ label, count }) => ({ label, count }))}
 						/>
 					)}
 				</div>
@@ -170,71 +182,67 @@ const CommerceIssuesTable = ({
 					/>
 				) : (
 					<TableCard
+						variant="framed"
 						showMenu={false}
-						hideHeader={true}
-						variant="transparent"
 						activeRowId={selectedGroup?.scanner_id}
 						onRowClick={(row: Record<string, unknown>) => {
 							handleSelectGroup(row as unknown as FindingGroup);
 						}}
-						headers={columns({
+						labels={{
+							ofTotal: (total: number) =>
+								sprintf(
+									/* translators: %d: number of issues. */
+									_n('of %d issue', 'of %d issues', total, 'vulopilot'),
+									total
+								),
+						}}
+						headers={columns<FindingGroup>({
 							issue: {
 								key: 'label',
-								type: 'info',
 								label: __('Issue', 'vulopilot'),
-								width: '65%',
-								iconKey: 'issueIcon',
-								descriptionKey: 'descriptionText',
-								badgesKey: 'issueBadges',
+								render: (row) => (
+									<EntityCellComponent
+										tile={{
+											icon: issueTileIcon(row.scanner_id),
+											color: isSevere(row.severity) ? 'red' : undefined,
+										}}
+										title={row.label}
+										badges={<SeverityPill severity={row.severity} />}
+										separator="dots"
+										details={[
+											CATEGORY_LABELS[row.category] ?? row.category,
+											shorten(row.sample?.description ?? ''),
+										]
+											.filter(Boolean)
+											.map((text) => ({ text }))}
+									/>
+								),
 							},
 							affected: {
 								label: __('Affected', 'vulopilot'),
-								render: (row: FindingGroup) =>
-									formatAffected(row.count, row.object_type),
+								flex: '0 0 9rem',
+								render: (row) => formatAffected(row.count, row.object_type),
 							},
 							action: {
 								label: __('Action', 'vulopilot'),
 								type: 'action',
+								align: 'end',
+								flex: '0 0 9rem',
 								actions: [
 									{
 										type: 'button',
 										label: (row) =>
-											(row as unknown as FindingGroup).scanner_id ===
-											selectedGroup?.scanner_id
+											row.scanner_id === selectedGroup?.scanner_id
 												? __('Showing', 'vulopilot')
 												: __('More Details', 'vulopilot'),
 										color: (row) =>
-											(row as unknown as FindingGroup).scanner_id ===
-											selectedGroup?.scanner_id
-												? 'text-green'
-												: 'text-primary',
-										icon: (row) =>
-											(row as unknown as FindingGroup).scanner_id ===
-											selectedGroup?.scanner_id
-												? 'eye'
-												: 'pagination-next-arrow',
-										onClick: (row) => {
-											handleSelectGroup(row as unknown as FindingGroup);
-										},
+											row.scanner_id === selectedGroup?.scanner_id ? 'primary' : 'text-primary',
+										onClick: handleSelectGroup,
 									},
 								],
 							},
 						})}
-						rows={tableRows(pageRows.map((row) => ({
-							...row,
-							issueIcon: issueIconFor(row.category, row.scanner_id),
-							descriptionText:
-								(row.sample?.description?.length ?? 0) > 80
-									? `${row.sample?.description?.slice(0, 80)}...`
-									: row.sample?.description || '',
-							issueBadges: [
-								{
-									text: CATEGORY_LABELS[row.category] ?? row.category,
-									color: 'blue',
-								},
-								{ text: row.severity, color: `badge-${row.severity}` },
-							],
-						})))}
+						rows={tableRows(pageRows)}
 						ids={pageRows.map((row) => row.scanner_id)}
 						totalRows={tabGroups.length}
 						isLoading={false}

@@ -1,15 +1,4 @@
 @use '../../components/config' as *;
-@mixin vulopilot-rating-colors {
-	&.good {
-		color: $color-success;
-	}
-	&.needs-improvement {
-		color: $color-orange;
-	}
-	&.poor {
-		color: $color-error;
-	}
-}
 .performance-quick-action-spinner {
 	animation: vulopilot-performance-spin 1s linear infinite;
 }
@@ -19,22 +8,6 @@
 	}
 	to {
 		transform: rotate(360deg);
-	}
-}
-.page-speed-score-ring-value {
-	font-weight: 700;
-	font-size: 0.8125rem;
-	&.good {
-		color: $color-success;
-	}
-	&.needs-improvement {
-		color: $color-orange;
-	}
-	&.poor {
-		color: $color-error;
-	}
-	&.unknown {
-		color: $sub-text-color;
 	}
 }
 .page-speed-cwv-dots {

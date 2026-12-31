@@ -26,7 +26,6 @@ interface StructuredDataSectionProps {
 	};
 }
 
-/** Per real schema.org @type icon - purely cosmetic, every value here is a real. */
 /** Same 5 schema-related scanners IssuesSection.tsx's own "Schema Problems" table reads. */
 const SCHEMA_ISSUE_SCANNER_IDS = [
 	'schema',
@@ -49,14 +48,15 @@ const getIssueLink = (page: SchemaCoveragePage, finding: RawFinding): string => 
 
 const normalizeUrl = (url: string): string => url.replace(/\/+$/, '');
 
+/** Per schema.org @type: only how the row looks. */
 const TYPE_ICONS: Record<string, string> = {
-	Organization: 'shield',
-	WebSite: 'link',
-	Product: 'product',
+	Organization: 'category',
+	WebSite: 'global-community',
+	Product: 'bundle',
 	LocalBusiness: 'location',
-	BreadcrumbList: 'category',
+	BreadcrumbList: 'folder-open',
 };
-const getTypeIcon = (type: string): string => TYPE_ICONS[type] ?? 'attachment';
+const getTypeIcon = (type: string): string => TYPE_ICONS[type] ?? 'document';
 
 /** Three-tier status per row, computed from the `found_on` and `problems` numbers the table shows. */
 type CoverageStatus = 'good' | 'check' | 'problems';
@@ -205,7 +205,7 @@ const StructuredDataSection = ({ coverage }: StructuredDataSectionProps) => {
 											? __('Showing', 'vulopilot')
 											: __('More Details', 'vulopilot'),
 									color: (row) =>
-										row.type === selectedRow?.type ? 'primary' : '',
+										row.type === selectedRow?.type ? 'primary' : 'text-primary',
 									// The panel is never closed - clicking the row already showing just keeps it open.
 									onClick: handleSelectRow,
 								},

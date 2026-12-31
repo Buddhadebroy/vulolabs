@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, sendApiResponse } from '@zyra/core';
 import {
+	BadgeComponent,
 	CardComponent,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
@@ -10,8 +11,10 @@ import {
 	NoticeManager
 } from '@zyra/components';
 import { ButtonInput, MultiCheckboxInput, TextAreaInput } from '@zyra/inputs';
+import { PlainTable } from '@zyra/table';
 import { useSetting } from '../../../contexts/SettingContext';
 import { formatWpDate } from '../../../services/formatWpDate';
+import { QuietText } from '../../../services/tableCells';
 import './IndexNowPanel.scss';
 
 interface HistoryRow {
@@ -263,27 +266,35 @@ const IndexNowPanel = () => {
 				{history.length === 0 ? (
 					<div className="desc">{__('No submissions yet.', 'vulopilot')}</div>
 				) : (
-					<table className="vulopilot-indexnow-history">
-						<thead>
-							<tr>
-								<th>{__('Time', 'vulopilot')}</th>
-								<th>{__('URL', 'vulopilot')}</th>
-								<th>{__('Response', 'vulopilot')}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{history.map((row) => (
-								<tr key={row.id}>
-									<td>{formatWpDate(row.created_at)}</td>
-									<td>{row.url}</td>
-									<td>
-										{row.response_code ?? __('error', 'vulopilot')}{' '}
-										{row.response_status}
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
+					<PlainTable
+						columns={[
+							{
+								key: 'created_at',
+								label: __('Time', 'vulopilot'),
+								width: '20%',
+								noWrap: true,
+								render: (row: HistoryRow) => (
+									<QuietText>{formatWpDate(row.created_at)}</QuietText>
+								),
+							},
+							{ key: 'url', label: __('URL', 'vulopilot'), isPrimary: true },
+							{
+								key: 'response',
+								label: __('Response', 'vulopilot'),
+								align: 'end',
+								noWrap: true,
+								render: (row: HistoryRow) => (
+									<BadgeComponent
+										variant="dot"
+										color={'success' === row.response_status ? 'green' : 'red'}
+										text={`${row.response_code ?? __('error', 'vulopilot')} ${row.response_status}`}
+									/>
+								),
+							},
+						]}
+						rows={history}
+						rowKey={(row: HistoryRow) => row.id}
+					/>
 				)}
 			</CardComponent>
 		</>

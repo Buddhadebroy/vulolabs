@@ -3,18 +3,6 @@
 	display: flex;
 	gap: 0.625rem;
 }
-.recent-reports-row-period-label {
-	margin: 0;
-	font-size: 0.6875rem;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.03em;
-	color: $sub-text-color;
-}
-.recent-reports-row-period-value {
-	margin: 0.125rem 0 0;
-	font-size: 0.8125rem;
-}
 .reports-schedules-list {
 	display: flex;
 	flex-direction: column;

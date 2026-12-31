@@ -1,15 +1,14 @@
 /* global vulopilotAppLocalizer */
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, sendApiResponse } from '@zyra/core';
 import {
 	BadgeComponent,
 	CardComponent,
+	EntityCellComponent,
 	ModuleGuardComponent,
-	NoticeComponent,
 	NoticeManager,
 	PopupComponent,
-	TypographyComponent,
 	ContainerComponent,
 	ConfirmPopupComponent,
 } from '@zyra/components';
@@ -18,7 +17,7 @@ import { TableCard } from '@zyra/table';
 import { useApiList } from '../../services/useApiList';
 import { formatWpDate } from '../../services/formatWpDate';
 import './ProtectMySite.scss';
-import { columns } from '../../services/tableColumns';
+import { columns, tableRows } from '../../services/tableColumns';
 import type { QueryProps } from '@zyra/table';
 
 interface BackupRow {
@@ -38,18 +37,11 @@ interface BackupRow {
 	created_at: string;
 }
 
-const STATUS_BADGE: Record<string, { text: string; className: string }> = {
-	queued: { text: __('Queued', 'vulopilot'), className: 'indigo' },
-	running: { text: __('Running', 'vulopilot'), className: 'orange' },
-	completed: { text: __('Completed', 'vulopilot'), className: 'green' },
-	failed: { text: __('Failed', 'vulopilot'), className: 'red' },
-};
-
-const STATUS_ICON: Record<string, string> = {
-	queued: 'clock',
-	running: 'update',
-	completed: 'check',
-	failed: 'error',
+const STATUS_BADGE: Record<string, { text: string; color: string }> = {
+	queued: { text: __('Queued', 'vulopilot'), color: 'indigo' },
+	running: { text: __('Running', 'vulopilot'), color: 'orange' },
+	completed: { text: __('Completed', 'vulopilot'), color: 'green' },
+	failed: { text: __('Failed', 'vulopilot'), color: 'red' },
 };
 
 /** Real HH:MM:SS between two real timestamps. */
@@ -97,6 +89,14 @@ const statusSubtext = (row: BackupRow): string | null => {
 	return null;
 };
 
+/** Only a finished backup whose file is still here can be downloaded or put back. */
+const isRestorable = (row: BackupRow): boolean => 'completed' === row.status && row.has_file;
+
+const BACKUPS_DESC = __(
+	'Real database + file archives, always stored on this server - also uploaded to Amazon S3/Google Drive if you set a remote destination in Settings.',
+	'vulopilot'
+);
+
 const TRIGGER_LABEL: Record<string, string> = {
 	manual: __('Manual', 'vulopilot'),
 	scheduled: __('Scheduled', 'vulopilot'),
@@ -108,46 +108,13 @@ const DESTINATION_PROVIDER_LABEL: Record<string, string> = {
 	google_drive: __('Google Drive', 'vulopilot'),
 };
 
-/** A real remote destination's own upload badge - `null` for a `'local'` row. */
-const destinationBadge = (
-	row: BackupRow
-): { text: string; className: string } | null => {
-	if ('local' === row.destination || !row.destination) {
-		return null;
-	}
-
-	const provider = DESTINATION_PROVIDER_LABEL[row.destination] ?? row.destination;
-
-	switch (row.destination_status) {
-		case 'uploading':
-			return {
-				/* translators: %s: real remote storage provider name. */
-				text: sprintf(__('Uploading to %s…', 'vulopilot'), provider),
-				className: 'orange',
-			};
-		case 'uploaded':
-			return {
-				/* translators: %s: real remote storage provider name. */
-				text: sprintf(__('Uploaded to %s', 'vulopilot'), provider),
-				className: 'green',
-			};
-		case 'failed':
-			return {
-				/* translators: %s: real remote storage provider name. */
-				text: sprintf(__('%s upload failed', 'vulopilot'), provider),
-				className: 'red',
-			};
-		case 'skipped_not_configured':
-			return {
-				/* translators: %s: real remote storage provider name. */
-				text: sprintf(__('%s not configured', 'vulopilot'), provider),
-				className: 'yellow',
-			};
-		default:
-			return { text: provider, className: 'indigo' };
-	}
+/** How the upload to a remote destination went; a backup kept on this server has none. */
+const DESTINATION_STATUS: Record<string, { text: string; color: string }> = {
+	uploading: { text: __('Uploading…', 'vulopilot'), color: 'orange' },
+	uploaded: { text: __('Uploaded', 'vulopilot'), color: 'green' },
+	failed: { text: __('Upload failed', 'vulopilot'), color: 'red' },
+	skipped_not_configured: { text: __('Not configured', 'vulopilot'), color: 'warning' },
 };
-
 
 /** Real file size, human-scaled. */
 const formatFileSize = (bytes: number | null): string => {
@@ -391,23 +358,16 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 	return (
 		<>
 		<ContainerComponent>
-			<CardComponent
-				title={__('Backups', 'vulopilot')}
-				titleIcon="cloud-upload"
-				desc={__(
-					'Real database + file archives, always stored on this server - also uploaded to Amazon S3/Google Drive if you set a remote destination in Settings.',
-					'vulopilot'
-				)}
-				isLoading={isLoading || undefined}
-			>
-				{!isLoading && 0 === data.length ? (
+			{!isLoading && 0 === data.length ? (
+				<CardComponent
+					title={__('Backups', 'vulopilot')}
+					titleIcon="cloud-upload"
+					desc={BACKUPS_DESC}
+				>
 					<ModuleGuardComponent
 						icon="cloud-upload"
 						title={__('No backups yet', 'vulopilot')}
-						desc={__(
-							'Create one to get started.',
-							'vulopilot'
-						)}
+						desc={__('Create one to get started.', 'vulopilot')}
 						buttonText={
 							isCreating
 								? __('Starting…', 'vulopilot')
@@ -415,206 +375,169 @@ const BackupsTab = forwardRef<BackupsTabHandle, BackupsTabProps>(({
 						}
 						onButtonClick={isCreating ? undefined : handleCreate}
 					/>
-				) : (
-					<TableCard
-						showMenu={false}
-						hideHeader={true}
-						variant="transparent"
-						search={{
-							placeholder: __('Search backups…', 'vulopilot'),
-						}}
-						filtersBeforeSearch
-						// Real toolbar order - puts "Create Backup Now" after the search box instead of up in the card's own header.
-						buttonActions={[
-							{
-								label: isCreating
-									? __('Starting…', 'vulopilot')
-									: __('Create Backup Now', 'vulopilot'),
-								icon: isCreating ? 'update' : 'cloud-upload',
-								color: 'primary',
-								onClick: () => {
-									if (!isCreating) {
-										handleCreate();
-									}
-								},
+				</CardComponent>
+			) : (
+				<TableCard
+					variant="framed"
+					title={__('Backups', 'vulopilot')}
+					description={BACKUPS_DESC}
+					showMenu={false}
+					search={{
+						placeholder: __('Search backups…', 'vulopilot'),
+					}}
+					buttonActions={[
+						{
+							label: isCreating
+								? __('Starting…', 'vulopilot')
+								: __('Create Backup Now', 'vulopilot'),
+							icon: isCreating ? 'update' : 'cloud-upload',
+							color: 'primary',
+							onClick: () => {
+								if (!isCreating) {
+									handleCreate();
+								}
 							},
-						]}
-						filters={[
-							{
-								key: 'trigger_type',
-								label: __('Trigger', 'vulopilot'),
-								type: 'select',
-								size: 10,
-								options: triggerFilterOptions,
-							},
-							{
-								key: 'status',
-								label: __('Status', 'vulopilot'),
-								type: 'select',
-								size: 10,
-								options: statusFilterOptions,
-							},
-							{
-								key: 'destination',
-								label: __('Destination', 'vulopilot'),
-								type: 'select',
-								size: 10,
-								options: destinationFilterOptions,
-							},
-						]}
-						onQueryUpdate={(query: QueryProps) => {
-							setSearchValue(query.searchValue ?? '');
-							// Single-choice filters: each value is one string.
-							setTriggerFilter((query.filter?.trigger_type as string) ?? '');
-							setStatusFilter((query.filter?.status as string) ?? '');
-							setDestinationFilter((query.filter?.destination as string) ?? '');
-						}}
-						headers={columns({
-							date: {
-								label: __('Date', 'vulopilot'),
-								type: 'info',
-								key: 'formattedDate',
-								descriptionKey: 'rowDescriptions',
-								iconKey: 'rowIcon',
-								badgesKey: 'rowBadges',
-								width: "60%",
-							},
-							destination: {
-								label: __('Destination', 'vulopilot'),
-								render: (row: BackupRow) => {
-									const destBadge = destinationBadge(row);
+						},
+					]}
+					filters={[
+						{
+							key: 'trigger_type',
+							label: __('Trigger', 'vulopilot'),
+							type: 'select',
+							size: 10,
+							options: triggerFilterOptions,
+						},
+						{
+							key: 'status',
+							label: __('Status', 'vulopilot'),
+							type: 'select',
+							size: 10,
+							options: statusFilterOptions,
+						},
+						{
+							key: 'destination',
+							label: __('Destination', 'vulopilot'),
+							type: 'select',
+							size: 10,
+							options: destinationFilterOptions,
+						},
+					]}
+					onQueryUpdate={(query: QueryProps) => {
+						setSearchValue(query.searchValue ?? '');
+						// Single-choice filters: each value is one string.
+						setTriggerFilter((query.filter?.trigger_type as string) ?? '');
+						setStatusFilter((query.filter?.status as string) ?? '');
+						setDestinationFilter((query.filter?.destination as string) ?? '');
+					}}
+					labels={{
+						ofTotal: (total: number) =>
+							sprintf(
+								/* translators: %d: number of backups. */
+								_n('of %d backup', 'of %d backups', total, 'vulopilot'),
+								total
+							),
+					}}
+					headers={columns<BackupRow>({
+						date: {
+							label: __('Date', 'vulopilot'),
+							flex: '1.6 1 0',
+							render: (row) => {
+								const status = STATUS_BADGE[row.status] ?? STATUS_BADGE.queued;
+								const isFailed = 'failed' === row.status;
 
-									return destBadge ? (
-										<>
-										<span className="file-size">
+								return (
+									<EntityCellComponent
+										tile={{ icon: 'database', color: isFailed ? 'red' : undefined }}
+										title={formatWpDate(row.created_at)}
+										badges={
 											<BadgeComponent
-												color={destBadge.className}
-												text={destBadge.text}
+												variant="dot"
+												color={status.color}
+												text={status.text}
 											/>
-											{formatFileSize(row.file_size)}
-											{'failed' === row.destination_status &&
-												row.destination_error && (
-													<NoticeComponent
-														type="error"
-														displayPosition="inline"
-														message={row.destination_error}
-													/>
-												)}
-												</span>
-										</>
-									) : (
-										<span className="file-size-wrapper">
-											<TypographyComponent variant={'h6'} >{__('Local', 'vulopilot')}</TypographyComponent>
-											<div className='file-size'>{formatFileSize(row.file_size)}</div>
-										</span>
-									);
+										}
+										separator="dots"
+										details={[
+											TRIGGER_LABEL[row.trigger_type] ?? row.trigger_type,
+											statusSubtext(row),
+											isFailed ? row.error_message : null,
+										]
+											.filter(Boolean)
+											.map((text) => ({ text }))}
+									/>
+								);
+							},
+						},
+						destination: {
+							label: __('Destination', 'vulopilot'),
+							render: (row) => {
+								const upload = DESTINATION_STATUS[row.destination_status ?? ''];
+
+								return (
+									<EntityCellComponent
+										title={
+											DESTINATION_PROVIDER_LABEL[row.destination] ??
+											__('Local', 'vulopilot')
+										}
+										badges={
+											upload && (
+												<BadgeComponent
+													variant="dot"
+													color={upload.color}
+													text={upload.text}
+												/>
+											)
+										}
+										summary={
+											'failed' === row.destination_status &&
+											row.destination_error
+										}
+										details={[{ text: formatFileSize(row.file_size) }]}
+									/>
+								);
+							},
+						},
+						action: {
+							label: __('Action', 'vulopilot'),
+							type: 'action',
+							align: 'end',
+							flex: '0 0 13.5rem',
+							actions: [
+								{
+									label: __('Download', 'vulopilot'),
+									icon: 'download',
+									hidden: (row) => !isRestorable(row),
+									onClick: handleDownload,
 								},
-							},
-							action: {
-								label: __('Action', 'vulopilot'),
-								// Button actions, not icon-only/badges.
-								type: 'action',
-								actions: [
-									{
-										label: __('Download', 'vulopilot'),
-										type: 'button',
-										icon: 'download',
-										color: 'text-green',
-										hidden: (row) =>
-											!(
-												'completed' ===
-													(row as unknown as BackupRow)?.status &&
-												(row as unknown as BackupRow)?.has_file
-											),
-										onClick: (row) =>
-											handleDownload(row as unknown as BackupRow),
+								{
+									label: (row) =>
+										busyId === row.id
+											? __('Deleting…', 'vulopilot')
+											: __('Delete', 'vulopilot'),
+									icon: (row) => (busyId === row.id ? 'update' : 'delete'),
+									onClick: (row) => {
+										if (busyId !== row.id) {
+											handleDelete(row);
+										}
 									},
-									{
-										label: __('Restore', 'vulopilot'),
-										type: 'button',
-										color: 'text-blue',
-										icon: 'undo',
-										hidden: (row) =>
-											!(
-												'completed' ===
-													(row as unknown as BackupRow)?.status &&
-												(row as unknown as BackupRow)?.has_file
-											),
-										onClick: (row) =>
-											setRestoreTarget(row as unknown as BackupRow),
-									},
-									{
-										label: (row) =>
-											busyId === (row as unknown as BackupRow)?.id
-												? __('Deleting…', 'vulopilot')
-												: __('Delete', 'vulopilot'),
-										color: 'text-red',
-										type: 'button',
-										icon: (row) =>
-											busyId === (row as unknown as BackupRow)?.id
-												? 'update'
-												: 'delete',
-										onClick: (row) => {
-											const backupRow = row as unknown as BackupRow;
-
-											if (busyId !== backupRow.id) {
-												handleDelete(backupRow);
-											}
-										},
-									},
-								],
-							},
-						})}
-						rows={filteredData.map((row) => {
-							// Real trigger/status badges + the same real "Finished in/Failed after/Elapsed" subtext `statusSubtext()` already computes.
-							const statusBadge =
-								STATUS_BADGE[row.status] ?? STATUS_BADGE.queued;
-							const subtext = statusSubtext(row);
-							const rowDescriptions: {
-								value: string;
-								icon?: string;
-							}[] = [];
-
-							if (subtext) {
-								rowDescriptions.push({ value: subtext });
-							}
-							if ('failed' === row.status && row.error_message) {
-								rowDescriptions.push({
-									icon: 'error',
-									value: row.error_message,
-								});
-							}
-
-							return {
-								...row,
-								formattedDate: formatWpDate(row.created_at),
-								rowIcon: 'calendar',
-								rowDescriptions,
-								rowBadges: [
-									{
-										text:
-											TRIGGER_LABEL[row.trigger_type] ??
-											row.trigger_type,
-										color: 'indigo',
-									},
-									{
-										text: statusBadge.text,
-										color: statusBadge.className,
-										icon: STATUS_ICON[row.status] ?? 'clock',
-									},
-								],
-							};
-						})}
-						ids={filteredData.map((row) => row.id)}
-						totalRows={filteredData.length}
-						isLoading={isLoading}
-						emptyMessage={__(
-							'No backups match these filters.',
-							'vulopilot'
-						)}
-					/>
-				)}
-			</CardComponent>
+								},
+								{
+									label: __('Restore', 'vulopilot'),
+									type: 'button',
+									color: 'secondary',
+									hidden: (row) => !isRestorable(row),
+									onClick: setRestoreTarget,
+								},
+							],
+						},
+					})}
+					rows={tableRows(filteredData)}
+					ids={filteredData.map((row) => row.id)}
+					totalRows={filteredData.length}
+					isLoading={isLoading}
+					emptyMessage={__('No backups match these filters.', 'vulopilot')}
+				/>
+			)}
 
 			<PopupComponent
 				open={null !== restoreTarget}

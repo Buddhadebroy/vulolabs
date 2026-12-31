@@ -4,10 +4,11 @@ import {
 	AnalyticsComponent,
 	BadgeComponent,
 	CardComponent,
+	IconComponent,
 	ListComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
-import { TableCard } from '@zyra/table';
+import { PlainTable } from '@zyra/table';
 import {
 	CartesianGrid,
 	Legend,
@@ -18,6 +19,7 @@ import {
 	YAxis,
 } from 'recharts';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
+import { QuietText } from '../../services/tableCells';
 import './SeoVisibility.scss';
 
 interface DummyCardProps {
@@ -286,31 +288,26 @@ export const CompetitorComparisonDummy = ({ onClick }: DummyCardProps) => (
 			className="brand-competitor-comparison-dummy-table-wrapper"
 			aria-hidden="true"
 		>
-			<TableCard
-				variant="transparent"
-				hideHeader={false}
-				showMenu={false}
-				headers={{
-					label: { label: __('URL', 'vulopilot') },
-					score: { label: __('Score', 'vulopilot') },
-					...Object.fromEntries(
-						COMPETITOR_SIGNAL_COLUMNS.map((label, index) => [
-							`signal_${index}`,
-							{ label },
-						])
-					),
-				}}
-				rows={DUMMY_COMPETITOR_ROWS.map((row) => ({
-					id: row.label,
-					label: row.label,
-					score: row.score,
-					...Object.fromEntries(
-						row.signals.map((hasSignal, index) => [
-							`signal_${index}`,
-							hasSignal ? '✓' : '-',
-						])
-					),
-				}))}
+			<PlainTable
+				variant="matrix"
+				rows={DUMMY_COMPETITOR_ROWS}
+				rowKey={(row) => row.label}
+				isActiveRow={(row) => row === DUMMY_COMPETITOR_ROWS[0]}
+				columns={[
+					{ key: 'label', label: __('URL', 'vulopilot'), isPrimary: true },
+					{ key: 'score', label: __('Score', 'vulopilot') },
+					...COMPETITOR_SIGNAL_COLUMNS.map((label, index) => ({
+						key: `signal_${index}`,
+						label,
+						align: 'center' as const,
+						render: (row: (typeof DUMMY_COMPETITOR_ROWS)[number]) =>
+							row.signals[index] ? (
+								<IconComponent name="check green-color" />
+							) : (
+								<QuietText>–</QuietText>
+							),
+					})),
+				]}
 			/>
 		</div>
 	</BlurredDummyContent>

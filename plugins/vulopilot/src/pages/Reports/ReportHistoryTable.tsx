@@ -5,6 +5,7 @@ import {
 	CardComponent,
 	PopupComponent,
 	ProPopupComponent,
+	SectionComponent,
 } from '@zyra/components';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
 import ReportsDummyRows from './ReportsDummyRows';
@@ -20,34 +21,40 @@ const ReportHistoryTable = ({ refreshSignal }: ReportHistoryTableProps) => {
 		ComponentType<{ refreshSignal?: number }>
 	>('vulopilot_report_history_panel');
 
+	const title = __('Report History', 'vulopilot');
+	const desc = __('A complete log of all generated reports.', 'vulopilot');
+
+	if (RealPanel) {
+		return (
+			<div id="reports-history">
+				<SectionComponent variant="list" title={title} desc={desc} />
+				<RealPanel refreshSignal={refreshSignal} />
+			</div>
+		);
+	}
+
 	return (
 		<CardComponent
 			id="reports-history"
-			title={__('Report History', 'vulopilot')}
+			title={title}
 			titleIcon="clock"
-			desc={__('A complete log of all generated reports.', 'vulopilot')}
+			desc={desc}
 		>
-			{RealPanel ? (
-				<RealPanel refreshSignal={refreshSignal} />
-			) : (
-				<>
-					<BlurredProContent
-						contentClassName="reports-dummy-content"
-						onClick={() => setIsProPopupOpen(true)}
-					>
-						<ReportsDummyRows />
-					</BlurredProContent>
-					<PopupComponent
-						open={isProPopupOpen}
-						onClose={() => setIsProPopupOpen(false)}
-						width={31.25}
-						height="auto"
-						position="lightbox"
-					>
-						<ProPopupComponent />
-					</PopupComponent>
-				</>
-			)}
+			<BlurredProContent
+				contentClassName="reports-dummy-content"
+				onClick={() => setIsProPopupOpen(true)}
+			>
+				<ReportsDummyRows />
+			</BlurredProContent>
+			<PopupComponent
+				open={isProPopupOpen}
+				onClose={() => setIsProPopupOpen(false)}
+				width={31.25}
+				height="auto"
+				position="lightbox"
+			>
+				<ProPopupComponent />
+			</PopupComponent>
 		</CardComponent>
 	);
 };

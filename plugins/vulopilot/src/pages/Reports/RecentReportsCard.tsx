@@ -6,6 +6,7 @@ import {
 	CardComponent,
 	PopupComponent,
 	ProPopupComponent,
+	SectionComponent,
 } from '@zyra/components';
 import { ButtonInput } from '@zyra/inputs';
 import { BlurredProContent } from '../../components/UpgradeToProOverlay';
@@ -23,45 +24,55 @@ const RecentReportsCard = ({ days, refreshSignal }: RecentReportsCardProps) => {
 		ComponentType<{ days: number; refreshSignal?: number }>
 	>('vulopilot_recent_reports_panel');
 
+	const title = __('Recent Reports', 'vulopilot');
+	const desc = __('Your latest generated reports.', 'vulopilot');
+
+	if (RealPanel) {
+		return (
+			<div>
+				<SectionComponent
+					variant="list"
+					title={title}
+					desc={desc}
+					rightContent={
+						<ButtonInput
+							buttons={[
+								{
+									text: __('View All Reports', 'vulopilot'),
+									rightIcon: 'arrow-right',
+									color: 'text-primary',
+									onClick: () => scrollToId('reports-history'),
+								},
+							]}
+						/>
+					}
+				/>
+				<RealPanel days={days} refreshSignal={refreshSignal} />
+			</div>
+		);
+	}
+
 	return (
 		<CardComponent
-			title={__('Recent Reports', 'vulopilot')}
+			title={title}
 			titleIcon="document"
-			desc={__('Your latest generated reports.', 'vulopilot')}
-			action={
-				<ButtonInput
-					buttons={[
-						{
-							text: __('View All Reports', 'vulopilot'),
-							rightIcon: 'arrow-right',
-							color: 'text-primary',
-							onClick: () => scrollToId('reports-history'),
-						},
-					]}
-				/>
-			}
+			desc={desc}
 		>
-			{RealPanel ? (
-				<RealPanel days={days} refreshSignal={refreshSignal} />
-			) : (
-				<>
-					<BlurredProContent
-						contentClassName="reports-dummy-content"
-						onClick={() => setIsProPopupOpen(true)}
-					>
-						<ReportsDummyRows />
-					</BlurredProContent>
-					<PopupComponent
-						open={isProPopupOpen}
-						onClose={() => setIsProPopupOpen(false)}
-						width={31.25}
-						height="auto"
-						position="lightbox"
-					>
-						<ProPopupComponent />
-					</PopupComponent>
-				</>
-			)}
+			<BlurredProContent
+				contentClassName="reports-dummy-content"
+				onClick={() => setIsProPopupOpen(true)}
+			>
+				<ReportsDummyRows />
+			</BlurredProContent>
+			<PopupComponent
+				open={isProPopupOpen}
+				onClose={() => setIsProPopupOpen(false)}
+				width={31.25}
+				height="auto"
+				position="lightbox"
+			>
+				<ProPopupComponent />
+			</PopupComponent>
 		</CardComponent>
 	);
 };

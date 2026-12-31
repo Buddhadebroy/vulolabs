@@ -161,16 +161,6 @@
 		width: 100%;
 		max-width: 26rem;
 	}
-	// A card header with a control on its right (SEO Titles' Separator): the control wraps under the title when
-	// there is no room, instead of squeezing the title into a narrow column.
-	.card-content > .card-header:has(.site-identity-separator-action) {
-		flex-wrap: wrap;
-		row-gap: 0.75rem;
-		> .left {
-			flex: 1 1 16rem;
-			min-width: 0;
-		}
-	}
 	// Instant Indexing: the connection card on the right spans both rows on the left (what notifies automatically,
 	// then manual submission), so the second left row moves up beside it instead of leaving a gap under the first.
 	.form-group-wrapper:has(> .form-group.api-key-form) {

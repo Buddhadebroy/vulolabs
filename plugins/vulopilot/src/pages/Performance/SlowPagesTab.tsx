@@ -1,17 +1,20 @@
 /* global vulopilotAppLocalizer */
 import { useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { getApiLink, getApiResponse, COLOR_PALETTE } from '@zyra/core';
 import {
+	BadgeComponent,
 	CardComponent,
 	ChartComponent,
 	ColumnComponent,
 	ContainerComponent,
+	EntityCellComponent,
 	FormGroupComponent,
 	FormGroupWrapperComponent,
+	IconComponent,
 	ListComponent,
 	ModuleGuardComponent,
-	TooltipComponent,
 	TypographyComponent,
 } from '@zyra/components';
 import { ToggleInput } from '@zyra/inputs';
@@ -19,7 +22,8 @@ import { TableCard } from '@zyra/table';
 import { formatWpDate } from '../../services/formatWpDate';
 import RecommendedFixesCard from './RecommendedFixesCard';
 import './Performance.scss';
-import { columns } from '../../services/tableColumns';
+import { QuietText, ScoreCell } from '../../services/tableCells';
+import { columns, tableRows } from '../../services/tableColumns';
 
 
 interface PageSpeedRow {
@@ -77,17 +81,6 @@ interface ScoreSnapshot {
 }
 
 
-const PAGE_TYPE_ICONS: Record<string, string> = {
-	homepage: 'home',
-	page: 'document',
-	post: 'web-page-website',
-	shop: 'storefront',
-	cart: 'cart',
-	checkout: 'credit-card',
-	product: 'product',
-	category: 'category',
-};
-
 const PAGE_TYPE_LABELS: Record<string, string> = {
 	homepage: __('Homepage', 'vulopilot'),
 	page: __('Page', 'vulopilot'),
@@ -140,23 +133,10 @@ const RATING_RING_COLOR: Record<'good' | 'needs-improvement' | 'poor' | 'unknown
 	unknown: COLOR_PALETTE.gray,
 };
 
-const ScorePill = ({ score }: { score: number | null }) => {
-	const rating = ratingFor(score);
-
-	return (
-		<ChartComponent
-			type="ring"
-			height={40}
-			color={RATING_RING_COLOR[rating.className]}
-			data={[{ value: score ?? 0 }]}
-			centerLabel={
-				<span className={`page-speed-score-ring-value ${rating.className}`}>
-					{null === score ? '-' : score}
-				</span>
-			}
-		/>
-	);
-};
+/** A page-speed score as a ring, with this screen's own 80/50 limits. */
+const SpeedScore = ({ score, caption }: { score: number | null; caption?: ReactNode }) => (
+	<ScoreCell score={score} good={80} fair={50} caption={caption} />
+);
 
 /** Real byte count → a human string, same MB/KB thresholds browser devtools use. */
 const formatBytes = (bytes: number | null): string => {
@@ -221,6 +201,22 @@ const CoreWebVitalsDots = ({ row }: { row: PageSpeedRow }) => (
 		})}
 	</div>
 );
+
+/** How heavy the page is, under its load time: "3.2 MB · 96 requests". */
+const loadDetails = (row: PageSpeedRow): { text: string }[] => [
+	...(null !== row.page_size_bytes ? [{ text: formatBytes(row.page_size_bytes) }] : []),
+	...(null !== row.requests_count
+		? [
+				{
+					text: sprintf(
+						/* translators: %d: how many files the page loads. */
+						_n('%d request', '%d requests', row.requests_count, 'vulopilot'),
+						row.requests_count
+					),
+				},
+			]
+		: []),
+];
 
 const csvEscape = (value: string): string => `"${value.replace(/"/g, '""')}"`;
 
@@ -433,10 +429,11 @@ const SlowPagesTab = () => {
 	const statusCategoryCounts = [
 		// Same "All" pill shape IssuesList.tsx's own `tableCategoryCounts` already establishes for this same `TableCard`/`categoryCounts` prop.
 		{ value: 'all', label: __('All', 'vulopilot'), count: rows.length },
-		{ value: 'slow', label: __('Slow', 'vulopilot'), count: statusCounts.slow ?? 0 },
+		{ value: 'slow', label: __('Slow', 'vulopilot'), dot: 'red', count: statusCounts.slow ?? 0 },
 		{
 			value: 'needs_improvement',
 			label: __('Needs Work', 'vulopilot'),
+			dot: 'orange',
 			count: statusCounts.needs_improvement ?? 0,
 		},
 		{ value: 'good', label: __('Good', 'vulopilot'), count: statusCounts.good ?? 0 },
@@ -692,8 +689,8 @@ const SlowPagesTab = () => {
 					/>
 				) : (
 					<TableCard
+						variant="framed"
 						showMenu={false}
-						hideHeader={true}
 						categoryCounts={statusCategoryCounts}
 						activeCategory={statusFilter}
 						search={{ placeholder: __('Search pages…', 'vulopilot') }}
@@ -710,121 +707,105 @@ const SlowPagesTab = () => {
 							{
 								label: __('Export', 'vulopilot'),
 								icon: 'export',
-								color: 'border-primary',
+								color: 'secondary',
 								onClick: handleExport,
 							},
 						]}
-						headers={columns({
+						labels={{
+							ofTotal: (total: number) =>
+								sprintf(
+									/* translators: %d: number of scanned pages. */
+									_n('of %d page', 'of %d pages', total, 'vulopilot'),
+									total
+								),
+						}}
+						headers={columns<PageSpeedRow>({
 							title: {
 								key: 'title',
-								type: 'info',
 								label: __('Page', 'vulopilot'),
-								width: '60%',
-								iconKey: 'pageTypeIcon',
-								titleLinkKey: 'url',
-								descriptionKey: 'descriptionText',
-								badgesKey: 'pageTypeBadges',
+								render: (row) => (
+									<EntityCellComponent
+										title={row.title}
+										href={row.url}
+										badges={
+											<BadgeComponent
+												color="gray"
+												text={PAGE_TYPE_LABELS[row.page_type] ?? row.page_type}
+											/>
+										}
+										details={[
+											{ text: row.main_issue ?? __('No issues detected', 'vulopilot') },
+										]}
+									/>
+								),
 							},
-							...(hasDeviceScores
-								? {
-									mobile_score: {
-										label: __('Mobile Score', 'vulopilot'),
-										render: (row: PageSpeedRow) => <ScorePill score={row.mobile_score} />,
-									},
-									desktop_score: {
-										label: __('Desktop Score', 'vulopilot'),
-										render: (row: PageSpeedRow) => <ScorePill score={row.desktop_score} />,
-									},
-								}
-								: {
-									score: {
-										label: __('Score', 'vulopilot'),
-										render: (row: PageSpeedRow) => <ScorePill score={row.score} />,
-									},
-								}),
+							score: {
+								label: __('Speed score', 'vulopilot'),
+								flex: hasDeviceScores ? '0 0 10rem' : '0 0 6.5rem',
+								render: (row) =>
+									hasDeviceScores ? (
+										<div>
+											<SpeedScore
+												score={row.mobile_score}
+												caption={
+													<>
+														<IconComponent name="feature" />
+														{__('Mobile', 'vulopilot')}
+													</>
+												}
+											/>
+											<SpeedScore
+												score={row.desktop_score}
+												caption={
+													<>
+														<IconComponent name="digital-service" />
+														{__('Desktop', 'vulopilot')}
+													</>
+												}
+											/>
+										</div>
+									) : (
+										<SpeedScore score={row.score} />
+									),
+							},
 							load_time_ms: {
-								label: __('Load Time', 'vulopilot'),
-								render: (row: PageSpeedRow) =>
-									null !== row.load_time_ms
-										? sprintf(/* translators: %s: real load time in seconds. */ __('Load Time: %s s', 'vulopilot'), (row.load_time_ms / 1000).toFixed(1))
-										: '-',
+								label: __('Load time', 'vulopilot'),
+								flex: '0 0 10rem',
+								render: (row) =>
+									null === row.load_time_ms ? (
+										<QuietText>–</QuietText>
+									) : (
+										<EntityCellComponent
+											title={sprintf(
+												/* translators: %s: real load time in seconds. */
+												__('%s s', 'vulopilot'),
+												(row.load_time_ms / 1000).toFixed(1)
+											)}
+											separator="dots"
+											details={loadDetails(row)}
+										/>
+									),
 							},
-							...(hasPsiDetail
-								? {
-									page_size_bytes: {
-										label: (
-											<TooltipComponent
-												text={__('Total real page weight (Lighthouse total-byte-weight audit)', 'vulopilot')}
-											>
-												{__('Page Size', 'vulopilot')}
-											</TooltipComponent>
-										),
-										render: (row: PageSpeedRow) => formatBytes(row.page_size_bytes),
-									},
-									requests_count: {
-										label: (
-											<TooltipComponent
-												text={__('Real network requests observed (Lighthouse network-requests audit)', 'vulopilot')}
-											>
-												{__('Requests', 'vulopilot')}
-											</TooltipComponent>
-										),
-										render: (row: PageSpeedRow) =>
-											null !== row.requests_count ? row.requests_count : '-',
-									},
-									core_web_vitals: {
-										label: (
-											<TooltipComponent
-												text={__('Real Chrome UX Report field data: Largest Contentful Paint / Interaction to Next Paint / Cumulative Layout Shift', 'vulopilot')}
-											>
-												{__('Core Web Vitals', 'vulopilot')}
-											</TooltipComponent>
-										),
-										render: (row: PageSpeedRow) => <CoreWebVitalsDots row={row} />,
-									},
-								}
-								: {}),
 							action: {
 								label: __('Action', 'vulopilot'),
-								// `type: 'more-action'` no longer exists in @zyra/table.
 								type: 'action',
+								align: 'end',
+								flex: '0 0 9rem',
 								actions: [
 									{
 										type: 'button',
 										label: (row) =>
-											(row as unknown as PageSpeedRow).id === detailRow?.id
+											row.id === detailRow?.id
 												? __('Showing', 'vulopilot')
 												: __('More Details', 'vulopilot'),
-										color: (row) =>
-											(row as unknown as PageSpeedRow).id === detailRow?.id
-												? 'text-green'
-												: 'text-primary',
-										icon: (row) =>
-											(row as unknown as PageSpeedRow).id === detailRow?.id
-												? 'eye'
-												: 'pagination-next-arrow',
-										onClick: (row) => {
-											const pageRow = row as unknown as PageSpeedRow;
-											setDetailRow(
-												pageRow.id === detailRow?.id ? null : pageRow
-											);
-										},
+										color: (row) => (row.id === detailRow?.id ? 'primary' : 'text-primary'),
+										onClick: (row) =>
+											setDetailRow(row.id === detailRow?.id ? null : row),
 									},
 								],
 							},
 						})}
-						rows={pageRows.map((row) => ({
-							...row,
-							pageTypeIcon: PAGE_TYPE_ICONS[row.page_type] ?? 'document',
-							descriptionText:
-								row.main_issue ?? __('No issues detected', 'vulopilot'),
-							pageTypeBadges: [
-								{
-									text: PAGE_TYPE_LABELS[row.page_type] ?? row.page_type,
-									color: 'green',
-								},
-							],
-						}))}
+						rows={tableRows(pageRows)}
 						ids={pageRows.map((row) => row.id)}
 						totalRows={filteredRows.length}
 						activeRowId={detailRow?.id}
@@ -910,15 +891,15 @@ const SlowPagesTab = () => {
 									{hasDeviceScores ? (
 										<>
 											<FormGroupComponent row label={__('Mobile Score', 'vulopilot')}>
-												<ScorePill score={detailRow.mobile_score} />
+												<SpeedScore score={detailRow.mobile_score} />
 											</FormGroupComponent>
 											<FormGroupComponent row label={__('Desktop Score', 'vulopilot')}>
-												<ScorePill score={detailRow.desktop_score} />
+												<SpeedScore score={detailRow.desktop_score} />
 											</FormGroupComponent>
 										</>
 									) : (
 										<FormGroupComponent row label={__('Score', 'vulopilot')}>
-											<ScorePill score={detailRow.score} />
+											<SpeedScore score={detailRow.score} />
 										</FormGroupComponent>
 									)}
 									{hasPsiDetail && (
